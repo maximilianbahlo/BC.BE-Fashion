@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN7.05;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -188,9 +188,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Prevent Negative Inventory" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Logo Position on Documents" }
-
     { 1904339001;1;Group  ;
                 CaptionML=[DEU=Lagerort;
                            ENU=Location] }
@@ -330,10 +327,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BSF 26.01.2015 - neues Feld "Logo Position on Documents"
-    }
     END.
   }
 }

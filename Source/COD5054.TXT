@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.02,FDOC;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -323,6 +323,7 @@
             WordLinkFormat.BreakLink;
             WordLinkFormat.Update;
           END;
+          WordInlineShape := WordShape.ConvertToInlineShape;
         END;
       END;
 
@@ -901,129 +902,6 @@
       EXIT(TRUE);
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE OpenWordFashionDocument_FN@5079201(VAR FashionDocument_PT@5079204 : Record 5232722;FileName@5079203 : Text;Caption@5079202 : Text[260];IsTemporary@5079201 : Boolean;LanguageCode@5079200 : Code[10]);
-    VAR
-      WordApplication@5079209 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.ApplicationClass" RUNONCLIENT;
-      WordDocument@5079208 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document" RUNONCLIENT;
-      MergeFileName@5079206 : Text;
-      ParamInt@5079205 : Integer;
-      WordMergefile@5079207 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.MergeHandler" RUNONCLIENT;
-    BEGIN
-      // Fashion FDOC ...
-      WordMergefile := WordMergefile.MergeHandler;
-
-      MergeFileName := FileMgt.ClientTempFileName('HTM');
-      CreateHeader(WordMergefile,TRUE,MergeFileName,LanguageCode);
-
-      WordApplication := WordApplication.ApplicationClass;
-
-      WordDocument := WordHelper.CallOpen(WordApplication,FileName,FALSE,FashionDocument_PT."Read Only");
-
-      // Handle Word documents without mergefields
-      IF DocumentContainMergefields_FN(FashionDocument_PT) THEN
-        IF ISNULL(WordDocument.MailMerge.MainDocumentType) THEN BEGIN
-          WordDocument.MailMerge.MainDocumentType := 0; // 0 = wdFormLetters
-          WordHelper.CallMailMergeOpenDataSource(WordDocument,MergeFileName,ParamInt);
-        END;
-
-      IF WordDocument.MailMerge.Fields.Count > 0 THEN BEGIN
-        ParamInt := 7; // 7 = HTML
-        WordHelper.CallMailMergeOpenDataSource(WordDocument,MergeFileName,ParamInt);
-      END;
-
-      WordHandler_FN(WordDocument,FashionDocument_PT,Caption,IsTemporary,FileName,FALSE);
-
-      CLEAR(WordMergefile);
-      CLEAR(WordDocument);
-      WordHelper.CallQuit(WordApplication,FALSE);
-      CLEAR(WordApplication);
-
-      DeleteFile(MergeFileName);
-      // ...Fashion FDOC
-    END;
-
-    LOCAL PROCEDURE DocumentContainMergefields_FN@5079202(VAR FashionDocument_PT@5079202 : Record 5232722) MergeFields@1000 : Boolean;
-    VAR
-      FashionDocumentMgt_LC@5079206 : Codeunit 5232724;
-      WordApplication@5079205 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.ApplicationClass" RUNONCLIENT;
-      WordDocument@5079204 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document" RUNONCLIENT;
-      ParamBln@5079203 : Boolean;
-      FileName@5079201 : Text;
-      ExportToPath_L@5079200 : Text;
-    BEGIN
-      // Fashion FDOC ...
-      WordApplication := WordApplication.ApplicationClass;
-      IF (UPPERCASE(FashionDocument_PT."File Extension") <> 'DOC') AND
-         (UPPERCASE(FashionDocument_PT."File Extension") <> 'DOCX')
-      THEN
-        EXIT(FALSE);
-
-      //FileName := Attachment.ConstFilename;                                                   //NAV-Standard
-      FileName := FileMgt.ClientTempFileName(FashionDocument_PT."File Extension");              //Fashion Document
-      ExportToPath_L := FileMgt.Magicpath;                                                      //Fashion Document
-
-      //Attachment.ExportAttachmentToClientFile(FileName);                                          //NAV-Standard
-      FashionDocumentMgt_LC.ExportDocumentToClientFile(FashionDocument_PT,FileName,ExportToPath_L); //Fashion Document
-      WordDocument := WordHelper.CallOpen(WordApplication,FileName,FALSE,FALSE);
-
-      MergeFields := (WordDocument.MailMerge.Fields.Count > 0);
-      ParamBln := FALSE;
-      WordHelper.CallClose(WordDocument,ParamBln);
-      DeleteFile(FileName);
-
-      CLEAR(WordDocument);
-      WordHelper.CallQuit(WordApplication,FALSE);
-      CLEAR(WordApplication);
-      // ...Fashion FDOC
-    END;
-
-    LOCAL PROCEDURE WordHandler_FN@5079203(VAR WordDocument@5079206 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document";VAR FashionDocument_PT@5079205 : Record 5232722;Caption@5079204 : Text[260];IsTemporary@5079203 : Boolean;FileName@5079202 : Text;IsInherited@5079200 : Boolean) DocImported@1000 : Boolean;
-    VAR
-      FashionDocument2_LT@5079209 : Record 5232722;
-      FashionDocumentMgt_LC@5079208 : Codeunit 5232724;
-      NewFileName@5079201 : Text;
-      WordHandler@5079210 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHandler" RUNONCLIENT;
-    BEGIN
-      // Fashion FDOC ...
-      WordHandler := WordHandler.WordHandler;
-
-      WordDocument.ActiveWindow.Caption := Caption;
-      WordDocument.Application.Visible := TRUE; // Visible before WindowState KB176866 - http://support.microsoft.com/kb/176866
-      WordDocument.ActiveWindow.WindowState := 1; // 1 = wdWindowStateMaximize
-      WordDocument.Saved := TRUE;
-      WordDocument.Application.Activate;
-
-      NewFileName := WordHandler.WaitForDocument(WordDocument);
-
-      IF NOT FashionDocument_PT."Read Only" THEN
-        IF WordHandler.IsDocumentClosed THEN
-          IF WordHandler.HasDocumentChanged THEN BEGIN
-            CLEAR(WordHandler);
-            IF CONFIRM(Text021 + Caption + '?',TRUE) THEN BEGIN
-              IF (NOT IsTemporary) AND FashionDocument2_LT.GET(FashionDocument_PT."Entry No.") THEN
-                IF FashionDocument2_LT."Last Time Modified" <> FashionDocument_PT."Last Time Modified" THEN BEGIN
-                  DeleteFile(FileName);
-                  IF NewFileName <> FileName THEN
-                    IF CONFIRM(STRSUBSTNO(Text022,NewFileName),FALSE) THEN
-                      DeleteFile(NewFileName);
-                  ERROR(STRSUBSTNO(Text023,FashionDocument_PT.TABLECAPTION));
-                END;
-              // Attachment.ImportAttachmentFromClientFile(NewFileName,IsTemporary,IsInherited);           //NAV-Standard
-              FashionDocumentMgt_LC.ImportNewFile(FashionDocument_PT,NewFileName,TRUE,'','',FALSE);    //BEDAV DAN 08.11.16 3 neue Parameter am Ende ergänzt
-              DeleteFile(NewFileName);
-              DocImported := TRUE;
-            END;
-          END;
-
-      CLEAR(WordHandler);
-      DeleteFile(FileName);
-      // ...Fashion FDOC
-    END;
-
     [Internal]
     PROCEDURE RunMergedDocument@20(VAR SegLine@1000 : Record 5077;VAR Attachment@1001 : Record 5062;WordCaption@1002 : Text[260];IsTemporary@1016 : Boolean;IsVisible@1003 : Boolean;Handler@1005 : Boolean);
     VAR
@@ -1156,13 +1034,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FDOC
-      BEDAV CLI 29.08.16 Subtype der DotNet-Variablen angepasst
-                         - Fkt. OpenWordFashionDocument_FN -> Variable WordMergefile
-                         - Fkt. WordHandler_FN -> Variable WordHandler
-      BEDAV DAN 08.11.16 Parameter ergänzt für ImportFile-Funktion
-    }
     END.
   }
 }

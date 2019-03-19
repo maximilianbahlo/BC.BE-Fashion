@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -19,7 +19,8 @@
                                                               ENU=Entry ID] }
     { 2   ;   ;Filter              ;BLOB          ;CaptionML=[DEU=Filter;
                                                               ENU=Filter] }
-    { 3   ;   ;TenantWebServiceID  ;RecordID      ;CaptionML=[DEU=TenantWebServiceID;
+    { 3   ;   ;TenantWebServiceID  ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=TenantWebServiceID;
                                                               ENU=TenantWebServiceID] }
     { 4   ;   ;Data Item           ;Integer       ;CaptionML=[DEU=Dateneintrag;
                                                               ENU=Data Item] }

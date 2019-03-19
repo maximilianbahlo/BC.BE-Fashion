@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -109,9 +109,9 @@
                                 }
       { 41      ;1   ;Action    ;
                       Name=CoupleUsers;
-                      CaptionML=[DEU=Couple Salespersons;
+                      CaptionML=[DEU=Verkäufer koppeln;
                                  ENU=Couple Salespersons];
-                      ToolTipML=[DEU=Open the list of users in Dynamics 365 for Sales for manual coupling to salespersons in Dynamics 365, Business edition.;
+                      ToolTipML=[DEU=Öffnet die Liste der Benutzer in Dynamics 365 for Sales zum manuellen Koppeln mit Verkäufern in Dynamics 365, Business edition.;
                                  ENU=Open the list of users in Dynamics 365 for Sales for manual coupling to salespersons in Dynamics 365, Business edition.];
                       ApplicationArea=#Suite;
                       Image=CoupledUsers;

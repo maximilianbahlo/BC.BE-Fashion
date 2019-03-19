@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
       VATRegistrationLog@1000 : Record 249;
       VATRegistrationLogMgt@1002 : Codeunit 249;
       VatRegNrValidationWebServiceURLTxt@1001 : TextConst '@@@={Locked};DEU=http://ec.europa.eu/taxation_customs/vies/services/checkVatService;ENU=http://ec.europa.eu/taxation_customs/vies/services/checkVatService';
-      MissingWebServiceURLErr@1004 : TextConst 'DEU=Die USt-IdNr. Überprüfungs-URL ist im Fenster "Finanzbuchhaltung Einrichtung" nicht angegeben.;ENU=The VAT Registration No. Validation URL is not specified in the General Ledger Setup window.';
       VATRegistrationURL@1005 : Text;
 
     LOCAL PROCEDURE LookupVatRegistrationFromWebService@7(ShowErrors@1000 : Boolean);
@@ -54,8 +53,6 @@
 
       BodyTempBlob.Blob.CREATEINSTREAM(InStream);
       VATRegistrationURL := VATRegNoSrvConfig.GetVATRegNoURL;
-      IF VATRegistrationURL = '' THEN
-        ERROR(MissingWebServiceURLErr);
       SOAPWebServiceRequestMgt.SetGlobals(InStream,VATRegistrationURL,'','');
       SOAPWebServiceRequestMgt.DisableHttpsCheck;
       SOAPWebServiceRequestMgt.SetTimeout(60000);

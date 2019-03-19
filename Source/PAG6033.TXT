@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -145,7 +145,7 @@
                 CaptionClass=FORMAT(VATAmountText) }
 
     { 20  ;2   ;Field     ;
-                CaptionML=[DEU=Total inkl. MwSt.;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Bruttobetrag (den Betrag inkl. MwSt.) an, der als fakturiert auf das entsprechende Debitorenkonto gebucht wurde.;
                            ENU=Specifies the total amount, including VAT, that has been posted as invoiced to the customer's account.];

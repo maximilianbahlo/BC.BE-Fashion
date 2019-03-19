@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -76,9 +76,11 @@
                                                    CaptionML=[DEU=Ressourcennr.;
                                                               ENU=Resource No.] }
     { 7   ;   ;Owner User ID       ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID des Besitzers;
                                                               ENU=Owner User ID] }
     { 8   ;   ;Approver User ID    ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID des Genehmigers;
                                                               ENU=Approver User ID] }
     { 12  ;   ;Open Exists         ;Boolean       ;FieldClass=FlowField;

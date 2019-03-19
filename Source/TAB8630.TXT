@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,19 +13,26 @@
   }
   FIELDS
   {
-    { 1   ;   ;Package Code        ;Code20        ;CaptionML=[DEU=Paketcode;
+    { 1   ;   ;Package Code        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Paketcode;
                                                               ENU=Package Code] }
-    { 2   ;   ;Media Set ID        ;GUID          ;CaptionML=[DEU=Mediensatz-ID;
+    { 2   ;   ;Media Set ID        ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mediensatz-ID;
                                                               ENU=Media Set ID] }
-    { 3   ;   ;Media ID            ;GUID          ;CaptionML=[DEU=Medien-ID;
+    { 3   ;   ;Media ID            ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Medien-ID;
                                                               ENU=Media ID] }
-    { 4   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+    { 4   ;   ;No.                 ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 10  ;   ;Media Blob          ;BLOB          ;CaptionML=[DEU=Medien-BLOB;
+    { 10  ;   ;Media Blob          ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Medien-BLOB;
                                                               ENU=Media Blob] }
-    { 11  ;   ;Media Set           ;MediaSet      ;CaptionML=[DEU=Mediensatz;
+    { 11  ;   ;Media Set           ;MediaSet      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mediensatz;
                                                               ENU=Media Set] }
-    { 12  ;   ;Media               ;Media         ;CaptionML=[DEU=Medien;
+    { 12  ;   ;Media               ;Media         ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Medien;
                                                               ENU=Media] }
   }
   KEYS

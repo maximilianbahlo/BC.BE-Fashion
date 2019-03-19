@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
   }
   PROPERTIES
   {
@@ -759,7 +759,7 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text001@1001 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text001@1001 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
       Text002@1002 : TextConst 'DEU=Seite %1;ENU=Page %1';
       CustEntry@1032 : Record 21;
       GLSetup@1003 : Record 98;
@@ -844,8 +844,8 @@
       BodyLbl@1056 : TextConst 'DEU=Falls die Zahlung bereits erfolgt ist, ignorieren Sie diese E-Mail. Vielen Dank für Ihren Auftrag.;ENU=If you have already made the payment, please disregard this email. Thank you for your business.';
       ClosingLbl@1057 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Sincerely';
       DescriptionLbl@1058 : TextConst 'DEU=Beschreibung;ENU=Description';
-      AmtDueTxt@1059 : Text[200];
-      RemainingAmt@1060 : Text[100];
+      AmtDueTxt@1059 : Text;
+      RemainingAmt@1060 : Text;
       TotalRemAmt@1061 : Decimal;
 
     BEGIN
@@ -4301,7 +4301,7 @@ Cstr(Fields!PageCaption.Value)
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
-                                                  <TextAlign>Left</TextAlign>
+                                                  <TextAlign>Right</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -5399,7 +5399,7 @@ Cstr(Fields!PageCaption.Value)
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=iif(Fields!NNCInterestAmount.Value&lt;&gt;0,FALSE,TRUE)</Hidden>
+                                          <Hidden>=iif(Last(Fields!NNCInterestAmount.Value)&lt;&gt;0,FALSE,TRUE)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                         <KeepTogether>true</KeepTogether>

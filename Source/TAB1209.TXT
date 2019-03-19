@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -27,7 +27,8 @@
                                                               ENU=Credit Transfer Register No.] }
     { 3   ;   ;Re-export Date      ;DateTime      ;CaptionML=[DEU=Datum des erneuten Exports;
                                                               ENU=Re-export Date] }
-    { 4   ;   ;Re-exported By      ;Code50        ;CaptionML=[DEU=Datei erneut exportiert von;
+    { 4   ;   ;Re-exported By      ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Datei erneut exportiert von;
                                                               ENU=Re-exported By] }
   }
   KEYS

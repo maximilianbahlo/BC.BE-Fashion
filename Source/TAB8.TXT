@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.05,BC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,10 +32,6 @@
                                                    CaptionML=[DEU=Windows Sprachenname;
                                                               ENU=Windows Language Name];
                                                    Editable=No }
-    { 5407541;;Webshop Description Language;Boolean;
-                                                   CaptionML=[DEU=Webshopbeschreibungssprache;
-                                                              ENU=Webshop Description Language];
-                                                   Description=FN BE.Commerce }
   }
   KEYS
   {
@@ -108,9 +104,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BE.Commerce (BC)
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.01,BC;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -26,7 +26,6 @@
                  IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                  GetRecFilters;
                  SetRecFilters;
-                 SetEditableFields;
                END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -228,13 +227,13 @@
                          END;
                           }
 
-    { 5079207;1;Group     ;
+    { 9   ;1   ;Group     ;
                 CaptionML=[DEU=Filter;
                            ENU=Filters];
                 Visible=IsOnMobile;
                 GroupType=Group }
 
-    { 5079206;2;Field     ;
+    { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Filter für die anzuzeigenden Verkaufspreise an.;
                            ENU=Specifies a filter for which sales prices to display.];
                 ApplicationArea=#Basic,#Suite;
@@ -271,56 +270,40 @@
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, für den der Verkaufspreis gilt.;
                            ENU=Specifies the number of the item for which the sales price is valid.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Item No.";
-                Editable=ItemNoControlEditable }
+                SourceExpr="Item No." }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Advanced;
-                SourceExpr="Variant Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Size }
+                SourceExpr="Variant Code";
+                Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Währung des Verkaufspreises an.;
                            ENU=Specifies the code for the currency of the sales price.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
+                Visible=FALSE;
                 Editable=CurrencyCodeControlEditable }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit of Measure Code";
-                Visible=FALSE }
+                SourceExpr="Unit of Measure Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die erforderliche Mindestverkaufsmenge an, um den Verkaufspreis zu garantieren.;
                            ENU=Specifies the minimum sales quantity required to warrant the sales price.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Minimum Quantity";
-                Visible=FALSE }
+                SourceExpr="Minimum Quantity" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
                            ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Suggested Retail Price" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem der Verkaufspreis gilt.;
@@ -334,10 +317,6 @@
                            ENU=Specifies the calendar date when the sales price agreement ends.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Price List Code";
-                Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Verkaufspreis MwSt. enthält.;
@@ -364,7 +343,8 @@
                 ToolTipML=[DEU=Gibt die MwSt.-Geschäftsbuchungsgruppe für Debitoren an, für die der Verkaufspreis (der MwSt. enthält) gelten soll.;
                            ENU=Specifies the VAT business posting group for customers for whom you want the sales price (which includes VAT) to apply.];
                 ApplicationArea=#Advanced;
-                SourceExpr="VAT Bus. Posting Gr. (Price)" }
+                SourceExpr="VAT Bus. Posting Gr. (Price)";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -399,7 +379,6 @@
       IsLookupMode@1017 : Boolean;
       SalesTypeControlEditable@1012 : Boolean;
       SalesCodeControlEditable@1013 : Boolean;
-      ItemNoControlEditable@1014 : Boolean;
       StartingDateControlEditable@1015 : Boolean;
       CurrencyCodeControlEditable@1016 : Boolean;
       MultipleCustomersSelectedErr@1018 : TextConst 'DEU=Diese Verkaufspreise werden von mehreren Debitoren verwendet. Um die Preise kopieren zu können, darf das Feld "Verkaufscodefilter" nur einen Debitor enthalten.;ENU=More than one customer uses these sales prices. To copy prices, the Sales Code Filter field must contain one customer only.';
@@ -471,6 +450,7 @@
       CheckFilters(DATABASE::Item,ItemNoFilter);
       CheckFilters(DATABASE::Currency,CurrencyCodeFilter);
 
+      SetEditableFields;
       CurrPage.UPDATE(FALSE);
     END;
 
@@ -601,7 +581,6 @@
       SalesTypeControlEditable := GETFILTER("Sales Type") = '';
       SalesCodeControlEditable :=
         SalesCodeControlEditable AND (GETFILTER("Sales Code") = '');
-      ItemNoControlEditable := GETFILTER("Item No.") = '';
       StartingDateControlEditable := GETFILTER("Starting Date") = '';
       CurrencyCodeControlEditable := GETFILTER("Currency Code") = '';
     END;
@@ -662,13 +641,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BE.Commerce (BC)
-
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut, Farb-, Größen- etc. -anzeige auf Tabellenfelder umgestellt
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-      beterna OST 12.01.18 Umbau BE.Commerce auf Events
-    }
     END.
   }
 }

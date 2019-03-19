@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,OPP10.00;
+    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
   }
   PROPERTIES
   {
@@ -1225,9 +1225,6 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
-      "+++OPplus+++"@5157801 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     LOCAL PROCEDURE PostAdjmt@1(GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
@@ -1753,13 +1750,7 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(OPPTriggerMgt.CheckIfDimFromAccount(GenJnlLine));
-      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(FALSE);
-      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -1883,12 +1874,12 @@
               (AdjAmount < 0):
                 IF -AdjAmount <= OldAdjAmount THEN BEGIN
                   TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
-                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
+                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
                   HandleCustDebitCredit(
                     Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
                   InsertTempDtldCustomerLedgerEntry;
                   NewEntryNo := NewEntryNo + 1;
-                  GainsAmount := AdjAmount;
+                  LossesAmount := AdjAmount;
                   Adjust := TRUE;
                 END ELSE BEGIN
                   AdjAmount := AdjAmount + OldAdjAmount;
@@ -1923,12 +1914,12 @@
               (AdjAmount > 0):
                 IF AdjAmount <= -OldAdjAmount THEN BEGIN
                   TempDtldCustLedgEntry."Amount (LCY)" := AdjAmount;
-                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Loss";
+                  TempDtldCustLedgEntry."Entry Type" := TempDtldCustLedgEntry."Entry Type"::"Unrealized Gain";
                   HandleCustDebitCredit(
                     Amount,"Amount (LCY)",Correction,TempDtldCustLedgEntry."Amount (LCY)");
                   InsertTempDtldCustomerLedgerEntry;
                   NewEntryNo := NewEntryNo + 1;
-                  LossesAmount := AdjAmount;
+                  GainsAmount := AdjAmount;
                   Adjust := TRUE;
                 END ELSE BEGIN
                   AdjAmount := OldAdjAmount + AdjAmount;
@@ -2070,12 +2061,12 @@
               (AdjAmount < 0):
                 IF -AdjAmount <= OldAdjAmount THEN BEGIN
                   TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
-                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
+                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
                   HandleVendDebitCredit(
                     Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
                   InsertTempDtldVendorLedgerEntry;
                   NewEntryNo := NewEntryNo + 1;
-                  GainsAmount := AdjAmount;
+                  LossesAmount := AdjAmount;
                   Adjust := TRUE;
                 END ELSE BEGIN
                   AdjAmount := AdjAmount + OldAdjAmount;
@@ -2109,12 +2100,12 @@
               (AdjAmount > 0):
                 IF AdjAmount <= -OldAdjAmount THEN BEGIN
                   TempDtldVendLedgEntry."Amount (LCY)" := AdjAmount;
-                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Loss";
+                  TempDtldVendLedgEntry."Entry Type" := TempDtldVendLedgEntry."Entry Type"::"Unrealized Gain";
                   HandleVendDebitCredit(
                     Amount,"Amount (LCY)",Correction,TempDtldVendLedgEntry."Amount (LCY)");
                   InsertTempDtldVendorLedgerEntry;
                   NewEntryNo := NewEntryNo + 1;
-                  LossesAmount := AdjAmount;
+                  GainsAmount := AdjAmount;
                   Adjust := TRUE;
                 END ELSE BEGIN
                   AdjAmount := OldAdjAmount + AdjAmount;
@@ -2317,15 +2308,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   12.03.15   Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

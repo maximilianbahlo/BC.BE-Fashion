@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.02,IC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,6 @@
       { 23      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Eingangstransaktion;
                                  ENU=&Inbox Transaction];
-                      Visible=false;
                       Image=Import }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Details;
@@ -32,7 +31,6 @@
                                  ENU=View transaction details.];
                       ApplicationArea=#Intercompany;
                       Promoted=Yes;
-                      Visible=false;
                       Image=View;
                       PromotedCategory=Category5;
                       PromotedOnly=Yes;
@@ -52,7 +50,6 @@
                                   IC Partner Code=FIELD(IC Partner Code),
                                   Transaction Source=FIELD(Transaction Source);
                       Promoted=Yes;
-                      Visible=false;
                       Image=ViewComments;
                       PromotedCategory=Category5;
                       PromotedOnly=Yes }
@@ -65,7 +62,6 @@
       { 35      ;2   ;ActionGroup;
                       CaptionML=[DEU=Zeilenaktion festlegen;
                                  ENU=Set Line Action];
-                      Visible=false;
                       Image=SelectLineToApply }
       { 8       ;3   ;Action    ;
                       CaptionML=[DEU=Keine Aktion;
@@ -74,7 +70,6 @@
                                  ENU=Set the Line Action field on the selected line to No Action, to indicate that the transaction will remain in the outbox.];
                       ApplicationArea=#Advanced;
                       Promoted=Yes;
-                      Visible=false;
                       Image=Cancel;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
@@ -94,7 +89,6 @@
                                  ENU=Set line action to Accept. If the field contains Accept, the transaction will be transferred to a document or journal (the program will ask you to specify the journal batch and template).];
                       ApplicationArea=#Intercompany;
                       Promoted=Yes;
-                      Visible=false;
                       Image=Approve;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
@@ -120,7 +114,6 @@
                                  ENU=Set line action to Return to IC Partner. If the field contains Return to IC Partner, the transaction will be moved to the outbox.];
                       ApplicationArea=#Intercompany;
                       Promoted=Yes;
-                      Visible=false;
                       Image=Return;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
@@ -146,7 +139,6 @@
                                  ENU=Set the Line Action field on the selected line to Cancel, to indicate that the transaction will deleted from the outbox.];
                       ApplicationArea=#Intercompany;
                       Promoted=Yes;
-                      Visible=false;
                       Image=Cancel;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
@@ -173,7 +165,6 @@
                                  ENU=Carry out the actions that are specified on the lines.];
                       ApplicationArea=#Advanced;
                       Promoted=Yes;
-                      Visible=false;
                       Image=CompleteLine;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
@@ -191,27 +182,9 @@
                       RunObject=Codeunit 435;
                       RunPageOnRec=Yes;
                       Promoted=Yes;
-                      Visible=false;
                       Image=Import;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Transaktion verarbeiten;
-                                 ENU=Process Transaction];
-                      Description=FN IC;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CompleteLine;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ICPostingMgt_LC@5079200 : Codeunit 5232605;
-                               BEGIN
-                                 //Fashion IC
-                                 CLEAR(ICPostingMgt_LC);
-                                 ICPostingMgt_LC.RUN(Rec);
-                                 CurrPage.UPDATE(TRUE);
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -219,8 +192,7 @@
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
 
-    { 25  ;1   ;Group     ;
-                Visible=false }
+    { 25  ;1   ;Group      }
 
     { 29  ;2   ;Field     ;
                 CaptionML=[DEU=Partnerfilter;
@@ -345,20 +317,7 @@
                 ToolTipML=[DEU=Gibt an, welche Aktion für die Zeile ausgeführt wird, wenn Sie die Aktion "Zeilenaktionen abschließen" auswählen.;
                            ENU=Specifies what action is taken for the line when you choose the Complete Line Actions action.];
                 ApplicationArea=#Advanced;
-                SourceExpr="Line Action";
-                Visible=false }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Has Error" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Error Date" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Error Time" }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Park }
+                SourceExpr="Line Action" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -421,9 +380,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC ActionItem "Transaktion verarbeiten"; StandardActions ausgeblendet; Filter ausgeblendet; Fehlerfelder
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -135,7 +135,7 @@
       SalesHeader := NewSalesHeader;
       SalesHeader.SETRECFILTER;
       CalcSalesDisc(SalesHeader);
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"S.Test",SalesHeader,SalesHeader."Bill-to Customer No.");
+      ReportSelection.PrintWithCheck(ReportSelection.Usage::"S.Test",SalesHeader,SalesHeader.FIELDNO("Bill-to Customer No."));
     END;
 
     [External]
@@ -145,7 +145,7 @@
     BEGIN
       SalesHeader := NewSalesHeader;
       SalesHeader.SETRECFILTER;
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"S.Test Prepmt.",SalesHeader,SalesHeader."Bill-to Customer No.");
+      ReportSelection.PrintWithCheck(ReportSelection.Usage::"S.Test Prepmt.",SalesHeader,SalesHeader.FIELDNO("Bill-to Customer No."));
     END;
 
     [External]
@@ -156,7 +156,8 @@
       PurchHeader := NewPurchHeader;
       PurchHeader.SETRECFILTER;
       CalcPurchDisc(PurchHeader);
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"P.Test",PurchHeader,'');
+      ReportSelection.PrintWithGUIYesNoWithCheckVendor(
+        ReportSelection.Usage::"P.Test",PurchHeader,TRUE,PurchHeader.FIELDNO("Buy-from Vendor No."));
     END;
 
     [External]
@@ -166,7 +167,8 @@
     BEGIN
       PurchHeader := NewPurchHeader;
       PurchHeader.SETRECFILTER;
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"P.Test Prepmt.",PurchHeader,'');
+      ReportSelection.PrintWithGUIYesNoWithCheckVendor(
+        ReportSelection.Usage::"P.Test Prepmt.",PurchHeader,TRUE,PurchHeader.FIELDNO("Buy-from Vendor No."));
     END;
 
     [External]
@@ -176,7 +178,7 @@
     BEGIN
       BankAccRecon := NewBankAccRecon;
       BankAccRecon.SETRECFILTER;
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"B.Recon.Test",BankAccRecon,'');
+      ReportSelection.PrintWithCheck(ReportSelection.Usage::"B.Recon.Test",BankAccRecon,0);
     END;
 
     [External]
@@ -227,7 +229,7 @@
       ServiceHeader := NewServiceHeader;
       ServiceHeader.SETRECFILTER;
       CalcServDisc(ServiceHeader);
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"SM.Test",ServiceHeader,ServiceHeader."Bill-to Customer No.");
+      ReportSelection.PrintWithCheck(ReportSelection.Usage::"SM.Test",ServiceHeader,ServiceHeader.FIELDNO("Bill-to Customer No."));
     END;
 
     [External]
@@ -258,7 +260,7 @@
       InvtPeriod := NewInvtPeriod;
       InvtPeriod.SETRECFILTER;
 
-      ReportSelection.PrintWithCheck(ReportSelection.Usage::"Invt. Period Test",InvtPeriod,'');
+      ReportSelection.PrintWithCheck(ReportSelection.Usage::"Invt. Period Test",InvtPeriod,0);
     END;
 
     [External]

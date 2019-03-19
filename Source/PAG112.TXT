@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -48,18 +48,6 @@
                            ENU=Specifies a description of the inventory posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Artikel an, die diese Lagerbuchungsgruppe verwenden.;
-                           ENU=Specifies the number of items that use this inventory posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Items" }
-
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Wertposten an, die diese Lagerbuchungsgruppe verwenden.;
-                           ENU=Specifies the number of value entries that use this inventory posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Value Entries" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -53,7 +53,8 @@
                                                    OptionCaptionML=[DEU=,TableRelation;
                                                                     ENU=,TableRelation];
                                                    OptionString=,TableRelation }
-    { 9   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 9   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
   }
   KEYS

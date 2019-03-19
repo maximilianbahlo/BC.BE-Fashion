@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -255,7 +255,7 @@
       Version :=
         COPYSTR(
           'Navision ' + ApplicationMgt.ApplicationVersion + ' Build # ' + ApplicationMgt.ApplicationBuild,
-          1,STRLEN(Version));
+          1,MAXSTRLEN(Version));
 
       IF "Sales VAT Advance Notification".Period = "Sales VAT Advance Notification".Period::Month THEN
         DateText := FORMAT("Sales VAT Advance Notification"."Starting Date",0,'<month,2>')

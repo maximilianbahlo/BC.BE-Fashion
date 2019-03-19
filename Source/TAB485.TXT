@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -17,34 +17,44 @@
   }
   FIELDS
   {
-    { 1   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+    { 1   ;   ;ID                  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=ID] }
-    { 2   ;   ;Chart Type          ;Option        ;CaptionML=[DEU=Diagrammart;
+    { 2   ;   ;Chart Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Diagrammart;
                                                               ENU=Chart Type];
                                                    OptionCaptionML=[DEU=Punkt,,Blase,Linie,,Schrittlinie,,,,,Säule,Gestapelte Säule,Gestapelte Säule (100),Fläche,,Gestapelte Fläche,Gestapelte Fläche (100),Kreis,Ring,,,Bereich,,,,Netz,,,,,,,,Trichter;
                                                                     ENU=Point,,Bubble,Line,,StepLine,,,,,Column,StackedColumn,StackedColumn100,Area,,StackedArea,StackedArea100,Pie,Doughnut,,,Range,,,,Radar,,,,,,,,Funnel];
                                                    OptionString=Point,,Bubble,Line,,StepLine,,,,,Column,StackedColumn,StackedColumn100,Area,,StackedArea,StackedArea100,Pie,Doughnut,,,Range,,,,Radar,,,,,,,,Funnel }
-    { 3   ;   ;Data Type           ;Option        ;CaptionML=[DEU=Datentyp;
+    { 3   ;   ;Data Type           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datentyp;
                                                               ENU=Data Type];
                                                    OptionCaptionML=[DEU=String,Integer,Decimal,DateTime;
                                                                     ENU=String,Integer,Decimal,DateTime];
                                                    OptionString=String,Integer,Decimal,DateTime }
-    { 4   ;   ;XML                 ;BLOB          ;CaptionML=[DEU=XML;
+    { 4   ;   ;XML                 ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=XML;
                                                               ENU=XML] }
-    { 5   ;   ;Drill-Down X Index  ;Integer       ;CaptionML=[DEU=X-Index für Drilldown;
+    { 5   ;   ;Drill-Down X Index  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=X-Index für Drilldown;
                                                               ENU=Drill-Down X Index] }
-    { 6   ;   ;Drill-Down Y Value  ;Decimal       ;CaptionML=[DEU=Y-Wert für Drilldown;
+    { 6   ;   ;Drill-Down Y Value  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Y-Wert für Drilldown;
                                                               ENU=Drill-Down Y Value] }
-    { 7   ;   ;Drill-Down Measure Index;Integer   ;CaptionML=[DEU=Maßindex für Drilldown;
+    { 7   ;   ;Drill-Down Measure Index;Integer   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Maßindex für Drilldown;
                                                               ENU=Drill-Down Measure Index] }
-    { 8   ;   ;Period Length       ;Option        ;CaptionML=[DEU=Periodenlänge;
+    { 8   ;   ;Period Length       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenlänge;
                                                               ENU=Period Length];
                                                    OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode,Keine;
                                                                     ENU=Day,Week,Month,Quarter,Year,Accounting Period,None];
                                                    OptionString=Day,Week,Month,Quarter,Year,Accounting Period,None }
-    { 9   ;   ;Period Filter Start Date;Date      ;CaptionML=[DEU=Periodenfilter - Startdatum;
+    { 9   ;   ;Period Filter Start Date;Date      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenfilter - Startdatum;
                                                               ENU=Period Filter Start Date] }
-    { 10  ;   ;Period Filter End Date;Date        ;CaptionML=[DEU=Periodenfilter - Enddatum;
+    { 10  ;   ;Period Filter End Date;Date        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenfilter - Enddatum;
                                                               ENU=Period Filter End Date] }
   }
   KEYS

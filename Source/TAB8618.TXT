@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -78,7 +78,7 @@
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
     { 8   ;   ;Instance No. Series ;Code20        ;TableRelation="No. Series";
-                                                   CaptionML=[DEU=Instance No. Series;
+                                                   CaptionML=[DEU=Instanznummernserie;
                                                               ENU=Instance No. Series] }
   }
   KEYS

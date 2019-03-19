@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,INS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -17,9 +17,6 @@
                BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
                  ReminderTerms.SetAccountVisibility(InterestAccountVisible,AddFeeAccountVisible,AddFeePerLineAccountVisible);
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseInfo.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
   }
@@ -57,10 +54,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Service Charge Acc.";
                 Importance=Additional }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Account";
-                Enabled=INSEnabled }
 
     { 16  ;2   ;Group     ;
                 Name=Discounts;
@@ -168,24 +161,6 @@
                 Importance=Additional;
                 Visible=AddFeePerLineAccountVisible }
 
-    { 18  ;2   ;Group     ;
-                Name=Usage;
-                GroupType=Group }
-
-    { 7   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Debitoren mit dieser Buchungsgruppe an.;
-                           ENU=Specifies number of customers with this posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Customers";
-                Importance=Additional }
-
-    { 6   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Debitorenposten mit dieser Buchungsgruppe an.;
-                           ENU=Specifies number of customer ledger entries with this posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Ledger Entries";
-                Importance=Additional }
-
   }
   CODE
   {
@@ -197,20 +172,8 @@
       InterestAccountVisible@1004 : Boolean;
       AddFeeAccountVisible@1005 : Boolean;
       AddFeePerLineAccountVisible@1006 : Boolean;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      INSEnabled@5157805 : Boolean INDATASET;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  18.12.17   Installment
-                      - Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

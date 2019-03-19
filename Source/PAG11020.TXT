@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -15,16 +15,19 @@
     OnAfterGetRecord=BEGIN
                        IsPFXUploaded := "PFX File".HASVALUE;
                        IsElsterCertUploaded := "Elster Certificate".HASVALUE;
+                       IsClientCertUploaded := "Client Certificate".HASVALUE;
                      END;
 
     OnNewRecord=BEGIN
                   IsPFXUploaded := FALSE;
                   IsElsterCertUploaded := FALSE;
+                  IsClientCertUploaded := FALSE
                 END;
 
     OnInsertRecord=BEGIN
                      IsPFXUploaded := FALSE;
                      IsElsterCertUploaded := FALSE;
+                     IsClientCertUploaded := FALSE
                    END;
 
     ActionList=ACTIONS
@@ -35,6 +38,8 @@
                       Name=Upload Elster Certificate;
                       CaptionML=[DEU=Elster-Zertifikat hochladen;
                                  ENU=Upload Elster Certificate];
+                      ToolTipML=[DEU=Upload the Elster certificate.;
+                                 ENU=Upload the Elster certificate.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Certificate;
@@ -44,7 +49,7 @@
                                  IF FileManagement.BLOBImportWithFilter(TempBlob,ImportFileTxt,'',CerFileFilterExtensionTxt,CerFileFilterTxt) = '' THEN
                                    EXIT;
 
-                                 SaveElsterCertificate(TempBlob);
+                                 WriteBlobToField(TempBlob,FIELDNO("Elster Certificate"));
                                  MESSAGE(ElsterCertUploadedMsg);
                                END;
                                 }
@@ -52,6 +57,8 @@
                       Name=Upload PFX File;
                       CaptionML=[DEU=PFX-Datei hochladen;
                                  ENU=Upload PFX File];
+                      ToolTipML=[DEU=Upload the PFX File.;
+                                 ENU=Upload the PFX File.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=EncryptionKeys;
@@ -61,20 +68,63 @@
                                  IF FileManagement.BLOBImportWithFilter(TempBlob,ImportFileTxt,'',PfxFileFilterExtensionTxt,PfxFileFilterTxt) = '' THEN
                                    EXIT;
 
-                                 SavePfxFile(TempBlob);
-
+                                 WriteBlobToField(TempBlob,FIELDNO("PFX File"));
                                  MESSAGE(PFXFileUploadedMsg);
                                END;
                                 }
       { 1140003 ;1   ;Action    ;
                       Name=Set Pfx File Password;
-                      CaptionML=[DEU=Kennwort für PFX-Datei festlegen;
-                                 ENU=Set Pfx File Password];
+                      CaptionML=[DEU=Set PFX File Password;
+                                 ENU=Set PFX File Password];
+                      ToolTipML=[DEU=Define a password for accessing the PFX file.;
+                                 ENU=Define a password for accessing the PFX file.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 11022;
                       RunPageOnRec=Yes;
                       Promoted=Yes;
-                      Image=ServiceCode }
+                      Image=ServiceCode;
+                      OnAction=VAR
+                                 SetElsterPassword@1140000 : Page 11022;
+                               BEGIN
+                                 IF SetElsterPassword.RUNMODAL = ACTION::OK THEN
+                                   SavePassword(SetElsterPassword.GetPassword,FIELDNO("PFX File Password"));
+                               END;
+                                }
+      { 1140009 ;1   ;Action    ;
+                      Name=Upload Client Certificate File;
+                      CaptionML=[DEU=Upload Client Certificate File(p12);
+                                 ENU=Upload Client Certificate File(p12)];
+                      ToolTipML=[DEU=Upload the client certificate file.;
+                                 ENU=Upload the client certificate file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=EncryptionKeys;
+                      OnAction=VAR
+                                 TempBlob@1140002 : Record 99008535;
+                               BEGIN
+                                 IF FileManagement.BLOBImportWithFilter(TempBlob,ImportFileTxt,'',P12FileFilterExtensionTxt,P12FileFilterTxt) = '' THEN
+                                   EXIT;
+
+                                 WriteBlobToField(TempBlob,FIELDNO("Client Certificate"));
+                                 MESSAGE(PFXFileUploadedMsg);
+                               END;
+                                }
+      { 1140007 ;1   ;Action    ;
+                      Name=Set Client PFX File Password;
+                      CaptionML=[DEU=Set PFX File Password;
+                                 ENU=Set PFX File Password];
+                      ToolTipML=[DEU=Define a password for accessing the PFX file.;
+                                 ENU=Define a password for accessing the PFX file.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      Image=ServiceCode;
+                      OnAction=VAR
+                                 SetElsterPassword@1140000 : Page 11022;
+                               BEGIN
+                                 IF SetElsterPassword.RUNMODAL = ACTION::OK THEN
+                                   SavePassword(SetElsterPassword.GetPassword,FIELDNO("Client Certificate Password"));
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -109,6 +159,14 @@
                 SourceExpr=IsPFXUploaded;
                 Editable=FALSE }
 
+    { 1140010;2;Field     ;
+                CaptionML=[DEU=Client Certificate Uploaded;
+                           ENU=Client Certificate Uploaded];
+                ToolTipML=[DEU=Specifies that the certificate has been uploaded.;
+                           ENU=Specifies that the certificate has been uploaded.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=IsClientCertUploaded }
+
   }
   CODE
   {
@@ -117,12 +175,15 @@
       ImportFileTxt@1140003 : TextConst 'DEU=Wählen Sie eine zu importierende Datei aus.;ENU=Select a file to import.';
       PfxFileFilterExtensionTxt@1140001 : TextConst 'DEU=PFX-Dateien (*.pfx)|*.pfx;ENU=PFX Files (*.pfx)|*.pfx';
       PfxFileFilterTxt@1140002 : TextConst '@@@={Locked};DEU=.pfx;ENU=.pfx';
+      P12FileFilterExtensionTxt@1140011 : TextConst 'DEU=P12 Files (*.p12)|*.p12;ENU=P12 Files (*.p12)|*.p12';
+      P12FileFilterTxt@1140010 : TextConst '@@@={Locked};DEU=.p12;ENU=.p12';
       CerFileFilterExtensionTxt@1140004 : TextConst 'DEU=CER-Dateien (*.cer)|*.cer|CRT-Dateien (*.crt)|*.crt;ENU=CER Files (*.cer)|*.cer|CRT Files (*.crt)|*.crt';
       CerFileFilterTxt@1140005 : TextConst '@@@={Locked};DEU=.cer,.crt;ENU=.cer,.crt';
       IsPFXUploaded@1140006 : Boolean;
       IsElsterCertUploaded@1140007 : Boolean;
       ElsterCertUploadedMsg@1140008 : TextConst 'DEU=Das Elster-Zertifikat wurde hochgeladen.;ENU=The Elster Certificate was successfully uploaded.';
       PFXFileUploadedMsg@1140009 : TextConst 'DEU=Die PFX-Datei wurde hochgeladen.;ENU=The PFX File was successfully uploaded.';
+      IsClientCertUploaded@1140013 : Boolean;
 
     BEGIN
     END.

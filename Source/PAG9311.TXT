@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -646,41 +646,41 @@
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies if the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.;
+                ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies if the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr=Status }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies when the purchase invoice is due for payment.;
+                ToolTipML=[DEU=Legt das Datum fest, an dem die Einkaufsrechnung zur Zahlung fällig ist.;
                            ENU=Specifies when the purchase invoice is due for payment.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Due Date";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.;
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
                            ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Payment Discount %";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Shipment Method Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies if all the items on the order have been shipped or, in the case of inbound items, completely received.;
+                ToolTipML=[DEU=Gibt an, ob alle Artikel des Auftrages ausgeliefert wurden bzw. bei eingehenden Artikeln komplett geliefert wurden.;
                            ENU=Specifies if all the items on the order have been shipped or, in the case of inbound items, completely received.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Completely Received";
@@ -715,14 +715,14 @@
                 Visible=JobQueueActive }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the sum of amounts in the Line Amount field on the purchase return order lines.;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Einkaufsreklamationszeilen an.;
                            ENU=Specifies the sum of amounts in the Line Amount field on the purchase return order lines.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr=Amount;
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the total of the amounts, including VAT, on all the lines in the document.;
+                ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
                            ENU=Specifies the total of the amounts, including VAT, on all the lines in the document.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Amount Including VAT";

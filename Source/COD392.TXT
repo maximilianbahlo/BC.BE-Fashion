@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,22 +32,6 @@
       HeaderExists@1010 : Boolean;
       IncludeEntriesOnHold@1102601000 : Boolean;
       Text0001@1102601002 : TextConst 'DEU=Offene Posten auf Abwarten;ENU=Open Entries On Hold';
-      "+++OPplus+++"@5157814 : Integer;
-      VendorTemp@5157805 : TEMPORARY Record 5157999;
-      VendLedgEntry@5157802 : Record 25;
-      OPPLicenseInfo@5157815 : Codeunit 5158000;
-      ExtReminderTools@5157820 : Codeunit 5157820;
-      CVSettling@5157806 : Boolean;
-      BackLog@5157807 : Boolean;
-      VendLedgEntryOnHoldTEMP@5157808 : TEMPORARY Record 25;
-      CustCheck@5157812 : Record 18;
-      PayMethCheck@5157811 : Record 289;
-      CustEntryBankCon@5157813 : Record 5157900;
-      CurrCode@5157810 : Code[10];
-      CustEntryNo@5157809 : Integer;
-      IsSinglePaymentReminder@5157804 : Boolean;
-      InclAssociation@5157816 : Boolean;
-      LeadingCust@5157817 : Record 18;
 
     [Internal]
     PROCEDURE Code@7() RetVal : Boolean;
@@ -64,11 +48,6 @@
           ReminderLine.DELETEALL;
         END;
 
-      // gbedv EXT -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsExtended THEN
-        IF ExtReminderTools.CollectAccount(InclAssociation,CVSettling,LeadingCust,Cust,VendorTemp) THEN
-          EXIT(TRUE);
-      // gbedv EXT -------------------------------------------------- END
       Cust.TESTFIELD("Reminder Terms Code");
       IF ReminderHeader."Reminder Terms Code" <> '' THEN
         ReminderTerms.GET(ReminderHeader."Reminder Terms Code")
@@ -78,63 +57,19 @@
         MakeReminder(ReminderHeader."Currency Code")
       ELSE BEGIN
         Currency.DELETEALL;
-        // gbedv EXT -------------------------------------------------- BEGIN
-        CustLedgEntry.SETRANGE("Association No.");
-        // gbedv EXT -------------------------------------------------- END
         CustLedgEntry2.COPYFILTERS(CustLedgEntry);
-        // gbedv EXT -------------------------------------------------- BEGIN
-        IF LeadingCust."No." <> '' THEN BEGIN
-          CustLedgEntry.SETCURRENTKEY("Association No.","Customer No.",Open,Positive);
-          CustLedgEntry.SETRANGE("Association No.",Cust."Association No.");
-          CustLedgEntry.SETRANGE("Customer No.");
-        END ELSE BEGIN
-        // gbedv EXT -------------------------------------------------- END
         CustLedgEntry.SETCURRENTKEY("Customer No.",Open,Positive);
         CustLedgEntry.SETRANGE("Customer No.",Cust."No.");
-        // gbedv EXT -------------------------------------------------- BEGIN
-        END;
-        // gbedv EXT -------------------------------------------------- END
         CustLedgEntry.SETRANGE(Open,TRUE);
-        // gbedv EXT ------------------------------------------------- BEGIN
-        IF NOT BackLog THEN
-        // gbedv EXT ------------------------------------------------- END
         CustLedgEntry.SETRANGE(Positive,TRUE);
-        // gbedv PMT -------------------------------------------------- BEGIN
-        IsSinglePaymentReminder := FALSE;
-        // gbedv PMT -------------------------------------------------- END
         IF CustLedgEntry.FINDSET THEN
           REPEAT
             IF CustLedgEntry."On Hold" = '' THEN BEGIN
-              // gbedv PMT -------------------------------------------------- BEGIN
-              CustCheck.GET(CustLedgEntry."Customer No.");
-              IF CustCheck."Payment Method Code" <> '' THEN BEGIN
-                PayMethCheck.GET(CustCheck."Payment Method Code");
-                IF PayMethCheck."Single Payment" THEN BEGIN
-                  IsSinglePaymentReminder := TRUE;
-                  Currency.Code := FORMAT(CustLedgEntry."Entry No.");
-                  IF CustLedgEntry."Currency Code" <> '' THEN
-                    Currency."Unrealized Gains Acc." := CustLedgEntry."Currency Code"
-                  ELSE
-                    Currency."Unrealized Gains Acc." := 'EMPTY';
-                  IF Currency.INSERT THEN;
-                END ELSE BEGIN
-                  Currency.Code := CustLedgEntry."Currency Code";
-                  IF Currency.INSERT THEN;
-                END;
-              END ELSE BEGIN
-              // gbedv PMT -------------------------------------------------- END
               Currency.Code := CustLedgEntry."Currency Code";
               IF Currency.INSERT THEN;
-              // gbedv PMT -------------------------------------------------- BEGIN
-              END;
-              // gbedv PMT -------------------------------------------------- END
             END;
           UNTIL CustLedgEntry.NEXT = 0;
         CustLedgEntry.COPYFILTERS(CustLedgEntry2);
-        // gbedv EXT -------------------------------------------------- BEGIN
-        IF CVSettling THEN
-          ExtReminderTools.CollectCurrency(VendorTemp,BackLog,VendLedgEntry,Currency);
-        // gbedv EXT -------------------------------------------------- END
         RetVal := TRUE;
         IF Currency.FINDSET THEN
           REPEAT
@@ -178,10 +113,6 @@
       ReminderDueDate@1003 : Date;
       OpenEntriesNotDueTranslated@1012 : Text[100];
       OpenEntriesOnHoldTranslated@1013 : Text[100];
-      "+++OPplus+++"@5157803 : Integer;
-      ReminderLineCheck@5157802 : Record 296;
-      EntryNo@5157804 : Integer;
-      AccountNo@5157806 : Code[20];
     BEGIN
       WITH Cust DO BEGIN
         FilterCustLedgEntryReminderLevel(CustLedgEntry,ReminderLevel,CurrencyCode);
@@ -227,31 +158,13 @@
                   CustLedgEntryOnHoldTEMP.INSERT;
                 END;
             UNTIL CustLedgEntry.NEXT = 0;
-          // gbedv EXT -------------------------------------------------- BEGIN
-          IF CVSettling THEN
-            ExtReminderTools.MarkVLEntries(VendLedgEntry,VendorTemp,ReminderLevel,ReminderTerms,
-              CurrencyCode,LineLevel,ReminderDueDate,ReminderHeaderReq,IncludeEntriesOnHold,
-              VendLedgEntryOnHoldTEMP,CustAmount,MakeDoc,OverdueEntriesOnly,MaxReminderLevel,MaxLineLevel);
-          // gbedv EXT -------------------------------------------------- END
         UNTIL ReminderLevel.NEXT(-1) = 0;
 
         ReminderLevel.SETRANGE("Reminder Terms Code",ReminderTerms.Code);
         ReminderLevel.SETRANGE("No.",1,MaxLineLevel);
         IF NOT ReminderLevel.FINDLAST THEN
           ReminderLevel.INIT;
-        // gbedv PMT -------------------------------------------------- BEGIN
-        CurrCode := '';
-        IF Currency."Unrealized Gains Acc." = '' THEN
-          CurrCode := CurrencyCode
-        ELSE
-          IF Currency."Unrealized Gains Acc." <> 'EMPTY' THEN
-            CurrCode := Currency."Unrealized Gains Acc.";
-        // gbedv PMT -------------------------------------------------- END
-        // gbedv EXT -------------------------------------------------- BEGIN
-        IF (MakeDoc AND (CustAmount > 0) AND (CustAmountLCY(CurrCode,CustAmount) >= ReminderTerms."Minimum Amount (LCY)")) OR
-           (MakeDoc AND BackLog)
-        // gbedv EXT -------------------------------------------------- END
-        THEN BEGIN
+        IF MakeDoc AND (CustAmount > 0) AND (CustAmountLCY(CurrencyCode,CustAmount) >= ReminderTerms."Minimum Amount (LCY)") THEN BEGIN
           IF Blocked = Blocked::All THEN
             EXIT(FALSE);
           ReminderLine.LOCKTABLE;
@@ -260,16 +173,6 @@
             ReminderHeader.SETCURRENTKEY("Customer No.","Currency Code");
             ReminderHeader.SETRANGE("Customer No.","No.");
             ReminderHeader.SETRANGE("Currency Code",CurrencyCode);
-            // gbedv PMT -------------------------------------------------- BEGIN
-            // ReminderHeader.SETRANGE("Currency Code",CurrCode);
-            IF (NOT ReminderHeader.FINDFIRST) AND (PayMethCheck."Single Payment") THEN BEGIN
-              EVALUATE(EntryNo,CurrencyCode);
-              ReminderLineCheck.RESET;
-              ReminderLineCheck.SETRANGE("Entry No.",EntryNo);
-              IF ReminderLineCheck.FINDFIRST THEN
-                EXIT(FALSE);
-            END ELSE
-            // gbedv PMT -------------------------------------------------- END
             IF ReminderHeader.FINDFIRST THEN
               EXIT(FALSE);
             ReminderHeader.INIT;
@@ -277,27 +180,7 @@
             ReminderHeader."Posting Date" := ReminderHeaderReq."Posting Date";
             ReminderHeader.INSERT(TRUE);
             ReminderHeader.VALIDATE("Customer No.","No.");
-            // gbedv PMT -------------------------------------------------- BEGIN
-            IF Currency."Unrealized Gains Acc." = '' THEN
-              ReminderHeader.VALIDATE("Currency Code",CurrencyCode)
-            ELSE BEGIN
-              IF Currency."Unrealized Gains Acc." ='EMPTY' THEN
-                Currency."Unrealized Gains Acc." := '';
-              ReminderHeader.VALIDATE("Currency Code",Currency."Unrealized Gains Acc.");
-            END;
-            CustEntryBankCon.SETRANGE("Account Type",CustEntryBankCon."Account Type"::Customer);
-            CustEntryBankCon.SETRANGE("Entry No.",CustEntryNo);
-            IF CustEntryNo <> 0 THEN
-              IF CustEntryBankCon.FINDFIRST THEN BEGIN
-                ReminderHeader.Name := CustEntryBankCon.Name;
-                ReminderHeader."Name 2" := CustEntryBankCon."Name 2";
-                ReminderHeader.Address := CustEntryBankCon.Address;
-                ReminderHeader."Address 2" := CustEntryBankCon."Address 2";
-                ReminderHeader."Post Code" := CustEntryBankCon."Post Code";
-                ReminderHeader.City := CustEntryBankCon.City;
-                ReminderHeader.County := CustEntryBankCon."Country/Region Code";
-              END;
-            // gbedv PMT -------------------------------------------------- END
+            ReminderHeader.VALIDATE("Currency Code",CurrencyCode);
             ReminderHeader."Document Date" := ReminderHeaderReq."Document Date";
             ReminderHeader."Use Header Level" := ReminderHeaderReq."Use Header Level";
           END;
@@ -306,23 +189,13 @@
           NextLineNo := 0;
           ReminderLevel.MARKEDONLY(TRUE);
           CustLedgEntry.MARKEDONLY(TRUE);
-          // gbedv EXT -------------------------------------------------- BEGIN
-          IF CVSettling THEN
-            VendLedgEntry.MARKEDONLY(TRUE);
-          IF NOT ReminderLevel.FINDLAST THEN
-             ReminderLevel.INIT;
-          // gbedv EXT -------------------------------------------------- END
+          ReminderLevel.FINDLAST;
 
           REPEAT
             StartLineInserted := FALSE;
             FilterCustLedgEntries(ReminderLevel);
             AmountsNotDueLineInserted := FALSE;
             IF CustLedgEntry.FINDSET THEN BEGIN
-              // gbedv EXT -------------------------------------------------- BEGIN
-              AccountNo := '';
-              IF LeadingCust."No." <> '' THEN
-                AccountNo := CustLedgEntry."Customer No.";
-              // gbedv EXT -------------------------------------------------- END
               REPEAT
                 SetReminderLine(LineLevel,ReminderDueDate);
                 IF ReminderDueDate < ReminderHeaderReq."Document Date" THEN BEGIN
@@ -334,23 +207,11 @@
                     ReminderLine."Line Type" := ReminderLine."Line Type"::"Reminder Line";
                     ReminderLine.INSERT;
                   END;
-                  // gbedv EXT -------------------------------------------------- BEGIN
-                  IF LeadingCust."No." <> '' THEN BEGIN
-                    IF AccountNo <> CustLedgEntry."Customer No." THEN
-                      ExtReminderTools.AddCustReminderLine(NextLineNo,ReminderHeader,AccountNo,LineLevel);
-                    AccountNo := CustLedgEntry."Customer No.";
-                  END;
-                  // gbedv EXT -------------------------------------------------- END
                   NextLineNo := NextLineNo + 10000;
                   ReminderLine.INIT;
                   ReminderLine."Reminder No." := ReminderHeader."No.";
                   ReminderLine."Line No." := NextLineNo;
                   ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
-                  // gbedv EXT -------------------------------------------------- BEGIN
-                  ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Customer Ledger Entry";
-                  IF LeadingCust."No." <> '' THEN
-                    ReminderLine."Account No." := CustLedgEntry."Customer No.";
-                  // gbedv EXT -------------------------------------------------- END
                   ReminderLine.VALIDATE("Entry No.",CustLedgEntry."Entry No.");
                   SetReminderLevel(ReminderHeader,ReminderLevel."No.");
                   ReminderLine.INSERT;
@@ -359,17 +220,7 @@
                   AddLineFeeForCustLedgEntry(CustLedgEntry,ReminderLevel,NextLineNo);
                 END;
               UNTIL CustLedgEntry.NEXT = 0;
-              // gbedv EXT -------------------------------------------------- BEGIN
-              IF LeadingCust."No." <> '' THEN
-                ExtReminderTools.AddCustReminderLine(NextLineNo,ReminderHeader,CustLedgEntry."Customer No.",LineLevel);
-              // gbedv EXT -------------------------------------------------- END
-            END;
-            // gbedv EXT -------------------------------------------------- BEGIN
-            IF CVSettling THEN
-              ExtReminderTools.VL_CreateRemLine(ReminderHeader,
-                VendorTemp,VendLedgEntry,ReminderLevel,LineLevel,NextLineNo,
-                ReminderDueDate,ReminderHeaderReq,LeadingCust,ReminderTerms);
-            // gbedv EXT -------------------------------------------------- END
+            END
           UNTIL ReminderLevel.NEXT(-1) = 0;
           ReminderHeader."Reminder Level" := MaxReminderLevel;
           ReminderHeader.VALIDATE("Reminder Level");
@@ -409,11 +260,6 @@
                   ReminderLine."Reminder No." := ReminderHeader."No.";
                   ReminderLine."Line No." := NextLineNo;
                   ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
-                  // gbedv EXT -------------------------------------------------- BEGIN
-                  ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Customer Ledger Entry";
-                  IF LeadingCust."No." <> '' THEN
-                    ReminderLine."Account No." := CustLedgEntry."Customer No.";
-                  // gbedv EXT -------------------------------------------------- END
                   ReminderLine.VALIDATE("Entry No.",CustLedgEntry."Entry No.");
                   ReminderLine."No. of Reminders" := 0;
                   ReminderLine."Line Type" := ReminderLine."Line Type"::"Not Due";
@@ -422,10 +268,6 @@
                 END;
               END;
             UNTIL CustLedgEntry.NEXT = 0;
-            // gbedv EXT -------------------------------------------------- BEGIN
-            IF CVSettling THEN
-              ExtReminderTools.VL_InsertRemLine(VendorTemp,VendLedgEntry,ReminderHeaderReq,NextLineNo,AmountsNotDueLineInserted,ReminderHeader);
-            // gbedv EXT -------------------------------------------------- END
 
           IF IncludeEntriesOnHold THEN
             IF CustLedgEntryOnHoldTEMP.FINDSET THEN BEGIN
@@ -451,37 +293,20 @@
                 ReminderLine."Reminder No." := ReminderHeader."No.";
                 ReminderLine."Line No." := NextLineNo;
                 ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
-                // gbedv EXT -------------------------------------------------- BEGIN
-                ReminderLine."Entry Type" := ReminderLine."Entry Type"::"Customer Ledger Entry";
-                IF LeadingCust."No." <> '' THEN
-                  ReminderLine."Account No." := CustLedgEntryOnHoldTEMP."Customer No.";
-                // gbedv EXT -------------------------------------------------- END
                 ReminderLine.VALIDATE("Entry No.",CustLedgEntryOnHoldTEMP."Entry No.");
                 ReminderLine."No. of Reminders" := 0;
                 ReminderLine."Line Type" := ReminderLine."Line Type"::"On Hold";
                 ReminderLine.INSERT;
               UNTIL CustLedgEntryOnHoldTEMP.NEXT = 0;
             END;
-            // gbedv EXT -------------------------------------------------- BEGIN
-            IF OPPLicenseInfo.IsExtended THEN
-              IF IncludeEntriesOnHold THEN
-                ExtReminderTools.VL_IncludeOnHold(NextLineNo,VendLedgEntryOnHoldTEMP,ReminderHeader);
-            // gbedv EXT -------------------------------------------------- END
           ReminderHeader.MODIFY;
         END;
       END;
 
-      // gbedv EXT -------------------------------------------------- BEGIN
-      IF NOT BackLog THEN
-      // gbedv EXT -------------------------------------------------- END
       RemoveLinesOfNegativeReminder(ReminderHeader);
 
       ReminderLevel.RESET;
       CustLedgEntry.RESET;
-      // gbedv EXT -------------------------------------------------- BEGIN
-      IF CVSettling THEN
-        VendLedgEntry.RESET;
-      // gbedv EXT -------------------------------------------------- END
       EXIT(TRUE);
     END;
 
@@ -526,36 +351,12 @@
     LOCAL PROCEDURE FilterCustLedgEntryReminderLevel@10(VAR CustLedgEntry@1000 : Record 21;VAR ReminderLevel@1001 : Record 293;CurrencyCode@1002 : Code[10]);
     BEGIN
       WITH Cust DO BEGIN
-        // gbedv EXT -------------------------------------------------- BEGIN
-        IF LeadingCust."No." <> '' THEN BEGIN
-          CustLedgEntry.SETCURRENTKEY("Association No.","Customer No.",Open,Positive,"Due Date","Currency Code");
-          CustLedgEntry.SETRANGE("Association No.","Association No.");
-          CustLedgEntry.SETRANGE(Open,TRUE);
-          CustLedgEntry.SETRANGE("Customer No.");
-        END ELSE BEGIN
-          CustLedgEntry.SETRANGE("Association No.");
-        // gbedv EXT -------------------------------------------------- END
         CustLedgEntry.SETCURRENTKEY("Customer No.",Open,Positive,"Due Date","Currency Code");
         CustLedgEntry.SETRANGE(Open,TRUE);
         CustLedgEntry.SETRANGE("Customer No.","No.");
-        // gbedv EXT -------------------------------------------------- BEGIN
-        END;
-        // gbedv EXT -------------------------------------------------- END
         CustLedgEntry.SETRANGE("Due Date");
         CustLedgEntry.SETRANGE("Last Issued Reminder Level");
-        // gbedv PMT -------------------------------------------------- BEGIN
-        IF Currency."Unrealized Gains Acc." = '' THEN
-          CustLedgEntry.SETRANGE("Currency Code",CurrencyCode)  /////org
-        ELSE
-          IF Currency."Unrealized Gains Acc." ='EMPTY' THEN
-            CustLedgEntry.SETRANGE("Currency Code",'')
-          ELSE
-            CustLedgEntry.SETRANGE("Currency Code",Currency."Unrealized Gains Acc.");
-        IF Currency."Unrealized Gains Acc." <> '' THEN BEGIN
-          EVALUATE(CustEntryNo,Currency.Code);
-          CustLedgEntry.SETRANGE(CustLedgEntry."Entry No.",CustEntryNo);
-        END;
-        // gbedv PMT -------------------------------------------------- END
+        CustLedgEntry.SETRANGE("Currency Code",CurrencyCode);
         ReminderLevel.SETRANGE("Reminder Terms Code",ReminderTerms.Code);
       END;
     END;
@@ -567,15 +368,9 @@
         ReminderEntry.SETRANGE("Customer Entry No.",CustLedgEntry."Entry No.");
         ReminderEntry.SETRANGE(Type,ReminderEntry.Type::Reminder);
         ReminderEntry.SETRANGE("Reminder Level",CustLedgEntry."Last Issued Reminder Level");
-        // gbedv EXT -------------------------------------------------- BEGIN
-        ReminderEntry.SETRANGE("Entry Type",ReminderEntry."Entry Type"::Customer);
-        // gbedv EXT -------------------------------------------------- END
         IF ReminderEntry.FINDLAST THEN BEGIN
           ReminderDueDate2 := ReminderEntry."Due Date";
           LineLevel2 := ReminderEntry."Reminder Level" + 1;
-        // gbedv EXT -------------------------------------------------- BEGIN
-        ReminderEntry.SETRANGE("Entry Type");
-        // gbedv EXT -------------------------------------------------- END
           EXIT;
         END
       END;
@@ -681,37 +476,7 @@
       END;
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetOPPValues@5157803(CVSettling2@5157804 : Boolean;Backlog2@5157803 : Boolean;InclAssociation2@5157802 : Boolean);
-    BEGIN
-      // gbedv EXT -------------------------------------------------- BEGIN
-      CVSettling := CVSettling2;
-      BackLog := Backlog2;
-      InclAssociation := InclAssociation2;
-      IF NOT OPPLicenseInfo.IsExtended THEN BEGIN
-        CVSettling := FALSE;
-        BackLog := FALSE;
-        InclAssociation := FALSE;
-      END;
-      // gbedv EXT -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  01.11.08   Extended Application (Extension)
-                      - Allow Reminder for vendor entries
-      PMT  19.09.09   OPplus Payment
-                      - Create Reminder for Single Payment
-      -----------------------------------------------------
-    }
     END.
   }
 }

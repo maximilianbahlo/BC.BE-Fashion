@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,11 +14,14 @@
   FIELDS
   {
     { 1   ;   ;Id                  ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 2   ;   ;WF Definition Id    ;Code20        ;CaptionML=[DEU=Workflow-Definitions-ID;
+    { 2   ;   ;WF Definition Id    ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Workflow-Definitions-ID;
                                                               ENU=WF Definition Id] }
-    { 3   ;   ;Client Id           ;GUID          ;CaptionML=[DEU=Client-ID;
+    { 3   ;   ;Client Id           ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Client-ID;
                                                               ENU=Client Id] }
   }
   KEYS

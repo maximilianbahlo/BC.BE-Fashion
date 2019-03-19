@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.11.15;
+    Date=08.06.01;
     Time=12:00:00;
-    Version List=NAVW13.00,FN8.02;
+    Version List=NAVW13.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,6 @@
           IF ResJnlPostBatch.RUN(ResJnlLine) THEN BEGIN
             MARK(FALSE);
             IF ResReg.GET(ResJnlLine."Line No.") THEN BEGIN
-              COMMIT; //BEDAV TK 16.10.2016 Ticket 559
               ResReg.SETRECFILTER;
               REPORT.RUN(ResJnlTemplate."Posting Report ID",FALSE,FALSE,ResReg);
             END;
@@ -73,9 +72,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-    }
     END.
   }
 }

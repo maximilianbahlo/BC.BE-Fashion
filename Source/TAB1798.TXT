@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                                                    CaptionML=[DEU=Migr.-Codeunit der Bereitstellungstabelle;
                                                               ENU=Staging Table Migr. Codeunit] }
     { 4   ;   ;Staging Table RecId To Process;RecordID;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zu verarb. Datens.-ID der Bereitstellungstabelle;
                                                               ENU=Staging Table RecId To Process] }
   }

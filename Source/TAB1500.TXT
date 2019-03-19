@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -35,15 +35,19 @@
   FIELDS
   {
     { 1   ;   ;Category Code       ;Code20        ;TableRelation="Workflow Category".Code;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kategoriencode;
                                                               ENU=Category Code] }
     { 2   ;   ;Workflow Code       ;Code20        ;TableRelation=Workflow.Code;
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Workflowcode;
                                                               ENU=Workflow Code] }
-    { 3   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+    { 3   ;   ;Indentation         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation] }
-    { 4   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
     { 6   ;   ;Template            ;Boolean       ;FieldClass=FlowField;

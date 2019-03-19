@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -846,8 +846,8 @@
       TotalExclVATText@1008 : Text[50];
       TotalInclVATText@1007 : Text[50];
       Text002@1010 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text003@1011 : TextConst 'DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
-      Text004@1012 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text003@1011 : TextConst 'DEU=Gesamtbetrag %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
+      Text004@1012 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
       DimText@1027 : Text[120];
       ErrorText@1015 : ARRAY [99] OF Text[250];
       DocumentType@1024 : 'Invoice,Credit Memo,Statistic';

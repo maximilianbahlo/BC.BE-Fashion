@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
       OpenAdvancedQst@1011 : TextConst 'DEU=Die erweiterte Einrichtungsumgebung erfordert das Festlegen der Konfiguration der Datenbanktabellen. Wir empfehlen, dass Sie nur auf die erweiterte Einrichtung zugreifen, wenn Sie mit RapidStart Services vertraut sind.\\Möchten Sie fortfahren?;ENU=The advanced setup experience requires you to specify how database tables are configured. We recommend that you only access the advanced setup if you are familiar with RapidStart Services.\\Do you want to continue?';
       ExcelFileNameTok@1012 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=DatenImport_Dynamics365%1.xlsx;ENU=DataImport_Dynamics365%1.xlsx';
       SettingsMissingQst@1014 : TextConst 'DEU=Sie haben keine Importeinstellungen angegeben. Um zusätzliche Arbeit und mögliche Fehler zu vermeiden, sollten Sie jetzt Importeinstellungen angeben, statt die Daten zu einem späteren Zeitpunkt aktualisieren zu müssen.\\Möchten Sie diese Einstellungen angeben?;ENU=Wait a minute. You have not specified import settings. To avoid extra work and potential errors, we recommend that you specify import settings now, rather than update the data later.\\Do you want to specify the settings?';
+      ValidateErrorsBeforeApplyQst@1023 : TextConst 'DEU=Einige Felder werden nicht angewendet, da in den importierten Daten Fehler gefunden wurden.\\Möchten Sie fortfahren?;ENU=Some of the fields will not be applied because errors were found in the imported data.\\Do you want to continue?';
 
     [Internal]
     PROCEDURE ImportExcelData@2() : Boolean;
@@ -536,11 +537,34 @@
     VAR
       ConfigPackage@1006 : Record 8623;
       ConfigPackageTable@1005 : Record 8613;
+      TempConfigPackageTable@1008 : TEMPORARY Record 8613;
       ConfigPackageManagement@1002 : Codeunit 8611;
       Window@1004 : Dialog;
     BEGIN
       IF Sender."No." <> GetCodeunitNumber THEN
         EXIT;
+
+      ConfigPackage.GET(PackageCodeTxt);
+      ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
+
+      // Validate the package
+      ConfigPackageManagement.SetHideDialog(TRUE);
+      ConfigPackageManagement.CleanPackageErrors(PackageCodeTxt,'');
+      DataMigrationEntity.SETRANGE(Selected,TRUE);
+      IF DataMigrationEntity.FINDSET THEN
+        REPEAT
+          ConfigPackageTable.SETRANGE("Table ID",DataMigrationEntity."Table ID");
+          ConfigPackageManagement.ValidatePackageRelations(ConfigPackageTable,TempConfigPackageTable,TRUE);
+        UNTIL DataMigrationEntity.NEXT = 0;
+      DataMigrationEntity.SETRANGE(Selected);
+      ConfigPackageTable.SETRANGE("Table ID");
+      ConfigPackageManagement.SetHideDialog(FALSE);
+      ConfigPackage.CALCFIELDS("No. of Errors");
+      ConfigPackageManagement.CleanPackageErrors(PackageCodeTxt,'');
+
+      IF ConfigPackage."No. of Errors" <> 0 THEN
+        IF NOT CONFIRM(ValidateErrorsBeforeApplyQst) THEN
+          EXIT;
 
       IF DataMigrationEntity.FINDSET THEN
         REPEAT
@@ -550,8 +574,6 @@
           END;
         UNTIL DataMigrationEntity.NEXT = 0;
 
-      ConfigPackage.GET(PackageCodeTxt);
-      ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
       Window.OPEN(ApplyingMsg);
       RemoveDemoData(ConfigPackageTable);// Remove the demo data before importing Accounts(if any)
       ConfigPackageManagement.ApplyPackage(ConfigPackage,ConfigPackageTable,TRUE);

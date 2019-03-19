@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -77,6 +77,11 @@
     { 91  ;   ;Ship-to Post Code   ;Code20        ;CaptionML=[DEU=Lief. an PLZ-Code;
                                                               ENU=Ship-to Post Code];
                                                    Editable=No }
+    { 92  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County] }
+    { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
     { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
                                                               ENU=Document Date] }
     { 100 ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;

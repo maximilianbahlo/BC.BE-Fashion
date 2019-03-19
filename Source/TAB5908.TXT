@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -116,13 +116,8 @@
     { 35  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor.No.;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 36  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 36  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 38  ;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW111.00.00.20348,NAVDE11.00.00.20348;
   }
   PROPERTIES
   {
@@ -365,7 +365,7 @@
       ReportTypeChangeErr@1140002 : TextConst 'DEU=Sie können dieses Feld nicht ändern, wenn der Bericht MwSt.-Erklärungspositionen aufweist.;ENU=You cannot change this field when the report has existing VAT Report lines.';
 
     [External]
-    PROCEDURE GetNoSeriesCode@1() : Code[10];
+    PROCEDURE GetNoSeriesCode@1() : Code[20];
     BEGIN
       VATReportSetup.GET;
       VATReportSetup.TESTFIELD("No. Series");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -582,6 +582,7 @@
                                                                     "Completed By" := '';
                                                               END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Abgeschlossen von;
                                                               ENU=Completed By] }
     { 47  ;   ;Ending Date         ;Date          ;OnValidate=BEGIN

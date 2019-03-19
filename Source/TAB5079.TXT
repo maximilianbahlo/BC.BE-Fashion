@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -147,7 +147,8 @@
                                                    MinValue=0 }
     { 71  ;   ;Exchange Service URL;Text250       ;CaptionML=[DEU=URL Exchange-Dienst;
                                                               ENU=Exchange Service URL] }
-    { 72  ;   ;Exchange Account User Name;Text250 ;CaptionML=[DEU=Benutzername Exchange-Konto;
+    { 72  ;   ;Exchange Account User Name;Text250 ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzername Exchange-Konto;
                                                               ENU=Exchange Account User Name] }
     { 73  ;   ;Exchange Account Password Key;GUID ;CaptionML=[DEU=Kennwortschlüssel Exchange-Konto;
                                                               ENU=Exchange Account Password Key] }

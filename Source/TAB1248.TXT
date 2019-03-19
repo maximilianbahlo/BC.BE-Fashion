@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,41 +13,54 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+    { 2   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
                                                    OptionCaptionML=[DEU=Debitor,Kreditor,Sachkonto,Bankkonto;
                                                                     ENU=Customer,Vendor,G/L Account,Bank Account];
                                                    OptionString=Customer,Vendor,G/L Account,Bank Account }
-    { 3   ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonr.;
+    { 3   ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
-    { 4   ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+    { 4   ;   ;Bal. Account Type   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
                                                    OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
                                                                     ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
                                                    OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset }
-    { 5   ;   ;Bal. Account No.    ;Code20        ;CaptionML=[DEU=Gegenkontonr.;
+    { 5   ;   ;Bal. Account No.    ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gegenkontonr.;
                                                               ENU=Bal. Account No.] }
-    { 8   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+    { 8   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 9   ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+    { 9   ;   ;Due Date            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
-    { 10  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 10  ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 11  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 11  ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 12  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+    { 12  ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
-    { 20  ;   ;Remaining Amount    ;Decimal       ;CaptionML=[DEU=Restbetrag;
+    { 20  ;   ;Remaining Amount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restbetrag;
                                                               ENU=Remaining Amount] }
     { 21  ;   ;Remaining Amt. Incl. Discount;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verbleibender Betrag inkl. Rabatt;
                                                               ENU=Remaining Amt. Incl. Discount] }
-    { 22  ;   ;Pmt. Discount Due Date;Date        ;CaptionML=[DEU=Skontofälligkeitsdatum;
+    { 22  ;   ;Pmt. Discount Due Date;Date        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontofälligkeitsdatum;
                                                               ENU=Pmt. Discount Due Date] }
   }
   KEYS

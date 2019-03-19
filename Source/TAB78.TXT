@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.03,SAL;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 2   ;   ;Report ID           ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Report));
@@ -44,9 +45,6 @@
                                                    CaptionML=[DEU=Berichtsbezeichnung;
                                                               ENU=Report Caption];
                                                    Editable=No }
-    { 5232727;;Printer Path        ;Text250       ;CaptionML=[DEU=Drucker Pfad;
-                                                              ENU=Printer Path];
-                                                   Description=FN SAL }
   }
   KEYS
   {
@@ -59,9 +57,6 @@
   {
 
     BEGIN
-    {
-      BEDAV FN SAL - Feld "Printer Path" für direkte Ansteuerung ZPL-Druck
-    }
     END.
   }
 }

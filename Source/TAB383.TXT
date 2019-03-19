@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -15,34 +15,44 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;CV Ledger Entry No. ;Integer       ;CaptionML=[DEU=Deb.-/Kred.-Postennr.;
+    { 2   ;   ;CV Ledger Entry No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Deb.-/Kred.-Postennr.;
                                                               ENU=CV Ledger Entry No.] }
-    { 3   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+    { 3   ;   ;Entry Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];
                                                    OptionCaptionML=[DEU=,Urspr. Posten,Ausgleich,Unrealisierter Verlust,Unrealisierter Gewinn,Realisierter Verlust,Realisierter Gewinn,Skonto,Skonto (ohne MwSt.),Skonto (MwSt.-Regulierung),Ausgl. Rundung,Restbetrag Korrektur,Zahlungstoleranz,Skontotoleranz,Zahlungstoleranz (ohne MwSt.),Zahlungstoleranz (MwSt.-Regulierung),Skontotoleranz (ohne MwSt.),Skontotoleranz (MwSt.-Regulierung);
                                                                     ENU=,Initial Entry,Application,Unrealized Loss,Unrealized Gain,Realized Loss,Realized Gain,Payment Discount,Payment Discount (VAT Excl.),Payment Discount (VAT Adjustment),Appln. Rounding,Correction of Remaining Amount,Payment Tolerance,Payment Discount Tolerance,Payment Tolerance (VAT Excl.),Payment Tolerance (VAT Adjustment),Payment Discount Tolerance (VAT Excl.),Payment Discount Tolerance (VAT Adjustment)];
                                                    OptionString=,Initial Entry,Application,Unrealized Loss,Unrealized Gain,Realized Loss,Realized Gain,Payment Discount,Payment Discount (VAT Excl.),Payment Discount (VAT Adjustment),Appln. Rounding,Correction of Remaining Amount,Payment Tolerance,Payment Discount Tolerance,Payment Tolerance (VAT Excl.),Payment Tolerance (VAT Adjustment),Payment Discount Tolerance (VAT Excl.),Payment Discount Tolerance (VAT Adjustment) }
-    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 4   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+    { 5   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 7   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 8   ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+    { 8   ;   ;Amount (LCY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (MW);
                                                               ENU=Amount (LCY)];
                                                    AutoFormatType=1 }
-    { 9   ;   ;CV No.              ;Code20        ;CaptionML=[DEU=Deb.-/Kred.-Nr.;
+    { 9   ;   ;CV No.              ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Deb.-/Kred.-Nr.;
                                                               ENU=CV No.] }
     { 10  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
     { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
@@ -53,112 +63,127 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 12  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Herkunftscode;
                                                               ENU=Source Code] }
-    { 13  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
+    { 13  ;   ;Transaction No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Transaktionsnr.;
                                                               ENU=Transaction No.] }
     { 14  ;   ;Journal Batch Name  ;Code10        ;TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Buch.-Blattname;
                                                               ENU=Journal Batch Name] }
     { 15  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ursachencode;
                                                               ENU=Reason Code] }
-    { 16  ;   ;Debit Amount        ;Decimal       ;CaptionML=[DEU=Sollbetrag;
+    { 16  ;   ;Debit Amount        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sollbetrag;
                                                               ENU=Debit Amount];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 17  ;   ;Credit Amount       ;Decimal       ;CaptionML=[DEU=Habenbetrag;
+    { 17  ;   ;Credit Amount       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Habenbetrag;
                                                               ENU=Credit Amount];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 18  ;   ;Debit Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Sollbetrag (MW);
+    { 18  ;   ;Debit Amount (LCY)  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sollbetrag (MW);
                                                               ENU=Debit Amount (LCY)];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1 }
-    { 19  ;   ;Credit Amount (LCY) ;Decimal       ;CaptionML=[DEU=Habenbetrag (MW);
+    { 19  ;   ;Credit Amount (LCY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Habenbetrag (MW);
                                                               ENU=Credit Amount (LCY)];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1 }
-    { 20  ;   ;Initial Entry Due Date;Date        ;CaptionML=[DEU=Urspr. Posten Fälligk.-Datum;
+    { 20  ;   ;Initial Entry Due Date;Date        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Posten Fälligk.-Datum;
                                                               ENU=Initial Entry Due Date] }
-    { 21  ;   ;Initial Entry Global Dim. 1;Code20 ;CaptionML=[DEU=Urspr. Posten Globale Dim. 1;
+    { 21  ;   ;Initial Entry Global Dim. 1;Code20 ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Posten Globale Dim. 1;
                                                               ENU=Initial Entry Global Dim. 1] }
-    { 22  ;   ;Initial Entry Global Dim. 2;Code20 ;CaptionML=[DEU=Urspr. Posten Globale Dim. 2;
+    { 22  ;   ;Initial Entry Global Dim. 2;Code20 ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Posten Globale Dim. 2;
                                                               ENU=Initial Entry Global Dim. 2] }
-    { 23  ;   ;Gen. Posting Type   ;Option        ;CaptionML=[DEU=Buchungsart;
+    { 23  ;   ;Gen. Posting Type   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsart;
                                                               ENU=Gen. Posting Type];
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
     { 24  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
     { 25  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 26  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuergebietscode;
                                                               ENU=Tax Area Code] }
-    { 27  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+    { 27  ;   ;Tax Liable          ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
     { 28  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 29  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
+    { 29  ;   ;Use Tax             ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
     { 30  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
     { 31  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 32  ;   ;Additional-Currency Amount;Decimal ;CaptionML=[DEU=Betrag (BW);
+    { 32  ;   ;Additional-Currency Amount;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (BW);
                                                               ENU=Additional-Currency Amount];
                                                    AutoFormatType=1 }
-    { 33  ;   ;VAT Amount (LCY)    ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag (MW);
+    { 33  ;   ;VAT Amount (LCY)    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Betrag (MW);
                                                               ENU=VAT Amount (LCY)];
                                                    AutoFormatType=1 }
     { 34  ;   ;Use Additional-Currency Amount;Boolean;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Betrag (BW) verwenden;
                                                               ENU=Use Additional-Currency Amount] }
-    { 35  ;   ;Initial Document Type;Option       ;CaptionML=[DEU=Urspr. Belegart;
+    { 35  ;   ;Initial Document Type;Option       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Belegart;
                                                               ENU=Initial Document Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 36  ;   ;Applied CV Ledger Entry No.;Integer;CaptionML=[DEU=Ausgegl. D/K Lfd. Nr.;
+    { 36  ;   ;Applied CV Ledger Entry No.;Integer;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgegl. D/K Lfd. Nr.;
                                                               ENU=Applied CV Ledger Entry No.] }
     { 39  ;   ;Remaining Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Restskonto möglich;
                                                               ENU=Remaining Pmt. Disc. Possible];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 40  ;   ;Max. Payment Tolerance;Decimal     ;CaptionML=[DEU=Max. Zahlungstoleranz;
+    { 40  ;   ;Max. Payment Tolerance;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Zahlungstoleranz;
                                                               ENU=Max. Payment Tolerance];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
     { 41  ;   ;Tax Jurisdiction Code;Code10       ;TableRelation="Tax Jurisdiction";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuerzuständigkeitscode;
                                                               ENU=Tax Jurisdiction Code];
-                                                   Editable=No }
-    { 5157802;;VAT Entry Global Dim. 1;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 1;
-                                                              ENU=VAT Entry Global Dim. 1];
-                                                   Description=DC }
-    { 5157803;;VAT Entry Global Dim. 2;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 2;
-                                                              ENU=VAT Entry Global Dim. 2];
-                                                   Description=DC }
-    { 5157804;;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
-                                                              ENU=VAT Entry No.];
-                                                   Description=DC }
-    { 5157805;;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
-                                                   CaptionML=[DEU=Dimensionssatz-ID;
-                                                              ENU=Dimension Set ID];
-                                                   Description=DC;
                                                    Editable=No }
   }
   KEYS
@@ -188,9 +213,6 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5157802 : Integer;
-      FinanceTools@5157803 : Codeunit 5158000;
 
     [External]
     PROCEDURE InsertDtldCVLedgEntry@53(VAR DtldCVLedgEntryBuf@1000 : Record 383;VAR CVLedgEntryBuf@1001 : Record 382;InsertZeroAmout@1004 : Boolean);
@@ -242,15 +264,6 @@
       DtldCVLedgEntryBuf.SETRANGE(
         "Tax Jurisdiction Code",NewDtldCVLedgEntryBuf."Tax Jurisdiction Code");
 
-      // gbedv DC -------------------------------------------------- BEGIN
-      IF FinanceTools.GetPostAtOnce THEN BEGIN
-        NewDtldCVLedgEntryBuf."Entry No." := NextDtldBufferEntryNo;
-        NextDtldBufferEntryNo := NextDtldBufferEntryNo + 1;
-        DtldCVLedgEntryBuf := NewDtldCVLedgEntryBuf;
-        DtldCVLedgEntryBuf.INSERT;
-        FinanceTools.SetPostAtOnce(FALSE);
-      END ELSE
-      // gbedv DC -------------------------------------------------- END
       IF DtldCVLedgEntryBuf.FINDFIRST THEN BEGIN
         DtldCVLedgEntryBuf.Amount := DtldCVLedgEntryBuf.Amount + NewDtldCVLedgEntryBuf.Amount;
         DtldCVLedgEntryBuf."Amount (LCY)" :=
@@ -370,15 +383,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      DC   15.10.13   Dimension Correction
-      -----------------------------------------------------
-    }
     END.
   }
 }

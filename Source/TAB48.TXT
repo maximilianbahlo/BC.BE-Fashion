@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW111.00.00.20783,NAVDE11.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,43 +13,59 @@
   }
   FIELDS
   {
-    { 1   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+    { 1   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
                                                    OptionCaptionML=[DEU=Lagerbestand (Interim),Lagerzugang (Interim),Lagerbestand,Aktiviert Lager,Lagerkorrektur,Direkte Kosten verrechnet,Gemeinkosten verrechnet,Einkaufsabweichung,LAGERVERBR,LAGERVERBR (Interim),Materialabweichung,Kapazitätsabweichung,Fremdarbeitskostenabweichung,Kap. Gemeinkostenabw.,Prod. Gemeinkostenabw.;
                                                                     ENU=Inventory (Interim),Invt. Accrual (Interim),Inventory,WIP Inventory,Inventory Adjmt.,Direct Cost Applied,Overhead Applied,Purchase Variance,COGS,COGS (Interim),Material Variance,Capacity Variance,Subcontracted Variance,Cap. Overhead Variance,Mfg. Overhead Variance];
                                                    OptionString=Inventory (Interim),Invt. Accrual (Interim),Inventory,WIP Inventory,Inventory Adjmt.,Direct Cost Applied,Overhead Applied,Purchase Variance,COGS,COGS (Interim),Material Variance,Capacity Variance,Subcontracted Variance,Cap. Overhead Variance,Mfg. Overhead Variance }
-    { 2   ;   ;Location Code       ;Code20        ;CaptionML=[DEU=Lagerortcode;
+    { 2   ;   ;Location Code       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 3   ;   ;Inventory Posting Group;Code20     ;CaptionML=[DEU=Lagerbuchungsgruppe;
+    { 3   ;   ;Inventory Posting Group;Code20     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerbuchungsgruppe;
                                                               ENU=Inventory Posting Group] }
-    { 4   ;   ;Dimension Entry No. ;Integer       ;CaptionML=[DEU=Dimension Lfd. Nr.;
+    { 4   ;   ;Dimension Entry No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimension Lfd. Nr.;
                                                               ENU=Dimension Entry No.] }
-    { 5   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 5   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount] }
-    { 6   ;   ;Amount (ACY)        ;Decimal       ;CaptionML=[DEU=Betrag (BW);
+    { 6   ;   ;Amount (ACY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (BW);
                                                               ENU=Amount (ACY)] }
-    { 7   ;   ;Interim Account     ;Boolean       ;CaptionML=[DEU=Interimskonto;
+    { 7   ;   ;Interim Account     ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Interimskonto;
                                                               ENU=Interim Account] }
-    { 8   ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonr.;
+    { 8   ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
-    { 9   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 9   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 10  ;   ;Gen. Bus. Posting Group;Code20     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
+    { 10  ;   ;Gen. Bus. Posting Group;Code20     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 11  ;   ;Gen. Prod. Posting Group;Code20    ;CaptionML=[DEU=Produktbuchungsgruppe;
+    { 11  ;   ;Gen. Prod. Posting Group;Code20    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 12  ;   ;Negative            ;Boolean       ;CaptionML=[DEU=Negativ;
+    { 12  ;   ;Negative            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Negativ;
                                                               ENU=Negative] }
-    { 13  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 13  ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 14  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+    { 14  ;   ;Bal. Account Type   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
                                                    OptionCaptionML=[DEU=Lagerbestand (Interim),Lagerzugang (Interim),Lagerbestand,Aktiviert Lager,Lagerkorrektur,Direkte Kosten verrechnet,Gemeinkosten verrechnet,Einkaufsabweichung,LAGERVERBR,LAGERVERBR (Interim),Materialabweichung,Kapazitätsabweichung,Fremdarbeitskostenabweichung,Kap. Gemeinkostenabw.,Prod. Gemeinkostenabw.;
                                                                     ENU=Inventory (Interim),Invt. Accrual (Interim),Inventory,WIP Inventory,Inventory Adjmt.,Direct Cost Applied,Overhead Applied,Purchase Variance,COGS,COGS (Interim),Material Variance,Capacity Variance,Subcontracted Variance,Cap. Overhead Variance,Mfg. Overhead Variance];
                                                    OptionString=Inventory (Interim),Invt. Accrual (Interim),Inventory,WIP Inventory,Inventory Adjmt.,Direct Cost Applied,Overhead Applied,Purchase Variance,COGS,COGS (Interim),Material Variance,Capacity Variance,Subcontracted Variance,Cap. Overhead Variance,Mfg. Overhead Variance }
-    { 15  ;   ;Job No.             ;Code20        ;CaptionML=[DEU=Projektnr.;
+    { 15  ;   ;Job No.             ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }

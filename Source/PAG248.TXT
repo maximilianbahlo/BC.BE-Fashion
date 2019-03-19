@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
                       CaptionML=[DEU=Allgemein;
                                  ENU=General] }
       { 6       ;2   ;Action    ;
-                      Name=Set to Default;
+                      Name=SettoDefault;
                       CaptionML=[DEU=Standard-Endpunkt festlegen;
                                  ENU=Set Default Endpoint];
                       ToolTipML=[DEU=Standard-URL im Feld "Dienstendpunkt" festlegen;
@@ -74,6 +74,7 @@
                                      ENU=VAT Information Exchange System is an electronic means of validating VAT identification numbers of economic operators registered in the European Union for cross-border transactions on goods and services.] }
 
     { 5   ;2   ;Field     ;
+                Name=ServiceEndpoint;
                 ToolTipML=[DEU=Gibt den Endpunkt des USt-ID-Überprüfungsdienstes an.;
                            ENU=Specifies the endpoint of the VAT registration number validation service.];
                 ApplicationArea=#Basic,#Suite;
@@ -81,6 +82,7 @@
                 Editable=NOT Enabled }
 
     { 3   ;2   ;Field     ;
+                Name=Enabled;
                 ToolTipML=[DEU=Gibt an, ob der Dienst aktiviert ist.;
                            ENU=Specifies if the service is enabled.];
                 ApplicationArea=#Basic,#Suite;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,30 +13,41 @@
   }
   FIELDS
   {
-    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+    { 1   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Net Change Debit    ;Text30        ;CaptionML=[DEU=Bewegung Soll;
+    { 3   ;   ;Net Change Debit    ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bewegung Soll;
                                                               ENU=Net Change Debit] }
-    { 4   ;   ;Net Change Credit   ;Text30        ;CaptionML=[DEU=Bewegung Haben;
+    { 4   ;   ;Net Change Credit   ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bewegung Haben;
                                                               ENU=Net Change Credit] }
-    { 5   ;   ;Balance at Date Debit;Text30       ;CaptionML=[DEU=Saldo bis Datum Soll;
+    { 5   ;   ;Balance at Date Debit;Text30       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo bis Datum Soll;
                                                               ENU=Balance at Date Debit] }
-    { 6   ;   ;Balance at Date Credit;Text30      ;CaptionML=[DEU=Saldo bis Datum Haben;
+    { 6   ;   ;Balance at Date Credit;Text30      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo bis Datum Haben;
                                                               ENU=Balance at Date Credit] }
-    { 7   ;   ;Date Filter         ;Date          ;CaptionML=[DEU=Datumsfilter;
+    { 7   ;   ;Date Filter         ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
-    { 8   ;   ;Total Debit         ;Text30        ;CaptionML=[DEU=Soll-Gesamtsumme;
+    { 8   ;   ;Total Debit         ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Soll-Gesamtsumme;
                                                               ENU=Total Debit] }
-    { 9   ;   ;Total Credit        ;Text30        ;CaptionML=[DEU=Haben-Gesamtsumme;
+    { 9   ;   ;Total Credit        ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Haben-Gesamtsumme;
                                                               ENU=Total Credit] }
-    { 10  ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+    { 10  ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
                                                    OptionCaptionML=[DEU=Konto,Überschrift,Summe,Von-Summe,Bis-Summe;
                                                                     ENU=Posting,Heading,Total,Begin-Total,End-Total];
                                                    OptionString=Posting,Heading,Total,Begin-Total,End-Total }
     { 11  ;   ;Account Id          ;GUID          ;TableRelation="G/L Account".Id;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Konto-ID;
                                                               ENU=Account Id] }
   }

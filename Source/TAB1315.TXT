@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,40 +14,51 @@
   FIELDS
   {
     { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 4   ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+    { 4   ;   ;Starting Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Startdatum;
                                                               ENU=Starting Date] }
-    { 5   ;   ;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
+    { 5   ;   ;Line Discount %     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenrabatt %;
                                                               ENU=Line Discount %];
                                                    MinValue=0;
                                                    MaxValue=100;
                                                    AutoFormatType=2 }
-    { 6   ;   ;Direct Unit Cost    ;Decimal       ;CaptionML=[DEU=EK-Preis;
+    { 6   ;   ;Direct Unit Cost    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EK-Preis;
                                                               ENU=Direct Unit Cost];
                                                    MinValue=0;
                                                    AutoFormatType=2;
                                                    AutoFormatExpr="Currency Code" }
-    { 14  ;   ;Minimum Quantity    ;Decimal       ;CaptionML=[DEU=Mindestmenge;
+    { 14  ;   ;Minimum Quantity    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mindestmenge;
                                                               ENU=Minimum Quantity];
                                                    MinValue=0 }
-    { 15  ;   ;Ending Date         ;Date          ;CaptionML=[DEU=Enddatum;
+    { 15  ;   ;Ending Date         ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Enddatum;
                                                               ENU=Ending Date] }
-    { 1300;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+    { 1300;   ;Line Type           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenart;
                                                               ENU=Line Type];
                                                    OptionCaptionML=[DEU=" ,Einkaufs-Zeilenrabatt,Einkaufspreis";
                                                                     ENU=" ,Purchase Line Discount,Purchase Price"];
                                                    OptionString=[ ,Purchase Line Discount,Purchase Price] }
-    { 1301;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnummer;
+    { 1301;   ;Item No.            ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelnummer;
                                                               ENU=Item No.];
                                                    Editable=No }
-    { 1303;   ;Vendor No.          ;Code20        ;CaptionML=[DEU=Kreditorennummer;
+    { 1303;   ;Vendor No.          ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kreditorennummer;
                                                               ENU=Vendor No.];
                                                    Editable=No }
     { 5400;   ;Unit of Measure Code;Code20        ;TableRelation="Item Unit of Measure";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure Code] }
     { 5700;   ;Variant Code        ;Code20        ;TableRelation="Item Variant";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
   }

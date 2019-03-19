@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -20,14 +20,17 @@
             XMLInStream@1140004 : InStream;
             inpfxStream@1140011 : InStream;
             certStream@1140010 : InStream;
+            ClientCertStream@1140013 : InStream;
             Window@1140005 : Dialog;
             RespText@1140008 : Text;
             pfxPassword@1140009 : Text;
+            p12Password@1140015 : Text;
           BEGIN
             IF NOT CONFIRM(Text1140000,TRUE,TABLECAPTION,"No.") THEN
               EXIT;
             IF "XML-File Creation Date" = 0D THEN
               ERROR(Text1140006,TABLECAPTION);
+            CALCFIELDS("Transmission successful");
             TESTFIELD("Transmission successful",FALSE);
             TESTFIELD("Contact for Tax Office");
 
@@ -70,7 +73,10 @@
             CertificateType := Certificate."Certificate Type";
             Certificate.TESTFIELD("PFX File");
             Certificate.TESTFIELD("Elster Certificate");
-            pfxPassword := Certificate.GetPassword;
+            Certificate.TESTFIELD("Client Certificate");
+
+            pfxPassword := Certificate.GetPassword(Certificate.FIELDNO("PFX File Password"));
+            p12Password := Certificate.GetPassword(Certificate.FIELDNO("Client Certificate Password"));
 
             TransferDoc := TransferDoc.XmlDocument;
             XMLDOMManagement.LoadXMLDocumentFromText(
@@ -119,13 +125,13 @@
 
             ElsterTransferHandlerNavision.SetHttpServer(GetServerURL);
 
-            Certificate.CALCFIELDS("PFX File");
             Certificate."PFX File".CREATEINSTREAM(inpfxStream,TEXTENCODING::Windows);
-
-            Certificate.CALCFIELDS("Elster Certificate");
             Certificate."Elster Certificate".CREATEINSTREAM(certStream,TEXTENCODING::Windows);
+            Certificate."Client Certificate".CREATEINSTREAM(ClientCertStream,TEXTENCODING::Windows);
 
-            RespText := ElsterTransferHandlerNavision.SendXmlDocumentString(TransferDoc.OuterXml,certStream,inpfxStream,pfxPassword);
+            RespText :=
+              ElsterTransferHandlerNavision.SendXmlDocumentString(
+                TransferDoc.OuterXml,certStream,inpfxStream,pfxPassword,ClientCertStream,p12Password);
 
             XMLDOMManagement.LoadXMLDocumentFromText(RespText,XMLRespDoc);
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -29,7 +29,8 @@
                                                               ENU=General Journal Template Name] }
     { 4   ;   ;General Journal Batch Name;Code10  ;CaptionML=[DEU=Fibu Buch.-Blattname;
                                                               ENU=General Journal Batch Name] }
-    { 5   ;   ;Notification User ID;Code50        ;CaptionML=[DEU=Benachrichtigungsbenutzer-ID;
+    { 5   ;   ;Notification User ID;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benachrichtigungsbenutzer-ID;
                                                               ENU=Notification User ID] }
     { 6   ;   ;Notification User License Type;Option;
                                                    FieldClass=FlowField;
@@ -81,21 +82,24 @@
                                                    CaptionML=[DEU=Feldbezeichnung;
                                                               ENU=Field Caption];
                                                    Editable=No }
-    { 22  ;   ;Approver User ID    ;Code50        ;CaptionML=[DEU=Benutzer-ID des Genehmigers;
+    { 22  ;   ;Approver User ID    ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID des Genehmigers;
                                                               ENU=Approver User ID] }
     { 23  ;   ;Response Type       ;Option        ;CaptionML=[DEU=Antworttyp;
                                                               ENU=Response Type];
                                                    OptionCaptionML=[DEU=Nicht erwartet,Benutzer-ID;
                                                                     ENU=Not Expected,User ID];
                                                    OptionString=Not Expected,User ID }
-    { 24  ;   ;Response User ID    ;Code50        ;CaptionML=[DEU=Antwort-Benutzer-ID;
+    { 24  ;   ;Response User ID    ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Antwort-Benutzer-ID;
                                                               ENU=Response User ID] }
     { 100 ;   ;Response Option Group;Code20       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Workflow Response"."Response Option Group" WHERE (Function Name=FIELD(Response Function Name)));
                                                    CaptionML=[DEU=Reaktionsoptionsgruppe;
                                                               ENU=Response Option Group];
                                                    Editable=No }
-    { 200 ;   ;Original Record ID  ;RecordID      ;CaptionML=[DEU=Ursprüngliche Datensatz-ID;
+    { 200 ;   ;Original Record ID  ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprüngliche Datensatz-ID;
                                                               ENU=Original Record ID] }
   }
   KEYS

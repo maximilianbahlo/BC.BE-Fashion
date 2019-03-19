@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -41,6 +41,20 @@
                            ENU=Specifies that you must include shipments of dispatched items in Intrastat reports.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Shipments" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Specifies the Intrastat contact type.;
+                           ENU=Specifies the Intrastat contact type.];
+                OptionCaptionML=[DEU=" ,Contact,Vendor";
+                                 ENU=" ,Contact,Vendor"];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Intrastat Contact Type" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Specifies the Intrastat contact.;
+                           ENU=Specifies the Intrastat contact.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Intrastat Contact No." }
 
     { 7   ;1   ;Group     ;
                 Name=Default Transactions;

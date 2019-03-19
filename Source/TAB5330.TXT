@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
     Permissions=TableData 1261=rimd;
-    CaptionML=[DEU=CRM-Verbindungseinrichtung;
-               ENU=CRM Connection Setup];
+    CaptionML=[DEU=Microsoft Dynamics 365-Verbindungseinrichtung;
+               ENU=Microsoft Dynamics 365 Connection Setup];
   }
   FIELDS
   {
@@ -36,9 +36,11 @@
                                                                 UpdateConnectionString;
                                                               END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzername;
                                                               ENU=User Name] }
-    { 4   ;   ;User Password Key   ;GUID          ;CaptionML=[DEU=Benutzerkennwortschlüssel;
+    { 4   ;   ;User Password Key   ;GUID          ;DataClassification=EndUserPseudonymousIdentifiers;
+                                                   CaptionML=[DEU=Benutzerkennwortschlüssel;
                                                               ENU=User Password Key] }
     { 5   ;   ;Last Update Invoice Entry No.;Integer;
                                                    CaptionML=[DEU=Letzte Aktualisierung Rechnungspostennummer;
@@ -118,6 +120,7 @@
                                                                 UpdateODataUsernameAccesskey(User);
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Dynamics NAV OData-Benutzername;
                                                               ENU=Dynamics NAV OData Username] }
     { 72  ;   ;Dynamics NAV OData Accesskey;Text250;
@@ -173,7 +176,8 @@
                                                    OptionString=Office365,AD,IFD,OAuth }
     { 136 ;   ;Connection String   ;Text250       ;CaptionML=[DEU=Verbindungszeichenfolge;
                                                               ENU=Connection String] }
-    { 137 ;   ;Domain              ;Text250       ;CaptionML=[DEU=Domäne;
+    { 137 ;   ;Domain              ;Text250       ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Domäne;
                                                               ENU=Domain];
                                                    Editable=No }
     { 138 ;   ;Server Connection String;BLOB      ;CaptionML=[DEU=Server-Verbindungszeichenfolge;
@@ -202,7 +206,7 @@
       MissingPasswordTok@1005 : TextConst '@@@={Locked};DEU={PASSWORD};ENU={PASSWORD}';
       ProcessDialogMapTitleMsg@1011 : TextConst '@@@=@1 Progress dialog map no.;DEU=Synchronisieren von @1;ENU=Synchronizing @1';
       UserCRMSetupTxt@1015 : TextConst 'DEU=CRM-Benutzereinrichtung;ENU=User CRM Setup';
-      CannotConnectCRMErr@1014 : TextConst '@@@="%1 - email of the user, %2 = CRM product name";DEU=Das System kann keine Verbindung mit %2 herstellen, und die Verbindung wurde deaktiviert. Überprüfen Sie die Anmeldeinformationen des Benutzerkontos %1, und aktivieren Sie die Verbindung im Fenster "CRM-Verbindungseinrichtung" erneut.;ENU=The system is unable to connect to %2, and the connection has been disabled. Verify the credentials of the user account %1, and then enable the connection again in the CRM Connection Setup window.';
+      CannotConnectCRMErr@1014 : TextConst '@@@=%1 - email of the user;DEU=Das System kann keine Verbindung mit Microsoft Dynamics 365 herstellen. Überprüfen Sie die Anmeldeinformationen der Verbindung für den Benutzernamen %1.;ENU=The system is unable to connect to Microsoft Dynamics 365. Verify credentials of the connection for the user name %1.';
       LCYMustMatchBaseCurrencyErr@1016 : TextConst '@@@=%1,%2 - ISO currency codes;DEU=Mandantenwährungscode %1 entspricht nicht dem ISO-Währungscode %2 der CRM-Basiswährung.;ENU=LCY Code %1 does not match ISO Currency Code %2 of the CRM base currency.';
       UserNameMustIncludeDomainErr@1020 : TextConst 'DEU=Der Benutzername muss die Domäne enthalten, wenn der Authentifizierungstyp auf "Active Directory" gesetzt ist.;ENU=The user name must include the domain when the authentication type is set to Active Directory.';
       UserNameMustBeEmailErr@1021 : TextConst 'DEU=Der Benutzername muss eine gültige E-Mail-Adresse sein, wenn der Authentifizierungstyp auf "Office 365" gesetzt ist.;ENU=The user name must be a valid email address when the authentication type is set to Office 365.';
@@ -345,7 +349,7 @@
         VALIDATE("Is Enabled",FALSE);
         VALIDATE("Is User Mapping Required",FALSE);
         MODIFY;
-        ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotConnectCRMErr,"User Name",CRMProductName.SHORT));
+        ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotConnectCRMErr,"User Name"));
       END ELSE
         ConnectionName := RegisterAuthUserConnection;
     END;

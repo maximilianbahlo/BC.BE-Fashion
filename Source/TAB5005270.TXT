@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -162,7 +162,8 @@
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
                                                    Editable=No }
-    { 32  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
+    { 32  ;   ;User ID             ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 37  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;

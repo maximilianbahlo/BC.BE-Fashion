@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,19 +14,24 @@
   FIELDS
   {
     { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=ID;
                                                               ENU=ID];
                                                    Editable=No }
     { 2   ;   ;Title               ;Text250       ;TableRelation="Assisted Setup".Name;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Titel;
                                                               ENU=Title] }
     { 3   ;   ;Video Url           ;Text250       ;TableRelation="Assisted Setup"."Video Url";
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Video-URL;
                                                               ENU=Video Url] }
-    { 4   ;   ;Assisted Setup ID   ;Integer       ;CaptionML=[DEU=ID für unterstütztes Setup;
+    { 4   ;   ;Assisted Setup ID   ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID für unterstütztes Setup;
                                                               ENU=Assisted Setup ID] }
-    { 5   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+    { 5   ;   ;Indentation         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation] }
   }
   KEYS

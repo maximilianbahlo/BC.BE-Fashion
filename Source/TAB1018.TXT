@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,43 +13,55 @@
   }
   FIELDS
   {
-    { 1   ;   ;Posting Group       ;Code20        ;CaptionML=[DEU=Buchungsgruppe;
+    { 1   ;   ;Posting Group       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
-    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 2   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Ausgeglichene Kosten,Ausgeglichene Verkäufe,Deaktivierte Kosten,Deaktivierte Verkäufe,Aufgelaufene Kosten,Aufgelaufene Verkäufe;
                                                                     ENU=Applied Costs,Applied Sales,Recognized Costs,Recognized Sales,Accrued Costs,Accrued Sales];
                                                    OptionString=Applied Costs,Applied Sales,Recognized Costs,Recognized Sales,Accrued Costs,Accrued Sales }
-    { 3   ;   ;WIP Entry Amount    ;Decimal       ;CaptionML=[DEU=WIP-Postenbetrag;
+    { 3   ;   ;WIP Entry Amount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=WIP-Postenbetrag;
                                                               ENU=WIP Entry Amount] }
     { 4   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sachkontonr.;
                                                               ENU=G/L Account No.] }
     { 5   ;   ;Bal. G/L Account No.;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sachgegenkontonr.;
                                                               ENU=Bal. G/L Account No.] }
-    { 6   ;   ;WIP Method          ;Code20        ;CaptionML=[DEU=WIP-Methode;
+    { 6   ;   ;WIP Method          ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=WIP-Methode;
                                                               ENU=WIP Method];
                                                    Editable=No }
     { 7   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.];
                                                    NotBlank=Yes;
                                                    Editable=No }
-    { 8   ;   ;Job Complete        ;Boolean       ;CaptionML=[DEU=Auftrag abgeschlossen;
+    { 8   ;   ;Job Complete        ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auftrag abgeschlossen;
                                                               ENU=Job Complete] }
     { 9   ;   ;Job WIP Total Entry No.;Integer    ;TableRelation="Job WIP Total";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=WIP-Projektgesamtpostennr.;
                                                               ENU=Job WIP Total Entry No.] }
     { 22  ;   ;Reverse             ;Boolean       ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Stornieren;
                                                               ENU=Reverse] }
-    { 23  ;   ;WIP Posting Method Used;Option     ;CaptionML=[DEU=Verwendete WIP-Buchungsmethode;
+    { 23  ;   ;WIP Posting Method Used;Option     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendete WIP-Buchungsmethode;
                                                               ENU=WIP Posting Method Used];
                                                    OptionCaptionML=[DEU=Pro Projekt,Pro Projektposten;
                                                                     ENU=Per Job,Per Job Ledger Entry];
                                                    OptionString=Per Job,Per Job Ledger Entry }
-    { 71  ;   ;Dim Combination ID  ;Integer       ;CaptionML=[DEU=Dimensionskombinations-ID;
+    { 71  ;   ;Dim Combination ID  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionskombinations-ID;
                                                               ENU=Dim Combination ID] }
   }
   KEYS

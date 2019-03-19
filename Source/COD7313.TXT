@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -131,18 +131,8 @@
                         (BinContentQtyBase < BinContent."Min. Qty." * BinContent."Qty. per Unit of Measure")) AND
                        (NOT PutAwayTemplLine."Find Empty Bin" OR (BinContentQtyBase <= 0))
                     THEN BEGIN
-                      IF (BinContent."Max. Qty." <> 0) AND
-                         (BinContent."Max. Qty." * BinContent."Qty. per Unit of Measure" >= BinContentQtyBase)
-                      THEN BEGIN
-                        QtyToPutAwayBase := BinContent."Max. Qty." * BinContent."Qty. per Unit of Measure" - BinContentQtyBase;
-                        IF QtyToPutAwayBase > RemQtyToPutAwayBase THEN
-                          QtyToPutAwayBase := RemQtyToPutAwayBase;
-                      END;
-                      IF (BinContent."Max. Qty." <> 0) AND
-                         (BinContent."Max. Qty." * BinContent."Qty. per Unit of Measure" >= BinContentQtyBase)
-                      THEN BEGIN
-                        QtyToPutAwayBase :=
-                          BinContent."Max. Qty." * BinContent."Qty. per Unit of Measure" - BinContentQtyBase;
+                      IF BinContent."Max. Qty." <> 0 THEN BEGIN
+                        QtyToPutAwayBase := Max(BinContent."Max. Qty." * BinContent."Qty. per Unit of Measure" - BinContentQtyBase,0);
                         IF QtyToPutAwayBase > RemQtyToPutAwayBase THEN
                           QtyToPutAwayBase := RemQtyToPutAwayBase;
                       END;
@@ -833,6 +823,13 @@
           UNTIL NEXT = 0;
         EXIT(TRUE);
       END;
+    END;
+
+    LOCAL PROCEDURE Max@26(Value1@1000 : Decimal;Value2@1001 : Decimal) : Decimal;
+    BEGIN
+      IF Value1 >= Value2 THEN
+        EXIT(Value1);
+      EXIT(Value2);
     END;
 
     [Integration]

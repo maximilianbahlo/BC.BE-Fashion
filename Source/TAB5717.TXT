@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN8.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -87,15 +87,6 @@
 
                                                    CaptionML=[DEU=Barcode ungültig;
                                                               ENU=Discontinue Bar Code] }
-    { 5079200;;Size Run tmp.       ;Code10        ;CaptionML=[DEU=Größengangcode tmp.;
-                                                              ENU=Size Run tmp.];
-                                                   Description=FN }
-    { 5079201;;Size tmp.           ;Code10        ;CaptionML=[DEU=Größe tmp.;
-                                                              ENU=Size tmp.];
-                                                   Description=FN }
-    { 5079202;;Colour tmp.         ;Code35        ;CaptionML=[DEU=Farbcode tmp.;
-                                                              ENU=Colour tmp.];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
   }
   KEYS
   {
@@ -210,11 +201,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

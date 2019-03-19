@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -329,14 +329,17 @@
               NewItemJnlLine."Entry Type",NewItemJnlLine."Journal Template Name",NewItemJnlLine."Journal Batch Name",0,
               NewItemJnlLine."Line No.",NewItemJnlLine."Qty. per Unit of Measure",OldReservEntry,TransferQty);
 
-          IF ReservEngineMgt.NEXTRecord(OldReservEntry) = 0 THEN
-            IF ItemTrackingFilterIsSet THEN BEGIN
-              OldReservEntry.ClearTrackingFilter;
-              ItemTrackingFilterIsSet := FALSE;
-              EndLoop := NOT ReservEngineMgt.InitRecordSet(OldReservEntry);
-            END ELSE
-              EndLoop := TRUE;
-        UNTIL EndLoop OR (TransferQty = 0);
+          EndLoop := TransferQty = 0;
+          IF NOT EndLoop THEN
+            IF ReservEngineMgt.NEXTRecord(OldReservEntry) = 0 THEN
+              IF ItemTrackingFilterIsSet THEN BEGIN
+                OldReservEntry.SETRANGE("Serial No.");
+                OldReservEntry.SETRANGE("Lot No.");
+                ItemTrackingFilterIsSet := FALSE;
+                EndLoop := NOT ReservEngineMgt.InitRecordSet(OldReservEntry);
+              END ELSE
+                EndLoop := TRUE;
+        UNTIL EndLoop;
 
       // Handle remaining transfer quantity
       IF TransferQty <> 0 THEN BEGIN

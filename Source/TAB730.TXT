@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -18,7 +18,8 @@
   }
   FIELDS
   {
-    { 1   ;   ;Related RecordID    ;RecordID      ;CaptionML=[DEU=Verknüpfte RecordID;
+    { 1   ;   ;Related RecordID    ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verknüpfte RecordID;
                                                               ENU=Related RecordID] }
     { 2   ;   ;Address Type        ;Option        ;CaptionML=[DEU=Adressart;
                                                               ENU=Address Type];

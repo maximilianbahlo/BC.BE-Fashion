@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Job Calculate WIP];
     ProcessingOnly=Yes;
     OnPreReport=VAR
-                  NewNoSeriesCode@1000 : Code[10];
+                  NewNoSeriesCode@1000 : Code[20];
                 BEGIN
                   JobsSetup.GET;
 
@@ -77,7 +77,7 @@
     PROPERTIES
     {
       OnOpenPage=VAR
-                   NewNoSeriesCode@1000 : Code[10];
+                   NewNoSeriesCode@1000 : Code[20];
                  BEGIN
                    IF PostingDate = 0D THEN
                      PostingDate := WORKDATE;

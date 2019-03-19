@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,55 +14,71 @@
   FIELDS
   {
     { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mitarbeiternr.;
                                                               ENU=Employee No.] }
     { 2   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
     { 3   ;   ;Employee Ledg. Entry No.;Integer   ;TableRelation="Employee Ledger Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mitarbeiterpostennummer;
                                                               ENU=Employee Ledg. Entry No.] }
-    { 4   ;   ;Dimension Entry No. ;Integer       ;CaptionML=[DEU=Dimension Postennr.;
+    { 4   ;   ;Dimension Entry No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimension Postennr.;
                                                               ENU=Dimension Entry No.] }
     { 5   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 1;
                                                               ENU=Global Dimension 1 Code];
                                                    CaptionClass='1,1,1' }
     { 6   ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 7   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnummer;
+    { 7   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnummer;
                                                               ENU=Document No.] }
-    { 8   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 8   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
     { 9   ;   ;Employee Ledg. Entry Doc. Type;Option;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mitarbeiterposten-Belegart;
                                                               ENU=Employee Ledg. Entry Doc. Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 10  ;   ;Employee Ledg. Entry Doc. No.;Code20;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mitarbeiterposten-Belegnummer;
                                                               ENU=Employee Ledg. Entry Doc. No.] }
     { 170 ;   ;Creditor No.        ;Code20        ;TableRelation="Employee Ledger Entry"."Creditor No." WHERE (Entry No.=FIELD(Employee Ledg. Entry No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Gläubiger-Identifikationsnummer;
                                                               ENU=Creditor No.];
                                                    Numeric=Yes }
     { 171 ;   ;Payment Reference   ;Code50        ;TableRelation="Employee Ledger Entry"."Payment Reference" WHERE (Entry No.=FIELD(Employee Ledg. Entry No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsreferenz;
                                                               ENU=Payment Reference];
                                                    Numeric=Yes }
     { 172 ;   ;Payment Method Code ;Code10        ;TableRelation="Employee Ledger Entry"."Payment Method Code" WHERE (Employee No.=FIELD(Employee No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsformcode;
                                                               ENU=Payment Method Code] }
-    { 173 ;   ;Applies-to Ext. Doc. No.;Code35    ;CaptionML=[DEU=Ausgleich mit ext. Belegnr.;
+    { 173 ;   ;Applies-to Ext. Doc. No.;Code35    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich mit ext. Belegnr.;
                                                               ENU=Applies-to Ext. Doc. No.] }
-    { 290 ;   ;Exported to Payment File;Boolean   ;CaptionML=[DEU=In Zahlungsdatei exportiert;
+    { 290 ;   ;Exported to Payment File;Boolean   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=In Zahlungsdatei exportiert;
                                                               ENU=Exported to Payment File];
                                                    Editable=No }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }

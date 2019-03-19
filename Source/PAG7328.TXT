@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,22 +13,6 @@
     SourceTable=Table7301;
     DelayedInsert=Yes;
     PageType=List;
-    ActionList=ACTIONS
-    {
-      { 5079201 ;    ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 5079200 ;1   ;Action    ;
-                      CaptionML=[DEU=Neuen Lagermitarbeiter anlegen (Lagerorte kopieren);
-                                 ENU=New Warehouse Employee (copy locations)];
-                      Promoted=Yes;
-                      Image=New;
-                      PromotedCategory=New;
-                      OnAction=BEGIN
-                                 //BEDAV LT 30.10.14
-                                 CreateWhseEmployee_FN(Rec);
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -83,9 +67,6 @@
   {
 
     BEGIN
-    {
-      BEDAV LT 30.10.14 Fkt. Neuen Lagermitarbeiter anlegen (Lagerorte kopieren)
-    }
     END.
   }
 }

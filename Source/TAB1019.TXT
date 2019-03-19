@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,35 +13,47 @@
   }
   FIELDS
   {
-    { 1   ;   ;Job No.             ;Code20        ;CaptionML=[DEU=Projektnr.;
+    { 1   ;   ;Job No.             ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
-    { 2   ;   ;Job Task No.        ;Code20        ;CaptionML=[DEU=Projektaufgabennr.;
+    { 2   ;   ;Job Task No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.] }
-    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 3   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto;
                                                                     ENU=Resource,Item,G/L Account];
                                                    OptionString=Resource,Item,G/L Account }
-    { 4   ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerortcode;
+    { 4   ;   ;Location Code       ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 5   ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+    { 5   ;   ;Variant Code        ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
-    { 6   ;   ;Unit of Measure code;Code10        ;CaptionML=[DEU=Einheitencode;
+    { 6   ;   ;Unit of Measure code;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure code] }
-    { 7   ;   ;Entry type          ;Option        ;CaptionML=[DEU=Postenart;
+    { 7   ;   ;Entry type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
                                                               ENU=Entry type];
                                                    OptionCaptionML=[DEU=Budget,Verbrauch;
                                                                     ENU=Budget,Usage];
                                                    OptionString=Budget,Usage }
-    { 8   ;   ;Work Type Code      ;Code10        ;CaptionML=[DEU=Arbeitstypencode;
+    { 8   ;   ;Work Type Code      ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Arbeitstypencode;
                                                               ENU=Work Type Code] }
-    { 9   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+    { 9   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 10  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+    { 10  ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
                                                               ENU=Quantity] }
-    { 11  ;   ;Total Cost          ;Decimal       ;CaptionML=[DEU=Einstandsbetrag;
+    { 11  ;   ;Total Cost          ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstandsbetrag;
                                                               ENU=Total Cost] }
-    { 12  ;   ;Line Amount         ;Decimal       ;CaptionML=[DEU=Zeilenbetrag;
+    { 12  ;   ;Line Amount         ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenbetrag;
                                                               ENU=Line Amount] }
   }
   KEYS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID];
                                                    Editable=No }
@@ -55,7 +56,8 @@
                                                    Editable=No }
     { 7   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment] }
-    { 8   ;   ;Record ID to Approve;RecordID      ;CaptionML=[DEU=ID des zu genehmigenden Datensatzes;
+    { 8   ;   ;Record ID to Approve;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID des zu genehmigenden Datensatzes;
                                                               ENU=Record ID to Approve] }
     { 9   ;   ;Workflow Step Instance ID;GUID     ;CaptionML=[DEU=ID der Workflowschritt-Instanz;
                                                               ENU=Workflow Step Instance ID] }

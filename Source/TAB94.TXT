@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -23,18 +23,6 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;Used in Items       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Item WHERE (Inventory Posting Group=FIELD(Code)));
-                                                   CaptionML=[DEU=In Artikeln verwendet;
-                                                              ENU=Used in Items];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
-    { 4   ;   ;Used in Value Entries;Integer      ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Value Entry" WHERE (Inventory Posting Group=FIELD(Code)));
-                                                   CaptionML=[DEU=In Wertposten verwendet;
-                                                              ENU=Used in Value Entries];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -50,9 +38,16 @@
       YouCannotDeleteErr@1001 : TextConst '@@@="%1 = Code";DEU=Sie können %1 nicht löschen.;ENU=You cannot delete %1.';
 
     LOCAL PROCEDURE CheckGroupUsage@1();
+    VAR
+      Item@1000 : Record 27;
+      ValueEntry@1001 : Record 5802;
     BEGIN
-      CALCFIELDS("Used in Items","Used in Value Entries");
-      IF ("Used in Items" > 0) OR ("Used in Value Entries" > 0) THEN
+      Item.SETRANGE("Inventory Posting Group",Code);
+      IF NOT Item.ISEMPTY THEN
+        ERROR(YouCannotDeleteErr,Code);
+
+      ValueEntry.SETRANGE("Inventory Posting Group",Code);
+      IF NOT ValueEntry.ISEMPTY THEN
         ERROR(YouCannotDeleteErr,Code);
     END;
 

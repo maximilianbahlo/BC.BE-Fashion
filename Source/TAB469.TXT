@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -80,7 +80,8 @@
                                                               ENU=Notification Url] }
     { 5   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
-    { 6   ;   ;User Id             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
+    { 6   ;   ;User Id             ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User Id] }
     { 7   ;   ;Client Id           ;GUID          ;CaptionML=[DEU=Client-ID;
                                                               ENU=Client Id] }

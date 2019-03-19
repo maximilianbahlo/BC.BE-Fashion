@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,21 +14,27 @@
   FIELDS
   {
     { 1   ;   ;Cost Type No.       ;Code20        ;TableRelation="Cost Type";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kostenartnr.;
                                                               ENU=Cost Type No.] }
     { 2   ;   ;Budget Name         ;Code10        ;TableRelation="Cost Budget Name";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Budgetname;
                                                               ENU=Budget Name] }
-    { 3   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+    { 3   ;   ;Date                ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum;
                                                               ENU=Date];
                                                    ClosingDates=Yes }
     { 4   ;   ;Cost Center Code    ;Code20        ;TableRelation="Cost Center";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kostenstellencode;
                                                               ENU=Cost Center Code] }
     { 5   ;   ;Cost Object Code    ;Code20        ;TableRelation="Cost Object";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kostenträgercode;
                                                               ENU=Cost Object Code] }
-    { 6   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 6   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount] }
   }
   KEYS

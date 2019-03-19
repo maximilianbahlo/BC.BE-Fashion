@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -1817,7 +1817,7 @@
       Text002@1002 : TextConst 'DEU=Rechnung;ENU=Invoice';
       Text003@1003 : TextConst 'DEU=Bestellung buchen: %1;ENU=Order Posting: %1';
       Text004@1004 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text005@1005 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text005@1005 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
       Text006@1006 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
       Text007@1007 : TextConst 'DEU=%1 muss %2 sein für %3 %4.;ENU=%1 must be %2 for %3 %4.';
       Text008@1008 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
@@ -1839,7 +1839,7 @@
       Text028@1024 : TextConst 'DEU=Liefern und fakturieren;ENU=Ship and Invoice';
       Text029@1025 : TextConst 'DEU=Lieferung;ENU=Ship';
       Text030@1026 : TextConst 'DEU=Reklamation buchen: %1;ENU=Return Order Posting: %1';
-      Text031@1027 : TextConst 'DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
+      Text031@1027 : TextConst 'DEU=Gesamtbetrag %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
       Text032@1028 : TextConst 'DEU=Geben Sie "Ja" in %1 und/oder in %2 und/oder in %3 ein.;ENU=Enter "Yes" in %1 and/or %2 and/or %3.';
       Text033@1029 : TextConst 'DEU=Die Zeile %1 aus Lieferung %2, welche Sie fakturieren möchten, wurde bereits fakturiert.;ENU=Line %1 of the receipt %2, which you are attempting to invoice, has already been invoiced.';
       Text034@1030 : TextConst 'DEU=Die Zeile %1 aus Rücklieferung %2, die Sie fakturieren möchten, wurde bereits fakturiert.;ENU=Line %1 of the return shipment %2, which you are attempting to invoice, has already been invoiced.';

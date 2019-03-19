@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -83,16 +83,6 @@
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Image=CalculateLines;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -301,15 +291,6 @@
                            END;
                             }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
-
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem sich die Artikel in der Zeile befinden.;
                            ENU=Specifies the code for the location where the items on the line will be located.];
@@ -477,14 +458,14 @@
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem der Datensatz stammt.;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellung an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order that the record originates from.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order No.";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der der Datensatz stammt.;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellungszeile an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order line that the record originates from.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order Line No.";
@@ -798,9 +779,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

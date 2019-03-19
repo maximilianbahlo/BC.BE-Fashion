@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,13 +13,16 @@
   }
   FIELDS
   {
-    { 1   ;   ;Tax Area ID         ;GUID          ;CaptionML=[DEU=Steuergebiet-ID;
+    { 1   ;   ;Tax Area ID         ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Steuergebiet-ID;
                                                               ENU=Tax Area ID];
                                                    Editable=No }
-    { 2   ;   ;Tax Group ID        ;GUID          ;CaptionML=[DEU=Steuergruppen-ID;
+    { 2   ;   ;Tax Group ID        ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Steuergruppen-ID;
                                                               ENU=Tax Group ID];
                                                    Editable=No }
-    { 3   ;   ;Tax Rate            ;Decimal       ;CaptionML=[DEU=Steuersatz;
+    { 3   ;   ;Tax Rate            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Steuersatz;
                                                               ENU=Tax Rate];
                                                    Editable=No }
   }

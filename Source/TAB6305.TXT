@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,37 +13,50 @@
   }
   FIELDS
   {
-    { 1   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+    { 1   ;   ;ID                  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=ID] }
-    { 20  ;   ;Row No.             ;Code20        ;CaptionML=[DEU=Zeilennr.;
+    { 20  ;   ;Row No.             ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Row No.] }
-    { 30  ;   ;Value               ;Decimal       ;CaptionML=[DEU=Wert;
+    { 30  ;   ;Value               ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert;
                                                               ENU=Value] }
-    { 40  ;   ;Period Type         ;Option        ;CaptionML=[DEU=Periodentyp;
+    { 40  ;   ;Period Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodentyp;
                                                               ENU=Period Type];
                                                    OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                                                     ENU=Day,Week,Month,Quarter,Year,Accounting Period];
                                                    OptionString=Day,Week,Month,Quarter,Year,Accounting Period }
-    { 50  ;   ;Date                ;Text30        ;CaptionML=[DEU=Datum;
+    { 50  ;   ;Date                ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum;
                                                               ENU=Date] }
-    { 60  ;   ;Measure Name        ;Text120       ;CaptionML=[DEU=Kennzahl - Name;
+    { 60  ;   ;Measure Name        ;Text120       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kennzahl - Name;
                                                               ENU=Measure Name] }
-    { 70  ;   ;Date Filter         ;Text50        ;CaptionML=[DEU=Datumsfilter;
+    { 70  ;   ;Date Filter         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
-    { 80  ;   ;Date Sorting        ;Integer       ;CaptionML=[DEU=Datumssortierung;
+    { 80  ;   ;Date Sorting        ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumssortierung;
                                                               ENU=Date Sorting] }
-    { 90  ;   ;Chart Type          ;Option        ;CaptionML=[DEU=Diagrammart;
+    { 90  ;   ;Chart Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Diagrammart;
                                                               ENU=Chart Type];
                                                    OptionCaptionML=[DEU=" ,Zeile,Schrittlinie,Spalte,Gestapelte Säule";
                                                                     ENU=" ,Line,StepLine,Column,StackedColumn"];
                                                    OptionString=[ ,Line,StepLine,Column,StackedColumn] }
-    { 100 ;   ;Measure No.         ;Code20        ;CaptionML=[DEU=Kennzahl-Nr.;
+    { 100 ;   ;Measure No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kennzahl-Nr.;
                                                               ENU=Measure No.] }
-    { 110 ;   ;Period Type Sorting ;Integer       ;CaptionML=[DEU=Periodentypsortierung;
+    { 110 ;   ;Period Type Sorting ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodentypsortierung;
                                                               ENU=Period Type Sorting] }
-    { 120 ;   ;Show Orders         ;Text50        ;CaptionML=[DEU=Aufträge anzeigen;
+    { 120 ;   ;Show Orders         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Aufträge anzeigen;
                                                               ENU=Show Orders] }
-    { 130 ;   ;Values to Calculate ;Text50        ;CaptionML=[DEU=Zu berechnende Werte;
+    { 130 ;   ;Values to Calculate ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu berechnende Werte;
                                                               ENU=Values to Calculate] }
   }
   KEYS

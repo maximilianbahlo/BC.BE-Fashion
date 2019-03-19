@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,29 +13,38 @@
   }
   FIELDS
   {
-    { 1   ;   ;Buffer No.          ;Integer       ;CaptionML=[DEU=Puffernr.;
+    { 1   ;   ;Buffer No.          ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Puffernr.;
                                                               ENU=Buffer No.] }
-    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+    { 2   ;   ;Date                ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum;
                                                               ENU=Date] }
-    { 3   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+    { 3   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
                                                    OptionCaptionML=[DEU=Bestellvorschlagszeile,Geplante FA-Komponente,Fest geplante FA-Komponente,Freigegebene FA-Komponente,Planungskomponente,Verkaufsauftrag,Geplanter FA,Planungszeile,Bestellvorschlagsname Zeile,Fest geplanter FA,Freigegebener FA,Bestellung,Menge am Lager,Serviceauftrag,Umlagerung,Projektauftrag,Montageauftrag,Montageauftragszeile,Produktion Umsatzprognose,Produktion Komponentenprognose;
                                                                     ENU=Requisition Line,Planned Prod. Order Comp.,Firm Planned Prod. Order Comp.,Released Prod. Order Comp.,Planning Comp.,Sales Order,Planned Prod. Order,Planning Line,Req. Worksheet Line,Firm Planned Prod. Order,Released Prod. Order,Purchase Order,Quantity at Inventory,Service Order,Transfer,Job Order,Assembly Order,Assembly Order Line,Production Forecast-Sales,Production Forecast-Component];
                                                    OptionString=Requisition Line,Planned Prod. Order Comp.,Firm Planned Prod. Order Comp.,Released Prod. Order Comp.,Planning Comp.,Sales Order,Planned Prod. Order,Planning Line,Req. Worksheet Line,Firm Planned Prod. Order,Released Prod. Order,Purchase Order,Quantity at Inventory,Service Order,Transfer,Job Order,Assembly Order,Assembly Order Line,Production Forecast-Sales,Production Forecast-Component }
-    { 4   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 4   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
     { 6   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 8   ;   ;Gross Requirement   ;Decimal       ;CaptionML=[DEU=Bruttobedarf;
+    { 8   ;   ;Gross Requirement   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bruttobedarf;
                                                               ENU=Gross Requirement];
                                                    DecimalPlaces=0:5 }
-    { 10  ;   ;Planned Receipts    ;Decimal       ;CaptionML=[DEU=Voraussichtliche Zugänge;
+    { 10  ;   ;Planned Receipts    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Voraussichtliche Zugänge;
                                                               ENU=Planned Receipts];
                                                    DecimalPlaces=0:5 }
-    { 11  ;   ;Scheduled Receipts  ;Decimal       ;CaptionML=[DEU=Geplante Zugänge;
+    { 11  ;   ;Scheduled Receipts  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geplante Zugänge;
                                                               ENU=Scheduled Receipts];
                                                    DecimalPlaces=0:5 }
   }

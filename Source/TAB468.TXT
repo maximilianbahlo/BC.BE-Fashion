@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -25,7 +25,8 @@
                                                               ENU=Workflow Step Instance ID] }
     { 3   ;   ;Date-Time Created   ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
                                                               ENU=Date-Time Created] }
-    { 4   ;   ;Created By User ID  ;Code50        ;CaptionML=[DEU=Erstellt von Benutzer-ID;
+    { 4   ;   ;Created By User ID  ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von Benutzer-ID;
                                                               ENU=Created By User ID] }
     { 5   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
                                                               ENU=Status];

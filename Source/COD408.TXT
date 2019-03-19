@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -1759,6 +1759,103 @@
           CreateDimSetEntryFromDimValue(DimValue,TempDimSetEntry);
         UNTIL DimBuf.NEXT = 0;
       EXIT(GetDimensionSetID(TempDimSetEntry));
+    END;
+
+    [External]
+    PROCEDURE CreateDimForPurchLineWithHigherPriorities@79(PurchaseLine@1008 : Record 39;CurrFieldNo@1005 : Integer;VAR DimensionSetID@1001 : Integer;VAR DimValue1@1003 : Code[20];VAR DimValue2@1002 : Code[20];SourceCode@1004 : Code[10];PriorityTableID@1000 : Integer);
+    VAR
+      TableID@1006 : ARRAY [10] OF Integer;
+      No@1007 : ARRAY [10] OF Code[20];
+      HighPriorityTableID@1010 : ARRAY [10] OF Integer;
+      HighPriorityNo@1009 : ARRAY [10] OF Code[20];
+    BEGIN
+      TableID[1] := DATABASE::Job;
+      TableID[2] := TypeToTableID3(PurchaseLine.Type);
+      No[1] := PurchaseLine."Job No.";
+      No[2] := PurchaseLine."No.";
+
+      IF GetTableIDsForHigherPriorities(
+           TableID,No,HighPriorityTableID,HighPriorityNo,SourceCode,PriorityTableID)
+      THEN
+        DimensionSetID :=
+          GetRecDefaultDimID(
+            PurchaseLine,CurrFieldNo,HighPriorityTableID,HighPriorityNo,SourceCode,DimValue1,DimValue2,0,0);
+    END;
+
+    [External]
+    PROCEDURE CreateDimForSalesLineWithHigherPriorities@80(SalesLine@1008 : Record 37;CurrFieldNo@1005 : Integer;VAR DimensionSetID@1001 : Integer;VAR DimValue1@1003 : Code[20];VAR DimValue2@1002 : Code[20];SourceCode@1004 : Code[10];PriorityTableID@1000 : Integer);
+    VAR
+      TableID@1006 : ARRAY [10] OF Integer;
+      No@1007 : ARRAY [10] OF Code[20];
+      HighPriorityTableID@1010 : ARRAY [10] OF Integer;
+      HighPriorityNo@1009 : ARRAY [10] OF Code[20];
+    BEGIN
+      TableID[1] := DATABASE::Job;
+      TableID[2] := TypeToTableID3(SalesLine.Type);
+      No[1] := SalesLine."Job No.";
+      No[2] := SalesLine."No.";
+
+      IF GetTableIDsForHigherPriorities(
+           TableID,No,HighPriorityTableID,HighPriorityNo,SourceCode,PriorityTableID)
+      THEN
+        DimensionSetID :=
+          GetRecDefaultDimID(
+            SalesLine,CurrFieldNo,HighPriorityTableID,HighPriorityNo,SourceCode,DimValue1,DimValue2,0,0);
+    END;
+
+    [External]
+    PROCEDURE CreateDimForJobJournalLineWithHigherPriorities@73(JobJournalLine@1008 : Record 210;CurrFieldNo@1005 : Integer;VAR DimensionSetID@1001 : Integer;VAR DimValue1@1004 : Code[20];VAR DimValue2@1003 : Code[20];SourceCode@1002 : Code[10];PriorityTableID@1000 : Integer);
+    VAR
+      TableID@1010 : ARRAY [10] OF Integer;
+      No@1009 : ARRAY [10] OF Code[20];
+      HighPriorityTableID@1007 : ARRAY [10] OF Integer;
+      HighPriorityNo@1006 : ARRAY [10] OF Code[20];
+    BEGIN
+      TableID[1] := DATABASE::Job;
+      TableID[2] := TypeToTableID2(JobJournalLine.Type);
+      TableID[3] := DATABASE::"Resource Group";
+      No[1] := JobJournalLine."Job No.";
+      No[2] := JobJournalLine."No.";
+      No[3] := JobJournalLine."Resource Group No.";
+
+      IF GetTableIDsForHigherPriorities(
+           TableID,No,HighPriorityTableID,HighPriorityNo,SourceCode,PriorityTableID)
+      THEN
+        DimensionSetID :=
+          GetRecDefaultDimID(
+            JobJournalLine,CurrFieldNo,HighPriorityTableID,HighPriorityNo,SourceCode,DimValue1,DimValue2,0,0);
+    END;
+
+    LOCAL PROCEDURE GetTableIDsForHigherPriorities@78(TableID@1005 : ARRAY [10] OF Integer;No@1009 : ARRAY [10] OF Code[20];VAR HighPriorityTableID@1000 : ARRAY [10] OF Integer;VAR HighPriorityNo@1001 : ARRAY [10] OF Code[20];SourceCode@1003 : Code[10];PriorityTableID@1002 : Integer) Result : Boolean;
+    VAR
+      DefaultDimensionPriority@1008 : Record 354;
+      InitialPriority@1007 : Integer;
+      i@1004 : Integer;
+      j@1006 : Integer;
+    BEGIN
+      CLEAR(HighPriorityTableID);
+      CLEAR(HighPriorityNo);
+      IF DefaultDimensionPriority.GET(SourceCode,PriorityTableID) THEN
+        InitialPriority := DefaultDimensionPriority.Priority;
+      DefaultDimensionPriority.SETRANGE("Source Code",SourceCode);
+      DefaultDimensionPriority.SETFILTER(Priority,'<=%1',InitialPriority);
+      i := 1;
+      FOR j := 1 TO ARRAYLEN(TableID) DO BEGIN
+        IF TableID[j] = 0 THEN
+          BREAK;
+        DefaultDimensionPriority.Priority := 0;
+        DefaultDimensionPriority.SETRANGE("Table ID",TableID[j]);
+        IF ((InitialPriority = 0) OR DefaultDimensionPriority.FINDFIRST) AND
+           ((DefaultDimensionPriority.Priority < InitialPriority) OR
+            ((DefaultDimensionPriority.Priority = InitialPriority) AND (TableID[j] < PriorityTableID)))
+        THEN BEGIN
+          Result := TRUE;
+          HighPriorityTableID[i] := TableID[j];
+          HighPriorityNo[i] := No[j];
+          i += 1;
+        END;
+      END;
+      EXIT(Result);
     END;
 
     [External]

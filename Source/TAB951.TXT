@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -149,6 +149,7 @@
                                                    CaptionML=[DEU=Arbeitstypencode;
                                                               ENU=Work Type Code] }
     { 12  ;   ;Approver ID         ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmiger-ID;
                                                               ENU=Approver ID];
                                                    Editable=No }
@@ -194,6 +195,7 @@
                                                    OptionString=Open,Submitted,Rejected,Approved;
                                                    Editable=No }
     { 21  ;   ;Approved By         ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmigt von;
                                                               ENU=Approved By];
                                                    Editable=No }

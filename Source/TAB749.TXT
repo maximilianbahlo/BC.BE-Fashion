@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,18 +14,23 @@
   }
   FIELDS
   {
-    { 1   ;   ;Period Type         ;Option        ;CaptionML=[DEU=Periodentyp;
+    { 1   ;   ;Period Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodentyp;
                                                               ENU=Period Type];
                                                    OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr;
                                                                     ENU=Day,Week,Month,Quarter,Year];
                                                    OptionString=Day,Week,Month,Quarter,Year }
-    { 2   ;   ;Period Start        ;Date          ;CaptionML=[DEU=Periodenanfang;
+    { 2   ;   ;Period Start        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenanfang;
                                                               ENU=Period Start] }
-    { 3   ;   ;Period End          ;Date          ;CaptionML=[DEU=Periodenende;
+    { 3   ;   ;Period End          ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenende;
                                                               ENU=Period End] }
-    { 4   ;   ;Period No.          ;Integer       ;CaptionML=[DEU=Periodennr.;
+    { 4   ;   ;Period No.          ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodennr.;
                                                               ENU=Period No.] }
-    { 5   ;   ;Period Name         ;Text30        ;CaptionML=[DEU=Periodenname;
+    { 5   ;   ;Period Name         ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenname;
                                                               ENU=Period Name] }
   }
   KEYS

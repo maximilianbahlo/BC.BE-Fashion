@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -495,8 +495,6 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  PostedShipmentDate := 0D;
-
                                   IF Type = Type::"G/L Account" THEN
                                     "No." := '';
 
@@ -573,7 +571,7 @@
                SourceExpr=FIELDCAPTION("No.") }
 
     { 167 ;2   ;Column  ;ShipmentDate_Line   ;
-               SourceExpr=FORMAT(PostedShipmentDate) }
+               SourceExpr=FORMAT("Shipment Date") }
 
     { 69  ;2   ;Column  ;ShipmentDate_Lbl    ;
                SourceExpr=PostedShipmentDateLbl }
@@ -863,12 +861,12 @@
       SaveValues=Yes;
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
+               ArchiveDocument := SalesSetup."Archive Quotes and Orders";
              END;
 
       OnOpenPage=BEGIN
                    InitLogInteraction;
                    LogInteractionEnable := LogInteraction;
-                   ArchiveDocument := SalesSetup."Archive Quotes and Orders";
                  END;
 
     }
@@ -938,7 +936,7 @@
       ShiptoAddrLbl@1085 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       ShptMethodDescLbl@1086 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       SubtotalLbl@1087 : TextConst 'DEU=Zw.summe;ENU=Subtotal';
-      TotalLbl@1088 : TextConst 'DEU=Gesamt;ENU=Total';
+      TotalLbl@1088 : TextConst 'DEU=Gesamtbetrag;ENU=Total';
       UnitLbl@1066 : TextConst 'DEU=Einheit;ENU=Unit';
       VATAmtSpecificationLbl@1037 : TextConst 'DEU=MwSt.-Betrag - Spezifikation;ENU=VAT Amount Specification';
       VATAmtLbl@1091 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
@@ -964,7 +962,6 @@
       FormatDocument@1058 : Codeunit 368;
       SegManagement@1020 : Codeunit 5051;
       IdentityManagement@1036 : Codeunit 9801;
-      PostedShipmentDate@1044 : Date;
       WorkDescriptionLine@1001 : Text;
       CustAddr@1021 : ARRAY [8] OF Text[50];
       ShipToAddr@1022 : ARRAY [8] OF Text[50];

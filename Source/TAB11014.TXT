@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVDACH9.00;
+    Version List=NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -45,6 +45,12 @@
                                                               ENU=Elster Certificate] }
     { 6   ;   ;PFX File Password   ;BLOB          ;CaptionML=[DEU=Kennwort der PFX-Datei;
                                                               ENU=PFX File Password] }
+    { 7   ;   ;Client Certificate  ;BLOB          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Client Certificate;
+                                                              ENU=Client Certificate] }
+    { 8   ;   ;Client Certificate Password;BLOB   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Client Certificate Password;
+                                                              ENU=Client Certificate Password] }
   }
   KEYS
   {
@@ -61,64 +67,57 @@
       EncryptionMustBeEnabledErr@1140002 : TextConst 'DEU=Sie müssen die Verschlüsselung aktivieren, bevor diese Aktion ausgeführt werden kann.;ENU=You must enable encryption before you can perform this action.';
       RenameNotAllowedErr@1140003 : TextConst '@@@="%1=Field name";DEU=Eine Bearbeitung von %1 ist nicht zulässig.;ENU=Modification of %1 is not allowed.';
 
-    PROCEDURE SavePassword@1(PasswordText@1000 : Text);
+    PROCEDURE SavePassword@1(PasswordText@1000 : Text;FieldNo@1140001 : Integer);
     VAR
-      TempBLOB@1140000 : Record 99008535;
-      OutStream@1001 : OutStream;
+      TempBlob@1140000 : Record 99008535;
     BEGIN
-      IF NOT EncryptionManagement.IsEncryptionPossible THEN
-        ERROR(EncryptionMustBeEnabledErr);
-      PasswordText := EncryptionManagement.Encrypt(PasswordText);
-      TempBLOB.Blob.CREATEOUTSTREAM(OutStream);
-      OutStream.WRITE(PasswordText);
-
-      "PFX File Password" := TempBLOB.Blob;
-      MODIFY
+      EncriptPassword(TempBlob,PasswordText);
+      WriteBlobToField(TempBlob,FieldNo);
     END;
 
-    PROCEDURE GetPassword@2() : Text;
+    PROCEDURE GetPassword@2(FieldNo@1140002 : Integer) : Text;
     VAR
-      EncryptionManagement@1003 : Codeunit 1266;
+      TempBlob@1140003 : Record 99008535;
+      EncryptionManagement@1140004 : Codeunit 1266;
+      RecordRef@1140000 : RecordRef;
+      FieldRef@1140001 : FieldRef;
       InStream@1000 : InStream;
       PasswordText@1001 : Text;
     BEGIN
       IF NOT EncryptionManagement.IsEncryptionPossible THEN
         ERROR(EncryptionMustBeEnabledErr);
 
-      CALCFIELDS("PFX File Password");
-      "PFX File Password".CREATEINSTREAM(InStream);
+      RecordRef.GETTABLE(Rec);
+      FieldRef := RecordRef.FIELD(FieldNo);
+      TempBlob.Blob := FieldRef.VALUE;
+      TempBlob.Blob.CREATEINSTREAM(InStream);
       InStream.READ(PasswordText);
+      FieldRef.VALUE := TempBlob.Blob;
       EXIT(EncryptionManagement.Decrypt(PasswordText));
     END;
 
-    PROCEDURE SaveElsterCertificate@1140001(TempBlob@1140000 : Record 99008535);
+    PROCEDURE WriteBlobToField@1140005(TempBlob@1140001 : Record 99008535;FieldNo@1140000 : Integer);
     VAR
-      EmptyTempBlob@1140002 : Record 99008535;
+      RecordRef@1140002 : RecordRef;
+      FieldRef@1140003 : FieldRef;
     BEGIN
-      IF "Elster Certificate".HASVALUE THEN BEGIN
-        EmptyTempBlob.INIT;
-        "Elster Certificate" := EmptyTempBlob.Blob;
-        MODIFY(TRUE);
-      END;
-
-      "Elster Certificate" := TempBlob.Blob;
-      CALCFIELDS("Elster Certificate");
-      MODIFY(TRUE);
+      RecordRef.GETTABLE(Rec);
+      FieldRef := RecordRef.FIELD(FieldNo);
+      FieldRef.VALUE(TempBlob.Blob);
+      RecordRef.MODIFY;
+      RecordRef.SETTABLE(Rec);
+      MODIFY;
     END;
 
-    PROCEDURE SavePfxFile@1140000(TempBlob@1140000 : Record 99008535);
+    LOCAL PROCEDURE EncriptPassword@1140009(VAR TempBlob@1140001 : Record 99008535;PasswordText@1140000 : Text);
     VAR
-      EmptyTempBlob@1140001 : Record 99008535;
+      OutStream@1140002 : OutStream;
     BEGIN
-      IF "PFX File".HASVALUE THEN BEGIN
-        EmptyTempBlob.INIT;
-        "PFX File" := EmptyTempBlob.Blob;
-        MODIFY(TRUE);
-      END;
-
-      "PFX File" := TempBlob.Blob;
-      CALCFIELDS("PFX File");
-      MODIFY(TRUE);
+      IF NOT EncryptionManagement.IsEncryptionPossible THEN
+        ERROR(EncryptionMustBeEnabledErr);
+      PasswordText := EncryptionManagement.Encrypt(PasswordText);
+      TempBlob.Blob.CREATEOUTSTREAM(OutStream);
+      OutStream.WRITE(PasswordText);
     END;
 
     BEGIN

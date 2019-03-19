@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
     { 3   ;   ;Created Date-Time   ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
                                                               ENU=Created Date-Time] }
     { 4   ;   ;Created by User     ;Code50        ;TableRelation=User."User Name";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Erstellt von Benutzer;
                                                               ENU=Created by User] }
     { 5   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;

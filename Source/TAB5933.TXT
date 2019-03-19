@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,64 +13,85 @@
   }
   FIELDS
   {
-    { 1   ;   ;Service Order No.   ;Code20        ;CaptionML=[DEU=Serviceauftragsnr.;
+    { 1   ;   ;Service Order No.   ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Serviceauftragsnr.;
                                                               ENU=Service Order No.] }
-    { 2   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+    { 2   ;   ;Entry Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];
                                                    OptionCaptionML=[DEU=Verbrauch,Verkauf;
                                                                     ENU=Usage,Sale];
                                                    OptionString=Usage,Sale }
-    { 3   ;   ;Posting Group Type  ;Option        ;CaptionML=[DEU=Buchungsgruppenart;
+    { 3   ;   ;Posting Group Type  ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsgruppenart;
                                                               ENU=Posting Group Type];
                                                    OptionCaptionML=[DEU=" ,Ressource,Artikel,Servicekosten,Servicevertrag";
                                                                     ENU=" ,Resource,Item,Service Cost,Service Contract"];
                                                    OptionString=[ ,Resource,Item,Service Cost,Service Contract] }
-    { 4   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+    { 4   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 6   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 1;
                                                               ENU=Global Dimension 1 Code];
                                                    CaptionClass='1,1,1' }
     { 7   ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
     { 8   ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
     { 9   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 10  ;   ;Unit of Measure Code;Code10        ;CaptionML=[DEU=Einheitencode;
+    { 10  ;   ;Unit of Measure Code;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure Code] }
     { 11  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Arbeitstypencode;
                                                               ENU=Work Type Code] }
-    { 13  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+    { 13  ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
                                                    DecimalPlaces=0:5 }
-    { 14  ;   ;Total Cost          ;Decimal       ;CaptionML=[DEU=Einstandsbetrag;
+    { 14  ;   ;Total Cost          ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstandsbetrag;
                                                               ENU=Total Cost];
                                                    AutoFormatType=1 }
-    { 15  ;   ;Total Price         ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag;
+    { 15  ;   ;Total Price         ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkaufsbetrag;
                                                               ENU=Total Price];
                                                    AutoFormatType=1 }
-    { 16  ;   ;Appl.-to Service Entry;Integer     ;CaptionML=[DEU=Ausgleich mit Serviceposten;
+    { 16  ;   ;Appl.-to Service Entry;Integer     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich mit Serviceposten;
                                                               ENU=Appl.-to Service Entry] }
-    { 17  ;   ;Service Contract No.;Code20        ;CaptionML=[DEU=Servicevertragsnr.;
+    { 17  ;   ;Service Contract No.;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Servicevertragsnr.;
                                                               ENU=Service Contract No.] }
-    { 18  ;   ;Service Item No.    ;Code20        ;CaptionML=[DEU=Serviceartikelnr.;
+    { 18  ;   ;Service Item No.    ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Serviceartikelnr.;
                                                               ENU=Service Item No.] }
-    { 21  ;   ;Qty. to Invoice     ;Decimal       ;CaptionML=[DEU=Zu fakturieren;
+    { 21  ;   ;Qty. to Invoice     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu fakturieren;
                                                               ENU=Qty. to Invoice];
                                                    AutoFormatType=1 }
-    { 22  ;   ;Location Code       ;Code20        ;CaptionML=[DEU=Lagerortcode;
+    { 22  ;   ;Location Code       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 23  ;   ;Dimension Entry No. ;Integer       ;CaptionML=[DEU=Dimension Lfd. Nr.;
+    { 23  ;   ;Dimension Entry No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimension Lfd. Nr.;
                                                               ENU=Dimension Entry No.] }
-    { 24  ;   ;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
+    { 24  ;   ;Line Discount %     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenrabatt %;
                                                               ENU=Line Discount %] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }

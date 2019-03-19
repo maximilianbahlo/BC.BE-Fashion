@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -16,9 +16,11 @@
     { 1   ;   ;Key                 ;Integer       ;AutoIncrement=Yes;
                                                    CaptionML=[DEU=Schlüssel;
                                                               ENU=Key] }
-    { 3   ;   ;Document Record ID  ;RecordID      ;CaptionML=[DEU=Belegdatensatz-ID;
+    { 3   ;   ;Document Record ID  ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegdatensatz-ID;
                                                               ENU=Document Record ID] }
-    { 4   ;   ;Setup Record ID     ;RecordID      ;CaptionML=[DEU=Datensatz-ID einrichten;
+    { 4   ;   ;Setup Record ID     ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID einrichten;
                                                               ENU=Setup Record ID] }
     { 10  ;   ;Logo                ;BLOB          ;CaptionML=[DEU=Logo;
                                                               ENU=Logo] }

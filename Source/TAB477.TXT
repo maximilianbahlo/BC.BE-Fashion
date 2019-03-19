@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -16,7 +16,8 @@
     { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
                                                    CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;User ID             ;Text65        ;CaptionML=[DEU=Benutzer-ID;
+    { 2   ;   ;User ID             ;Text65        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID];
                                                    Editable=No }
     { 3   ;   ;Report Output       ;BLOB          ;CaptionML=[DEU=Berichtsausgabe;

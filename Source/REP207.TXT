@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,NAVDE11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,NAVDE11.00.00.20783;
   }
   PROPERTIES
   {
@@ -320,9 +320,6 @@
                DataItemTableView=SORTING(Document No.,Line No.);
                OnPreDataItem=BEGIN
                                VATAmountLine.DELETEALL;
-                               SalesShipmentBuffer.RESET;
-                               SalesShipmentBuffer.DELETEALL;
-                               FirstValueEntryNo := 0;
                                MoreLines := FIND('+');
                                WHILE MoreLines AND (Description = '') AND ("No." = '') AND (Quantity = 0) AND (Amount = 0) DO
                                  MoreLines := NEXT(-1) <> 0;
@@ -337,12 +334,6 @@
                                   NNC_TotalAmountInclVat += "Amount Including VAT";
                                   NNC_TotalInvDiscAmount += "Inv. Discount Amount";
                                   NNC_TotalAmount += Amount;
-
-                                  SalesShipmentBuffer.DELETEALL;
-                                  PostedReceiptDate := 0D;
-                                  IF Quantity <> 0 THEN
-                                    PostedReceiptDate := FindPostedShipmentDate;
-
                                   IF (Type = Type::"G/L Account") AND (NOT ShowInternalInfo) THEN
                                     "No." := '';
 
@@ -393,7 +384,7 @@
                SourceExpr="VAT Identifier" }
 
     { 97  ;4   ;Column  ;PostedReceiptDate   ;
-               SourceExpr=FORMAT(PostedReceiptDate) }
+               SourceExpr=FORMAT("Shipment Date") }
 
     { 164 ;4   ;Column  ;Type_SalesCrMemoLine;
                SourceExpr=FORMAT(Type) }
@@ -489,25 +480,6 @@
 
     { 1140016;4;Column  ;VATId_SalesCrMemoLineCaption;
                SourceExpr=FIELDCAPTION("VAT Identifier") }
-
-    { 1484;4   ;DataItem;Sales Shipment Buffer;
-               DataItemTable=Table2000000026;
-               DataItemTableView=SORTING(Number);
-               OnPreDataItem=BEGIN
-                               SETRANGE(Number,1,SalesShipmentBuffer.COUNT);
-                             END;
-
-               OnAfterGetRecord=BEGIN
-                                  IF Number = 1 THEN
-                                    SalesShipmentBuffer.FIND('-')
-                                  ELSE
-                                    SalesShipmentBuffer.NEXT;
-                                END;
-                                 }
-
-    { 140 ;5   ;Column  ;SalesShipmentBufferQuantity;
-               DecimalPlaces=0:5;
-               SourceExpr=SalesShipmentBuffer.Quantity }
 
     { 3591;4   ;DataItem;DimensionLoop2      ;
                DataItemTable=Table2000000026;
@@ -849,7 +821,6 @@
       DimSetEntry1@1012 : Record 480;
       DimSetEntry2@1013 : Record 480;
       Language@1014 : Record 8;
-      SalesShipmentBuffer@1042 : TEMPORARY Record 7190;
       CurrExchRate@1052 : Record 330;
       FormatAddr@1016 : Codeunit 365;
       FormatDocument@1061 : Codeunit 368;
@@ -875,9 +846,6 @@
       ShowInternalInfo@1037 : Boolean;
       Continue@1038 : Boolean;
       LogInteraction@1040 : Boolean;
-      FirstValueEntryNo@1041 : Integer;
-      PostedReceiptDate@1043 : Date;
-      NextEntryNo@1044 : Integer;
       VALVATBaseLCY@1045 : Decimal;
       VALVATAmountLCY@1046 : Decimal;
       Text008@1049 : TextConst 'DEU="MwSt.-Betrag Spezifikation in ";ENU="VAT Amount Specification in "';
@@ -933,176 +901,6 @@
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(6) <> '';
-    END;
-
-    LOCAL PROCEDURE FindPostedShipmentDate@6() : Date;
-    VAR
-      ReturnReceiptHeader@1000 : Record 6660;
-      SalesShipmentBuffer2@1001 : TEMPORARY Record 7190;
-    BEGIN
-      NextEntryNo := 1;
-      IF "Sales Cr.Memo Line"."Return Receipt No." <> '' THEN
-        IF ReturnReceiptHeader.GET("Sales Cr.Memo Line"."Return Receipt No.") THEN
-          EXIT(ReturnReceiptHeader."Posting Date");
-      IF "Sales Cr.Memo Header"."Return Order No." = '' THEN
-        EXIT("Sales Cr.Memo Header"."Posting Date");
-
-      CASE "Sales Cr.Memo Line".Type OF
-        "Sales Cr.Memo Line".Type::Item:
-          GenerateBufferFromValueEntry("Sales Cr.Memo Line");
-        "Sales Cr.Memo Line".Type::"G/L Account","Sales Cr.Memo Line".Type::Resource,
-        "Sales Cr.Memo Line".Type::"Charge (Item)","Sales Cr.Memo Line".Type::"Fixed Asset":
-          GenerateBufferFromShipment("Sales Cr.Memo Line");
-        "Sales Cr.Memo Line".Type::" ":
-          EXIT(0D);
-      END;
-
-      SalesShipmentBuffer.RESET;
-      SalesShipmentBuffer.SETRANGE("Document No.","Sales Cr.Memo Line"."Document No.");
-      SalesShipmentBuffer.SETRANGE("Line No." ,"Sales Cr.Memo Line"."Line No.");
-
-      IF SalesShipmentBuffer.FIND('-') THEN BEGIN
-        SalesShipmentBuffer2 := SalesShipmentBuffer;
-        IF SalesShipmentBuffer.NEXT = 0 THEN BEGIN
-          SalesShipmentBuffer.GET(
-            SalesShipmentBuffer2."Document No.",SalesShipmentBuffer2."Line No.",SalesShipmentBuffer2."Entry No.");
-          SalesShipmentBuffer.DELETE;
-          EXIT(SalesShipmentBuffer2."Posting Date");
-        END;
-        SalesShipmentBuffer.CALCSUMS(Quantity);
-        IF SalesShipmentBuffer.Quantity <> "Sales Cr.Memo Line".Quantity THEN BEGIN
-          SalesShipmentBuffer.DELETEALL;
-          EXIT("Sales Cr.Memo Header"."Posting Date");
-        END;
-      END ELSE
-        EXIT("Sales Cr.Memo Header"."Posting Date");
-    END;
-
-    LOCAL PROCEDURE GenerateBufferFromValueEntry@2(SalesCrMemoLine2@1002 : Record 115);
-    VAR
-      ValueEntry@1000 : Record 5802;
-      ItemLedgerEntry@1001 : Record 32;
-      TotalQuantity@1003 : Decimal;
-      Quantity@1004 : Decimal;
-    BEGIN
-      TotalQuantity := SalesCrMemoLine2."Quantity (Base)";
-      ValueEntry.SETCURRENTKEY("Document No.");
-      ValueEntry.SETRANGE("Document No.",SalesCrMemoLine2."Document No.");
-      ValueEntry.SETRANGE("Posting Date","Sales Cr.Memo Header"."Posting Date");
-      ValueEntry.SETRANGE("Item Charge No.",'');
-      ValueEntry.SETFILTER("Entry No.",'%1..',FirstValueEntryNo);
-      IF ValueEntry.FIND('-') THEN
-        REPEAT
-          IF ItemLedgerEntry.GET(ValueEntry."Item Ledger Entry No.") THEN BEGIN
-            IF SalesCrMemoLine2."Qty. per Unit of Measure" <> 0 THEN
-              Quantity := ValueEntry."Invoiced Quantity" / SalesCrMemoLine2."Qty. per Unit of Measure"
-            ELSE
-              Quantity := ValueEntry."Invoiced Quantity";
-            AddBufferEntry(
-              SalesCrMemoLine2,
-              -Quantity,
-              ItemLedgerEntry."Posting Date");
-            TotalQuantity := TotalQuantity - ValueEntry."Invoiced Quantity";
-          END;
-          FirstValueEntryNo := ValueEntry."Entry No." + 1;
-        UNTIL (ValueEntry.NEXT = 0) OR (TotalQuantity = 0);
-    END;
-
-    LOCAL PROCEDURE GenerateBufferFromShipment@8(SalesCrMemoLine@1000 : Record 115);
-    VAR
-      SalesCrMemoHeader@1001 : Record 114;
-      SalesCrMemoLine2@1002 : Record 115;
-      ReturnReceiptHeader@1006 : Record 6660;
-      ReturnReceiptLine@1004 : Record 6661;
-      TotalQuantity@1003 : Decimal;
-      Quantity@1005 : Decimal;
-    BEGIN
-      TotalQuantity := 0;
-      SalesCrMemoHeader.SETCURRENTKEY("Return Order No.");
-      SalesCrMemoHeader.SETFILTER("No.",'..%1',"Sales Cr.Memo Header"."No.");
-      SalesCrMemoHeader.SETRANGE("Return Order No.","Sales Cr.Memo Header"."Return Order No.");
-      IF SalesCrMemoHeader.FIND('-') THEN
-        REPEAT
-          SalesCrMemoLine2.SETRANGE("Document No.",SalesCrMemoHeader."No.");
-          SalesCrMemoLine2.SETRANGE("Line No.",SalesCrMemoLine."Line No.");
-          SalesCrMemoLine2.SETRANGE(Type,SalesCrMemoLine.Type);
-          SalesCrMemoLine2.SETRANGE("No.",SalesCrMemoLine."No.");
-          SalesCrMemoLine2.SETRANGE("Unit of Measure Code",SalesCrMemoLine."Unit of Measure Code");
-          IF SalesCrMemoLine2.FIND('-') THEN
-            REPEAT
-              TotalQuantity := TotalQuantity + SalesCrMemoLine2.Quantity;
-            UNTIL SalesCrMemoLine2.NEXT = 0;
-        UNTIL SalesCrMemoHeader.NEXT = 0;
-
-      ReturnReceiptLine.SETCURRENTKEY("Return Order No.","Return Order Line No.");
-      ReturnReceiptLine.SETRANGE("Return Order No.","Sales Cr.Memo Header"."Return Order No.");
-      ReturnReceiptLine.SETRANGE("Return Order Line No.",SalesCrMemoLine."Line No.");
-      ReturnReceiptLine.SETRANGE("Line No.",SalesCrMemoLine."Line No.");
-      ReturnReceiptLine.SETRANGE(Type,SalesCrMemoLine.Type);
-      ReturnReceiptLine.SETRANGE("No.",SalesCrMemoLine."No.");
-      ReturnReceiptLine.SETRANGE("Unit of Measure Code",SalesCrMemoLine."Unit of Measure Code");
-      ReturnReceiptLine.SETFILTER(Quantity,'<>%1',0);
-
-      IF ReturnReceiptLine.FIND('-') THEN
-        REPEAT
-          IF "Sales Cr.Memo Header"."Get Return Receipt Used" THEN
-            CorrectShipment(ReturnReceiptLine);
-          IF ABS(ReturnReceiptLine.Quantity) <= ABS(TotalQuantity - SalesCrMemoLine.Quantity) THEN
-            TotalQuantity := TotalQuantity - ReturnReceiptLine.Quantity
-          ELSE BEGIN
-            IF ABS(ReturnReceiptLine.Quantity) > ABS(TotalQuantity) THEN
-              ReturnReceiptLine.Quantity := TotalQuantity;
-            Quantity :=
-              ReturnReceiptLine.Quantity - (TotalQuantity - SalesCrMemoLine.Quantity);
-
-            SalesCrMemoLine.Quantity := SalesCrMemoLine.Quantity - Quantity;
-            TotalQuantity := TotalQuantity - ReturnReceiptLine.Quantity;
-
-            IF ReturnReceiptHeader.GET(ReturnReceiptLine."Document No.") THEN
-              AddBufferEntry(
-                SalesCrMemoLine,
-                -Quantity,
-                ReturnReceiptHeader."Posting Date");
-          END;
-        UNTIL (ReturnReceiptLine.NEXT = 0) OR (TotalQuantity = 0);
-    END;
-
-    LOCAL PROCEDURE CorrectShipment@7(VAR ReturnReceiptLine@1001 : Record 6661);
-    VAR
-      SalesCrMemoLine@1000 : Record 115;
-    BEGIN
-      SalesCrMemoLine.SETCURRENTKEY("Return Receipt No.","Return Receipt Line No.");
-      SalesCrMemoLine.SETRANGE("Return Receipt No.",ReturnReceiptLine."Document No.");
-      SalesCrMemoLine.SETRANGE("Return Receipt Line No.",ReturnReceiptLine."Line No.");
-      IF SalesCrMemoLine.FIND('-') THEN
-        REPEAT
-          ReturnReceiptLine.Quantity := ReturnReceiptLine.Quantity - SalesCrMemoLine.Quantity;
-        UNTIL SalesCrMemoLine.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE AddBufferEntry@3(SalesCrMemoLine@1001 : Record 115;QtyOnShipment@1002 : Decimal;PostingDate@1003 : Date);
-    BEGIN
-      SalesShipmentBuffer.SETRANGE("Document No.",SalesCrMemoLine."Document No.");
-      SalesShipmentBuffer.SETRANGE("Line No.",SalesCrMemoLine."Line No.");
-      SalesShipmentBuffer.SETRANGE("Posting Date",PostingDate);
-      IF SalesShipmentBuffer.FIND('-') THEN BEGIN
-        SalesShipmentBuffer.Quantity := SalesShipmentBuffer.Quantity - QtyOnShipment;
-        SalesShipmentBuffer.MODIFY;
-        EXIT;
-      END;
-
-      WITH SalesShipmentBuffer DO BEGIN
-        INIT;
-        "Document No." := SalesCrMemoLine."Document No.";
-        "Line No." := SalesCrMemoLine."Line No.";
-        "Entry No." := NextEntryNo;
-        Type := SalesCrMemoLine.Type;
-        "No." := SalesCrMemoLine."No.";
-        Quantity := -QtyOnShipment;
-        "Posting Date" := PostingDate;
-        INSERT;
-        NextEntryNo := NextEntryNo + 1
-      END;
     END;
 
     LOCAL PROCEDURE GetDocumentCaption@1140001() : Text;

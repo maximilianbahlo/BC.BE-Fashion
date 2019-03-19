@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       JobWIPTotalChanged@1015 : Boolean;
       WIPAmount@1017 : Decimal;
       RecognizedAllocationPercentage@1016 : Decimal;
+      CannotModifyAssociatedEntriesErr@1009 : TextConst '@@@="%1=The job task table name.";DEU=''%1'' kann nicht geändert werden, da dem Projekt WIP-Projektposten zugeordnet sind.;ENU=The %1 cannot be modified because the job has associated job WIP entries.';
 
     [Internal]
     PROCEDURE JobCalcWIP@8(VAR Job@1000 : Record 167;WIPPostingDate2@1007 : Date;DocNo2@1009 : Code[20]);
@@ -999,6 +1000,46 @@
         JobWIPMethod."Recognized Sales" IN
         [JobWIPMethod."Recognized Sales"::"Sales Value",
          JobWIPMethod."Recognized Sales"::"Usage (Total Price)"]);
+    END;
+
+    [EventSubscriber(Table,1001,OnBeforeModifyEvent)]
+    PROCEDURE VerifyJobWIPEntryOnBeforeModify@5(VAR Rec@1000 : Record 1001;VAR xRec@1001 : Record 1001;RunTrigger@1002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF JobTaskWIPRelatedFieldsAreModified(Rec) THEN
+        VerifyJobWIPEntryIsEmpty(Rec."Job No.");
+    END;
+
+    [EventSubscriber(Table,1001,OnBeforeRenameEvent)]
+    PROCEDURE VerifyJobWIPEntryOnBeforeRename@41(VAR Rec@1000 : Record 1001;VAR xRec@1001 : Record 1001;RunTrigger@1002 : Boolean);
+    BEGIN
+      IF NOT Rec.ISTEMPORARY THEN
+        VerifyJobWIPEntryIsEmpty(Rec."Job No.");
+    END;
+
+    LOCAL PROCEDURE JobTaskWIPRelatedFieldsAreModified@17(JobTask@1001 : Record 1001) : Boolean;
+    VAR
+      OldJobTask@1000 : Record 1001;
+    BEGIN
+      OldJobTask.GET(JobTask."Job No.",JobTask."Job Task No.");
+      EXIT(
+        (OldJobTask."Job Task Type" <> JobTask."Job Task Type") OR
+        (OldJobTask."WIP-Total" <> JobTask."WIP-Total") OR
+        (OldJobTask."Job Posting Group" <> JobTask."Job Posting Group") OR
+        (OldJobTask."WIP Method" <> JobTask."WIP Method") OR
+        (OldJobTask.Totaling <> JobTask.Totaling));
+    END;
+
+    LOCAL PROCEDURE VerifyJobWIPEntryIsEmpty@40(JobNo@1001 : Code[20]);
+    VAR
+      JobWIPEntry@1000 : Record 1004;
+      JobTask@1002 : Record 1001;
+    BEGIN
+      JobWIPEntry.SETRANGE("Job No.",JobNo);
+      IF NOT JobWIPEntry.ISEMPTY THEN
+        ERROR(CannotModifyAssociatedEntriesErr,JobTask.TABLECAPTION);
     END;
 
     BEGIN

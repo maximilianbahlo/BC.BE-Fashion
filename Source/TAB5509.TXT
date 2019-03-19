@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -18,23 +18,30 @@
   }
   FIELDS
   {
-    { 3   ;   ;Created Date-Time   ;DateTime      ;CaptionML=[DEU=Datum der Erstellung;
+    { 3   ;   ;Created Date-Time   ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum der Erstellung;
                                                               ENU=Created Date-Time] }
-    { 5   ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+    { 5   ;   ;File Name           ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dateiname;
                                                               ENU=File Name] }
-    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 6   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Typ;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=" ,Bild,PDF,Word,Excel,PowerPoint,E-Mail,XML,Sonstiges";
                                                                     ENU=" ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other"];
                                                    OptionString=[ ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other] }
-    { 8   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
+    { 8   ;   ;Content             ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Inhalt;
                                                               ENU=Content];
                                                    SubType=Bitmap }
-    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+    { 8000;   ;Id                  ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 8001;   ;Document Id         ;GUID          ;CaptionML=[DEU=Beleg-ID;
+    { 8001;   ;Document Id         ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beleg-ID;
                                                               ENU=Document Id] }
-    { 8002;   ;Byte Size           ;Integer       ;CaptionML=[DEU=Große in Byte;
+    { 8002;   ;Byte Size           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Große in Byte;
                                                               ENU=Byte Size] }
   }
   KEYS

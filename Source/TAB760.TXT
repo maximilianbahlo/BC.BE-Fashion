@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,7 +13,8 @@
   }
   FIELDS
   {
-    { 1   ;   ;User ID             ;Text132       ;CaptionML=[DEU=Benutzer-ID;
+    { 1   ;   ;User ID             ;Text132       ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 2   ;   ;Period Length       ;Option        ;CaptionML=[DEU=Periodenlänge;
                                                               ENU=Period Length];

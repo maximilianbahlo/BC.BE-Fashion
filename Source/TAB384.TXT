@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,16 +13,21 @@
   }
   FIELDS
   {
-    { 1   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellen-ID;
+    { 1   ;   ;Table ID            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tabellen-ID;
                                                               ENU=Table ID] }
     { 2   ;   ;Currency code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency code] }
-    { 3   ;   ;Posting Group       ;Code20        ;CaptionML=[DEU=Buchungsgruppe;
+    { 3   ;   ;Posting Group       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
-    { 6   ;   ;Field No.           ;Integer       ;CaptionML=[DEU=Feldnr.;
+    { 6   ;   ;Field No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldnr.;
                                                               ENU=Field No.] }
     { 7   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sachkontonr.;
                                                               ENU=G/L Account No.] }
   }

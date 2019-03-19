@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,9 +13,11 @@
   }
   FIELDS
   {
-    { 1   ;   ;Node ID             ;Text250       ;CaptionML=[DEU=Knoten-ID;
+    { 1   ;   ;Node ID             ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Knoten-ID;
                                                               ENU=Node ID] }
-    { 2   ;   ;RapidStart No.      ;Integer       ;CaptionML=[DEU=RapidStart-Nr.;
+    { 2   ;   ;RapidStart No.      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=RapidStart-Nr.;
                                                               ENU=RapidStart No.] }
   }
   KEYS

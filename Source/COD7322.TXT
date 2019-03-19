@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -1026,6 +1026,9 @@
         IF NOT IsItemOnBins(WhseActivLine) THEN
           EXIT;
 
+      WhseItemTrackingFEFO.SetSource(
+        WhseActivLine."Source Type",WhseActivLine."Source Subtype",WhseActivLine."Source No.",
+        WhseActivLine."Source Line No.",WhseActivLine."Source Subline No.");
       WhseItemTrackingFEFO.CreateEntrySummaryFEFO(Location,WhseActivLine."Item No.",WhseActivLine."Variant Code",TRUE);
       IF WhseItemTrackingFEFO.FindFirstEntrySummaryFEFO(EntrySummary) THEN BEGIN
         InitTempHandlingSpec;

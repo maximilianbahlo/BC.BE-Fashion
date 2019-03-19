@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -16,7 +16,8 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 3   ;   ;Budget Filter       ;Code10        ;FieldClass=FlowFilter;
@@ -76,12 +77,14 @@
                                                    CaptionML=[DEU=Budgetierter Betrag;
                                                               ENU=Budgeted Amount];
                                                    AutoFormatType=1 }
-    { 14  ;   ;Income/Balance      ;Option        ;CaptionML=[DEU=GuV/Bilanz;
+    { 14  ;   ;Income/Balance      ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=GuV/Bilanz;
                                                               ENU=Income/Balance];
                                                    OptionCaptionML=[DEU=" ,GuV,Bilanz";
                                                                     ENU=" ,Income Statement,Balance Sheet"];
                                                    OptionString=[ ,Income Statement,Balance Sheet] }
-    { 15  ;   ;Account Category    ;Option        ;CaptionML=[DEU=Kontokategorie;
+    { 15  ;   ;Account Category    ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontokategorie;
                                                               ENU=Account Category];
                                                    OptionCaptionML=[DEU=" ,Anlagen,Verbindlichkeiten,Eigenkapital,Einnahmen,Wareneinsatz,Ausgaben";
                                                                     ENU=" ,Assets,Liabilities,Equity,Income,Cost of Goods Sold,Expense"];

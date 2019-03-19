@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,17 +13,22 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;FA Posting Date     ;Date          ;CaptionML=[DEU=Anlagedatum;
+    { 2   ;   ;FA Posting Date     ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagedatum;
                                                               ENU=FA Posting Date] }
-    { 3   ;   ;Depreciation        ;Decimal       ;CaptionML=[DEU=Normal-AfA;
+    { 3   ;   ;Depreciation        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Normal-AfA;
                                                               ENU=Depreciation];
                                                    AutoFormatType=1 }
-    { 4   ;   ;Custom 1            ;Decimal       ;CaptionML=[DEU=Sonder-AfA;
+    { 4   ;   ;Custom 1            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sonder-AfA;
                                                               ENU=Custom 1];
                                                    AutoFormatType=1 }
-    { 5   ;   ;Code Name           ;Code20        ;CaptionML=[DEU=Code Name;
+    { 5   ;   ;Code Name           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code Name;
                                                               ENU=Code Name] }
   }
   KEYS

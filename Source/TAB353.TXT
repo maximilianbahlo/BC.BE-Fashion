@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,13 +13,17 @@
   }
   FIELDS
   {
-    { 1   ;   ;Parent ID           ;Integer       ;CaptionML=[DEU=Übergeordnete Kennung;
+    { 1   ;   ;Parent ID           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übergeordnete Kennung;
                                                               ENU=Parent ID] }
-    { 2   ;   ;Dimension Code      ;Code20        ;CaptionML=[DEU=Dimensionscode;
+    { 2   ;   ;Dimension Code      ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionscode;
                                                               ENU=Dimension Code] }
-    { 3   ;   ;Dimension Value     ;Code20        ;CaptionML=[DEU=Dimensionswert;
+    { 3   ;   ;Dimension Value     ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionswert;
                                                               ENU=Dimension Value] }
-    { 4   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+    { 4   ;   ;ID                  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=ID] }
   }
   KEYS

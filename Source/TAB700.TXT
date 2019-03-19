@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                                                                   "Table Number" := RecordRef.NUMBER;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
     { 3   ;   ;Field Number        ;Integer       ;CaptionML=[DEU=Feldnummer;
@@ -46,7 +47,8 @@
                                                    Editable=No }
     { 8   ;   ;Table Number        ;Integer       ;CaptionML=[DEU=Tabellennummer;
                                                               ENU=Table Number] }
-    { 10  ;   ;Context Record ID   ;RecordID      ;CaptionML=[DEU=Kontextdatensatz-ID;
+    { 10  ;   ;Context Record ID   ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontextdatensatz-ID;
                                                               ENU=Context Record ID] }
     { 11  ;   ;Field Name          ;Text80        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table Number),

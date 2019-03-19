@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -75,10 +75,16 @@
     [External]
     PROCEDURE PostTempWhseJnlLine@5(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311);
     BEGIN
+      PostTempWhseJnlLineCache(TempWhseJnlLine,WhseJnlRegisterLine);
+    END;
+
+    [External]
+    PROCEDURE PostTempWhseJnlLineCache@21(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311;VAR WhseJnlRegLine@1002 : Codeunit 7301);
+    BEGIN
       OnBeforePostTempWhseJnlLine(TempWhseJnlLine);
       IF TempWhseJnlLine.FIND('-') THEN
         REPEAT
-          WhseJnlRegisterLine.RegisterWhseJnlLine(TempWhseJnlLine);
+          WhseJnlRegLine.RegisterWhseJnlLine(TempWhseJnlLine);
         UNTIL TempWhseJnlLine.NEXT = 0;
     END;
 

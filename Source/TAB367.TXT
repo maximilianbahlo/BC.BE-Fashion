@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,22 +13,30 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code] }
-    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Totaling            ;Text250       ;CaptionML=[DEU=Zusammenzählung;
+    { 3   ;   ;Totaling            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zusammenzählung;
                                                               ENU=Totaling] }
-    { 4   ;   ;Period Start        ;Date          ;CaptionML=[DEU=Periodenanfang;
+    { 4   ;   ;Period Start        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenanfang;
                                                               ENU=Period Start] }
-    { 5   ;   ;Period End          ;Date          ;CaptionML=[DEU=Periodenende;
+    { 5   ;   ;Period End          ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodenende;
                                                               ENU=Period End] }
     { 6   ;   ;Visible             ;Boolean       ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sichtbar;
                                                               ENU=Visible] }
-    { 7   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+    { 7   ;   ;Indentation         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation] }
-    { 8   ;   ;Show in Bold        ;Boolean       ;CaptionML=[DEU=Fett anzeigen;
+    { 8   ;   ;Show in Bold        ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fett anzeigen;
                                                               ENU=Show in Bold] }
     { 9   ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Analysis View Entry".Amount WHERE (Analysis View Code=CONST(''),

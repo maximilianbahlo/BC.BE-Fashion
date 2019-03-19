@@ -1,4 +1,4 @@
-﻿OBJECT Codeunit 1247 Process Gen. Journal Lines
+﻿OBJECT Codeunit 1247 Process Gen. Journal  Lines
 {
   OBJECT-PROPERTIES
   {

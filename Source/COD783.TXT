@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -17,7 +17,6 @@
     VAR
       CreateOpportunityQst@1003 : TextConst '@@@=%1 - Contact No.;DEU=Möchten Sie eine Verkaufschance für Kontakt %1 erstellen?;ENU=Do you want to create an opportunity for contact %1?';
       CreateOpportunityCaptionTxt@1001 : TextConst 'DEU=Verkaufschance erstellen...;ENU=Create opportunity...';
-      SegmentLineNotificationTok@1000 : TextConst '@@@={Locked};DEU=SegmentLineNotificationTok;ENU=SegmentLineNotificationTok';
 
     LOCAL PROCEDURE CalcTopFiveOpportunities@2(VAR TempOpportunity@1004 : TEMPORARY Record 5092);
     VAR
@@ -79,7 +78,8 @@
       InteractionLogEntry.SETRANGE("User ID",USERID);
       InteractionLogEntry.SETRANGE("Contact No.",SegmentLine."Contact No.");
       InteractionLogEntry.FINDFIRST;
-      CreateOpportunityNotification.SETDATA(SegmentLineNotificationTok,RecordsToXml(SegmentLine,InteractionLogEntry));
+      CreateOpportunityNotification.SETDATA(
+        GetSegmentLineNotificationDataItemID,RecordsToXml(SegmentLine,InteractionLogEntry));
       CreateOpportunityNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
       CreateOpportunityNotification.ADDACTION(
         CreateOpportunityCaptionTxt,CODEUNIT::"Relationship Performance Mgt.",'CreateOpportunityFromSegmentLineNotification');
@@ -94,7 +94,7 @@
       TempSegmentLine.INIT;
       TempSegmentLine.INSERT;
       XmlToRecords(
-        CreateOpportunityNotification.GETDATA(SegmentLineNotificationTok),TempSegmentLine,InteractionLogEntry);
+        CreateOpportunityNotification.GETDATA(GetSegmentLineNotificationDataItemID),TempSegmentLine,InteractionLogEntry);
       InteractionLogEntry."Opportunity No." := TempSegmentLine.CreateOpportunity;
       InteractionLogEntry.MODIFY;
     END;
@@ -183,6 +183,11 @@
     LOCAL PROCEDURE GetXmlTableName@5(RecRef@1000 : RecordRef) : Text;
     BEGIN
       EXIT(DELCHR(RecRef.NAME,'=',' '));
+    END;
+
+    LOCAL PROCEDURE GetSegmentLineNotificationDataItemID@6() : Text;
+    BEGIN
+      EXIT('SegmentLineNotificationTok');
     END;
 
     BEGIN

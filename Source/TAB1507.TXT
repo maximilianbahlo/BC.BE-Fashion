@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -73,9 +73,11 @@
   }
   FIELDS
   {
-    { 1   ;   ;Order               ;Integer       ;CaptionML=[DEU="Reihenfolge ";
+    { 1   ;   ;Order               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU="Reihenfolge ";
                                                               ENU=Order] }
-    { 2   ;   ;Indent              ;Integer       ;CaptionML=[DEU=Einrücken;
+    { 2   ;   ;Indent              ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einrücken;
                                                               ENU=Indent] }
     { 3   ;   ;Event Description   ;Text250       ;TableRelation="Workflow Event".Description;
                                                    OnValidate=VAR
@@ -111,9 +113,11 @@
                                                             END;
 
                                                    ValidateTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ereignisbeschreibung;
                                                               ENU=Event Description] }
-    { 4   ;   ;Condition           ;Text100       ;CaptionML=[DEU=Bedingung;
+    { 4   ;   ;Condition           ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bedingung;
                                                               ENU=Condition] }
     { 5   ;   ;Response Description;Text250       ;TableRelation="Workflow Response".Description;
                                                    OnValidate=VAR
@@ -147,27 +151,34 @@
                                                               END;
 
                                                    ValidateTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Reaktionsbeschreibung;
                                                               ENU=Response Description] }
     { 7   ;   ;Event Step ID       ;Integer       ;TableRelation="Workflow Step".ID WHERE (Workflow Code=FIELD(Workflow Code),
                                                                                            Type=CONST(Event));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ereignisschritt-ID;
                                                               ENU=Event Step ID] }
     { 8   ;   ;Response Step ID    ;Integer       ;TableRelation="Workflow Step".ID WHERE (Workflow Code=FIELD(Workflow Code),
                                                                                            Type=CONST(Response));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Antwortschritt-ID;
                                                               ENU=Response Step ID] }
     { 9   ;   ;Workflow Code       ;Code20        ;TableRelation=Workflow.Code;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Workflowcode;
                                                               ENU=Workflow Code] }
     { 10  ;   ;Parent Event Step ID;Integer       ;TableRelation="Workflow Step".ID WHERE (Workflow Code=FIELD(Workflow Code),
                                                                                            Type=CONST(Event));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Übergeordnete Ereignisschritt-ID;
                                                               ENU=Parent Event Step ID] }
     { 11  ;   ;Previous Workflow Step ID;Integer  ;TableRelation="Workflow Step".ID WHERE (Workflow Code=FIELD(Workflow Code));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Schritt-ID Vorheriger Workflow;
                                                               ENU=Previous Workflow Step ID] }
-    { 12  ;   ;Response Description Style;Text30  ;CaptionML=[DEU=Antwortbeschreibungsstil;
+    { 12  ;   ;Response Description Style;Text30  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Antwortbeschreibungsstil;
                                                               ENU=Response Description Style] }
     { 14  ;   ;Entry Point         ;Boolean       ;OnValidate=VAR
                                                                 WorkflowStep@1000 : Record 1502;
@@ -179,13 +190,17 @@
                                                                 WorkflowStep.MODIFY(TRUE);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einstiegspunkt;
                                                               ENU=Entry Point] }
-    { 15  ;   ;Sequence No.        ;Integer       ;CaptionML=[DEU=Reihenfolge;
+    { 15  ;   ;Sequence No.        ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Reihenfolge;
                                                               ENU=Sequence No.] }
-    { 16  ;   ;Next Step Description;Text250      ;CaptionML=[DEU=Beschreibung Nächster Schritt;
+    { 16  ;   ;Next Step Description;Text250      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung Nächster Schritt;
                                                               ENU=Next Step Description] }
-    { 17  ;   ;Argument            ;GUID          ;CaptionML=[DEU=Argument;
+    { 17  ;   ;Argument            ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Argument;
                                                               ENU=Argument] }
     { 18  ;   ;Template            ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Workflow.Template WHERE (Code=FIELD(Workflow Code)));

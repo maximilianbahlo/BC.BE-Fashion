@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,OPP11.00,11,INS,FN11.01,BC,EDI,FK,IC,PROV,WHS;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -25,30 +25,14 @@
     OnDelete=VAR
                CustInvoiceDisc@1002 : Record 19;
                PostSalesDelete@1003 : Codeunit 363;
-               SalesReceivablesSetup_LT@5079203 : Record 311;
-               ICPostingMgt_LC@5079201 : Codeunit 5232605;
                ArchiveManagement@1000 : Codeunit 5063;
              BEGIN
-               // Fashion..
-               IF "Document Type" = "Document Type"::Order THEN
-                 "Deleted manually" := TRUE;
-
-               // ..Fashion
                IF NOT UserSetupMgt.CheckRespCenter(0,"Responsibility Center") THEN
                  ERROR(
                    Text022,
                    RespCenter.TABLECAPTION,UserSetupMgt.GetSalesFilter);
 
-               // Fashion..
-               SalesReceivablesSetup_LT.GET;
-               IF NOT SalesReceivablesSetup_LT."Arch. Orders and Ret. Orders" THEN BEGIN
-                 IF "Document Type" = "Document Type"::Order THEN
-                   ArchiveManagement.StoreSalesDocument(Rec,FALSE,FALSE);
-               END;
-               // ..Fashion
-
                ArchiveManagement.AutoArchiveSalesDocument(Rec);
-
                PostSalesDelete.DeleteHeader(
                  Rec,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,
                  SalesInvHeaderPrepmt,SalesCrMemoHeaderPrepmt);
@@ -78,10 +62,7 @@
                SalesCommentLine.SETRANGE("Document Type","Document Type");
                SalesCommentLine.SETRANGE("No.","No.");
                SalesCommentLine.DELETEALL;
-               // Fashion IC...
-               IF ("IC Source Company" <> '') AND NOT IsCalledByICUpdate_G THEN
-                 ICPostingMgt_LC.SendICSalesOrder(Rec,TRUE);
-               // ...Fashion IC
+
                IF (SalesShptHeader."No." <> '') OR
                   (SalesInvHeader."No." <> '') OR
                   (SalesCrMemoHeader."No." <> '') OR
@@ -111,10 +92,7 @@
                                                                     ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
                                                    OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
     { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
-                                                   OnValidate=VAR
-                                                                ShiptoAddress_LT@5079200 : Record 222;
-                                                                Text001_L@5079201 : TextConst 'DEU=Achtung, für %1 existieren abweichende Lieferadressen.;ENU=For customer %1 exists different shipping addresses.';
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 CheckCreditLimitIfLineNotInsertedYet;
                                                                 IF "No." = '' THEN
                                                                   InitRecord;
@@ -134,11 +112,6 @@
                                                                   ELSE
                                                                     Confirmed := CONFIRM(ConfirmChangeQst,FALSE,SellToCustomerTxt);
                                                                   IF Confirmed THEN BEGIN
-                                                                    // Fashion bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf!...
-                                                                    IF "Supplier Condition" <> '' THEN
-                                                                      VALIDATE("Supplier Condition",'');
-                                                                    // ...Fashion
-
                                                                     SalesLine.SETRANGE("Document Type","Document Type");
                                                                     SalesLine.SETRANGE("Document No.","No.");
                                                                     IF "Sell-to Customer No." = '' THEN BEGIN
@@ -181,10 +154,6 @@
                                                                 GetCust("Sell-to Customer No.");
 
                                                                 Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
-                                                                // Fashion...
-                                                                "Customer Block Reason Code" := Cust."Customer Block Reason Code"; // BEDAV FD 26.01.17
-                                                                "Ship-to Country/Region Code" := Cust."Country/Region Code"; // beterna YB 04.09.17
-                                                                // ...Fashion
                                                                 Cust.TESTFIELD("Gen. Bus. Posting Group");
                                                                 "Sell-to Customer Template Code" := '';
                                                                 "Sell-to Customer Name" := Cust.Name;
@@ -235,42 +204,6 @@
 
                                                                 IF (xRec."Sell-to Customer No." <> '') AND (xRec."Sell-to Customer No." <> "Sell-to Customer No.") THEN
                                                                   RecallModifyAddressNotification(GetModifyCustomerAddressNotificationId);
-
-                                                                // Fashion...
-                                                                Priority := Cust.Priority;
-                                                                "Customer Type" := Cust."Customer Type";
-                                                                "Business Type" := Cust."Business Type";
-                                                                "Invoice Copies" := Cust."Invoice Copies";
-                                                                "Only One Shipment allowed" := Cust."Only One Shipment allowed";
-                                                                VALIDATE("Agent No.",Cust."Agent No.");
-                                                                IF Cust."Def. Condition" <> '' THEN
-                                                                  VALIDATE("Supplier Condition",Cust."Def. Condition");
-                                                                IF Cust."Def. Ship-To-Address" <> '' THEN
-                                                                  VALIDATE("Ship-to Code",Cust."Def. Ship-To-Address");
-                                                                VALIDATE("Block Order",Cust."Block Order");
-
-                                                                "Per Order one Whs.Shipment" := Cust."Per Order one Whs.Shipment";  //BEDAV LT 27.04.15
-
-                                                                CASE "Document Type" OF
-                                                                  "Document Type"::Order,
-                                                                  "Document Type"::"Return Order" : BEGIN
-                                                                    "Transfer Customer" := Cust."Transfer Customer";
-                                                                    "Transfer Cust. Location Code" := Cust."Transfer Cust. Location Code";
-                                                                  END;
-                                                                  "Document Type"::Invoice,
-                                                                  "Document Type"::"Credit Memo" : BEGIN
-                                                                    IF Cust."Transfer Customer" AND (Cust."Transfer Cust. Location Code" <> '') THEN
-                                                                      VALIDATE("Location Code",Cust."Transfer Cust. Location Code");
-                                                                  END;
-                                                                END;
-
-                                                                IF CurrFieldNo = FIELDNO("Sell-to Customer No.") THEN BEGIN
-                                                                  ShiptoAddress_LT.RESET;
-                                                                  ShiptoAddress_LT.SETRANGE("Customer No.","Sell-to Customer No.");
-                                                                  IF NOT ShiptoAddress_LT.ISEMPTY THEN
-                                                                    MESSAGE(Text001_L,"Sell-to Customer Name");
-                                                                END;
-                                                                // ..Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Verk. an Deb.-Nr.;
@@ -293,7 +226,6 @@
                                                                   IF xRec."Bill-to Customer No." = '' THEN
                                                                     InitRecord
                                                                   ELSE BEGIN
-                                                                    HideValidationDialog := TRUE;  // Fashion
                                                                     IF GetHideValidationDialog OR NOT GUIALLOWED THEN
                                                                       Confirmed := TRUE
                                                                     ELSE
@@ -313,7 +245,6 @@
 
                                                                 GetCust("Bill-to Customer No.");
                                                                 Cust.CheckBlockedCustOnDocs(Cust,"Document Type",FALSE,FALSE);
-                                                                "Customer Block Reason Code" := Cust."Customer Block Reason Code";  // Fashion BEDAV FD 26.01.17
                                                                 Cust.TESTFIELD("Customer Posting Group");
                                                                 PostingSetupMgt.CheckCustPostingGroupReceivablesAccount("Customer Posting Group");
                                                                 CheckCrLimit;
@@ -482,22 +413,11 @@
                                                                     "Ship-to County" := ShipToAddr.County;
                                                                     VALIDATE("Ship-to Country/Region Code",ShipToAddr."Country/Region Code");
                                                                     "Ship-to Contact" := ShipToAddr.Contact;
-                                                                    IF ShipToAddr."Shipment Method Code" <> '' THEN  // Fashion
-                                                                      "Shipment Method Code" := ShipToAddr."Shipment Method Code";
+                                                                    "Shipment Method Code" := ShipToAddr."Shipment Method Code";
                                                                     IF ShipToAddr."Location Code" <> '' THEN
                                                                       VALIDATE("Location Code",ShipToAddr."Location Code");
-
-                                                                    // Fashion...
-                                                                    // statt:
-                                                                    //  "Shipping Agent Code" := ShipToAddr."Shipping Agent Code";
-                                                                    //  "Shipping Agent Service Code" := ShipToAddr."Shipping Agent Service Code";
-                                                                    IF ShipToAddr."Shipping Agent Code" <> '' THEN
-                                                                      VALIDATE("Shipping Agent Code",ShipToAddr."Shipping Agent Code");
-
-                                                                    IF ShipToAddr."Shipping Agent Service Code" <> '' THEN
-                                                                      VALIDATE("Shipping Agent Service Code",ShipToAddr."Shipping Agent Service Code");
-                                                                    // ...Fashion
-
+                                                                    "Shipping Agent Code" := ShipToAddr."Shipping Agent Code";
+                                                                    "Shipping Agent Service Code" := ShipToAddr."Shipping Agent Service Code";
                                                                     IF ShipToAddr."Tax Area Code" <> '' THEN
                                                                       "Tax Area Code" := ShipToAddr."Tax Area Code";
                                                                     "Tax Liable" := ShipToAddr."Tax Liable";
@@ -534,15 +454,6 @@
                                                                     IF xRec."Tax Liable" <> "Tax Liable" THEN
                                                                       VALIDATE("Tax Liable");
                                                                   END;
-
-                                                                // Fashion..
-                                                                SalesLine_GT.RESET;
-                                                                SalesLine_GT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document Type","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document No.","No.");
-                                                                IF NOT SalesLine_GT.ISEMPTY THEN
-                                                                  SalesLine_GT.MODIFYALL("Ship-to Code","Ship-to Code");
-                                                                // ..Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Lief. an Code;
@@ -573,8 +484,6 @@
                                                                    NOT ("Order Date" = xRec."Order Date")
                                                                 THEN
                                                                   PriceMessageIfSalesLinesExist(FIELDCAPTION("Order Date"));
-
-                                                                UpdateSalesLines(FIELDCAPTION("Order Date"),FALSE);  // Fashion
                                                               END;
 
                                                    AccessByPermission=TableData 110=R;
@@ -615,11 +524,6 @@
                                                               ENU=Posting Date] }
     { 21  ;   ;Shipment Date       ;Date          ;OnValidate=BEGIN
                                                                 UpdateSalesLines(FIELDCAPTION("Shipment Date"),CurrFieldNo <> 0);
-
-                                                                // Fashion..
-                                                                IF "Document Type" = "Document Type"::Order THEN
-                                                                  VALIDATE("Valuta Days");
-                                                                // ..Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Warenausg.-Datum;
@@ -627,47 +531,21 @@
     { 22  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
-                                                   OnValidate=VAR
-                                                                DueDateCalcStartingDate_L@5079200 : Date;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Valuta Date" <> 0D THEN
-                                                                  DueDateCalcStartingDate_L := "Valuta Date"
-                                                                ELSE
-                                                                  BEGIN
-                                                                    IF "Document Type" = "Document Type"::Order THEN
-                                                                      DueDateCalcStartingDate_L := "Shipment Date"
-                                                                    ELSE
-                                                                      DueDateCalcStartingDate_L := "Document Date";
-                                                                  END;
-                                                                // ..Fashion
+                                                   OnValidate=BEGIN
                                                                 IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
                                                                   PaymentTerms.GET("Payment Terms Code");
                                                                   IF IsCreditDocType AND NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" THEN BEGIN
-                                                                    // Fashion...
-                                                                    VALIDATE("Due Date",DueDateCalcStartingDate_L);
-                                                                    // statt: VALIDATE("Due Date","Document Date");
-                                                                    // ...Fashion
+                                                                    VALIDATE("Due Date","Document Date");
                                                                     VALIDATE("Pmt. Discount Date",0D);
                                                                     VALIDATE("Payment Discount %",0);
                                                                   END ELSE BEGIN
-                                                                    // Fashion...
-                                                                    IF DueDateCalcStartingDate_L <> 0D THEN BEGIN
-                                                                      "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation",DueDateCalcStartingDate_L);
-                                                                      "Pmt. Discount Date" := CALCDATE(PaymentTerms."Discount Date Calculation",DueDateCalcStartingDate_L);
-                                                                    END;
-                                                                    // instead of:
-                                                                    // "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation","Document Date");
-                                                                    // "Pmt. Discount Date" := CALCDATE(PaymentTerms."Discount Date Calculation","Document Date");
-                                                                    // ..Fashion
+                                                                    "Due Date" := CALCDATE(PaymentTerms."Due Date Calculation","Document Date");
+                                                                    "Pmt. Discount Date" := CALCDATE(PaymentTerms."Discount Date Calculation","Document Date");
                                                                     IF NOT UpdateDocumentDate THEN
                                                                       VALIDATE("Payment Discount %",PaymentTerms."Discount %")
                                                                   END;
                                                                 END ELSE BEGIN
-                                                                  // Fashion..
-                                                                  VALIDATE("Due Date",DueDateCalcStartingDate_L);
-                                                                  // instead of: VALIDATE("Due Date","Document Date");
-                                                                  // ..Fashion
+                                                                  VALIDATE("Due Date","Document Date");
                                                                   IF NOT UpdateDocumentDate THEN BEGIN
                                                                     VALIDATE("Pmt. Discount Date",0D);
                                                                     VALIDATE("Payment Discount %",0);
@@ -682,11 +560,7 @@
 
                                                    CaptionML=[DEU=Zlg.-Bedingungscode;
                                                               ENU=Payment Terms Code] }
-    { 24  ;   ;Due Date            ;Date          ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Due Date"),FALSE);  // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Fälligkeitsdatum;
+    { 24  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
     { 25  ;   ;Payment Discount %  ;Decimal       ;OnValidate=BEGIN
                                                                 IF NOT (CurrFieldNo IN [0,FIELDNO("Posting Date"),FIELDNO("Document Date")]) THEN
@@ -709,7 +583,6 @@
     { 27  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
                                                    OnValidate=BEGIN
                                                                 TESTFIELD(Status,Status::Open);
-                                                                VALIDATE("Valuta Days");  // Fashion
                                                               END;
 
                                                    CaptionML=[DEU=Lieferbedingungscode;
@@ -717,12 +590,10 @@
     { 28  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    OnValidate=BEGIN
                                                                 TESTFIELD(Status,Status::Open);
-                                                                // Fashion .. commented out
-                                                                // IF ("Location Code" <> xRec."Location Code") AND
-                                                                //   (xRec."Sell-to Customer No." = "Sell-to Customer No.")
-                                                                // THEN
-                                                                //   MessageIfSalesLinesExist(FIELDCAPTION("Location Code"));
-                                                                // ..Fashion
+                                                                IF ("Location Code" <> xRec."Location Code") AND
+                                                                   (xRec."Sell-to Customer No." = "Sell-to Customer No.")
+                                                                THEN
+                                                                  MessageIfSalesLinesExist(FIELDCAPTION("Location Code"));
 
                                                                 UpdateShipToAddress;
                                                                 UpdateOutboundWhseHandlingTime;
@@ -1176,7 +1047,7 @@
                                                    OnLookup=VAR
                                                               Contact@1001 : Record 5050;
                                                             BEGIN
-                                                              IF "Sell-to Customer No." = '' THEN
+                                                              IF ("Sell-to Customer No." = '') AND ("Document Type" <> "Document Type"::Quote) THEN
                                                                 EXIT;
 
                                                               LookupContact("Sell-to Customer No.","Sell-to Contact No.",Contact);
@@ -1253,17 +1124,6 @@
     { 92  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
                                                               ENU=Ship-to County] }
     { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
-                                                   OnValidate=BEGIN
-                                                                // Fashion..
-                                                                SalesLine_GT.RESET;
-                                                                SalesLine_GT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document Type","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document No.","No.");
-                                                                IF NOT SalesLine_GT.ISEMPTY THEN
-                                                                  SalesLine_GT.MODIFYALL("Ship-to Country/Region Code","Ship-to Country/Region Code");
-                                                                // ..Fashion
-                                                              END;
-
                                                    CaptionML=[DEU=Lief. an Länder-/Regionscode;
                                                               ENU=Ship-to Country/Region Code] }
     { 94  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
@@ -1283,11 +1143,6 @@
     { 99  ;   ;Document Date       ;Date          ;OnValidate=BEGIN
                                                                 IF xRec."Document Date" <> "Document Date" THEN
                                                                   UpdateDocumentDate := TRUE;
-
-                                                                // Fashion..
-                                                                IF "Document Type" <> "Document Type"::Order THEN
-                                                                  VALIDATE("Valuta Days");
-                                                                // ..Fashion
                                                                 VALIDATE("Payment Terms Code");
                                                                 VALIDATE("Prepmt. Payment Terms Code");
                                                               END;
@@ -1467,13 +1322,6 @@
                                                                    (CurrFieldNo <> 0)
                                                                 THEN
                                                                   EXIT;
-
-                                                                // Fashion...
-                                                                IF SkipUpdateVATDiscByWhse_G AND
-                                                                   ("VAT Base Discount %" = xRec."VAT Base Discount %")
-                                                                THEN
-                                                                  EXIT;
-                                                                // ...Fashion
 
                                                                 SalesLine.SETRANGE("Document Type","Document Type");
                                                                 SalesLine.SETRANGE("Document No.","No.");
@@ -2136,8 +1984,6 @@
                                                                 TESTFIELD(Status,Status::Open);
                                                                 IF "Promised Delivery Date" <> xRec."Promised Delivery Date" THEN
                                                                   UpdateSalesLines(FIELDCAPTION("Promised Delivery Date"),CurrFieldNo <> 0);
-
-                                                                VALIDATE("Shipment Date","Promised Delivery Date");  // Fashion
                                                               END;
 
                                                    AccessByPermission=TableData 99000880=R;
@@ -2237,620 +2083,9 @@
                                                                     RespCenter.TABLECAPTION,UserSetupMgt.GetSalesFilter2("Assigned User ID"));
                                                               END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
-    { 5079200;;Allocation Document No.;Code20     ;CaptionML=[DEU=Zuteilungsbelegnr.;
-                                                              ENU=Allocation Document];
-                                                   Description=FN }
-    { 5079241;;Block Order         ;Boolean       ;OnValidate=VAR
-                                                                SalesLine_LT@5079200 : Record 37;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                SalesLine_LT.RESET;
-                                                                SalesLine_LT.SETRANGE("Document Type","Document Type");
-                                                                SalesLine_LT.SETRANGE("Document No.","No.");
-                                                                SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-                                                                IF SalesLine_LT.FIND('-') THEN REPEAT
-                                                                  IF "Block Order" THEN
-                                                                    SalesLine_LT."Block Order Quantity" := SalesLine_LT.Quantity
-                                                                  ELSE
-                                                                    SalesLine_LT."Block Order Quantity" := 0;
-                                                                  SalesLine_LT.MODIFY;
-                                                                UNTIL SalesLine_LT.NEXT = 0;
-
-                                                                SalesLine_GT.RESET;
-                                                                SalesLine_GT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document Type","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document No.","No.");
-                                                                IF NOT SalesLine_GT.ISEMPTY THEN
-                                                                  SalesLine_GT.MODIFYALL("Block Order","Block Order");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Blockauftrag;
-                                                              ENU=Block Order];
-                                                   Description=FN }
-    { 5079242;;Attached to Block Order No.;Code20 ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
-                                                   CaptionML=[DEU=Gehört zu Blockauftragsnr.;
-                                                              ENU=Attached to Block Order No.];
-                                                   Description=FN }
-    { 5079243;;Only One Shipment allowed;Boolean  ;CaptionML=[DEU=Einmal-Lieferung gewünscht;
-                                                              ENU=Only One Shipment allowed];
-                                                   Description=FN }
-    { 5079244;;Invoice Copies      ;Integer       ;OnValidate=VAR
-                                                                Customer_LT@5079200 : Record 18;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF CONFIRM(Text5079202_G,FALSE) THEN
-                                                                  IF Customer_LT.GET("Sell-to Customer No.") THEN BEGIN
-                                                                    Customer_LT."Invoice Copies" := "Invoice Copies";
-                                                                    Customer_LT.MODIFY;
-                                                                  END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Anzahl Rechnungskopien;
-                                                              ENU=Invoice Copies];
-                                                   Description=FN }
-    { 5079245;;Transfer Customer   ;Boolean       ;OnValidate=VAR
-                                                                InnercompanyPostingMgt_LC@5079200 : Codeunit 5232606;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF CurrFieldNo = FIELDNO("Transfer Customer") THEN BEGIN
-                                                                  IF NOT "Transfer Customer" THEN BEGIN
-                                                                    VALIDATE("Transfer Cust. Location Code",'');
-                                                                  END;
-                                                                END;
-
-                                                                InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(Rec,SalesLine,0); //Fashion BEDAV TJ 15.02.17
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Umlagerungsdebitor;
-                                                              ENU=Transfer Customer];
-                                                   Description=FN }
-    { 5079246;;Transfer Cust. Location Code;Code10;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
-                                                   OnValidate=VAR
-                                                                InnercompanyPostingMgt_LC@5079200 : Codeunit 5232606;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF CurrFieldNo = FIELDNO("Transfer Cust. Location Code") THEN BEGIN
-                                                                  VALIDATE("Transfer Customer","Transfer Cust. Location Code" <> '');
-                                                                END;
-
-                                                                InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(Rec,SalesLine,0); //Fashion BEDAV TJ 15.02.17
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Umlagerungsdebitor Lagerortcode;
-                                                              ENU=Transfer Cust. Location Code];
-                                                   Description=FN }
-    { 5079255;;Supplier Condition  ;Code10        ;TableRelation="Supplier Condition".Code WHERE (Type=CONST(Customer),
-                                                                                                  Source No.=FIELD(Sell-to Customer No.));
-                                                   OnValidate=VAR
-                                                                SupplierCondition_LT@5079200 : Record 5079255;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Supplier Condition" ='' THEN BEGIN
-                                                                  VALIDATE("Payment Terms Code",'');
-                                                                  VALIDATE("Valuta Days",0);
-                                                                  VALIDATE("Due Date",0D);
-                                                                  "Discount Type" := SupplierCondition_LT."Reducing Type";
-                                                                  "1. Discount %" := 0;
-                                                                  "2. Discount %" := 0;
-                                                                  "3. Discount %" := 0;
-                                                                  "4. Discount %" := 0;
-                                                                  "5. Discount %" := 0;
-                                                                  "Whole Discount %" := 0;
-                                                                  CalculateReduce_FN();
-                                                                  VALIDATE("Sell-to Customer No.");
-                                                                END ELSE
-                                                                IF SupplierCondition_LT.GET(SupplierCondition_LT.Type::Customer,"Sell-to Customer No.","Supplier Condition") THEN BEGIN
-                                                                  IF SupplierCondition_LT."Payment Terms Code" <> '' THEN   // BEDAV USC 17.07.14
-                                                                    VALIDATE("Payment Terms Code",SupplierCondition_LT."Payment Terms Code");
-                                                                  IF SupplierCondition_LT."Valuta Days" <> 0 THEN   // BEDAV USC 17.07.14
-                                                                    VALIDATE("Valuta Days",SupplierCondition_LT."Valuta Days");
-                                                                  IF SupplierCondition_LT."Fixed Due Date" <> 0D THEN
-                                                                    VALIDATE("Due Date",SupplierCondition_LT."Fixed Due Date");
-                                                                  IF SupplierCondition_LT.Season <> '' THEN
-                                                                    VALIDATE("Order Season",SupplierCondition_LT.Season);
-                                                                  IF SupplierCondition_LT."Def. Order Type (fix)" <> 0 THEN
-                                                                    VALIDATE("Order Type (fix)",SupplierCondition_LT."Def. Order Type (fix)");
-                                                                  "Discount Type" := SupplierCondition_LT."Reducing Type";
-                                                                  "1. Discount %" := SupplierCondition_LT."1. Reduce %";
-                                                                  "2. Discount %" := SupplierCondition_LT."2. Reduce %";
-                                                                  "3. Discount %" := SupplierCondition_LT."3. Reduce %";
-                                                                  "4. Discount %" := SupplierCondition_LT."4. Reduce %";
-                                                                  "5. Discount %" := SupplierCondition_LT."5. Reduce %";
-                                                                  "Whole Discount %" := SupplierCondition_LT."Whole Reduce %";
-                                                                  CalculateReduce_FN();
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Lieferantenkondition;
-                                                              ENU=Supplier Condition];
-                                                   Description=FN }
-    { 5079256;;Order Season        ;Code10        ;TableRelation=Season;
-                                                   OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Order Season"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Auftragssaisoncode;
-                                                              ENU=Order Season Code];
-                                                   Description=FN }
-    { 5079257;;Discount Type       ;Option        ;InitValue=Chain Discount;
-                                                   OnValidate=BEGIN
-                                                                CalculateReduce_FN;   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Rabattart;
-                                                              ENU=Discount Type];
-                                                   OptionCaptionML=[DEU=Addition,Kettenrabatt;
-                                                                    ENU=Addition,Chain Discount];
-                                                   OptionString=Addition,Chain Discount;
-                                                   Description=FN }
-    { 5079258;;1. Discount %       ;Decimal       ;OnValidate=BEGIN
-                                                                CalculateReduce_FN;   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=1. Rabatt %;
-                                                              ENU=1. Discount %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079259;;2. Discount %       ;Decimal       ;OnValidate=BEGIN
-                                                                CalculateReduce_FN;   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=2. Rabatt %;
-                                                              ENU=2. Discount %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079260;;3. Discount %       ;Decimal       ;OnValidate=BEGIN
-                                                                CalculateReduce_FN;   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=3. Rabatt %;
-                                                              ENU=3. Discount %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079261;;4. Discount %       ;Decimal       ;OnValidate=BEGIN
-                                                                CalculateReduce_FN;   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=4. Rabatt %;
-                                                              ENU=4. Discount %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079262;;5. Discount %       ;Decimal       ;OnValidate=BEGIN
-                                                                CalculateReduce_FN;   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=5. Rabatt %;
-                                                              ENU=5. Discount %];
-                                                   DecimalPlaces=1:1;
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079263;;Whole Discount %    ;Decimal       ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Whole Discount %"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Gesamtrabatt %;
-                                                              ENU=Whole Discount %];
-                                                   DecimalPlaces=1:3;
-                                                   Description=FN }
-    { 5079264;;Valuta Days         ;Integer       ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "Valuta Days" > 365 THEN
-                                                                  ERROR(Text5079203_G);
-
-                                                                IF "Document Type" = "Document Type"::Order THEN BEGIN
-                                                                  IF CurrFieldNo = FIELDNO("Valuta Days") THEN
-                                                                    TESTFIELD("Shipment Date");
-
-                                                                  IF ("Shipment Date" <> 0D) AND ("Valuta Days" <> 0) THEN
-                                                                    VALIDATE("Valuta Date","Shipment Date" + "Valuta Days")
-                                                                  ELSE
-                                                                    VALIDATE("Valuta Date",0D);
-                                                                END ELSE BEGIN
-                                                                  IF CurrFieldNo = FIELDNO("Valuta Days") THEN
-                                                                    TESTFIELD("Document Date");
-
-                                                                  IF ("Document Date" <> 0D) AND ("Valuta Days" <> 0) THEN
-                                                                    VALIDATE("Valuta Date","Document Date" + "Valuta Days")
-                                                                  ELSE
-                                                                    VALIDATE("Valuta Date",0D);
-                                                                END;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Valuta-Tage;
-                                                              ENU=Valuta Days];
-                                                   Description=FN }
-    { 5079265;;Valuta Date         ;Date          ;OnValidate=BEGIN
-                                                                // Fashion..
-                                                                IF "Document Type" = "Document Type"::Order THEN BEGIN
-                                                                  IF CurrFieldNo = FIELDNO("Valuta Date") THEN
-                                                                    TESTFIELD("Shipment Date");
-
-                                                                  IF ("Shipment Date" <> 0D) AND ("Valuta Date" <> 0D) THEN
-                                                                    "Valuta Days" := "Valuta Date" - "Shipment Date"
-                                                                  ELSE
-                                                                    "Valuta Days" := 0;
-                                                                END ELSE BEGIN
-                                                                  IF CurrFieldNo = FIELDNO("Valuta Date") THEN
-                                                                    TESTFIELD("Document Date");
-
-                                                                  IF ("Document Date" <> 0D) AND ("Valuta Date" <> 0D) THEN
-                                                                    "Valuta Days" := "Valuta Date" - "Document Date"
-                                                                  ELSE
-                                                                    "Valuta Days" := 0;
-                                                                END;
-
-                                                                VALIDATE("Payment Terms Code");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Valuta-Datum;
-                                                              ENU=Valuta Date];
-                                                   Description=FN }
-    { 5079270;;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
-                                                   OnValidate=VAR
-                                                                OrderType_LT@5079200 : Record 5079204;
-                                                                Text001_L@5079201 : TextConst 'DEU=Die Änderung wurde verhindert, weil die Auftragsart %1 eine Bestandsprüfung voraussetzt.\\Änderungen in eine Auftragsart ohne Bestandsführung sind erlaubt.;ENU=The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.';
-                                                              BEGIN
-                                                                // Fashion..
-                                                                // BEDAV SF 22.04.15...
-                                                                IF xRec."Order Type (variable)" <> "Order Type (variable)" THEN BEGIN
-                                                                  IF "Order Type (variable)" <> '' THEN BEGIN
-                                                                    OrderType_LT.GET(OrderType_LT.Type::Sale,"Order Type (variable)");
-                                                                    IF OrderType_LT."Check Availability" THEN
-                                                                      ErrorIfSalesLinesExist_FN(FIELDCAPTION("Order Type (variable)"),STRSUBSTNO(Text001_L,"Order Type (variable)"));
-                                                                  END ELSE
-                                                                    ErrorIfSalesLinesExist_FN(FIELDCAPTION("Order Type (variable)"),STRSUBSTNO(Text001_L,"Order Type (variable)"));
-                                                                END;
-                                                                // ...BEDAV SF 22.04.15
-
-                                                                UpdateSalesLines(FIELDCAPTION("Order Type (variable)"),FALSE);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Auftragsart (variabel);
-                                                              ENU=Order Type (variable)];
-                                                   Description=FN }
-    { 5079360;;Created from Commission;Boolean    ;CaptionML=[DEU=Erstellt aus Provisionsbeleg;
-                                                              ENU=Created from Commission];
-                                                   Description=FN }
-    { 5079361;;Agent No.           ;Code20        ;TableRelation=Agent;
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                TESTFIELD(Status,Status::Open);
-                                                                UpdateSalesLines(FIELDCAPTION("Agent No."),FALSE);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Vertreternr.;
-                                                              ENU=Agent No.];
-                                                   Description=FN }
-    { 5079362;;Option Order        ;Boolean       ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Option Order"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Optionauftrag;
-                                                              ENU=Option Order];
-                                                   Description=FN }
-    { 5079363;;Option Order End Date;Date         ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Option Order End Date"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Optionauftrag Endedatum;
-                                                              ENU=Option Order End Date];
-                                                   Description=FN }
-    { 5079364;;Customer Type       ;Option        ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Customer Type"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kundenart;
-                                                              ENU=Customer Type];
-                                                   OptionCaptionML=[DEU=Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner;
-                                                                    ENU=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner];
-                                                   OptionString=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner;
-                                                   Description=FN }
-    { 5079365;;Business Type       ;Option        ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Business Type"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Geschäftstyp;
-                                                              ENU=Business Type];
-                                                   OptionCaptionML=[DEU=Großhandel,Einzelhandel;
-                                                                    ENU=Whole Sale,Retail];
-                                                   OptionString=Whole Sale,Retail;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079366;;Order Type (fix)    ;Option        ;OnValidate=BEGIN
-                                                                UpdateSalesLines(FIELDCAPTION("Order Type (fix)"),FALSE);   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Auftragsart (fix);
-                                                              ENU=Order Type (fix)];
-                                                   OptionCaptionML=[DEU=" ,Vororder,Nachorder,Muster,Posten";
-                                                                    ENU=" ,Preorder,Immediatly Order,Sample,Special"];
-                                                   OptionString=[ ,Preorder,Immediatly Order,Sample,Special];
-                                                   Description=FN }
-    { 5079376;;Priority            ;Integer       ;OnValidate=BEGIN
-                                                                // Fashion..
-                                                                SalesLine_GT.RESET;
-                                                                SalesLine_GT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document Type","Document Type");
-                                                                SalesLine_GT.SETRANGE("Document No.","No.");
-                                                                IF NOT SalesLine_GT.ISEMPTY THEN
-                                                                  SalesLine_GT.MODIFYALL(Priority,Priority);
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Priorität;
-                                                              ENU=Priority];
-                                                   Description=FN }
-    { 5079381;;Order Quantity      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line".Quantity WHERE (Document Type=FIELD(Document Type),
-                                                                                                Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Auftragsmenge;
-                                                              ENU=Order Quantity];
-                                                   DecimalPlaces=0:3;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079382;;Outstanding Order Quantity;Decimal ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line"."Outstanding Quantity" WHERE (Document Type=FIELD(Document Type),
-                                                                                                              Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Restauftragsmenge;
-                                                              ENU=Outstanding Order Quantity];
-                                                   DecimalPlaces=0:3;
-                                                   BlankZero=Yes;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079383;;Order Amount        ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line".Amount WHERE (Document Type=FIELD(Document Type),
-                                                                                              Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Auftragswert;
-                                                              ENU=Order Amount];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079384;;Net Outstanding Order Amount;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line"."Net Outstanding Amount" WHERE (Document Type=FIELD(Document Type),
-                                                                                                                Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Restauftragswert (netto);
-                                                              ENU=Net Outstanding Order Amount];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079385;;Outstanding Qty. (Base);Decimal    ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line"."Outstanding Qty. (Base)" WHERE (Document Type=FIELD(Document Type),
-                                                                                                                 Document No.=FIELD(No.),
-                                                                                                                 Location Code=FIELD(Location Filter)));
-                                                   CaptionML=[DEU=Restauftragsmenge (Basis);
-                                                              ENU=Outstanding Qty. (Base)];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079386;;Outstanding Amt.incl. VAT(LCY);Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line"."Outstanding Amount (LCY)" WHERE (Document Type=FIELD(Document Type),
-                                                                                                                  Document No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Restauftragsbetrag brutto (MW);
-                                                              ENU=Outstanding Amt.incl. VAT(LCY)];
-                                                   Description=FN;
-                                                   Editable=No;
-                                                   AutoFormatType=1 }
-    { 5079387;;Amount to invoice incl VAT;Decimal ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line".Amount WHERE (Document Type=FIELD(Document Type),
-                                                                                              Document No.=FIELD(No.),
-                                                                                              Location Code=FIELD(Location Filter)));
-                                                   CaptionML=[DEU=Wert zu fakturieren brutto;
-                                                              ENU=Amount to invoice incl VAT];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079388;;Amount to invoice inc VAT(LCY);Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Sales Line".Amount WHERE (Document Type=FIELD(Document Type),
-                                                                                              Document No.=FIELD(No.),
-                                                                                              Location Code=FIELD(Location Filter)));
-                                                   CaptionML=[DEU=Wert zu fakturieren brutto(MW);
-                                                              ENU=Amount to invoice inc VAT(LCY)];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079389;;Collective Delivery ;Boolean       ;CaptionML=[DEU=Sammellieferung;
-                                                              ENU=Collective Delivery];
-                                                   Description=FN WHS }
-    { 5079442;;PRICAT Catalog      ;Boolean       ;CaptionML=[DEU=PRICAT Katalog;
-                                                              ENU=PRICAT Catalog];
-                                                   Description=FN EDI }
-    { 5079447;;Substitute Order    ;Boolean       ;CaptionML=[DEU=Ersatzauftrag;
-                                                              ENU=Substitute Order];
-                                                   Description=FN }
-    { 5079448;;From Return Order No.;Code20       ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Return Order),
-                                                                                           No.=FIELD(From Return Order No.));
-                                                   CaptionML=[DEU=Aus Reklamationnr.;
-                                                              ENU=From Return Order];
-                                                   Description=FN }
-    { 5079449;;Last Modification User ID;Code50   ;CaptionML=[DEU=Letzte Änderung Benutzer;
-                                                              ENU=Last Modification User ID];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079450;;Last Modification Date;Date        ;CaptionML=[DEU=Letzte Änderung Datum;
-                                                              ENU=Last Modification Date];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079451;;Last Modification Time;Time        ;CaptionML=[DEU=Letzte Änderung Uhrzeit;
-                                                              ENU=Last Modification Time];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079452;;Deleted manually    ;Boolean       ;CaptionML=[DEU=Manuell gelöscht;
-                                                              ENU=Deleted manually];
-                                                   Description=FN }
-    { 5079453;;Cust. Comment       ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Comment Line" WHERE (Table Name=CONST(Customer),
-                                                                                           No.=FIELD(Sell-to Customer No.)));
-                                                   CaptionML=[DEU=Deb. Bemerkung;
-                                                              ENU=Comment];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079490;;Payment Terms Description;Text50   ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Terms".Description WHERE (Code=FIELD(Payment Terms Code)));
-                                                   CaptionML=[DEU=Zlg.-Bedingung Beschreibung;
-                                                              ENU=Payment Terms Description];
-                                                   Description=FN USC 30.07.14;
-                                                   Editable=No }
-    { 5079491;;Shipment Method Description;Text50 ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipment Method".Description WHERE (Code=FIELD(Shipment Method Code)));
-                                                   CaptionML=[DEU=Lieferbedingung Beschreibung;
-                                                              ENU=Shipment Method Description];
-                                                   Description=FN USC 30.07.14;
-                                                   Editable=No }
-    { 5079492;;Payment Method Description;Text50  ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Method".Description WHERE (Code=FIELD(Payment Method Code)));
-                                                   CaptionML=[DEU=Zahlungsform Beschreibung;
-                                                              ENU=Payment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079493;;Per Order one Whs.Shipment;Boolean ;CaptionML=[DEU=Pro Auftrag ein Warenausgang;
-                                                              ENU=Per Order one Whs.Shipment];
-                                                   Description=FN LT 27.04.15 }
-    { 5157894;;Payment Bank Code   ;Code20        ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Bill-to Customer No.));
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
-    { 5232600;;IC Source Company   ;Text30        ;TableRelation=Company;
-                                                   CaptionML=[DEU=IC Herkunftsmandant;
-                                                              ENU=IC Source Company];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232601;;IC Source Subtype   ;Option        ;CaptionML=[DEU=IC Herkunftsunterart;
-                                                              ENU=IC Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232602;;IC Source No.       ;Code20        ;CaptionML=[DEU=IC Herkunftsnr.;
-                                                              ENU=IC Source No.];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232603;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
-                                                              ENU=IC Transaction No.];
-                                                   Description=FN IC;
-                                                   Editable=No }
-    { 5232604;;Transfer Order No.  ;Code20        ;TableRelation="Transfer Header";
-                                                   CaptionML=[DEU=Umlagerungsauftragsnummer;
-                                                              ENU=Transfer Order No.];
-                                                   Description=FN BEDAV TJ 13.02.17 }
-    { 5232650;;DontPostFashWhsePostingInC80;Boolean;
-                                                   CaptionML=[DEU=DontPostFashWhsePostingInC80;
-                                                              ENU=DontPostFashWhsePostingInC80];
-                                                   Description=FN WHS, NUR INTERN temp. füllen, analog Ship, Invoice Felder }
-    { 5232720;;Last Tracking ID    ;Code20        ;CaptionML=[DEU=Letzte Tracking ID;
-                                                              ENU=Last Tracking ID];
-                                                   Description=FN SAL }
-    { 5407541;;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
-                                                   CaptionML=[DEU=Webshopkanalcode;
-                                                              ENU=Webshop Channel Code];
-                                                   NotBlank=Yes;
-                                                   Description=FN BE.Commerce }
-    { 5407680;;Prepayment for Whse.Shipm.;Code20  ;CaptionML=[DEU=Vorauszahlung f. WA;
-                                                              ENU=Prepayment for Whse. Shipm.];
-                                                   Description=FN SF 15.03.16;
-                                                   Editable=No }
-    { 5407699;;Need Freight Cost Check;Boolean    ;CaptionML=[DEU=Frachtkostenprüfung notwendig;
-                                                              ENU=Need Freight Cost Check];
-                                                   Description=FN FK SF 26.02.16;
-                                                   Editable=No }
-    { 5407700;;Freight Cost Checked;Boolean       ;OnValidate=VAR
-                                                                Text001_L@63000 : TextConst 'DEU=%1 und %2 wurden auf Datum %3 gesetzt.;ENU=%1 and %2 was set to Date %3.';
-                                                              BEGIN
-                                                                IF "Freight Cost Checked" THEN
-                                                                  TESTFIELD("Need Freight Cost Check");
-
-                                                                IF "Freight Cost Checked" THEN BEGIN
-                                                                  VALIDATE("Posting Date",WORKDATE);
-                                                                  VALIDATE("Document Date",WORKDATE);
-                                                                  MESSAGE(Text001_L,FIELDCAPTION("Posting Date"),FIELDCAPTION("Document Date"),FORMAT(WORKDATE));
-                                                                END;
-                                                              END;
-
-                                                   CaptionML=[DEU=Frachtkosten geprüft;
-                                                              ENU=Freight Cost Checked];
-                                                   Description=FN FK SF 26.02.16 }
-    { 5407701;;Freight Cost From Shop;Boolean     ;CaptionML=[DEU=Frachtkosten vom Shop;
-                                                              ENU=Freight Cost From Shop];
-                                                   Description=FN FK SF 01.03.16 }
-    { 5407702;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN CZ 12.04.16 }
-    { 5407703;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9;
-                                                   Description=FN CZ 12.04.16 }
-    { 5407704;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN CZ 12.04.16 }
-    { 5407705;;Customer Block Reason Code;Code10  ;TableRelation="Customer Block Reason";
-                                                   CaptionML=[DEU=Debitorensperrgrund Code;
-                                                              ENU=Customer Block Reason Code];
-                                                   Description=FN FD 26.01.17 }
-    { 5407706;;Customer Block Reason Descript;Text50;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Customer Block Reason".Description WHERE (Code=FIELD(Customer Block Reason Code)));
-                                                   CaptionML=[DEU=Debitorensperrgrund;
-                                                              ENU=Customer Block Reason Description];
-                                                   Description=FN FD 26.01.17;
-                                                   Editable=No }
-    { 5483207;;Installment Plan Exist;Boolean     ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Installment Plan" WHERE (Document No.=FIELD(No.),
-                                                                                               Document Type=FIELD(Document Type),
-                                                                                               Entry Entry No.=CONST(0)));
-                                                   CaptionML=[DEU=Ratenzahlungsplan vorhanden;
-                                                              ENU=Installment Exist];
-                                                   Description=INS;
-                                                   Editable=No }
-    { 5483208;;Installment Template;Code10        ;TableRelation="Installment Template".Code WHERE (Code=FIELD(Installment Template),
-                                                                                                    Type=FIELD(Installment Template Type));
-                                                   OnLookup=VAR
-                                                              "+++OPplus+++"@5157804 : Integer;
-                                                              InstallmentTemplateOverview@5157803 : Page 5483208;
-                                                              InstallmentTemplate@5157802 : Record 5483208;
-                                                            BEGIN
-                                                              // gbedv INS -------------------------------------------------- BEGIN
-                                                              InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
-                                                              CLEAR(InstallmentTemplateOverview);
-                                                              InstallmentTemplateOverview.LOOKUPMODE(TRUE);
-                                                              InstallmentTemplateOverview.SETTABLEVIEW(InstallmentTemplate);
-                                                              IF InstallmentTemplateOverview.RUNMODAL = ACTION::LookupOK THEN BEGIN
-                                                                InstallmentTemplateOverview.GETRECORD(InstallmentTemplate);
-                                                                "Installment Template Type" := InstallmentTemplate.Type;
-                                                                VALIDATE("Installment Template",InstallmentTemplate.Code);
-                                                              END;
-                                                              // gbedv INS -------------------------------------------------- END
-                                                            END;
-
-                                                   CaptionML=[DEU=Ratenzahlungsvorlage;
-                                                              ENU=Installment Template];
-                                                   Description=INS }
-    { 5483209;;Installment Template Type;Option   ;CaptionML=[DEU=Ratenzahlungsvorlagenart;
-                                                              ENU=Installment Template Type];
-                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
-                                                                    ENU=General,Customer,Vendor];
-                                                   OptionString=General,Customer,Vendor;
-                                                   Description=INS }
   }
   KEYS
   {
@@ -2863,7 +2098,6 @@
     {    ;Document Type,Sell-to Contact No.        }
     {    ;Bill-to Contact No.                      }
     {    ;Incoming Document Entry No.              }
-    {    ;Status,Shipment Date,Responsibility Center }
     {    ;Document Date                            }
   }
   FIELDGROUPS
@@ -2959,30 +2193,17 @@
       Text070@1096 : TextConst 'DEU=%1 kann aufgrund eines offenen Warenausgangs für %3 nicht in %2 geändert werden.;ENU=You cannot change %1  to %2 because an open warehouse shipment exists for the %3.';
       BilltoCustomerNoChanged@1121 : Boolean;
       SelectNoSeriesAllowed@1067 : Boolean;
-      PrepaymentInvoicesNotPaidErr@1011 : TextConst '@@@=You cannot post the document of type Order with the number 1001 before all related prepayment invoices are posted.;DEU=You cannot post the document of type %1 with the number %2 before all related prepayment invoices are posted.;ENU=You cannot post the document of type %1 with the number %2 before all related prepayment invoices are posted.';
+      PrepaymentInvoicesNotPaidErr@1011 : TextConst '@@@=You cannot post the document of type Order with the number 1001 before all related prepayment invoices are posted.;DEU=Sie können den Beleg vom Typ %1 mit der Nummer %2 nicht buchen, bevor alle zugehörigen Vorauszahlungsrechnungen gebucht worden sind.;ENU=You cannot post the document of type %1 with the number %2 before all related prepayment invoices are posted.';
       Text072@1013 : TextConst 'DEU=Für den Beleg vom Typ ''%1'' mit der Nummer %2 sind unbezahlte Vorauszahlungsrechnungen vorhanden.;ENU=There are unpaid prepayment invoices related to the document of type %1 with the number %2.';
       DeferralLineQst@1044 : TextConst 'DEU=Möchten Sie die Abgrenzungspläne für die Zeilen aktualisieren?;ENU=Do you want to update the deferral schedules for the lines?';
       SynchronizingMsg@1026 : TextConst 'DEU=Wird synchronisiert ...\ von: Verkaufskopf mit %1\ zu: Montagekopf mit %2.;ENU=Synchronizing ...\ from: Sales Header with %1\ to: Assembly Header with %2.';
       EstimateTxt@1023 : TextConst 'DEU=Schätzung;ENU=Estimate';
       ShippingAdviceErr@1029 : TextConst 'DEU=Dieser Auftrag muss eine vollständige Lieferung darstellen.;ENU=This order must be a complete shipment.';
-      FashSetup_GT@5079207 : Record 5079200;
-      SalesLine_GT@5079208 : Record 37;
-      TempDocCommissionLine_GTT@5079200 : TEMPORARY Record 5079336;
-      Text5079200_G@5079205 : TextConst 'DEU=Änderungen verworfen.;ENU=Discard Changes.';
-      Text5079201_G@5079204 : TextConst 'DEU=Orderzeilen aktualisieren ?;ENU=Update Purchase Lines?';
-      Text5079202_G@5079203 : TextConst 'DEU=Wollen Sie dieses Feld in den Stammdaten des Debitoren ändern?;ENU=Do you want to change this field in the customer master data?';
-      Text5079203_G@5079201 : TextConst 'DEU=Zu viele Valuta-Tage.;ENU=To much valuta days.';
-      SkipUpdateVATDiscByWhse_G@5079206 : Boolean;
-      IsCalledByICUpdate_G@5079202 : Boolean;
-      IsCalledFromSalesPrice_G@5079209 : Boolean;
       PostedDocsToPrintCreatedMsg@1084 : TextConst 'DEU=Mindestens ein entsprechender gebuchter Beleg wurde während des Löschens generiert, um die Lücken in der Buchungsnr.-Serie zu füllen. Sie können die Belege über das entsprechende Belegarchiv anzeigen oder drucken.;ENU=One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.';
       DocumentNotPostedClosePageQst@1061 : TextConst 'DEU=Der Beleg wurde nicht gebucht.\Möchten Sie den Assistenten wirklich beenden?;ENU=The document has not been posted.\Are you sure you want to exit?';
       SelectCustomerTemplateQst@1008 : TextConst 'DEU=Möchten Sie die Debitorenvorlage auswählen?;ENU=Do you want to select the customer template?';
       ModifyCustomerAddressNotificationLbl@1062 : TextConst 'DEU=Adresse aktualisieren;ENU=Update the address';
       DontShowAgainActionLbl@1064 : TextConst 'DEU=Nicht mehr anzeigen;ENU=Don''t show again';
-      DontShowAgainFunctionTok@1075 : TextConst 'DEU=BenachrichtigungFürAktuellenBenutzerAusblenden;ENU=HideNotificationForCurrentUser';
-      UpdateAddressWithSellToAddressFunctionTok@1079 : TextConst 'DEU=VerkaufAnDebitorAdressfelderAusVerkaufsbelegKopieren;ENU=CopySellToCustomerAddressFieldsFromSalesDocument';
-      UpdateAddressWithBilltoAddressTok@1080 : TextConst 'DEU=RechnungAnDebitorAdressfelderAusVerkaufbelegKopieren;ENU=CopyBillToCustomerAddressFieldsFromSalesDocument';
       ModifyCustomerAddressNotificationMsg@1063 : TextConst '@@@="%1=customer name";DEU=Die eingegebene Adresse für %1 weicht von der vorhandenen Adresse des Debitors ab.;ENU=The address you entered for %1 is different from the customer''s existing address.';
       ValidVATNoMsg@1254 : TextConst 'DEU=Die USt-IdNr. ist gültig.;ENU=The VAT registration number is valid.';
       InvalidVatRegNoMsg@1255 : TextConst 'DEU=Die USt-IdNr. ist nicht gültig. Geben Sie die Nummer erneut ein.;ENU=The VAT registration number is not valid. Try entering the number again.';
@@ -3183,14 +2404,14 @@
       EXIT(NoSeriesMgt.GetNoSeriesWithCheck(NoSeriesCode,SelectNoSeriesAllowed,"No. Series"));
     END;
 
-    LOCAL PROCEDURE GetPostingNoSeriesCode@8() : Code[10];
+    LOCAL PROCEDURE GetPostingNoSeriesCode@8() : Code[20];
     BEGIN
       IF IsCreditDocType THEN
         EXIT(SalesSetup."Posted Credit Memo Nos.");
       EXIT(SalesSetup."Posted Invoice Nos.");
     END;
 
-    LOCAL PROCEDURE GetPostingPrepaymentNoSeriesCode@59() : Code[10];
+    LOCAL PROCEDURE GetPostingPrepaymentNoSeriesCode@59() : Code[20];
     BEGIN
       IF IsCreditDocType THEN
         EXIT(SalesSetup."Posted Prepmt. Cr. Memo Nos.");
@@ -3294,10 +2515,6 @@
           SalesLine.SETRANGE("Document No.","No.");
           IF SalesLine.FINDSET THEN BEGIN
             TempReservEntry.DELETEALL;
-            // beterna MTH 08.03.18...
-            TempDocCommissionLine_GTT.RESET;
-            TempDocCommissionLine_GTT.DELETEALL;
-            // ...beterna MTH 08.03.18
             RecreateReservEntryReqLine(TempSalesLine,TempATOLink,ATOLink);
             ItemChargeAssgntSales.SETRANGE("Document Type","Document Type");
             ItemChargeAssgntSales.SETRANGE("Document No.","No.");
@@ -3345,7 +2562,6 @@
               CopyReservEntryFromTemp(TempSalesLine,SalesLine."Line No.");
               RecreateReqLine(TempSalesLine,SalesLine."Line No.",FALSE);
               SynchronizeForReservations(SalesLine,TempSalesLine);
-              RecreateCommissionLines_FN(TempSalesLine,SalesLine."Line No.",FALSE);  // Fashion PROV
 
               IF TempATOLink.AsmExistsForSalesLine(TempSalesLine) THEN BEGIN
                 ATOLink := TempATOLink;
@@ -3610,8 +2826,6 @@
       IF SalesLine.FINDSET THEN BEGIN
         ReservMgt.DeleteDocumentReservation(DATABASE::"Sales Line","Document Type","No.",GetHideValidationDialog);
         REPEAT
-          SalesLine.SetIsCalledByICUpdate_FN(IsCalledByICUpdate_G);  // Fashion IC
-
           SalesLine.SuspendStatusCheck(TRUE);
           SalesLine.DELETE(TRUE);
         UNTIL SalesLine.NEXT = 0;
@@ -4055,12 +3269,6 @@
             Location.Name,Location."Name 2",Location.Address,Location."Address 2",Location.City,
             Location."Post Code",Location.County,Location."Country/Region Code");
           "Ship-to Contact" := Location.Contact;
-
-          // Fashion BEDAV FL 04.04.16...
-          VALIDATE("Shipping Agent Code",Location."Shipping Agent Code");
-          VALIDATE("Shipping Agent Service Code",Location."Shipping Agent Service Code");
-          // ...Fashion BEDAV FL 04.04.16
-
         END ELSE BEGIN
           CompanyInfo.GET;
           "Ship-to Code" := '';
@@ -4543,6 +3751,7 @@
       SalesLine.SETRANGE("Document Type","Document Type");
       SalesLine.SETRANGE("Document No.","No.");
       SalesLine.SETRANGE("Drop Shipment",FALSE);
+      SalesLine.SETRANGE(Type,SalesLine.Type::Item);
       Result := TRUE;
       IF SalesLine.FINDSET THEN
         REPEAT
@@ -4609,8 +3818,7 @@
     BEGIN
       IF "No." = '' THEN BEGIN
         HideCreditCheckDialogue := FALSE;
-        IF NOT IsCalledFromSalesPrice_G THEN  // Fashion BEDAV USC 24.07.15
-          CheckCreditMaxBeforeInsert;
+        CheckCreditMaxBeforeInsert;
         HideCreditCheckDialogue := TRUE;
       END;
     END;
@@ -4646,8 +3854,7 @@
         REPEAT
           SalesLine.CreateDim(DATABASE::"G/L Account",TempSalesLine."No.",
             DATABASE::Job,TempSalesLine."Job No.",
-            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center",
-            DATABASE::Location,"Location Code");  // Fashion USC 29.04.14 DIM vom Lagerort
+            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center");
         UNTIL TempSalesLine.NEXT = 0;
     END;
 
@@ -4773,7 +3980,6 @@
         TempSalesLine.INSERT;
         CopyReservEntryToTemp(SalesLine);
         RecreateReqLine(SalesLine,0,TRUE);
-        RecreateCommissionLines_FN(SalesLine,0,TRUE);   // beterna MTH 08.03.18
       UNTIL SalesLine.NEXT = 0;
     END;
 
@@ -4791,8 +3997,6 @@
 
     LOCAL PROCEDURE CreateSalesLine@78(VAR TempSalesLine@1000 : TEMPORARY Record 37);
     BEGIN
-      SalesLine.SetNoCommCreation_FN(TRUE);  // beterna MTH 08.03.18
-
       SalesLine.INIT;
       SalesLine."Line No." := SalesLine."Line No." + 10000;
       SalesLine.VALIDATE(Type,TempSalesLine.Type);
@@ -4815,7 +4019,6 @@
         SalesLine.VALIDATE("Shipment Date",TempSalesLine."Shipment Date");
       END;
       SalesLine.INSERT;
-
       OnAfterCreateSalesLine(SalesLine,TempSalesLine);
     END;
 
@@ -4924,389 +4127,6 @@
         Confirmed := CONFIRM(DeferralLineQst,FALSE);
       IF Confirmed THEN
         UpdateSalesLines(SalesLine.FIELDCAPTION("Deferral Code"),FALSE);
-    END;
-
-    PROCEDURE "###Fashion###"@5079205();
-    BEGIN
-    END;
-
-    PROCEDURE CalculateReduce_FN@5079204();
-    VAR
-      SalesLine_LT@5079200 : Record 37;
-    BEGIN
-      // Fashion...
-      CASE "Discount Type" OF
-        "Discount Type"::Addition :
-          "Whole Discount %" := "1. Discount %" +
-                              "2. Discount %" +
-                              "3. Discount %" +
-                              "4. Discount %" +
-                              "5. Discount %";
-
-        "Discount Type"::"Chain Discount" :
-          "Whole Discount %" := (1 - (1 - "1. Discount %" / 100) *
-                                   (1 - "2. Discount %" / 100) *
-                                   (1 - "3. Discount %" / 100) *
-                                   (1 - "4. Discount %" / 100) *
-                                   (1 - "5. Discount %" / 100)
-                                    )* 100;
-        END;
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETRANGE("Document Type","Document Type");
-      SalesLine_LT.SETRANGE("Document No.","No.");
-      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-      IF SalesLine_LT.FIND('-') THEN BEGIN
-        IF CONFIRM(Text5079201_G,TRUE) THEN BEGIN
-          REPEAT
-            SalesLine_LT.VALIDATE("Line Discount %","Whole Discount %");
-            SalesLine_LT.MODIFY;
-          UNTIL SalesLine_LT.NEXT=0;
-        END ELSE
-          ERROR(Text5079200_G);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE SetSkipUpdateVATDiscByWhse_FN@5079203(SetSkip_P@5079200 : Boolean);
-    BEGIN
-      SkipUpdateVATDiscByWhse_G := SetSkip_P;  // Fashion
-    END;
-
-    PROCEDURE SetNoStyle_FN@5079202() : Text;
-    BEGIN
-      // Fashion...
-      IF Status = Status::Open THEN
-        EXIT('Attention');
-      EXIT('Standard');
-      // ...Fashion
-    END;
-
-    PROCEDURE SetShipDateStyle_FN@5079201() : Text;
-    BEGIN
-      // Fashion...
-      IF "Outstanding Order Quantity" > 0 THEN BEGIN
-        IF "Shipment Date" <= WORKDATE THEN
-          EXIT('Attention')
-        ELSE BEGIN
-          IF "Shipment Date" <= WORKDATE + 10 THEN
-            EXIT('AttentionAccent');
-        END;
-      END;
-      EXIT('Standard');
-      // ...Fashion
-    END;
-
-    PROCEDURE RecreateCommissionLines_FN@5079200(OldSalesLine_PT@5079203 : Record 37;NewLineNo_P@5079202 : Integer;ToTemp_P@5079201 : Boolean);
-    VAR
-      DocumentCommissionLine_LT@5079200 : Record 5079336;
-      SalesLine_LT@5079205 : Record 37;
-      CommissionMgt_LC@5079204 : Codeunit 5079326;
-    BEGIN
-      // Fashion PROV...
-      IF ToTemp_P THEN BEGIN
-        DocumentCommissionLine_LT.RESET;
-        DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
-        DocumentCommissionLine_LT.SETRANGE("Document Type",OldSalesLine_PT."Document Type");
-        DocumentCommissionLine_LT.SETRANGE("Document No.",OldSalesLine_PT."Document No.");
-        DocumentCommissionLine_LT.SETRANGE("Document Line No.",OldSalesLine_PT."Line No.");
-        DocumentCommissionLine_LT.LOCKTABLE;
-        IF DocumentCommissionLine_LT.FINDSET(FALSE,FALSE) THEN
-          REPEAT
-            TempDocCommissionLine_GTT := DocumentCommissionLine_LT;
-            TempDocCommissionLine_GTT.INSERT;
-          UNTIL DocumentCommissionLine_LT.NEXT = 0;
-        DocumentCommissionLine_LT.DELETEALL;
-      END ELSE BEGIN
-        TempDocCommissionLine_GTT.RESET;
-        TempDocCommissionLine_GTT.SETRANGE(Type,TempDocCommissionLine_GTT.Type::Sale);
-        TempDocCommissionLine_GTT.SETRANGE("Document Type",OldSalesLine_PT."Document Type");
-        TempDocCommissionLine_GTT.SETRANGE("Document No.",OldSalesLine_PT."Document No.");
-        TempDocCommissionLine_GTT.SETRANGE("Document Line No.",OldSalesLine_PT."Line No.");
-        TempDocCommissionLine_GTT.LOCKTABLE;
-        IF TempDocCommissionLine_GTT.FINDSET(FALSE,FALSE) THEN
-          REPEAT
-            // beterna MTH 08.03.18...
-            CLEAR(CommissionMgt_LC);
-            SalesLine_LT.GET(OldSalesLine_PT."Document Type",OldSalesLine_PT."Document No.",NewLineNo_P);
-            CommissionMgt_LC.DeleteSalesDocCommissionLines(SalesLine_LT);
-            // ...beterna MTH 08.03.18
-
-            DocumentCommissionLine_LT := TempDocCommissionLine_GTT;
-            DocumentCommissionLine_LT."Document Line No." := NewLineNo_P;
-            DocumentCommissionLine_LT.INSERT;
-          UNTIL TempDocCommissionLine_GTT.NEXT = 0;
-        TempDocCommissionLine_GTT.DELETEALL;
-      END;
-      // ...Fashion PROV
-    END;
-
-    PROCEDURE SetIsCalledByICUpdate_FN@5079206(IsCalledByICUpdate_P@5079200 : Boolean);
-    BEGIN
-      IsCalledByICUpdate_G := IsCalledByICUpdate_P;  // Fashion IC
-    END;
-
-    PROCEDURE GetLastScanInformation_FN@5079207(SalesHeader_PT@5079200 : Record 36;EAN_P@5079209 : Code[20];VAR LastScanItemNo_P@5079201 : Code[20];VAR LastScanItemDescription_P@5079202 : Text[50];VAR LastScanSize_P@5079203 : Code[10];VAR LastScanColour_P@5079204 : Code[35];VAR LastScanColourText_P@5079205 : Text[50];VAR LastEAN_P@5079206 : Code[20];VAR QtyScannedLastSKU_P@5079207 : Decimal;VAR QtyTotalScanned_P@5079208 : Decimal);
-    VAR
-      EAN_LT@5079210 : Record 5079220;
-      IdentCard_LT@5079217 : Record 5079201;
-      ColoursAssigned_LT@5079211 : Record 5079216;
-      SalesLine_LT@5079212 : Record 37;
-      BarcodeScanMgt_LC@5079213 : Codeunit 5079472;
-      ItemNo_L@5079214 : Code[20];
-      VariantCode_L@5079215 : Code[10];
-      SourceTable_L@5079216 : Integer;
-    BEGIN
-      // Fashion... //Aufruf in VK Belegen, wo gescannt werden kann
-      // BEDAV USC 26.10.15 LastScanColour_P Code10 => Code35
-      // beterna DAN 28.09.17..
-      SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P,ItemNo_L,VariantCode_L);
-      IF SourceTable_L = 0 THEN
-        EXIT;
-
-      CASE SourceTable_L OF
-        DATABASE::EAN:
-          BEGIN
-            EAN_LT.GET(EAN_P);
-            LastScanItemNo_P := EAN_LT."Item No.";
-            LastScanItemDescription_P := EAN_LT.Description;
-            LastScanSize_P := EAN_LT.Size;
-            LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
-            LastEAN_P := EAN_LT.Code;
-          END;
-        DATABASE::"Ident Card":
-          BEGIN
-            IdentCard_LT.GET(EAN_P);
-            LastScanItemNo_P := IdentCard_LT."Item No.";
-            LastScanItemDescription_P := IdentCard_LT.Description;
-            LastScanSize_P := IdentCard_LT.Size;
-            LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
-            LastEAN_P := IdentCard_LT."No.";
-          END;
-      END;
-
-      //ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
-      ColoursAssigned_LT.GET(LastScanItemNo_P,LastScanColour_P);
-      // ..beterna DAN 28.09.17
-      LastScanColourText_P:= ColoursAssigned_LT."Colour Description";
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      //SalesLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
-      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-      SalesLine_LT.SETRANGE("No.",ItemNo_L);
-      SalesLine_LT.SETRANGE("Variant Code",VariantCode_L);
-      SalesLine_LT.CALCSUMS(Quantity);
-      QtyScannedLastSKU_P := SalesLine_LT.Quantity;
-
-      //SalesLine_LT.SETRANGE("EAN-Code");
-      SalesLine_LT.SETRANGE("No.");
-      SalesLine_LT.SETRANGE("Variant Code");
-      SalesLine_LT.CALCSUMS(Quantity);
-      QtyTotalScanned_P := SalesLine_LT.Quantity;
-      // ...Fashion
-    END;
-
-    PROCEDURE InsertSalesLineFromItemNo2_FN@5079212(VAR ItemNo_P@5079202 : Code[20];SalesHeader_PT@5079201 : Record 36;OpenMatrix_P@5079200 : Boolean);
-    VAR
-      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge.;ENU=Cancelation not possible.';
-      SalesLine_LT@5079206 : Record 37;
-      Item_LT@5079205 : Record 27;
-      CommissionMgt_LC@5079207 : Codeunit 5079326;
-      SlsLineMatrix_LP@5079203 : Page 5079313;
-      NextLineNo_L@5079204 : Integer;
-    BEGIN
-      // Fashion..
-      // BEDAV SF 17.04.15
-      IF ItemNo_P = '' THEN
-        EXIT;
-
-      SalesHeader_PT.TESTFIELD(Status,SalesHeader_PT.Status::Open);
-
-      Item_LT.SETCURRENTKEY("No. 2");
-      Item_LT.SETRANGE("No. 2",ItemNo_P);
-
-      IF Item_LT.ISEMPTY THEN BEGIN
-        IF NOT Item_LT.GET(ItemNo_P) THEN
-          EXIT;
-      END ELSE
-        Item_LT.FINDFIRST;
-
-      ItemNo_P := '';
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
-      IF SalesLine_LT.FINDLAST THEN
-        NextLineNo_L := SalesLine_LT."Line No." + 10000
-      ELSE
-        NextLineNo_L := 10000;
-
-      SalesLine_LT.INIT;
-      SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
-      SalesLine_LT."Document No."  := SalesHeader_PT."No.";
-      SalesLine_LT."Line No."      := NextLineNo_L;
-      SalesLine_LT.INSERT(TRUE);
-
-      SalesLine_LT.VALIDATE(Type ,SalesLine_LT.Type::Item);
-      SalesLine_LT.VALIDATE("No.",Item_LT."No.");
-      SalesLine_LT.MODIFY;
-
-      IF SalesLine_LT."Agent No." <> '' THEN
-        CommissionMgt_LC.CreateSalesCommissionLines(SalesLine_LT);
-
-      IF OpenMatrix_P THEN BEGIN
-        COMMIT;
-        SlsLineMatrix_LP.SetSalesLine(SalesLine_LT,FALSE,TRUE);
-        SlsLineMatrix_LP.RUN; // nicht modal wg. trigger client addin
-      END;
-      // ..Fashion
-    END;
-
-    PROCEDURE PostMarkedDocuments_FN@5079208(VAR SalesHeader_PT@62300 : Record 36;Print_P@62302 : Boolean;AskConfirm_P@66001 : Boolean);
-    VAR
-      Text001_L@62301 : TextConst 'DEU=Wollen Sie die %1 markierten %2 buchen und drucken?;ENU=Would you like to post and print the %1 marked %2?';
-      SalesPostYesNo_LC@62303 : Codeunit 81;
-      SalesPostPrint_LC@62304 : Codeunit 82;
-      Text002_L@66000 : TextConst 'DEU=Wollen Sie die %1 markierten %2 buchen?;ENU=Would you like to post the %1 marked %2?';
-      Text003_L@5079200 : TextConst 'DEU=Es darf kein %1 im Stapel gebucht werden.;ENU=No Post with Document Typ %1';
-    BEGIN
-      // Fashion..
-      // BEDAV SF 17.04.15...
-      SalesHeader_PT.FINDSET(TRUE,FALSE);
-      IF SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type" :: Quote,
-                                            SalesHeader_PT."Document Type" :: "Blanket Order",
-                                            SalesHeader_PT."Document Type" :: Order,
-                                            SalesHeader_PT."Document Type" :: "Return Order"] THEN
-        ERROR(Text003_L,FORMAT(SalesHeader_PT."Document Type"));
-
-      //SalesHeader_PT.SETRANGE("Document Type",SalesHeader_PT."Document Type"::Invoice);
-      IF AskConfirm_P THEN BEGIN
-        IF Print_P THEN BEGIN
-          IF NOT CONFIRM(STRSUBSTNO(Text001_L,SalesHeader_PT.COUNT,FORMAT(SalesHeader_PT."Document Type"))) THEN
-            EXIT;
-        END ELSE BEGIN
-          IF NOT CONFIRM(STRSUBSTNO(Text002_L,SalesHeader_PT.COUNT,FORMAT(SalesHeader_PT."Document Type"))) THEN
-            EXIT;
-        END;
-      END;
-
-      SalesHeader_PT.FINDSET(TRUE,FALSE);
-      REPEAT
-        CLEAR(SalesPostPrint_LC);
-
-        CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader_PT);
-        COMMIT;
-
-        IF Print_P THEN
-          SalesPostPrint_LC.GetReport(SalesHeader_PT);
-        COMMIT;
-      UNTIL SalesHeader_PT.NEXT = 0;
-      // ...BEDAV SF 17.04.15
-      // ..Fashion
-    END;
-
-    PROCEDURE ErrorIfSalesLinesExist_FN@5079209(ChangedFieldName@1000 : Text;CustomText_P@62300 : Text);
-    VAR
-      Text001_L@66000 : TextConst 'DEU=Sie können das Feld %1 im Verkaufskopf nicht ändern, da Verkaufszeilen existieren!;ENU=You can not change field %1 on the sales header, because sales lines exists.';
-    BEGIN
-      // Fashion..
-      // BEDAV SF 22.04.15...
-      IF CustomText_P <> '' THEN
-        CustomText_P := '\\' + CustomText_P;
-      IF SalesLinesExist AND NOT HideValidationDialog THEN
-        ERROR(Text001_L + CustomText_P,ChangedFieldName);
-      // ...BEDAV SF 22.04.15
-      // ..Fashion
-    END;
-
-    PROCEDURE IsReorder_FN@5079227(SalesHeader_PT@62300 : Record 36) : Boolean;
-    VAR
-      OrderType_LT@62302 : Record 5079204;
-    BEGIN
-      // Fashion..
-      // BEDAV SF 04.05.15
-      IF SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type" :: Order THEN
-        EXIT(FALSE);
-
-      IF OrderType_LT.GET(OrderType_LT.Type::Sale,SalesHeader_PT."Order Type (variable)") AND
-        OrderType_LT."Check Availability"
-      THEN
-        EXIT(TRUE);
-
-      EXIT(FALSE);
-      // ..Fashion
-    END;
-
-    PROCEDURE SetIsCalledFromSalesPrice_FN@5079210(IsCalledFromSalesPrice_P@5079200 : Boolean);
-    BEGIN
-      IsCalledFromSalesPrice_G := IsCalledFromSalesPrice_P;  // Fashion BEDAV USC 24.07.15
-    END;
-
-    PROCEDURE CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN@5079211(SalesHeader_PT@5079200 : Record 36);
-    VAR
-      SalesLine_LT@5079204 : Record 37;
-      Customer1_LT@5079203 : Record 18;
-      Customer2_LT@5079202 : Record 18;
-      Location_LT@5079201 : Record 14;
-      Text001_L@5079205 : TextConst 'DEU=Beleg mit Artikeln ohne Lieferzeile sind nicht zulässig (Beleg %1, Zeile %2) für Lagerort %3.;ENU=Document with items without a shipment is not allowed (Document %1, line %2) for location %3.';
-      Item_LT@5079206 : Record 27;
-    BEGIN
-      // Fashion BEDAV FL 23.02.16...
-      // Rechnungen / Gutschriften dürfen nur Artikelzeilen haben bei denen eine Lieferung wurde
-      IF NOT (SalesHeader_PT."Document Type" IN [SalesHeader_PT."Document Type"::Invoice,SalesHeader_PT."Document Type"::"Credit Memo"]) THEN
-        EXIT;
-
-      Customer1_LT.GET(SalesHeader_PT."Sell-to Customer No.");
-      Customer2_LT.GET(SalesHeader_PT."Bill-to Customer No.");
-      IF (Customer1_LT."Transfer Customer" = TRUE) AND
-         (Customer2_LT."Transfer Customer" = TRUE) THEN
-        EXIT;                                                 // wenn beide Debitoren Umlagerungsdebitoren sind keine Prüfung
-
-      SalesLine_LT.RESET;
-      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
-      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
-      SalesLine_LT.SETRANGE("Document No." ,SalesHeader_PT."No.");
-      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-      SalesLine_LT.SETFILTER("No.",'<>%1','');
-      SalesLine_LT.SETFILTER("Variant Code",'<>%1','');
-      SalesLine_LT.SETRANGE("Is Innercompany Posting",FALSE);  // Fashion BEDAV TJ 13.02.17 wenn Innercompanybuchung Prüfung nicht notewendig, da Rechnung und Gutschrift ohne Lieferung erzeugt werden
-      CASE TRUE OF
-        SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Invoice:
-          SalesLine_LT.SETRANGE("Shipment No." ,'');
-        SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo":
-          SalesLine_LT.SETRANGE("Return Receipt No.",'');
-      END;
-      IF NOT SalesLine_LT.ISEMPTY THEN BEGIN
-        SalesLine_LT.FINDSET;
-        REPEAT
-          // BEDAV DAN 17.10.16 Beachten Service Artikel ..
-          Item_LT.GET(SalesLine_LT."No.");
-          IF Item_LT.Type = Item_LT.Type::Inventory THEN BEGIN
-          // ..BEDAV DAN 17.10.16
-            Location_LT.GET(SalesLine_LT."Location Code");
-            IF ((SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Invoice) AND (NOT Location_LT."Allow Sales Inv. with ItemShip")) OR
-             ((SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo") AND (NOT Location_LT."Allow Sales CrM. with ItemShip"))
-            THEN
-              ERROR(Text001_L,SalesLine_LT."Document No.",SalesLine_LT."Line No.",SalesLine_LT."Location Code");
-          END;     // BEDAV DAN 17.10.16
-        UNTIL SalesLine_LT.NEXT = 0;
-      END;
-
-      // ...Fashion BEDAV FL 23.02.16
-    END;
-
-    PROCEDURE UpdatePmtDiscDate_FN@5079213();
-    BEGIN
-      // Fashion..
-      // Updates the payment discount date to due date if discount % is zero
-      IF "Payment Discount %" = 0 THEN
-        // credit memo and return order behave different
-        IF NOT ("Document Type" IN ["Document Type"::"Credit Memo","Document Type"::"Return Order"]) THEN
-          "Pmt. Discount Date" := "Due Date";
-      // ..Fashion
     END;
 
     [External]
@@ -5764,13 +4584,19 @@
     LOCAL PROCEDURE LookupContact@122(CustomerNo@1000 : Code[20];ContactNo@1003 : Code[20];VAR Contact@1001 : Record 5050);
     VAR
       ContactBusinessRelation@1002 : Record 5054;
+      FilterByContactCompany@1004 : Boolean;
     BEGIN
       IF ContactBusinessRelation.FindByRelation(ContactBusinessRelation."Link to Table"::Customer,CustomerNo) THEN
         Contact.SETRANGE("Company No.",ContactBusinessRelation."Contact No.")
       ELSE
-        Contact.SETRANGE("Company No.",'');
+        IF "Document Type" = "Document Type"::Quote THEN
+          FilterByContactCompany := TRUE
+        ELSE
+          Contact.SETRANGE("Company No.",'');
       IF ContactNo <> '' THEN
-        IF Contact.GET(ContactNo) THEN ;
+        IF Contact.GET(ContactNo) THEN
+          IF FilterByContactCompany THEN
+            Contact.SETRANGE("Company No.",Contact."Company No.");
     END;
 
     PROCEDURE SetAllowSelectNoSeries@100();
@@ -5822,7 +4648,8 @@
         IF HasBillToAddress AND HasDifferentBillToAddress(Customer) THEN
           ShowModifyAddressNotification(GetModifyBillToCustomerAddressNotificationId,
             ModifyCustomerAddressNotificationLbl,ModifyCustomerAddressNotificationMsg,
-            UpdateAddressWithBilltoAddressTok,"Bill-to Customer No.","Bill-to Name",FIELDNAME("Bill-to Customer No."));
+            'CopyBillToCustomerAddressFieldsFromSalesDocument',"Bill-to Customer No.",
+            "Bill-to Name",FIELDNAME("Bill-to Customer No."));
     END;
 
     LOCAL PROCEDURE ModifyCustomerAddress@150();
@@ -5834,7 +4661,8 @@
       IF Customer.GET("Sell-to Customer No.") AND HasSellToAddress AND HasDifferentSellToAddress(Customer) THEN
         ShowModifyAddressNotification(GetModifyCustomerAddressNotificationId,
           ModifyCustomerAddressNotificationLbl,ModifyCustomerAddressNotificationMsg,
-          UpdateAddressWithSellToAddressFunctionTok,"Sell-to Customer No.","Sell-to Customer Name",FIELDNAME("Sell-to Customer No."));
+          'CopySellToCustomerAddressFieldsFromSalesDocument',"Sell-to Customer No.",
+          "Sell-to Customer Name",FIELDNAME("Sell-to Customer No."));
     END;
 
     LOCAL PROCEDURE ShowModifyAddressNotification@157(NotificationID@1001 : GUID;NotificationLbl@1004 : Text;NotificationMsg@1005 : Text;NotificationFunctionTok@1006 : Text;CustomerNumber@1002 : Code[20];CustomerName@1003 : Text[50];CustomerNumberFieldName@1008 : Text);
@@ -5849,7 +4677,8 @@
       ModifyCustomerAddressNotification.ID := NotificationID;
       ModifyCustomerAddressNotification.MESSAGE := STRSUBSTNO(NotificationMsg,CustomerName);
       ModifyCustomerAddressNotification.ADDACTION(NotificationLbl,CODEUNIT::"Document Notifications",NotificationFunctionTok);
-      ModifyCustomerAddressNotification.ADDACTION(DontShowAgainActionLbl,CODEUNIT::"Document Notifications",DontShowAgainFunctionTok);
+      ModifyCustomerAddressNotification.ADDACTION(
+        DontShowAgainActionLbl,CODEUNIT::"Document Notifications",'HideNotificationForCurrentUser');
       ModifyCustomerAddressNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
       ModifyCustomerAddressNotification.SETDATA(FIELDNAME("Document Type"),FORMAT("Document Type"));
       ModifyCustomerAddressNotification.SETDATA(FIELDNAME("No."),"No.");
@@ -6033,46 +4862,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   OPplus Modules
-                      - New Field added
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-
-      Fashion Keys:  Document Type,Shipment Date
-                     Attached to Block Order No.
-
-      Fashion BC, EDI, FK, IC, PROV, WHS
-
-      BEDAV SF 17.04.15 PostMarkedDocuments (Für Rechnung und Gutschriften im Stapel)
-      BEDAV SF 22.04.15 new fkt. ErrorIfSalesLinesExist + Anp. Validate "Order Type (variable)"
-      BEDAV LT 27.04.15 Field 5079493
-      BEDAV USC 29.04.15 DIM vom Lagerort
-      BEDAV SF 04.05.15 new fkt. IsReorder
-      BEDAV USC 24.07.15 neue Fkt. SetIsCalledFromSalesPrice_FN (Fehler ID 446)
-      BEDAV LT 25.08.15 Caption Field 5407541
-      BEDAV USC 26.10.15 Anpssung an neues Farbdatenmodell
-      BEDAV FL 23.02.16 Fkt. CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN, Verw. in C80
-      BEDAV SF 26.02.16 new fields 5407699..5407700 Frachtkosten
-      BEDAV TK 08.03.16 neuer Index "Status,Shipment Date,Responsibility Center"
-      BEDAV SF 15.03.16 5407680 Vorauszahlung   , Feld Compress Prepayment --> initValue von true auf False
-      BEDAV FL 04.04.16 Shipping Agent /-service vom Lagerort bei Reklamationen / Gutschriften für Label Druck
-      BEDAV CZ 24.05.16 EDI Felder 5079440..5079446 entfernt
-      BEDAV BL 26.05.2016 Feld 5079442 "PRICAT Catalog" wieder eingefügt
-      BEDAV DAN 17.10.16 #679 Beachten Serviceartikel für Anpassung BEDAV FL 23.02.16
-      BEDAV FD 26.01.17 Field 5407705 Customer Block Reason Code und Vererbung aus Sell-To und Bill-To Customer
-                        Field 5407706 Customer Block Reason Description
-      Fashion BEDAV TJ 13.02.17 new field 5232604 / Anp. Fkt. CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN
-      beterna YB 04.09.17 "Ship-to Country/Region Code" wird befüllt vom Customer
-      beterna DAN 28.09.17 #1011 Anpassung Identnummern in GetLastScanInformation_FN
-      beterna MTH 08.03.18 - Anp. RecreateSalesLines -> Provisionszeilen
-                           - Zurücksetzen Abrechnungbeleg als Event
-    }
     END.
   }
 }

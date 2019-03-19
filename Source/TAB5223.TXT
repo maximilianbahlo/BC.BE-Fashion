@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                SetLedgerEntryAmount;
              END;
 
-    CaptionML=[DEU=Ausführliche Mitarbeiterposten;
+    CaptionML=[DEU=Detaillierte Mitarbeiterposten;
                ENU=Detailed Employee Ledger Entry];
   }
   FIELDS
@@ -23,9 +23,9 @@
     { 2   ;   ;Employee Ledger Entry No.;Integer  ;TableRelation="Employee Ledger Entry";
                                                    CaptionML=[DEU=Mitarbeiterpostennr.;
                                                               ENU=Employee Ledger Entry No.] }
-    { 3   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postentyp;
+    { 3   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];
-                                                   OptionCaptionML=[DEU=,Anfangsposten,Ausgleich;
+                                                   OptionCaptionML=[DEU=",Urspr. Posten,Ausgleich ";
                                                                     ENU=,Initial Entry,Application];
                                                    OptionString=,Initial Entry,Application }
     { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
@@ -58,6 +58,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 12  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";

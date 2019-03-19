@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -56,10 +56,12 @@
     { 10  ;   ;Token Secret        ;GUID          ;CaptionML=[DEU=Tokengeheimschlüssel;
                                                               ENU=Token Secret];
                                                    Editable=No }
-    { 11  ;   ;Doc. Exch. Tenant ID;GUID          ;CaptionML=[DEU=Tenant-ID Belegaustausch;
+    { 11  ;   ;Doc. Exch. Tenant ID;GUID          ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=[DEU=Tenant-ID Belegaustausch;
                                                               ENU=Doc. Exch. Tenant ID];
                                                    Editable=No }
-    { 12  ;   ;User Agent          ;Text30        ;CaptionML=[DEU=Benutzeragent;
+    { 12  ;   ;User Agent          ;Text30        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzeragent;
                                                               ENU=User Agent];
                                                    NotBlank=Yes }
     { 20  ;   ;Enabled             ;Boolean       ;OnValidate=BEGIN

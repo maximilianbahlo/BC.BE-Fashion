@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,9 +14,11 @@
     PageType=List;
     RefreshOnActivate=Yes;
     OnInit=VAR
+             ApplicationAreaSetup@1001 : Record 9178;
              PermissionManager@1000 : Codeunit 9002;
            BEGIN
              SoftwareAsAService := PermissionManager.SoftwareAsAService;
+             IsFoundation := ApplicationAreaSetup.IsFoundationEnabled;
            END;
 
     OnAfterGetRecord=VAR
@@ -127,6 +129,7 @@
                            ENU="Specifies that the company is for trial purposes only, and that a subscription has not been purchased. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Evaluation Company";
+                Visible=IsFoundation;
                 Editable=FALSE }
 
     { 9   ;2   ;Field     ;
@@ -170,6 +173,7 @@
       SoftwareAsAService@1002 : Boolean;
       InsertNotAllowedErr@1003 : TextConst 'DEU=Um ein neues Unternehmen zu erstellen, wählen Sie die Schaltfläche "Neues Unternehmen erstellen" aus. Ein unterstütztes Setup gewährleistet, dass Sie alles erhalten, was Sie für den Einstieg benötigen.;ENU=To create a new company, choose the Create New Company button. An assisted setup guide will make sure you get everything you need to get started.';
       DeleteLastCompanyMsg@1005 : TextConst 'DEU=Dieses Unternehmen kann nicht gelöscht werden. Es ist das einzige Unternehmen. Es muss mindestens ein Unternehmen vorhanden sein.;ENU=Cannot delete this company. It''s the only company you have, and you must have at least one.';
+      IsFoundation@1006 : Boolean;
 
     BEGIN
     END.

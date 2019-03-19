@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -22,10 +22,12 @@
   }
   FIELDS
   {
-    { 1   ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
+    { 1   ;   ;User ID             ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID];
                                                    NotBlank=Yes }
-    { 2   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 2   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
     { 3   ;   ;Outlook Entry ID    ;BLOB          ;CaptionML=[DEU=Outlook Lfd. Nr.;
                                                               ENU=Outlook Entry ID] }

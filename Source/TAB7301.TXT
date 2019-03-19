@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 2   ;   ;Location Code       ;Code10        ;TableRelation=Location;
@@ -57,6 +58,7 @@
                                                                 END;
                                                               END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=MDE-Benutzer;
                                                               ENU=ADCS User] }
   }
@@ -78,61 +80,15 @@
     LOCAL PROCEDURE CheckDefault@1();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        WhseEmployee.SETCURRENTKEY(Default);
-        WhseEmployee.SETRANGE(Default,TRUE);
-        WhseEmployee.SETRANGE("User ID","User ID");
-        WhseEmployee.SETFILTER("Location Code",'<>%1',"Location Code");
-        IF NOT WhseEmployee.ISEMPTY THEN
-          ERROR(Text000);
-      END;  // Fashion BEDAV CLI 06.04.16
-    END;
-
-    PROCEDURE "###FASHION###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateWhseEmployee_FN@5079204(WarehouseEmployee_PT@5079200 : Record 7301);
-    VAR
-      Text001_L@5079202 : TextConst 'DEU=Neuen Lagermitarbeiter auswählen!;ENU=Choose New Warehouse Employee!';
-      User_LT@5079204 : Record 2000000120;
-      Users_LP@5079201 : Page 9800;
-      WarehouseEmployee_LT@5079205 : Record 7301;
-      NewWarehouseEmployee_LT@5079203 : Record 7301;
-    BEGIN
-      // Fashion...
-      MESSAGE(Text001_L);
-      User_LT.RESET;
-      User_LT.SETFILTER("User Name",'<>%1',WarehouseEmployee_PT."User ID");
-      CLEAR(Users_LP);
-      Users_LP.SETTABLEVIEW(User_LT);
-      Users_LP.LOOKUPMODE(TRUE);
-      IF Users_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
-        Users_LP.GETRECORD(User_LT);
-        WarehouseEmployee_LT.RESET;
-        WarehouseEmployee_LT.SETRANGE("User ID",WarehouseEmployee_PT."User ID");
-        IF WarehouseEmployee_LT.FINDSET THEN BEGIN
-          REPEAT
-            IF NOT NewWarehouseEmployee_LT.GET(User_LT."User Name",WarehouseEmployee_LT."Location Code") THEN BEGIN
-              NewWarehouseEmployee_LT.INIT;
-              NewWarehouseEmployee_LT.VALIDATE("User ID",User_LT."User Name");
-              NewWarehouseEmployee_LT.VALIDATE("Location Code",WarehouseEmployee_LT."Location Code");
-              NewWarehouseEmployee_LT.INSERT;
-            END;
-          UNTIL WarehouseEmployee_LT.NEXT = 0;
-        END;
-      END;
-      // ...Fashion
+      WhseEmployee.SETRANGE(Default,TRUE);
+      WhseEmployee.SETRANGE("User ID","User ID");
+      WhseEmployee.SETFILTER("Location Code",'<>%1',"Location Code");
+      IF NOT WhseEmployee.ISEMPTY THEN
+        ERROR(Text000);
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

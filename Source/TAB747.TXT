@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
                                                               ENU=VAT Report No.] }
     { 4   ;   ;Submitted By        ;Code50        ;TableRelation=User."User Name";
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Übermittelt von;
                                                               ENU=Submitted By] }
     { 5   ;   ;Submission Message BLOB;BLOB       ;CaptionML=[DEU=Übermittlungsmitteilungs-BLOB;

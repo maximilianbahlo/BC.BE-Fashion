@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -86,7 +86,12 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 7   ;   ;Amount              ;Decimal       ;OnValidate=BEGIN
+                                                                IF (xRec.Amount <> 0) AND (xRec.Amount <> Amount) THEN
+                                                                  VerifyNoRelatedAnalysisViewBudgetEntries;
+                                                              END;
+
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
     { 9   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
@@ -102,6 +107,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID];
                                                    Editable=No }
@@ -217,6 +223,7 @@
       DimVal@1009 : Record 349;
       DimMgt@1008 : Codeunit 408;
       GLSetupRetrieved@1007 : Boolean;
+      AnalysisViewBudgetEntryExistsErr@1010 : TextConst 'DEU=Sie können den Betrag in diesem Fibu-Budgetposten nicht ändern, weil eine oder mehrere zugehörige Analyseansichts-Budgetposten vorhanden sind.\\Sie müssen die Änderung am entsprechenden Eintrag im Fenster "Finanzbudget" vornehmen.;ENU=You cannot change the amount on this G/L budget entry because one or more related analysis view budget entries exist.\\You must make the change on the related entry in the G/L Budget window.';
 
     LOCAL PROCEDURE CheckIfBlocked@1();
     BEGIN
@@ -409,6 +416,18 @@
       AnalysisViewBudgetEntry.SETRANGE("Budget Name","Budget Name");
       AnalysisViewBudgetEntry.SETRANGE("Entry No.","Entry No.");
       AnalysisViewBudgetEntry.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE VerifyNoRelatedAnalysisViewBudgetEntries@11();
+    VAR
+      AnalysisViewBudgetEntry@1000 : Record 366;
+    BEGIN
+      AnalysisViewBudgetEntry.SETRANGE("Budget Name","Budget Name");
+      AnalysisViewBudgetEntry.SETRANGE("G/L Account No.","G/L Account No.");
+      AnalysisViewBudgetEntry.SETRANGE("Posting Date",Date);
+      AnalysisViewBudgetEntry.SETRANGE("Business Unit Code","Business Unit Code");
+      IF NOT AnalysisViewBudgetEntry.ISEMPTY THEN
+        ERROR(AnalysisViewBudgetEntryExistsErr);
     END;
 
     BEGIN

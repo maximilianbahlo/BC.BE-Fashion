@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -983,8 +983,8 @@
       Text000@1013 : TextConst 'DEU=%1 muss ''Auftrag'' sein.;ENU=%1 must be Order.';
       Text001@1028 : TextConst 'DEU=Einkaufsbeleg: %1;ENU=Purchase Document: %1';
       Text002@1010 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text003@1009 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
-      Text004@1008 : TextConst 'DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
+      Text003@1009 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text004@1008 : TextConst 'DEU=Gesamtbetrag %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
       Text005@1014 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
       Text006@1016 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
       Text007@1017 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';

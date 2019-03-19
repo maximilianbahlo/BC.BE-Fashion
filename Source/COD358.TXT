@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -51,7 +51,8 @@
       IF FiscalYear THEN
         AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
       AccountingPeriod."Starting Date" := Date;
-      AccountingPeriod.FIND('=<>');
+      IF NOT AccountingPeriod.FIND('=<>') THEN
+        EXIT;
       IF AccountingPeriod."Starting Date" > Date THEN
         NextStep := NextStep - 1;
       IF NextStep <> 0 THEN

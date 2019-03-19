@@ -2,26 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.01,BC,NOS,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Name;
-    OnModify=VAR
-               WebshopMgt_LC@5079200 : Codeunit 5407541;
-             BEGIN
-               // beterna OST 12.01.18
-               // jetzt über Events
-               // WebshopMgt_LC.CallUpdateLocationFromLocation(Rec,xRec,'');   // Fashion BE.Commerce
-             END;
-
     OnDelete=VAR
                TransferRoute@1000 : Record 5742;
                WhseEmployee@1003 : Record 7301;
                WorkCenter@1004 : Record 99000754;
-               ReplenishmentLocations_LT@5079200 : Record 5079373;
                StockkeepingUnit@1001 : Record 5700;
              BEGIN
                StockkeepingUnit.SETRANGE("Location Code",Code);
@@ -45,18 +36,6 @@
                    WorkCenter.VALIDATE("Location Code",'');
                    WorkCenter.MODIFY(TRUE);
                  UNTIL WorkCenter.NEXT = 0;
-
-               // Fashion...
-               NOSCorrectionFactor_GT.RESET;
-               NOSCorrectionFactor_GT.SETRANGE("Location Code",Code);
-               NOSCorrectionFactor_GT.DELETEALL;
-
-               // NOS...
-               ReplenishmentLocations_LT.RESET;
-               ReplenishmentLocations_LT.SETRANGE("Location Code",Code);
-               ReplenishmentLocations_LT.DELETEALL(TRUE);
-               // ...NOS
-               // ...Fashion
              END;
 
     CaptionML=[DEU=Lagerort;
@@ -197,20 +176,8 @@
                                                                 IF "Use Cross-Docking" THEN BEGIN
                                                                   TESTFIELD("Require Receive");
                                                                   TESTFIELD("Require Shipment");
-
-                                                                  // Fashion WHS...
-                                                                  // nicht zwingend bei Gest. Einlagerung notwendig
-                                                                  {
-                                                                  // ...Fashion WHS
-
                                                                   TESTFIELD("Require Put-away");
                                                                   TESTFIELD("Require Pick");
-
-                                                                  // Fashion WHS...
-                                                                  // nicht zwingend bei Gest. Einlagerung notwendig
-                                                                  }
-                                                                  // ...Fashion WHS
-
                                                                 END ELSE
                                                                   "Cross-Dock Bin Code" := '';
                                                               END;
@@ -347,35 +314,12 @@
                                                                   TESTFIELD("Bin Mandatory");
                                                                   VALIDATE("Require Receive",TRUE);
                                                                   VALIDATE("Require Shipment",TRUE);
-
-                                                                  // Fashion WHS...
-                                                                  // nicht zwingend bei Gest. Einlagerung notwendig
-                                                                  {
-                                                                  // ...Fashion WHS
-
                                                                   VALIDATE("Require Put-away",TRUE);
                                                                   VALIDATE("Require Pick",TRUE);
-
-                                                                  // Fashion WHS...
-                                                                  // nicht zwingend bei Gest. Einlagerung notwendig
-                                                                  }
-                                                                  // ...Fashion WHS
-
                                                                   VALIDATE("Use Cross-Docking",TRUE);
                                                                   "Default Bin Selection" := "Default Bin Selection"::" ";
                                                                 END ELSE
-                                                                  // Fashion WHS...
-                                                                  // nicht zwingend bei Gest. Einlagerung notwendig
-                                                                  ;
-                                                                  {
-                                                                  // ...Fashion WHS
-
                                                                   VALIDATE("Adjustment Bin Code",'');
-
-                                                                  // Fashion WHS...
-                                                                  // nicht zwingend bei Gest. Einlagerung notwendig
-                                                                  }
-                                                                  // ...Fashion WHS
 
                                                                 IF (NOT "Directed Put-away and Pick") AND xRec."Directed Put-away and Pick" THEN BEGIN
                                                                   "Default Bin Selection" := "Default Bin Selection"::"Fixed Bin";
@@ -539,440 +483,12 @@
     { 7700;   ;Use ADCS            ;Boolean       ;AccessByPermission=TableData 7700=R;
                                                    CaptionML=[DEU=MDE verwenden;
                                                               ENU=Use ADCS] }
-    { 5079240;;Type                ;Option        ;InitValue=Retail;
-                                                   OnValidate=VAR
-                                                                ItemEntry_LT@5079200 : Record 32;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF xRec.Type <> Type THEN BEGIN
-                                                                  ItemEntry_LT.SETCURRENTKEY("Lot No.","Item No.","Location Code",Open);
-                                                                  ItemEntry_LT.SETFILTER("Lot No.",'<>%1','');
-                                                                  ItemEntry_LT.SETRANGE("Location Code",Code);
-                                                                  ItemEntry_LT.SETRANGE(Open,TRUE);
-                                                                  IF NOT ItemEntry_LT.ISEMPTY THEN
-                                                                    ERROR(Text5079200_G,Code);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Art;
-                                                              ENU=Type];
-                                                   OptionCaptionML=[DEU=Großhandel,Einzelhandel;
-                                                                    ENU=Whole Sale,Retail];
-                                                   OptionString=Whole Sale,Retail;
-                                                   Description=FN }
-    { 5079241;;Sequence            ;Integer       ;CaptionML=[DEU=Reihenfolge;
-                                                              ENU=Sequence];
-                                                   Description=FN }
-    { 5079242;;Replenishment from Location;Code10 ;TableRelation=Location;
-                                                   CaptionML=[DEU=Nachsortierung aus Lagerort;
-                                                              ENU=Replenishment from Location];
-                                                   Description=FN NOS }
-    { 5079243;;Sequence for distribution;Integer  ;CaptionML=[DEU=Reihenfolge für Nachschub;
-                                                              ENU=Sequence for distribution];
-                                                   Description=FN NOS }
-    { 5079244;;Ranking Base        ;Integer       ;CaptionML=[DEU=Wichtung Basis;
-                                                              ENU=Ranking Base];
-                                                   Description=FN }
-    { 5079245;;Ranking             ;Integer       ;CaptionML=[DEU=Wichtung;
-                                                              ENU=Ranking];
-                                                   Description=FN }
-    { 5079344;;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
-                                                              ENU=Activ];
-                                                   Description=FN }
-    { 5079345;;Main Warehouse      ;Boolean       ;CaptionML=[DEU=Zentrallager;
-                                                              ENU=Main Warehouse];
-                                                   Description=FN }
-    { 5079347;;Deliver with In-Transit;Boolean    ;OnValidate=VAR
-                                                                TransLocation_LT@1001 : Record 14;
-                                                                NoTransitLocation_LT@1003 : Record 14;
-                                                                Route_LT@1002 : Record 5742;
-                                                                TransLocationString_L@1000 : Code[10];
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Deliver with In-Transit" THEN BEGIN
-                                                                  TESTFIELD("Use As In-Transit",FALSE);
-                                                                  TransLocationString_L := '#' + COPYSTR(Code,1,9);
-                                                                  IF TransLocation_LT.GET(TransLocationString_L) THEN
-                                                                    TransLocation_LT.TESTFIELD("Use As In-Transit")
-                                                                  ELSE
-                                                                    IF CONFIRM(Text5079201_G,TRUE,TransLocationString_L) THEN BEGIN
-                                                                      TransLocation_LT.RESET;
-                                                                      TransLocation_LT.INIT;
-                                                                      TransLocation_LT := Rec;
-                                                                      TransLocation_LT.Code := TransLocationString_L;
-                                                                      TransLocation_LT.Name := 'TRANSIT ' + COPYSTR(Name,1,22);
-                                                                      TransLocation_LT."Use As In-Transit" := TRUE;
-                                                                      TransLocation_LT."Deliver with In-Transit" := FALSE;
-                                                                      TransLocation_LT.Shop := FALSE;
-                                                                      TransLocation_LT."Ranking Base" := 0;
-                                                                      TransLocation_LT.Ranking := 0;
-                                                                      TransLocation_LT.INSERT;
-                                                                    END;
-                                                                  Route_LT.RESET;
-                                                                  Route_LT.SETRANGE("Transfer-to Code",Code);
-                                                                  Route_LT.DELETEALL;
-                                                                  Route_LT.RESET;
-
-                                                                  NoTransitLocation_LT.RESET;
-                                                                  NoTransitLocation_LT.SETRANGE("Use As In-Transit",FALSE);
-                                                                  NoTransitLocation_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  IF NoTransitLocation_LT.FIND('-') THEN
-                                                                    REPEAT
-                                                                      Route_LT.RESET;
-                                                                      Route_LT.INIT;
-                                                                      Route_LT."Transfer-from Code" := NoTransitLocation_LT.Code;
-                                                                      Route_LT."Transfer-to Code" := Code;
-                                                                      Route_LT."In-Transit Code" := TransLocation_LT.Code;
-                                                                      Route_LT.INSERT;
-                                                                    UNTIL NoTransitLocation_LT.NEXT = 0;
-                                                                END ELSE BEGIN
-                                                                  Route_LT.RESET;
-                                                                  Route_LT.SETRANGE("Transfer-to Code",Code);
-                                                                  Route_LT.DELETEALL;
-                                                                  Route_LT.RESET;
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Belieferung über Transitlager;
-                                                              ENU=Deliver with In-Transit];
-                                                   Description=FN }
-    { 5079348;;Shop                ;Boolean       ;CaptionML=[DEU=Ladengeschäft;
-                                                              ENU=Shop];
-                                                   Description=FN }
-    { 5079349;;Direct Shipment     ;Boolean       ;CaptionML=[DEU=Direktlieferung;
-                                                              ENU=Direct Shipment];
-                                                   Description=FN }
-    { 5079350;;Allocated Transitlocation;Code10   ;TableRelation=Location;
-                                                   CaptionML=[DEU=Zugehöriges Transitlager;
-                                                              ENU=Allocated Transitlocation];
-                                                   Description=FN NOS }
-    { 5079351;;Location Price Group;Code10        ;TableRelation="Customer Price Group".Code WHERE (Currency Code=FILTER(=''),
-                                                                                                    Price Includes VAT=CONST(Yes));
-                                                   CaptionML=[DEU=Lagerort Preisgruppe;
-                                                              ENU=Location Price Group];
-                                                   Description=FN FL 26.09.14 - Table Filter beachten }
-    { 5079352;;Posting not allowed ;Boolean       ;CaptionML=[DEU=Buchung nicht erlaubt;
-                                                              ENU=Posting not allowed;
-                                                              ESP=Contabilización no permitida;
-                                                              FRA=comptabilisation non autorisée;
-                                                              HUN=K÷nyvelés nem megengedett;
-                                                              ITA=Registrazione non permessa;
-                                                              NLD=Boeking niet toegestaan];
-                                                   Description=FN }
-    { 5079377;;Replenished Qty.    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Replenishment Line".Quantity WHERE (Location Code=FIELD(Code)));
-                                                   CaptionML=[DEU=Nachsortierte Menge;
-                                                              ENU=Replenished Qty.];
-                                                   DecimalPlaces=0:0;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079378;;Sales (Quantity)    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Location Code=FIELD(Code),
-                                                                                                        Posting Date=FIELD(Date Filter),
-                                                                                                        Item Category Code=FIELD(Item Category Filter),
-                                                                                                        Colour=FIELD(Colour Filter),
-                                                                                                        Size Run=FIELD(Size Run Filter),
-                                                                                                        Size=FIELD(Size Filter),
-                                                                                                        Entry Type=CONST(Sale)));
-                                                   CaptionML=[DEU=Verkauf (Menge);
-                                                              ENU=Sales (Quantity)];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079390;;Colour Filter       ;Code35        ;FieldClass=FlowFilter;
-                                                   TableRelation=Colour;
-                                                   CaptionML=[DEU=Farbfilter;
-                                                              ENU=Colour Filter];
-                                                   Description=FN USC 14.10.15 Code10 => Code35 }
-    { 5079391;;Size Run Filter     ;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation="Size Runs Total";
-                                                   CaptionML=[DEU=Größengang Filter;
-                                                              ENU=Size Run Filter];
-                                                   Description=FN }
-    { 5079392;;Size Filter         ;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation="Sizes Total";
-                                                   CaptionML=[DEU=Größe Filter;
-                                                              ENU=Size Filter];
-                                                   Description=FN }
-    { 5079394;;Date Filter         ;Date          ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Datumsfilter;
-                                                              ENU=Date Filter];
-                                                   Description=FN }
-    { 5079395;;Item Category Filter;Code20        ;FieldClass=FlowFilter;
-                                                   TableRelation="Item Category";
-                                                   CaptionML=[DEU=Artikelkategoriefilter;
-                                                              ENU=Item Category Filter];
-                                                   Description=FN, USC 28.02.18 Code10 => Code20 }
-    { 5079396;;Check Printjob Exists Whs.Rec.;Boolean;
-                                                   CaptionML=[DEU=Prüfe Druckauftrag erstellt WE;
-                                                              ENU=Check Printjob Exists Whs.Rec.];
-                                                   Description=FN }
-    { 5079397;;Check Printjob Exists Whs.Shp.;Boolean;
-                                                   CaptionML=[DEU=Prüfe Druckauftrag erstellt WA;
-                                                              ENU=Check Printjob Exists Whs.Shp.];
-                                                   Description=FN }
-    { 5079398;;Advice Default Target Location;Code10;
-                                                   TableRelation=Location;
-                                                   OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=kann nicht %1 sein.;ENU=cannot be %1.';
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF "Advice Default Target Location" = Code THEN
-                                                                  FIELDERROR("Advice Default Target Location",STRSUBSTNO(Text001_L,Code));
-                                                                // ..Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   TestTableRelation=No;
-                                                   CaptionML=[DEU=Avis Vorgabe Ziellagerort;
-                                                              ENU=Advice Default Target Location];
-                                                   Description=FN }
-    { 5079399;;Advice Location QM  ;Code10        ;TableRelation=Location;
-                                                   ValidateTableRelation=No;
-                                                   TestTableRelation=No;
-                                                   CaptionML=[DEU=Avis Lagerort QS;
-                                                              ENU=Advice Location QM];
-                                                   Description=FN }
-    { 5079400;;Advice Location     ;Boolean       ;CaptionML=[DEU=Schwimmender Lagerort;
-                                                              ENU=Advice Location];
-                                                   Description=FN }
-    { 5079401;;No. of GLN          ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("GLN Participants" WHERE (Source Type=FILTER(Location),
-                                                                                               Source No.=FIELD(Code)));
-                                                   CaptionML=[DEU=Anzahl GLN-Nummern;
-                                                              ENU=No. of GLN];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079402;;Attached to Company ;Text30        ;TableRelation=Company;
-                                                   OnValidate=VAR
-                                                                Company_LT@5079200 : Record 2000000006;
-                                                                ItemLedgerEntry_LT@5079201 : Record 32;
-                                                                Text001_L@5079202 : TextConst 'DEU=Der Lagerort %1 kann nicht dem Mandanten %2 zugeordnet werden, da dieses Lager bereits im Mandanten %3 Artikelposten besitzt.;ENU=Location %1 can not be assigned to the company %2 since this location is already has item ledger entries in company %3.';
-                                                              BEGIN
-                                                                // Fashion BEDAV BSF 09.07.2015 ...
-                                                                IF "Attached to Company" <> '' THEN BEGIN
-                                                                  Company_LT.FINDSET;
-                                                                  REPEAT
-                                                                    IF Company_LT.Name <> "Attached to Company" THEN BEGIN
-                                                                      ItemLedgerEntry_LT.CHANGECOMPANY(Company_LT.Name);
-                                                                      ItemLedgerEntry_LT.RESET;
-                                                                      ItemLedgerEntry_LT.SETCURRENTKEY("Entry Type","Location Code");
-                                                                      ItemLedgerEntry_LT.SETRANGE("Location Code",Code);
-                                                                      IF NOT ItemLedgerEntry_LT.ISEMPTY THEN
-                                                                        ERROR(Text001_L,Code,"Attached to Company",Company_LT.Name);
-                                                                    END;
-                                                                  UNTIL Company_LT.NEXT = 0;
-                                                                END;
-                                                                // ... Fashion BEDAV BSF 09.07.2015
-                                                              END;
-
-                                                   CaptionML=[DEU=Gehört zu Mandant;
-                                                              ENU=Attached to Company];
-                                                   Description=FN BSF 09.07.2015 }
-    { 5079403;;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
-                                                   OnValidate=BEGIN
-                                                                IF "Shipping Agent Code" <> xRec."Shipping Agent Code" THEN
-                                                                  VALIDATE("Shipping Agent Service Code",'');
-                                                              END;
-
-                                                   AccessByPermission=TableData 5790=R;
-                                                   CaptionML=[DEU=Zustellercode;
-                                                              ENU=Shipping Agent Code];
-                                                   Description=FN }
-    { 5079404;;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
-                                                   CaptionML=[DEU=Zustellertransportartencode;
-                                                              ENU=Shipping Agent Service Code];
-                                                   Description=FN }
-    { 5079405;;No Check Unit Cost necessary;Boolean;
-                                                   OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=Alle Zugangsbuchungen für den Lagerort %1 können nun OHNE Einstandspreis gebucht werden. Wollen Sie wirklich fortfahren?;ENU=Post any Pos. Adjustment without Unit Cost for Location %1. Continue?';
-                                                              BEGIN
-                                                                // Fashion BEDAV FL 20.04.16 ...
-                                                                IF "No Check Unit Cost necessary" AND (CurrFieldNo = FIELDNO("No Check Unit Cost necessary")) THEN
-                                                                  IF NOT CONFIRM(Text001_L,FALSE,Code) THEN
-                                                                    VALIDATE("No Check Unit Cost necessary",FALSE);
-                                                                // ...Fashion BEDAV FL 20.04.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Keine Prüfung ob Einstandspreis in Zugängen notwendig;
-                                                              ENU=No Check Unit Cost necessary];
-                                                   Description=FN FL 19.04.16 }
-    { 5138632;;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
-                                                   OnValidate=BEGIN
-                                                                ValidateShortcutDimCode_FN(1,"Global Dimension 1 Code");
-                                                              END;
-
-                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
-                                                              ENU=Global Dimension 1 Code];
-                                                   Description=[FN THK 27.03.14; USC 04.04.16 Code10 => Code20];
-                                                   CaptionClass='1,1,1' }
-    { 5138633;;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
-                                                   OnValidate=BEGIN
-                                                                ValidateShortcutDimCode_FN(2,"Global Dimension 2 Code");
-                                                              END;
-
-                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
-                                                              ENU=Global Dimension 2 Code];
-                                                   Description=[FN THK 27.03.14; USC 04.04.16 Code10 => Code20];
-                                                   CaptionClass='1,1,2' }
-    { 5138634;;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
-                                                              ENU=Description];
-                                                   Description=FN LT 04.05.15 }
-    { 5138635;;Allow Sales Inv. with ItemShip;Boolean;
-                                                   CaptionML=[DEU=Erlaube VK Rechnung mit Artikellieferung;
-                                                              ENU=Allow Sales Inv. with ItemShip];
-                                                   Description=FN FL 23.02.16 }
-    { 5138636;;Allow Sales CrM. with ItemShip;Boolean;
-                                                   CaptionML=[DEU=Erlaube VK Gutschrift mit Artikellieferung;
-                                                              ENU=Allow Sales CrM. with ItemShip];
-                                                   Description=FN FL 23.02.16 }
-    { 5138637;;Allow Purch Inv. with ItemShip;Boolean;
-                                                   CaptionML=[DEU=Erlaube EK Rechnung mit Artikellieferung;
-                                                              ENU=Allow Purch Inv. with ItemShip];
-                                                   Description=FN FL 23.02.16 }
-    { 5138638;;Allow Purch CrM. with ItemShip;Boolean;
-                                                   CaptionML=[DEU=Erlaube EK Gutschrift mit Artikellieferung;
-                                                              ENU=Allow Purch CrM. with ItemShip];
-                                                   Description=FN FL 23.02.16 }
-    { 5232650;;Purchase Return Bin Code;Code20    ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Code));
-                                                   CaptionML=[DEU=Einkaufsretourenstellplatz;
-                                                              ENU=Purchase Return Bin Code];
-                                                   Description=FN WHS }
-    { 5232651;;Sales Return Bin Code;Code20       ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Code));
-                                                   CaptionML=[DEU=Verkaufsretourenstellplatz;
-                                                              ENU=Sales Return Bin Code];
-                                                   Description=FN WHS }
-    { 5232684;;Avail. Loc. Group Pos.Transf.;Code10;
-                                                   TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Pos. Umlagerung;
-                                                              ENU=Avail. Loc. Group Pos.Transf.];
-                                                   Description=FN BEDAV SF 14.06.16 }
-    { 5232685;;Avail. Loc. Group Neg.Transf.;Code10;
-                                                   TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Neg. Umlagerung;
-                                                              ENU=Avail. Loc. Group Neg.Transf.];
-                                                   Description=FN BEDAV SF 14.06.16 }
-    { 5232686;;Avail. Loc. Group Prod.Model;Code10;TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Produktion Modell;
-                                                              ENU=Avail. Loc. Group Prod.Model];
-                                                   Description=FN BEDAV SF 19.05.16 }
-    { 5232687;;Avail. Loc. Group Prod.Ingred.;Code10;
-                                                   TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Produktion Zutat;
-                                                              ENU=Avail. Loc. Group Prod.Ingred.];
-                                                   Description=FN BEDAV SF 19.05.16 }
-    { 5232688;;Avail. Loc. Group Ass. Model;Code10;TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Montageauftr. Modell;
-                                                              ENU=Avail. Loc. Group Ass. Model];
-                                                   Description=FN BEDAV SF 09.05.16 }
-    { 5232689;;Avail. Loc. Group Ass. Ingred.;Code10;
-                                                   TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Montageauftr. Zutat;
-                                                              ENU=Avail. Loc. Group Ass. Ingredient];
-                                                   Description=FN BEDAV SF 09.05.16 }
-    { 5232690;;Avail. Loc. Group Purchase;Code10  ;TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Einkauf;
-                                                              ENU=Avail. Loc. Group Purchase];
-                                                   Description=FN WHS }
-    { 5232691;;Avail. Loc. Group Sales;Code10     ;TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Verkauf;
-                                                              ENU=Avail. Loc. Group Sales];
-                                                   Description=FN WHS }
-    { 5232692;;Avail. Loc. Group Inventory;Code10 ;TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Bestand;
-                                                              ENU=Avail. Loc. Group Inventory];
-                                                   Description=FN WHS }
-    { 5232693;;Avail. Inventory Zone Group;Code10 ;TableRelation="Zone Group";
-                                                   CaptionML=[DEU=Verfügbkt. Bestand Zonengruppe;
-                                                              ENU=Avail. Inventory Zone Group];
-                                                   Description=FN WHS }
-    { 5232694;;Allocation Zone Group;Code10       ;TableRelation="Zone Group";
-                                                   CaptionML=[DEU=Zuteilung Zonengruppe;
-                                                              ENU=Allocation Zone Group];
-                                                   Description=FN WHS }
-    { 5232695;;2 Step Multip. allowed;Boolean     ;OnValidate=BEGIN
-                                                                // Fashion WHS...
-                                                                // BEDAV FL 07.04.16...
-                                                                IF NOT "2 Step Multip. allowed" THEN BEGIN
-                                                                  "2 St. Multip. S. O. max. Lines" := 0;
-                                                                  "2 St. Multip. S. O. max. Qty" := 0;
-                                                                  "2 St. Multip. S. O. max. SKU Q" := 0;
-                                                                  "2 St. Multip. max. No. of S. O" := 0;
-                                                                  "2 St. Multip. Pick from Zone" := '';
-                                                                END;
-                                                                // ...BEDAV FL 07.04.16
-                                                                //  ...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=2 Stufiges Multipicking erlaubt;
-                                                              ENU=2 Step Multipicking allowed];
-                                                   Description=FN WHS Multipicking 2 Step }
-    { 5232696;;2 St. Multip. S. O. max. Lines;Integer;
-                                                   CaptionML=[DEU=VK-Aufträge max. Anzahl Artikelzeilen;
-                                                              ENU=2 St. Multip. S. O. max. Lines];
-                                                   MinValue=0;
-                                                   Description=FN WHS Multipicking 2 Step }
-    { 5232697;;2 St. Multip. S. O. max. Qty;Integer;
-                                                   CaptionML=[DEU=VK-Aufträge max. Gesamtmenge;
-                                                              ENU=2 St. Multip. S. O. max. Qty];
-                                                   MinValue=0;
-                                                   Description=FN WHS Multipicking 2 Step }
-    { 5232698;;2 St. Multip. S. O. max. SKU Q;Integer;
-                                                   CaptionML=[DEU=VK-Aufträge max. Menge je SKU;
-                                                              ENU=2 St. Multip. S. O. max. SKU Q];
-                                                   MinValue=0;
-                                                   Description=FN WHS Multipicking 2 Step }
-    { 5232699;;2 St. Multip. max. No. of S. O;Integer;
-                                                   CaptionML=[DEU=Max. Anzahl VK-Aufträge je 2 Stufigem Kommissionierbeleg;
-                                                              ENU=2 St. Multip. max. No. of S. O];
-                                                   MinValue=0;
-                                                   Description=FN WHS Multipicking 2 Step }
-    { 5232700;;2 St. Multip. Pick from Zone;Code10;TableRelation=Zone.Code WHERE (Location Code=FIELD(Code));
-                                                   CaptionML=[DEU=1. Stufe Kommissionierung aus Zone;
-                                                              ENU=2 St. Multip. Pick from Zone];
-                                                   Description=FN WHS Multipicking 2 Step }
-    { 5232701;;Transfer with Invoice/Cr. Memo;Boolean;
-                                                   CaptionML=[DEU=Umlagerung mit Rechnung/Gutschrift;
-                                                              ENU=Transfer with Invoice/Credit Memo];
-                                                   Description=FN BEDAV TJ 08.02.17 }
-    { 5232702;;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor WHERE (Blocked=CONST(" "));
-                                                   OnValidate=VAR
-                                                                InnercompanyPostingMgt_LC@5079200 : Codeunit 5232606;
-                                                              BEGIN
-                                                                IF ("Buy-from Vendor No." <> '') AND ("Sell-to Customer No." <> '') THEN
-                                                                  InnercompanyPostingMgt_LC.CheckCustomerAndVendor(Rec);
-                                                              END;
-
-                                                   CaptionML=[DEU=Eink. von Kred.-Nr.;
-                                                              ENU=Buy-from Vendor No.];
-                                                   Description=FN BEDAV TJ 08.02.17 }
-    { 5232703;;Sell-to Customer No.;Code20        ;TableRelation=Customer;
-                                                   OnValidate=VAR
-                                                                InnercompanyPostingMgt_LC@5079200 : Codeunit 5232606;
-                                                              BEGIN
-                                                                IF ("Buy-from Vendor No." <> '') AND ("Sell-to Customer No." <> '') THEN
-                                                                  InnercompanyPostingMgt_LC.CheckCustomerAndVendor(Rec);
-                                                              END;
-
-                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
-                                                              ENU=Sell-to Customer No.];
-                                                   Description=FN BEDAV TJ 08.02.17 }
-    { 5232704;;Avail. Loc. Group Sales Order;Code10;
-                                                   TableRelation="Location Group";
-                                                   CaptionML=[DEU=Verfügbarkeit Lagerortgruppe Auftrag;
-                                                              ENU=Avail. Loc. Group Sales Order];
-                                                   Description=FN beterna THK 07.07.17 }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
     {    ;Name                                     }
     {    ;Use As In-Transit,Bin Mandatory          }
-    {    ;Ranking,Sequence                        ;MaintainSIFTIndex=No }
-    {    ;Sequence                                ;MaintainSIFTIndex=No }
-    {    ;Ranking,Sequence for distribution       ;MaintainSIFTIndex=No }
-    {    ;Attached to Company                      }
   }
   FIELDGROUPS
   {
@@ -1000,9 +516,6 @@
       Text012@1017 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
       Text013@1018 : TextConst 'DEU=''%1'' kann nicht gelöscht werden, da für diesen Lagerplatz mindestens ein Posten vorhanden ist.;ENU=You cannot delete %1 because there are one or more ledger entries on this location.';
       Text014@1019 : TextConst 'DEU=''%1'' kann nicht geändert werden, da mindestens ein Element vom Typ ''%2'' vorhanden ist.;ENU=You cannot change %1 because one or more %2 exist.';
-      NOSCorrectionFactor_GT@5079200 : Record 5079399;
-      Text5079200_G@5079202 : TextConst 'DEU=Sie können den Typ des Lagerortes nicht ändern, solange offene Posten im Lager %1 vorhanden sind.;ENU=Changing Type is not allowed, because they are open item entries in location %1.';
-      Text5079201_G@5079201 : TextConst 'DEU=Transitlager %1 errichten ?;ENU=Create Transit Location %1 ?';
       CannotDeleteLocSKUExistErr@1021 : TextConst '@@@=%1: Field(Code);DEU=Sie können %1 nicht löschen, da eine oder mehrere Lagerhaltungsdaten an diesem Lagerort vorhanden sind.;ENU=You cannot delete %1 because one or more stockkeeping units exist at this location.';
       UnspecifiedLocationLbl@1020 : TextConst 'DEU=(Nicht spezifizierter Lagerort);ENU=(Unspecified Location)';
 
@@ -1236,102 +749,6 @@
         UNTIL TransferLine.NEXT = 0;
     END;
 
-    PROCEDURE "###FASHION###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE ValidateShortcutDimCode_FN@5079200(FieldNumber@5079201 : Integer;VAR ShortcutDimCode@5079202 : Code[20]);
-    VAR
-      DimMgt_LC@5079203 : Codeunit 408;
-    BEGIN
-      // Fashion...
-      // BEDAV THK 27.03.14
-      DimMgt_LC.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
-      DimMgt_LC.SaveDefaultDim(DATABASE::Location,Code,FieldNumber,ShortcutDimCode);
-      MODIFY;
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckPostingNotAllowed@71511(LocationCode_P@71500 : Code[10]);
-    VAR
-      Location_LT@71501 : Record 14;
-    BEGIN
-      // Fashion ...
-      IF NOT Location_LT.GET(LocationCode_P) THEN
-        EXIT;
-
-      Location_LT.TESTFIELD("Posting not allowed",FALSE);
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckCompanyLocation@1119402003(Location_P@1119402000 : Code[10]);
-    VAR
-      Location_LT@1119402001 : Record 14;
-    BEGIN
-      // Fashion...
-      // Buchung nur für Lagerorte in dennen der gleiche Mandant wie der aktuell ausgewählte oder LEER (für IC Lagerorte) enhalten ist
-      IF Location_P = '' THEN
-        EXIT;
-
-      Location_LT.GET(Location_P);
-      IF Location_LT."Attached to Company" <> '' THEN
-        Location_LT.TESTFIELD("Attached to Company",COMPANYNAME);
-      // ...Fashion
-    END;
-
-    PROCEDURE CheckValueEntryWithoutCostAmount@71523(ValueEntry_PT@71500 : Record 5802);
-    VAR
-      Text001_L@71501 : TextConst 'DEU=Einstandspreis für Artikel %1, Variantencode %2, (%4 - %5 - %6 - %7) Lagerort %3 ist Null. Es muss ein Einstandspreis hinterlegt sein.;ENU=Unit Cost for Item %1, Variant Code %2 ((%4 - %5 - %6 - %7) , Location Code %3 is Zero.';
-      Location_LT@71502 : Record 14;
-      Item_LT@71503 : Record 27;
-      ItemVariant_LT@5079200 : Record 5401;
-      ItemNo_L@5079201 : Code[20];
-    BEGIN
-      // Fashion...
-      // BEDAV FL 20.04.16...
-      // Kennzeichen je Lagerort
-      // nur für den Notfall im Rahmen z. Bsp. des Go-Live um auch einmal im Ausnahmefall eine Buchung ohne Einstandspreis buchen zu können
-
-      IF ValueEntry_PT."Item Ledger Entry Quantity" <= 0 THEN
-        EXIT;
-
-      IF ValueEntry_PT."Cost Amount (Actual)" + ValueEntry_PT."Cost Amount (Expected)" <> 0 THEN
-        EXIT;
-
-      IF NOT Location_LT.GET(ValueEntry_PT."Location Code") THEN
-        EXIT;
-
-      IF Location_LT."No Check Unit Cost necessary" THEN
-        EXIT;
-
-      // beterna USC 21.06.17 Prüfung Einstandspreis Umlagerung (#922)...
-      IF ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type"::Transfer THEN
-        EXIT;
-      // ...beterna USC 21.06.17
-
-      IF NOT Item_LT.GET(ValueEntry_PT."Item No.") THEN
-        CLEAR(Item_LT);
-
-      IF NOT ItemVariant_LT.GET(ValueEntry_PT."Item No.",ValueEntry_PT."Variant Code") THEN
-        CLEAR(ItemVariant_LT);
-      ItemVariant_LT.CALCFIELDS("Colour Description");
-
-      IF Item_LT."No. 2" <> '' THEN
-        ItemNo_L := Item_LT."No. 2"
-      ELSE
-        ItemNo_L := ValueEntry_PT."Item No.";
-
-      ERROR(Text001_L,ItemNo_L,
-                      ValueEntry_PT."Variant Code",
-                      ValueEntry_PT."Location Code",
-                      ValueEntry_PT.Colour,
-                      ItemVariant_LT."Colour Description",
-                      ValueEntry_PT."Size Run",
-                      ValueEntry_PT.Size);
-      // ...BEDAV FL 20.04.16
-      //  ...Fashion
-    END;
-
     PROCEDURE GetLocationsIncludingUnspecifiedLocation@14(IncludeOnlyUnspecifiedLocation@1001 : Boolean;ExcludeInTransitLocations@1000 : Boolean);
     VAR
       Location@1002 : Record 14;
@@ -1356,33 +773,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys: Ranking,Sequence
-                    Sequence
-                    Ranking,Sequence for distribution
-      Fashion BE.Commerce (BC)
-      Fashion NOS - Feld 5079377 Name, Caption und CalcFormula geändert
-      Fashion WHS - Multipicking 2 Step Felder 5232695ff
-
-      BEDAV THK 27.03.14 - Felder 5138632, 5138633 + Fkt. ValidateShortcutDimCode_FN()
-      BEDAV FL 26.09.14 - Feld 5079351 Lagerortpreisgruppe für Preisfindung "Brutto VK-Preis"
-                          Table Filter beachten: Es dürfen nur Preisgruppen mit der Währung "leer" verwendet werden, wegen der Brutto VK-Preis (MW) Ermittlung in EK-Beleg
-      BEDAV LT 04.05.15 - Field 5138634
-      BEDAV BSF 09.07.2015 - neues Feld und Schlüssel "Attached to Company"
-      BEDAV FL 23.02.16 - Felder 5138635ff --> Erlaube EK/VK RG/GS ohne Lieferung/Retoure
-      BEDAV FL 04.04.16 - Felder 5079403f --> Shipping Agent --> für VK-Rekl. --> für Label Druck
-      BEDAV FL 20.04.16 - Zugangsbuchungen nur mit Einstandspreis größer 0, außer wenn das entspr. Kennzeichen gesetzt ist
-      BEDAV SF 09.05.16 - new fields 5232688..5232689
-      BEDAV SF 19.05.16 - new fields 5232686..5232687
-      BEDAV BL 27.05.2016 - FlowField "No. of GLN" angepasst
-      BEDAV SF 14.06.16 new fields 5232684..5232685
-      BEDAV TJ 08.02.17 new fields 5232701..5232703
-      beterna USC 21.06.17 Prüfung Einstandspreis Umlagerung in Fkt. CheckValueEntryWithoutCostAmount (#922)
-      beterna USC 29.06.17 Feld 5079405 No Check Unit Cost necessary: Caption, CONFIRM und Textvariable korrigiert (#932)
-      FN beterna THK 07.07.17 - Feld 5232704
-      beterna OST 12.01.18 BE.Commerce-Umstellung auf Events
-      beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Filter
-    }
     END.
   }
 }

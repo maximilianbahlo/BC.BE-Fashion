@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -26,10 +26,12 @@
                                                               ENU=New Date] }
     { 6   ;   ;ChangeRefNo         ;Text250       ;CaptionML=[DEU=Referenznr. ändern;
                                                               ENU=ChangeRefNo] }
-    { 9   ;   ;Source Line ID      ;RecordID      ;CaptionML=[DEU=Herkunftszeilen-ID;
+    { 9   ;   ;Source Line ID      ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftszeilen-ID;
                                                               ENU=Source Line ID];
                                                    Editable=No }
-    { 10  ;   ;Source Document ID  ;RecordID      ;CaptionML=[DEU=Herkunftsbeleg-ID;
+    { 10  ;   ;Source Document ID  ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsbeleg-ID;
                                                               ENU=Source Document ID];
                                                    Editable=No }
     { 20  ;   ;Original Quantity   ;Decimal       ;CaptionML=[DEU=Urspr. Menge;

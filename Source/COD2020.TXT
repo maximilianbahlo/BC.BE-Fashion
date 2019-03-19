@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -282,6 +282,12 @@
     BEGIN
       LastError := ErrorMsg;
       IsLastErrorUsageLimitError := IsUsageLimitError;
+    END;
+
+    [External]
+    PROCEDURE GetNoImageErr@17() : Text;
+    BEGIN
+      EXIT(NoImageErr);
     END;
 
     [External]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -341,11 +341,12 @@
       PaymentDays@1004 : Integer;
       InvoiceCount@1003 : Integer;
     BEGIN
-      CustLedgEntry.SETCURRENTKEY("Document Type","Customer No.");
+      CustLedgEntry.SETCURRENTKEY("Document Type","Customer No.",Open);
       IF CustomerNo <> '' THEN
         CustLedgEntry.SETRANGE("Customer No.",CustomerNo);
       CustLedgEntry.SETRANGE("Document Type",CustLedgEntry."Document Type"::Invoice);
       CustLedgEntry.SETRANGE(Open,FALSE);
+      CustLedgEntry.SETFILTER("Due Date",'<>%1',0D);
       IF NOT CustLedgEntry.FINDSET THEN
         EXIT(0);
 

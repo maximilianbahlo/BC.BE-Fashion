@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.00,WHS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,13 +28,6 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
-                 // Fashion...
-                 IF SelectedBatchName_G <> '' THEN BEGIN
-                   CurrentJnlBatchName := SelectedBatchName_G;
-                   ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
-                   CurrPage.UPDATE(FALSE);
-                 END;
-                 // ...Fashion
                END;
 
     OnAfterGetRecord=BEGIN
@@ -223,13 +216,13 @@
                       CaptionML=[DEU=F&unktion;
                                  ENU=F&unctions];
                       Image=Action }
-      { 5232650 ;2   ;Action    ;
+      { 70      ;2   ;Action    ;
                       Name=CalculateInventory;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=&Lagerbestand berechnen - Nicht Stellplatzgeführt & Nicht gesteuerte Einlagerung;
+                      CaptionML=[DEU=&Lagerbestand berechnen;
                                  ENU=Calculate &Inventory];
-                      ToolTipML=[DEU=Starten Sie den Prozess der Berechnung des Lagerwerts durch Importieren von Artikeln in das Buch.-Blatt.;
-                                 ENU=Start the process of calculating inventory value by importing items into the journal.];
+                      ToolTipML=[DEU=Startet den Inventurprozess durch Auffüllen des Buch.-Blatts mit bekannten Mengen.;
+                                 ENU=Start the process of counting inventory by filling the journal with known quantities.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CalculateInventory;
@@ -239,22 +232,6 @@
                                  CalcQtyOnHand.SetItemJnlLine(Rec);
                                  CalcQtyOnHand.RUNMODAL;
                                  CLEAR(CalcQtyOnHand);
-                               END;
-                                }
-      { 5232651 ;2   ;Action    ;
-                      Name=CalcBinInventory;
-                      CaptionML=DEU=&Lagerbestand berechnen - Stellplatzgeführt & gesteuerte Einlagerung;
-                      Promoted=Yes;
-                      Image=CalculateBinReplenishment;
-                      PromotedCategory=Process;
-                      Scope=Repeater;
-                      OnAction=VAR
-                                 WHSPostMgt_LC@5232650 : Codeunit 5232651;
-                               BEGIN
-                                 // Fashion WHS...
-                                 CLEAR(WHSPostMgt_LC);
-                                 WHSPostMgt_LC.FillInvJournalLineFromAdjBins(Rec);
-                                 // ...Fashion WHS
                                END;
                                 }
       { 7380    ;2   ;Action    ;
@@ -275,25 +252,7 @@
                                  CLEAR(PhysInvtCountMgt);
                                END;
                                 }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=Inventur &erfassen;
-                                 ENU=Record Phys. Inventory];
-                      Description=FN;
-                      Visible=false;
-                      OnAction=VAR
-                                 PhysInvRecordingScanform_LP@5079202 : Page 5079309;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInvRecordingScanform_LP.SetFormParameters("Journal Template Name","Journal Batch Name",TRUE,'',0,FALSE,'',FALSE);
-                                 PhysInvRecordingScanform_LP.RUN;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079212 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Drucken;
-                                 ENU=Print];
-                      Description=FN }
-      { 59      ;2   ;Action    ;
+      { 59      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
@@ -301,7 +260,6 @@
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Visible=FALSE;
                       Image=Print;
                       PromotedCategory=Process;
                       Scope=Repeater;
@@ -311,60 +269,6 @@
                                  PhysInventoryList.SETTABLEVIEW(ItemJournalBatch);
                                  PhysInventoryList.RUNMODAL;
                                  CLEAR(PhysInventoryList);
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Inventurdifferenzliste;
-                                 ENU=Phys. Inventory Diff. List];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Print;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInventoryDiffList_LR@5079201 : Report 5079375;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInventoryDiffList_LR.SetRec(Rec);
-                                 PhysInventoryDiffList_LR.RUNMODAL;
-                                 CLEAR(PhysInventoryDiffList_LR);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079202 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Inventurliste;
-                                 ENU=Inventory List];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Print;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ItemJournalBatch_LT@5079201 : Record 233;
-                               BEGIN
-                                 // Fashion...
-                                 ItemJournalBatch_LT.SETFILTER("Journal Template Name","Journal Template Name");
-                                 ItemJournalBatch_LT.SETFILTER(Name,"Journal Batch Name");
-                                 REPORT.RUNMODAL(REPORT::"Phys. Inventory List Fashion",TRUE,TRUE,ItemJournalBatch_LT);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Inventurliste Lagerort / Artikelkategorie;
-                                 ENU=Inventory List Location / Item Category];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Print;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInvListLocItemCat_LR@5079201 : Report 5079377;
-                               BEGIN
-                                 // Fashion..
-                                 PhysInvListLocItemCat_LR.SetRec(Rec);
-                                 PhysInvListLocItemCat_LR.RUNMODAL;
-                                 CLEAR(PhysInvListLocItemCat_LR);
-                                 // ...Fashion
                                END;
                                 }
       { 32      ;1   ;ActionGroup;
@@ -494,24 +398,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079206;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079207;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Serial No." }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Lot No." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
@@ -758,7 +644,6 @@
       CurrentJnlBatchName@1003 : Code[10];
       ItemDescription@1004 : Text[50];
       ShortcutDimCode@1005 : ARRAY [8] OF Code[20];
-      SelectedBatchName_G@5079200 : Code[10];
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
@@ -767,23 +652,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
     BEGIN
-    END;
-
-    PROCEDURE SetJnlBatch_FN@5079202(ItemJournalLine_PT@5079200 : Record 83);
-    BEGIN
-      // Fashion...
-      IF ItemJournalLine_PT."Journal Batch Name" <> '' THEN BEGIN
-        SelectedBatchName_G := ItemJournalLine_PT."Journal Batch Name";
-      END;
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion WHS - &Lagerbestand berechnen - Stellplatzgeführt & gesteuerte Einlagerung
-    }
     END.
   }
 }

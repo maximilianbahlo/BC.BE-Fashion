@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,INS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -18,9 +18,7 @@
                BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
                  ReminderTerms.SetAccountVisibility(InterestAccountVisible,AddFeeAccountVisible,AddFeePerLineAccountVisible);
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseInfo.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
+                 UpdateAccountVisibilityBasedOnFinChargeTerms(InterestAccountVisible,AddFeeAccountVisible);
                END;
 
   }
@@ -152,24 +150,6 @@
                 Importance=Additional;
                 Visible=PmtToleranceVisible }
 
-    { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie häufig diese Buchungsgruppe in Debitoren verwendet wurde.;
-                           ENU=Specifies how many times this posting group have been used in Customers.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Customers";
-                Importance=Additional }
-
-    { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie häufig diese Buchungsgruppe in Posten verwendet wurde.;
-                           ENU=Specifies how many times this posting group have been used in Ledger Entries.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Ledger Entries";
-                Importance=Additional }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Account";
-                Enabled=INSEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -194,20 +174,20 @@
       InterestAccountVisible@1004 : Boolean;
       AddFeeAccountVisible@1000 : Boolean;
       AddFeePerLineAccountVisible@1006 : Boolean;
-      "+++OPplus+++"@5157807 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      INSEnabled@5157802 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateAccountVisibilityBasedOnFinChargeTerms@1(VAR InterestAccountVisible@1000 : Boolean;VAR AddFeeAccountVisible@1001 : Boolean);
+    VAR
+      FinanceChargeTerms@1002 : Record 5;
+    BEGIN
+      FinanceChargeTerms.SETRANGE("Post Interest",TRUE);
+      InterestAccountVisible := InterestAccountVisible OR NOT FinanceChargeTerms.ISEMPTY;
+
+      FinanceChargeTerms.SETRANGE("Post Interest");
+      FinanceChargeTerms.SETRANGE("Post Additional Fee",TRUE);
+      AddFeeAccountVisible := AddFeeAccountVisible OR NOT FinanceChargeTerms.ISEMPTY;
+    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

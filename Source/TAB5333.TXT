@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,18 +13,23 @@
   }
   FIELDS
   {
-    { 1   ;   ;Field Name          ;Text50        ;CaptionML=[DEU=Feldname;
+    { 1   ;   ;Field Name          ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldname;
                                                               ENU=Field Name] }
-    { 3   ;   ;Value               ;Text250       ;CaptionML=[DEU=Wert;
+    { 3   ;   ;Value               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert;
                                                               ENU=Value] }
-    { 4   ;   ;Integration Value   ;Text250       ;CaptionML=[DEU=Integrationswert;
+    { 4   ;   ;Integration Value   ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Integrationswert;
                                                               ENU=Integration Value] }
-    { 6   ;   ;Direction           ;Option        ;CaptionML=[DEU=Richtung;
+    { 6   ;   ;Direction           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Richtung;
                                                               ENU=Direction];
                                                    OptionCaptionML=[DEU=Bidirektional,AnIntegrationstabelle,AusIntegrationstabelle;
                                                                     ENU=Bidirectional,ToIntegrationTable,FromIntegrationTable];
                                                    OptionString=Bidirectional,ToIntegrationTable,FromIntegrationTable }
-    { 8   ;   ;Validate Field      ;Boolean       ;CaptionML=[DEU=Feld prüfen;
+    { 8   ;   ;Validate Field      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feld prüfen;
                                                               ENU=Validate Field] }
   }
   KEYS

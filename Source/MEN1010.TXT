@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -18032,7 +18032,7 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{8A3934DD-BE0A-4851-B8E0-50A64106B98A}];
                                                                 DepartmentCategory=Tasks }
-    { MenuItem       ;[{85C60724-2BF2-4C45-BF83-4F2C3297876F}] ;Name=CRM Connection Setup;
+    { MenuItem       ;[{85C60724-2BF2-4C45-BF83-4F2C3297876F}] ;Name=Microsoft Dynamics 365 Connection Setup;
                                                                 AccessByPermission=TableData 5330=IM;
                                                                 CaptionML=[DEU=Microsoft Dynamics 365 for Sales-Verbindungseinrichtung;
                                                                            ENU=Microsoft Dynamics 365 for Sales Connection Setup];
@@ -19264,7 +19264,7 @@
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{4AE6D747-D9BE-4B35-BB4A-732137D05BF4}] ;Name=Records Skipped For Synchronization;
                                                                 AccessByPermission=TableData 5331=R;
-                                                                CaptionML=[DEU=Records Skipped During Synchronization;
+                                                                CaptionML=[DEU=Datensätze, die während der Synchronisierung übersprungen wurden;
                                                                            ENU=Records Skipped During Synchronization];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];

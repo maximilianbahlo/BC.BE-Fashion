@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -65,6 +65,7 @@
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID];
                                                    NotBlank=Yes }
@@ -150,7 +151,8 @@
                                                    OptionString=Bidirectional,Microsoft Dynamics NAV to Outlook,Outlook to Microsoft Dynamics NAV }
     { 6   ;   ;Last Synch. Time    ;DateTime      ;CaptionML=[DEU=Zeitpunkt letzte Synch.;
                                                               ENU=Last Synch. Time] }
-    { 7   ;   ;Record GUID         ;GUID          ;CaptionML=[DEU=Datensatz-GUID;
+    { 7   ;   ;Record GUID         ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-GUID;
                                                               ENU=Record GUID];
                                                    Editable=No }
     { 8   ;   ;No. of Elements     ;Integer       ;FieldClass=FlowField;

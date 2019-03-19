@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,40 +13,53 @@
   }
   FIELDS
   {
-    { 1   ;   ;Created by Application;Option      ;CaptionML=[DEU=Erstellt von Anwendung;
+    { 1   ;   ;Created by Application;Option      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erstellt von Anwendung;
                                                               ENU=Created by Application];
                                                    OptionCaptionML=[DEU=Microsoft Flow,Dynamics 365,Dynamics NAV;
                                                                     ENU=Microsoft Flow,Dynamics 365,Dynamics NAV];
                                                    OptionString=Microsoft Flow,Dynamics 365,Dynamics NAV }
-    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennr.;
+    { 2   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postennr.;
                                                               ENU=Entry No.] }
-    { 3   ;   ;Workflow Step Instance ID;GUID     ;CaptionML=[DEU=ID der Workflowschritt-Instanz;
+    { 3   ;   ;Workflow Step Instance ID;GUID     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID der Workflowschritt-Instanz;
                                                               ENU=Workflow Step Instance ID] }
-    { 4   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 4   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
-    { 5   ;   ;Initiated By User ID;Code50        ;CaptionML=[DEU=Initiiert von Benutzer-ID;
+    { 5   ;   ;Initiated By User ID;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Initiiert von Benutzer-ID;
                                                               ENU=Initiated By User ID] }
-    { 6   ;   ;To Be Approved By User ID;Code50   ;CaptionML=[DEU=Genehmigen von Benutzer-ID;
+    { 6   ;   ;To Be Approved By User ID;Code50   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Genehmigen von Benutzer-ID;
                                                               ENU=To Be Approved By User ID] }
-    { 7   ;   ;Date-Time Initiated ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Initiierung;
+    { 7   ;   ;Date-Time Initiated ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum/Uhrzeit der Initiierung;
                                                               ENU=Date-Time Initiated] }
-    { 8   ;   ;Last Date-Time Modified;DateTime   ;CaptionML=[DEU=Datum-Uhrzeit der letzten Änderung;
+    { 8   ;   ;Last Date-Time Modified;DateTime   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum-Uhrzeit der letzten Änderung;
                                                               ENU=Last Date-Time Modified] }
-    { 9   ;   ;Last Modified By User ID;Code50    ;CaptionML=[DEU=Zuletzt geändert von Benutzer-ID;
+    { 9   ;   ;Last Modified By User ID;Code50    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zuletzt geändert von Benutzer-ID;
                                                               ENU=Last Modified By User ID] }
-    { 10  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+    { 10  ;   ;Status              ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Status;
                                                               ENU=Status];
                                                    OptionCaptionML=[DEU="Erstellt,Offen,Storniert,Abgelehnt,Genehmigt, ";
                                                                     ENU="Created,Open,Canceled,Rejected,Approved, "];
                                                    OptionString=[Created,Open,Canceled,Rejected,Approved, ] }
-    { 11  ;   ;Response            ;Option        ;CaptionML=[DEU=Antwort;
+    { 11  ;   ;Response            ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Antwort;
                                                               ENU=Response];
                                                    OptionCaptionML=[DEU="Unerwartet,Ausstehend,Abbrechen,Fortfahren,Ablehnen, ";
                                                                     ENU="NotExpected,Pending,Cancel,Continue,Reject, "];
                                                    OptionString=[NotExpected,Pending,Cancel,Continue,Reject, ] }
-    { 12  ;   ;Amount              ;Integer       ;CaptionML=[DEU=Betrag;
+    { 12  ;   ;Amount              ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount] }
-    { 13  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+    { 13  ;   ;Due Date            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
   }
   KEYS

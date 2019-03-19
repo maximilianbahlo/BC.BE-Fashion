@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,19 +13,26 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 1   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 3   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount] }
-    { 4   ;   ;Amount Formatted    ;Text30        ;CaptionML=[DEU=Formatierter Betrag;
+    { 4   ;   ;Amount Formatted    ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Formatierter Betrag;
                                                               ENU=Amount Formatted] }
-    { 5   ;   ;Font Bold           ;Boolean       ;CaptionML=[DEU=Fett;
+    { 5   ;   ;Font Bold           ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fett;
                                                               ENU=Font Bold] }
-    { 6   ;   ;Font Underline      ;Boolean       ;CaptionML=[DEU=Unterstrichen;
+    { 6   ;   ;Font Underline      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Unterstrichen;
                                                               ENU=Font Underline] }
-    { 7   ;   ;Font Italics        ;Boolean       ;CaptionML=[DEU=Kursiv;
+    { 7   ;   ;Font Italics        ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kursiv;
                                                               ENU=Font Italics] }
   }
   KEYS

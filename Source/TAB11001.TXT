@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00.00.20348;
   }
   PROPERTIES
   {
@@ -15,7 +15,8 @@
   FIELDS
   {
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
-                                                              ENU=Code] }
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
     { 2   ;   ;Text                ;Text80        ;CaptionML=[DEU=Text;
                                                               ENU=Text] }
   }

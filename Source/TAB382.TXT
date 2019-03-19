@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,INS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,66 +13,86 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
     { 3   ;   ;CV No.              ;Code20        ;TableRelation=Customer;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Deb.-/Kred.-Nr.;
                                                               ENU=CV No.] }
-    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 4   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+    { 5   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 13  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 13  ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 14  ;   ;Remaining Amount    ;Decimal       ;CaptionML=[DEU=Restbetrag;
+    { 14  ;   ;Remaining Amount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restbetrag;
                                                               ENU=Remaining Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 15  ;   ;Original Amt. (LCY) ;Decimal       ;CaptionML=[DEU=Ursprungsbetrag (MW);
+    { 15  ;   ;Original Amt. (LCY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprungsbetrag (MW);
                                                               ENU=Original Amt. (LCY)];
                                                    AutoFormatType=1 }
-    { 16  ;   ;Remaining Amt. (LCY);Decimal       ;CaptionML=[DEU=Restbetrag (MW);
+    { 16  ;   ;Remaining Amt. (LCY);Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restbetrag (MW);
                                                               ENU=Remaining Amt. (LCY)];
                                                    AutoFormatType=1 }
-    { 17  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+    { 17  ;   ;Amount (LCY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (MW);
                                                               ENU=Amount (LCY)];
                                                    AutoFormatType=1 }
-    { 18  ;   ;Sales/Purchase (LCY);Decimal       ;CaptionML=[DEU=Verkauf/Einkauf (MW);
+    { 18  ;   ;Sales/Purchase (LCY);Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkauf/Einkauf (MW);
                                                               ENU=Sales/Purchase (LCY)];
                                                    AutoFormatType=1 }
-    { 19  ;   ;Profit (LCY)        ;Decimal       ;CaptionML=[DEU=DB (MW);
+    { 19  ;   ;Profit (LCY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DB (MW);
                                                               ENU=Profit (LCY)];
                                                    AutoFormatType=1 }
-    { 20  ;   ;Inv. Discount (LCY) ;Decimal       ;CaptionML=[DEU=Rechnungsrabatt (MW);
+    { 20  ;   ;Inv. Discount (LCY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rechnungsrabatt (MW);
                                                               ENU=Inv. Discount (LCY)];
                                                    AutoFormatType=1 }
     { 21  ;   ;Bill-to/Pay-to CV No.;Code20       ;TableRelation=Customer;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Rech./Zahl. an Deb.-/Kred.-Nr.;
                                                               ENU=Bill-to/Pay-to CV No.] }
     { 22  ;   ;CV Posting Group    ;Code20        ;TableRelation="Customer Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Deb.-/Kred.-Buchungsgruppe;
                                                               ENU=CV Posting Group] }
     { 23  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 1;
                                                               ENU=Global Dimension 1 Code];
                                                    CaptionClass='1,1,1' }
     { 24  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
     { 25  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 27  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
@@ -83,53 +103,71 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 28  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Herkunftscode;
                                                               ENU=Source Code] }
-    { 33  ;   ;On Hold             ;Code3         ;CaptionML=[DEU=Abwarten;
+    { 33  ;   ;On Hold             ;Code3         ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abwarten;
                                                               ENU=On Hold] }
-    { 34  ;   ;Applies-to Doc. Type;Option        ;CaptionML=[DEU=Ausgleich mit Belegart;
+    { 34  ;   ;Applies-to Doc. Type;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich mit Belegart;
                                                               ENU=Applies-to Doc. Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 35  ;   ;Applies-to Doc. No. ;Code20        ;CaptionML=[DEU=Ausgleich mit Belegnr.;
+    { 35  ;   ;Applies-to Doc. No. ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleich mit Belegnr.;
                                                               ENU=Applies-to Doc. No.] }
-    { 36  ;   ;Open                ;Boolean       ;CaptionML=[DEU=Offen;
+    { 36  ;   ;Open                ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Offen;
                                                               ENU=Open] }
-    { 37  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+    { 37  ;   ;Due Date            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
-    { 38  ;   ;Pmt. Discount Date  ;Date          ;CaptionML=[DEU=Skontodatum;
+    { 38  ;   ;Pmt. Discount Date  ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontodatum;
                                                               ENU=Pmt. Discount Date] }
     { 39  ;   ;Original Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Urspr. Skonto möglich;
                                                               ENU=Original Pmt. Disc. Possible];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 40  ;   ;Pmt. Disc. Given (LCY);Decimal     ;CaptionML=[DEU=Skonto gewährt (MW);
+    { 40  ;   ;Pmt. Disc. Given (LCY);Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto gewährt (MW);
                                                               ENU=Pmt. Disc. Given (LCY)];
                                                    AutoFormatType=1 }
-    { 43  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+    { 43  ;   ;Positive            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Positiv;
                                                               ENU=Positive] }
     { 44  ;   ;Closed by Entry No. ;Integer       ;TableRelation="Cust. Ledger Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Geschlossen von Lfd. Nr.;
                                                               ENU=Closed by Entry No.] }
-    { 45  ;   ;Closed at Date      ;Date          ;CaptionML=[DEU=Geschlossen am;
+    { 45  ;   ;Closed at Date      ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen am;
                                                               ENU=Closed at Date] }
-    { 46  ;   ;Closed by Amount    ;Decimal       ;CaptionML=[DEU=Geschlossen mit Betrag;
+    { 46  ;   ;Closed by Amount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen mit Betrag;
                                                               ENU=Closed by Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 47  ;   ;Applies-to ID       ;Code50        ;CaptionML=[DEU=Ausgleichs-ID;
+    { 47  ;   ;Applies-to ID       ;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichs-ID;
                                                               ENU=Applies-to ID] }
-    { 49  ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blattname;
+    { 49  ;   ;Journal Batch Name  ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buch.-Blattname;
                                                               ENU=Journal Batch Name] }
     { 50  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ursachencode;
                                                               ENU=Reason Code] }
-    { 51  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+    { 51  ;   ;Bal. Account Type   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
                                                    OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
                                                                     ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
@@ -139,95 +177,121 @@
                                                                  ELSE IF (Bal. Account Type=CONST(Vendor)) Vendor
                                                                  ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account"
                                                                  ELSE IF (Bal. Account Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Gegenkontonr.;
                                                               ENU=Bal. Account No.] }
-    { 53  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
+    { 53  ;   ;Transaction No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Transaktionsnr.;
                                                               ENU=Transaction No.] }
-    { 54  ;   ;Closed by Amount (LCY);Decimal     ;CaptionML=[DEU=Geschlossen mit Betrag (MW);
+    { 54  ;   ;Closed by Amount (LCY);Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen mit Betrag (MW);
                                                               ENU=Closed by Amount (LCY)];
                                                    AutoFormatType=1 }
-    { 58  ;   ;Debit Amount        ;Decimal       ;CaptionML=[DEU=Sollbetrag;
+    { 58  ;   ;Debit Amount        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sollbetrag;
                                                               ENU=Debit Amount];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 59  ;   ;Credit Amount       ;Decimal       ;CaptionML=[DEU=Habenbetrag;
+    { 59  ;   ;Credit Amount       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Habenbetrag;
                                                               ENU=Credit Amount];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 60  ;   ;Debit Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Sollbetrag (MW);
+    { 60  ;   ;Debit Amount (LCY)  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sollbetrag (MW);
                                                               ENU=Debit Amount (LCY)];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1 }
-    { 61  ;   ;Credit Amount (LCY) ;Decimal       ;CaptionML=[DEU=Habenbetrag (MW);
+    { 61  ;   ;Credit Amount (LCY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Habenbetrag (MW);
                                                               ENU=Credit Amount (LCY)];
                                                    BlankZero=Yes;
                                                    AutoFormatType=1 }
-    { 62  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+    { 62  ;   ;Document Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegdatum;
                                                               ENU=Document Date] }
-    { 63  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+    { 63  ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
-    { 64  ;   ;Calculate Interest  ;Boolean       ;CaptionML=[DEU=Zins berechnen;
+    { 64  ;   ;Calculate Interest  ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zins berechnen;
                                                               ENU=Calculate Interest] }
-    { 65  ;   ;Closing Interest Calculated;Boolean;CaptionML=[DEU=Abschlusszinsen berechnet;
+    { 65  ;   ;Closing Interest Calculated;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abschlusszinsen berechnet;
                                                               ENU=Closing Interest Calculated] }
     { 66  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 67  ;   ;Closed by Currency Code;Code10     ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Geschlossen von Währungscode;
                                                               ENU=Closed by Currency Code] }
-    { 68  ;   ;Closed by Currency Amount;Decimal  ;CaptionML=[DEU=Geschlossen mit Währungsbetrag;
+    { 68  ;   ;Closed by Currency Amount;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossen mit Währungsbetrag;
                                                               ENU=Closed by Currency Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Closed by Currency Code" }
-    { 70  ;   ;Rounding Currency   ;Code10        ;CaptionML=[DEU=Rundungswährung;
+    { 70  ;   ;Rounding Currency   ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rundungswährung;
                                                               ENU=Rounding Currency] }
-    { 71  ;   ;Rounding Amount     ;Decimal       ;CaptionML=[DEU=Rundungsbetrag;
+    { 71  ;   ;Rounding Amount     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rundungsbetrag;
                                                               ENU=Rounding Amount];
                                                    AutoFormatType=1 }
-    { 72  ;   ;Rounding Amount (LCY);Decimal      ;CaptionML=[DEU=Rundungsbetrag (MW);
+    { 72  ;   ;Rounding Amount (LCY);Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rundungsbetrag (MW);
                                                               ENU=Rounding Amount (LCY)];
                                                    AutoFormatType=1 }
-    { 73  ;   ;Adjusted Currency Factor;Decimal   ;CaptionML=[DEU=Regul. Währungsfaktor;
+    { 73  ;   ;Adjusted Currency Factor;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Regul. Währungsfaktor;
                                                               ENU=Adjusted Currency Factor];
                                                    AutoFormatType=1 }
-    { 74  ;   ;Original Currency Factor;Decimal   ;CaptionML=[DEU=Urspr. Währungsfaktor;
+    { 74  ;   ;Original Currency Factor;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Währungsfaktor;
                                                               ENU=Original Currency Factor];
                                                    AutoFormatType=1 }
-    { 75  ;   ;Original Amount     ;Decimal       ;CaptionML=[DEU=Ursprungsbetrag;
+    { 75  ;   ;Original Amount     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprungsbetrag;
                                                               ENU=Original Amount];
                                                    AutoFormatType=1 }
     { 77  ;   ;Remaining Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Restskonto möglich;
                                                               ENU=Remaining Pmt. Disc. Possible];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 78  ;   ;Pmt. Disc. Tolerance Date;Date     ;CaptionML=[DEU=Skontotoleranzdatum;
+    { 78  ;   ;Pmt. Disc. Tolerance Date;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skontotoleranzdatum;
                                                               ENU=Pmt. Disc. Tolerance Date] }
-    { 79  ;   ;Max. Payment Tolerance;Decimal     ;CaptionML=[DEU=Max. Zahlungstoleranz;
+    { 79  ;   ;Max. Payment Tolerance;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Zahlungstoleranz;
                                                               ENU=Max. Payment Tolerance] }
-    { 81  ;   ;Accepted Payment Tolerance;Decimal ;CaptionML=[DEU=Akzeptierte Zahlungstoleranz;
+    { 81  ;   ;Accepted Payment Tolerance;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Akzeptierte Zahlungstoleranz;
                                                               ENU=Accepted Payment Tolerance] }
     { 82  ;   ;Accepted Pmt. Disc. Tolerance;Boolean;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Akzeptierte Skontotoleranz;
                                                               ENU=Accepted Pmt. Disc. Tolerance] }
-    { 83  ;   ;Pmt. Tolerance (LCY);Decimal       ;CaptionML=[DEU=Zahlungstoleranz (MW);
+    { 83  ;   ;Pmt. Tolerance (LCY);Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungstoleranz (MW);
                                                               ENU=Pmt. Tolerance (LCY)] }
-    { 84  ;   ;Amount to Apply     ;Decimal       ;CaptionML=[DEU=Ausgleichsbetrag;
+    { 84  ;   ;Amount to Apply     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichsbetrag;
                                                               ENU=Amount to Apply];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 90  ;   ;Prepayment          ;Boolean       ;CaptionML=[DEU=Vorauszahlung;
+    { 90  ;   ;Prepayment          ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorauszahlung;
                                                               ENU=Prepayment] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5483207;;Installment         ;Boolean       ;CaptionML=[DEU=Ratenzahlung;
-                                                              ENU=Installment];
-                                                   Description=INS }
   }
   KEYS
   {
@@ -413,16 +477,6 @@
     END;
 
     BEGIN
-    {
-
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  01.11.08   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

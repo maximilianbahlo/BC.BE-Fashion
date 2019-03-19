@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,33 +14,44 @@
   FIELDS
   {
     { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 2   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=" ,Element,Attribut";
                                                                     ENU=" ,Element,Attribute"];
                                                    OptionString=[ ,Element,Attribute] }
-    { 3   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 4   ;   ;Path                ;Text250       ;CaptionML=[DEU=Pfad;
+    { 4   ;   ;Path                ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Pfad;
                                                               ENU=Path] }
-    { 5   ;   ;Value               ;Text250       ;CaptionML=[DEU=Wert;
+    { 5   ;   ;Value               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert;
                                                               ENU=Value] }
-    { 6   ;   ;Depth               ;Integer       ;CaptionML=[DEU=Tiefe;
+    { 6   ;   ;Depth               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tiefe;
                                                               ENU=Depth] }
-    { 7   ;   ;Parent Entry No.    ;Integer       ;CaptionML=[DEU=Übergeordnete lfd. Nr.;
+    { 7   ;   ;Parent Entry No.    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übergeordnete lfd. Nr.;
                                                               ENU=Parent Entry No.] }
-    { 9   ;   ;Data Type           ;Option        ;CaptionML=[DEU=Datentyp;
+    { 9   ;   ;Data Type           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datentyp;
                                                               ENU=Data Type];
                                                    OptionCaptionML=[DEU=Text,Datum,Dezimal,Datum/Uhrzeit;
                                                                     ENU=Text,Date,Decimal,DateTime];
                                                    OptionString=Text,Date,Decimal,DateTime }
-    { 13  ;   ;Node Number         ;Integer       ;CaptionML=[DEU=Knotennummer;
+    { 13  ;   ;Node Number         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Knotennummer;
                                                               ENU=Node Number] }
-    { 14  ;   ;Namespace           ;Text250       ;CaptionML=[DEU=Namespace;
+    { 14  ;   ;Namespace           ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Namespace;
                                                               ENU=Namespace] }
-    { 15  ;   ;Import ID           ;GUID          ;CaptionML=[DEU=Import-ID;
+    { 15  ;   ;Import ID           ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Import-ID;
                                                               ENU=Import ID] }
   }
   KEYS

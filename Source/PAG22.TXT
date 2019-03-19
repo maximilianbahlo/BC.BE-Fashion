@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00,FN10.03,FDOC,KS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,8 +15,8 @@
     PageType=List;
     CardPageID=Customer Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Neuer Beleg,Genehmigung anfordern,Debitor,Information;
-                                ENU=New,Process,Report,Approve,New Document,Request Approval,Customer,Information];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Neuer Beleg,Genehmigung anfordern,Debitor;
+                                ENU=New,Process,Report,Approve,New Document,Request Approval,Customer];
     OnInit=BEGIN
              SetCustomerNoVisibilityOnFactBoxes;
 
@@ -68,25 +68,6 @@
                       CaptionML=[DEU=D&ebitor;
                                  ENU=&Customer];
                       Image=Customer }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -216,27 +197,6 @@
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ApprovalsMgmt.OpenApprovalEntriesPage(RECORDID);
-                               END;
-                                }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=Debitorenstrukturliste;
-                                 ENU=Customer Structure List];
-                      RunObject=Page 5407529;
-                      Image=Hierarchy }
-      { 5079235 ;2   ;Action    ;
-                      CaptionML=[DEU=&Externe Dokumente;
-                                 ENU=&External Procedures];
-                      Promoted=Yes;
-                      Image=ExternalDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 RecordRef_LRR@5079200 : RecordRef;
-                                 FashionDocumentMgt_LC@5079201 : Codeunit 5232724;
-                               BEGIN
-                                 // Fashion FDOC ...
-                                 RecordRef_LRR.GETTABLE(Rec);
-                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                                 // ...Fashion FDOC
                                END;
                                 }
       { 44      ;1   ;ActionGroup;
@@ -638,46 +598,6 @@
                       RunPageView=SORTING(Customer No.,Ship-to Code,Item No.,Serial No.);
                       RunPageLink=Customer No.=FIELD(No.);
                       Image=ServiceItem }
-      { 5079300 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Information;
-                                 ENU=Information];
-                      Description=FN }
-      { 5079301 ;2   ;Action    ;
-                      CaptionML=[DEU=Verkaufsauftragsstatistik;
-                                 ENU=Order Statistic];
-                      Description=FN;
-                      RunObject=Page 5232540;
-                      RunPageView=SORTING(Sell-to Customer No.);
-                      RunPageLink=Sell-to Customer No. Filter=FIELD(No.);
-                      Promoted=Yes;
-                      Image=Statistics;
-                      PromotedCategory=Category8 }
-      { 5079302 ;2   ;Action    ;
-                      CaptionML=[DEU=Aufträge zu Liefern Statistik;
-                                 ENU=Sales Orders To Ship Statistic];
-                      Description=FN;
-                      RunObject=Page 5232547;
-                      RunPageView=SORTING(Sell-to Customer No.);
-                      RunPageLink=Sell-to Customer No. Filter=FIELD(No.);
-                      Promoted=Yes;
-                      Image=Statistics;
-                      PromotedCategory=Category8 }
-      { 5079303 ;2   ;Action    ;
-                      CaptionML=[DEU=Be&standsanzeige Matrix;
-                                 ENU=Inventory Information Matrix];
-                      Description=FN;
-                      RunObject=Page 5079316;
-                      Promoted=Yes;
-                      Image=ItemTrackingLines;
-                      PromotedCategory=Category8 }
-      { 5079305 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikelverfügbarkeitsmatrix;
-                                 ENU=Item Availability Matrix];
-                      Description=FN;
-                      RunObject=Page 5232545;
-                      Promoted=Yes;
-                      Image=CalculateLines;
-                      PromotedCategory=Category8 }
       { 1900000005;0 ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 1902575205;1 ;Action    ;
@@ -728,8 +648,7 @@
                       ToolTipML=[DEU=Legen Sie einen Verkaufsauftrag für den Debitor an.;
                                  ENU=Create a sales order for the customer.];
                       ApplicationArea=#Basic,#Suite;
-                      Description=FN BEDAV USC 30.01.17 RunObject geändert auf Fashion Sales Order;
-                      RunObject=Page 5079400;
+                      RunObject=Page 42;
                       RunPageLink=Sell-to Customer No.=FIELD(No.);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -1302,8 +1221,7 @@
                 ContainerType=ContentArea }
 
     { 1   ;1   ;Group     ;
-                GroupType=Repeater;
-                FreezeColumnID=Name }
+                GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
@@ -1317,32 +1235,6 @@
                 ApplicationArea=#All;
                 SourceExpr=Name }
 
-    { 5079259;2;Field     ;
-                SourceExpr="Name 2" }
-
-    { 5079258;2;Field     ;
-                SourceExpr=Address }
-
-    { 5079257;2;Field     ;
-                SourceExpr="Address 2" }
-
-    { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl an.;
-                           ENU=Specifies the postal code.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code";
-                Visible=FALSE }
-
-    { 5079255;2;Field     ;
-                SourceExpr=City }
-
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
-                           ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Country/Region Code";
-                Visible=FALSE }
-
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
                            ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
@@ -1355,15 +1247,25 @@
                 ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer's telephone number.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Phone No." }
-
-    { 5079250;2;Field     ;
-                SourceExpr="Fax No.";
-                Visible=FALSE }
 
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den IC-Partnercode des Debitors fest.;
@@ -1376,38 +1278,14 @@
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson bei diesem Debitor an.;
                            ENU=Specifies the name of the person you regularly contact when you do business with this customer.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Contact;
+                SourceExpr=Contact }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für den Verkäufer an, der normalerweise das Konto dieses Debitors bearbeitet.;
+                           ENU=Specifies a code for the salesperson who normally handles this customer's account.];
+                ApplicationArea=#Suite;
+                SourceExpr="Salesperson Code";
                 Visible=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Is Head Establishment" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Is Organization Unit" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Is Customer" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Head Establishment" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Organization Unit No." }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Branch No." }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Division No." }
-
-    { 5079245;2;Field     ;
-                SourceExpr="Customer Group" }
-
-    { 5079244;2;Field     ;
-                SourceExpr="Customer Group Description" }
-
-    { 5079243;2;Field     ;
-                SourceExpr="VAT Registration No." }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Markttyp des Debitors zum Verknüpfen von Geschäftstransaktionen an.;
@@ -1437,28 +1315,6 @@
                 SourceExpr="Customer Price Group";
                 Visible=FALSE }
 
-    { 5079238;2;Field     ;
-                SourceExpr="Global Dimension 1 Code" }
-
-    { 5079237;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
-    { 5079236;2;Field     ;
-                SourceExpr="Bill-to Customer No." }
-
-    { 1102601008;2;Field  ;
-                ToolTipML=[DEU=Gibt an, ob in einer Verkaufsrechnung mehrere Lieferungen an den Debitor zusammengefasst werden können.;
-                           ENU=Specifies if several orders delivered to the customer can appear on the same sales invoice.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Combine Shipments";
-                Visible=FALSE }
-
-    { 5079232;2;Field     ;
-                SourceExpr="Def. Condition" }
-
-    { 5079231;2;Field     ;
-                SourceExpr="Def. Ship-To-Address" }
-
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Debitorrabattgruppencode an, den Sie als Kriterium verwenden können, um spezielle Rabatte im Fenster "VK-Zeilenrabatte" einzurichten.;
                            ENU=Specifies the customer discount group code, which you can use as a criterion to set up special discounts in the Sales Line Discounts window.];
@@ -1473,12 +1329,6 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
-    { 5079227;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079226;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Mahnungen zu überfälligen Zahlungen für diesen Debitor behandelt werden.;
                            ENU=Specifies how reminders about late payments are handled for this customer.];
@@ -1492,22 +1342,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Fin. Charge Terms Code";
                 Visible=FALSE }
-
-    { 1102601014;2;Field  ;
-                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
-                           ENU=Specifies the code for the shipping agent who is transporting the items.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Code";
-                Visible=FALSE }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Shipping Agent Name" }
-
-    { 5079221;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Standardwährung für den Debitor an.;
@@ -1558,31 +1392,12 @@
                 SourceExpr="Application Method";
                 Visible=FALSE }
 
-    { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für den Verkäufer an, der normalerweise das Konto dieses Debitors bearbeitet.;
-                           ENU=Specifies a code for the salesperson who normally handles this customer's account.];
-                ApplicationArea=#Suite;
-                SourceExpr="Salesperson Code";
+    { 1102601008;2;Field  ;
+                ToolTipML=[DEU=Gibt an, ob in einer Verkaufsrechnung mehrere Lieferungen an den Debitor zusammengefasst werden können.;
+                           ENU=Specifies if several orders delivered to the customer can appear on the same sales invoice.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Combine Shipments";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Sales Person Name" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transfer Cust. Location Code";
-                Importance=Promoted }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transfer Cust. Location Descr." }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Collective Delivery" }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Type of Send Invoice" }
-
-    { 5079234;2;Field     ;
-                SourceExpr="Type of Send Cr.Memo" }
 
     { 1102601010;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob Artikel nie, automatisch (immer) oder optional für diesen Debitor reserviert werden. Optional bedeutet, dass Sie manuell Artikel für diesen Debitor reservieren müssen.;
@@ -1596,6 +1411,13 @@
                            ENU=Specifies if the customer accepts partial shipment of orders.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipping Advice";
+                Visible=FALSE }
+
+    { 1102601014;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Code";
                 Visible=FALSE }
 
     { 1102601016;2;Field  ;
@@ -1811,20 +1633,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-      Fashion FDOC,KS
-
-      BEDAV SF 14.03.16 Struktur
-      BEDAV USC 30.01.17 Action: NewSalesOrder: RunObject geändert auf Fashion Sales Order (#837)
-    }
     END.
   }
 }

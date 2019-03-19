@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmiger-ID;
                                                               ENU=Approver ID] }
     { 12  ;   ;Approval Code       ;Code20        ;CaptionML=[DEU=Genehmigungscode;
@@ -68,7 +69,8 @@
                                                    OptionCaptionML=[DEU=Genehmigungsgrenzwerte,Kreditlimits,Anforderungslimits,Keine Einschränkungen;
                                                                     ENU=Approval Limits,Credit Limits,Request Limits,No Limits];
                                                    OptionString=Approval Limits,Credit Limits,Request Limits,No Limits }
-    { 15  ;   ;Record ID to Approve;RecordID      ;CaptionML=[DEU=ID des zu genehmigenden Datensatzes;
+    { 15  ;   ;Record ID to Approve;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID des zu genehmigenden Datensatzes;
                                                               ENU=Record ID to Approve] }
   }
   KEYS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,13 +14,16 @@
   }
   FIELDS
   {
-    { 1   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+    { 1   ;   ;ID                  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=ID];
                                                    Editable=No }
-    { 2   ;   ;Option Caption      ;Text30        ;CaptionML=[DEU=Optionsbezeichnung;
+    { 2   ;   ;Option Caption      ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Optionsbezeichnung;
                                                               ENU=Option Caption];
                                                    Editable=No }
-    { 3   ;   ;Lookup Type         ;Option        ;CaptionML=[DEU=Lookup-Typ;
+    { 3   ;   ;Lookup Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lookup-Typ;
                                                               ENU=Lookup Type];
                                                    OptionCaptionML=[DEU=Verkäufe,Einkäufe;
                                                                     ENU=Sales,Purchases];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -324,6 +324,7 @@
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
     { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
   }
@@ -604,7 +605,7 @@
     BEGIN
       WITH FinChrgMemoHeader DO BEGIN
         COPY(Rec);
-        ReportSelection.Print(ReportSelection.Usage::"F.C.Test",FinChrgMemoHeader,"Customer No.");
+        ReportSelection.Print(ReportSelection.Usage::"F.C.Test",FinChrgMemoHeader,FIELDNO("Customer No."));
       END;
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -45,7 +45,7 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                CaptionML=[DEU=Zeilennr.;
+                CaptionML=[DEU=Rubrikennr.;
                            ENU=Row No.];
                 ToolTipML=[DEU=Gibt die Excel-Zeilennummer an.;
                            ENU=Specifies the Excel row number.];

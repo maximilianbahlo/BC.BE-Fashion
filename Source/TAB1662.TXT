@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,15 +14,20 @@
   FIELDS
   {
     { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zeilennr.;
                                                               ENU=Entry No.] }
-    { 10  ;   ;Transaction date    ;Date          ;CaptionML=[DEU=Transaktionsdatum;
+    { 10  ;   ;Transaction date    ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Transaktionsdatum;
                                                               ENU=Transaction date] }
-    { 11  ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonummer;
+    { 11  ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonummer;
                                                               ENU=Account No.] }
-    { 12  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 12  ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount] }
-    { 13  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 13  ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

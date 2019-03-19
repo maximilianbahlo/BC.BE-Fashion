@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -19,9 +19,11 @@
     { 2   ;   ;Integration Synch. Job ID;GUID     ;TableRelation="Integration Synch. Job".ID;
                                                    CaptionML=[DEU=Integrationssynchronisierungsauftrags-ID;
                                                               ENU=Integration Synch. Job ID] }
-    { 3   ;   ;Source Record ID    ;RecordID      ;CaptionML=[DEU=Quelldatensatz-ID;
+    { 3   ;   ;Source Record ID    ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Quelldatensatz-ID;
                                                               ENU=Source Record ID] }
-    { 4   ;   ;Destination Record ID;RecordID     ;CaptionML=[DEU=Zieldatensatzkennung;
+    { 4   ;   ;Destination Record ID;RecordID     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zieldatensatzkennung;
                                                               ENU=Destination Record ID] }
     { 5   ;   ;Message             ;Text250       ;CaptionML=[DEU=Meldung;
                                                               ENU=Message] }

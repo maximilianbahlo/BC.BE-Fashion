@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -29,17 +29,21 @@
   }
   FIELDS
   {
-    { 1   ;   ;Dimension Set ID    ;Integer       ;CaptionML=[DEU=Dimensionssatz-ID;
+    { 1   ;   ;Dimension Set ID    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID] }
     { 2   ;   ;Dimension Code      ;Code20        ;TableRelation=Dimension;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionscode;
                                                               ENU=Dimension Code];
                                                    NotBlank=Yes }
     { 3   ;   ;Dimension Value Code;Code20        ;TableRelation="Dimension Value".Code WHERE (Dimension Code=FIELD(Dimension Code));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionswertcode;
                                                               ENU=Dimension Value Code];
                                                    NotBlank=Yes }
-    { 4   ;   ;Dimension Value ID  ;Integer       ;CaptionML=[DEU=Dimensionswert-ID;
+    { 4   ;   ;Dimension Value ID  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionswert-ID;
                                                               ENU=Dimension Value ID] }
     { 5   ;   ;Dimension Name      ;Text30        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Dimension.Name WHERE (Code=FIELD(Dimension Code)));
@@ -52,11 +56,14 @@
                                                    CaptionML=[DEU=Dimensionswertname;
                                                               ENU=Dimension Value Name];
                                                    Editable=No }
-    { 8000;   ;Dimension Id        ;GUID          ;CaptionML=[DEU=Dimensions-ID;
+    { 8000;   ;Dimension Id        ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensions-ID;
                                                               ENU=Dimension Id] }
-    { 8001;   ;Value Id            ;GUID          ;CaptionML=[DEU=Wert-ID;
+    { 8001;   ;Value Id            ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert-ID;
                                                               ENU=Value Id] }
-    { 8002;   ;Parent Id           ;GUID          ;CaptionML=[DEU=Übergeordnete ID;
+    { 8002;   ;Parent Id           ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übergeordnete ID;
                                                               ENU=Parent Id] }
   }
   KEYS

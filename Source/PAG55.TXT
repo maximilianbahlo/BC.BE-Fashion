@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,FA;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -246,17 +246,6 @@
                                  ShowDeferrals(PurchHeader."Posting Date",PurchHeader."Currency Code");
                                END;
                                 }
-      { 5483220 ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Anlagen;
-                                 ENU=&Fixed Assets];
-                      Image=FixedAssets }
-      { 5483221 ;2   ;Action    ;
-                      Name=CreateFAfromTemplate;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -551,7 +540,14 @@
                            ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Allow Invoice Disc.";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                             AmountWithDiscountAllowed := DocumentTotals.CalcTotalPurchAmountOnlyDiscountAllowed(Rec);
+                             InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
+                             ValidateInvoiceDiscountAmount;
+                           END;
+                            }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für die Zeile an.;
@@ -689,14 +685,14 @@
                 Visible=FALSE }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem der Datensatz stammt.;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellung an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order that the record originates from.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order No.";
                 Visible=FALSE }
 
     { 70  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der der Datensatz stammt.;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellungszeile an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order line that the record originates from.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order Line No.";
@@ -929,7 +925,7 @@
                 SourceExpr=InvoiceDiscountPct;
                 Editable=InvDiscAmountEditable;
                 OnValidate=BEGIN
-                             InvoiceDiscountAmount := ROUND(TotalPurchaseLine."Line Amount" * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
+                             InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
                              ValidateInvoiceDiscountAmount;
                            END;
                             }
@@ -993,6 +989,7 @@
       DocumentTotals@1009 : Codeunit 57;
       ShortcutDimCode@1003 : ARRAY [8] OF Code[20];
       VATAmount@1017 : Decimal;
+      AmountWithDiscountAllowed@1015 : Decimal;
       IsFoundation@1005 : Boolean;
       InvDiscAmountEditable@1016 : Boolean;
       IsCommentLine@1019 : Boolean;
@@ -1121,6 +1118,7 @@
           CalcInvDisc;
 
       DocumentTotals.CalculatePurchaseTotals(TotalPurchaseLine,VATAmount,Rec);
+      AmountWithDiscountAllowed := DocumentTotals.CalcTotalPurchAmountOnlyDiscountAllowed(Rec);
       InvoiceDiscountAmount := TotalPurchaseLine."Inv. Discount Amount";
       InvoiceDiscountPct := PurchCalcDiscByType.GetVendInvoiceDiscountPct(Rec);
     END;
@@ -1141,15 +1139,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }
