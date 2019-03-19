@@ -1,0 +1,171 @@
+﻿OBJECT Page 5053381 BEPOS Cockpit RC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.09.17;
+    Time=12:50:16;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BE-POS Admin Cockpit;
+               ENU=BE-POS Admin Cockpit;
+               ESP=BE-POS Admin Cockpit;
+               FRA=BE-POS Admin Cockpit;
+               ITA=BE-POS Admin Cockpit;
+               DES=BE-POS Admin Cockpit;
+               DEA=BE-POS Admin Cockpit];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1117300004;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300019;1 ;ActionGroup;
+                      ActionContainerType=ActionItems }
+      { 1117300018;2 ;Action    ;
+                      CaptionML=[DEU=Bonsuche;
+                                 ENU=Receipt Search;
+                                 ESP=Bon buscando;
+                                 FRA=Bon la recherche;
+                                 HUN=Bon kereso;
+                                 ITA=Bon cerca;
+                                 NLD=Bon zoek;
+                                 DES=Bonsuche;
+                                 DEA=Bonsuche];
+                      RunObject=Page 5053289;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+      { 1117300017;2 ;Action    ;
+                      CaptionML=[DEU=Bonzeilensuche;
+                                 ENU=Receipt Line Search;
+                                 ESP=Búsqueda línea de recibo;
+                                 FRA=La recherche de la ligne de réception;
+                                 HUN=╢tvételi line keresés;
+                                 ITA=Ricerca linea di ricezione;
+                                 NLD=Ontvangstregel zoeken;
+                                 DES=Bonzeilensuche;
+                                 DEA=Bonzeilensuche];
+                      RunObject=Page 5053312;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShowMatrix;
+                      PromotedCategory=Process }
+      { 1117300016;2 ;Separator  }
+      { 1117300015;2 ;Action    ;
+                      CaptionML=[DEU=Kassenvorgang;
+                                 ENU=POS Process;
+                                 ESP=Proceso TPV;
+                                 FRA=Processus caisse;
+                                 ITA=Processo POS;
+                                 DES=Kassenvorgang;
+                                 DEA=Kassenvorgang];
+                      RunObject=Page 5053281;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TotalValueInsuredperFA;
+                      PromotedCategory=Process }
+      { 1117300014;2 ;Action    ;
+                      CaptionML=[DEU=Bon;
+                                 ENU=Receipt;
+                                 ESP=Recibo;
+                                 FRA=Bon;
+                                 HUN=Nyugta;
+                                 ITA=Scontrino;
+                                 NLD=Ontvangstbewijs;
+                                 DES=Bon;
+                                 DEA=Bon];
+                      RunObject=Page 5053283;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CashReceiptJournal;
+                      PromotedCategory=Process }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Kassensturz;
+                                 ENU=POS Cash Counting;
+                                 ESP=Cuenta de efectivo;
+                                 FRA=Cash comptage;
+                                 HUN=Készpénz számolás;
+                                 ITA=Contatore delle banconote;
+                                 DES=Kassensturz;
+                                 DEA=Kassensturz];
+                      RunObject=Page 5053455;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateCost;
+                      PromotedCategory=Process }
+      { 1117300012;2 ;Separator  }
+      { 1117300011;2 ;Action    ;
+                      CaptionML=[DEU=Gutscheine;
+                                 ENU=Vouchers;
+                                 ESP=Vale;
+                                 FRA=bon;
+                                 HUN=Utalvány;
+                                 ITA=Voucher;
+                                 DES=Gutscheine;
+                                 DEA=Gutscheine];
+                      RunObject=Page 5053402;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AdjustItemCost;
+                      PromotedCategory=Process }
+      { 1117300010;2 ;Action    ;
+                      CaptionML=[DEU=Gutscheine eingelöst;
+                                 ENU=Voucher redeemed;
+                                 ESP=Bono redimido;
+                                 FRA=Bon rachetés;
+                                 HUN=Utalvány megváltott;
+                                 ITA=Voucher redento;
+                                 NLD=Voucher ingewisseld;
+                                 DES=Gutscheine eingelöst;
+                                 DEA=Gutscheine eingelöst];
+                      RunObject=Page 5053263;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImplementPriceChange;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                CaptionML=[DEU=BE-POS Admin Cockpit;
+                           ENU=BE-POS Admin Cockpit;
+                           ESP=BE-POS Admin Cockpit;
+                           FRA=BE-POS Admin Cockpit;
+                           ITA=BE-POS Admin Cockpit;
+                           DES=BE-POS Admin Cockpit;
+                           DEA=BE-POS Admin Cockpit];
+                ContainerType=RoleCenterArea }
+
+    { 1117300003;1;Group  ;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 1117300001;2;Part   ;
+                PagePartID=Page5053382;
+                PartType=Page }
+
+    { 1117300005;2;Part   ;
+                PagePartID=Page5053391;
+                PartType=Page }
+
+    { 1117300007;1;Group  ;
+                GroupType=Group }
+
+    { 1117300002;2;Part   ;
+                PagePartID=Page675;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      POSImportJournalonlinePOS_GT@1117300000 : Record 5053308;
+
+    BEGIN
+    END.
+  }
+}
+

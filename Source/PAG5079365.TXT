@@ -1,0 +1,97 @@
+﻿OBJECT Page 5079365 NOS Sales Entry to Replenish
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,NOS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=NOS Abverkaufsposten zum Nachsortieren;
+               ENU=NOS Default Quantities to Replenish];
+    SourceTable=Table5079398;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Entry No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Item Ledger Entry No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Entry Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Source Type" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="In Replenishment No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="In Replenishment Line No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="From Replenishment No." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="From Replenishment Line No." }
+
+    { 5079218;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079217;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079216;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+    }
+    END.
+  }
+}
+

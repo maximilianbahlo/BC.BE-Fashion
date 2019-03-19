@@ -1,0 +1,1030 @@
+﻿OBJECT Codeunit 5157895 Create XMW File
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            xmwCreate();
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text1001@5157833 : TextConst 'DEU=Die Datei %1 wurde erzeugt.;ENU=The File %1 has been created.';
+      BundesbankCountry@5157826 : Record 5157904;
+      CompanyInf@5157851 : Record 79;
+      PmtSetup@5157827 : Record 5157892;
+      awvLine@5157835 : Record 5157903;
+      AWVLine2@5157828 : Record 5157903;
+      FileMgt@5157819 : Codeunit 419;
+      OPplusLicInfo@5157831 : Codeunit 5158000;
+      Types@5157834 : ARRAY [8] OF Code[10];
+      MaxTypes@5157837 : Integer;
+      ix04@5157843 : Integer;
+      ix08@5157844 : Integer;
+      ix10@5157845 : Integer;
+      ix11@5157846 : Integer;
+      ix12@5157848 : Integer;
+      ix13@5157847 : Integer;
+      ix14@5157850 : Integer;
+      ix15@5157849 : Integer;
+      secABSENDER@5157808 : Text[1024];
+      secERSTELLER@5157812 : Text[1024];
+      secMELDEPFLICHTIGER@5157813 : Text[1024];
+      RecType@5157854 : Code[10];
+      ReportingTime@5157855 : Time;
+      "*** File Handling ***"@5157817 : Integer;
+      OutFile@5157816 : File;
+      StreamVar@5157815 : OutStream;
+      FileName@5157811 : Text[1024];
+      ServerFileName@5157810 : Text[1024];
+      MessageFileName@5157809 : Text[250];
+      Global_Option_LineFeed@5157806 : Boolean;
+      CRLF@5157804 : Text[2];
+      Text1002@5157814 : TextConst 'DEU=Keine Meldesätze vorhanden.;ENU=Nothing to report.';
+      Text1003@5157836 : TextConst 'DEU=%1 muss 8 oder 9 Ziffern lang sein.;ENU=%1 must have 8 or 9 digits.';
+      Text1004@5157856 : TextConst 'DEU=Die Meldedatei wurde bereits erzeugt. Wollen Sie die Meldedatei erneut erzeugen?;ENU=The reporting file has already been created. Do you want to create the reporting file again?';
+      Type_04@5157821 : TextConst 'DEU=VDR_04;ENU=VDR_04';
+      Type_08@5157822 : TextConst 'DEU=VDR_08;ENU=VDR_08';
+      Type_10@5157830 : TextConst 'DEU=VDR_10;ENU=VDR_10';
+      Type_11@5157838 : TextConst 'DEU=VDR_11;ENU=VDR_11';
+      Type_12@5157839 : TextConst 'DEU=VDR_12;ENU=VDR_12';
+      Type_13@5157840 : TextConst 'DEU=VDR_13;ENU=VDR_13';
+      Type_14@5157841 : TextConst 'DEU=VDR_14;ENU=VDR_14';
+      Type_15@5157842 : TextConst 'DEU=VDR_15;ENU=VDR_15';
+      "*** request options ***"@5157803 : 'Test,Produktion';
+      request_Test@5157805 : 'Test,Produktion';
+      request_Date@5157820 : Date;
+      "*** future use ***"@5157853 : Integer;
+      abweichender_ersteller@5157852 : Boolean;
+      Indent@5157802 : Integer;
+      ERROR_NAME@5157807 : TextConst 'DEU=Interner Fehler in Prozedur "%1": "%2" ist nicht definiert.;ENU=Internal error in procedure "%1": "%2" is not defined.';
+      "*** debug ***"@5157823 : Integer;
+      debug@5157824 : Boolean;
+      debugfile@5157825 : Text[255];
+      Text001@5157829 : TextConst 'DEU=%1 wurde nicht umgesetzt.;ENU=%1 is not developed.';
+      PmtTools@5157892 : Codeunit 5157892;
+
+    PROCEDURE xmwCreate@5157820();
+    BEGIN
+      XMW(TRUE);
+    END;
+
+    PROCEDURE xmwRepeat@5157821();
+    BEGIN
+      XMW(FALSE);
+    END;
+
+    PROCEDURE XMW@5157804(New@5157802 : Boolean);
+    VAR
+      found@5157803 : Integer;
+    BEGIN
+      debug := FALSE;
+      IF debug THEN BEGIN
+        request_Date := TODAY;
+        debugfile := 'c:\temp\xmw2.xml';
+      END;
+
+      found := 0;
+
+      awvLine.RESET;
+      awvLine.SETRANGE("Gen. Journal Template",'N.A.');
+      awvLine.SETRANGE("Gen. Journal Batch",'N.A.');
+      awvLine.SETFILTER("Gen. Journal Line",'<0');
+      AWVLine2.COPYFILTER("Posting Date",awvLine."Posting Date");
+
+      IF awvLine.FINDSET(FALSE) THEN BEGIN
+        awvLine.SETRANGE(Status,awvLine.Status::Open);
+        IF NOT awvLine.FINDFIRST THEN BEGIN
+          IF CONFIRM(Text1004,TRUE) THEN BEGIN
+            awvLine.SETRANGE(Status);
+            awvLine.FINDFIRST;
+          END ELSE EXIT;
+        END;
+
+        found += 1;
+        xmwFile(New,found);
+        found += 1;
+        xmwFile(New,found);
+
+      END;
+
+      xmwFile(New,0);
+
+      IF found = 0 THEN
+        MESSAGE(Text1002)
+      ELSE
+        SetReportStatus;
+    END;
+
+    PROCEDURE Precheck@5157813(file@5157802 : Boolean);
+    BEGIN
+      CompanyInf.GET;
+      PmtSetup.GET;
+
+      CompanyInf.TESTFIELD(Name);
+      PmtSetup.TESTFIELD("Company No.");
+      IF (STRLEN(PmtSetup."Company No.") < 8) OR (STRLEN(PmtSetup."Company No.") > 9) THEN
+        ERROR(Text1003,PmtSetup.FIELDCAPTION("Company No."));
+      PmtSetup.TESTFIELD(Contact);
+      PmtSetup.TESTFIELD("Contact Phone No.");
+      PmtSetup.TESTFIELD("Contact E-Mail");
+
+      IF file THEN BEGIN
+        secABSENDER := push('ABSENDER');
+        secABSENDER += myText('FIRMENNR', PmtSetup."Company No.");
+        secABSENDER += myText('NAME', CompanyInf.Name);
+        secABSENDER += myText('STRASSE', CompanyInf.Address);
+        secABSENDER += myText('PLZ', CompanyInf."Post Code");
+        secABSENDER += myText('ORT', CompanyInf.City);
+        secABSENDER += myText('LAND', CompanyInf."Country/Region Code");
+        secABSENDER += push('KONTAKT');
+        secABSENDER += myText('ZUNAME', PmtSetup.Contact);
+        secABSENDER += myText('TELEFON', PmtSetup."Contact Phone No.");
+        secABSENDER += myText('EMAIL', PmtSetup."Contact E-Mail");
+        secABSENDER += pop('KONTAKT');
+        secABSENDER += pop('ABSENDER');
+
+        IF abweichender_ersteller THEN BEGIN
+          secERSTELLER := push('ERSTELLER');
+          secERSTELLER += myText('FIRMENNR', PmtSetup."Company No.");
+          secERSTELLER += myText('NAME', CompanyInf.Name);
+          secERSTELLER += myText('STRASSE', CompanyInf.Address);
+          secERSTELLER += myText('PLZ', CompanyInf."Post Code");
+          secERSTELLER += myText('ORT', CompanyInf.City);
+          secERSTELLER += myText('LAND', CompanyInf."Country/Region Code");
+          secERSTELLER += push('KONTAKT');
+          secERSTELLER += myText('ZUNAME', PmtSetup.Contact);
+          secERSTELLER += myText('TELEFON', PmtSetup."Contact Phone No.");
+          secERSTELLER += myText('EMAIL', PmtSetup."Contact E-Mail");
+          secERSTELLER += pop('KONTAKT');
+          secERSTELLER += pop('ERSTELLER');
+        END;
+
+      END ELSE BEGIN
+
+        secMELDEPFLICHTIGER := push('MELDEPFLICHTIGER');
+        secMELDEPFLICHTIGER += myText('FIRMENNR', PmtSetup."Company No.");
+        secMELDEPFLICHTIGER += myText('NAME', CompanyInf.Name);
+        secMELDEPFLICHTIGER += myText('STRASSE', CompanyInf.Address);
+        secMELDEPFLICHTIGER += myText('PLZ', CompanyInf."Post Code");
+        secMELDEPFLICHTIGER += myText('ORT', CompanyInf.City);
+        secMELDEPFLICHTIGER += push('KONTAKT');
+        secMELDEPFLICHTIGER += myText('ZUNAME', PmtSetup.Contact);
+        secMELDEPFLICHTIGER += myText('TELEFON', PmtSetup."Contact Phone No.");
+        secMELDEPFLICHTIGER += myText('EMAIL', PmtSetup."Contact E-Mail");
+        secMELDEPFLICHTIGER += pop('KONTAKT');
+        secMELDEPFLICHTIGER += pop('MELDEPFLICHTIGER');
+      END;
+    END;
+
+    LOCAL PROCEDURE Set_Global_Options@5157822();
+    BEGIN
+      request_Test := request_Test::Produktion;
+      abweichender_ersteller := FALSE;
+
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+      Global_Option_LineFeed := TRUE;
+
+      // Form Types
+      MaxTypes := 8;
+      ix04 := 1;
+      ix08 := 2;
+      ix10 := 3;
+      ix11 := 4;
+      ix12 := 5;
+      ix13 := 6;
+      ix14 := 7;
+      ix15 := 8;
+      Types[ix04] := Type_04;
+      Types[ix08] := Type_08;
+      Types[ix10] := Type_10;
+      Types[ix11] := Type_11;
+      Types[ix12] := Type_12;
+      Types[ix13] := Type_13;
+      Types[ix14] := Type_14;
+      Types[ix15] := Type_15;
+
+      ReportingTime := TIME;
+    END;
+
+    LOCAL PROCEDURE StreamToFile@5157815(TextPara@5157802 : Text[1024]);
+    BEGIN
+      IF Global_Option_LineFeed THEN
+        TextPara += CRLF;
+      StreamVar.WRITETEXT(TextPara);
+    END;
+
+    PROCEDURE xmwFile@5157806(New@5157807 : Boolean;Loop@5157805 : Integer) : Boolean;
+    VAR
+      xmlSection@5157804 : Text[30];
+      myLine@5157802 : Text[1024];
+    BEGIN
+      IF Loop = 1 THEN BEGIN
+        Set_Global_Options();
+        Precheck(TRUE);
+        PmtSetup.GET;
+
+        // todo: Add path to Setup
+        IF debug THEN
+          FileName := debugfile
+        ELSE
+          FileName := PmtSetup."Pmt. Advice File Path" + makeFileName(0,PmtSetup."Company No.");
+        MessageFileName := OPplusLicInfo.ExtractFilename(FileName);
+        ServerFileName := FileMgt.ServerTempFileName('txt');
+
+        OutFile.CREATE(ServerFileName);
+        OutFile.CREATEOUTSTREAM(StreamVar);
+
+        myLine := '<?xml version="1.0" encoding="iso-8859-1"?>';
+        StreamToFile(myLine);
+
+        myLine :=
+        '<LIEFERUNG-AWZEL xmlns="http://www.bundesbank.de/xmw/2003-01-01"' +
+          ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' +
+          ' xsi:schemaLocation="http://www.bundesbank.de/xmw/2003-01-01 BbkXmwAwzel.xsd"' +
+          ' version="1.0"' +
+          ' erstellzeit="' + makeISODateTime(TODAY) + '"' +
+          ' stufe="' + FORMAT(request_Test) + '"' +
+          ' bereich="Statistik"' + '>';
+        StreamToFile(myLine);
+
+        Precheck(FALSE);
+        StreamToFile := secABSENDER;
+        IF abweichender_ersteller THEN
+          StreamToFile := secERSTELLER;
+        // optional: ADRESSAT
+        // optional: KOMMENTAR
+        xmlSection := 'MELDUNG';
+        StreamToFile := pushAttrib(xmlSection);
+          StreamToFile := secMELDEPFLICHTIGER;
+          // optional: KOMMENTAR
+          xmlSection := 'MELDETERMIN';
+          StreamToFile := push(xmlSection) + FORMAT(request_Date,0,'<year4,4>-<month,2>') + pop(xmlSection);
+          // optional, Todo no-series-reporting
+          // xmlSection := 'MELDUNGSREF';
+          // StreamToFile := push(xmlSection) +  ref + pop(xmlSection);
+      END;
+
+      IF Loop > 0 THEN BEGIN
+        IF Loop = 1 THEN BEGIN
+          xmlSection := Types[ix04];
+          RecType := Types[ix04];
+          awvLine.SETRANGE("Report Type",awvLine."Report Type"::Z4);
+        END;
+        IF Loop = 2 THEN BEGIN
+          xmlSection := Types[ix10];
+          RecType := Types[ix10];
+          awvLine.SETRANGE("Report Type",awvLine."Report Type"::Z10);
+        END;
+        IF awvLine.FINDSET(FALSE) THEN BEGIN
+          StreamToFile := push(xmlSection);
+          REPEAT
+            awvLine.CALCFIELDS("Sum Reported Amount");
+            IF ABS(awvLine."Sum Reported Amount") >= ABS(PmtSetup."Reporting Limit (LCY)") THEN
+              StreamToFile(xmwLine);
+          UNTIL awvLine.NEXT = 0;
+          StreamToFile(pop(xmlSection));
+        END;
+      END;
+
+      IF Loop = 0 THEN BEGIN
+
+        StreamToFile(pop('MELDUNG'));
+        StreamToFile(pop('LIEFERUNG-AWZEL'));
+        OutFile.CLOSE;
+        CLEAR(StreamVar);
+        CLEAR(OutFile);
+
+        FileMgt.DownloadToFile(ServerFileName,FileName);
+
+        // todo:
+        // awvHead.MODIFYALL("Reported",TRUE,FALSE);
+        MESSAGE(Text1001,MessageFileName);
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE xmwMessage@5157807();
+    VAR
+      xmlSection@5157803 : Text[30];
+      i@5157802 : Integer;
+    BEGIN
+      // This loop for future extension Z08 .. Z15
+      // etc.
+      IF awvLine.FINDSET(FALSE) THEN BEGIN
+        xmlSection := 'MELDUNG';
+        // Meldepflichtiger etc.
+        FOR i := 0 TO MaxTypes - 1 DO BEGIN
+          IF awvLine.FINDSET(FALSE) THEN BEGIN
+            REPEAT
+              // etc.
+              xmwLine();
+            UNTIL awvLine.NEXT = 0;
+          END;
+        END;
+        pop(xmlSection);
+      END;
+    END;
+
+    PROCEDURE xmwLine@5157808() Result : Text[1024];
+    VAR
+      myAmount@5157811 : Text[30];
+      Stueck@5157814 : Integer;
+    BEGIN
+      // replace for future release
+      Stueck := 0;
+      // eof replace
+
+      // todo:
+      // if awvLine.Storno then
+      //  myAmount := '-'
+      // else
+      myAmount := '';
+      IF debug AND (awvLine."Reported Amount" < 1000) THEN
+        myAmount += FORMAT(5555555.55 / 1000,0,'<INTEGER>')
+      ELSE BEGIN
+        awvLine.CALCFIELDS("Sum Reported Amount Detail");
+        IF awvLine."Account Type" = awvLine."Account Type"::Customer THEN BEGIN
+          myAmount += FORMAT((ROUND(-awvLine."Sum Reported Amount Detail" / 1000,1)),0,'<INTEGER>');
+        END ELSE BEGIN
+          myAmount += FORMAT((ROUND(awvLine."Sum Reported Amount Detail" / 1000,1)),0,'<INTEGER>');
+        END;
+      END;
+      CASE RecType OF
+        Types[ix04] :
+        BEGIN
+          CASE awvLine."Trading Type" OF
+            awvLine."Trading Type"::Capital :
+            BEGIN
+              Result := pushAttrib('DIKAPPOSTEN') +
+                pushAttrib('BETRAG_Z04') +
+                myAmount +
+                pop('BETRAG') +
+                pop('DIKAPPOSTEN');
+            END;
+            awvLine."Trading Type"::Service :
+            BEGIN
+              Result := pushAttrib('DIKAPPOSTEN') +
+                pushAttrib('BETRAG_Z04') +
+                myAmount +
+                pop('BETRAG') +
+                pop('DIKAPPOSTEN');
+            END;
+            awvLine."Trading Type"::Transit :
+            BEGIN
+              Result := pushAttrib('TRANSITPOSTEN') +
+                pushAttrib('TRANSIT') +
+                pushAttrib('BETRAG_Z04') +
+                myAmount +
+                pop('BETRAG') +
+                pop('TRANSIT') +
+                pop('TRANSITPOSTEN');
+            END;
+            // for future release
+            ELSE BEGIN
+              Result := pushAttrib('DIRINVPOSTEN') +
+                pushAttrib('WERTPAPIER') +
+                myNumber('STUECK', Stueck) +
+                pushAttrib('BETRAG_Z04') +
+                myAmount +
+                pop('BETRAG') +
+                pop('WERTPAPIER') +
+                pop('DIRINVPOSTEN');
+            END;
+          END;
+        END;
+
+        // for future release
+        Types[ix08] :
+        BEGIN
+          Result := pushAttrib('POSTEN') +
+            pushAttrib('BETRAG_Z08') +
+            myAmount +
+            pop('BETRAG') +
+            pop('POSTEN');
+        END;
+
+        Types[ix10] :
+        BEGIN
+          Result := pushAttrib('POSTEN') +
+            pushAttrib('WERTPAPIER') +
+            pushAttrib('NOMINAL_STUECK') +
+            myAmount +
+            pop('NOMINAL_STUECK') +
+            pushAttrib('BETRAG_Z10') +
+            myAmount +
+            pop('BETRAG') +
+            pop('WERTPAPIER') +
+            pop('POSTEN');
+        END;
+
+        Types[ix11], Types[ix12] :
+        BEGIN
+          Result := pushAttrib('POSTEN') +
+            pushAttrib('BETRAG_Z11') +
+            myAmount +
+            pop('BETRAG') +
+            pop('POSTEN');
+        END;
+
+        Types[ix13] :
+        BEGIN
+          Result := pushAttrib('POSTEN') +
+            pushAttrib('BETRAG_Z13') +
+            myAmount +
+            pop('BETRAG') +
+            pop('POSTEN');
+        END;
+
+        Types[ix14], Types[ix15] :
+        BEGIN
+          Result := pushAttrib('BETRAG_Z14') +
+           myAmount +
+           pop('BETRAG');
+        END;
+      END;
+    END;
+
+    PROCEDURE awvText@5157818(Textpara@5157803 : Text[250]) Result : Text[250];
+    VAR
+      Max@5157805 : Integer;
+      i@5157804 : Integer;
+      Test@5157802 : Text[30];
+    BEGIN
+      Textpara := PmtTools.Ascii2Ansi(Textpara);
+      Max := STRLEN(Textpara);
+
+      Result := '';
+      FOR i := 1 TO Max DO BEGIN
+        Test := COPYSTR(Textpara,i,1);
+        IF Test IN ['>','<','&'] THEN BEGIN
+          IF Test = '>' THEN
+            Result += '&gt;'
+          ELSE IF Test = '<' THEN
+            Result += '&lt;'
+          ELSE IF Test = '&' THEN
+            Result += '&amp;';
+        END ELSE
+          Result += Test;
+      END;
+
+      EXIT(Result);
+    END;
+
+    PROCEDURE pushAttrib@5157830(Name@5157805 : Text[30]) Result : Text[1024];
+    VAR
+      Income@5157807 : Boolean;
+      para1@5157806 : Text[80];
+      para2@5157804 : Text[80];
+      para3@5157803 : Text[80];
+      para4@5157802 : Text[80];
+      _land@5157808 : Code[10];
+      _landname@5157809 : Text[30];
+    BEGIN
+      // IF para1 + para2 + para3 + para4 = '' THEN
+      //   EXIT;
+
+      Income := awvLine."Account Type" = awvLine."Account Type"::Customer;
+
+      CLEAR(para1);
+      CLEAR(para2);
+      CLEAR(para3);
+      CLEAR(para4);
+      CLEAR(_land);
+      CLEAR(_landname);
+
+      Name := UPPERCASE(Name);
+      Result := '<' + Name + ' ';
+
+      CASE Name OF
+
+       'BETRAG_Z04':
+        BEGIN
+
+          IF BundesbankCountry.GET(awvLine."Country/Region Code") THEN BEGIN
+            _landname := awvText(BundesbankCountry.Shortcut);
+            _land := BundesbankCountry."ISO-AZV";
+          END;
+
+          para1 := awvLine."Country/Region Code";
+          // kill subtype
+          Result := COPYSTR(Result,1,STRPOS(Result,'_')-1) + ' ';
+          Result += 'land="' + para1;
+          // Rest optional
+          IF _landname <> '' THEN
+            Result += '" landname="' + _landname;
+        END;
+
+        // the rest of BETRAGs won∩t  in this version
+        'BETRAG_Z08','BETRAG_Z11','BETRAG_Z12', 'BETRAG_Z14', 'BETRAG_Z15':
+        BEGIN
+          Result := COPYSTR(Result,1,STRPOS(Result,'_')-1) + ' ';
+          Result += 'land="' + para1 + '" landname="' + para2 + '" betragsref="' + para3;
+        END;
+
+        'BETRAG_Z10' :
+        BEGIN
+          IF BundesbankCountry.GET(awvLine."Country/Region Code") THEN BEGIN
+            _landname := awvText(BundesbankCountry.Shortcut);
+            _land := BundesbankCountry."ISO-AZV";
+          END;
+
+          para1 := awvLine."Country/Region Code";
+          // kill subtype
+          Result := COPYSTR(Result,1,STRPOS(Result,'_')-1) + ' ';
+          Result += 'land="' + para1;
+          IF _landname <> '' THEN
+            Result += '" landname="' + _landname;
+
+        END;
+
+        'BETRAG_Z13' :
+        BEGIN
+          Result := COPYSTR(Result,1,STRPOS(Result,'_')-1) + ' ';
+          Result += 'wrg="' + para1 + '" betragsref="' + para2;
+        END;
+
+        'DIKAPPOSTEN':
+        BEGIN
+          IF awvLine."Trading Type" = awvLine."Trading Type"::Capital THEN BEGIN
+            IF Income THEN
+              para1 := '3'
+            ELSE
+              para1 := '4';
+          END ELSE IF awvLine."Trading Type" = awvLine."Trading Type"::Service THEN BEGIN
+            IF Income THEN
+              para1 := '1'
+            ELSE
+              para1 := '2';
+          END;
+          para2 := awvLine."Service No.";
+          para3 := awvText(awvLine."Service Description");
+          Result += 'belegart="' + para1 + '" kennzahl="' + para2 + '" zahlungszweck="' + para3;
+        END;
+
+        // 'DIRINVPOSTEN':
+        //  Result += 'belegart="' + para1 + '" kennzahl="' + para2;
+
+        'MELDUNG' :
+          Result += 'erstellzeit="' + makeISODateTime(TODAY);
+
+        // 'NOMINAL_STUECK':
+        //  Result +=  's-oder-n="' + para1;
+
+        'TRANSIT' :
+        BEGIN
+          awvLine.TESTFIELD("Chapter No. Goods");
+          awvLine.TESTFIELD("Itemname Goods");
+          para1 := awvLine."Chapter No. Goods";
+          para2 := awvText(awvLine."Itemname Goods");
+          Result += 'warencode="' + para1 + '" warenbez="' + para2;
+        END;
+
+        'TRANSITPOSTEN':
+        BEGIN
+          IF Income THEN
+            para1 := '5'
+          ELSE
+            para1 := '6';
+          para2 := '003'; // fix
+          Result += 'belegart="' + para1 + '" kennzahl="' + para2;
+
+        END;
+
+        'NOMINAL_STUECK':
+        BEGIN
+          para1 := 'N';
+          Result += 's-oder-n="' + para1;
+        END;
+
+        'POSTEN':
+        BEGIN
+          IF Income THEN
+            para1 := '3'
+          ELSE
+            para1 := '4';
+          para2 := awvLine."Chapter No. Goods";
+          Result += 'belegart="' + para1 + '" kennzahl="' + para2;
+        END;
+
+        'WERTPAPIER':
+        BEGIN
+          para1 := awvLine.ISIN;
+          para2 := awvLine."ISIN Description";
+          Result += 'isin="' + para1 + '" bezeichnung="' + para2;
+        END;
+        ELSE
+          ERROR(ERROR_NAME, 'pushAttrib', Name);
+        END;
+
+      Result += '">';
+
+      IF Global_Option_LineFeed THEN
+        Result += CRLF;
+      EXIT(Result);
+    END;
+
+    PROCEDURE push@5157823(Name@5157802 : Text[30]) : Text[30];
+    BEGIN
+      Indent += 1;
+      Name := UPPERCASE(Name);
+      IF Global_Option_LineFeed THEN
+        EXIT('<' + Name + '>' + CRLF)
+      ELSE
+        EXIT('<' + Name + '>');
+    END;
+
+    PROCEDURE pop@5157805(Name@5157802 : Text[30]) : Text[30];
+    BEGIN
+      Indent -= 1;
+      Name := UPPERCASE(Name);
+      IF Global_Option_LineFeed THEN
+        EXIT('</' + Name + '>' + CRLF)
+      ELSE
+        EXIT('</' + Name + '>');
+    END;
+
+    PROCEDURE myText@5157824(Name@5157802 : Text[30];Value@5157803 : Text[255]) Result : Text[255];
+    BEGIN
+      IF Value = '' THEN
+        EXIT('');
+      Name := UPPERCASE(Name);
+      Result := '<' + Name + '>' + awvText(Value) + '</' + Name + '>';
+      IF Global_Option_LineFeed THEN
+        Result += CRLF;
+      EXIT(Result);
+    END;
+
+    PROCEDURE myPhone@5157827(Name@5157802 : Text[30];Value@5157803 : Text[255]) Result : Text[255];
+    VAR
+      i@5157804 : Integer;
+      Max@5157805 : Integer;
+    BEGIN
+      Max := STRLEN(Value);
+      IF Max = 0 THEN
+        EXIT('');
+      Name := UPPERCASE(Name);
+      Result := '<' + Name + '>';
+      FOR i := 1 TO Max DO BEGIN
+        IF COPYSTR(Value,i,1) IN ['0'..'9','(',')',' ','-'] THEN
+          Result += COPYSTR(Value,i,1);
+      END;
+        Result += '</' + Name + '>';
+      IF Global_Option_LineFeed THEN
+        Result += CRLF;
+      EXIT(Result);
+    END;
+
+    PROCEDURE myExtranet@5157828(Name@5157802 : Text[30];Value@5157803 : Text[255]) Result : Text[255];
+    BEGIN
+      IF Value = '' THEN
+        EXIT('');
+      Result += '<' + Name + '>' + Value + '</' + Name + '>';
+      IF Global_Option_LineFeed THEN
+        Result += CRLF;
+      EXIT(Result);
+    END;
+
+    PROCEDURE myNumber@5157814(Name@5157803 : Text[30];Value@5157802 : Integer) Result : Text[30];
+    BEGIN
+      IF Value = 0 THEN
+        EXIT('');
+      Name := UPPERCASE(Name);
+      Result += '<' + Name + '>' + FORMAT(Value) + '</' + Name + '>';
+      IF Global_Option_LineFeed THEN
+        Result += CRLF;
+      EXIT(Result);
+    END;
+
+    PROCEDURE makeISODateTime@5157817(Date@5157802 : Date) : Text[40];
+    BEGIN
+      // Beispiel: 2008-07-21T08:35:30
+      EXIT(CONVERTSTR(FORMAT(Date,0,'<year4,4>-<month,2>-<day,2>') +
+       FORMAT(TIME,0,'T<Hours24,2>:<Minutes,2>:<Seconds,2>'),' ','0'));
+    END;
+
+    PROCEDURE makeFileName@5157809(Counter@5157802 : Integer;Id@5157803 : Code[10]) Result : Text[50];
+    VAR
+      CompString@5157804 : Text[50];
+    BEGIN
+      IF PmtSetup."Add Company to Reporting File" THEN BEGIN
+        CompString := CreateCompanyName(COMPANYNAME);
+        Result := 'awzel_' + FORMAT(request_Date,0,'<year4,4><month,2>') + '_' + Id + '_' + CompString;
+      END ELSE
+        Result := 'awzel_' + FORMAT(request_Date,0,'<year4,4><month,2>') + '_' + Id;
+      IF Counter > 0 THEN
+        Result += '_' + FORMAT(Counter);
+      Result += '.xml';
+    END;
+
+    PROCEDURE SetDateFilter@5157802(VAR ReportLine@5157803 : Record 5157903;FilterText@5157802 : Text[250]);
+    BEGIN
+      AWVLine2.SETFILTER("Posting Date",FilterText);
+      ReportLine.COPYFILTER("Report Type",AWVLine2."Report Type");
+    END;
+
+    PROCEDURE CreateCSV@5157803();
+    VAR
+      found@5157803 : Integer;
+      para1@5157804 : Text[80];
+      para2@5157805 : Text[80];
+      para3@5157806 : Text[80];
+      para4@5157807 : Text[80];
+      para5@5157808 : Text[80];
+      para6@5157809 : Text[80];
+      para7@5157810 : Text[80];
+      para8@5157811 : Text[80];
+    BEGIN
+      PmtSetup.GET;
+      found := 0;
+      awvLine.RESET;
+
+      ReportingTime := TIME;
+      awvLine.SETRANGE("Gen. Journal Template",'N.A.');
+      awvLine.SETRANGE("Gen. Journal Batch",'N.A.');
+      awvLine.SETFILTER("Gen. Journal Line",'<0');
+      AWVLine2.COPYFILTER("Report Type",awvLine."Report Type");
+      AWVLine2.COPYFILTER("Posting Date",awvLine."Posting Date");
+
+      IF awvLine.FINDSET(FALSE) THEN BEGIN
+        awvLine.SETRANGE(Status,awvLine.Status::Open);
+        IF NOT awvLine.FINDFIRST THEN BEGIN
+          IF CONFIRM(Text1004,TRUE) THEN BEGIN
+            awvLine.SETRANGE(Status);
+            awvLine.FINDFIRST;
+          END ELSE EXIT;
+        END;
+
+        IF awvLine."Report Type" = awvLine."Report Type"::Z4 THEN
+          FileName := PmtSetup."Pmt. Advice File Path" + makeFileNameCSV(4,PmtSetup."Company No.")
+        ELSE
+          FileName := PmtSetup."Pmt. Advice File Path" + makeFileNameCSV(10,PmtSetup."Company No.");
+
+        MessageFileName := OPplusLicInfo.ExtractFilename(FileName);
+        ServerFileName := FileMgt.ServerTempFileName('');
+
+        IF FileName <> '' THEN BEGIN
+          OutFile.WRITEMODE(TRUE);
+          OutFile.TEXTMODE(TRUE);
+          OutFile.CREATE(ServerFileName);
+        END;
+
+        REPEAT
+          awvLine.CALCFIELDS("Sum Reported Amount");
+          IF (ABS(awvLine."Sum Reported Amount") >= PmtSetup."Reporting Limit (LCY)") AND
+             (awvLine."Gen. Journal Line" < 0)
+          THEN BEGIN
+            CSVLine(para1,para2,para3,para4,para5,para6,para7,para8);
+            found += 1;
+            IF (FileName <> '') THEN
+              OutFile.WRITE(
+               para1 + ';' +
+               para2 + ';' +
+               para3 + ';' +
+               para4 + ';' +
+               para5 + ';' +
+               para6 + ';' +
+               para7 + ';' +
+               para8);
+          END;
+        UNTIL awvLine.NEXT = 0;
+
+        OutFile.CLOSE;
+        FileMgt.DownloadToFile(ServerFileName,FileName);
+
+        MESSAGE(Text1001,MessageFileName);
+
+      END;
+
+      IF found = 0 THEN
+        MESSAGE(Text1002)
+      ELSE
+        SetReportStatus;
+    END;
+
+    PROCEDURE makeFileNameCSV@5157810(Counter@5157802 : Integer;Id@5157803 : Code[10]) Result : Text[50];
+    VAR
+      CompString@5157804 : Text[50];
+    BEGIN
+      IF PmtSetup."Add Company to Reporting File" THEN BEGIN
+        CompString := CreateCompanyName(COMPANYNAME);
+        Result := 'awzel_' + FORMAT(request_Date,0,'<year4,4><month,2>') + '_' + Id + '_' + CompString;
+      END ELSE
+        Result := 'awzel_' + FORMAT(request_Date,0,'<year4,4><month,2>') + '_' + Id;
+      IF Counter > 0 THEN
+        Result += '_' + 'Z' + FORMAT(Counter);
+      Result += '.CSV';
+    END;
+
+    PROCEDURE CSVLine@5157819(VAR para1@5157809 : Text[80];VAR para2@5157808 : Text[80];VAR para3@5157807 : Text[80];VAR para4@5157806 : Text[80];VAR para5@5157805 : Text[80];VAR para6@5157804 : Text[80];VAR para7@5157803 : Text[80];VAR para8@5157802 : Text[80]);
+    BEGIN
+      CLEAR(para1); // Doc. Type
+      CLEAR(para2); // measure
+      CLEAR(para3); // Purpose
+      CLEAR(para4); // country key
+      CLEAR(para5); // amount
+      CLEAR(para6); // ISIN | capital number                               // Acutal Empty
+      CLEAR(para7); // Nominal Amount in thousands units or exact piece    // Acutal Empty
+      CLEAR(para8); // Issue currency                                      // Acutal Empty
+
+      CASE awvLine."Report Type" OF
+        awvLine."Report Type"::Z4:
+        BEGIN
+          CASE awvLine."Trading Type" OF
+            awvLine."Trading Type"::Capital :
+            BEGIN
+              paraCSV('DIKAPPOSTEN',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('BETRAG_Z04',para1,para2,para3,para4,para5,para6,para7,para8);
+            END;
+            awvLine."Trading Type"::Service :
+            BEGIN
+              paraCSV('DIKAPPOSTEN',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('BETRAG_Z04',para1,para2,para3,para4,para5,para6,para7,para8);
+            END;
+            awvLine."Trading Type"::Transit :
+            BEGIN
+              paraCSV('TRANSITPOSTEN',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('TRANSIT',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('BETRAG_Z04',para1,para2,para3,para4,para5,para6,para7,para8);
+            END;
+            ELSE BEGIN
+              paraCSV('DIRINVPOSTEN',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('Wertpapier',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('Stueck',para1,para2,para3,para4,para5,para6,para7,para8);
+              paraCSV('BETRAG_Z04',para1,para2,para3,para4,para5,para6,para7,para8);
+            END;
+          END;
+        END;
+        awvLine."Report Type"::Z10:
+        BEGIN
+          paraCSV('POSTEN',para1,para2,para3,para4,para5,para6,para7,para8);
+          paraCSV('WERTPAPIER',para1,para2,para3,para4,para5,para6,para7,para8);
+          paraCSV('BETRAG_Z10',para1,para2,para3,para4,para5,para6,para7,para8);
+        END;
+      END;
+    END;
+
+    PROCEDURE paraCSV@5157816(Name@5157810 : Text[30];VAR para1@5157802 : Text[80];VAR para2@5157803 : Text[80];VAR para3@5157804 : Text[80];VAR para4@5157805 : Text[80];VAR para5@5157806 : Text[80];VAR para6@5157807 : Text[80];VAR para7@5157808 : Text[80];VAR para8@5157809 : Text[80]);
+    VAR
+      Income@5157811 : Boolean;
+    BEGIN
+      Income := awvLine."Account Type" = awvLine."Account Type"::Customer;
+
+      CASE Name OF
+
+       'BETRAG_Z04':
+        BEGIN
+          para4 := awvLine."Country/Region Code";
+          awvLine.CALCFIELDS("Sum Reported Amount Detail");
+          IF awvLine."Account Type" = awvLine."Account Type"::Customer THEN BEGIN
+            para5 := FORMAT(ROUND(-awvLine."Sum Reported Amount Detail" / 1000,1),0,'<INTEGER>');
+          END ELSE BEGIN
+            para5 := FORMAT(ROUND(awvLine."Sum Reported Amount Detail" / 1000,1),0,'<INTEGER>');
+          END;
+        END;
+
+        'DIKAPPOSTEN':
+        BEGIN
+          IF awvLine."Trading Type" = awvLine."Trading Type"::Capital THEN BEGIN
+            IF Income THEN
+              para1 := '3'
+            ELSE
+              para1 := '4';
+          END ELSE IF awvLine."Trading Type" = awvLine."Trading Type"::Service THEN BEGIN
+            IF Income THEN
+              para1 := '1'
+            ELSE
+              para1 := '2';
+          END;
+          para2 := awvLine."Service No.";
+          para3 := awvText(awvLine."Service Description");
+        END;
+
+        'TRANSIT' :
+        BEGIN
+          awvLine.TESTFIELD("Chapter No. Goods");
+          awvLine.TESTFIELD("Itemname Goods");
+          para3 := awvText(awvLine."Itemname Goods");
+        END;
+
+        'TRANSITPOSTEN':
+        BEGIN
+          IF Income THEN
+            para1 := '5'
+          ELSE
+            para1 := '6';
+          para2 := '003';
+        END;
+        'POSTEN':
+        BEGIN
+          IF Income THEN
+            para1 := '3'
+          ELSE
+            para1 := '4';
+          para2 := awvLine."Chapter No. Goods";
+        END;
+
+        'WERTPAPIER':
+        BEGIN
+          para2 := awvLine.ISIN;
+          para3 := awvLine."ISIN Description";
+        END;
+       'BETRAG_Z10':
+        BEGIN
+          para4 := awvLine."Country/Region Code";
+          awvLine.CALCFIELDS("Sum Reported Amount");
+          IF awvLine."Account Type" = awvLine."Account Type"::Customer THEN BEGIN
+            para5 := FORMAT(ROUND(-awvLine."Sum Reported Amount" / 1000,1),0,'<INTEGER>');
+          END ELSE BEGIN
+            para5 := FORMAT(ROUND(awvLine."Sum Reported Amount" / 1000,1),0,'<INTEGER>');
+          END;
+          para7 := para5;
+        END;
+
+        ELSE
+          ERROR(STRSUBSTNO(Text001,Name));
+        END;
+    END;
+
+    PROCEDURE SetRequestDate@5157811(Date@5157802 : Date);
+    BEGIN
+      request_Date := Date;
+    END;
+
+    PROCEDURE ResetReportStatus@5157812();
+    BEGIN
+      IF awvLine.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          AWVLine2.GET(awvLine."Gen. Journal Template", awvLine."Gen. Journal Batch", awvLine."Gen. Journal Line",
+                       awvLine."Line No.", awvLine."Line No. Detail");
+          AWVLine2."Reported at Date" := 0D;
+          AWVLine2."Reported atTme" := 0T;
+          AWVLine2."Reported by" := '';
+          AWVLine2.Status := AWVLine2.Status::Open;
+          AWVLine2.MODIFY;
+        UNTIL awvLine.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetReportStatus@5157826();
+    BEGIN
+      awvLine.RESET;
+      awvLine.SETRANGE("Gen. Journal Template",'N.A.');
+      awvLine.SETRANGE("Gen. Journal Batch",'N.A.');
+      awvLine.SETRANGE(Status,awvLine.Status::Open);
+      AWVLine2.COPYFILTER("Report Type",awvLine."Report Type");
+      AWVLine2.COPYFILTER("Posting Date",awvLine."Posting Date");
+
+      IF awvLine.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          AWVLine2.GET(awvLine."Gen. Journal Template", awvLine."Gen. Journal Batch", awvLine."Gen. Journal Line",
+                       awvLine."Line No.", awvLine."Line No. Detail");
+          AWVLine2.CALCFIELDS("Sum Reported Amount");
+          IF ABS(AWVLine2."Sum Reported Amount") >= ABS(PmtSetup."Reporting Limit (LCY)") THEN BEGIN
+            AWVLine2."Reported at Date" := TODAY;
+            AWVLine2."Reported atTme" := ReportingTime;
+            AWVLine2."Reported by" := USERID;
+          END;
+          AWVLine2.Status := AWVLine2.Status::Reported;
+          AWVLine2.MODIFY;
+        UNTIL awvLine.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateCompanyName@5157848(Str@5157802 : Text[50]) : Text[50];
+    VAR
+      HashString@5157803 : Text[50];
+      Chr@5157806 : Text[1];
+      i@5157804 : Integer;
+    BEGIN
+      FOR i := 1 TO 10 DO BEGIN
+        Chr := COPYSTR(Str,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',Chr) > 0 THEN
+          HashString += Chr;
+      END;
+      EXIT(HashString);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      XMW  17.05.13   OPplus AZV Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5407734 MTH - C5
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

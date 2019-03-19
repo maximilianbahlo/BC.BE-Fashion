@@ -1,0 +1,554 @@
+﻿OBJECT Codeunit 5053250 POS Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.08.17;
+    Time=11:11:26;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text002_L@1117300000 : TextConst 'DEU=Kasse entsperrt.;ENU=POS unlocked.;ESP=La salida fue desbloqueado.;FRA=Commander a été déverrouillé.;ITA=Checkout è stato sbloccato.;DES=Kasse entsperrt.;DEA=Kasse entsperrt.';
+          BEGIN
+            IF LockSession(FALSE) THEN
+              MESSAGE(Text002_L);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text010@1117300004 : TextConst 'DEU=Kassenstamm nicht gefunden!;ENU=Could not found cash register setup!;ESP=tribu de efectivo no encontrado!;FRA=tribu en espèces non trouvé!;ITA=tribù Cash non trovato!;DES=Kassenstamm nicht gefunden!;DEA=Kassenstamm nicht gefunden!';
+
+    PROCEDURE GetCashRegister@1117300001(VAR CashRegisterSetup_PT@1117300001 : Record 5053250) Result : Boolean;
+    VAR
+      POSSetup_LT@1117300004 : Record 5053260;
+      POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+      TableInstanceMgt_LC@1117300002 : Codeunit 5053348;
+    BEGIN
+
+      // TC100001 +++
+      EXIT(TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_PT));
+      // TC100001 ---
+
+      CashRegisterSetup_PT.RESET();
+      POSSetup_LT.GET;
+      IF POSSetup_LT."Debugger Test" THEN BEGIN
+        POSSetup_LT.TESTFIELD("Debugger Location");
+        POSSetup_LT.TESTFIELD("Debugger POS");
+        CashRegisterSetup_PT.GET(POSSetup_LT."Debugger Location",POSSetup_LT."Debugger POS");
+        Result := TRUE;
+        EXIT(Result);
+      END;
+      Result := ReadFromSession(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE WriteToSession@5079200(Location_P@5079200 : Code[10];POS_P@5079201 : Code[10]);
+    VAR
+      Session_LT@5079202 : Record 5053295;
+    BEGIN
+      Session_LT.INIT;
+      Session_LT.Hostname := GetHostname();
+      Session_LT."User Name" := USERID;
+      Session_LT.Location := Location_P;
+      Session_LT.POS := POS_P;
+      IF NOT Session_LT.INSERT THEN
+        Session_LT.MODIFY;
+    END;
+
+    PROCEDURE ReadFromSession@5079201(VAR CashRegisterSetup_PT@5079200 : Record 5053250) Result_R : Boolean;
+    VAR
+      Session_LT@5079201 : Record 5053295;
+    BEGIN
+      IF Session_LT.GET(GetHostname(), USERID) THEN
+        Result_R := CashRegisterSetup_PT.GET(Session_LT.Location,Session_LT.POS);
+    END;
+
+    PROCEDURE PostPOSInvoice@1000000001();
+    VAR
+      CashRegisterSetup_LT@1000000005 : Record 5053250;
+      DataTransferXMLArchive_LT@1117300000 : Record 5053551;
+      Text001@1117300002 : TextConst 'DEU=Die Verarbeitung wurde abgeschlossen.;ENU=The process was completed.;ESP=El tratamiento se completó.;FRA=Le traitement a été achevé.;ITA=L''elaborazione è stata completata.;DES=Die Verarbeitung wurde abgeschlossen.;DEA=Die Verarbeitung wurde abgeschlossen.';
+    BEGIN
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.SETRANGE("POS active",TRUE);
+      CashRegisterSetup_LT.SETRANGE("Import active",TRUE);
+      CashRegisterSetup_LT.SETRANGE("Generate Invoice",TRUE);
+      CashRegisterSetup_LT.SETRANGE("Post Invoice",TRUE);
+      IF CashRegisterSetup_LT.FINDSET THEN BEGIN
+        REPEAT
+          DataTransferXMLArchive_LT.RESET;
+          DataTransferXMLArchive_LT.SETRANGE(Location,CashRegisterSetup_LT.Location);
+          DataTransferXMLArchive_LT.SETRANGE(POS,CashRegisterSetup_LT.POS);
+          DataTransferXMLArchive_LT.SETRANGE(DataTransferXMLArchive_LT."Archived at",TODAY);
+          DataTransferXMLArchive_LT.SETRANGE("Record Type ID",'30');
+          IF DataTransferXMLArchive_LT.FINDSET THEN BEGIN
+            REPEAT
+              PostInvoice(DataTransferXMLArchive_LT.Location,DataTransferXMLArchive_LT.POS,DataTransferXMLArchive_LT."Receipt No.");
+            UNTIL DataTransferXMLArchive_LT.NEXT = 0;
+          END;
+        UNTIL CashRegisterSetup_LT.NEXT = 0;
+      END;
+      MESSAGE(Text001);
+    END;
+
+    PROCEDURE PostInvoice@1000000003(Location_P@1117300002 : Code[10];POS_P@1117300001 : Code[10];ReceiptNo_P@1117300000 : Integer);
+    VAR
+      SalesHeader_LT@1000000003 : Record 36;
+      SalesPost_LC@1000000004 : Codeunit 80;
+    BEGIN
+      SalesHeader_LT.RESET;
+      SalesHeader_LT.SETFILTER("Document Type",'%1 | %2',SalesHeader_LT."Document Type"::Invoice,
+                               SalesHeader_LT."Document Type"::"Credit Memo");
+      SalesHeader_LT.SETRANGE("External Document No.",Location_P + '_' + POS_P  + '_' + FORMAT(ReceiptNo_P));
+      IF SalesHeader_LT.FINDFIRST THEN
+        SalesPost_LC.RUN(SalesHeader_LT);
+    END;
+
+    PROCEDURE SessionCheck@11400000() : Boolean;
+    VAR
+      ActiveSession_LT@1117300000 : Record 2000000110;
+      ActiveSession2_LT@1117300001 : Record 2000000110;
+    BEGIN
+      ActiveSession_LT.GET(SERVICEINSTANCEID, SESSIONID);
+      ActiveSession2_LT.SETRANGE("User ID", USERID);
+      ActiveSession2_LT.SETRANGE("Database Name", ActiveSession_LT."Database Name");
+      EXIT(ActiveSession2_LT.COUNT <= 1);
+    END;
+
+    PROCEDURE GetFolder@1117300005(PreValue_P@1117300002 : Text[250]) Result : Text[250];
+    VAR
+      FolderBrowser_L@1117300000 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FolderBrowserDialog" RUNONCLIENT;
+      BackSlash_L@1117300001 : TextConst 'DEU=\;ENU=\;ESP=\;FRA=\;ITA=\;DES=\;DEA=\';
+    BEGIN
+
+      FolderBrowser_L := FolderBrowser_L.FolderBrowserDialog();
+      FolderBrowser_L.ShowDialog();
+      Result := FolderBrowser_L.SelectedPath;
+
+      IF STRLEN(Result) = 0 THEN
+        Result := PreValue_P;
+
+      IF STRLEN(Result) > 0 THEN
+        IF FORMAT(Result[STRLEN(Result)]) <> BackSlash_L THEN
+        Result += BackSlash_L;
+    END;
+
+    PROCEDURE GetFile@1117300008(PreValue_P@1117300001 : Text[250]) Result : Text[250];
+    VAR
+      FileBrowser_L@1117300000 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.OpenFileDialog" RUNONCLIENT;
+    BEGIN
+
+      FileBrowser_L := FileBrowser_L.OpenFileDialog();
+      FileBrowser_L.ShowDialog();
+      Result := FileBrowser_L.SafeFileName;
+
+      IF STRLEN(Result) = 0 THEN
+        Result := PreValue_P;
+    END;
+
+    PROCEDURE CheckPOSOpen@1117300009() : Boolean;
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      POSSetup_LT@1117300001 : Record 5053260;
+    BEGIN
+      // @CheckPOSOpen()
+
+      POSSetup_LT.RESET();
+      IF NOT POSSetup_LT.GET() THEN
+        EXIT(FALSE)
+      ELSE BEGIN
+        CashRegisterSetup_LT.RESET();
+        CashRegisterSetup_LT.SETFILTER("POS Mode",'%1|%2',CashRegisterSetup_LT."POS Mode"::Online,CashRegisterSetup_LT."POS Mode"::OnlineJobQueue);
+        IF CashRegisterSetup_LT.ISEMPTY() THEN BEGIN
+          IF POSSetup_LT."Allow Read in POS Data" THEN
+            EXIT(TRUE)
+          ELSE
+            EXIT(FALSE);
+        END ELSE
+          EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateCashRegisterID@1117300007(VAR CashRegisterSetup_PT@1117300000 : Record 5053250) CashRegisterID_R : Code[10];
+    VAR
+      CashRegisterID_LT@1117300001 : Record 5053270;
+      Integer_L@1117300002 : Integer;
+      Code_L@1117300003 : Code[5];
+      Text001_L@1117300004 : TextConst 'DEU=Nicht möglich!;ENU=Not possible!;ESP=¡No posible!;FRA=Impossible !;ITA=Non possibile!;DES=Nicht möglich!;DEA=Nicht möglich!';
+      Insert_L@1117300005 : Boolean;
+    BEGIN
+      // @CreateCashRegisterID()
+
+      CLEAR(Integer_L);
+      CLEAR(CashRegisterID_R);
+      Insert_L := FALSE;
+      CashRegisterID_LT.RESET();
+      Integer_L := CashRegisterID_LT.COUNT();
+      IF Integer_L > 9999 THEN
+        ERROR(Text001_L);
+      IF Integer_L = 0 THEN
+        Integer_L := 1;
+      REPEAT
+        Code_L := FORMAT(Integer_L);
+        WHILE STRLEN(Code_L) < 4 DO
+          Code_L := '0' + Code_L;
+        CashRegisterID_LT.RESET();
+        IF CashRegisterID_LT.GET(Code_L) THEN
+          Integer_L += 1
+        ELSE BEGIN
+          Code_L := FORMAT(Integer_L);
+          WHILE STRLEN(Code_L) < 4 DO
+            Code_L := '0' + Code_L;
+          CashRegisterID_LT.INIT();
+          CashRegisterID_LT."Cash Register ID" := Code_L;
+          CashRegisterID_LT.Location := CashRegisterSetup_PT.Location;
+          CashRegisterID_LT.POS := CashRegisterSetup_PT.POS;
+          CashRegisterID_LT.INSERT();
+          CashRegisterID_R := CashRegisterID_LT."Cash Register ID";
+          Insert_L := TRUE;
+        END;
+      UNTIL Insert_L;
+      EXIT(CashRegisterID_R);
+    END;
+
+    PROCEDURE CheckCashRegisterID@1117300010(CashRegisterSetup_PT@1117300001 : Record 5053250) CashRegisterID_R : Code[5];
+    VAR
+      CashRegisterID_LT@1117300000 : Record 5053270;
+    BEGIN
+      // @CheckCashregisterID()
+
+      CLEAR(CashRegisterID_R);
+      CashRegisterID_LT.RESET();
+      CashRegisterID_LT.SETRANGE(Location,CashRegisterSetup_PT.Location);
+      CashRegisterID_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      IF CashRegisterID_LT.FINDFIRST() THEN
+        CashRegisterID_R := CashRegisterID_LT."Cash Register ID";
+
+      EXIT(CashRegisterID_R);
+    END;
+
+    PROCEDURE FillCashRegisterID@1117300011();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      Receipt_LT@1117300005 : Record 5053252;
+      POSFunctions_LC@1117300006 : Codeunit 5053261;
+      Window_L@1117300001 : Dialog;
+      Text001_L@1117300002 : TextConst 'DEU=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ESP=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;FRA=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ITA=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DES=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DEA=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Count_L@1117300003 : Integer;
+      Quantity_L@1117300004 : Integer;
+    BEGIN
+      // @FillCashRegisterID()
+
+      CLEAR(Count_L);
+      CLEAR(Quantity_L);
+      CashRegisterSetup_LT.RESET();
+      IF CashRegisterSetup_LT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Quantity_L := CashRegisterSetup_LT.COUNT();
+        REPEAT
+          Count_L += 1;
+          Window_L.UPDATE(1,ROUND(Count_L / Quantity_L * 10000,1));
+          CashRegisterSetup_LT."Cash Register ID" := CheckCashRegisterID(CashRegisterSetup_LT);
+          IF CashRegisterSetup_LT."Cash Register ID" = '' THEN
+            CashRegisterSetup_LT."Cash Register ID" := CreateCashRegisterID(CashRegisterSetup_LT);
+          CashRegisterSetup_LT.MODIFY(TRUE);
+          Receipt_LT.RESET();
+          Receipt_LT.SETRANGE(Location,CashRegisterSetup_LT.Location);
+          Receipt_LT.SETRANGE(POS,CashRegisterSetup_LT.POS);
+          IF Receipt_LT.FIND('-') THEN BEGIN
+            REPEAT
+              IF Receipt_LT."Receipt ID" = '' THEN BEGIN
+                Receipt_LT."Receipt ID" := POSFunctions_LC.CreateReceiptID(Receipt_LT);
+                Receipt_LT.MODIFY();
+              END;
+            UNTIL Receipt_LT.NEXT = 0;
+          END;
+        UNTIL CashRegisterSetup_LT.NEXT = 0;
+        Window_L.CLOSE();
+      END;
+    END;
+
+    PROCEDURE CorrCashRegisterID@1117300013();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      CashRegisterID_LT@1117300007 : Record 5053270;
+      Receipt_LT@1117300005 : Record 5053252;
+      POSFunctions_LC@1117300006 : Codeunit 5053261;
+      Window_L@1117300001 : Dialog;
+      Text001_L@1117300002 : TextConst 'DEU=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ESP=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;FRA=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ITA=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DES=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;DEA=@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Count_L@1117300003 : Integer;
+      Quantity_L@1117300004 : Integer;
+    BEGIN
+      // @CorrCashRegisterID()
+
+      CashRegisterID_LT.RESET();
+      CashRegisterID_LT.DELETEALL();
+
+      CLEAR(Count_L);
+      CLEAR(Quantity_L);
+      CashRegisterSetup_LT.RESET();
+      IF CashRegisterSetup_LT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Quantity_L := CashRegisterSetup_LT.COUNT();
+        REPEAT
+          Count_L += 1;
+          Window_L.UPDATE(1,ROUND(Count_L / Quantity_L * 10000,1));
+          CashRegisterSetup_LT."Cash Register ID" := CreateCashRegisterID(CashRegisterSetup_LT);
+          CashRegisterSetup_LT.MODIFY(TRUE);
+          Receipt_LT.RESET();
+          Receipt_LT.SETRANGE(Location,CashRegisterSetup_LT.Location);
+          Receipt_LT.SETRANGE(POS,CashRegisterSetup_LT.POS);
+          IF Receipt_LT.FIND('-') THEN BEGIN
+            REPEAT
+              Receipt_LT."Receipt ID" := POSFunctions_LC.CreateReceiptID(Receipt_LT);
+              Receipt_LT.MODIFY();
+            UNTIL Receipt_LT.NEXT = 0;
+          END;
+        UNTIL CashRegisterSetup_LT.NEXT = 0;
+        Window_L.CLOSE();
+      END;
+    END;
+
+    PROCEDURE InsertDebuggerTable@1117300234(Function_P@1117300000 : Text[100];Description_P@1117300001 : Text[250];Location_P@1117300002 : Code[10];POS_P@1117300003 : Code[10];ReceiptNo_P@1117300004 : Integer);
+    VAR
+      POSDebuggerTable_LT@1117300005 : Record 5053749;
+      EntryNo_L@1117300006 : Integer;
+    BEGIN
+      // @InsertDebuggerTable()
+
+      CLEAR(EntryNo_L);
+      POSDebuggerTable_LT.RESET();
+      IF POSDebuggerTable_LT.FINDLAST() THEN
+        EntryNo_L := POSDebuggerTable_LT."Entry No." + 1
+      ELSE
+        EntryNo_L := 1;
+
+      POSDebuggerTable_LT.INIT();
+      POSDebuggerTable_LT."Entry No." := EntryNo_L;
+      POSDebuggerTable_LT."Function" := Function_P;
+      POSDebuggerTable_LT.Description := Description_P;
+      POSDebuggerTable_LT."POS Date" := TODAY;
+      POSDebuggerTable_LT."POS Time" := TIME;
+      POSDebuggerTable_LT.Location := Location_P;
+      POSDebuggerTable_LT.POS := POS_P;
+      POSDebuggerTable_LT."Receipt No." := ReceiptNo_P;
+      POSDebuggerTable_LT.INSERT();
+
+      COMMIT();
+    END;
+
+    PROCEDURE SetStartValues@1117300015(VAR CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSProcess_LT@1117300001 : Record 5053253;
+      POSReceipt_LT@1117300002 : Record 5053252;
+      DataTransferTransXml_LT@1117300003 : Record 5053550;
+      DataTransferXmlArchive_LT@1117300004 : Record 5053551;
+    BEGIN
+      POSProcess_LT.SETRANGE(Location,CashRegisterSetup_PT.Location);
+      POSProcess_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      IF POSProcess_LT.FINDLAST THEN
+        IF POSProcess_LT."POS Process No." > CashRegisterSetup_PT."Start with Process No." THEN BEGIN
+          CashRegisterSetup_PT."Start with Process No." := POSProcess_LT."POS Process No." + 1;
+        END;
+      POSReceipt_LT.SETRANGE(Location,CashRegisterSetup_PT.Location);
+      POSReceipt_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      IF POSReceipt_LT.FINDLAST THEN
+        IF POSReceipt_LT."Receipt No." > CashRegisterSetup_PT."Start with Receipt No." THEN BEGIN
+          CashRegisterSetup_PT."Start with Receipt No." := POSReceipt_LT."Receipt No." + 1;
+        END;
+
+      DataTransferTransXml_LT.SETRANGE(Location,CashRegisterSetup_PT.Location);
+      DataTransferTransXml_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      IF DataTransferTransXml_LT.FINDLAST THEN
+        IF DataTransferTransXml_LT."Line No." > CashRegisterSetup_PT."Data Transfer Line No." THEN BEGIN
+          CashRegisterSetup_PT."Data Transfer Line No." := DataTransferTransXml_LT."Line No." + 1;
+        END;
+
+      DataTransferXmlArchive_LT.SETRANGE(Location,CashRegisterSetup_PT.Location);
+      DataTransferXmlArchive_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      IF DataTransferXmlArchive_LT.FINDLAST THEN
+        IF DataTransferXmlArchive_LT."Line No." > CashRegisterSetup_PT."Data Transfer Line No." THEN BEGIN
+          CashRegisterSetup_PT."Data Transfer Line No." := DataTransferXmlArchive_LT."Line No." + 1;
+        END;
+    END;
+
+    PROCEDURE LockSession@1117300000(Locked_P@1117300000 : Boolean) : Boolean;
+    VAR
+      PosSession_LT@1117300001 : Record 5053295;
+      PosManagement_LC@1117300002 : Codeunit 5053250;
+      Environment_LD@1117300003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Environment" RUNONCLIENT;
+      Text001_L@1117300004 : TextConst 'DEU=Kassierung bereits geöffnet!;ENU=POS always open!;ESP=Cobro ya abierto!;FRA=Encaissement déjà ouvert!;ITA=Incassare già aperto!;DES=Kassierung bereits geöffnet!;DEA=Kassierung bereits geöffnet!';
+    BEGIN
+
+      IF PosSession_LT.GET(GetHostname(), USERID) THEN BEGIN
+        IF Locked_P AND PosSession_LT.Blocked THEN
+          ERROR(Text001_L);
+
+        PosSession_LT.Blocked := Locked_P;
+        EXIT(PosSession_LT.MODIFY());
+      END;
+    END;
+
+    PROCEDURE GetDatabaseServer@1117300012() : Text;
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      ActiveSession_LT@1117300006 : Record 2000000110;
+      ServerFile_L@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File";
+      XmlDoc_L@1117300004 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XmlNode_L@1117300003 : DotNet "'System.Xml, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      DatabaseServer_L@1117300002 : Text;
+      DatabaseInstance_L@1117300001 : Text;
+    BEGIN
+      GetCashRegister(CashRegisterSetup_LT);
+      IF STRLEN(CashRegisterSetup_LT."Server Name") <> 0 THEN
+        EXIT(CashRegisterSetup_LT."Server Name");
+
+      XmlDoc_L := XmlDoc_L.XmlDocument();
+
+      ActiveSession_LT.RESET();
+      ActiveSession_LT.SETRANGE("Session ID", SESSIONID);
+      IF ActiveSession_LT.FINDFIRST() THEN BEGIN
+        IF ServerFile_L.Exists(APPLICATIONPATH + 'Instances\' + ActiveSession_LT."Server Instance Name" + '\CustomSettings.config') THEN BEGIN
+          XmlDoc_L.Load(APPLICATIONPATH + 'Instances\' + ActiveSession_LT."Server Instance Name" + '\CustomSettings.config');
+        END ELSE BEGIN
+          XmlDoc_L.Load(APPLICATIONPATH + '\CustomSettings.config');
+        END;
+        XmlNode_L := XmlDoc_L.SelectSingleNode('//appSettings/add[@key=''DatabaseServer'']');
+        IF NOT ISNULL(XmlNode_L) THEN
+          DatabaseServer_L := XmlNode_L.Attributes.Item(1).InnerText;
+        XmlNode_L := XmlDoc_L.SelectSingleNode('//appSettings/add[@key=''DatabaseInstance'']');
+        IF NOT ISNULL(XmlNode_L) THEN
+          DatabaseInstance_L := XmlNode_L.Attributes.Item(1).InnerText;
+
+        IF STRLEN(DatabaseInstance_L) > 0 THEN
+          EXIT(DatabaseServer_L + '\' + DatabaseInstance_L)
+        ELSE
+          EXIT(DatabaseServer_L);
+      END;
+    END;
+
+    PROCEDURE GetHostname@1117300006() : Text[250];
+    VAR
+      ActiveSession_LT@1117300001 : Record 2000000110;
+      TableInstanceMgt_LC@1117300002 : Codeunit 5053348;
+      Environment_LD@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Environment" RUNONCLIENT;
+    BEGIN
+
+      // TC100032
+      EXIT(GetClientName);
+
+      IF IsWebClient THEN
+        EXIT(GetClientName)
+      ELSE
+        EXIT(COPYSTR(Environment_LD.MachineName, 1, 250));
+    END;
+
+    PROCEDURE GetApplicationName@1117300017() : Integer;
+    VAR
+      ActiveSession_LT@1117300000 : Record 2000000110;
+      TableInstanceMgt_LC@1117300001 : Codeunit 5053348;
+    BEGIN
+      // TC100001
+
+      // TC100036 +++
+      //TableInstanceMgt_LC.GetSession(Session_LT);
+      //EXIT(Session_LT."Application Name");
+      TableInstanceMgt_LC.GetActiveSession(ActiveSession_LT);
+      EXIT(ActiveSession_LT."Client Type");
+      // TC100036 ---
+    END;
+
+    PROCEDURE GetClientName@1117300003() : Text;
+    VAR
+      ActiveSession_LT@1117300002 : Record 2000000110;
+      TableInstanceMgt_LC@1117300001 : Codeunit 5053348;
+    BEGIN
+      // TC100001
+
+      TableInstanceMgt_LC.GetActiveSession(ActiveSession_LT);
+      EXIT(ActiveSession_LT."Client Computer Name");
+    END;
+
+    PROCEDURE GetServerName@1117300002() : Text;
+    VAR
+      ActiveSession_LT@1117300001 : Record 2000000110;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // TC100001
+
+      // TC100036 +++
+      //TableInstanceMgt_LC.GetSession(Session_LT);
+      //EXIT(Session_LT."Host Name");
+      TableInstanceMgt_LC.GetActiveSession(ActiveSession_LT);
+      EXIT(ActiveSession_LT."Server Computer Name");
+      // TC100036 ---
+    END;
+
+    PROCEDURE GetDatabaseName@1117300014() : Text;
+    VAR
+      ActiveSession_LT@1117300001 : Record 2000000110;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // TC100001
+
+      // TC100036 +++
+      //TableInstanceMgt_LC.GetSession(Session_LT);
+      //EXIT(Session_LT."Database Name");
+      TableInstanceMgt_LC.GetActiveSession(ActiveSession_LT);
+      EXIT(ActiveSession_LT."Database Name");
+      // TC100036 ---
+    END;
+
+    PROCEDURE GetCompanyName@1117300016() Company_R : Text;
+    VAR
+      Utility_LC@1117300000 : Codeunit 5053330;
+    BEGIN
+      // TC100001
+
+      Company_R := COMPANYNAME;
+
+      Utility_LC.StrReplaceAll(Company_R, '.', '_');
+      Utility_LC.StrReplaceAll(Company_R, '/', '_');
+      Utility_LC.StrReplaceAll(Company_R, '\', '_');
+      Utility_LC.StrReplaceAll(Company_R, '"', '_');
+      Utility_LC.StrReplaceAll(Company_R, '%', '_');
+    END;
+
+    PROCEDURE GetUserName@1117300019() : Text;
+    VAR
+      ActiveSession_LT@1117300001 : Record 2000000110;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // TC100001
+
+      // TC100036 +++
+      //TableInstanceMgt_LC.GetSession(Session_LT);
+      //EXIT(Session_LT."User ID");
+      TableInstanceMgt_LC.GetActiveSession(ActiveSession_LT);
+      EXIT(ActiveSession_LT."User ID");
+      // TC100036 ---
+    END;
+
+    PROCEDURE IsWebClient@1117300004() : Boolean;
+    VAR
+      ActiveSession_LT@1117300001 : Record 2000000110;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // TC100001
+
+      TableInstanceMgt_LC.GetActiveSession(ActiveSession_LT);
+      EXIT(ActiveSession_LT."Client Type" <> ActiveSession_LT."Client Type"::"Windows Client");
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100032
+    }
+    END.
+  }
+}
+

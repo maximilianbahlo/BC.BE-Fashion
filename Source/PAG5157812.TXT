@@ -1,0 +1,575 @@
+﻿OBJECT Page 5157812 CSV Port Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Karte;
+               ENU=CSV Port Card];
+    SourceTable=Table5157805;
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,null,Journale,Details,Felder/Spalten;
+                                ENU=New,Process,null,Registers,Details,Fields/Columns];
+    OnInit=BEGIN
+             IsImport := TRUE;
+             IsExport := TRUE;
+             IsBankImport := TRUE;
+             NotBankImport := TRUE;
+             IsFixcol := TRUE;
+             NotFixCol := TRUE;
+             IsLogFile := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       ToggleControls;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157845 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157844 ;1   ;ActionGroup;
+                      CaptionML=[DEU=C&SV Port;
+                                 ENU=C&SV Port] }
+      { 5157843 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=CSV Protokoll;
+                                 ENU=CSV Log File];
+                      Promoted=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Log@5157802 : Record 5157807;
+                                 LogPage@5157803 : Page 5157817;
+                               BEGIN
+                                 Log.RESET;
+                                 Log.SETRANGE("Port Code",Code);
+                                 IF Log.FINDLAST THEN;
+                                 LogPage.SETTABLEVIEW(Log);
+                                 LogPage.RUNMODAL;
+                                 CLEAR(LogPage);
+                               END;
+                                }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importjournal;
+                                 ENU=Pmt. Import Register];
+                      Promoted=Yes;
+                      Image=PaymentJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Register@5157803 : Record 5157808;
+                                 RegisterPage@5157802 : Page 5157818;
+                               BEGIN
+                                 Register.RESET;
+                                 Register.SETRANGE("Port Code", Code);
+                                 IF Register.FINDLAST THEN;
+                                 RegisterPage.SETTABLEVIEW(Register);
+                                 RegisterPage.RUNMODAL;
+                                 CLEAR(RegisterPage);
+                               END;
+                                }
+      { 5157804 ;2   ;Separator  }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Kopie anlegen;
+                                 ENU=Copy];
+                      Image=Copy;
+                      OnAction=VAR
+                                 NewCode@5157803 : Code[20];
+                               BEGIN
+                                 NewCode := InterFace.CopyInterface(Rec);
+                                 IF NewCode <> '' THEN
+                                   IF Rec.GET(NewCode) THEN;
+                               END;
+                                }
+      { 5157815 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV Port exportieren;
+                                 ENU=Export CSV Port];
+                      Image=Export;
+                      OnAction=BEGIN
+                                 InterFace.CSVPortImpEx(Rec,Rec.Code,TRUE);
+                               END;
+                                }
+      { 5157803 ;2   ;Separator  }
+      { 5157846 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157839 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Vorschau;
+                                 ENU=Preview];
+                      Promoted=Yes;
+                      Enabled=IsImport;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InterFace.RunPreview(Code);
+                               END;
+                                }
+      { 5157847 ;2   ;Action    ;
+                      CaptionML=[DEU=Import/Export;
+                                 ENU=Import/Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
+                                 COMMIT;
+                                 CASE Direction OF
+                                   Direction::Export: InterFace.Export(Code);
+                                   Direction::Import: InterFace.Import(Code,"File Name",FALSE);
+                                 END;
+                               END;
+                                }
+      { 5157848 ;2   ;Separator  }
+      { 5157814 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Felder/Spalten;
+                                 ENU=Fields/Columns];
+                      Image=Table }
+      { 5157832 ;3   ;Action    ;
+                      CaptionML=[DEU=Alle aktiv;
+                                 ENU=All active];
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Process;
+                                 InterFace.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157812 ;3   ;Action    ;
+                      CaptionML=[DEU=Alle &inaktiv;
+                                 ENU=Mark all columns process&ing only];
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::NoProcess;
+                                 InterFace.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157816 ;3   ;Action    ;
+                      CaptionML=[DEU=Alle &validieren;
+                                 ENU=&Validate All Columns];
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Trigger;
+                                 InterFace.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157817 ;3   ;Action    ;
+                      CaptionML=[DEU=&Nichts validieren;
+                                 ENU=Validate &No Column];
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::NoTrigger;
+                                 InterFace.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157824 ;3   ;Action    ;
+                      CaptionML=[DEU=Spaltennr.1,2,3...;
+                                 ENU=Col. Nos. 1,2,3...];
+                      Promoted=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Deflate;
+                                 InterFace.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157821 ;3   ;Action    ;
+                      CaptionML=[DEU=Spaltennr. 10, 20, 30...;
+                                 ENU=Col. Nos. 10, 20, 30...];
+                      Image=AllLines;
+                      OnAction=BEGIN
+                                 ProcessOption := ProcessOption::Inflate;
+                                 InterFace.LineProcedures(Rec.Code,ProcessOption);
+                               END;
+                                }
+      { 5157826 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Felder/Spalten &neu;
+                                 ENU=Fields/Columns &New];
+                      Image=ExtendedDataEntry }
+      { 5157808 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Tabelle neu einlesen;
+                                 ENU=Rebuild From &Table];
+                      Promoted=Yes;
+                      Image=ImportDatabase;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 InterFace.GetColsFromTable(Rec.Code,FALSE);
+                               END;
+                                }
+      { 5157878 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Datei neu einlesen;
+                                 ENU=Rebuild From &File];
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 InterFace.GetColsFromFile(Rec.Code,FALSE);
+                               END;
+                                }
+      { 5157827 ;3   ;Action    ;
+                      CaptionML=[DEU=&Benutzerdefiniert neu erstellen;
+                                 ENU=Rebuild &User Defined];
+                      Image=NewSparkle;
+                      OnAction=BEGIN
+                                 InterFace.GetColsFromUser(Rec.Code,FALSE);
+                               END;
+                                }
+      { 5157828 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Felder/Spalten an&hängen;
+                                 ENU=Fields/&Columns Add];
+                      Image=NewOrder }
+      { 5157829 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Tabelle;
+                                 ENU=From &Table];
+                      Image=AddAction;
+                      OnAction=BEGIN
+                                 InterFace.GetColsFromTable(Rec.Code,TRUE);
+                               END;
+                                }
+      { 5157830 ;3   ;Action    ;
+                      CaptionML=[DEU=Aus &Datei anhängen;
+                                 ENU=Append From &File];
+                      Image=AddAction;
+                      OnAction=BEGIN
+                                 InterFace.GetColsFromFile(Rec.Code,TRUE);
+                               END;
+                                }
+      { 5157831 ;3   ;Action    ;
+                      CaptionML=[DEU=&Benutzerdefinierte anhängen;
+                                 ENU=Append &User Defined Columns];
+                      Promoted=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 InterFace.GetColsFromUser(Rec.Code,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157858;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157857;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157856;2;Field     ;
+                SourceExpr=Code;
+                Importance=Promoted }
+
+    { 5157855;2;Field     ;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 5157854;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="File Name";
+                OnAssistEdit=BEGIN
+                               IF Direction = Direction::Export THEN
+                                 "File Name" := FileMgt.SaveFileDialog(Text000,"File Name",Text002)
+                               ELSE
+                                 "File Name" := FileMgt.OpenFileDialog(Text001,"File Name",Text002);
+                             END;
+                              }
+
+    { 5157853;2;Field     ;
+                SourceExpr=Direction;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157852;2;Field     ;
+                SourceExpr=BankImport;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157851;2;Field     ;
+                SourceExpr="Table No.";
+                Importance=Additional }
+
+    { 5157850;2;Field     ;
+                SourceExpr="Table Caption" }
+
+    { 5157849;2;Field     ;
+                SourceExpr=KeyString;
+                Importance=Additional;
+                Editable=notBankImport;
+                OnAssistEdit=VAR
+                               rRef@5157802 : RecordRef;
+                               KeyOptions@5157805 : Text[1024];
+                               kRef@5157806 : KeyRef;
+                               fRef@5157807 : FieldRef;
+                               index@5157808 : Integer;
+                               OptionNumber@5157809 : Integer;
+                               KeyString@5157810 : Text[255];
+                               i@5157803 : Integer;
+                               k@5157804 : Integer;
+                             BEGIN
+                               IF "Table No." > 0 THEN BEGIN
+                                 rRef.OPEN("Table No.");
+
+                                 FOR i := 1 TO rRef.KEYCOUNT DO BEGIN
+                                   kRef := rRef.KEYINDEX(i);
+                                   IF kRef.ACTIVE THEN BEGIN
+                                     FOR k := 1 TO kRef.FIELDCOUNT DO BEGIN
+                                       fRef := kRef.FIELDINDEX(k);
+                                       KeyOptions += fRef.CAPTION;
+                                       IF k < kRef.FIELDCOUNT THEN
+                                         KeyOptions += ' - ';
+                                     END;
+                                     IF i < rRef.KEYCOUNT THEN
+                                       KeyOptions += ',';
+                                   END;
+                                 END;
+
+                                 OptionNumber := STRMENU(KeyOptions,Rec.KeyIndex);
+
+                                 IF OptionNumber > 0 THEN BEGIN
+                                   k := 0;
+                                   FOR i := 1 TO rRef.KEYCOUNT DO BEGIN
+                                     index := i;
+                                     kRef := rRef.KEYINDEX(i);
+                                     IF kRef.ACTIVE THEN BEGIN
+                                       k += 1;
+                                       IF STRPOS(KeyOptions,',') > 0 THEN BEGIN
+                                         KeyString := COPYSTR(KeyOptions,1,STRPOS(KeyOptions,',')-1);
+                                         KeyOptions := COPYSTR(KeyOptions,STRPOS(KeyOptions,',') + 1);
+                                       END ELSE
+                                         KeyString := KeyOptions;
+                                     END;
+                                     IF k = OptionNumber THEN BEGIN
+                                       Rec.KeyString := KeyString;
+                                       Rec.KeyIndex := k;
+                                       rRef.CLOSE;
+                                       EXIT;
+                                     END;
+                                   END;
+                                 END ELSE
+                                   rRef.CLOSE;
+                               END;
+                             END;
+                              }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Delete Import File";
+                Enabled=isimport }
+
+    { 5157802;2;Field     ;
+                SourceExpr=Logfile;
+                Importance=Additional;
+                Enabled=(notbankimport);
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157833;2;Field     ;
+                SourceExpr=LogLastOnly;
+                Importance=Additional;
+                Enabled=islogfile }
+
+    { 5157859;2;Field     ;
+                SourceExpr=Encoding }
+
+    { 5157805;2;Field     ;
+                SourceExpr=XML;
+                Enabled=IsExport }
+
+    { 5157807;2;Field     ;
+                SourceExpr=FixCol;
+                Importance=Additional;
+                OnValidate=BEGIN
+                             ToggleControls;
+                           END;
+                            }
+
+    { 5157809;2;Field     ;
+                SourceExpr=LineLen;
+                Importance=Additional;
+                Enabled=isFixcol }
+
+    { 5157866;2;Field     ;
+                SourceExpr=Separator;
+                Enabled=notFixcol }
+
+    { 5157865;2;Field     ;
+                SourceExpr=Delimiter;
+                Enabled=notFixcol }
+
+    { 5157864;1;Part      ;
+                Name=Lines;
+                SubPageLink=Code=FIELD(Code);
+                PagePartID=Page5157813 }
+
+    { 5157863;1;Group     ;
+                CaptionML=[DEU=Import;
+                           ENU=Import];
+                Visible=IsImport }
+
+    { 5157862;2;Field     ;
+                SourceExpr=SkipLines }
+
+    { 5157861;2;Field     ;
+                SourceExpr=DropLines }
+
+    { 5157860;2;Field     ;
+                SourceExpr=Trigger }
+
+    { 5157870;2;Field     ;
+                SourceExpr="OnValidate-Trigger" }
+
+    { 5157818;2;Field     ;
+                SourceExpr=OnFoundSkip;
+                Visible=FALSE;
+                Enabled=isimport;
+                Editable=FALSE }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Handle Existing Recs";
+                Enabled=isimport }
+
+    { 5157835;2;Field     ;
+                SourceExpr=Amounts }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Gültige Felder: <Day>,<Month>,<Month Text>,<Quarter>,<Year>,<Year4>,<Week>,<Week Year>,<Week Year4>,<Weekday>,<Weekday Text>, <Closing>;
+                           ENU=Valid Data: <Day>,<Month>,<Month Text>,<Quarter>,<Year>,<Year4>,<Week>,<Week Year>,<Week Year4>,<Weekday>,<Weekday Text>, <Closing>];
+                SourceExpr="Format Date" }
+
+    { 5157837;2;Field     ;
+                SourceExpr=DecimalSep }
+
+    { 5157836;2;Field     ;
+                SourceExpr=ThousandSep }
+
+    { 5157810;2;Field     ;
+                SourceExpr=FilterStr }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Filter As Exclude" }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Delete LF without CR in File";
+                Importance=Additional }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Delete CRLF within Delimiter";
+                Importance=Additional }
+
+    { 5157834;1;Group     ;
+                CaptionML=[DEU=Export;
+                           ENU=Export];
+                Visible=IsExport;
+                GroupType=Group }
+
+    { 5157874;2;Field     ;
+                SourceExpr=ExportFieldNames;
+                Enabled=Isexport }
+
+    { 5157873;2;Field     ;
+                Name=FormatDate1;
+                ToolTipML=[DEU=Gültige Felder: <Day>,<Month>,<Month Text>,<Quarter>,<Year>,<Year4>,<Week>,<Week Year>,<Week Year4>,<Weekday>,<Weekday Text>, <Closing>;
+                           ENU=Valid Data: <Day>,<Month>,<Month Text>,<Quarter>,<Year>,<Year4>,<Week>,<Week Year>,<Week Year4>,<Weekday>,<Weekday Text>, <Closing>];
+                SourceExpr="Format Date" }
+
+    { 5157872;2;Field     ;
+                ToolTipML=[DEU=Gültige Felder: <Sign>< Integer>< Decimals>< Integer Thousand>;
+                           ENU=Valid Data: <Sign>< Integer>< Decimals>< Integer Thousand>];
+                SourceExpr="Format Decimals" }
+
+    { 5157871;2;Field     ;
+                SourceExpr=BoolFormat }
+
+    { 5157869;2;Field     ;
+                SourceExpr=BoolCase }
+
+    { 5157868;2;Field     ;
+                SourceExpr=TextCase }
+
+    { 5157867;2;Field     ;
+                SourceExpr=Zero2Text }
+
+    { 5157806;2;Field     ;
+                Name=Amounts1;
+                SourceExpr=Amounts }
+
+    { 5157823;2;Field     ;
+                Name=DecimalSep1;
+                SourceExpr=DecimalSep }
+
+    { 5157825;2;Field     ;
+                Name=ThousandSep1;
+                SourceExpr=ThousandSep }
+
+    { 5157877;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157876;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157875;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      InterFace@5157811 : Codeunit 5157804;
+      FileMgt@5157871 : Codeunit 419;
+      Text000@5157802 : TextConst 'DEU=Speichern unter;ENU=Save as';
+      Text001@5157803 : TextConst 'DEU=Datei öffnen;ENU=Open File';
+      Text002@5157804 : TextConst 'DEU=Textdateien (*.txt)|*.txt|CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*;ENU=Text Files (*.txt)|*.txt|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*';
+      ProcessOption@5157805 : 'Process,NoProcess,Trigger,NoTrigger,Deflate,Inflate';
+      IsImport@5157806 : Boolean INDATASET;
+      IsExport@5157810 : Boolean INDATASET;
+      IsBankImport@5157807 : Boolean INDATASET;
+      NotBankImport@5157820 : Boolean INDATASET;
+      IsFixcol@5157808 : Boolean INDATASET;
+      NotFixCol@5157821 : Boolean INDATASET;
+      IsLogFile@5157809 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ToggleControls@5157802();
+    BEGIN
+      IsImport := Direction = Direction::Import;
+      IsExport := NOT IsImport;
+      IsBankImport := BankImport;
+      NotBankImport := NOT IsBankImport;
+      IsFixcol := FixCol;
+      NotFixCol := NOT FixCol;
+      IsLogFile := Logfile;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

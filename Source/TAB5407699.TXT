@@ -1,0 +1,75 @@
+﻿OBJECT Table 5407699 Posted Whse. Additional Costs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,FK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. WA Nebenkosten;
+               ENU=Posted Whse. Additional Costs];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Posted Warehouse Shipment No.;Code20;
+                                                   TableRelation="Posted Whse. Shipment Header";
+                                                   CaptionML=[DEU=Geb. Warenausgangsnr.;
+                                                              ENU=Posted Warehouse Shipment No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 10  ;   ;Resource            ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressource;
+                                                              ENU=Resource] }
+    { 11  ;   ;Resource Description;Text50        ;CaptionML=[DEU=Ressourcenbeschreibung;
+                                                              ENU=Resource Description] }
+    { 12  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 13  ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   AutoFormatType=2 }
+    { 14  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Ursprungsart;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=Manuell,Aus Frachtkostenberechnung;
+                                                                    ENU=Manually,From Freight Cost Calculation];
+                                                   OptionString=Manually,From Freight Cost Calculation }
+    { 15  ;   ;Warehouse Shipment No.;Code20      ;TableRelation="Warehouse Shipment Header";
+                                                   CaptionML=[DEU=Warenausgangsnr.;
+                                                              ENU=Warehouse Shipment No.] }
+    { 17  ;   ;Is Freight          ;Boolean       ;CaptionML=[DEU=Ist Fracht;
+                                                              ENU=Is Freight] }
+    { 101 ;   ;Quantity Invoiced   ;Decimal       ;CaptionML=[DEU=Menge fakturiert;
+                                                              ENU=Quantity Invoiced];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 102 ;   ;Quantity in Invoice ;Decimal       ;OnValidate=BEGIN
+                                                                "Complete in Invoice" := "Quantity in Invoice" = Quantity;   // Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge in Rechnung;
+                                                              ENU=Quantity in Invoice];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 103 ;   ;Complete in Invoice ;Boolean       ;CaptionML=[DEU=Vollständig in Rechnung;
+                                                              ENU=Complete in Invoice];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Posted Warehouse Shipment No.,Line No.  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,1058 @@
+﻿OBJECT Codeunit 5157941 OPplus Tools CH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,CH;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CHSetup@5157804 : Record 5157940;
+      CH_Pmt_Codes@5157802 : ARRAY [10] OF Code[10];
+      PmtTools@5157803 : Codeunit 5157892;
+      Text1001@5157806 : TextConst 'DEU=BDD/LSV-Kennungen bestehen aus vier Ziffern und einem Buchstaben.;ENU=A valid BDD/LSV ID consists of four digits and one letter.;DES=BDD/LSV-Kennungen bestehen aus vier Ziffern und einem Buchstaben.';
+      Text1002@5157808 : TextConst 'DEU=%1 nur für CH/LI.;ENU=%1 in CH/LI only.;DES=%1 nur für CH/LI.';
+      Text1003@5157807 : TextConst 'DEU=Eine ESR-Teilnehmernr. besteht entweder aus genau 5 Ziffern oder hat an dritter und vorletzter Stelle einen Bindestrich:  99-99999-9.;ENU=ESR ID is either exactly 5 digits or hyphenated at the 3rd and next-to-last positions, e.g. 99-99999-9.;DES=Eine ESR-Teilnehmernr. besteht entweder aus genau 5 Ziffern oder hat an dritter und vorletzter Stelle einen Bindestrich:  99-99999-9.';
+      Text1004@5157811 : TextConst 'DEU=Die ESR ID muss mindestens 6 Stellen aufweisen.;ENU=The ESR ID must have at least 6 digits.;DES=Die ESR ID muss mindestens 6 Stellen aufweisen.;ITS=Il numero del conto corrente deve includere almeno 6 cifre.;FRS=Le n° de compte postal doit comporter au moins 6 chiffres.';
+      Text1006@5157809 : TextConst 'DEU=Die Prüfziffer für %1 kann nicht berechnet werden. Möglicherweise besteht die Ursprungsnummer nur aus Ziffern.;ENU=The check digit for %1 cannot be calculated. It may be that the source number consists only of digits.;DES=Die Prüfziffer für %1 kann nicht berechnet werden. Möglicherweise besteht die Ursprungsnummer nur aus Ziffern.;ITS=Il numero di controllo per %1 non può essere calcolato. Il numero da verificare non è composto da sole cifre.;FRS=Impossible de calculer le chiffre de contrôle de %1. Le numéro source ne peut contenir que des chiffres.';
+      Text1010@5157805 : TextConst 'DEU=ESR-Betrag %1 außerhalb des zulässigen Bereichs von 0,01 bis 99999999,99;ENU=ESR Amount %1 outside of permitted range from 0,01 to 99999999.99;DES=ESR-Betrag %1 außerhalb des zulässigen Bereichs von 0,01 bis 99999999,99';
+
+    PROCEDURE Is_CH_Pmt@5157803(PmtType@5157802 : Code[10]) : Boolean;
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      IF PmtType = '' THEN
+        EXIT(FALSE)
+      ELSE
+        Fill_CH_Pmt_Codes(CH_Pmt_Codes);
+      FOR i := 1 TO ARRAYLEN(CH_Pmt_Codes) DO
+        IF PmtType = CH_Pmt_Codes[i] THEN
+          EXIT(TRUE);
+    END;
+
+    PROCEDURE Fill_CH_Pmt_Codes@5157804(VAR Codes@5157802 : ARRAY [10] OF Code[10]);
+    BEGIN
+      CLEAR(CH_Pmt_Codes);
+      Codes[1] := CHSetup.getCH_ESR;
+      Codes[2] := CHSetup.getCH_CHF;
+      Codes[3] := CHSetup.getCH_FW;
+      Codes[4] := CHSetup.getCH_IBAN;
+      Codes[5] := CHSetup.getCH_DD;
+      Codes[6] := CHSetup.getCH_LSV;
+    END;
+
+    PROCEDURE CheckPostAccNo@5157806(AccNo@5157802 : Text[34]) : Boolean;
+    BEGIN
+      // p130621 ---------------------------------------- begin
+      IF ValidateESRId(AccNo,FALSE) THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+
+      // IF STRLEN(id) <> 11 THEN
+      //   EXIT(FALSE);
+      // IF COPYSTR(id,3,1) <> '-' THEN
+      //   EXIT(FALSE);
+      // IF COPYSTR(id,10,1) <> '-' THEN
+      //   EXIT(FALSE);
+      // EXIT(TRUE);
+      // p130621 ---------------------------------------- end
+    END;
+
+    PROCEDURE CheckESR_ID@5157814(ESR_ID@5157802 : Code[35];VAR CanBe27@5157803 : Boolean;ShowMessage@5157806 : Boolean) : Boolean;
+    VAR
+      TempStr@5157804 : Text[30];
+      Text001@5157805 : TextConst 'DEU=ESR-Teilnehmernr. hat 5 oder 9 Ziffern.;ENU=ESR ID must contain either 5 or 9 digits.;DES=ESR-Teilnehmernr. hat 5 oder 9 Ziffern.';
+    BEGIN
+      TempStr := PmtTools.Clean_Number(ESR_ID);
+      CanBe27 := STRLEN(TempStr) = 9;
+      IF (STRLEN(TempStr) = 5) OR CanBe27 THEN
+        EXIT(TRUE)
+      ELSE BEGIN
+        IF ShowMessage THEN
+          MESSAGE(Text001);
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE CheckESR_Len@5157807(ESR_ID@5157802 : Code[35]) : Boolean;
+    VAR
+      TempStr@5157804 : Text[30];
+    BEGIN
+      TempStr := PmtTools.Clean_Number(ESR_ID);
+      EXIT(STRLEN(TempStr) = 9);
+    END;
+
+    PROCEDURE CheckBDD_ID@5157815(CodePara@5157802 : Code[10];ShowMessage@5157803 : Boolean) : Boolean;
+    BEGIN
+      // p27.06.11 --------------------------- begin
+      // IF (STRLEN(CodePara) <> 5) OR (COPYSTR(CodePara,5,1) <> 'X') THEN BEGIN
+      IF (STRLEN(CodePara) <> 5) OR NOT (COPYSTR(CodePara,5,1) IN ['A'..'Z']) THEN BEGIN
+      // p27.06.11 --------------------------- end
+        IF ShowMessage THEN
+          // p27.06.11 --------------------------- begin
+          // ERROR(Text1000)
+          ERROR(Text1001)
+          // p27.06.11 --------------------------- end
+        ELSE
+          EXIT(FALSE);
+      END ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE MakeESR_RefNo@5157808(PmtHead@5157802 : Record 5157896) : Text[30];
+    VAR
+      Max@5157803 : Integer;
+      TempStr@5157804 : Text[30];
+    BEGIN
+      TempStr := PmtTools.Clean_Number(PmtHead."ESR ID");
+      IF STRLEN(TempStr) = 9 THEN
+        Max := 16
+      ELSE
+        Max := 15;
+      TempStr := PADSTR(PmtTools.Clean_Number(PmtHead."Account No."),Max);
+      IF STRLEN(TempStr) < Max THEN
+        TempStr := PADSTR(TempStr + PmtHead."Gen. Journal Batch",Max);
+      EXIT(TempStr);
+    END;
+
+    PROCEDURE TestESR_ID@5157809(ESR@5157802 : Code[20];CountryCode@5157804 : Code[3];ShowMessage@5157803 : Boolean) : Boolean;
+    VAR
+      Domestic@5157805 : Boolean;
+      Text001@5157807 : TextConst 'DEU=ESR-ID muss 5 oder 9 Ziffern enthalten.;ENU=ESR ID must contain either 5 or 9 digits.;DES=ESR-ID muss 5 oder 9 Ziffern enthalten.';
+      Text002@5157806 : TextConst 'DEU=ESR nur für Konten in CH/LI.;ENU=ESR only for accounts in CH/LI.;DES=ESR nur für Konten in CH/LI.';
+    BEGIN
+      ESR := PmtTools.Clean_Number(ESR);
+      IF (STRLEN(ESR) <> 5) AND (STRLEN(ESR) <> 9) THEN BEGIN
+        IF ShowMessage THEN
+          MESSAGE(Text001);
+        EXIT(FALSE);
+      END;
+
+      CHSetup.GET;
+      Domestic := CountryCode = '';
+      Domestic := Domestic OR (CountryCode = CHSetup."Country Code CH");
+      Domestic := Domestic OR (CountryCode = CHSetup."Country Code LI");
+      IF NOT Domestic THEN BEGIN
+        IF ShowMessage THEN
+          MESSAGE(Text002);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE TestPostFinance@5157812(CountryCode@5157802 : Code[10];BankCode@5157803 : Code[20];AccNo@5157804 : Code[34];ShowMessage@5157807 : Boolean) : Boolean;
+    VAR
+      Domestic@5157805 : Boolean;
+      Error@5157806 : Boolean;
+      Text000@5157811 : TextConst 'DEU=Debit Direct nur für Konten bei Postfinance.;ENU=Debit Direct only for Postfinance accounts.;DES=Debit Direct nur für Konten bei Postfinance.';
+      Text001@5157808 : TextConst 'DEU=\Postfinance ist in CH/LI angesiedelt.;ENU=\Postfinance is located in CH/LI.;DES=\Postfinance ist in CH/LI angesiedelt.';
+      Text002@5157809 : TextConst 'DEU=\Postfinance BC/BLZ hat max. 5 Stellen, beginnend mit 9.;ENU=\Postfinance BC/BLZ has max. 5 digits, starting with a 9.;DES=\Postfinance BC/BLZ hat max. 5 Stellen, beginnend mit 9.';
+      Text003@5157810 : TextConst 'DEU=\Kontonummern bei Postfinance haben das Format 99-999999-9.;ENU=\Account Nos. with Postfinance have to be formatted like 99-999999-9.;DES=\Kontonummern bei Postfinance haben das Format 99-999999-9.';
+      Text004@5157812 : TextConst 'DEU=\Füllen Sie ggf. die mittlere Nummer mit Nullen linksbündig zu sechs Stellen auf.;ENU=\You may have to add leading zeros to the middle number in order to get six digits here.;DES=\Füllen Sie ggf. die mittlere Nummer mit Nullen linksbündig zu sechs Stellen auf.';
+    BEGIN
+      CHSetup.GET;
+      Domestic := CountryCode = '';
+      Domestic := Domestic OR (CountryCode = CHSetup."Country Code CH");
+      Domestic := Domestic OR (CountryCode = CHSetup."Country Code LI");
+      IF NOT Domestic THEN BEGIN
+        IF ShowMessage THEN
+          MESSAGE(Text000 + Text001);
+        EXIT(FALSE);
+      END;
+      BankCode := PmtTools.Clean_Number(BankCode);
+      IF (STRLEN(BankCode) > 5) OR (COPYSTR(BankCode,1,1) <> '9') THEN BEGIN
+        IF ShowMessage THEN
+          MESSAGE(Text000 + Text002 + Text004);
+        EXIT(FALSE);
+      END;
+
+      Error := STRLEN(AccNo) <> 11;
+      Error := Error OR (COPYSTR(AccNo,3,1) <> '-');
+      Error := Error OR (COPYSTR(AccNo,10,1) <> '-');
+      IF Error THEN BEGIN
+        IF ShowMessage THEN
+          MESSAGE(Text000 + Text003);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE TestIPIReference@5157819(PmtHead@5157802 : Record 5157896) : Boolean;
+    VAR
+      PmtLine@5157803 : Record 5157897;
+      i@5157805 : Integer;
+    BEGIN
+      PmtLine.RESET;
+      PmtLine.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+      PmtLine.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+      PmtLine.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+      i := PmtLine.COUNT;
+      PmtLine.SETFILTER(IPI,'<>%1','');
+      EXIT(PmtLine.COUNT = i);
+    END;
+
+    PROCEDURE DigitsOnly@5157810(TextPara@5157802 : Text[30]) : Boolean;
+    BEGIN
+      IF STRLEN(DELCHR(TextPara,'=','0123456789')) > 0 THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE IPI_Build@5157837(CodePara@5157802 : Code[20];Spaced@5157805 : Boolean) OutText : Text[30];
+    VAR
+      Big@5157806 : BigInteger;
+      Carry@5157807 : Integer;
+      i@5157804 : Integer;
+      TestString@5157803 : Text[40];
+    BEGIN
+      // IPI International Payment Instruction
+      //    48-57 : ASCII 0-9
+      //    65-90 : ASCII A-Z
+      //    10-35 : Ersetzung A-Z  => -55
+
+      CodePara := DELCHR(CodePara,'=','./,- <>|;');
+      CodePara := CONVERTSTR(CodePara,'ÄOÜ','AOU');
+
+      WHILE STRLEN(CodePara) < 18 DO
+        CodePara := '0' + CodePara;
+      FOR i := 1 TO STRLEN(CodePara) DO
+        IF CodePara[i] IN [48..57] THEN
+          TestString += COPYSTR(CodePara,i,1)
+        ELSE IF CodePara[i] IN [65..90] THEN
+          TestString += FORMAT(CodePara[i]-55)
+        ELSE
+          TestString += '0';
+      TestString += '00';
+
+      // Here the auxiliary method has to be used, because the resulting string can become too long for BigInteger,
+      // actually only <val (TextPara)> should be calculated
+
+      EVALUATE(Big,COPYSTR(TestString,1,9));
+      Carry := Big MOD 97;
+      TestString := COPYSTR(TestString,10);
+
+      WHILE STRLEN(TestString) > 7 DO BEGIN
+        EVALUATE(Big, FORMAT(Carry) + COPYSTR(TestString,1,8));
+        Carry := Big MOD 97;
+        TestString := COPYSTR(TestString,9);
+      END;
+
+      IF STRLEN(TestString) > 0 THEN BEGIN
+        EVALUATE(Big, FORMAT(Carry) + TestString);
+        Carry := Big MOD 97;
+      END;
+
+      i := 98-Carry;
+
+      TestString := FORMAT(i);
+      IF i < 10 THEN
+        TestString := '0' + TestString;
+      OutText := TestString + CodePara;
+
+      IF Spaced THEN OutText :=
+        COPYSTR(OutText,1,4) + ' ' +
+        COPYSTR(OutText,5,4) + ' ' +
+        COPYSTR(OutText,9,4) + ' ' +
+        COPYSTR(OutText,13,4) + ' ' +
+        COPYSTR(OutText,17,4);
+    END;
+
+    PROCEDURE IPI_Verify@5157849(TextPara@5157802 : Text[30]) : Boolean;
+    VAR
+      Big@5157803 : BigInteger;
+      Carry@5157805 : Integer;
+      i@5157806 : Integer;
+      TestString@5157804 : Text[50];
+    BEGIN
+      TextPara := UPPERCASE(DELCHR(TextPara));
+
+      // Check digit to the rights
+      TextPara := COPYSTR(TextPara,3) + COPYSTR(TextPara,1,2);
+
+      // alphanumeric convert
+      FOR i := 1 TO STRLEN(TextPara) DO
+        IF TextPara[i] IN [48..57] THEN
+          TestString += COPYSTR(TextPara,i,1)
+        ELSE IF TextPara[i] IN [65..90] THEN
+          TestString += FORMAT(TextPara[i]-55);
+
+      // Here the auxiliary method has to be used, because the resulting string can become too long for BigInteger,
+      // actually only <val (TextPara)> should be calculated
+      EVALUATE(Big,COPYSTR(TestString,1,9));
+      Carry := Big MOD 97;
+      TestString := COPYSTR(TestString,10);
+
+      WHILE STRLEN(TestString) > 7 DO BEGIN
+        EVALUATE(Big, FORMAT(Carry) + COPYSTR(TestString,1,8));
+        Carry := Big MOD 97;
+        TestString := COPYSTR(TestString,9);
+      END;
+
+      IF STRLEN(TestString) > 0 THEN BEGIN
+        EVALUATE(Big, FORMAT(Carry) + TestString);
+        Carry := Big MOD 97;
+      END;
+
+      EXIT((Big MOD 97) = 1);
+    END;
+
+    PROCEDURE IBAN_Verify@5157811(IBAN@5157802 : Text[50];Verbose@5157814 : Boolean) : Boolean;
+    VAR
+      Big@5157803 : BigInteger;
+      Carry@5157806 : Integer;
+      i@5157805 : Integer;
+      TestString@5157804 : Text[50];
+      Text001@5157810 : TextConst 'DEU=IBAN ist zu %1.;ENU=is too %1.;DES=IBAN ist zu %1.';
+      Text002@5157813 : TextConst 'DEU=kurz;ENU=short;DES=kurz';
+      Text003@5157809 : TextConst 'DEU=lang;ENU=long;DES=lang';
+      Text004@5157811 : TextConst 'DEU=Länderkennzeichen;ENU=Country Code;DES=Länderkennzeichen';
+      Text005@5157812 : TextConst 'DEU=Prüfziffer;ENU=Checksum;DES=Prüfziffer';
+      Text006@5157807 : TextConst 'DEU=%1 fehlt oder besitzt ein falsches Format.;ENU=%1 is missing or poorly formatted.;DES=%1 fehlt oder besitzt ein falsches Format.';
+    BEGIN
+      IBAN := UPPERCASE(DELCHR(IBAN));
+
+      IF STRLEN(IBAN) < 5 THEN
+        IF Verbose THEN
+          ERROR(STRSUBSTNO(Text001,Text002))
+        ELSE
+          EXIT(FALSE);
+      IF STRLEN(IBAN) > 34 THEN
+        IF Verbose THEN
+          ERROR(STRSUBSTNO(Text001,Text003))
+        ELSE
+          EXIT(FALSE);
+      IF NOT (IBAN[1] IN [65..90]) THEN
+        IF Verbose THEN
+          ERROR(STRSUBSTNO(Text006,Text004))
+        ELSE
+          EXIT(FALSE);
+      IF NOT (IBAN[2] IN [65..90]) THEN
+        IF Verbose THEN
+          ERROR(STRSUBSTNO(Text006,Text004))
+        ELSE
+          EXIT(FALSE);
+      IF NOT (IBAN[3] IN [48..57]) THEN
+        IF Verbose THEN
+          ERROR(STRSUBSTNO(Text006,Text005))
+        ELSE
+          EXIT(FALSE);
+      IF NOT (IBAN[4] IN [48..57]) THEN
+        IF Verbose THEN
+          ERROR(STRSUBSTNO(Text006,Text005))
+        ELSE
+          EXIT(FALSE);
+
+      // Country code and check digit to the right
+      IBAN := COPYSTR(IBAN,5) + COPYSTR(IBAN,1,4);
+
+      // Alphanum. Convert: Attention, we do not know where letters can be!
+      FOR i := 1 TO STRLEN(IBAN) DO
+        IF IBAN[i] IN [48..57] THEN
+          TestString += COPYSTR(IBAN,i,1)
+        ELSE IF IBAN[i] IN [65..90] THEN
+          TestString += FORMAT(IBAN[i]-55);
+
+      // Here the auxiliary method has to be used, because the resulting string can become too long for BigInteger,
+      // actually only <val (TextPara)> should be calculated
+      EVALUATE(Big,COPYSTR(TestString,1,9));
+      Carry := Big MOD 97;
+      TestString := COPYSTR(TestString,10);
+
+      WHILE STRLEN(TestString) > 7 DO BEGIN
+        EVALUATE(Big, FORMAT(Carry) + COPYSTR(TestString,1,8));
+        Carry := Big MOD 97;
+        TestString := COPYSTR(TestString,9);
+      END;
+
+      IF STRLEN(TestString) > 0 THEN BEGIN
+        EVALUATE(Big, FORMAT(Carry) + TestString);
+        Carry := Big MOD 97;
+      END;
+
+      EXIT((Big MOD 97) = 1);
+    END;
+
+    PROCEDURE CodeToDigit@5157817(Code@5157802 : Code[30]) OutText : Text[60];
+    VAR
+      i@5157803 : Integer;
+      Max@5157805 : Integer;
+      myChar@5157806 : Char;
+      asc@5157804 : Text[2];
+    BEGIN
+      Max := STRLEN(Code);
+
+      FOR i := 1 TO Max DO BEGIN
+        myChar := Code[i];
+        IF myChar IN ['0'..'9']
+          THEN OutText += COPYSTR(Code,i,1)
+        ELSE BEGIN
+          CASE myChar OF
+           ' ': asc := '45';
+           '/': asc := '47';
+           'A': asc := '65';
+           'B': asc := '66';
+           'C': asc := '67';
+           'D': asc := '68';
+           'E': asc := '69';
+           'F': asc := '70';
+           'G': asc := '71';
+           'H': asc := '72';
+           'I': asc := '73';
+           'J': asc := '74';
+           'K': asc := '75';
+           'L': asc := '76';
+           'M': asc := '77';
+           'N': asc := '78';
+           'O': asc := '79';
+           'P': asc := '80';
+           'Q': asc := '81';
+           'R': asc := '82';
+           'S': asc := '83';
+           'T': asc := '84';
+           'U': asc := '85';
+           'V': asc := '86';
+           'W': asc := '87';
+           'X': asc := '88';
+           'Y': asc := '89';
+           'Z': asc := '90';
+          ELSE
+            asc := '00';
+          END;
+          OutText += asc;
+        END;
+      END;
+    END;
+
+    PROCEDURE "*** fibutools"@5157805();
+    BEGIN
+    END;
+
+    PROCEDURE Mod10@5157802(StrIn@5157802 : Text[27]) StrOut : Text[27];
+    VAR
+      Mat@5157803 : ARRAY [10] OF Text[11];
+      Carry@5157804 : Integer;
+      m@5157805 : Integer;
+      line@5157806 : Text[11];
+      i@5157807 : Integer;
+    BEGIN
+      Mat[1] := '09468271350';
+      Mat[2] := '94682713509';
+      Mat[3] := '46827135098';
+      Mat[4] := '68271350947';
+      Mat[5] := '82713509466';
+      Mat[6] := '27135094685';
+      Mat[7] := '71350946824';
+      Mat[8] := '13509468273';
+      Mat[9] := '35094682712';
+      Mat[10] := '50946827131';
+
+      Carry := 1;
+      FOR i := 1 TO STRLEN(StrIn) DO BEGIN
+        m := StrIn[i] - '0' + 1;
+        line := Mat[Carry];
+        Carry := line[m] - '0' + 1;
+      END;
+      StrOut := StrIn + COPYSTR(Mat[Carry],11);
+    END;
+
+    PROCEDURE BuildEsrRefNr27@5157816(StrIn@5157802 : Text[26]) StrOut : Text[27];
+    VAR
+      i@5157803 : Integer;
+      Max@5157804 : Integer;
+    BEGIN
+      // p19.07.11 ---------------------------- begin
+      // StrOut := StrIn;
+      Max := STRLEN(StrIn);
+      FOR i := 1 TO Max DO
+        IF COPYSTR(StrIn,i,1) IN ['0'..'9'] THEN
+          StrOut += COPYSTR(StrIn,i,1);
+      // p19.07.11 ---------------------------- end
+      WHILE STRLEN(StrOut) < 26 DO
+        StrOut := StrOut + '0';
+      StrOut := Mod10(StrOut);
+    END;
+
+    PROCEDURE BuildEsrRefNr27Spaced@5157818(StrIn@5157802 : Text[27]) StrOut : Text[32];
+    VAR
+      first@5157803 : Integer;
+    BEGIN
+      StrOut := COPYSTR(StrIn, 1,2) + ' ' +
+                COPYSTR(StrIn, 3,5) + ' ' +
+                COPYSTR(StrIn, 8,5) + ' ' +
+                COPYSTR(StrIn,13,5) + ' ' +
+                COPYSTR(StrIn,18,5) + ' ' +
+                COPYSTR(StrIn,23,5);
+      first := 1 ;
+      // Go to last leading 0 or ''. Each input also has numbers <> 0.
+      WHILE (StrOut[first] = '0') OR (StrOut[first] = ' ') DO
+        first := first + 1;
+      first := first - 1;
+      // Go to '' before first group <> 0
+      IF first > 1 THEN
+        WHILE (first > 1) AND (StrOut[first] = '0') DO
+          first := first - 1;
+
+      // set ' ' for all in front of it
+      WHILE first > 1 DO BEGIN
+        StrOut[first] := ' ';
+        first := first-1;
+      END;
+    END;
+
+    PROCEDURE BuildCode27@5157823(Teilnehmer@5157802 : Text[11];Referenz@5157803 : Text[27];Betrag@5157804 : Decimal) StrOut : Text[60];
+    VAR
+      StrBetrag@5157805 : Text[10];
+    BEGIN
+      // p170712 ----------------------------- begin
+      // NB: Increase length of "Teilnehmer" Para to 11 to deal with '99-999999-9'
+      Teilnehmer := PmtTools.Clean_Number(Teilnehmer);
+      IF STRLEN(Teilnehmer) = 5 THEN
+        Teilnehmer := '0000' + Teilnehmer
+      ELSE
+        Teilnehmer := COPYSTR(Teilnehmer,1,2) + padleftZero(COPYSTR(Teilnehmer,3),7);
+
+      StrBetrag := CONVERTSTR(FORMAT(Betrag * 100,10,'<integer>'),' ','0');
+      StrOut := '   ' + Mod10('01' + StrBetrag) + '>' + Referenz + '+ ' + Teilnehmer + '>';
+
+      // StrBetrag := CONVERTSTR(FORMAT(Betrag*100,10,'<integer>'),' ','0');
+      // StrOut := '   ' + Mod10('01' + StrBetrag) + '>' + Referenz + '+ ' + COPYSTR(Teilnehmer,1,2) +
+      //  padleftZero(COPYSTR(Teilnehmer,3,5), 7) + '>';
+      // p170712 ----------------------------- end
+    END;
+
+    PROCEDURE BuildEsrTeilnrFmt@5157826(ID@5157804 : Code[11]) OutStr : Text[11];
+    BEGIN
+      // p190612 ----------------------------- begin
+      // Para ID new length 11
+      IF (STRLEN(ID) = 5) AND (DELCHR(ID, '=', '0123456789') = '') THEN
+        OutStr := ID
+      ELSE BEGIN
+        ID := PmtTools.Clean_Number(ID);
+        OutStr := COPYSTR(ID,1,2) + '-';
+        ID := COPYSTR(ID,3);
+        OutStr := OutStr + DELCHR(COPYSTR(ID,1,STRLEN(ID)-1),'<','0') + '-' + COPYSTR(ID,STRLEN(ID),1);
+      END;
+      // IF STRLEN(ID)=5) THEN
+      //  OutStr := ID
+      // ELSE BEGIN
+      //  i := 7;
+      //  WHILE ID[i] = '0' DO
+      //    i := i + 1;
+      //  IF ID[1] = ' ' THEN
+      //    ID[1] := '0';
+      //  OutStr := COPYSTR(ID,1,2) + '-' +
+      //    COPYSTR(ID,3,4) + '-' +
+      //  COPYSTR(ID,i,9-i) + '-' +
+      //    COPYSTR(ID,7,1)
+      // END;
+      // p190612 ----------------------------- end
+    END;
+
+    PROCEDURE padleftZero@5157836(TextPara@5157803 : Text[100];MaxLen@5157802 : Integer) : Text[100];
+    BEGIN
+      WHILE STRLEN(TextPara) < MaxLen DO
+        TextPara := '0' + TextPara;
+      EXIT(PADSTR(TextPara,MaxLen));
+    END;
+
+    PROCEDURE VendBankAccFromCodingLine@5157821(VendorNo@5157802 : Code[20];ESRId@5157803 : Code[20]);
+    VAR
+      VendorBankAccount@5157804 : Record 288;
+      Text10000@5157805 : TextConst 'DEU=[ Aus Codierzeile ];ENU=[ From Coding Line ];DES=[ Aus Codierzeile ]';
+      Text20000@5157806 : TextConst 'DEU=%1 für %2 angelegt.;ENU=Created %1 for %2.;DES=%1 für %2 angelegt.';
+    BEGIN
+      WITH VendorBankAccount DO BEGIN
+        INIT;
+        VALIDATE("Vendor No.",VendorNo);
+        VALIDATE("ESR ID",ESRId);
+        VALIDATE("Country/Region Code",'CH');
+        "Payment Method Code" := CHSetup.getCH_ESR;
+        "Payment Type Code" := CHSetup.getCH_ESR;
+        Name := Text10000;
+        // ??? IF NOT INSERT(TRUE) THEN BEGIN
+        Code := COPYSTR(ESRId,1,MAXSTRLEN(Code));
+        INSERT(TRUE);
+        // ??? END;
+        MESSAGE(STRSUBSTNO(Text20000,TABLECAPTION,VendorNo));
+      END;
+    END;
+
+    PROCEDURE PmtLineToESR@5157822(PLine@5157802 : Record 5157897;"ESR-ID"@5157803 : Code[10]) Reference : Text[35];
+    BEGIN
+      // Voucher numbers only digits
+      Reference := CodeToDigit(PLine."Applies-to Doc. No.");
+      // auf 17 Stellen auffüllen/kürzen
+      Reference := padleftZero(Reference,17);
+      // 9-stellige ESR-TN voranstellen
+      Reference := padleftZero("ESR-ID",9) + Reference;
+      // Prüfziffer anhängen
+      Reference := Mod10(Reference);
+    END;
+
+    PROCEDURE PmtLineToIPI@5157820(PLine@5157802 : Record 5157897) Reference : Text[30];
+    BEGIN
+      Reference := IPI_Build(PLine."Applies-to Doc. No.",FALSE);
+    END;
+
+    PROCEDURE ValidateESRId@5157824(Id@5157802 : Text[35];Verbose@5157804 : Boolean) : Boolean;
+    BEGIN
+      // p130621 ---------------------------------------- end
+      Id := DELCHR(Id);
+      IF (STRLEN(Id) = 5) AND (DELCHR(Id,'=','1234567890') = '') THEN BEGIN
+        EXIT(TRUE);
+        // ggf. noch modulo10
+      END;
+
+      Id := PmtTools.Clean_Number(Id);
+      IF STRLEN(Id) = 7 THEN
+        Id := COPYSTR(Id,1,2) + '00' + COPYSTR(Id,3);
+
+      Id := COPYSTR(Id,1,2) + '-' + COPYSTR(Id,3,6) + '-' + COPYSTR(Id,9,1);
+
+      IF (COPYSTR(Id,3,1) = '-') AND (COPYSTR(Id,STRLEN(Id)-1,1) = '-') THEN BEGIN
+        IF (STRLEN(Id) > 5) AND (STRLEN(Id) < 12) THEN
+          EXIT(TRUE)
+        ELSE BEGIN
+          IF Verbose THEN
+            ERROR(Text1003);
+          EXIT(FALSE);
+        END;
+
+      END ELSE BEGIN
+        IF Verbose THEN
+          ERROR(Text1003);
+        EXIT(FALSE);
+      END;
+      // p130621 ---------------------------------------- end
+    END;
+
+    PROCEDURE FormatESRId@5157825(Id@5157802 : Text[35]) FormattedId : Text[30];
+    BEGIN
+      // p130621 ---------------------------------------- begin
+      Id := PmtTools.Clean_Number(Id);
+      IF STRLEN(Id) = 7 THEN
+        Id := COPYSTR(Id,1,2) + '00' + COPYSTR(Id,3);
+      Id := COPYSTR(Id,1,2) + '-' + COPYSTR(Id,3,6) + '-' + COPYSTR(Id,9,1);
+
+      FormattedId := COPYSTR(Id,1,3);
+      Id := COPYSTR(Id,4);
+      WHILE STRLEN(Id) < 8 DO
+        Id := '0' + Id;
+      FormattedId += Id;
+      // p130621 ---------------------------------------- end
+    END;
+
+    PROCEDURE TestCHDomestic@5157829(CountryCode@5157802 : Code[10];FieldCaption@5157803 : Text[30];Verbose@5157807 : Boolean) : Boolean;
+    VAR
+      Domestic@5157805 : Boolean;
+    BEGIN
+      // p130621 ---------------------------------------- begin
+      CHSetup.GET;
+      Domestic := CountryCode = '';
+      Domestic := Domestic OR (CountryCode = CHSetup."Country Code CH");
+      Domestic := Domestic OR (CountryCode = CHSetup."Country Code LI");
+      IF NOT Domestic THEN BEGIN
+        IF Verbose THEN
+          ERROR (STRSUBSTNO(Text1002,FieldCaption));
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+      // p130621 ---------------------------------------- end
+    END;
+
+    PROCEDURE CheckESRID@5157833(VAR _InputAcc@5157802 : Code[35]) _LongAccNo@5157807 : Code[20];
+    VAR
+      TestString@5157804 : Code[12];
+      SourceCheckDigit@5157803 : Code[1];
+    BEGIN
+      // 24.08.12 ---------------------------------------- BEGIN
+
+      IF STRLEN(_InputAcc) = 5 THEN
+        EXIT(_InputAcc);
+
+      // CHeck dashes, length and check digit
+      IF _InputAcc = '' THEN
+        EXIT(_InputAcc);
+
+      // Dash at pos 3 and last - 1
+      IF (COPYSTR(_InputAcc,3,1) <> '-') OR (COPYSTR(_InputAcc,STRLEN(_InputAcc) - 1,1) <> '-') THEN
+        ERROR(Text1003);
+
+      // Too short
+      IF STRLEN(_InputAcc) < 6 THEN
+        ERROR(Text1004);
+
+      // Expand input no. to 11 digits  60-9-9 -> 60-000009-9
+      _LongAccNo := COPYSTR(_InputAcc,1,3) + COPYSTR('00000000000',1,11 - STRLEN(_InputAcc)) + COPYSTR(_InputAcc,4);
+
+      // Prepare no. for check: Remove dashes and check digit. Length 11 -> 9
+      TestString := DELCHR(_LongAccNo,'=','-');
+
+      // Last digit as check digit
+      SourceCheckDigit := COPYSTR(TestString,9,1);
+
+      TestString := COPYSTR(TestString,1,8);
+
+      // Verify check digit
+      //CalculatedCheckDigit := CalcCheckDigit(TestString);
+
+      //IF CalculatedCheckDigit <> SourceCheckDigit THEN
+      //  ERROR(Text1005,_InputAcc,CalculatedCheckDigit);
+
+      // 24.08.12 ---------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE CalcCheckDigit@5157832(_Input@5157802 : Text[250]) _Output@5157807 : Code[1];
+    VAR
+      Tabl@5157809 : ARRAY [10] OF Integer;
+      Carry@5157808 : Integer;
+      Maxlength@5157806 : Integer;
+      Pos@5157805 : Integer;
+      Test@5157804 : Integer;
+      i@5157803 : Integer;
+    BEGIN
+      // 24.08.12 ---------------------------------------- BEGIN
+      // Verify modul 10 rec. check digit and return it
+      IF DELCHR(_Input,'=','01234567890') <> '' THEN
+        ERROR(Text1006,_Input);
+
+      Tabl[1] := 0;
+      Tabl[2] := 9;
+      Tabl[3] := 4;
+      Tabl[4] := 6;
+      Tabl[5] := 8;
+      Tabl[6] := 2;
+      Tabl[7] := 7;
+      Tabl[8] := 1;
+      Tabl[9] := 3;
+      Tabl[10] := 5;
+      Carry := 0;
+      Maxlength := STRLEN(_Input);
+      Pos := 1;
+
+      WHILE Pos < Maxlength + 1 DO BEGIN
+        EVALUATE(Test,COPYSTR(_Input,Pos,1)); // get 1 testnbr from string
+        i := Test + Carry; // add carried to testchar
+        IF i > 9 THEN
+          i := i - 10;
+        Carry := Tabl[i + 1]; // get new carry from table
+        Pos := Pos + 1; // set pointer to next char
+      END;
+
+      IF Carry = 0 THEN
+        Carry := 10; // adjust carry if 0
+
+      _Output := FORMAT(10 - Carry); // calc checkdig. from carry
+      // 24.08.12 ---------------------------------------- END;
+    END;
+
+    PROCEDURE "v2 VendBankAccFromCodingLine"@5157827(VendorNo@5157803 : Code[20];ESRId@5157802 : Code[20];PmtType@5157807 : Code[10]);
+    VAR
+      VendorBankAccount@5157804 : Record 288;
+      Text10000@5157806 : TextConst 'DEU=[ Aus Codierzeile ];ENU=[ From Coding Line ];DES=[ Aus Codierzeile ];ITS=[ Dal codifica DTA ];FRS=[ Ligne de codage DTA ]';
+      Text20000@5157805 : TextConst 'DEU=%1 für %2 angelegt.;ENU=Created %1 for %2.;DES=%1 für %2 angelegt.';
+    BEGIN
+      WITH VendorBankAccount DO BEGIN
+        INIT;
+        VALIDATE("Vendor No.",VendorNo);
+        VALIDATE("ESR ID",ESRId);
+        VALIDATE("Country/Region Code",'CH');
+        "Payment Type Code" := PmtType;
+        IF PmtType = CHSetup.getCH_CHF THEN
+          "Bank ESR" := TRUE;
+        Name := Text10000;
+        Code := COPYSTR(ESRId,1,MAXSTRLEN(Code));
+        INSERT(TRUE);
+        MESSAGE(STRSUBSTNO(Text20000 + '\' + PmtType,TABLECAPTION,VendorNo));
+      END;
+    END;
+
+    PROCEDURE CheckESRReferenceNo@5157828(CheckString@5157802 : Text[50]) : Boolean;
+    BEGIN
+      IF (STRLEN(CheckString) IN [0,15,16,17,22,27]) THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE CodingLineToESR@5157813(TextPara@5157802 : Text[80];VAR Amt@5157803 : Decimal;VAR ESRId@5157806 : Text[30]) ReferenceNo : Text[30];
+    VAR
+      ChkDig@5157805 : Code[10];
+      Text10000@5157804 : TextConst 'DEU=Codierzeile konnte nicht aufgelöst werden.;ENU=Coding line could not be decoded.;DES=Codierzeile konnte nicht aufgelöst werden.';
+    BEGIN
+      // gültige Codierzeile aus Six-Handbuch: gut verwahren!
+      {
+      0100003949753 > 21 00000 00003 13947 14300 09017 + 010391391 >
+      }
+      CLEAR(ReferenceNo);
+      CLEAR(Amt);
+      ChkDig := '';
+
+      TextPara := DELCHR(TextPara);
+      CASE STRLEN(TextPara) OF
+        52:
+          BEGIN  // ESR 9/27
+            ReferenceNo := COPYSTR(TextPara,15,27);
+            // CheckAmountChkDig := COPYSTR(TextPara,1,13);
+            EVALUATE(Amt,(COPYSTR(TextPara,3,10)));
+            ESRId := COPYSTR(TextPara,43,9);
+          END;
+        42:
+          BEGIN  // ESR+ 9/27
+            ReferenceNo := COPYSTR(TextPara,5,27);
+            ESRId := COPYSTR(TextPara,33,9);
+          END;
+        41:
+          BEGIN  // ESR 9/16
+            ReferenceNo := COPYSTR(TextPara,15,16);
+            // CheckAmountChkDig := COPYSTR(TextPara,1,13);
+            EVALUATE(Amt,(COPYSTR(TextPara,3,10)));
+            ESRId := COPYSTR(TextPara,32,9);
+          END;
+        31:
+          BEGIN  // ESR+ 9/16
+            ReferenceNo := COPYSTR(TextPara,5,16);
+            ESRId := COPYSTR(TextPara,22,9);
+          END;
+        39:
+          BEGIN  // ESR 5/15
+            ReferenceNo := COPYSTR(TextPara,18,15);
+            // ChkDig := COPYSTR(TextPara,2,2);
+            EVALUATE(Amt,(COPYSTR(TextPara,8,9)));
+            ESRId := COPYSTR(TextPara,34,5);
+          END;
+        // p130612 --------------------------------------- begin
+        27:
+          BEGIN  // nur Referenznummer
+            ReferenceNo := TextPara;
+            // ChkDig := COPYSTR(TextPara,2,2);
+          END;
+        // p130612 --------------------------------------- end
+        22:
+          BEGIN  // ESR+ 5/15
+            ReferenceNo := COPYSTR(TextPara,1,15);
+            ESRId := COPYSTR(TextPara,17,5);
+          END;
+        38:
+          BEGIN  // EZ Bank
+          END;
+        10:
+          BEGIN  // EZ Post
+          END;
+        0:
+          BEGIN  // empty string
+          END;
+        ELSE
+          ERROR(Text10000);
+      END;
+      IF Amt <> 0 THEN
+        Amt := Amt / 100;
+      EXIT(ReferenceNo);
+    END;
+
+    LOCAL PROCEDURE GetQRCode@5157834(QRCodeInput@5157802 : Text[95]) QRCodeFileName : Text;
+    VAR
+      IBarCodeProvider@5157803 : DotNet "'Microsoft.Dynamics.Nav.MX, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.MX.BarcodeProviders.IBarcodeProvider";
+    BEGIN
+      QRCodeFileName := IBarCodeProvider.GetBarcode(QRCodeInput);
+    END;
+
+    PROCEDURE CreateQRCodeInput@5157835(VAR PmtProposalHeader@5157808 : Record 5157896;VAR PmtProposalLine@5157810 : Record 5157897;VAR SalesInvoiceHeader@5157802 : Record 112) QRCodeInput : Text[414];
+    VAR
+      AccountHolder@5157809 : Text;
+      CompanyInformation@5157811 : Record 79;
+    BEGIN
+      CHSetup.GET;
+      CHSetup.TESTFIELD("Version QR Code Specification");
+      IF NOT CheckQRAmountValid(PmtProposalHeader."Payment Amount") THEN
+        ERROR(Text1010,PmtProposalHeader."Payment Amount");
+      ValidateQRData(PmtProposalHeader);
+
+      IF PmtProposalHeader."Bank Account Owner" <> '' THEN
+        AccountHolder := PmtProposalHeader."Bank Account Owner"
+      ELSE
+        AccountHolder := PmtProposalHeader.Name;
+      // IF ESR-IBAN is used, ESR- Reference is mandantory, but Reason Rows must then be empty
+      QRCodeInput :=
+        CHSetup."Version QR Code Specification"
+        + PADSTR(PmtProposalHeader."Bank IBAN Code",34)
+        + PADSTR(AccountHolder,35)
+        + PADSTR(PmtProposalHeader."Post Code",10)
+        + PADSTR(PmtProposalHeader.Address,25)
+        + PADSTR(PmtProposalHeader."Country/Region Code",2)
+        + FORMAT(PmtProposalHeader."Payment Amount",2,'<Integer,8><Filler Character,0><Decimals,3>')
+        + PADSTR(PmtProposalHeader."Pmt. Currency Code",3)
+        + PADSTR(CompanyInformation.Name,35)
+        + PADSTR(CompanyInformation.Address,35) // Specification Address Length 30 + House Number Length 5
+        + PADSTR(CompanyInformation."Post Code",10)
+        + PADSTR(CompanyInformation.City,25)
+        + PADSTR(PmtProposalHeader."Orderer Country/Region Code",2)
+        + PADSTR(PmtProposalLine."ESR Reference No.",27)
+        + PADSTR(DELCHR(PmtProposalHeader."Reason Row 1",'>'),35)
+        + PADSTR(DELCHR(PmtProposalHeader."Reason Row 2",'>'),35)
+        + PADSTR(DELCHR(PmtProposalHeader."Reason Row 3",'>'),35)
+        + PADSTR(DELCHR(PmtProposalHeader."Reason Row 4",'>'),35)
+        + FORMAT(PmtProposalLine."Due Date",0,'<Year4><Month,2><Day,2>')
+        + FORMAT(PADSTR(PmtProposalLine."Customer Reference No.",35));
+    END;
+
+    PROCEDURE CreateQRCode@5157840(QRCodeInput@5157803 : Text[95];VAR TempBLOB@5157802 : Record 99008535);
+    VAR
+      FileManagement@5157805 : Codeunit 419;
+      QRCodeFileName@5157804 : Text;
+    BEGIN
+      CLEAR(TempBLOB);
+      QRCodeFileName := GetQRCode(QRCodeInput);
+      FileManagement.BLOBImportFromServerFile(TempBLOB,QRCodeFileName);
+      DeleteServerFile(QRCodeFileName);
+    END;
+
+    LOCAL PROCEDURE DeleteServerFile@5157838(ServerFileName@5157802 : Text);
+    BEGIN
+      IF ERASE(ServerFileName) THEN;
+    END;
+
+    PROCEDURE TextToBlob@5157841(VAR TempBlob@5157803 : Record 99008535;Content@5157802 : Text);
+    VAR
+      OutStream@5157805 : OutStream;
+      BigString@5157804 : BigText;
+    BEGIN
+      CLEAR(TempBlob);
+      BigString.ADDTEXT(Content);
+      TempBlob.Blob.CREATEOUTSTREAM(OutStream);
+      BigString.WRITE(OutStream);
+    END;
+
+    PROCEDURE CheckQRAmountValid@5157831(Amount@5157802 : Decimal) : Boolean;
+    BEGIN
+      EXIT((Amount >= 0.01) AND (Amount <= 99999999.99))
+    END;
+
+    PROCEDURE ValidateQRData@5157830(PaymentProposalHeader@5157802 : Record 5157896);
+    BEGIN
+      PaymentProposalHeader.TESTFIELD("Bank IBAN Code");
+      PaymentProposalHeader.TESTFIELD(Name);
+      PaymentProposalHeader.TESTFIELD(Address);
+      PaymentProposalHeader.TESTFIELD(City);
+      PaymentProposalHeader.TESTFIELD("Post Code");
+      PaymentProposalHeader.TESTFIELD("Country/Region Code");
+      IF NOT (PaymentProposalHeader."Pmt. Currency Code" IN ['EUR,CHF']) THEN
+        PaymentProposalHeader.FIELDERROR("Pmt. Currency Code");
+    END;
+
+    PROCEDURE ISOCHStandardSchema@5157839(Version@5157802 : Integer;DirDeb@5157803 : Boolean;Ctry@5157807 : Code[10];VAR nms@5157804 : Text[255];VAR loc@5157806 : Text[255];VAR xsi@5157805 : Text[255]);
+    BEGIN
+      xsi := '"http://www.w3.org/2001/XMLSchema-instance"';
+      loc := '';
+      // CH-CT
+      //  "http://www.six-interbank-clearing.com/de/pain.001.001.03.ch.02.xsd"
+      // "http://www.six-interbank-clearing.com/de/pain.001.001.03.ch.02.xsd pain.001.001.03.ch.02.xsd"
+
+      // CH-DD
+      // "http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.01.xsd"
+      // "http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.01.xsd pain.008.001.02.ch.03.xsd"
+
+      //"http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.03.xsd
+      //"http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.03.xsd pain.008.001.02.ch.03.xsd"
+
+
+      // CH-DD, CH-TA, (CH Direct Debit)
+      IF DirDeb THEN BEGIN
+
+        IF Ctry IN ['CH','LI'] THEN BEGIN
+          CASE Version OF
+            3: BEGIN
+              nms := '"http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.03.xsd"';
+              loc := '"http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.03.xsd pain.008.001.02.ch.03.xsd"';
+            END;
+          END;
+        END
+
+        // <weitere Standard-Länder hier einfügen>
+
+        ELSE BEGIN
+          CASE Version OF
+            3: BEGIN
+              nms := '"http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.03.xsd"';
+              loc := '"http://www.six-interbank-clearing.com/de/pain.008.001.02.ch.03.xsd pain.008.001.02.ch.03.xsd"';
+            END;
+          END;
+        END;
+
+      // SCT (SEPA Credit Transfer)
+      END ELSE BEGIN
+
+        IF Ctry IN ['CH','LI'] THEN BEGIN
+          CASE Version OF
+            3:
+              BEGIN
+                nms := '"http://www.six-interbank-clearing.com/de/pain.001.001.03.ch.02.xsd"';
+                loc := '"http://www.six-interbank-clearing.com/de/pain.001.001.03.ch.02.xsd pain.001.001.03.ch.02.xsd"';
+              END;
+          END;
+        END
+
+
+        // <include other default countries here>
+
+        ELSE BEGIN
+          CASE Version OF
+            1:
+              BEGIN
+                nms := '"http://www.six-interbank-clearing.com/de/pain.001.001.03.ch.02.xsd"';
+                loc := '"http://www.six-interbank-clearing.com/de/pain.001.001.03.ch.02.xsd pain.001.001.03.ch.02.xsd"';
+              END;
+          END;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE FindDefaultESRAccount@5157842(VendorBankAccount@5157802 : Record 288;VAR PmtProposal@1000000000 : Record 5157895) VendorBankCode : Code[10];
+    VAR
+      VendBankAccount2@5157805 : Record 288;
+    BEGIN
+      VendBankAccount2.RESET;
+      VendBankAccount2.SETRANGE("Vendor No.",VendorBankAccount."Vendor No.");
+      VendBankAccount2.SETFILTER("Valid to",'%1|>=%2',0D,PmtProposal."Execution Date");
+      VendBankAccount2.SETFILTER("ESR ID",'<>%1','');
+      IF NOT VendBankAccount2.FINDFIRST THEN
+        VendBankAccount2.INIT;
+      EXIT(VendBankAccount2.Code);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      CH   20.05.10   OPplus Payment CH
+                      - Object created
+          p27.06.11   valid BDD IDs include A..Z instead of X only
+          p19.07.11   adjusted function BuildEsrRefNr27() : digits only
+          p130612     new central validation for esr id and domestic acc. no.s
+                      27digit coding lines
+          p190612     Procedure BuildEsrTeilnrFmt(...) rewritten
+          p170712     Hopefully fixed BuildCode27(...)
+
+          24.08.12    CheckESRID added
+        --------
+       v2 28.02.13    "v2 VendBankAccFromCodingLine" added
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

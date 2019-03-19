@@ -1,0 +1,70 @@
+﻿OBJECT Report 5232714 Picking Proposal Preselection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommissioniervorschlag Vorauswahl;
+               ENU=Picking Proposal Preselection];
+    ProcessingOnly=Yes;
+    OnPostReport=VAR
+                   PickingProposalMgt_LC@5079200 : Codeunit 5232714;
+                 BEGIN
+                   CLEAR(PickingProposalMgt_LC);
+                   PickingProposalMgt_LC.Preselection(
+                     "Picking Proposal Pres. Filter",PickingProposalHeader_GT,FALSE,OrdersWithItemNo_G,OrdersWithItemNo2_G,OrdersItemCat_G);
+                 END;
+
+  }
+  DATASET
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table5232726;
+               OnPreDataItem=BEGIN
+                               CurrReport.BREAK;
+                             END;
+
+               ReqFilterFields=Shipment Date,Order Season,Item No.,Item No. 2,Colour,Size Run,Size,Location Code,Sales Document No.,Sell-to Customer No.,Ship-to Country/Region Code,Shipping Agent Code,Order Type (variable),Currency Code }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   "Picking Proposal Pres. Filter".SETFILTER("Shipment Date",'..%1',WORKDATE);
+                 END;
+
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PickingProposalHeader_GT@5079203 : Record 5232714;
+      OrdersWithItemNo2_G@5079202 : Code[200];
+      OrdersItemCat_G@5079201 : Code[200];
+      OrdersWithItemNo_G@5079200 : Code[200];
+
+    PROCEDURE SetPickPropHeader@5079200(PickingProposalHeader_PT@5079200 : Record 5232714);
+    BEGIN
+      PickingProposalHeader_GT := PickingProposalHeader_PT;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

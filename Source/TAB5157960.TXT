@@ -1,0 +1,361 @@
+﻿OBJECT Table 5157960 AT Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,AT;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnModify=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnDelete=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    CaptionML=[DEU=Einrichtung Zahlungsverkehr AT;
+               ENU=AT Payment Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärkey;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;EDI Directory       ;Text120       ;CaptionML=[DEU=EDI-Ausgabeverzeichnis;
+                                                              ENU=Output Directory EDI] }
+    { 3   ;   ;EDI Filename        ;Text30        ;CaptionML=[DEU=EDI-Dateiname;
+                                                              ENU=Filename EDI];
+                                                   Editable=No }
+    { 4   ;   ;EDI Extension       ;Text4         ;CaptionML=[DEU=EDI-Dateierweiterung;
+                                                              ENU=File Extension EDI] }
+    { 5   ;   ;Currency Code       ;Code3         ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code];
+                                                   Editable=No }
+    { 6   ;   ;Country Code        ;Code3         ;CaptionML=[DEU=Ländercode;
+                                                              ENU=Country Code];
+                                                   Editable=No }
+    { 10  ;   ;Update Version      ;Code10        ;CaptionML=[DEU=Update Version;
+                                                              ENU=Update Version];
+                                                   Editable=No }
+    { 20  ;   ;URL Homepage OENB   ;Text250       ;CaptionML=[DEU=URL Homepage OENB;
+                                                              ENU=URL Homepage OENB] }
+    { 21  ;   ;URL BLZ-Download    ;Text250       ;CaptionML=[DEU=URL BLZ-Download;
+                                                              ENU=URL BLZ-Download] }
+    { 40  ;   ;Split Payment From  ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Split Payment From" <> 0 THEN
+                                                                  IF "Split Payment From" = 0 THEN
+                                                                    "Split Payment To" := 0;
+                                                                IF "Split Payment To" <> 0 THEN BEGIN
+                                                                  IF "Split Payment From" >= "Split Payment To" THEN
+                                                                    ERROR(Text002,FIELDCAPTION("Split Payment To"),FIELDCAPTION("Split Payment From"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zlg. aufteilen von;
+                                                              ENU=Split Pmt. From];
+                                                   MinValue=0;
+                                                   Description=5.08 }
+    { 41  ;   ;Split Payment To    ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Split Payment To" <> 0 THEN
+                                                                  TESTFIELD("Split Payment From");
+                                                                IF "Split Payment From" <> 0 THEN BEGIN
+                                                                  IF "Split Payment From" >= "Split Payment To" THEN
+                                                                    ERROR(Text002,FIELDCAPTION("Split Payment To"),FIELDCAPTION("Split Payment From"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zlg. aufteilen bis;
+                                                              ENU=Split Pmt. To];
+                                                   MinValue=0;
+                                                   Description=5.08 }
+    { 100 ;   ;New Line per Segment;Boolean       ;CaptionML=[DEU=Neue Zeile pro Segment;
+                                                              ENU=New Line per Segment] }
+    { 110 ;   ;Capitalize          ;Boolean       ;CaptionML=[DEU=Alles in Großbuchstaben;
+                                                              ENU=Capitalize Text] }
+    { 111 ;   ;EDI-TRF-DocType     ;Option        ;CaptionML=[DEU=EDI-Belegart TRF;
+                                                              ENU=EDI Doc. Type TRF];
+                                                   OptionCaptionML=[DEU=" ,:43:EBA:137";
+                                                                    ENU=" ,:43:EBA:137"];
+                                                   OptionString=[ ,:43:EBA:137] }
+    { 112 ;   ;Force Vendor Reference;Boolean     ;CaptionML=[DEU=EDI: Kreditor-Referenz erzwingen;
+                                                              ENU=EDI: Force Vendor Reference] }
+    { 113 ;   ;Message ID Digits Only;Boolean     ;CaptionML=[DEU=Nur Ziffern in Message ID;
+                                                              ENU=Message ID Digits Only] }
+    { 114 ;   ;EDI no IBAN         ;Boolean       ;CaptionML=[DEU=EDI: keine IBAN verwenden;
+                                                              ENU=EDI: no IBAN] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PmtType@5157802 : Record 5157893;
+      Text100@5157811 : TextConst 'DEU=AT-EDI;ENU=AT-EDI';
+      Text101@5157810 : TextConst 'DEU=EDI-Inlandsüberweisung (AT);ENU=Domestic EDI Transmission AT';
+      Text200@5157805 : TextConst 'DEU=AT-EINZUG;ENU=AT-EINZUG';
+      Text201@5157804 : TextConst 'DEU=Einzug, nicht final (AT);ENU=Einzug, nicht final (AT)';
+      Text300@5157806 : TextConst 'DEU=AT-AZV;ENU=AT-AZV';
+      Text301@5157807 : TextConst 'DEU=EDI-Auslandsüberweisung (AT);ENU=Intl. EDI Transmission AT';
+      Text10000@5157808 : TextConst 'DEU=Die Einrichtungsdaten wurden erstellt.;ENU=The setup data has been created.';
+      Text400@5157809 : TextConst 'DEU=AT-ABBUCH;ENU=AT-ABBUCH';
+      Text401@5157814 : TextConst 'DEU=Lastschrift, final, B2B (AT);ENU=Lastschrift, final, B2B (AT)';
+      Text002@5157816 : TextConst 'DEU=%1 muss größer als %2 sein.;ENU=%1 must be greater then %2.';
+      OPPLicInfo@5157817 : Codeunit 5158000;
+      Silent@5157803 : Boolean;
+
+    PROCEDURE GetVersion@5157802();
+    VAR
+      Text001@5157802 : TextConst 'DEU=Version: %1.;ENU=Release:  %1.';
+    BEGIN
+      MESSAGE(Text001,'1016, 2013-05-20');
+    END;
+
+    PROCEDURE SetupAT@5157803();
+    BEGIN
+      IF NOT GET THEN BEGIN
+        INIT;
+        "Update Version" := '5.07';
+        INSERT(TRUE);
+      END;
+
+      IF "Currency Code" = '' THEN
+        "Currency Code" := 'EUR';
+      IF "Country Code" = '' THEN
+        "Country Code" := 'AT';
+      IF "URL Homepage OENB" = '' THEN
+        "URL Homepage OENB" := 'http://www.oenb.at';
+      IF "URL BLZ-Download" = '' THEN
+        "URL BLZ-Download" := 'http://www.oenb.at/idakilz/kiverzeichnis?action=downloadAllData';
+
+      IF "Update Version" = '' THEN BEGIN
+        "Update Version" := '5.07';
+        IF PmtType.GET(Text100) THEN BEGIN
+          PmtType."Pmt. File Path" := "EDI Directory";
+          PmtType.MODIFY;
+        END;
+        IF PmtType.GET(Text200) THEN BEGIN
+          PmtType."Pmt. File Path" := "EDI Directory";
+          PmtType.MODIFY;
+        END;
+        IF PmtType.GET(Text300) THEN BEGIN
+          PmtType."Pmt. File Path" := "EDI Directory";
+          PmtType.MODIFY;
+        END;
+        IF PmtType.GET(Text400) THEN BEGIN
+          PmtType."Pmt. File Path" := "EDI Directory";
+          PmtType.MODIFY;
+        END;
+        "EDI Directory" := '';
+        "EDI Extension" := '';
+        "EDI Filename" := '';
+      END;
+
+      MODIFY;
+
+      // AT: EDIFACT-Überweisung Inland (PAYMUL)
+      IF NOT PmtType.GET(Text100) THEN BEGIN
+        PmtType.INIT;
+        PmtType.Inactive := TRUE;
+      END;
+      PmtType.Code := Text100;
+      PmtType.Description := Text101;
+      PmtType."Bank Branch Code required" := FALSE;
+      PmtType."Bank Account No. required" := FALSE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      PmtType."Bank Account No. Min. Length" := 2;
+      PmtType."Bank Account No. Max. Length" := 11;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Outgoing;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Application only" := FALSE;
+      PmtType."Country/Region Code" := 'AT';
+      PmtType."No Settling" := FALSE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 14;
+      PmtType."Purposes Width" := 35;
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := 'IZV_';
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // AT: EDIFACT-Einzug Inland (DIRDEB, BUS 82)
+      IF NOT PmtType.GET(Text200) THEN BEGIN
+        PmtType.INIT;
+        PmtType.Inactive := TRUE;
+      END;
+      PmtType.Code := Text200;
+      PmtType.Description := Text201;
+      PmtType."Bank Branch Code required" := FALSE;
+      PmtType."Bank Account No. required" := FALSE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      PmtType."Bank Account No. Min. Length" := 2;
+      PmtType."Bank Account No. Max. Length" := 11;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Application only" := FALSE;
+      PmtType."Country/Region Code" := 'AT';
+      PmtType."No Settling" := FALSE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 14;
+      PmtType."Purposes Width" := 35;
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := 'LS_';
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // AT: EDIFACT-Lastschrift/Abbuchung Inland (DIRDEB, BUS 83)
+      IF NOT PmtType.GET(Text400) THEN BEGIN
+        PmtType.INIT;
+        PmtType.Inactive := TRUE;
+      END;
+      PmtType.Code := Text400;
+      PmtType.Description := Text401;
+      PmtType."Bank Branch Code required" := FALSE;
+      PmtType."Bank Account No. required" := FALSE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      PmtType."Bank Account No. Min. Length" := 2;
+      PmtType."Bank Account No. Max. Length" := 11;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Incoming;
+      PmtType."Separate Currency" := FALSE;
+      PmtType."Fees allowed" := FALSE;
+      PmtType."EUR Payment" := TRUE;
+      PmtType."Fixed Currency Code" := 'EUR';
+      PmtType."Application only" := FALSE;
+      PmtType."Country/Region Code" := 'AT';
+      PmtType."No Settling" := FALSE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 14;
+      PmtType."Purposes Width" := 35;
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := 'LS_';
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      // AT: EDIFACT-Überweisung Ausland (PAYMUL)
+      IF NOT PmtType.GET(Text300) THEN
+        PmtType.INIT;
+      PmtType.Code := Text300;
+      PmtType.Description := Text301;
+      PmtType."Bank Branch Code required" := FALSE;
+      PmtType."Bank Account No. required" := FALSE;
+      PmtType."Bank Branch Code Min. Length" := 5;
+      PmtType."Bank Branch Code Max. Length" := 5;
+      PmtType."Bank Account No. Min. Length" := 2;
+      PmtType."Bank Account No. Max. Length" := 11;
+      PmtType."BIC Code required" := FALSE;
+      PmtType."IBAN required" := FALSE;
+      PmtType."Country/Region Code required" := TRUE;
+      PmtType."Payment Direction" := PmtType."Payment Direction"::Outgoing;
+      PmtType."Separate Currency" := TRUE;
+      PmtType."Fees allowed" := TRUE;
+      PmtType."EUR Payment" := FALSE;
+      PmtType."Fixed Currency Code" := '';
+      PmtType."Application only" := FALSE;
+      PmtType."Country/Region Code" := '';
+      PmtType."No Settling" := FALSE;
+      PmtType."Create File" := TRUE;
+      PmtType."Four Purposes" := FALSE;
+      PmtType."Limit Lines per Head" := 0;
+      PmtType."Purposes Lines" := 14;
+      PmtType."Purposes Width" := 35;
+      IF PmtType."File Prefix" = '' THEN
+        PmtType."File Prefix" := 'AZV_';
+      IF PmtType."File Supplement" = '' THEN
+        PmtType."File Supplement" := '.TXT';
+      IF NOT PmtType.INSERT THEN
+        PmtType.MODIFY;
+
+      IF NOT Silent AND GUIALLOWED THEN
+        MESSAGE(Text10000);
+      Silent := FALSE;
+    END;
+
+    PROCEDURE GetAT_Dom@5157807() : Code[10];
+    BEGIN
+      EXIT(Text100);
+    END;
+
+    PROCEDURE GetAT_DIRDEB@5157806() : Code[10];
+    BEGIN
+      EXIT(Text200);
+    END;
+
+    PROCEDURE GetAT_ABBUCH@5157804() : Code[10];
+    BEGIN
+      EXIT(Text400);
+    END;
+
+    PROCEDURE GetAT_Int@5157805() : Code[10];
+    BEGIN
+      EXIT(Text300);
+    END;
+
+    PROCEDURE Demand4Update@5157809();
+    VAR
+      Text01@5157802 : TextConst 'DEU=Bitte führen Sie zunächst die Funktion <Einrichtung ZV AT - Einrichtungsdaten erstellen> aus..;ENU=Please run function <AT Payment Setup - Create Setup Data> first.';
+    BEGIN
+      ERROR(Text01);
+    END;
+
+    PROCEDURE SetSilent@5157889();
+    BEGIN
+      Silent := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AT   01.11.09   OPplus Payment AT
+                      - Object Created
+           18.08.11   Added AT_ABBUCH
+           28.08.11   Added Split Payment Fields
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

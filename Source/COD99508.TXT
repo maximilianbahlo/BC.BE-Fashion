@@ -1,0 +1,62 @@
+﻿OBJECT Codeunit 99508 Create StockValueEntries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.01.13;
+    Time=15:05:07;
+    Version List=StockValueEntries;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            StockValueEntry_GT.RESET;
+            StockValueEntry_GT.DELETEALL;
+            CLEAR(i);
+            CLEAR(ges);
+            f.OPEN('@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+            ItemLedgerEntry_GT.RESET;
+            ItemLedgerEntry_GT.LOCKTABLE;
+            IF ItemLedgerEntry_GT.FIND('-') THEN BEGIN
+              ges := ItemLedgerEntry_GT.COUNT;
+
+              REPEAT
+                i += 1;
+                IF i MOD 100 = 0 THEN BEGIN
+                  f.UPDATE(1,ROUND(i / ges * 10000,1));
+                END;
+                IF ItemLedgerEntry_GT.Positive AND
+                   (ItemLedgerEntry_GT."Valuation Price" = 0) THEN BEGIN
+                  ItemLedgerEntry_GT."Valuation Price" := ItemLedgerEntry_GT."Gross Sales Price (LCY)";
+                  ItemLedgerEntry_GT.MODIFY;
+                END;
+                IF ItemLedgerEntry_GT.Positive THEN BEGIN
+                  StockValueEntriesMgt_GC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_GT);
+                END ELSE BEGIN
+                  StockValueEntry_GT.RESET;
+                  StockValueEntry_GT.SETCURRENTKEY("Item Ledger Entry No.",Adjustment,"Posting Date");
+                  StockValueEntry_GT.SETRANGE("Item Ledger Entry No.",ItemLedgerEntry_GT."Entry No.");
+                  IF StockValueEntry_GT.ISEMPTY THEN
+                    StockValueEntriesMgt_GC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_GT);
+
+                END;
+              UNTIL ItemLedgerEntry_GT.NEXT = 0;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ItemLedgerEntry_GT@5079200 : Record 32;
+      StockValueEntry_GT@5079201 : Record 5232589;
+      f@5079202 : Dialog;
+      i@5079203 : Integer;
+      ges@5079204 : Integer;
+      StockValueEntriesMgt_GC@5079205 : Codeunit 5232589;
+      Company_GT@5079206 : Record 2000000006;
+
+    BEGIN
+    END.
+  }
+}
+

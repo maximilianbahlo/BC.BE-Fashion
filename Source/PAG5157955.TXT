@@ -1,0 +1,49 @@
+﻿OBJECT Page 5157955 Payment Release Users
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzer Zahlungsfreigabe;
+               ENU=Payment Release Users];
+    SourceTable=Table5157833;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="User ID" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Payment Release allowed" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

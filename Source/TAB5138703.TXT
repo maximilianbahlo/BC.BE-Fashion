@@ -1,0 +1,55 @@
+﻿OBJECT Table 5138703 Material Description
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Material Beschreibung;
+               ENU=Material Description];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Source Code         ;Code30        ;TableRelation=IF (Type=CONST(Material)) Material
+                                                                 ELSE IF (Type=CONST(Accessoire)) Accessories;
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code];
+                                                   Description=BEDAV THK 10.05.16 Schreibfehler in Caption korrigiert }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Text                ;Text80        ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Material,Accessoire;
+                                                                    ENU=Material,Accessoire];
+                                                   OptionString=Material,Accessoire }
+  }
+  KEYS
+  {
+    {    ;Type,Source Code,Line No.               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename is not allowed.';
+
+    BEGIN
+    {
+      BEDAV USC 06.06.13 bei Feld Type den Optionwert Techn.Feature entfernt
+      BEDAV THK 10.05.16 - Feld 1: Schreibfehler in Caption korrigiert
+    }
+    END.
+  }
+}
+

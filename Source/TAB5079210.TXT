@@ -1,0 +1,143 @@
+﻿OBJECT Table 5079210 Lot Detail Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               RecRefToCheck_LTR@5079200 : RecordRef;
+               FashCheckMgt_LC@5079201 : Codeunit 5079310;
+             BEGIN
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashCheckMgt_LC.CheckModify(RecRefToCheck_LTR);
+             END;
+
+    OnModify=VAR
+               RecRefToCheck_LTR@5079201 : RecordRef;
+               FashCheckMgt_LC@5079200 : Codeunit 5079310;
+             BEGIN
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashCheckMgt_LC.CheckModify(RecRefToCheck_LTR);
+             END;
+
+    OnDelete=VAR
+               LotDetailLine_LT@5079202 : Record 5079210;
+               RecRefToCheck_LTR@5079201 : RecordRef;
+               FashCheckMgt_LC@5079200 : Codeunit 5079310;
+             BEGIN
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+
+               // BEDAV DAN 21.10.16
+               IF ("Colour Counter" = 1) AND NOT ISTEMPORARY THEN BEGIN
+                 LotDetailLine_LT.RESET;
+                 LotDetailLine_LT.SETRANGE("Item No.","Item No.");
+                 LotDetailLine_LT.SETRANGE("Lot Code","Lot Code");
+                 LotDetailLine_LT.SETRANGE(Colour,Colour);
+                 LotDetailLine_LT.SETRANGE("Colour Counter",0);
+                 IF LotDetailLine_LT.FIND('-') THEN BEGIN
+                   LotDetailLine_LT."Colour Counter" := 1;
+                   LotDetailLine_LT.MODIFY;
+                 END;
+               END;
+               // ..BEDAV DAN 21.10.16
+             END;
+
+    OnRename=VAR
+               Text001_L@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Lot Detailzeile;
+               ENU=Lot Detail Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Lot Code            ;Code10        ;TableRelation="Lot Header"."Lot Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Lotcode;
+                                                              ENU=Lot Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant_LT@5079200 : Record 5401;
+                                                              BEGIN
+                                                                Colour := '';
+                                                                "Size Run" := '';
+                                                                Size := '';
+                                                                "Size Sequence" := 0;
+
+                                                                IF ItemVariant_LT.GET("Item No.","Variant Code") THEN BEGIN
+                                                                  Colour := ItemVariant_LT.Colour;
+                                                                  "Size Run" := ItemVariant_LT."Size Run";
+                                                                  Size := ItemVariant_LT.Size;
+                                                                  "Size Sequence" := ItemVariant_LT."Sequence Size";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
+                                                                IF Quantity <> xRec.Quantity THEN
+                                                                  "Prev. Quantity" := xRec.Quantity;
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 5   ;   ;Prev. Quantity      ;Decimal       ;CaptionML=[DEU=Usprüngliche Menge;
+                                                              ENU=Prev. Quantity] }
+    { 6   ;   ;Colour              ;Code10        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour] }
+    { 7   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 8   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 9   ;   ;Size Sequence       ;Integer       ;CaptionML=[DEU=Größenreihenfolge;
+                                                              ENU=Size Sequence] }
+    { 10  ;   ;QM Lot Type         ;Option        ;CaptionML=[DEU=Lottyp;
+                                                              ENU=Lot Type];
+                                                   OptionCaptionML=[DEU=Normallot,Restlot;
+                                                                    ENU=Normal Lot,Residual Lot];
+                                                   OptionString=Normal Lot,Residual Lot;
+                                                   Editable=No }
+    { 11  ;   ;Lot Variant Code    ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Lotvariantencode;
+                                                              ENU=Lot Variant Code] }
+    { 12  ;   ;Colour Counter      ;Integer       ;CaptionML=[DEU=Farbzähler;
+                                                              ENU=Colour Counter] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Lot Code,Variant Code          ;SumIndexFields=Quantity;
+                                                   Clustered=Yes }
+    {    ;Item No.,Colour,Size Run,Size Sequence,Size;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item No.,Lot Variant Code               ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV THK 14.04.16 - Ticket 665: Lotzeileninformationen speichern
+      BEDAV DAN 21.10.16 #744 Farbzähler beim Löschen der Detailzeilen beachten
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,330 @@
+﻿OBJECT Page 5053736 Tax Free Customer Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=14:26:31;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tax-Free Kundendaten;
+               ENU=Tax-Free Customer-Data];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053252;
+    PageType=Worksheet;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 1117300005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300006;1 ;Action    ;
+                      Name=CustomerSearch;
+                      CaptionML=[DEU=Kundensuche;
+                                 ENU=Customer search];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CustomerContact;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 TaxFreeMgt_LC@1117300001 : Codeunit 5053735;
+                                 CustomerSearch_LP@1117300000 : Page 5053737;
+                                 Data_L@1117300002 : Text;
+                               BEGIN
+
+                                 IF CustomerSearch_LP.RUNMODAL() = ACTION::OK THEN BEGIN
+                                   IF TaxFreeMgt_LC.PerformSearchCustomer(Rec, CustomerSearch_LP.GetSearchParameter(), Data_L) THEN
+                                     SetCustomerData(Data_L);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Premiumpass-ID;
+                           ENU=Premier Pass ID];
+                SourceExpr=PremierPass_G }
+
+    { 1117300021;2;Field  ;
+                CaptionML=[DEU=Geschlecht;
+                           ENU=Gender];
+                OptionCaptionML=[DEU=Männlich,Weiblich;
+                                 ENU=Male,Female];
+                SourceExpr=Gender_G }
+
+    { 1117300011;2;Field  ;
+                CaptionML=[DEU=Titel;
+                           ENU=Title];
+                SourceExpr=Title_G }
+
+    { 1117300002;2;Field  ;
+                CaptionML=[DEU=Vorname;
+                           ENU=First Name];
+                SourceExpr=FirstName_G }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Nachname;
+                           ENU=Last Name];
+                SourceExpr=LastName_G }
+
+    { 1117300012;2;Field  ;
+                CaptionML=[DEU=Geburtstag;
+                           ENU=Birthday];
+                SourceExpr=Birthday_G }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Alter;
+                           ENU=Age];
+                SourceExpr=Age_G;
+                MinValue=0;
+                MaxValue=150 }
+
+    { 1117300013;2;Field  ;
+                CaptionML=[DEU=Nationalität;
+                           ENU=Nationality];
+                SourceExpr=Nationality_G }
+
+    { 1117300015;2;Field  ;
+                CaptionML=[DEU=Mobilnr.;
+                           ENU=Mobile-No.];
+                SourceExpr=Mobile_G }
+
+    { 1117300017;2;Field  ;
+                CaptionML=[DEU=E-Mail;
+                           ENU=E-Mail];
+                SourceExpr=Mail_G }
+
+    { 1117300010;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 1;
+                           ENU=Customer Address 1];
+                SourceExpr=CustomerAddress1_G }
+
+    { 1117300009;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 2;
+                           ENU=Customer Address 2];
+                SourceExpr=CustomerAddress2_G }
+
+    { 1117300008;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 3;
+                           ENU=Customer Address 3];
+                SourceExpr=CustomerAddress3_G }
+
+    { 1117300020;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 4;
+                           ENU=Customer Address 4];
+                SourceExpr=CustomerAddress4_G }
+
+    { 1117300022;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 5;
+                           ENU=Customer Address 5];
+                SourceExpr=CustomerAddress5_G }
+
+    { 1117300023;2;Field  ;
+                CaptionML=[DEU=Kundenadresse 6;
+                           ENU=Customer Address 6];
+                SourceExpr=CustomerAddress6_G }
+
+    { 1117300014;2;Field  ;
+                CaptionML=[DEU=ZIP-Code;
+                           ENU=ZIP-Code];
+                SourceExpr=ZIP_G }
+
+    { 1117300016;2;Field  ;
+                CaptionML=[DEU=Land;
+                           ENU=Country];
+                SourceExpr=Country_G }
+
+    { 1117300018;2;Field  ;
+                CaptionML=[DEU=Herkunftsland;
+                           ENU=Country Of Origin];
+                SourceExpr=OriginCountry_G }
+
+  }
+  CODE
+  {
+    VAR
+      Gender_G@1117300015 : 'Male,Female';
+      Title_G@1117300009 : Text;
+      FirstName_G@1117300000 : Text;
+      LastName_G@1117300001 : Text;
+      CustomerCode_G@1117300051 : Text;
+      PremierPass_G@1117300011 : Text;
+      Passport_G@1117300010 : Text;
+      DiplomatCard_G@1117300034 : Text;
+      Visa_G@1117300035 : Text;
+      TouristDocument_G@1117300036 : Text;
+      TouristIdent_G@1117300038 : Text;
+      LoyalityCard_G@1117300050 : Text;
+      CustomerAddress1_G@1117300003 : Text;
+      CustomerAddress2_G@1117300004 : Text;
+      CustomerAddress3_G@1117300005 : Text;
+      CustomerAddress4_G@1117300016 : Text;
+      CustomerAddress5_G@1117300017 : Text;
+      CustomerAddress6_G@1117300018 : Text;
+      VisitAddress1_G@1117300042 : Text;
+      VisitAddress2_G@1117300043 : Text;
+      VisitAddress3_G@1117300044 : Text;
+      VisitAddress4_G@1117300045 : Text;
+      VisitAddress5_G@1117300046 : Text;
+      VisitAddress6_G@1117300047 : Text;
+      IssuedCountry_G@1117300023 : Text;
+      OriginCountry_G@1117300024 : Text;
+      OriginCountryISO_G@1117300025 : Integer;
+      ArrivalDate_G@1117300026 : Date;
+      DepartureDate_G@1117300027 : Date;
+      FinalDestination_G@1117300028 : Text;
+      Country_G@1117300002 : Text;
+      Birthday_G@1117300014 : Date;
+      Mobile_G@1117300012 : Text;
+      Mail_G@1117300013 : Text;
+      ZIP_G@1117300022 : Text;
+      Age_G@1117300030 : Integer;
+      ExitPoint_G@1117300031 : Text;
+      Nationality_G@1117300032 : Text;
+      NearestStore_G@1117300033 : Text;
+      FlightNumber_G@1117300037 : Text;
+      CountryOfBirth_G@1117300039 : Text;
+      CountryOfBirthISO_G@1117300049 : Integer;
+      CityOfBirth_G@1117300040 : Text;
+      Accomodation_G@1117300041 : Text;
+      FiscalCode_G@1117300048 : Text;
+
+    PROCEDURE GetCustomerData@1117300000() : Text;
+    VAR
+      TaxFreeMgt_LC@1117300002 : Codeunit 5053735;
+      TaxFreeXmlMgt_LC@1117300001 : Codeunit 5053736;
+      TaxFreeRequestMgt_LC@1117300000 : Codeunit 5053737;
+    BEGIN
+
+      TaxFreeXmlMgt_LC.SetXml(TaxFreeRequestMgt_LC.Get_Customer_Data());
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_id', CustomerCode_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_title', Title_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_first_name', FirstName_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_last_name', LastName_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_address_line_one', CustomerAddress1_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_address_line_two', CustomerAddress2_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_address_line_three', CustomerAddress3_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_address_line_four', CustomerAddress4_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_address_line_five', CustomerAddress5_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_address_line_six', CustomerAddress6_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('zip_code', ZIP_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('gender', FORMAT(Gender_G));
+      TaxFreeXmlMgt_LC.SetXmlValue('mobile_no', Mobile_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('premier_pass_id', PremierPass_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('passport_number', Passport_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('issued_by_government', '');
+      TaxFreeXmlMgt_LC.SetXmlValue('country_of_origin', OriginCountry_G);
+      IF OriginCountryISO_G > 0 THEN
+        TaxFreeXmlMgt_LC.SetXmlValue('iso_country_of_origin', FORMAT(OriginCountryISO_G));
+      TaxFreeXmlMgt_LC.SetXmlValue('email', Mail_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('arrival_date', TaxFreeMgt_LC.FormatValue(ArrivalDate_G));
+      TaxFreeXmlMgt_LC.SetXmlValue('departure_date', TaxFreeMgt_LC.FormatValue(DepartureDate_G));
+      TaxFreeXmlMgt_LC.SetXmlValue('final_destination', FinalDestination_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('allow_marketing', '');
+      TaxFreeXmlMgt_LC.SetXmlValue('date_of_birth', TaxFreeMgt_LC.FormatValue(Birthday_G));
+      IF Age_G > 0 THEN
+        TaxFreeXmlMgt_LC.SetXmlValue('age', FORMAT(Age_G));
+      TaxFreeXmlMgt_LC.SetXmlValue('exit_point', ExitPoint_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('flight_number', FlightNumber_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('contact_prior_to_flight', '');
+      TaxFreeXmlMgt_LC.SetXmlValue('nearest_store', NearestStore_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('nationality', Nationality_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('diplomat_card', DiplomatCard_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('visa', Visa_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('tourist_document', TouristDocument_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('visa', Visa_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('tourist_document', TouristDocument_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('number', TouristIdent_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('line_one', VisitAddress1_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('line_two', VisitAddress2_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('line_three', VisitAddress3_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('line_four', VisitAddress4_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('line_five', VisitAddress5_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('line_six', VisitAddress6_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('accommodation_id', Accomodation_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('customer_loyalty_number', LoyalityCard_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('country_of_birth', CountryOfBirth_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('city_of_birth', CityOfBirth_G);
+      TaxFreeXmlMgt_LC.SetXmlValue('fiscal_code', FiscalCode_G);
+      IF CountryOfBirthISO_G > 0 THEN
+        TaxFreeXmlMgt_LC.SetXmlValue('iso_country_of_birth', FORMAT(CountryOfBirthISO_G));
+      EXIT(TaxFreeXmlMgt_LC.GetXml());
+    END;
+
+    PROCEDURE SetCustomerData@1117300001(XML_P@1117300000 : Text);
+    VAR
+      TaxFreeMgt_LC@1117300003 : Codeunit 5053735;
+      TaxFreeXmlMgt_LC@1117300002 : Codeunit 5053736;
+      TaxFreeRequestMgt_LC@1117300001 : Codeunit 5053737;
+    BEGIN
+
+      TaxFreeXmlMgt_LC.SetXml(XML_P);
+      CustomerCode_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_id');
+      Title_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_title');
+      FirstName_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_first_name');
+      LastName_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_last_name');
+      CustomerAddress1_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_address_line_one');
+      CustomerAddress2_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_address_line_two');
+      CustomerAddress3_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_address_line_three');
+      CustomerAddress4_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_address_line_four');
+      CustomerAddress5_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_address_line_five');
+      CustomerAddress6_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_address_line_six');
+      ZIP_G := TaxFreeXmlMgt_LC.GetXmlValue('zip_code');
+      IF EVALUATE(Gender_G, TaxFreeXmlMgt_LC.GetXmlValue('gender')) THEN;
+      Mobile_G := TaxFreeXmlMgt_LC.GetXmlValue('mobile_no');
+      PremierPass_G := TaxFreeXmlMgt_LC.GetXmlValue('premier_pass_id');
+      Passport_G := TaxFreeXmlMgt_LC.GetXmlValue('passport_number');
+      OriginCountry_G := TaxFreeXmlMgt_LC.GetXmlValue('country_of_origin');
+      IF EVALUATE(OriginCountryISO_G, TaxFreeXmlMgt_LC.GetXmlValue('iso_country_of_origin')) THEN;
+      Mail_G := TaxFreeXmlMgt_LC.GetXmlValue('email');
+      IF EVALUATE(ArrivalDate_G, TaxFreeXmlMgt_LC.GetXmlValue('arrival_date')) THEN;
+      IF EVALUATE(DepartureDate_G, TaxFreeXmlMgt_LC.GetXmlValue('departure_date')) THEN;
+      FinalDestination_G := TaxFreeXmlMgt_LC.GetXmlValue('final_destination');
+      IF EVALUATE(Birthday_G, TaxFreeXmlMgt_LC.GetXmlValue('date_of_birth')) THEN;
+      IF EVALUATE(Age_G, TaxFreeXmlMgt_LC.GetXmlValue('age')) THEN;
+      ExitPoint_G := TaxFreeXmlMgt_LC.GetXmlValue('exit_point');
+      FlightNumber_G := TaxFreeXmlMgt_LC.GetXmlValue('flight_number');
+      NearestStore_G := TaxFreeXmlMgt_LC.GetXmlValue('nearest_store');
+      Nationality_G := TaxFreeXmlMgt_LC.GetXmlValue('nationality');
+      DiplomatCard_G := TaxFreeXmlMgt_LC.GetXmlValue('diplomat_card');
+      Visa_G := TaxFreeXmlMgt_LC.GetXmlValue('visa');
+      TouristDocument_G := TaxFreeXmlMgt_LC.GetXmlValue('tourist_document');
+      Visa_G := TaxFreeXmlMgt_LC.GetXmlValue('visa');
+      TouristDocument_G := TaxFreeXmlMgt_LC.GetXmlValue('tourist_document');
+      TouristIdent_G := TaxFreeXmlMgt_LC.GetXmlValue('number');
+      VisitAddress1_G := TaxFreeXmlMgt_LC.GetXmlValue('line_one');
+      VisitAddress2_G := TaxFreeXmlMgt_LC.GetXmlValue('line_two');
+      VisitAddress3_G := TaxFreeXmlMgt_LC.GetXmlValue('line_three');
+      VisitAddress4_G := TaxFreeXmlMgt_LC.GetXmlValue('line_four');
+      VisitAddress5_G := TaxFreeXmlMgt_LC.GetXmlValue('line_five');
+      VisitAddress6_G := TaxFreeXmlMgt_LC.GetXmlValue('line_six');
+      Accomodation_G := TaxFreeXmlMgt_LC.GetXmlValue('accommodation_id');
+      LoyalityCard_G := TaxFreeXmlMgt_LC.GetXmlValue('customer_loyalty_number');
+      CountryOfBirth_G := TaxFreeXmlMgt_LC.GetXmlValue('country_of_birth');
+      CityOfBirth_G := TaxFreeXmlMgt_LC.GetXmlValue('city_of_birth');
+      FiscalCode_G := TaxFreeXmlMgt_LC.GetXmlValue('fiscal_code');
+      IF EVALUATE(CountryOfBirthISO_G, TaxFreeXmlMgt_LC.GetXmlValue('iso_country_of_birth')) THEN;
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

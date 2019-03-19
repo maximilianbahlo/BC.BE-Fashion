@@ -1,0 +1,125 @@
+﻿OBJECT Table 5079270 Redistribution Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.;
+    OnInsert=BEGIN
+               IF "No." = '' THEN BEGIN
+                 FashSetup_GT.GET;
+                 FashSetup_GT.TESTFIELD("Retail Price Reductions");
+                 NoSeriesMgt_GC.InitSeries(FashSetup_GT.Redistribution,xRec."No. Series",0D,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=BEGIN
+               RedistrRank_GT.RESET;
+               RedistrRank_GT.SETRANGE("Document No.","No.");
+               RedistrRank_GT.DELETEALL;
+               RedistrItem_GT.RESET;
+               RedistrItem_GT.SETRANGE("Document No.","No.");
+               RedistrItem_GT.DELETEALL;
+               RedistrLine_GT.SETRANGE("Document No.","No.");
+               RedistrLine_GT.DELETEALL;
+               Requirement2_GT.SETRANGE("Document No.","No.");
+               Requirement2_GT.DELETEALL;
+               RedistrFromToLocation_GT.SETRANGE("Document No.","No.");
+               RedistrFromToLocation_GT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Umschichtung Beleg;
+               ENU=Redistribution Document];
+    LookupPageID=Page5079276;
+    DrillDownPageID=Page5079276;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashSetup_GT.GET;
+                                                                  NoSeriesMgt_GC.TestManual(FashSetup_GT.Redistribution);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Redistribution Date ;Date          ;CaptionML=[DEU=Umschichtungsdatum;
+                                                              ENU=Redistribution Date] }
+    { 3   ;   ;No. of Items        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Redistribution Item" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Artikel;
+                                                              ENU=Nos.of Items];
+                                                   Editable=No }
+    { 4   ;   ;Used Filters        ;Text250       ;CaptionML=[DEU=Verwendete Filter;
+                                                              ENU=Used Filters] }
+    { 5   ;   ;Warehouse redistributed;Boolean    ;CaptionML=[DEU=Zentrallager verteilt;
+                                                              ENU=Warehouse redistributed];
+                                                   Editable=No }
+    { 6   ;   ;Surplus redistributed;Boolean      ;CaptionML=[DEU=Überbestände verteilt;
+                                                              ENU=Surplus redistributed];
+                                                   Editable=No }
+    { 7   ;   ;Branches redistributed;Boolean     ;CaptionML=[DEU=Filialen umgeschichtet;
+                                                              ENU=Branches redistributed];
+                                                   Editable=No }
+    { 8   ;   ;Surplus fetch back  ;Boolean       ;CaptionML=[DEU=Überbestände rückgerufen;
+                                                              ENU=Surplus fetch back];
+                                                   Editable=No }
+    { 9   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 10  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FashSetup_GT@1117300004 : Record 5079200;
+      RedistrDoc_GT@1006 : Record 5079270;
+      RedistrFromToLocation_GT@1117300000 : Record 5079275;
+      RedistrItem_GT@1117300002 : Record 5079272;
+      RedistrLine_GT@1117300001 : Record 5079273;
+      RedistrRank_GT@1000 : Record 5079271;
+      Requirement2_GT@1002 : Record 5079274;
+      NoSeriesMgt_GC@1117300003 : Codeunit 396;
+
+    PROCEDURE AssistEdit@5079200(OldRedistrDoc_PT@1001 : Record 5079270) : Boolean;
+    BEGIN
+      WITH RedistrDoc_GT DO BEGIN
+        RedistrDoc_GT := Rec;
+        FashSetup_GT.GET;
+        FashSetup_GT.TESTFIELD(FashSetup_GT.Redistribution);
+        IF NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Redistribution,OldRedistrDoc_PT."No. Series","No. Series") THEN BEGIN
+          FashSetup_GT.GET;
+          FashSetup_GT.TESTFIELD(FashSetup_GT.Redistribution);
+          NoSeriesMgt_GC.SetSeries("No.");
+          Rec := RedistrDoc_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

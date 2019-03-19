@@ -1,0 +1,116 @@
+﻿OBJECT Table 5053724 Transfer Table SQL Trigger
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=Yes;
+    CaptionML=[DEU=Stammdaten-SQL-Trigger;
+               ENU=Master Data SQL Trigger;
+               ESP=Desencadenador SQL datos master;
+               FRA=Déclencheur SQL données de référence;
+               ITA=Trigger SQL dati master;
+               DES=Stammdaten-SQL-Trigger;
+               DEA=Stammdaten-SQL-Trigger];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.;
+                                                              ESP=Nº;
+                                                              FRA=Nº;
+                                                              ITA=Num.;
+                                                              DES=Nr.;
+                                                              DEA=Nr.] }
+    { 5   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status;
+                                                              ESP=Estado;
+                                                              FRA=État;
+                                                              ITA=Stato;
+                                                              DES=Status;
+                                                              DEA=Status];
+                                                   OptionCaptionML=[DEU=Aktiv,Inaktiv,Fehlt;
+                                                                    ENU=Enabled,Disabled,Missing;
+                                                                    ESP=Habitado,Deshabilitado,Falta;
+                                                                    FRA=activé,désactivé,manquant;
+                                                                    ITA=Abilitato,disabilitato,mancante;
+                                                                    DES=Aktiv,Inaktiv,Fehlt;
+                                                                    DEA=Aktiv,Inaktiv,Fehlt];
+                                                   OptionString=Enabled,Disabled,Missing }
+    { 6   ;   ;Create Date         ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Create Date;
+                                                              ESP=Creado en;
+                                                              FRA=Créé sur;
+                                                              ITA=Creato il;
+                                                              DES=Erstellt am;
+                                                              DEA=Erstellt am] }
+    { 7   ;   ;Modify Date         ;DateTime      ;CaptionML=[DEU=Geändert am;
+                                                              ENU=Modify Date;
+                                                              ESP=Modificado en;
+                                                              FRA=Modifié le;
+                                                              ITA=Modificato il;
+                                                              DES=Geändert am;
+                                                              DEA=Geändert am] }
+    { 8   ;   ;Table Name          ;Text50        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name;
+                                                              ESP=Nombre tabla;
+                                                              FRA=Nom table;
+                                                              ITA=Nome tabella;
+                                                              DES=Tabellenname;
+                                                              DEA=Tabellenname] }
+    { 9   ;   ;Object Type         ;Code5         ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type;
+                                                              ESP=Tipo objeto;
+                                                              FRA=Type objet;
+                                                              ITA=Tipo oggetto;
+                                                              DES=Objektart;
+                                                              DEA=Objektart] }
+    { 10  ;   ;Name                ;Text128       ;CaptionML=[DEU=Triggername;
+                                                              ENU=Trigger Name;
+                                                              ESP=Nombre desencadenador;
+                                                              FRA=Nom déclencheur;
+                                                              ITA=Nome trigger;
+                                                              DES=Triggername;
+                                                              DEA=Triggername] }
+    { 11  ;   ;SQL Object ID       ;Integer       ;CaptionML=[DEU=SQL-Objekt-ID;
+                                                              ENU=SQL Object ID;
+                                                              ESP=ID objeto SQL;
+                                                              FRA=ID objet SQL;
+                                                              ITA=ID oggetto SQL;
+                                                              DES=SQL-Objekt-ID;
+                                                              DEA=SQL-Objekt-ID] }
+    { 13  ;   ;SQL Table Name      ;Text128       ;CaptionML=[DEU=SQL-Tabellenname;
+                                                              ENU=SQL Table Name;
+                                                              ESP=Nombre tabla SQL;
+                                                              FRA=Nom table SQL;
+                                                              ITA=Nome tabella SQL;
+                                                              DES=SQL-Tabellenname;
+                                                              DEA=SQL-Tabellenname] }
+    { 14  ;   ;Create Type         ;Code10        ;CaptionML=[DEU=Erstellungsart;
+                                                              ENU=Create Type;
+                                                              ESP=Crear tipo;
+                                                              FRA=Créer type;
+                                                              ITA=Creare tipo;
+                                                              DES=Erstellungsart;
+                                                              DEA=Erstellungsart] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Create Date                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

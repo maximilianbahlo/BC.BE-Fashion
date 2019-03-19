@@ -1,0 +1,358 @@
+﻿OBJECT Page 5157939 OPplus Data Wizard
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Einrichtungsassistent;
+               ENU=OPplus Setup Assistent];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5157892;
+    PageType=NavigatePage;
+    ShowFilter=No;
+    OnInit=BEGIN
+             LoadTopBanners;
+           END;
+
+    OnOpenPage=VAR
+                 PaymentTools@5157802 : Codeunit 5157892;
+               BEGIN
+                 PaymentTools.SetSilent;
+                 PaymentTools.PmtSetup;
+                 FINDFIRST;
+
+                 AddSetupAssistant;
+                 ResetWizardControls;
+                 ShowIntroStep;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::OK THEN
+                         IF AssistedSetup.GetStatus(PAGE::Page50002) = AssistedSetup.Status::"Not Completed" THEN
+                           IF NOT CONFIRM(DataImportNotCompletedQst,FALSE) THEN
+                             ERROR('');
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 24      ;1   ;Action    ;
+                      Name=ActionShowErrors;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Errors];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=ShowErrorsVisible AND ((Step = Step::Done));
+                      InFooterBar=Yes;
+                      Image=ErrorLog;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                               BEGIN
+                                 OnShowErrors(Handled);
+                                 IF NOT Handled THEN
+                                   ERROR('')
+                                 ELSE BEGIN
+                                   ShowErrorsVisible := FALSE;
+                                   BackEnabled := TRUE;
+                                 END;
+                               END;
+                                }
+      { 22      ;1   ;Separator  }
+      { 3       ;1   ;Action    ;
+                      Name=ActionBack;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Back];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=BackEnabled;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 CASE Step OF
+                                   Step::Setup:
+                                     BEGIN
+                                       "Pmt. File Path" := '';
+                                       "Clearing Sender" := '';
+                                       "Default Country/Region Code" := '';
+                                     END;
+                                 END;
+                                 NextStep(TRUE);
+                               END;
+                                }
+      { 2       ;1   ;Action    ;
+                      Name=ActionNext;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NextEnabled;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                                 ListOfAccounts@1001 : ARRAY [11] OF Code[20];
+                               BEGIN
+                                 CASE Step OF
+                                   Step::Intro:
+                                     BEGIN
+                                       ShowSetupStep;
+                                     END;
+                                   Step::Setup:
+                                     BEGIN
+                                       ShowDoneStep;
+                                     END;
+                                 END;
+                                 NextStep(FALSE);
+                               END;
+                                }
+      { 1       ;1   ;Action    ;
+                      Name=ActionFinish;
+                      CaptionML=[DEU=Fertig stellen;
+                                 ENU=Finish];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=FinishEnabled;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 AssistedSetup.SetStatus(PAGE::Page50002,AssistedSetup.Status::Completed);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 96  ;1   ;Group     ;
+                Visible=TopBannerVisible AND NOT DoneVisible;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 97  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MediaRepositoryStandard.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 98  ;1   ;Group     ;
+                Visible=TopBannerVisible AND DoneVisible;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 99  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MediaRepositoryDone.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 8   ;1   ;Group     ;
+                Visible=IntroVisible;
+                GroupType=Group }
+
+    { 5   ;2   ;Group     ;
+                CaptionML=[DEU=Willkommen zur unterstützten Einrichtung;
+                           ENU=Welcome to the assisted Setup];
+                GroupType=Group }
+
+    { 11  ;2   ;Group     ;
+                CaptionML=[DEU=Los geht's!;
+                           ENU=Let's go!];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um Ihre Einrichtungen durchzuführen.;
+                                     ENU=Choose Next to setup the data.] }
+
+    { 56  ;1   ;Group     ;
+                Visible=SetupVisible;
+                GroupType=Group }
+
+    { 6   ;2   ;Group     ;
+                CaptionML=[DEU=Ihre notwendigen Daten eintragen;
+                           ENU=Enter your necessary data];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wie lauten die notwendigen Werte der Felder?;
+                                     ENU=What is the value of the fields?] }
+
+    { 7   ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pmt. File Path";
+                OnAssistEdit=VAR
+                               OPPTriggerMgt@5157802 : Codeunit 5158001;
+                             BEGIN
+                               "Pmt. File Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("Pmt. File Path"),"Pmt. File Path",TRUE);
+                             END;
+                              }
+
+    { 5157802;3;Field     ;
+                SourceExpr="Clearing Sender" }
+
+    { 5157803;3;Field     ;
+                SourceExpr="Default Country/Region Code" }
+
+    { 9   ;1   ;Group     ;
+                Visible=DoneVisible;
+                GroupType=Group }
+
+    { 16  ;2   ;Group     ;
+                CaptionML=[DEU=Das war's schon!;
+                           ENU=That's it!];
+                Visible=NOT ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU="Ihre Daten wurden eingerichtet. ";
+                                     ENU=Your data has been setuped.] }
+
+    { 25  ;2   ;Group     ;
+                CaptionML=[DEU=Einrichtung abgeschlossen mit Fehlern;
+                           ENU=Setup completed with errors];
+                Visible=ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Bei der Einrichtung sind Fehler aufgetreten. Weitere Details finden Sie in den Aktionen unten unter 'Fehler anzeigen'.;
+                                     ENU=There were errors during the setup. For more details, choose Show Errors in the actions below.] }
+
+  }
+  CODE
+  {
+    VAR
+      MediaRepositoryStandard@1040 : Record 9400;
+      MediaRepositoryDone@1041 : Record 9400;
+      Step@1012 : 'Intro,Setup,Done';
+      BackEnabled@1003 : Boolean;
+      NextEnabled@1004 : Boolean;
+      FinishEnabled@1005 : Boolean;
+      TopBannerVisible@1042 : Boolean;
+      IntroVisible@1006 : Boolean;
+      DoneVisible@1011 : Boolean;
+      DataImportNotCompletedQst@1001 : TextConst 'DEU=Die Einrichtung wurde nicht abgeschlossen.\\Möchten Sie den Vorgang wirklich beenden?;ENU=Data Setup has not been completed.\\Are you sure that you want to exit?';
+      ShowErrorsVisible@1015 : Boolean;
+      Instructions@1009 : Text;
+      SetupVisible@5157802 : Boolean;
+      PmtSetupTxt@5157803 : TextConst 'DEU=Zahlungsverkehr Einrichtung;ENU=Pmt. Setup';
+      HandleErrorQst@5157804 : TextConst 'DEU=Das Feld %1 ist nicht gefüllt. Ist das in Ordnung?;ENU=The Field %1 is empty. Is this okay?';
+      AssistedSetup@5157805 : Record 1803;
+
+    LOCAL PROCEDURE NextStep@3(Backwards@1000 : Boolean);
+    BEGIN
+      ResetWizardControls;
+      IF Backwards THEN
+        Step := Step - 1
+      ELSE
+        Step := Step + 1;
+      CASE Step OF
+        Step::Intro:
+          ShowIntroStep;
+        Step::Setup:
+          ShowSetupStep;
+        Step::Done:
+          ShowDoneStep;
+      END;
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowIntroStep@1();
+    BEGIN
+      IntroVisible := TRUE;
+      BackEnabled := FALSE;
+      SetupVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSetupStep@5157818();
+    BEGIN
+      DoneVisible := FALSE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      BackEnabled := TRUE;
+      SetupVisible := TRUE;
+      IntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowDoneStep@6();
+    BEGIN
+      DoneVisible := TRUE;
+      NextEnabled := FALSE;
+      FinishEnabled := TRUE;
+      BackEnabled := FALSE;
+      SetupVisible := FALSE;
+
+      OnHasErrors(ShowErrorsVisible);
+      IF ShowErrorsVisible THEN
+        BackEnabled := TRUE;
+    END;
+
+    LOCAL PROCEDURE ResetWizardControls@10();
+    BEGIN
+      BackEnabled := TRUE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      ShowErrorsVisible := FALSE;
+      IntroVisible := FALSE;
+      DoneVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE LoadTopBanners@40();
+    BEGIN
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      THEN
+        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+    END;
+
+    LOCAL PROCEDURE OnHasErrors@5157802(VAR ShowErrorsVisible@5157802 : Boolean);
+    BEGIN
+      ShowErrorsVisible := FALSE;
+      IF ("Pmt. File Path" = '') OR ("Clearing Sender" = '') OR ("Default Country/Region Code" = '') THEN
+        ShowErrorsVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE OnShowErrors@5157809(VAR Handled@5157802 : Boolean);
+    BEGIN
+      Handled := TRUE;
+      IF "Pmt. File Path" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Pmt. File Path")) THEN
+          Handled := FALSE;
+      IF "Clearing Sender" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Clearing Sender")) THEN
+          Handled := FALSE;
+      IF "Default Country/Region Code" = '' THEN
+        IF NOT CONFIRM(HandleErrorQst,FALSE,FIELDCAPTION("Default Country/Region Code")) THEN
+          Handled := FALSE;
+    END;
+
+    LOCAL PROCEDURE AddSetupAssistant@7();
+    BEGIN
+      IF NOT AssistedSetup.GET(PAGE::Page50002) THEN BEGIN
+        CLEAR(AssistedSetup);
+        AssistedSetup."Page ID" := PAGE::Page50002;
+        AssistedSetup.Visible := TRUE;
+        AssistedSetup.INSERT(TRUE);
+      END;
+      AssistedSetup."Assisted Setup Page ID" := PAGE::Page50002;
+      AssistedSetup.Name := PmtSetupTxt;
+      AssistedSetup.Order := 1;
+      AssistedSetup."Item Type" := AssistedSetup."Item Type"::"Setup and Help";
+      AssistedSetup.Featured := FALSE;
+      AssistedSetup.Parent := 0;
+      AssistedSetup."Help Url" := 'www.OPplus.de';
+      AssistedSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

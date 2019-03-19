@@ -1,0 +1,385 @@
+﻿OBJECT Table 5079305 Product Planning
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               FashSetup_GT.GET;
+               IF Code = '' THEN BEGIN
+                 FashSetup_GT.TESTFIELD(Productplanning);
+                 NoSeriesMgt_GC.InitSeries(FashSetup_GT.Productplanning,xRec."No. Series",0D,Code,"No. Series");
+               END;
+
+               "Creating Date" := WORKDATE;
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Produktplanung;
+               ENU=Product Planning];
+    LookupPageID=Page5079306;
+    DrillDownPageID=Page5079306;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;OnValidate=BEGIN
+                                                                IF Code <> xRec.Code THEN BEGIN
+                                                                  FashSetup_GT.GET;
+                                                                  NoSeriesMgt_GC.TestManual(FashSetup_GT.Productplanning);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code] }
+    { 3   ;   ;Plan Type           ;Option        ;InitValue=Item;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD(Code);
+                                                              END;
+
+                                                   CaptionML=[DEU=Planungstyp;
+                                                              ENU=Plan Type];
+                                                   OptionCaptionML=[DEU=Farbe,Artikel,Kreditor,Produktgruppe,Artikelkategorie,Abteilung;
+                                                                    ENU=Colour,Item,Vendor,Product Group,Item Category,Division];
+                                                   OptionString=Colour,Item,Vendor,Product Group,Item Category,Division }
+    { 21  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 22  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 23  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 24  ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Divison Code] }
+    { 25  ;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code];
+                                                   Description=beterna USC 01.03.18 Code10 => Code20 }
+    { 26  ;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   CaptionML=[DEU=Produktgruppencode;
+                                                              ENU=Product Group Code] }
+    { 50  ;   ;Delivery Type       ;Option        ;CaptionML=[DEU=Liefertyp;
+                                                              ENU=Delivery Type];
+                                                   OptionCaptionML=[DEU=Datum,Periodisch;
+                                                                    ENU=Date,Periodicly];
+                                                   OptionString=Date,Periodicly }
+    { 51  ;   ;1. Delivery Date    ;Date          ;CaptionML=[DEU=1. Lieferdatum;
+                                                              ENU=1. Delivery Date] }
+    { 52  ;   ;Delivery Rhythm     ;DateFormula   ;CaptionML=[DEU=Lieferrythmus;
+                                                              ENU=Delivery Rhythm] }
+    { 54  ;   ;Creating Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creating Date];
+                                                   Editable=No }
+    { 55  ;   ;End Date            ;Date          ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=End Date] }
+    { 60  ;   ;Not activ           ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF NOT "Not activ" THEN
+                                                                  TESTFIELD("End Date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Deaktiviert;
+                                                              ENU=Not activ] }
+    { 61  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Season,Item No.,Colour,Vendor No.,Division,Item Category Code,Product Group Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename not allowed.';
+      NoSeriesMgt_GC@1117300001 : Codeunit 396;
+      FashSetup_GT@1117300002 : Record 5079200;
+      CompanyName_G@1119402000 : Text[30];
+
+    PROCEDURE FindPlan@1117300000(ItemNo_P@1117300000 : Code[20];ColourCode_P@1117300003 : Code[35];VendorNo_P@1117300004 : Code[20];ProdGroupCode_P@1117300005 : Code[10];DivisCode_P@1117300006 : Code[10];ItemCatCode_P@1117300007 : Code[10];SeasCode_P@1117300009 : Code[10];FirstDeliveryDate_P@1117300015 : Date;VAR PlanningCode_P@1117300016 : Code[10]) FullAvailabDate : Date;
+    VAR
+      Item_LT@1117300001 : Record 27;
+      Plan_LT@1117300002 : Record 5079305;
+      Season_LT@1117300010 : Record 5079230;
+      Vend_LT@1117300011 : Record 23;
+      ItemCat_LT@1117300012 : Record 5722;
+      ProdGroup_LT@1117300013 : Record 5723;
+      Divis_LT@1117300014 : Record 5079224;
+      Found_L@1117300008 : Boolean;
+    BEGIN
+      // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
+      Found_L := FALSE;
+      Season_LT.GET(SeasCode_P);
+      Plan_LT.RESET;
+
+      IF CompanyName_G <> '' THEN
+        Plan_LT.CHANGECOMPANY(CompanyName_G);
+
+      Plan_LT.SETRANGE(Season,SeasCode_P);
+      Plan_LT.SETRANGE("Not activ",FALSE);
+      Plan_LT.SETFILTER("End Date",'>%1',WORKDATE);
+
+      // Farbe
+      IF (ColourCode_P <>'') AND (ItemNo_P <> '') THEN BEGIN
+        Item_LT.GET(ItemNo_P);
+        Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::Colour);
+        Plan_LT.SETRANGE("Item No.",ItemNo_P);
+        Plan_LT.SETRANGE(Colour,ColourCode_P);
+        IF NOT Plan_LT.ISEMPTY THEN BEGIN
+          Found_L := TRUE;
+          Plan_LT.FIND('-');
+        END ELSE BEGIN
+          Plan_LT.SETRANGE(Colour);
+        END;
+      END;
+
+      // Artikel
+      IF NOT Found_L THEN BEGIN
+        IF ItemNo_P<>'' THEN BEGIN
+          Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::Item);
+          IF NOT Plan_LT.ISEMPTY THEN BEGIN
+            Found_L := TRUE;
+            Plan_LT.FIND('-');
+          END ELSE BEGIN
+            Plan_LT.SETRANGE(Plan_LT."Item No.");
+          END;
+        END;
+      END;
+
+      // Lieferant
+      IF NOT Found_L THEN BEGIN
+        IF VendorNo_P <>'' THEN BEGIN
+          Vend_LT.GET(VendorNo_P);
+          Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::Vendor);
+          Plan_LT.SETRANGE("Vendor No.",VendorNo_P);
+          IF NOT Plan_LT.ISEMPTY THEN BEGIN
+            Found_L := TRUE;
+            Plan_LT.FIND('-');
+          END ELSE BEGIN
+            Plan_LT.SETRANGE(Plan_LT."Vendor No.");
+          END;
+        END;
+      END;
+
+      // Produktgruppe
+      IF NOT Found_L THEN BEGIN
+        IF (ProdGroupCode_P <>'') AND (ItemCatCode_P <> '') THEN BEGIN
+          ItemCat_LT.GET(ItemCatCode_P);
+          ProdGroup_LT.GET(ItemCatCode_P,ProdGroupCode_P);
+          Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::"Product Group");
+          Plan_LT.SETRANGE("Product Group Code",ProdGroupCode_P);
+          Plan_LT.SETRANGE("Item Category Code",ItemCatCode_P);
+          IF NOT Plan_LT.ISEMPTY THEN BEGIN
+            Found_L := TRUE;
+            Plan_LT.FIND('-');
+          END ELSE BEGIN
+            Plan_LT.SETRANGE("Product Group Code");
+            Plan_LT.SETRANGE("Item Category Code");
+          END;
+        END;
+      END;
+
+      // Warengruppe
+      IF NOT Found_L THEN BEGIN
+        IF ItemCatCode_P <> '' THEN BEGIN
+          ItemCat_LT.GET(ItemCatCode_P);
+          Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::"Item Category");
+          Plan_LT.SETRANGE("Item Category Code",ItemCatCode_P);
+          IF NOT Plan_LT.ISEMPTY THEN BEGIN
+            Found_L := TRUE;
+            Plan_LT.FIND('-');
+          END ELSE BEGIN
+            Plan_LT.SETRANGE("Item Category Code");
+          END;
+        END;
+      END;
+
+      // Abteilung
+      IF NOT Found_L THEN BEGIN
+        IF DivisCode_P <> '' THEN BEGIN
+          Divis_LT.GET(DivisCode_P);
+          Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::Division);
+          Plan_LT.SETRANGE(Division,DivisCode_P);
+          IF NOT Plan_LT.ISEMPTY THEN BEGIN
+            Found_L := TRUE;
+            Plan_LT.FIND('-');
+          END ELSE BEGIN
+            Plan_LT.SETRANGE(Division,DivisCode_P);
+          END;
+        END;
+      END;
+
+      IF NOT Found_L THEN BEGIN
+        FullAvailabDate :=0D;
+        PlanningCode_P :='';
+      END ELSE BEGIN
+        PlanningCode_P := Plan_LT.Code;
+        IF Plan_LT."Delivery Type" = Plan_LT."Delivery Type"::Date THEN
+          FullAvailabDate := Plan_LT."1. Delivery Date"
+        ELSE
+          FullAvailabDate := CALCDATE(Plan_LT."Delivery Rhythm",FirstDeliveryDate_P);
+      END;
+    END;
+
+    PROCEDURE AssistEdit@1(OldPlanning_PT@1000 : Record 5079305) : Boolean;
+    VAR
+      ProdPlanning_LT@1117300000 : Record 5079305;
+    BEGIN
+      WITH ProdPlanning_LT DO BEGIN
+        ProdPlanning_LT := Rec;
+        FashSetup_GT.GET;
+        FashSetup_GT.TESTFIELD(Productplanning);
+        IF NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Productplanning,OldPlanning_PT."No. Series","No. Series") THEN BEGIN
+          NoSeriesMgt_GC.SetSeries(Code);
+          Rec := ProdPlanning_LT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE SetCompanyName@1119402000(CompanyName_P@1119402000 : Text[30]);
+    BEGIN
+      CompanyName_G := CompanyName_P;
+    END;
+
+    PROCEDURE PlanExistsForItem@1119402001(Item_PT@1117300000 : Record 27;VAR ProdPlanning_PT@1119402000 : Record 5079305) Found : Boolean;
+    VAR
+      FashionSetup_LT@1119402001 : Record 5079200;
+      ColourAssi_LT@1119402002 : Record 5079216;
+      Colours_L@1119402003 : Text[250];
+    BEGIN
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Current Purchase Season");
+
+      ColourAssi_LT.RESET;
+      ColourAssi_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF ColourAssi_LT.FIND('-') THEN REPEAT
+        Colours_L := Colours_L + ColourAssi_LT."Colour Code" + '|';
+      UNTIL ColourAssi_LT.NEXT = 0;
+      Colours_L := DELCHR(Colours_L,'>','|');
+
+      Found := FALSE;
+      ProdPlanning_PT.RESET;
+      ProdPlanning_PT.SETRANGE(Season,FashionSetup_LT."Current Purchase Season");
+      ProdPlanning_PT.SETRANGE("Not activ",FALSE);
+      ProdPlanning_PT.SETFILTER("End Date",'>%1',WORKDATE);
+
+      // Colour
+      IF Colours_L <>'' THEN BEGIN
+        ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::Colour);
+        ProdPlanning_PT.SETRANGE("Item No.",Item_PT."No.");
+        ProdPlanning_PT.SETFILTER(Colour,Colours_L);
+        IF ProdPlanning_PT.FIND('-') THEN BEGIN
+          Found := TRUE;
+          REPEAT
+            ProdPlanning_PT.MARK(TRUE);
+          UNTIL ProdPlanning_PT.NEXT = 0;
+        END;
+        ProdPlanning_PT.SETRANGE(Colour);
+
+        // Item
+        ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::Item);
+        IF ProdPlanning_PT.FIND('-') THEN BEGIN
+          Found := TRUE;
+          REPEAT
+            ProdPlanning_PT.MARK(TRUE);
+          UNTIL ProdPlanning_PT.NEXT = 0;
+        END;
+      END;
+      ProdPlanning_PT.SETRANGE("Item No.");
+
+      // Vendor
+      IF NOT Found THEN BEGIN
+        IF Item_PT."Vendor No." <>'' THEN BEGIN
+          ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::Vendor);
+          ProdPlanning_PT.SETRANGE("Vendor No.",Item_PT."Vendor No.");
+          IF ProdPlanning_PT.FIND('-') THEN BEGIN
+            Found := TRUE;
+            REPEAT
+              ProdPlanning_PT.MARK(TRUE);
+            UNTIL ProdPlanning_PT.NEXT = 0;
+          END;
+        END;
+      END;
+      ProdPlanning_PT.SETRANGE("Vendor No.");
+
+      // Product Group
+      IF NOT Found THEN BEGIN
+        IF (Item_PT."Product Group Code" <> '') AND (Item_PT."Item Category Code" <> '') THEN BEGIN
+          ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::"Product Group");
+          ProdPlanning_PT.SETRANGE("Product Group Code",Item_PT."Product Group Code");
+          ProdPlanning_PT.SETRANGE("Item Category Code",Item_PT."Item Category Code");
+          IF ProdPlanning_PT.FIND('-') THEN BEGIN
+            Found := TRUE;
+            REPEAT
+              ProdPlanning_PT.MARK(TRUE);
+            UNTIL ProdPlanning_PT.NEXT = 0;
+          END;
+          ProdPlanning_PT.SETRANGE("Product Group Code");
+          ProdPlanning_PT.SETRANGE("Item Category Code");
+        END;
+
+        // Item Category
+        IF Item_PT."Item Category Code" <> '' THEN BEGIN
+          ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::"Item Category");
+          ProdPlanning_PT.SETRANGE("Item Category Code",Item_PT."Item Category Code");
+          IF ProdPlanning_PT.FIND('-') THEN BEGIN
+            Found := TRUE;
+            REPEAT
+              ProdPlanning_PT.MARK(TRUE);
+            UNTIL ProdPlanning_PT.NEXT = 0;
+          END;
+          ProdPlanning_PT.SETRANGE("Item Category Code");
+        END;
+
+        // Division
+        IF Item_PT.Division <> '' THEN BEGIN
+          ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::Division);
+          ProdPlanning_PT.SETRANGE(Division,Item_PT.Division);
+          IF ProdPlanning_PT.FIND('-') THEN BEGIN
+            Found := TRUE;
+            REPEAT
+              ProdPlanning_PT.MARK(TRUE);
+            UNTIL ProdPlanning_PT.NEXT = 0;
+          END;
+          ProdPlanning_PT.SETRANGE(Division);
+        END;
+      END;
+
+      IF Found THEN BEGIN
+        ProdPlanning_PT.SETRANGE("Plan Type");
+        ProdPlanning_PT.SETRANGE("Product Group Code");
+        ProdPlanning_PT.SETRANGE("Item Category Code");
+        ProdPlanning_PT.SETRANGE(Division);
+        ProdPlanning_PT.MARKEDONLY(TRUE);
+        ProdPlanning_PT.FINDFIRST;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell
+      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00.02;
   }
   PROPERTIES
   {
@@ -23,6 +23,9 @@
                  FileManagement@1005 : Codeunit 419;
                  OfficeMgt@1001 : Codeunit 1630;
                  OrigMailBodyText@1000 : Text;
+                 "+++OPplus+++"@5157802 : Integer;
+                 OPplusLicenseInformation@5157803 : Codeunit 5158000;
+                 DocumentMailing@5157804 : Codeunit 260;
                BEGIN
                  OriginalFromEmail := OrigEmailItem."From Address";
 
@@ -61,6 +64,16 @@
                  END;
 
                  OrigMailBodyText := EmailItem.GetBodyText;
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 // CHG_001794 -
+                 IF ((OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatIsAdviceReport) OR (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatIsAdviceReport + 1)) AND (OrigEmailItem."Report Usage" <> 0) THEN
+                   DocumentMailing.CalculateAdviceBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
+                 IF ((OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatAreBalAckReports(0)) OR (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatAreBalAckReports(1))) AND (OrigEmailItem."Report Usage" <> 0)  THEN
+                   DocumentMailing.CalculateBalAckBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
+                 IF (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatIsMandateReport) AND (OrigEmailItem."Report Usage" <> 0)  THEN
+                   DocumentMailing.CalculateMandateBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
+                 // CHG_001794 +
+                 // gbedv OPP ------------------------------------------------- END
                  IF OrigMailBodyText <> '' THEN
                    BodyText := OrigMailBodyText
                  ELSE
@@ -325,6 +338,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001794  02.01.2017  gbedv.ast   check if what is report <> 0
+    }
     END.
   }
 }

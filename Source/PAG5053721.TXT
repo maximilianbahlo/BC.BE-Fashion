@@ -1,0 +1,68 @@
+﻿OBJECT Page 5053721 POS Transfer SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassentransfertabellenfelder;
+               ENU=POS Transfer SubPage;
+               ESP=campos de la tabla de transferencia de dinero en efectivo;
+               FRA=champs de table de transfert de trésorerie;
+               ITA=campi della tabella di trasferimento contanti;
+               DES=Kassentransfertabellenfelder;
+               DEA=Kassentransfertabellenfelder];
+    SourceTable=Table5053722;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=No;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       FilterEditable_G := "Source Field Data Type" = 'Boolean'; //RK 04.11.2013
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Source Field No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Source Field Name" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Destination Field No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Destination Field Name" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Source Field Filter";
+                Enabled=FilterEditable_G;
+                Editable=FilterEditable_G }
+
+  }
+  CODE
+  {
+    VAR
+      POSConnectorManagement_GT@1117300000 : Codeunit 5053720;
+      FilterEditable_G@1117300001 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

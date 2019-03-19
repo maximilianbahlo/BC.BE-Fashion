@@ -1,0 +1,135 @@
+﻿OBJECT Page 5138722 Calculation Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kalkulationsvorlage;
+               ENU=Calculation Template];
+    SourceTable=Table5138668;
+    PageType=ListPlus;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140001;2;Field     ;
+                SourceExpr=Code }
+
+    { 1140003;2;Field     ;
+                SourceExpr=Description }
+
+    { 1140019;2;Field     ;
+                SourceExpr="Compare Type" }
+
+    { 1140021;2;Field     ;
+                SourceExpr="Compare Code 1";
+                OnValidate=BEGIN
+                             CompareCode1OnAfterValidate;
+                           END;
+                            }
+
+    { 1140005;2;Field     ;
+                SourceExpr="Description Calculation 1" }
+
+    { 1140023;2;Field     ;
+                SourceExpr="Compare Code 2";
+                OnValidate=BEGIN
+                             CompareCode2OnAfterValidate;
+                           END;
+                            }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Description Calculation 2" }
+
+    { 1140025;2;Field     ;
+                SourceExpr="Compare Code 3";
+                OnValidate=BEGIN
+                             CompareCode3OnAfterValidate;
+                           END;
+                            }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Description Calculation 3" }
+
+    { 1140027;2;Field     ;
+                SourceExpr="Compare Code 4";
+                OnValidate=BEGIN
+                             CompareCode4OnAfterValidate;
+                           END;
+                            }
+
+    { 1140011;2;Field     ;
+                SourceExpr="Description Calculation 4" }
+
+    { 1140029;2;Field     ;
+                SourceExpr="Compare Code 5";
+                OnValidate=BEGIN
+                             CompareCode5OnAfterValidate;
+                           END;
+                            }
+
+    { 1140013;2;Field     ;
+                SourceExpr="Description Calculation 5" }
+
+    { 1140016;1;Part      ;
+                SubPageView=SORTING(Code,Line No.);
+                SubPageLink=Code=FIELD(Code);
+                PagePartID=Page5138677 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CompareCode1OnAfterValidate@19045254();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CompareCode2OnAfterValidate@19070669();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CompareCode3OnAfterValidate@19044248();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CompareCode4OnAfterValidate@19062563();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CompareCode5OnAfterValidate@19049233();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

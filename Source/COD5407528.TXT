@@ -1,0 +1,172 @@
+﻿OBJECT Codeunit 5407528 Delete Old Datas
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            ClearJobQuery;
+            ClearWebshopEventJournal;
+            ClearWebshopChangeQueue;
+            ClearPrintjobs;
+            ClearPickingProposals;
+            ClearSessionEvents;
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ClearWebshopEventJournal@66000();
+    VAR
+      FashionSetup_LT@66000 : Record 5079200;
+      WebshopEventJournal_LT@66001 : Record 5407551;
+      DeleteDate_L@66002 : Date;
+    BEGIN
+      FashionSetup_LT.GET;
+      IF FORMAT(FashionSetup_LT."Delete Formular WebshopJournal") = '' THEN
+        EXIT;
+
+      DeleteDate_L:= CALCDATE(FashionSetup_LT."Delete Formular WebshopJournal",TODAY);
+      IF DeleteDate_L >= TODAY THEN
+        EXIT;
+
+      WebshopEventJournal_LT.RESET;
+      WebshopEventJournal_LT.SETCURRENTKEY("Event Date");
+      WebshopEventJournal_LT.SETRANGE("Event Date",0D,DeleteDate_L);
+      IF NOT WebshopEventJournal_LT.ISEMPTY THEN BEGIN
+        WebshopEventJournal_LT.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE ClearWebshopChangeQueue@66003();
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+      WebshopChangeQueue_LT@66001 : Record 5407556;
+      DeleteDate_L@66002 : Date;
+    BEGIN
+      FashionSetup_LT.GET;
+      IF FORMAT(FashionSetup_LT."Delete Formular WebshopChange") = '' THEN
+        EXIT;
+
+      DeleteDate_L:= CALCDATE(FashionSetup_LT."Delete Formular WebshopChange",TODAY);
+      IF DeleteDate_L >= TODAY THEN
+        EXIT;
+
+      WebshopChangeQueue_LT.RESET;
+      WebshopChangeQueue_LT.SETCURRENTKEY("Last Date Sent");
+      WebshopChangeQueue_LT.SETRANGE("Last Date Sent",0D,DeleteDate_L);
+      IF WebshopChangeQueue_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+        REPEAT
+          IF (WebshopChangeQueue_LT."Sent Count" > 0) OR (WebshopChangeQueue_LT.Skip) THEN
+            WebshopChangeQueue_LT.DELETE(TRUE);
+        UNTIL WebshopChangeQueue_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ClearPrintjobs@66001();
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+      Printjob_LT@66002 : Record 5079320;
+      DeleteDate_L@66001 : Date;
+    BEGIN
+      FashionSetup_LT.GET;
+      IF FORMAT(FashionSetup_LT."Delete Printjobs") = '' THEN
+        EXIT;
+
+      DeleteDate_L:= CALCDATE(FashionSetup_LT."Delete Printjobs",TODAY);
+      IF DeleteDate_L >= TODAY THEN
+        EXIT;
+
+      Printjob_LT.RESET;
+      Printjob_LT.SETRANGE("Fashion Date",0D,DeleteDate_L);
+      IF NOT Printjob_LT.ISEMPTY THEN
+        Printjob_LT.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE ClearJobQuery@66002();
+    VAR
+      JobQueueEntry_LT@5079200 : Record 472;
+      JobQueueLogEntry_LT@66000 : Record 474;
+      DeleteDateTime_L@66001 : DateTime;
+      DeleteDate_L@66004 : Date;
+      EmptyDateFormula_L@5079201 : DateFormula;
+      ZeroDateTime_L@5079202 : DateTime;
+    BEGIN
+      CLEAR(EmptyDateFormula_L);
+      JobQueueEntry_LT.RESET;
+      JobQueueEntry_LT.SETFILTER("Delete Date Formular Job Q. L.",'<>%1',EmptyDateFormula_L);
+      IF JobQueueEntry_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          DeleteDate_L := CALCDATE(JobQueueEntry_LT."Delete Date Formular Job Q. L.",TODAY);
+
+          ZeroDateTime_L := CREATEDATETIME(0D,0T);
+          DeleteDateTime_L := CREATEDATETIME(DeleteDate_L,0T);
+          IF DeleteDate_L >= TODAY THEN
+            EXIT;
+
+          JobQueueLogEntry_LT.RESET;
+          JobQueueLogEntry_LT.SETRANGE(ID,JobQueueEntry_LT.ID);
+          JobQueueLogEntry_LT.SETRANGE(Status,JobQueueLogEntry_LT.Status::Success);
+          JobQueueLogEntry_LT.SETRANGE("Start Date/Time",ZeroDateTime_L,DeleteDateTime_L);
+          IF NOT JobQueueLogEntry_LT.ISEMPTY THEN
+            JobQueueLogEntry_LT.DELETEALL(TRUE);
+
+        UNTIL JobQueueEntry_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ClearPickingProposals@66004();
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+      PickingProposalHeader_LT@66002 : Record 5232714;
+      DeleteDate_L@66001 : Date;
+    BEGIN
+      FashionSetup_LT.GET;
+      IF FORMAT(FashionSetup_LT."Delete Picking Proposals") = '' THEN
+        EXIT;
+
+      DeleteDate_L:= CALCDATE(FashionSetup_LT."Delete Picking Proposals",TODAY);
+      IF DeleteDate_L >= TODAY THEN
+        EXIT;
+
+      PickingProposalHeader_LT.RESET;
+      PickingProposalHeader_LT.SETRANGE("Creation Date",0D,DeleteDate_L);
+      IF NOT PickingProposalHeader_LT.ISEMPTY THEN
+        PickingProposalHeader_LT.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE ClearSessionEvents@63001();
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+      SessionEvent_LT@66002 : Record 2000000111;
+      DeleteDate_L@66001 : Date;
+      TIme_L@63000 : Time;
+      DeleteDateTime_L@63001 : DateTime;
+    BEGIN
+      FashionSetup_LT.GET;
+      IF FORMAT(FashionSetup_LT."Delete Session Events") = '' THEN
+        EXIT;
+
+      DeleteDate_L:= CALCDATE(FashionSetup_LT."Delete Session Events",TODAY);
+      IF DeleteDate_L >= TODAY THEN
+        EXIT;
+
+      CLEAR(TIme_L);
+      DeleteDateTime_L:= CREATEDATETIME(DeleteDate_L,TIme_L);
+
+      SessionEvent_LT.RESET;
+      SessionEvent_LT.SETRANGE("Event Datetime",0DT,DeleteDateTime_L);
+      IF NOT SessionEvent_LT.ISEMPTY THEN
+        SessionEvent_LT.DELETEALL(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

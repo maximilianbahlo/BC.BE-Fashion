@@ -1,0 +1,231 @@
+﻿OBJECT Page 5079305 Product Planning
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Produktplanung;
+               ENU=Product Planning];
+    SourceTable=Table5079305;
+    PageType=Card;
+    OnInit=BEGIN
+             "1. Delivery DateEditable" := TRUE;
+             "Delivery RhythmEditable" := TRUE;
+             "Product Group CodeEditable" := TRUE;
+             "Item Category CodeEditable" := TRUE;
+             DivisionEditable := TRUE;
+             "Vendor No.Editable" := TRUE;
+             ColourEditable := TRUE;
+             "Item No.Editable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       SetPlanTypeEditable();
+                       SetDeliverytypeEditable();
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300035;2;Group   }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=Code;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300032;3;Field  ;
+                SourceExpr="Plan Type";
+                OnValidate=BEGIN
+                             PlanTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300001;3;Field  ;
+                SourceExpr=Season;
+                OnValidate=BEGIN
+                             SeasonOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300005;3;Field  ;
+                SourceExpr="Item No.";
+                Editable="Item No.Editable" }
+
+    { 1117300007;3;Field  ;
+                SourceExpr=Colour;
+                Editable=ColourEditable }
+
+    { 1117300009;3;Field  ;
+                SourceExpr="Vendor No.";
+                Editable="Vendor No.Editable" }
+
+    { 1117300011;3;Field  ;
+                SourceExpr=Division;
+                Editable=DivisionEditable }
+
+    { 1117300013;3;Field  ;
+                SourceExpr="Item Category Code";
+                Editable="Item Category CodeEditable" }
+
+    { 1117300015;3;Field  ;
+                SourceExpr="Product Group Code";
+                Editable="Product Group CodeEditable" }
+
+    { 1117300017;3;Field  ;
+                SourceExpr="Delivery Type";
+                OnValidate=BEGIN
+                             DeliveryTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300019;3;Field  ;
+                SourceExpr="1. Delivery Date";
+                Editable="1. Delivery DateEditable" }
+
+    { 1117300021;3;Field  ;
+                SourceExpr="Delivery Rhythm";
+                Editable="Delivery RhythmEditable" }
+
+    { 1117300034;2;Group   }
+
+    { 1117300030;3;Field  ;
+                SourceExpr="Creating Date" }
+
+    { 1117300023;3;Field  ;
+                SourceExpr="End Date" }
+
+    { 1117300025;3;Field  ;
+                SourceExpr="Not activ" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      "Item No.Editable"@19055681 : Boolean INDATASET;
+      ColourEditable@19063425 : Boolean INDATASET;
+      "Vendor No.Editable"@19058667 : Boolean INDATASET;
+      DivisionEditable@19008919 : Boolean INDATASET;
+      "Item Category CodeEditable"@19077107 : Boolean INDATASET;
+      "Product Group CodeEditable"@19020233 : Boolean INDATASET;
+      "Delivery RhythmEditable"@19030218 : Boolean INDATASET;
+      "1. Delivery DateEditable"@19067528 : Boolean INDATASET;
+
+    PROCEDURE SetPlanTypeEditable@1117300000();
+    BEGIN
+      CASE "Plan Type" OF
+        "Plan Type"::Colour:
+          BEGIN
+            "Item No.Editable" := TRUE;
+            ColourEditable := TRUE;
+            "Vendor No.Editable" := FALSE;
+            DivisionEditable := FALSE;
+            "Item Category CodeEditable" := FALSE;
+            "Product Group CodeEditable" := FALSE;
+          END;
+        "Plan Type"::Item:
+          BEGIN
+            "Item No.Editable" := TRUE;
+            ColourEditable := FALSE;
+            "Vendor No.Editable" := FALSE;
+            DivisionEditable := FALSE;
+            "Item Category CodeEditable" := FALSE;
+            "Product Group CodeEditable" := FALSE;
+          END;
+        "Plan Type"::Vendor:
+          BEGIN
+            "Item No.Editable" := FALSE;
+            ColourEditable := FALSE;
+            "Vendor No.Editable" := TRUE;
+            DivisionEditable := FALSE;
+            "Item Category CodeEditable" := TRUE;
+            "Product Group CodeEditable" := FALSE;
+          END;
+        "Plan Type"::Division:
+          BEGIN
+            "Item No.Editable" := FALSE;
+            ColourEditable := FALSE;
+            "Vendor No.Editable" := FALSE;
+            DivisionEditable := TRUE;
+            "Item Category CodeEditable" := FALSE;
+            "Product Group CodeEditable" := FALSE;
+          END;
+        "Plan Type"::"Product Group":
+          BEGIN
+            "Item No.Editable" := FALSE;
+            ColourEditable := FALSE;
+            "Vendor No.Editable" := FALSE;
+            DivisionEditable := FALSE;
+            "Item Category CodeEditable" := TRUE;
+            "Product Group CodeEditable" := TRUE;
+          END;
+        "Plan Type"::"Item Category":
+          BEGIN
+            "Item No.Editable" := FALSE;
+            ColourEditable := FALSE;
+            "Vendor No.Editable" := FALSE;
+            "Item Category CodeEditable" := TRUE;
+            "Product Group CodeEditable" := FALSE;
+            DivisionEditable := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE SetDeliverytypeEditable@1117300002();
+    BEGIN
+      IF "Delivery Type" = "Delivery Type"::Date THEN BEGIN
+        "Delivery RhythmEditable" := FALSE;
+        "1. Delivery DateEditable" := TRUE;
+      END ELSE BEGIN
+        "Delivery RhythmEditable" := TRUE;
+        "1. Delivery DateEditable" := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE SeasonOnAfterValidate@19054546();
+    BEGIN
+      SetPlanTypeEditable();
+    END;
+
+    LOCAL PROCEDURE PlanTypeOnAfterValidate@19036018();
+    BEGIN
+      SetPlanTypeEditable();
+    END;
+
+    LOCAL PROCEDURE DeliveryTypeOnAfterValidate@19006042();
+    BEGIN
+      SetDeliverytypeEditable();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

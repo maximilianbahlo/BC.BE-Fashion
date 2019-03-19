@@ -1,0 +1,114 @@
+﻿OBJECT Codeunit 5079406 Transfer Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###TransferLine###"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE "###TransferShipmentLine###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE CopyFromTransLineToTransShipLine@5079202(VAR TransferShipmentLine_PT@5079200 : Record 5745;TransferLine_PT@5079201 : Record 5741);
+    BEGIN
+      // beterna USC 01.02.2018 aus T5745 ausgelagert
+      WITH TransferShipmentLine_PT DO BEGIN
+        // BEDAV FL DIM 29.09.14...
+        "New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
+        "New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
+        "Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
+        "Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
+        "New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
+        "Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
+        // ...BEDAV FL DIM 29.09.14
+        "Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
+        "Size Run" := TransferLine_PT."Size Run";
+        Size := TransferLine_PT.Size;
+        Colour := TransferLine_PT.Colour;
+        "EAN-Code" := TransferLine_PT."EAN-Code";
+        "VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
+        "VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
+        "Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
+        // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen...
+        "Source Type" := TransferLine_PT."Source Type";
+        "Source Subtype" := TransferLine_PT."Source Subtype";
+        "Source No." := TransferLine_PT."Source No.";
+        "Source Line No." := TransferLine_PT."Source Line No.";
+        "Source Subline No." := TransferLine_PT."Source Subline No.";
+        // ...BEDAV TK 30.06.2015 Ticket 459
+        "Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";   // BEDAV CZ 12.02.16
+      END;
+    END;
+
+    LOCAL PROCEDURE "###TransferReceiptLine###"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE CopyFromTransLineToTransReceiptLine@5079203(VAR TransferReceiptLine_PT@5079200 : Record 5747;TransferLine_PT@5079201 : Record 5741);
+    BEGIN
+      // beterna USC 01.02.2018 aus T5745 ausgelagert
+      WITH TransferReceiptLine_PT DO BEGIN
+        // DIM BEDAV FL 29.09.14...
+        "New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
+        "New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
+        "Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
+        "Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
+        "New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
+        "Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
+        // ...DIM BEDAV FL 29.09.14
+        "Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
+        "Size Run" := TransferLine_PT."Size Run";
+        Size := TransferLine_PT.Size;
+        Colour := TransferLine_PT.Colour;
+        "EAN-Code" := TransferLine_PT."EAN-Code";
+        "VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
+        "VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
+        "Item No. 2" := TransferLine_PT."Item No. 2";  // BEDAV USC 28.01.15
+        "Transfer-from Zone Code" := TransferLine_PT."Transfer-from Zone Code";  // BEDAV USC 28.01.15
+        "Transfer-to Zone Code" := TransferLine_PT."Transfer-to Zone Code";  // BEDAV USC 28.01.15
+        "Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
+        // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
+        "Source Type" := TransferLine_PT."Source Type";
+        "Source Subtype" := TransferLine_PT."Source Subtype";
+        "Source No." := TransferLine_PT."Source No.";
+        "Source Line No." := TransferLine_PT."Source Line No.";
+        "Source Subline No." := TransferLine_PT."Source Subline No.";
+        // ENDE 459
+        "Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";  // BEDAV CZ 12.02.16
+      END;
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Auslagerung aus T5745
+        BEDAV FL 29.09.14 DIM vom Lagerort
+        BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
+        BEDAV TK 30.06.15 Ticket 459 Source Felder durchbuchen
+        BEDAV CZ 12.02.16 Konsignation
+      beterna USC 01.02.2018 - Auslagerung aus T5747
+        BEDAV FL 29.09.14 DIM vom Lagerort
+        BEDAV USC 28.01.15 fehlende Fashion-Felder mit durchbuchen
+        BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
+        BEDAV TK 30.06.15 Ticket 459 Source Felder durchbuchen
+        BEDAV CZ 12.02.16 Konsignation
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,201 @@
+﻿OBJECT Page 5407721 Bin Inventory Entry MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stellplatz Inventur Einstieg;
+               ENU=Bin Inventory Entry];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table7354;
+    DataCaptionExpr=DataCaptionExpr_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 // Vorbelegen der Felder mit der Beschreibung...
+                 InfoText_G := GeneralMDE_GC.InitBinText(1,'');
+                 BinText_G := GeneralMDE_GC.InitBinText(0,'');
+
+                 SuccessText_G := '.';
+
+                 // Vorbelegung der Style Expression um leere / erfasste Felder farbig darzustellen...
+                 InfoTextStyleExpression_G := GeneralMDE_GC.GetStyleExpressionNextInputInfoText;
+                 BinStyleExpression_G := GeneralMDE_GC.SetStyleExpressionForTextField(Bin_G);
+
+
+                 // Temp. Inventur DS erstellen....
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079217 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079209 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventur Stellplatz Start;
+                                 ENU=Start Bin Invnetory];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=InventoryJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BinInventoryMDE_LP@5079200 : Page 5407722;
+                               BEGIN
+                                 CLEAR(BinInventoryMDE_LP);
+                                 BinInventoryMDE_LP.SetValuesForPage(Bin_GT);
+                                 BinInventoryMDE_LP.RUN;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 5079213 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventur Stellplatz Behälter Start;
+                                 ENU=Start Bin - Container Inventory];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=InventorySetup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MESSAGE('Fkt. muss noch realisiert werden!');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ProcessInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079201;2;Field     ;
+                SourceExpr=BinText_G;
+                Editable=false;
+                StyleExpr=BinStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079210;2;Field     ;
+                SourceExpr=STRSUBSTNO(Text002_G,Bin_GT.FIELDCAPTION("Zone Description"),Bin_GT."Zone Description");
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079211;2;Field     ;
+                SourceExpr=STRSUBSTNO(Text002_G,Bin_GT.FIELDCAPTION("No. of Bin Contents"),Bin_GT."No. of Bin Contents");
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079207;2;Field     ;
+                SourceExpr=SuccessText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      "----Werte-------"@5079218 : Integer;
+      Input_G@5079200 : Text;
+      Location_G@5079216 : Code[10];
+      Bin_G@5079202 : Code[20];
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      InfoText_G@5079201 : Text;
+      BinText_G@5079211 : Text;
+      SuccessText_G@5079230 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      InfoTextStyleExpression_G@5079227 : Text;
+      BinStyleExpression_G@5079226 : Text;
+      DataCaptionExpr_G@5079235 : Text;
+      "---------------------"@5079214 : Integer;
+      Bin_GT@5079203 : Record 7354;
+      GeneralMDE_GC@5079233 : Codeunit 5407672;
+      BEWarehouseSetup_GT@5079215 : Record 5232650;
+      Text001_G@5079209 : TextConst 'DEU=Inventur Stellplatz;ENU=Bin Inventur';
+      Text002_G@5079204 : TextConst 'DEU=%1: %2';
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      InventoryMDE_LC@5079200 : Codeunit 5407680;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      // Verarbeitung der gescannten Werte....
+      CLEAR(InventoryMDE_LC);
+      IF NOT InventoryMDE_LC.GetBin_Process(Bin_GT,Input_G,Location_G,Bin_G,InfoText_G,SuccessText_G) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+        CLEAR(Input_G);
+      END ELSE BEGIN
+        // Anzeige der gescannten Werte....
+        BinText_G := GeneralMDE_GC.InitBinText(2,Bin_G);
+
+        // Farbige Anzeige der gescannten Werte...
+        InfoTextStyleExpression_G := GeneralMDE_GC.GetStyleExpressionNextInputInfoText;
+        BinStyleExpression_G := GeneralMDE_GC.SetStyleExpressionForTextField(Bin_G);
+      END;
+
+      CurrPage.BeMobileControl.Activate;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(25);
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+
+      ProcessInput();
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

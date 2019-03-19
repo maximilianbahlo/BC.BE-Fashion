@@ -1,0 +1,381 @@
+﻿OBJECT Table 5053440 ItemTrackingCode_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code,Description;
+    CaptionML=[DEU=Artikelverfolgung_Repl;
+               ENU=Item Tracking Code_Repl;
+               ESP=Código seguimiento elemento_Repl;
+               FRA=Code traçabilité_Repl;
+               ITA=Codice localizzazione articolo_Repl;
+               DES=Artikelverfolgung_Repl;
+               DEA=Artikelverfolgung_Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code;
+                                                              ESP=Code;
+                                                              FRA=Code;
+                                                              ITA=Code;
+                                                              DES=Code;
+                                                              DEA=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 3   ;   ;Warranty Date Formula;DateFormula  ;CaptionML=[DEU=Garantiedatumsformel;
+                                                              ENU=Warranty Date Formula;
+                                                              ESP=Fórmula fecha garantía;
+                                                              FRA=Formule date garantie;
+                                                              ITA=Formula data garanzia;
+                                                              DES=Garantiedatumsformel;
+                                                              DEA=Garantiedatumsformel] }
+    { 5   ;   ;Man. Warranty Date Entry Reqd.;Boolean;
+                                                   CaptionML=[DEU=Gar.-Datum - Manuelle Eingabe;
+                                                              ENU=Man. Warranty Date Entry Reqd.;
+                                                              ESP=Entrada fecha garantía man. necesaria;
+                                                              FRA=Date garantie requise;
+                                                              ITA=Richiesta voce manuale data garanzia;
+                                                              DES=Gar.-Datum - Manuelle Eingabe;
+                                                              DEA=Gar.-Datum - Manuelle Eingabe] }
+    { 6   ;   ;Man. Expir. Date Entry Reqd.;Boolean;
+                                                   CaptionML=[DEU=Ablaufdatum - Manuelle Eingabe;
+                                                              ENU=Man. Expir. Date Entry Reqd.;
+                                                              ESP=Entrada fecha final man necesaria;
+                                                              FRA=Date expiration requise;
+                                                              ITA=Richiesta voce manuale data scadenza;
+                                                              DES=Ablaufdatum - Manuelle Eingabe;
+                                                              DEA=Ablaufdatum - Manuelle Eingabe] }
+    { 8   ;   ;Strict Expiration Posting;Boolean  ;CaptionML=[DEU=Fixes Ablaufdatum;
+                                                              ENU=Strict Expiration Posting;
+                                                              ESP=Publicación vencimiento estric.;
+                                                              FRA=Date expiration stricte;
+                                                              ITA=Registrazione data di scadenza rigida;
+                                                              DES=Fixes Ablaufdatum;
+                                                              DEA=Fixes Ablaufdatum] }
+    { 11  ;   ;SN Specific Tracking;Boolean       ;CaptionML=[DEU=Seriennr.-spezifische Verf.;
+                                                              ENU=SN Specific Tracking;
+                                                              ESP=Seguimiento específico SN;
+                                                              FRA=NS - Traçabilité spéc.;
+                                                              ITA=Num. serie localizzazione specifica;
+                                                              DES=Seriennr.-spezifische Verf.;
+                                                              DEA=Seriennr.-spezifische Verf.] }
+    { 13  ;   ;SN Info. Inbound Must Exist;Boolean;CaptionML=[DEU=Eingangsseriennr. erford.;
+                                                              ENU=SN Info. Inbound Must Exist;
+                                                              ESP=Info SN Entrada debe existir;
+                                                              FRA=NS - Info. enlogt obligatoire;
+                                                              ITA=Richieste info num. serie in entrata;
+                                                              DES=Eingangsseriennr. erford.;
+                                                              DEA=Eingangsseriennr. erford.] }
+    { 14  ;   ;SN Info. Outbound Must Exist;Boolean;
+                                                   CaptionML=[DEU=Ausgangsseriennr. erford.;
+                                                              ENU=SN Info. Outbound Must Exist;
+                                                              ESP=Info SN Salida debe existir;
+                                                              FRA=NS - Info. désenlogt obligatoire;
+                                                              ITA=Richieste info num. serie in uscita;
+                                                              DES=Ausgangsseriennr. erford.;
+                                                              DEA=Ausgangsseriennr. erford.] }
+    { 15  ;   ;SN Warehouse Tracking;Boolean      ;CaptionML=[DEU=Seriennr.-Verf. Lager;
+                                                              ENU=SN Warehouse Tracking;
+                                                              ESP=Seguimiento almacén SN;
+                                                              FRA=NS - Traçabilité magasin;
+                                                              ITA=Localizzazione num. serie deposito;
+                                                              DES=Seriennr.-Verf. Lager;
+                                                              DEA=Seriennr.-Verf. Lager] }
+    { 21  ;   ;SN Purchase Inbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Eink.-Eingang;
+                                                              ENU=SN Purchase Inbound Tracking;
+                                                              ESP=Seguimiento entrada compra SN;
+                                                              FRA=NS - Traçabilité enlogt. achat;
+                                                              ITA=Localizzazione num. serie acquisto in entrata;
+                                                              DES=Seriennr.-Verf. Eink.-Eingang;
+                                                              DEA=Seriennr.-Verf. Eink.-Eingang] }
+    { 22  ;   ;SN Purchase Outbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Eink.-Ausgang;
+                                                              ENU=SN Purchase Outbound Tracking;
+                                                              ESP=Seguimiento salida compra SN;
+                                                              FRA=NS - Traçabilité désenlogt. achat;
+                                                              ITA=Localizzazione num. serie acquisto in uscita;
+                                                              DES=Seriennr.-Verf. Eink.-Ausgang;
+                                                              DEA=Seriennr.-Verf. Eink.-Ausgang] }
+    { 23  ;   ;SN Sales Inbound Tracking;Boolean  ;CaptionML=[DEU=Seriennr.-Verf. Verk.-Eingang;
+                                                              ENU=SN Sales Inbound Tracking;
+                                                              ESP=Seguimiento entrada ventas SN;
+                                                              FRA=NS - Traçabilité enlogt. ventes;
+                                                              ITA=Localizzazione num. serie vendite in entrata;
+                                                              DES=Seriennr.-Verf. Verk.-Eingang;
+                                                              DEA=Seriennr.-Verf. Verk.-Eingang] }
+    { 24  ;   ;SN Sales Outbound Tracking;Boolean ;CaptionML=[DEU=Seriennr.-Verf. Verk.-Ausgang;
+                                                              ENU=SN Sales Outbound Tracking;
+                                                              ESP=Seguimiento salida ventas SN;
+                                                              FRA=NS - Traçabilité désenlogt. ventes;
+                                                              ITA=Localizzazione num. serie vendite in uscita;
+                                                              DES=Seriennr.-Verf. Verk.-Ausgang;
+                                                              DEA=Seriennr.-Verf. Verk.-Ausgang] }
+    { 25  ;   ;SN Pos. Adjmt. Inb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Zugang-Eing.;
+                                                              ENU=SN Pos. Adjmt. Inb. Tracking;
+                                                              ESP=Seguimiento entrada ajuste Pos SN;
+                                                              FRA=NS - Traçabilité enlogt. ajust. pos.;
+                                                              ITA=Localizzazione num. serie adeguamento positivo in entrata;
+                                                              DES=Seriennr.-Verf. Zugang-Eing.;
+                                                              DEA=Seriennr.-Verf. Zugang-Eing.] }
+    { 26  ;   ;SN Pos. Adjmt. Outb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Zugang-Ausg.;
+                                                              ENU=SN Pos. Adjmt. Outb. Tracking;
+                                                              ESP=Seguimiento salida ajuste Pos SN;
+                                                              FRA=NS - Traçabilité désenlogt. ajust. pos.;
+                                                              ITA=Localizzazione num. serie adeguamento positivo in uscita;
+                                                              DES=Seriennr.-Verf. Zugang-Ausg.;
+                                                              DEA=Seriennr.-Verf. Zugang-Ausg.] }
+    { 27  ;   ;SN Neg. Adjmt. Inb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Abgang-Eing.;
+                                                              ENU=SN Neg. Adjmt. Inb. Tracking;
+                                                              ESP=Seguimiento entrada ajuste Neg. SN;
+                                                              FRA=NS - Traçabilité enlogt. ajust. nég.;
+                                                              ITA=Localizzazione num. serie adeguamento negativo in entrata;
+                                                              DES=Seriennr.-Verf. Abgang-Eing.;
+                                                              DEA=Seriennr.-Verf. Abgang-Eing.] }
+    { 28  ;   ;SN Neg. Adjmt. Outb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Abgang-Ausg.;
+                                                              ENU=SN Neg. Adjmt. Outb. Tracking;
+                                                              ESP=Seguimiento salida ajuste Neg. SN;
+                                                              FRA=NS - Traçabilité désenlogt. ajust. nég.;
+                                                              ITA=Localizzazione num. serie adeguamento negativo in uscita;
+                                                              DES=Seriennr.-Verf. Abgang-Ausg.;
+                                                              DEA=Seriennr.-Verf. Abgang-Ausg.] }
+    { 29  ;   ;SN Transfer Tracking;Boolean       ;CaptionML=[DEU=Seriennr.-Verf. Umlagerung;
+                                                              ENU=SN Transfer Tracking;
+                                                              ESP=Seguimiento transferencia SN;
+                                                              FRA=NS - Traçabilité transfert;
+                                                              ITA=Localizzazione num. serie trasferimento;
+                                                              DES=Seriennr.-Verf. Umlagerung;
+                                                              DEA=Seriennr.-Verf. Umlagerung] }
+    { 30  ;   ;SN Manuf. Inbound Tracking;Boolean ;CaptionML=[DEU=Seriennr.-Verf. Prod.-Eingang;
+                                                              ENU=SN Manuf. Inbound Tracking;
+                                                              ESP=Seguimiento entrada fab. SN;
+                                                              FRA=Traçabilité enlog. prod. NS;
+                                                              ITA=Localizzazione num. serie produzione in entrata;
+                                                              DES=Seriennr.-Verf. Prod.-Eingang;
+                                                              DEA=Seriennr.-Verf. Prod.-Eingang] }
+    { 31  ;   ;SN Manuf. Outbound Tracking;Boolean;CaptionML=[DEU=Seriennr.-Verf. Prod.-Ausgang;
+                                                              ENU=SN Manuf. Outbound Tracking;
+                                                              ESP=Seguimiento salida fab. SN;
+                                                              FRA=Traçabilité désenlog. prod. NS;
+                                                              ITA=Localizzazione num. serie produzione in uscita;
+                                                              DES=Seriennr.-Verf. Prod.-Ausgang;
+                                                              DEA=Seriennr.-Verf. Prod.-Ausgang] }
+    { 32  ;   ;SN Assembly Inbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Montageeingang;
+                                                              ENU=SN Assembly Inbound Tracking;
+                                                              ESP=Seguimiento entrada montaje SN;
+                                                              FRA=Traçabilité enlog. assemb. NS;
+                                                              ITA=Localizzazione num. serie montaggio in entrata;
+                                                              DES=Seriennr.-Verf. Montageeingang;
+                                                              DEA=Seriennr.-Verf. Montageeingang] }
+    { 33  ;   ;SN Assembly Outbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Seriennr.-Verf. Montageausgang;
+                                                              ENU=SN Assembly Outbound Tracking;
+                                                              ESP=Seguimiento salida montaje SN;
+                                                              FRA=Traçabilité désenlog. assemb. NS;
+                                                              ITA=Localizzazione num. serie montaggio in uscita;
+                                                              DES=Seriennr.-Verf. Montageausgang;
+                                                              DEA=Seriennr.-Verf. Montageausgang] }
+    { 41  ;   ;Lot Specific Tracking;Boolean      ;CaptionML=[DEU=Chargennr.-spezifische Verf.;
+                                                              ENU=Lot Specific Tracking;
+                                                              ESP=Seguimiento específico lote;
+                                                              FRA=Nº lot - Traçabilité spéc.;
+                                                              ITA=Localizzazione specifica lotto;
+                                                              DES=Chargennr.-spezifische Verf.;
+                                                              DEA=Chargennr.-spezifische Verf.] }
+    { 43  ;   ;Lot Info. Inbound Must Exist;Boolean;
+                                                   CaptionML=[DEU=Eingangschargennr. erford.;
+                                                              ENU=Lot Info. Inbound Must Exist;
+                                                              ESP=Entrada info lote debe existir;
+                                                              FRA=Nº lot - Info. enlogt obligatoire;
+                                                              ITA=Richieste info lotto;
+                                                              DES=Eingangschargennr. erford.;
+                                                              DEA=Eingangschargennr. erford.] }
+    { 44  ;   ;Lot Info. Outbound Must Exist;Boolean;
+                                                   CaptionML=[DEU=Ausgangschargennr. erford.;
+                                                              ENU=Lot Info. Outbound Must Exist;
+                                                              ESP=Salida info lote debe existir;
+                                                              FRA=Nº lot - Info. désenlogt obligatoire;
+                                                              ITA=Richieste info lotto in uscita;
+                                                              DES=Ausgangschargennr. erford.;
+                                                              DEA=Ausgangschargennr. erford.] }
+    { 45  ;   ;Lot Warehouse Tracking;Boolean     ;CaptionML=[DEU=Chargennr.-Verf. Lager;
+                                                              ENU=Lot Warehouse Tracking;
+                                                              ESP=Seguimiento almacén lote;
+                                                              FRA=Nº lot - Traçabilité magasin;
+                                                              ITA=Localizzazione lotto deposito;
+                                                              DES=Chargennr.-Verf. Lager;
+                                                              DEA=Chargennr.-Verf. Lager] }
+    { 51  ;   ;Lot Purchase Inbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Eink.-Eingang;
+                                                              ENU=Lot Purchase Inbound Tracking;
+                                                              ESP=Seguimiento entrada compra lote;
+                                                              FRA=Nº lot - Traçabilité enlogt achat;
+                                                              ITA=Localizzazione lotto acquisto in entrata;
+                                                              DES=Chargennr.-Verf. Eink.-Eingang;
+                                                              DEA=Chargennr.-Verf. Eink.-Eingang] }
+    { 52  ;   ;Lot Purchase Outbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Eink.-Ausgang;
+                                                              ENU=Lot Purchase Outbound Tracking;
+                                                              ESP=Seguimiento salida compra lote;
+                                                              FRA=Nº lot - Traçabilité désenlogt achat;
+                                                              ITA=Localizzazione lotto acquisto in uscita;
+                                                              DES=Chargennr.-Verf. Eink.-Ausgang;
+                                                              DEA=Chargennr.-Verf. Eink.-Ausgang] }
+    { 53  ;   ;Lot Sales Inbound Tracking;Boolean ;CaptionML=[DEU=Chargennr.-Verf. Verk.-Eingang;
+                                                              ENU=Lot Sales Inbound Tracking;
+                                                              ESP=Seguimiento entrada ventas lote;
+                                                              FRA=Nº lot - Traçabilité enlogt ventes;
+                                                              ITA=Localizzazione lotto vendite in entrata;
+                                                              DES=Chargennr.-Verf. Verk.-Eingang;
+                                                              DEA=Chargennr.-Verf. Verk.-Eingang] }
+    { 54  ;   ;Lot Sales Outbound Tracking;Boolean;CaptionML=[DEU=Chargennr.-Verf. Verk.-Ausgang;
+                                                              ENU=Lot Sales Outbound Tracking;
+                                                              ESP=Seguimiento salida ventas lote;
+                                                              FRA=Nº lot - Traçabilité désenlogt ventes;
+                                                              ITA=Localizzazione lotto vendite in uscita;
+                                                              DES=Chargennr.-Verf. Verk.-Ausgang;
+                                                              DEA=Chargennr.-Verf. Verk.-Ausgang] }
+    { 55  ;   ;Lot Pos. Adjmt. Inb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Zugang-Eing.;
+                                                              ENU=Lot Pos. Adjmt. Inb. Tracking;
+                                                              ESP=Seguimiento entrada ajuste pos. lote;
+                                                              FRA=Nº lot - Traçabilité enlogt ajust. pos.;
+                                                              ITA=Localizzazione lotto adeguamento positivo in entrata;
+                                                              DES=Chargennr.-Verf. Zugang-Eing.;
+                                                              DEA=Chargennr.-Verf. Zugang-Eing.] }
+    { 56  ;   ;Lot Pos. Adjmt. Outb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Zugang-Ausg.;
+                                                              ENU=Lot Pos. Adjmt. Outb. Tracking;
+                                                              ESP=Seguimiento salida ajuste pos. lote;
+                                                              FRA=Nº lot - Traçabilité désenlogt ajust. pos.;
+                                                              ITA=Localizzazione lotto adeguamento positivo in uscita;
+                                                              DES=Chargennr.-Verf. Zugang-Ausg.;
+                                                              DEA=Chargennr.-Verf. Zugang-Ausg.] }
+    { 57  ;   ;Lot Neg. Adjmt. Inb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Abgang-Eing.;
+                                                              ENU=Lot Neg. Adjmt. Inb. Tracking;
+                                                              ESP=Seguimiento entrada ajuste neg. lote;
+                                                              FRA=Nº lot - Traçabilité enlogt ajust. nég.;
+                                                              ITA=Localizzazione lotto adeguamento negativo in entrata;
+                                                              DES=Chargennr.-Verf. Abgang-Eing.;
+                                                              DEA=Chargennr.-Verf. Abgang-Eing.] }
+    { 58  ;   ;Lot Neg. Adjmt. Outb. Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Abgang-Ausg.;
+                                                              ENU=Lot Neg. Adjmt. Outb. Tracking;
+                                                              ESP=Seguimiento salida ajuste neg. lote;
+                                                              FRA=Nº lot - Traçabilité désenlogt ajust. nég.;
+                                                              ITA=Localizzazione lotto adeguamento negativo in uscita;
+                                                              DES=Chargennr.-Verf. Abgang-Ausg.;
+                                                              DEA=Chargennr.-Verf. Abgang-Ausg.] }
+    { 59  ;   ;Lot Transfer Tracking;Boolean      ;CaptionML=[DEU=Chargennr.-Verf. Umlagerung;
+                                                              ENU=Lot Transfer Tracking;
+                                                              ESP=Seguimiento transferencia lote;
+                                                              FRA=Nº lot - Traçabilité transfert;
+                                                              ITA=Localizzazione lotto trasferimento;
+                                                              DES=Chargennr.-Verf. Umlagerung;
+                                                              DEA=Chargennr.-Verf. Umlagerung] }
+    { 60  ;   ;Lot Manuf. Inbound Tracking;Boolean;CaptionML=[DEU=Chargennr.-Verf. Prod.-Eingang;
+                                                              ENU=Lot Manuf. Inbound Tracking;
+                                                              ESP=Seguimiento entrada fab. Lote;
+                                                              FRA=Nº lot - Traçabilité enlog.  prod.;
+                                                              ITA=Localizzazione lotto produzione in entrata;
+                                                              DES=Chargennr.-Verf. Prod.-Eingang;
+                                                              DEA=Chargennr.-Verf. Prod.-Eingang] }
+    { 61  ;   ;Lot Manuf. Outbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Chargennr.-Verf. Prod.-Ausgang;
+                                                              ENU=Lot Manuf. Outbound Tracking;
+                                                              ESP=Seguimiento salida fab. Lote;
+                                                              FRA=Nº lot - Traçabilité désenlog. prod.;
+                                                              ITA=Localizzazione lotto produzione in uscita;
+                                                              DES=Chargennr.-Verf. Prod.-Ausgang;
+                                                              DEA=Chargennr.-Verf. Prod.-Ausgang] }
+    { 62  ;   ;Lot Assembly Inbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Losmontage - Verfolgung eingehend;
+                                                              ENU=Lot Assembly Inbound Tracking;
+                                                              ESP=Seguimiento entrada montaje lote;
+                                                              FRA=Nº lot - Traçabilité enlog. assemb.;
+                                                              ITA=Localizzazione lotto montaggio in entrata;
+                                                              DES=Losmontage - Verfolgung eingehend;
+                                                              DEA=Losmontage - Verfolgung eingehend] }
+    { 63  ;   ;Lot Assembly Outbound Tracking;Boolean;
+                                                   CaptionML=[DEU=Losmontage - Verfolgung ausgehend;
+                                                              ENU=Lot Assembly Outbound Tracking;
+                                                              ESP=Seguimiento salida montaje lote;
+                                                              FRA=Nº lot - Traçabilité désenlog. assemb.;
+                                                              ITA=Localizzazione lotto montaggio in uscita;
+                                                              DES=Losmontage - Verfolgung ausgehend;
+                                                              DEA=Losmontage - Verfolgung ausgehend] }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,80 @@
+﻿OBJECT Table 5053481 TaxFreeSetup_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=09:02:30;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tax-Free Einrichtung Repl;
+               ENU=Tax-Free Setup Repl];
+    LookupPageID=Page5053735;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation="Cash Register Setup".Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 2   ;   ;Merchant ID         ;Text50        ;CaptionML=[DEU=Händler-ID;
+                                                              ENU=Merchant-ID] }
+    { 3   ;   ;Merchant VAT Number ;Text50        ;CaptionML=[DEU=USt-IdNr.;
+                                                              ENU=VAT-No.] }
+    { 4   ;   ;Merchant Country Code;Text3        ;CaptionML=[DEU=Händler-Regionscode;
+                                                              ENU=Merchant Country Code];
+                                                   Numeric=Yes }
+    { 5   ;   ;Test-URL            ;Text250       ;CaptionML=[DEU=URL (Test);
+                                                              ENU=URL (Test)] }
+    { 6   ;   ;Live-URL            ;Text250       ;CaptionML=[DEU=URL (Live);
+                                                              ENU=URL (Live)] }
+    { 7   ;   ;Mode                ;Option        ;CaptionML=[DEU=Modus;
+                                                              ENU=Mode];
+                                                   OptionCaptionML=[DEU=Test,Live;
+                                                                    ENU=Test,Live];
+                                                   OptionString=Test,Live }
+    { 8   ;   ;Treshold Value      ;Decimal       ;CaptionML=[DEU=Schwellwert;
+                                                              ENU=Treshold Value] }
+    { 11  ;   ;Merchant Currency Code;Text3       ;CaptionML=[DEU=Händler-Währungscode;
+                                                              ENU=Merchant Currency Code];
+                                                   Numeric=Yes }
+    { 12  ;   ;Response Country Code;Text3        ;CaptionML=[DEU=Antwort-Regionscode;
+                                                              ENU=Response Country Code];
+                                                   Numeric=Yes }
+    { 13  ;   ;Terminal-ID         ;Integer       ;CaptionML=[DEU=Terminal-ID;
+                                                              ENU=Terminal-ID] }
+    { 14  ;   ;POS Application Version;Text30     ;CaptionML=[DEU=Kassenversion;
+                                                              ENU=POS Application Version] }
+    { 15  ;   ;Training Mode       ;Boolean       ;CaptionML=[DEU=Trainingsmodus;
+                                                              ENU=Training Mode] }
+    { 16  ;   ;Allowed             ;Boolean       ;CaptionML=[DEU=Tax-Free zugelassen;
+                                                              ENU=Tax-Free allowed] }
+    { 17  ;   ;Logo                ;Code20        ;TableRelation="POS Image Reference".Code;
+                                                   CaptionML=[DEU=Logo;
+                                                              ENU=Logo] }
+    { 18  ;   ;TOPOS Allowed       ;Boolean       ;CaptionML=[DEU=TOPOS erlaubt;
+                                                              ENU=TOPOS allowed] }
+    { 19  ;   ;Record Customer Data;Boolean       ;CaptionML=[DEU=Kundendaten erfassen;
+                                                              ENU=Record customer data] }
+    { 20  ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

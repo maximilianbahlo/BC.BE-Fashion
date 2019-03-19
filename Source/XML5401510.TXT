@@ -1,0 +1,147 @@
+﻿OBJECT XMLport 5401510 BEM Item Information Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.01.16;
+    Time=16:01:01;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    TransactionType=Browse;
+    CaptionML=[DEU=Artikelinformationsexport;
+               ENU=Item Information Export];
+    Direction=Export;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+  }
+  ELEMENTS
+  {
+    { [{35CB1149-3AE3-4B06-B374-7C0E07330AFC}];  ;ItemInformation     ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{214CDDB9-A364-48D4-A958-31D435C5B20A}];1 ;ItemExport          ;Element ;Table   ;
+                                                  SourceTable=Table27;
+                                                  MinOccurs=Zero }
+
+    { [{692FD3C9-757A-4FA6-8176-0A38A99C5639}];2 ;ItemNo              ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Item::No. }
+
+    { [{C9DDEF19-3CDB-4B77-AE4F-B28830D17E8D}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Item::Description }
+
+    { [{8D46C95A-6DFC-4135-91B9-4649CFA21A47}];2 ;Season              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item::Season }
+
+    { [{0F63860A-18B7-4AE9-A2FF-170508030BA0}];2 ;Brand               ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item::Brand }
+
+    { [{5DB85438-CFEF-4790-AC5D-2ACCC692FEFD}];2 ;MainWareGroup       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item::Main Waregroup }
+
+    { [{475E1994-E6D3-4C88-8008-E59744D63C9D}];2 ;ItemCategory        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item::Item Category Code }
+
+    { [{65692027-5053-42D1-B6C9-BE999FF92CC6}];2 ;ColourExport        ;Element ;Table   ;
+                                                  SourceTable=Table5079216;
+                                                  LinkFields=Field1=FIELD(Field1);
+                                                  LinkTable=Item;
+                                                  MinOccurs=Zero }
+
+    { [{5CE3B602-0697-4390-844F-0EF8F7242595}];3 ;ColourCode          ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Colours Assigned::Colour Code }
+
+    { [{818F6B08-8C59-406C-916F-86D6C0EBE5FF}];3 ;ColourDescription   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Colours Assigned::Colour Description }
+
+    { [{7661C5D3-2709-4C18-BE53-2AFEAE2E9186}];3 ;ImagePath           ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{0E3F45CA-D083-4B26-B216-79FB5A574CDC}];3 ;ItemVariant         ;Element ;Table   ;
+                                                  SourceTable=Table5401;
+                                                  SourceTableView=SORTING(Field2,Field5079205,Field5079207,Field5079215)
+                                                                  ORDER(Ascending);
+                                                  LinkFields=Field2=FIELD(Field1),
+                                                             Field5079215=FIELD(Field2);
+                                                  LinkTable=Colours Assigned;
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             SizeRun_LT@1117300001 : Record 5079205;
+                                                                             SizeRunsAssigned_LT@1117300000 : Record 5079206;
+                                                                             Item_LT@64201 : Record 27;
+                                                                           BEGIN
+                                                                             Item_LT.SETRANGE("No.","Item Variant"."Item No.");
+                                                                             Item_LT.SETRANGE("Location Filter",LocationFilter_G);
+                                                                             Item_LT.SETRANGE("Variant Filter","Item Variant".Code);
+                                                                             IF Item_LT.FINDFIRST THEN;
+                                                                             Item_LT.CALCFIELDS(Inventory);
+                                                                             Inventory_G := FORMAT(Item_LT.Inventory,0,'<Precision,0:0><Standard Format,1>');
+
+                                                                             SizeRunsAssigned_LT.GET("Item Variant"."Size Run","Item Variant"."Item No.");
+                                                                             IF SizeRunsAssigned_LT.Description <> '' THEN BEGIN
+                                                                               SizeRunDescription_G := SizeRunsAssigned_LT.Description;
+                                                                             END ELSE BEGIN
+                                                                               SizeRun_LT.GET("Item Variant"."Size Run");
+                                                                               SizeRunDescription_G := SizeRun_LT.Description;
+                                                                             END;
+                                                                           END;
+                                                                            }
+
+    { [{D47244A9-B459-464E-9441-F2A388689814}];4 ;VariantCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Code }
+
+    { [{66349F26-6CD5-47FB-866C-CCAD2DF1BE64}];4 ;SizeRunCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Size Run }
+
+    { [{3587E868-F47F-493C-B2F0-9EC04B642EE9}];4 ;SizeRunDescription  ;Element ;Text    ;
+                                                  VariableName=SizeRunDescription_G;
+                                                  MinOccurs=Once;
+                                                  MaxOccurs=Once }
+
+    { [{19549A3C-BB4F-45CC-AC4B-059C71EBED47}];4 ;SizeCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Size }
+
+    { [{7DC28C17-E2CF-4314-9B17-CDC3A899EB75}];4 ;Inventory           ;Element ;Text    ;
+                                                  VariableName=Inventory_G;
+                                                  MaxOccurs=Once }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      EAN_GT@64201 : Record 5079220;
+      TEMPEAN_GTT@64202 : TEMPORARY Record 5079220;
+      LocationFilter_G@64203 : Code[10];
+
+    PROCEDURE SetLocationFilter@64201(LocationFilter_P@64200 : Code[10]);
+    BEGIN
+      LocationFilter_G:=LocationFilter_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

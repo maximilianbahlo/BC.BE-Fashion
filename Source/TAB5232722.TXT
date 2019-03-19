@@ -1,0 +1,369 @@
+﻿OBJECT Table 5232722 Fashion Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,FDOC;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               FashionDocument_LT@5079200 : Record 5232722;
+               WebshopMgt_LC@5079201 : Codeunit 5407541;
+             BEGIN
+               IF "Entry No." = 0 THEN BEGIN
+                 FashionDocument_LT.LOCKTABLE;
+                 IF FashionDocument_LT.FINDLAST THEN
+                   "Entry No." := FashionDocument_LT."Entry No." + 1
+                 ELSE
+                   "Entry No." := 1;
+               END;
+
+               "Last Date Modified" := TODAY;
+               "Last Time Modified" := TIME;
+               "Last User Modified" := USERID;
+
+               // beterna OST 12.01.18
+               // jetzt über Events
+               // WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec,xRec,'');//BEDAV bg SF 17.04.15
+             END;
+
+    OnModify=VAR
+               WebshopMgt_LC@5079200 : Codeunit 5407541;
+             BEGIN
+               "Last Date Modified" := TODAY;
+               "Last Time Modified" := TIME;
+               "Last User Modified" := USERID;
+
+               // beterna OST 12.01.18
+               // jetzt über Events
+               // WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec,xRec,'');//BEDAV bg SF 17.04.15
+             END;
+
+    OnDelete=VAR
+               WebshopMgt_LC@5079200 : Codeunit 5407541;
+             BEGIN
+               TESTFIELD("Delete Not Allowed",FALSE);
+
+               // beterna OST 12.01.18
+               // jetzt über Events
+               // WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec,xRec,'');//BEDAV bg SF 17.04.15
+             END;
+
+    CaptionML=[DEU=Fashion Dokument;
+               ENU=Fashion Document];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Attachment          ;BLOB          ;CaptionML=[DEU=Dateianhang;
+                                                              ENU=Attachment] }
+    { 3   ;   ;Description         ;Text150       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Storage Type        ;Option        ;CaptionML=[DEU=Speicherungsart;
+                                                              ENU=Storage Type];
+                                                   OptionCaptionML=[DEU=Eingebettet,Extern,Speicherort ändern,Hyperlink;
+                                                                    ENU=Embedded,Disk File,Exchange Storage,Hyperlink];
+                                                   OptionString=Embedded,Disk File,Exchange Storage,Hyperlink }
+    { 5   ;   ;Storage Pointer     ;Text250       ;CaptionML=[DEU=Speicherverweis;
+                                                              ENU=Storage Pointer] }
+    { 6   ;   ;File Name           ;Text150       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 7   ;   ;File Extension      ;Text250       ;CaptionML=[DEU=Dateierweiterung;
+                                                              ENU=File Extension] }
+    { 8   ;   ;Original File Name  ;Text150       ;CaptionML=[DEU=Original-Dateiname;
+                                                              ENU=Original File Name] }
+    { 9   ;   ;Read Only           ;Boolean       ;CaptionML=[DEU=Schreibgeschützt;
+                                                              ENU=Read Only] }
+    { 10  ;   ;Source Table        ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Herkunftsstabelle;
+                                                              ENU=Source Table];
+                                                   Editable=No }
+    { 11  ;   ;Source Field 1      ;Text30        ;CaptionML=[DEU=Herkunftsfeld 1;
+                                                              ENU=Source No.];
+                                                   Editable=No }
+    { 12  ;   ;Source Field 2      ;Text30        ;CaptionML=[DEU=Herkunftsfeld 2;
+                                                              ENU=Source No. 2];
+                                                   Editable=No }
+    { 13  ;   ;Source Field 3      ;Text30        ;CaptionML=[DEU=Herkunftsfeld 3;
+                                                              ENU=Source No. 3];
+                                                   Editable=No }
+    { 14  ;   ;Source Field 4      ;Text30        ;CaptionML=[DEU=Herkunftsfeld 4;
+                                                              ENU=Source No. 4];
+                                                   Editable=No }
+    { 15  ;   ;Colour Code         ;Code35        ;OnValidate=VAR
+                                                                ColoursAssigned_LT@5079201 : Record 5079216;
+                                                                Colour_LT@5079200 : Record 5079215;
+                                                                Text001_L@5079202 : TextConst 'DEU=%1 darf nicht gesetzt sein, wenn Sie den Farbcode entfernen möchten.;ENU=%1 must not be set if you want to remove the colour code.';
+                                                              BEGIN
+                                                                IF "Colour Code" <> '' THEN BEGIN
+                                                                  IF "Source Table" = DATABASE::Item THEN BEGIN
+                                                                    ColoursAssigned_LT.RESET;
+                                                                    ColoursAssigned_LT.SETRANGE("Item No.","Source Field 1");
+                                                                    ColoursAssigned_LT.SETRANGE("Colour Code","Colour Code");
+                                                                    ColoursAssigned_LT.FINDFIRST;
+                                                                  END ELSE BEGIN
+                                                                    Colour_LT.GET("Colour Code");
+                                                                  END;
+                                                                END;
+
+                                                                // beterna DAN 18.05.17..
+                                                                IF "Show in Colours Assigned" AND ("Colour Code" = '') THEN
+                                                                  ERROR(Text001_L,FIELDCAPTION("Show in Colours Assigned"));
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              ColoursAssigned_LT@5079200 : Record 5079216;
+                                                              Colour_LT@5079201 : Record 5079215;
+                                                            BEGIN
+                                                              IF "Source Table" = DATABASE::Item THEN BEGIN
+                                                                ColoursAssigned_LT.RESET;
+                                                                ColoursAssigned_LT.FILTERGROUP(2);
+                                                                ColoursAssigned_LT.SETRANGE("Item No.","Source Field 1");
+                                                                ColoursAssigned_LT.FILTERGROUP(0);
+                                                                IF PAGE.RUNMODAL(0,ColoursAssigned_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE("Colour Code",ColoursAssigned_LT."Colour Code");
+                                                              END ELSE BEGIN
+                                                                IF PAGE.RUNMODAL(0,Colour_LT) = ACTION::LookupOK THEN
+                                                                  VALIDATE("Colour Code",Colour_LT.Code);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 16  ;   ;Output Sequence     ;Integer       ;CaptionML=[DEU=Ausgabereihenfolge;
+                                                              ENU=Output Sequence] }
+    { 17  ;   ;Delete Not Allowed  ;Boolean       ;CaptionML=[DEU=Löschen nicht erlaubt;
+                                                              ENU=Delete Not Allowed] }
+    { 18  ;   ;Show on Card        ;Boolean       ;OnValidate=VAR
+                                                                Text001_L@5079200 : TextConst 'DEU=Die Option ''%1'' ist nur für Bilder vom Typ *.jpg und *.png zulässig.;ENU=The option ''%1'' is only allowed for pictures of type *.jpg and *.png.';
+                                                                FashionDocument_LT@5079201 : Record 5232722;
+                                                                FashionDocumentMgt_LC@5079202 : Codeunit 5232724;
+                                                              BEGIN
+                                                                IF "Show on Card" THEN BEGIN
+                                                                  // beterna DAN 18.05.17..
+                                                                  //IF (UPPERCASE("File Extension") <> 'JPG') AND (UPPERCASE("File Extension") <> 'PNG') THEN
+                                                                  IF NOT IsPicture THEN
+                                                                  // ..beterna DAN 18.05.17
+                                                                    ERROR(Text001_L,FIELDCAPTION("Show on Card"));
+
+                                                                  "Use for Scrolling" := TRUE;  //beterna DAN 27.07.17
+                                                                END;
+
+                                                                IF "Show on Card" THEN BEGIN
+                                                                  FashionDocument_LT.RESET;
+                                                                  FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+                                                                  FashionDocument_LT.SETFILTER("Entry No.",'<>%1',"Entry No.");
+                                                                  FashionDocument_LT.SETRANGE("Source Table","Source Table");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 1","Source Field 1");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 2","Source Field 2");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 3","Source Field 3");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 4","Source Field 4");
+                                                                  FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+                                                                  IF NOT FashionDocument_LT.ISEMPTY THEN
+                                                                    FashionDocument_LT.MODIFYALL("Show on Card",FALSE);
+                                                                END;
+
+                                                                //BEDAV DAN 11.11.16 MediaSet auf Artikel pflegen (Funktion prüft passende Tabellen)
+                                                                FashionDocumentMgt_LC.UpdateMediaOnSourceTable(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Auf Karte anzeigen;
+                                                              ENU=Show on Card] }
+    { 19  ;   ;Attachment Type     ;Code10        ;TableRelation="Fashion Doc. Types Assigned"."Attachment Type" WHERE (Source Table=FIELD(Source Table));
+                                                   OnValidate=VAR
+                                                                FashionDocTypesAssigned_LT@5079200 : Record 5232723;
+                                                              BEGIN
+                                                                // beterna DAN 18.05.17..
+                                                                "Use for Scrolling" := FALSE;
+                                                                IF IsPicture THEN BEGIN
+                                                                  IF FashionDocTypesAssigned_LT.GET("Source Table","Attachment Type") THEN
+                                                                    "Use for Scrolling" := FashionDocTypesAssigned_LT."Set Use for Scrolling";
+                                                                END;
+                                                                // ..beterna DAN 18.05.17
+                                                              END;
+
+                                                   CaptionML=[DEU=Dateianhang Typ;
+                                                              ENU=Attachment Type] }
+    { 20  ;   ;Attachment Type Description;Text50 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Attachment Type".Description WHERE (Code=FIELD(Attachment Type)));
+                                                   CaptionML=[DEU=Dateianhangstyp Beschreibung;
+                                                              ENU=Attachment Type Description];
+                                                   Description=BEDAV USC 29.12.16 Text30=>Text50;
+                                                   Editable=No }
+    { 21  ;   ;Preview Picture     ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   SubType=Bitmap }
+    { 22  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 23  ;   ;Last Time Modified  ;Time          ;CaptionML=[DEU=Korrigiert um;
+                                                              ENU=Last Time Modified];
+                                                   Editable=No }
+    { 24  ;   ;Last User Modified  ;Code50        ;CaptionML=[DEU=Korrigiert von;
+                                                              ENU=Last User Modified];
+                                                   Editable=No }
+    { 25  ;   ;Show in Colours Assigned;Boolean   ;OnValidate=VAR
+                                                                Text001_L@50000 : TextConst 'DEU=Die Option ''%1'' ist nur für Bilder vom Typ *.jpg und *.png zulässig.;ENU=The option ''%1'' is only allowed for pictures of type *.jpg and *.png.';
+                                                                FashionDocument_LT@50001 : Record 5232722;
+                                                                Text002_L@50002 : TextConst 'DEU=Bitte zuerst einen Farbcode wählen.;ENU=Please choose Colour Code first.';
+                                                                FashionDocumentMgt_LC@50003 : Codeunit 5232724;
+                                                              BEGIN
+                                                                //beterna DAN 18.05.17
+                                                                IF "Show in Colours Assigned" THEN BEGIN
+                                                                  IF NOT IsPicture THEN
+                                                                    ERROR(Text001_L,FIELDCAPTION("Show in Colours Assigned"));
+
+                                                                  IF "Colour Code" = '' THEN
+                                                                    ERROR(Text002_L);
+
+                                                                  FashionDocument_LT.RESET;
+                                                                  FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+                                                                  FashionDocument_LT.SETFILTER("Entry No.",'<>%1',"Entry No.");
+                                                                  FashionDocument_LT.SETRANGE("Source Table","Source Table");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 1","Source Field 1");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 2","Source Field 2");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 3","Source Field 3");
+                                                                  FashionDocument_LT.SETRANGE("Source Field 4","Source Field 4");
+                                                                  FashionDocument_LT.SETRANGE("Colour Code","Colour Code");
+                                                                  FashionDocument_LT.SETRANGE("Show in Colours Assigned",TRUE);
+                                                                  IF NOT FashionDocument_LT.ISEMPTY THEN
+                                                                    FashionDocument_LT.MODIFYALL("Show on Card",FALSE);
+                                                                END;
+
+                                                                FashionDocumentMgt_LC.UpdateMediaItemColour(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzeige auf zugeordneter Farbe;
+                                                              ENU=Show in Colours Assigned];
+                                                   Description=#896 }
+    { 26  ;   ;Use for Scrolling   ;Boolean       ;OnValidate=VAR
+                                                                Text001_L@5079200 : TextConst 'DEU=Die Option ''%1'' ist nur für Bilder vom Typ *.jpg und *.png zulässig.;ENU=The option ''%1'' is only allowed for pictures of type *.jpg and *.png.';
+                                                              BEGIN
+                                                                //beterna DAN 18.05.17
+                                                                IF "Use for Scrolling" THEN
+                                                                  IF NOT IsPicture THEN
+                                                                    ERROR(Text001_L,FIELDCAPTION("Use for Scrolling"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Verwende für Blättern;
+                                                              ENU=Use for Scrolling];
+                                                   Description=#896 }
+    { 100 ;   ;Item Filter         ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Artikelfilter;
+                                                   Description=#896 }
+    { 101 ;   ;Colour Filter       ;Code10        ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Farbfilter;
+                                                   Description=#896 }
+    { 5032700;;Tracking-ID         ;Text30        ;CaptionML=[DEU=Tracking-ID;
+                                                              ENU=Tracking-ID];
+                                                   Description=SAL }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Source Table,Source Field 1,Source Field 2,Source Field 3,Source Field 4 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetSourceFromOption@5079202(SourceArray_P@5079201 : ARRAY [4,3] OF Text;TableNo_P@5079202 : Integer);
+    VAR
+      i@5079200 : Integer;
+    BEGIN
+      //Setzt Source Felder anhand übergebenem Array aus der Page
+      //TODO prüfen der andern Source Field Felder
+      FOR i := 1 TO ARRAYLEN(SourceArray_P) DO BEGIN
+        CASE i OF
+          1 :
+            BEGIN
+              //"Source Field 1 Name" := SourceArray_P[i][1];
+              //"Source Field 1 Caption" := SourceArray_P[i][2];
+              "Source Field 1" := SourceArray_P[i][3];
+            END;
+          2 :
+            BEGIN
+              //"Source Field 2 Name" := SourceArray_P[i][1];
+              //"Source Field 2 Caption" := SourceArray_P[i][2];
+              "Source Field 2" := SourceArray_P[i][3];
+            END;
+          3 :
+            BEGIN
+              //"Source Field 3 Name" := SourceArray_P[i][1];
+              //"Source Field 3 Caption" := SourceArray_P[i][2];
+              "Source Field 3" := SourceArray_P[i][3];
+            END;
+          4 :
+            BEGIN
+              //"Source Field 4 Name" := SourceArray_P[i][1];
+              //"Source Field 4 Caption" := SourceArray_P[i][2];
+              "Source Field 4" := SourceArray_P[i][3];
+            END;
+        END;
+      END;
+
+      "Source Table" := TableNo_P;
+    END;
+
+    PROCEDURE SetSourceFromRecRef@5079200(RecRef_PRR@5079201 : RecordRef;VAR FashionDocument_PT@5079206 : Record 5232722);
+    VAR
+      ConfigValidateManagement_LC@5079200 : Codeunit 8617;
+      KeyRef_LKR@5079204 : KeyRef;
+      FieldRef_LFR@5079203 : FieldRef;
+      i@5079202 : Integer;
+      Value_L@5079205 : Text;
+      OptionValue_L@5079207 : Integer;
+    BEGIN
+      //Setzt Source Felder anhand übergebenem RecRef
+      FashionDocument_PT."Source Table" := RecRef_PRR.NUMBER;
+
+      KeyRef_LKR := RecRef_PRR.KEYINDEX(1);
+
+      FOR i := 1 TO KeyRef_LKR.FIELDCOUNT DO BEGIN
+        FieldRef_LFR := KeyRef_LKR.FIELDINDEX(i);
+        CASE FORMAT(FieldRef_LFR.TYPE) OF
+          'Option':
+            BEGIN
+              OptionValue_L := ConfigValidateManagement_LC.GetOptionNo(FORMAT(FieldRef_LFR.VALUE),FieldRef_LFR.OPTIONCAPTION);
+              Value_L := FORMAT(OptionValue_L);
+            END;
+          ELSE
+            Value_L := FORMAT(FieldRef_LFR.VALUE);
+        END;
+        CASE i OF
+          1: FashionDocument_PT."Source Field 1" := Value_L;
+          2: FashionDocument_PT."Source Field 2" := Value_L;
+          3: FashionDocument_PT."Source Field 3" := Value_L;
+          4: FashionDocument_PT."Source Field 4" := Value_L;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE IsPicture@5079204() : Boolean;
+    BEGIN
+      EXIT((UPPERCASE("File Extension") = 'JPG') OR (UPPERCASE("File Extension") = 'PNG'));
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Neu erstellt für FDOC
+      BEDAV SF 17.04.15 BC
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV DAN 11.11.16 MediaSet auf Artikel synchronisieren mit ShowOnCard
+      BEDAV USC 29.12.16 Feld "Attachment Type Description" Text30 => Text50 (#785)
+      beterna DAN 18.05.17 #896 Überarbeitung FN-Dokumentverwaltung neue Felder 25,26 für Blättern und Farbbilder des Artikels
+      beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung neue Felder 100,101 für Filterübergabe
+      beterna OST 12.01.18 BE.Commerce-Umstellung auf Events
+      beterna DAN 29.03.18 Feld 27 Externe Verknüpfunksart
+    }
+    END.
+  }
+}
+

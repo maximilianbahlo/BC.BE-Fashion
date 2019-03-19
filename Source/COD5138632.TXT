@@ -1,0 +1,447 @@
+﻿OBJECT Codeunit 5138632 Fashion Stat. Entries Mgmt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            PlanSetup_LT@1117300000 : Record 5138637;
+            Text001_L@5079200 : TextConst 'DEU=Planung Einrichtung nicht gefunden.;ENU=Planning setup not found.';
+          BEGIN
+            //### Aktualisierung des Fensters aller [WindowUpdateRange_G] Posten; hier erfolgt dann ebenfalls die
+            //### Prüfung, ob bereits genug [CommitRange_G] Statistikposten in der temp. Tabelle enthalten sind
+            WindowUpdateRange_G := 500;
+
+            //### Mindestanzahl der in der temp. Tabelle enthaltenen Sätze für Übertragung der Sätze in die
+            //### echte Statistiktabelle und COMMIT:
+            CommitRange_G := 50;
+
+            IF NOT PlanSetup_LT.GET() THEN
+              ERROR(Text001_L);
+
+            CASE PlanSetup_LT."Next Update Fash. Stat. Entr." OF
+              PlanSetup_LT."Next Update Fash. Stat. Entr."::None : EXIT;
+              PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially :
+                BEGIN
+                  UpdateTableTemp;
+                END;
+              PlanSetup_LT."Next Update Fash. Stat. Entr."::Complete :
+                BEGIN
+                  IF Confirm_G THEN
+                    IF NOT CONFIRM(Text003, FALSE) THEN
+                      EXIT;
+                  RebuildTable();
+                END;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      StartingTime_G@1117300007 : BigInteger;
+      RunningTime_G@1117300006 : BigInteger;
+      EndingTime_G@1117300005 : BigInteger;
+      RemainingTime_G@1117300004 : BigInteger;
+      Window_G@1117300003 : Dialog;
+      Counter_G@1117300002 : BigInteger;
+      CounterActual_G@1117300010 : BigInteger;
+      Total_G@1117300000 : Decimal;
+      TotalActual_G@1117300011 : Decimal;
+      Text003@1117300016 : TextConst 'DEU=Planung-Statistikposten wirklich neu aufbauen?';
+      Confirm_G@1117300018 : Boolean;
+      CommitRange_G@1117300019 : Integer;
+      WindowUpdateRange_G@1117300020 : Integer;
+      TempCounter_G@1117300015 : Integer;
+
+    PROCEDURE RebuildTable@3();
+    VAR
+      PlanSetup_LT@1117300000 : Record 5138637;
+      FashStatEntry_LT@1117300001 : Record 5138632;
+    BEGIN
+      FashStatEntry_LT.RESET;
+      FashStatEntry_LT.LOCKTABLE();
+      Window_G.OPEN('#3##################################');
+      Window_G.UPDATE(3,'Lösche Statistiktabelle');
+      FashStatEntry_LT.DELETEALL;
+
+      PlanSetup_LT.GET();
+
+      PlanSetup_LT."Last Value Entry in FSE" := 0;
+
+      //### nach dem Neuaufbau automatisch umschalten auf differentiell:
+      PlanSetup_LT."Next Update Fash. Stat. Entr." := PlanSetup_LT."Next Update Fash. Stat. Entr."::Partially;
+      PlanSetup_LT.MODIFY;
+      Window_G.CLOSE;
+
+      //UpdateTableTemp();
+    END;
+
+    PROCEDURE UpdateTableTemp@1117300002();
+    VAR
+      PlanSetup_LT@1117300000 : Record 5138637;
+      ValueEntry_LT@1117300001 : Record 5802;
+      FashStatEntry_LT@1117300004 : Record 5138632;
+      FSE_LTT@1117300002 : TEMPORARY Record 5138632;
+      LastNo_L@1117300003 : Integer;
+    BEGIN
+
+      PlanSetup_LT.GET();
+
+      FashStatEntry_LT.RESET;
+      Window_G.OPEN('#3################################## #2###############\'+
+                  '@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\'+
+                  'Startzeit / akt. Zeit / Endzeit  #10### #13### #11####\'+
+                  'Laufzeit / Restzeit / Gesamt     #14### #12### #15####\'+
+                  'Posten pro Sekunde #16###');
+
+      Window_G.UPDATE(3, 'Berechne Statistiktabelle');
+
+      StartingTime_G := TimeinInteger(TIME);
+      Window_G.UPDATE(10, IntegerTimeinText(StartingTime_G));
+      RunningTime_G := 0;
+      EndingTime_G := 0;
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.LOCKTABLE();
+      IF ValueEntry_LT.FINDLAST THEN
+        Total_G := ValueEntry_LT."Entry No." - PlanSetup_LT."Last Value Entry in FSE";
+
+      ValueEntry_LT.SETFILTER("Entry No.", '>%1', PlanSetup_LT."Last Value Entry in FSE");
+      IF ValueEntry_LT.FINDLAST THEN BEGIN
+        Counter_G := PlanSetup_LT."Last Value Entry in FSE";
+        CounterActual_G := 0;
+        TotalActual_G := Total_G;
+      END;
+
+      IF ValueEntry_LT.FIND('-') THEN BEGIN
+
+        FSE_LTT.RESET;
+        FSE_LTT.DELETEALL;
+        LastNo_L := 0;
+        TempCounter_G := 0;
+
+        REPEAT
+          ProcessNewEntryAdvancedTemp(ValueEntry_LT, LastNo_L, FSE_LTT);
+          Counter_G += 1;
+          CounterActual_G += 1;
+
+          //### Aktualisierung Fenster:
+          IF Counter_G MOD WindowUpdateRange_G = 0 THEN BEGIN
+            CalculateRemainingTime();
+            Window_G.UPDATE(1, ROUND(CounterActual_G / Total_G * 9999, 1));
+            Window_G.UPDATE(2, Counter_G);
+
+            IF TempCounter_G >= CommitRange_G THEN BEGIN
+
+              //### nach vorgegebener Anzahl Posten wird die temp. Statistik in die echte Tabelle
+              //### übernommen und die Postennr. im Setup gespeichert
+              TransferTempTable(FSE_LTT);
+
+              PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
+              PlanSetup_LT.MODIFY;
+              COMMIT;
+
+              //### temp. Tab. wieder löschen + Zähler zurücksetzen:
+              FSE_LTT.RESET;
+              FSE_LTT.DELETEALL;
+              TempCounter_G := 0;
+            END;
+
+          END;
+        UNTIL ValueEntry_LT.NEXT=0;
+
+        TransferTempTable(FSE_LTT);
+        PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
+        PlanSetup_LT.MODIFY;
+      END;
+      Window_G.CLOSE;
+    END;
+
+    PROCEDURE ProcessNewEntryAdvancedTemp@1117300024(ValueEntry_PT@1117300000 : Record 5802;VAR LastNo_R@1117300001 : Integer;VAR FSE_RTT@1117300002 : TEMPORARY Record 5138632);
+    VAR
+      Item_LT@1117300003 : Record 27;
+    BEGIN
+      IF Item_LT.GET(ValueEntry_PT."Item No.") THEN BEGIN
+
+        FSE_RTT.SETRANGE("Posting Date", CALCDATE('<-CM>', ValueEntry_PT."Posting Date"));   //### auf Monatsersten
+        //FSE_RTT.SETRANGE("Item No.", ValueEntry_PT."Item No.");
+        FSE_RTT.SETRANGE("Location Code", ValueEntry_PT."Location Code");
+        FSE_RTT.SETRANGE("Item Category Code", Item_LT."Item Category Code");
+        FSE_RTT.SETRANGE("Vendor No.", Item_LT."Vendor No.");
+        FSE_RTT.SETRANGE(Brand, Item_LT.Brand);
+        //FSE_RTT.SETRANGE(Season, Season);
+
+
+        FSE_RTT.LOCKTABLE;
+        IF NOT FSE_RTT.FIND('-') THEN BEGIN
+          FSE_RTT.INIT;
+          LastNo_R += 1;
+          FSE_RTT."Entry No." := LastNo_R;
+          FSE_RTT."Posting Date" := CALCDATE('<-CM>', ValueEntry_PT."Posting Date");
+          //FSE_RTT."Item No." := ValueEntry_PT."Item No.";
+          FSE_RTT."Location Code" := ValueEntry_PT."Location Code";
+          FSE_RTT."Item Category Code" := Item_LT."Item Category Code";
+          FSE_RTT."Vendor No." := Item_LT."Vendor No.";
+          FSE_RTT.Brand := Item_LT.Brand;
+          FSE_RTT.Division := Item_LT.Division;
+          FSE_RTT."Main Waregroup" := Item_LT."Main Waregroup";
+
+          FSE_RTT.INSERT;
+          TempCounter_G += 1;
+        END;
+
+        CASE ValueEntry_PT."Item Ledger Entry Type" OF
+          //### Einkäufe:
+          ValueEntry_PT."Item Ledger Entry Type"::Purchase : BEGIN
+            //### Einkauf Menge:
+            FSE_RTT."P Quantity" := FSE_RTT."P Quantity" + ValueEntry_PT."Item Ledger Entry Quantity";
+
+            //### Einkauf EK:
+            FSE_RTT."P Cost Amount" := FSE_RTT."P Cost Amount" + ValueEntry_PT."Cost Amount (LCY)";
+
+            //### Einkauf VK:
+            FSE_RTT."P Inventory Value Sales" := FSE_RTT."P Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
+                                                (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
+          END;
+
+          //### Verkäufe:
+          ValueEntry_PT."Item Ledger Entry Type"::Sale : BEGIN
+            //### Umsatz Menge:
+            FSE_RTT."S Quantity" := FSE_RTT."S Quantity" + ValueEntry_PT."Item Ledger Entry Quantity";
+
+            //### erzielter Umsatz VK:
+            FSE_RTT."S Realized Gross Sales Amount" := FSE_RTT."S Realized Gross Sales Amount"
+                                                       + ValueEntry_PT."Realized Gross Sales Amount";
+
+            //### Umsatz VK (Netto):
+            FSE_RTT."S Real. Net Sales Amount" := FSE_RTT."S Real. Net Sales Amount" + ValueEntry_PT."Sales Amount (Actual)";
+
+            //### Rabatte (Brutto):
+            FSE_RTT."S Discount Amount Gross" := FSE_RTT."S Discount Amount Gross" + ValueEntry_PT."Discount Amount Gross (LCY)";
+
+            //### Rabatte (Netto):
+            FSE_RTT."S Discount Amount" := FSE_RTT."S Discount Amount" + ValueEntry_PT."Discount Amount";
+
+            //### Preisänderungen:
+            //FSE_RTT."S Change in GS-Prices" := FSE_RTT."S Change in GS-Prices" + ???;
+
+            //### Umsatz EK:
+            FSE_RTT."S Cost Amount" := FSE_RTT."S Cost Amount" + ValueEntry_PT."Cost Amount (LCY)";
+
+            //### Umsatz VK (?)
+            FSE_RTT."S Inventory Value Sales" := FSE_RTT."S Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
+                                                 (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
+          END;
+
+          //### Abgänge:
+          ValueEntry_PT."Item Ledger Entry Type"::"Negative Adjmt." : BEGIN
+            FSE_RTT."A Quantity"    := FSE_RTT."A Quantity" + ValueEntry_PT."Item Ledger Entry Quantity";
+            FSE_RTT."A Cost Amount" := FSE_RTT."A Cost Amount" + ValueEntry_PT."Cost Amount (LCY)";
+            IF ValueEntry_PT."Entry Type" = ValueEntry_PT."Entry Type"::"5" THEN
+              FSE_RTT."D Inventory Value Sales" := FSE_RTT."D Inventory Value Sales" - //ValueEntry_PT."Inventory Value Sales (LCY)"
+                                                   (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)")
+            ELSE
+              FSE_RTT."A Inventory Value Sales" := FSE_RTT."A Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
+                                                   (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
+          END;
+
+          //### Zugänge:
+          ValueEntry_PT."Item Ledger Entry Type"::"Positive Adjmt." : BEGIN
+            FSE_RTT."A Quantity"              := FSE_RTT."A Quantity"               + ValueEntry_PT."Item Ledger Entry Quantity";
+            FSE_RTT."A Cost Amount"           := FSE_RTT."A Cost Amount"            + ValueEntry_PT."Cost Amount (LCY)";
+            FSE_RTT."A Inventory Value Sales" := FSE_RTT."A Inventory Value Sales"  + //ValueEntry_PT."Inventory Value Sales (LCY)";
+                                                 (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
+          END;
+
+          //### Umlagerungen:
+          ValueEntry_PT."Item Ledger Entry Type"::Transfer : BEGIN
+            FSE_RTT."T Quantity"              := FSE_RTT."T Quantity"               + ValueEntry_PT."Item Ledger Entry Quantity";
+            FSE_RTT."T Cost Amount"           := FSE_RTT."T Cost Amount"            + ValueEntry_PT."Cost Amount (LCY)";
+            FSE_RTT."T Inventory Value Sales" := FSE_RTT."T Inventory Value Sales"  + //ValueEntry_PT."Inventory Value Sales (LCY)";
+                                                 (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
+          END;
+        END;
+
+        FSE_RTT."I Quantity"              := FSE_RTT."I Quantity"              + ValueEntry_PT."Item Ledger Entry Quantity";
+        FSE_RTT."I Inventory Value Sales" := FSE_RTT."I Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
+                                             (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
+        FSE_RTT."I Cost Amount"           := FSE_RTT."I Cost Amount"           + ValueEntry_PT."Cost Amount (LCY)";
+        FSE_RTT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE TransferTempTable@5079200(VAR FSE_PTT@1117300000 : TEMPORARY Record 5138632);
+    VAR
+      FSE_LT@1117300001 : Record 5138632;
+      LastNo_L@1117300002 : Integer;
+    BEGIN
+      FSE_PTT.RESET;
+      IF FSE_PTT.FIND('-') THEN BEGIN
+        //### letzte Postennr.:
+        FSE_LT.RESET;
+        IF FSE_LT.FINDLAST THEN
+          LastNo_L := FSE_LT."Entry No."
+        ELSE
+          LastNo_L := 0;
+
+        FSE_LT.SETCURRENTKEY("Location Code", "Item Category Code", "Vendor No.", Brand, "Posting Date");
+
+        REPEAT
+          //FSE_LT.SETRANGE("Item No.", FSE_PTT."Item No.");
+          FSE_LT.SETRANGE("Location Code", FSE_PTT."Location Code");
+          FSE_LT.SETRANGE("Posting Date", FSE_PTT."Posting Date");
+          FSE_LT.SETRANGE("Item Category Code", FSE_PTT."Item Category Code");
+          FSE_LT.SETRANGE("Vendor No.", FSE_PTT."Vendor No.");
+          FSE_LT.SETRANGE(Brand, FSE_PTT.Brand);
+
+          FSE_LT.LOCKTABLE();
+          IF FSE_LT.FIND('-') THEN BEGIN
+            //### Zeile existiert bereits, also nur Werte addieren:
+
+            //### Verkäufe:
+            FSE_LT."S Quantity" += FSE_PTT."S Quantity";
+            FSE_LT."S Cost Amount" += FSE_PTT."S Cost Amount";
+            FSE_LT."S Inventory Value Sales" += FSE_PTT."S Inventory Value Sales";
+            FSE_LT."S Realized Gross Sales Amount" += FSE_PTT."S Realized Gross Sales Amount";
+            FSE_LT."S Real. Net Sales Amount" += FSE_PTT."S Real. Net Sales Amount";
+
+            //### Abschriften/Rabatte/Preisänderungen:
+            FSE_LT."S Discount Amount Gross" += FSE_PTT."S Discount Amount Gross";
+            FSE_LT."S Discount Amount Gross S." += FSE_PTT."S Discount Amount Gross S.";
+            FSE_LT."S Realized GSP Reduction" += FSE_PTT."S Realized GSP Reduction";
+            FSE_LT."D Inventory Value Sales" += FSE_PTT."D Inventory Value Sales";
+            FSE_LT."S Change in GS-Prices" += FSE_PTT."S Change in GS-Prices";
+
+            //### Einkäufe:
+            FSE_LT."P Quantity" += FSE_PTT."P Quantity";
+            FSE_LT."P Cost Amount" += FSE_PTT."P Cost Amount";
+            FSE_LT."P Inventory Value Sales" += FSE_PTT."P Inventory Value Sales";
+
+            //### Zu-/Abgänge:
+            FSE_LT."A Quantity" += FSE_PTT."A Quantity";
+            FSE_LT."A Cost Amount" += FSE_PTT."A Cost Amount";
+            FSE_LT."A Inventory Value Sales" += FSE_PTT."A Inventory Value Sales";
+
+            //### Umlagerungen:
+            FSE_LT."T Quantity" += FSE_PTT."T Quantity";
+            FSE_LT."T Cost Amount" += FSE_PTT."T Cost Amount";
+            FSE_LT."T Inventory Value Sales" += FSE_PTT."T Inventory Value Sales";
+
+            //### Bestände:
+            FSE_LT."I Quantity" += FSE_PTT."I Quantity";
+            FSE_LT."I Cost Amount" += FSE_PTT."I Cost Amount";
+            FSE_LT."I Inventory Value Sales" += FSE_PTT."I Inventory Value Sales";
+
+            FSE_LT.MODIFY;
+          END ELSE BEGIN
+            //### neue Zeile anlegen:
+            FSE_LT.INIT;
+            FSE_LT.TRANSFERFIELDS(FSE_PTT);
+            LastNo_L += 1;
+            FSE_LT."Entry No." := LastNo_L;
+            FSE_LT.INSERT(TRUE);
+          END;
+        UNTIL FSE_PTT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CalculateRemainingTime@12();
+    VAR
+      EndingTime_L@1000 : Decimal;
+      Days_L@1001 : Integer;
+    BEGIN
+      IF TimeinInteger(TIME) < StartingTime_G THEN
+        RunningTime_G := TimeinInteger(TIME) - StartingTime_G + (24 * 3600)
+      ELSE
+        RunningTime_G := TimeinInteger(TIME) - StartingTime_G;
+
+      IF CounterActual_G <> 0 THEN BEGIN
+        EndingTime_G := StartingTime_G + ROUND(RunningTime_G * TotalActual_G / CounterActual_G, 1);
+        RemainingTime_G := ROUND(RunningTime_G * TotalActual_G / CounterActual_G, 1) - RunningTime_G;
+        EndingTime_L := EndingTime_G;
+        Days_L := 0;
+        WHILE EndingTime_L > (24*3600) DO BEGIN
+          EndingTime_L := EndingTime_L - (24*3600);
+          Days_L := Days_L + 1;
+        END;
+      END;
+
+      IF Days_L > 0 THEN
+        Window_G.UPDATE(11, (IntegerTimeinText(EndingTime_L) + ' T' + FORMAT(Days_L)))
+      ELSE
+        Window_G.UPDATE(11, IntegerTimeinText(EndingTime_L));
+      Window_G.UPDATE(12, IntegerTimeinText(RemainingTime_G));
+      Window_G.UPDATE(13, IntegerTimeinText(TimeinInteger(TIME)));
+      Window_G.UPDATE(14, IntegerTimeinText(RunningTime_G));
+      Window_G.UPDATE(15, IntegerTimeinText(RunningTime_G + RemainingTime_G));
+      IF RunningTime_G <> 0 THEN
+        Window_G.UPDATE(16, ROUND(CounterActual_G / RunningTime_G, 0.1))
+      ELSE
+        Window_G.UPDATE(16, ROUND(0, 0.1));
+    END;
+
+    PROCEDURE TimeinInteger@8(Time_P@1000 : Time) Time_R : BigInteger;
+    VAR
+      Hour_L@1001 : Decimal;
+      Minute_L@1002 : Decimal;
+      Second_L@1003 : Decimal;
+    BEGIN
+      CLEAR(Hour_L);
+      CLEAR(Minute_L);
+      CLEAR(Second_L);
+      IF NOT EVALUATE(Hour_L, COPYSTR(FORMAT(Time_P), 1, 2)) THEN
+        Hour_L := 0;
+      IF NOT EVALUATE(Minute_L, COPYSTR(FORMAT(Time_P), 4, 2)) THEN
+        Minute_L := 0;
+      IF NOT EVALUATE(Second_L, COPYSTR(FORMAT(Time_P), 7, 2)) THEN
+        Second_L := 0;
+      Time_R := (3600 * Hour_L) + (60 * Minute_L) + Second_L;
+      EXIT(Time_R);
+    END;
+
+    PROCEDURE IntegerTimeinText@10(Time_P@1000 : BigInteger) TimeText_R : Text[8];
+    VAR
+      Hour_L@1003 : Decimal;
+      Minute_L@1002 : Decimal;
+      Second_L@1001 : Decimal;
+      RestHour_L@1004 : Decimal;
+      HourText_L@1005 : Code[3];
+      MinuteText_L@1006 : Code[3];
+      SecondText_L@1007 : Code[3];
+    BEGIN
+      Hour_L := ROUND(Time_P / 3600, 1, '<');
+      RestHour_L := Time_P - Hour_L * 3600;
+      Minute_L := ROUND(RestHour_L / 60, 1, '<');
+      Second_L := ROUND(RestHour_L - Minute_L * 60, 1, '<');
+      HourText_L := FORMAT(Hour_L);
+      WHILE STRLEN(HourText_L) < 2 DO
+        HourText_L := '0' + HourText_L;
+      MinuteText_L := FORMAT(Minute_L);
+      WHILE STRLEN(MinuteText_L) < 2 DO
+        MinuteText_L := '0' + MinuteText_L;
+      SecondText_L := FORMAT(Second_L);
+      WHILE STRLEN(SecondText_L) < 2 DO
+        SecondText_L := '0' + SecondText_L;
+      //ZeitText := StundeTextLoc + ':' + MinuteTextLoc + ':' + SekundeTextLoc;
+      TimeText_R := HourText_L + ':' + MinuteText_L;
+      EXIT(TimeText_R);
+    END;
+
+    PROCEDURE EnableConfirm@1117300003(Confirm_P@1117300000 : Boolean);
+    BEGIN
+      Confirm_G := Confirm_P;
+    END;
+
+    BEGIN
+    {
+      BEDAV ASH 130722 : Umstellung auf neues Postenmodell (Artikelposten und VK Lagerwertposten)
+    }
+    END.
+  }
+}
+

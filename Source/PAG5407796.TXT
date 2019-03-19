@@ -1,0 +1,572 @@
+﻿OBJECT Page 5407796 Admeas. Prod. Recording Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407730;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 ShowSize(Rec);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowSize(Rec);
+                       FieldEmphasis(Rec);  // beterna FD 25.07.17
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Admeasurement Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079265;2;Field     ;
+                SourceExpr=Tolerance;
+                Editable=FALSE }
+
+    { 5079262;2;Field     ;
+                SourceExpr="Reference 1";
+                CaptionClass=GetCaptionClassValue(1,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Size 1";
+                CaptionClass=GetCaptionClassValue(1,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079264;2;Field     ;
+                SourceExpr="Difference 1";
+                CaptionClass=GetCaptionClassValue(1,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize01Style_G }
+
+    { 5079263;2;Field     ;
+                SourceExpr="Reference 2";
+                CaptionClass=GetCaptionClassValue(2,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Size 2";
+                CaptionClass=GetCaptionClassValue(2,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Difference 2";
+                CaptionClass=GetCaptionClassValue(2,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize02Style_G }
+
+    { 5079260;2;Field     ;
+                SourceExpr="Reference 3";
+                CaptionClass=GetCaptionClassValue(3,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Size 3";
+                CaptionClass=GetCaptionClassValue(3,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Difference 3";
+                CaptionClass=GetCaptionClassValue(3,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize03Style_G }
+
+    { 5079261;2;Field     ;
+                SourceExpr="Reference 4";
+                CaptionClass=GetCaptionClassValue(4,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Size 4";
+                CaptionClass=GetCaptionClassValue(4,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Difference 4";
+                CaptionClass=GetCaptionClassValue(4,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize04Style_G }
+
+    { 5079258;2;Field     ;
+                SourceExpr="Reference 5";
+                CaptionClass=GetCaptionClassValue(5,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Size 5";
+                CaptionClass=GetCaptionClassValue(5,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Difference 5";
+                CaptionClass=GetCaptionClassValue(5,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize05Style_G }
+
+    { 5079259;2;Field     ;
+                SourceExpr="Reference 6";
+                CaptionClass=GetCaptionClassValue(6,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Size 6";
+                CaptionClass=GetCaptionClassValue(6,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Difference 6";
+                CaptionClass=GetCaptionClassValue(6,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize06Style_G }
+
+    { 5079256;2;Field     ;
+                SourceExpr="Reference 7";
+                CaptionClass=GetCaptionClassValue(7,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Size 7";
+                CaptionClass=GetCaptionClassValue(7,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Difference 7";
+                CaptionClass=GetCaptionClassValue(7,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize07Style_G }
+
+    { 5079257;2;Field     ;
+                SourceExpr="Reference 8";
+                CaptionClass=GetCaptionClassValue(8,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Size 8";
+                CaptionClass=GetCaptionClassValue(8,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Difference 8";
+                CaptionClass=GetCaptionClassValue(8,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize08Style_G }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Reference 9";
+                CaptionClass=GetCaptionClassValue(9,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Size 9";
+                CaptionClass=GetCaptionClassValue(9,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Difference 9";
+                CaptionClass=GetCaptionClassValue(9,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize09Style_G }
+
+    { 5079255;2;Field     ;
+                SourceExpr="Reference 10";
+                CaptionClass=GetCaptionClassValue(10,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Size 10";
+                CaptionClass=GetCaptionClassValue(10,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Difference 10";
+                CaptionClass=GetCaptionClassValue(10,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize10Style_G }
+
+    { 5079252;2;Field     ;
+                SourceExpr="Reference 11";
+                CaptionClass=GetCaptionClassValue(11,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Size 11";
+                CaptionClass=GetCaptionClassValue(11,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Difference 11";
+                CaptionClass=GetCaptionClassValue(11,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize11Style_G }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Reference 12";
+                CaptionClass=GetCaptionClassValue(12,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Size 12";
+                CaptionClass=GetCaptionClassValue(12,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Difference 12";
+                CaptionClass=GetCaptionClassValue(12,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize12Style_G }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Reference 13";
+                CaptionClass=GetCaptionClassValue(13,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Size 13";
+                CaptionClass=GetCaptionClassValue(13,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079239;2;Field     ;
+                SourceExpr="Difference 13";
+                CaptionClass=GetCaptionClassValue(13,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize13Style_G }
+
+    { 5079251;2;Field     ;
+                SourceExpr="Reference 14";
+                CaptionClass=GetCaptionClassValue(14,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Size 14";
+                CaptionClass=GetCaptionClassValue(14,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Difference 14";
+                CaptionClass=GetCaptionClassValue(14,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize14Style_G }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Reference 15";
+                CaptionClass=GetCaptionClassValue(15,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Size 15";
+                CaptionClass=GetCaptionClassValue(15,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Difference 15";
+                CaptionClass=GetCaptionClassValue(15,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize15Style_G }
+
+    { 5079249;2;Field     ;
+                SourceExpr="Reference 16";
+                CaptionClass=GetCaptionClassValue(16,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Size 16";
+                CaptionClass=GetCaptionClassValue(16,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Difference 16";
+                CaptionClass=GetCaptionClassValue(16,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize16Style_G }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Reference 17";
+                CaptionClass=GetCaptionClassValue(17,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Size 17";
+                CaptionClass=GetCaptionClassValue(17,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Difference 17";
+                CaptionClass=GetCaptionClassValue(17,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize17Style_G }
+
+    { 5079247;2;Field     ;
+                SourceExpr="Reference 18";
+                CaptionClass=GetCaptionClassValue(18,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Size 18";
+                CaptionClass=GetCaptionClassValue(18,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Difference 18";
+                CaptionClass=GetCaptionClassValue(18,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize18Style_G }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Reference 19";
+                CaptionClass=GetCaptionClassValue(19,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Size 19";
+                CaptionClass=GetCaptionClassValue(19,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Difference 19";
+                CaptionClass=GetCaptionClassValue(19,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize19Style_G }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Reference 20";
+                CaptionClass=GetCaptionClassValue(20,Ref_G);
+                Visible=ShowRef_G;
+                Editable=FALSE }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Size 20";
+                CaptionClass=GetCaptionClassValue(20,'');
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;  // beterna FD 25.07.17
+                           END;
+                            }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Difference 20";
+                CaptionClass=GetCaptionClassValue(20,Diff_G);
+                Editable=FALSE;
+                StyleExpr=DiffSize20Style_G }
+
+  }
+  CODE
+  {
+    VAR
+      SizeCaption_G@5079200 : ARRAY [20] OF Code[10];
+      Diff_G@5079201 : TextConst 'DEU=Diff.;ENU=Diff.';
+      Ref_G@5079202 : TextConst 'DEU=Ref.;ENU=Ref.';
+      ShowRef_G@5079203 : Boolean;
+      DiffSize01Style_G@61700 : Text;
+      DiffSize02Style_G@61702 : Text;
+      DiffSize03Style_G@61703 : Text;
+      DiffSize04Style_G@61704 : Text;
+      DiffSize05Style_G@61705 : Text;
+      DiffSize06Style_G@61706 : Text;
+      DiffSize07Style_G@61707 : Text;
+      DiffSize08Style_G@61708 : Text;
+      DiffSize09Style_G@61709 : Text;
+      DiffSize10Style_G@61710 : Text;
+      DiffSize11Style_G@61711 : Text;
+      DiffSize12Style_G@61712 : Text;
+      DiffSize13Style_G@61713 : Text;
+      DiffSize14Style_G@61714 : Text;
+      DiffSize15Style_G@61715 : Text;
+      DiffSize16Style_G@61716 : Text;
+      DiffSize17Style_G@61717 : Text;
+      DiffSize18Style_G@61718 : Text;
+      DiffSize19Style_G@61719 : Text;
+      DiffSize20Style_G@61720 : Text;
+
+    LOCAL PROCEDURE ShowSize@1117300000(AdmeasProdRecordingLine_PT@5079201 : Record 5407730);
+    VAR
+      AdmeasProdRecordingLine_LT@5079200 : Record 5407730;
+      RecRef_LRR@5079203 : RecordRef;
+      FieldNo_L@5079202 : Integer;
+      i@5079204 : Integer;
+    BEGIN
+      CLEAR(SizeCaption_G);
+
+      AdmeasProdRecordingLine_LT.RESET;
+      AdmeasProdRecordingLine_LT.SETRANGE("Admeas. Prod. Dev. Doc. No.",AdmeasProdRecordingLine_PT."Admeas. Prod. Dev. Doc. No.");
+      AdmeasProdRecordingLine_LT.SETRANGE("Recording No.",AdmeasProdRecordingLine_PT."Recording No.");
+      AdmeasProdRecordingLine_LT.SETRANGE("Line Type",AdmeasProdRecordingLine_LT."Line Type"::Size);
+      IF AdmeasProdRecordingLine_LT.FINDFIRST THEN BEGIN
+        RecRef_LRR.GETTABLE(AdmeasProdRecordingLine_LT);
+        i := 1;
+        FOR FieldNo_L := AdmeasProdRecordingLine_LT.FIELDNO("Size 1") TO AdmeasProdRecordingLine_LT.FIELDNO("Size 20") DO BEGIN
+          SizeCaption_G[i] := FORMAT(RecRef_LRR.FIELD(FieldNo_L));
+          i += 1;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetCaptionClassValue@50000(FieldNo_P@50000 : Integer;PreFix_P@5079200 : Text) : Text;
+    BEGIN
+      IF (SizeCaption_G[FieldNo_P] = FORMAT(FieldNo_P)) OR (SizeCaption_G[FieldNo_P] = '') THEN
+        EXIT(' ');
+
+      IF PreFix_P <> '' THEN
+        EXIT(PreFix_P + ' ' + SizeCaption_G[FieldNo_P])
+      ELSE
+        EXIT(SizeCaption_G[FieldNo_P]);
+    END;
+
+    PROCEDURE SetShowReferences@5079207(Set_P@5079200 : Boolean);
+    BEGIN
+      ShowRef_G := Set_P;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE FieldEmphasis@61703(AdmeasProdRecordingLine_PT@61700 : Record 5407730);
+    VAR
+      DecBuffer_L@61701 : Decimal;
+    BEGIN
+      // beterna FD 25.07.17
+      CLEAR(DiffSize01Style_G);
+      CLEAR(DiffSize02Style_G);
+      CLEAR(DiffSize03Style_G);
+      CLEAR(DiffSize04Style_G);
+      CLEAR(DiffSize05Style_G);
+      CLEAR(DiffSize06Style_G);
+      CLEAR(DiffSize07Style_G);
+      CLEAR(DiffSize08Style_G);
+      CLEAR(DiffSize09Style_G);
+      CLEAR(DiffSize10Style_G);
+      CLEAR(DiffSize11Style_G);
+      CLEAR(DiffSize12Style_G);
+      CLEAR(DiffSize13Style_G);
+      CLEAR(DiffSize14Style_G);
+      CLEAR(DiffSize15Style_G);
+      CLEAR(DiffSize16Style_G);
+      CLEAR(DiffSize17Style_G);
+      CLEAR(DiffSize18Style_G);
+      CLEAR(DiffSize19Style_G);
+      CLEAR(DiffSize20Style_G);
+
+      WITH AdmeasProdRecordingLine_PT DO BEGIN
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,'0',"Reference 1","Reference 2","Difference 1",DiffSize01Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 1","Reference 2","Reference 3","Difference 2",DiffSize02Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 2","Reference 3","Reference 4","Difference 3",DiffSize03Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 3","Reference 4","Reference 5","Difference 4",DiffSize04Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 4","Reference 5","Reference 6","Difference 5",DiffSize05Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 5","Reference 6","Reference 7","Difference 6",DiffSize06Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 6","Reference 7","Reference 8","Difference 7",DiffSize07Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 7","Reference 8","Reference 9","Difference 8",DiffSize08Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 8","Reference 9","Reference 10","Difference 9",DiffSize09Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 9","Reference 10","Reference 11","Difference 10",DiffSize10Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 10","Reference 11","Reference 12","Difference 11",DiffSize11Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 11","Reference 12","Reference 13","Difference 12",DiffSize12Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 12","Reference 13","Reference 14","Difference 13",DiffSize13Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 13","Reference 14","Reference 15","Difference 14",DiffSize14Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 14","Reference 15","Reference 16","Difference 15",DiffSize15Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 15","Reference 16","Reference 17","Difference 16",DiffSize16Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 16","Reference 17","Reference 18","Difference 17",DiffSize17Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 17","Reference 18","Reference 19","Difference 18",DiffSize18Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 18","Reference 19","Reference 20","Difference 19",DiffSize19Style_G);
+        CalcStyleEmphasis(AdmeasProdRecordingLine_PT,"Reference 19","Reference 20",'0',"Difference 20",DiffSize20Style_G);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna FD 25.07.17  - FieldEmphasis
+    }
+    END.
+  }
+}
+

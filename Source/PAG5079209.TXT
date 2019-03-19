@@ -1,0 +1,257 @@
+﻿OBJECT Page 5079209 Sizes Assigned Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,SRT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Größen zugeordnet;
+               ENU=Sizes Assigned];
+    SourceTable=Table5079208;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 //Ermittlung der Länder, welche Landesspez. Größen haben
+                 MatrixMgt_GC.GetCountriesForSizeTranslation(Rec."Size Run",CountryArray_G);//FN ROP 25.06.18
+               END;
+
+    OnAfterGetRecord=VAR
+                       MatrixMgt_LC@5079200 : Codeunit 5079202;
+                     BEGIN
+                       Descrip_G := '';
+                       IF Size <> '' THEN BEGIN
+                         IF SizeRunsTotal_GT.GET("Size Run") THEN
+                           Descrip_G := SizeRunsTotal_GT.Description + ' ' + Text5079200_G + ' ' + Size;
+                       END;
+
+                       MatrixMgt_LC.GetCountrySizeTranslations(Rec,CountryArray_G,SizeTranslationArray_G);//FN ROP 25.06.18
+
+                       SetVisibility;//FN ROP 25.06.18
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Size }
+
+    { 4   ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Sequence }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Print Size";
+                Visible=false }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Descrip_G;
+                Editable=FALSE }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Statistic Size Run";
+                Visible=FALSE }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Statistic Size";
+                Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                Name=Country Size 1;
+                SourceExpr=SizeTranslationArray_G[1];
+                CaptionClass=CountryArray_G[1];
+                Visible=FieldCaptionVisible1_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[1],SizeTranslationArray_G[1]);
+                           END;
+                            }
+
+    { 5079202;2;Field     ;
+                Name=Country Size 2;
+                SourceExpr=SizeTranslationArray_G[2];
+                CaptionClass=CountryArray_G[2];
+                Visible=FieldCaptionVisible2_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[2],SizeTranslationArray_G[2]);
+                           END;
+                            }
+
+    { 5079203;2;Field     ;
+                Name=Country Size 3;
+                SourceExpr=SizeTranslationArray_G[3];
+                CaptionClass=CountryArray_G[3];
+                Visible=FieldCaptionVisible3_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[3],SizeTranslationArray_G[3]);
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                Name=Country Size 4;
+                SourceExpr=SizeTranslationArray_G[4];
+                CaptionClass=CountryArray_G[4];
+                Visible=FieldCaptionVisible4_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[4],SizeTranslationArray_G[4]);
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                Name=Country Size 5;
+                SourceExpr=SizeTranslationArray_G[5];
+                CaptionClass=CountryArray_G[5];
+                Visible=FieldCaptionVisible5_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[5],SizeTranslationArray_G[5]);
+                           END;
+                            }
+
+    { 5079206;2;Field     ;
+                Name=Country Size 6;
+                SourceExpr=SizeTranslationArray_G[6];
+                CaptionClass=CountryArray_G[6];
+                Visible=FieldCaptionVisible6_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[6],SizeTranslationArray_G[6]);
+                           END;
+                            }
+
+    { 5079207;2;Field     ;
+                Name=Country Size 7;
+                SourceExpr=SizeTranslationArray_G[7];
+                CaptionClass=CountryArray_G[7];
+                Visible=FieldCaptionVisible7_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[7],SizeTranslationArray_G[7]);
+                           END;
+                            }
+
+    { 5079208;2;Field     ;
+                Name=Country Size 8;
+                SourceExpr=SizeTranslationArray_G[8];
+                CaptionClass=CountryArray_G[8];
+                Visible=FieldCaptionVisible8_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[8],SizeTranslationArray_G[8]);
+                           END;
+                            }
+
+    { 5079209;2;Field     ;
+                Name=Country Size 9;
+                SourceExpr=SizeTranslationArray_G[9];
+                CaptionClass=CountryArray_G[9];
+                Visible=FieldCaptionVisible9_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[9],SizeTranslationArray_G[9]);
+                           END;
+                            }
+
+    { 5079210;2;Field     ;
+                Name=Country Size 10;
+                SourceExpr=SizeTranslationArray_G[10];
+                CaptionClass=CountryArray_G[10];
+                Visible=FieldCaptionVisible10_G;
+                OnValidate=BEGIN
+                             CLEAR(MatrixMgt_GC);
+                             MatrixMgt_GC.SetCountrySizeTranslation(Rec,CountryArray_G[10],SizeTranslationArray_G[10]);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixMgt_GC@5079202 : Codeunit 5079202;
+      SizeRunsTotal_GT@1117300000 : Record 5079205;
+      Descrip_G@1000 : Text[250];
+      Text5079200_G@1002 : TextConst 'DEU=Größe;ENU=Size';
+      SizeTranslationArray_G@5079200 : ARRAY [10] OF Code[10];
+      CountryArray_G@5079201 : ARRAY [10] OF Code[10];
+      FieldCaptionVisible1_G@5079203 : Boolean;
+      FieldCaptionVisible2_G@5079204 : Boolean;
+      FieldCaptionVisible3_G@5079205 : Boolean;
+      FieldCaptionVisible4_G@5079206 : Boolean;
+      FieldCaptionVisible5_G@5079210 : Boolean;
+      FieldCaptionVisible6_G@5079209 : Boolean;
+      FieldCaptionVisible7_G@5079208 : Boolean;
+      FieldCaptionVisible8_G@5079207 : Boolean;
+      FieldCaptionVisible9_G@5079212 : Boolean;
+      FieldCaptionVisible10_G@5079211 : Boolean;
+
+    LOCAL PROCEDURE RefreshVisibility@5079200();
+    BEGIN
+      ResetVisibility;
+      SetVisibility;
+    END;
+
+    LOCAL PROCEDURE ResetVisibility@5079201();
+    BEGIN
+      FieldCaptionVisible1_G := FALSE;
+      FieldCaptionVisible2_G := FALSE;
+      FieldCaptionVisible3_G := FALSE;
+      FieldCaptionVisible4_G := FALSE;
+      FieldCaptionVisible5_G := FALSE;
+      FieldCaptionVisible6_G := FALSE;
+      FieldCaptionVisible7_G := FALSE;
+      FieldCaptionVisible8_G := FALSE;
+      FieldCaptionVisible9_G := FALSE;
+      FieldCaptionVisible10_G := FALSE;
+    END;
+
+    LOCAL PROCEDURE SetVisibility@5079202();
+    BEGIN
+      IF CountryArray_G[1] <> '' THEN BEGIN
+        FieldCaptionVisible1_G := TRUE;
+      END;
+      IF CountryArray_G[2] <> '' THEN BEGIN
+        FieldCaptionVisible2_G := TRUE;
+      END;
+      IF CountryArray_G[3] <> '' THEN BEGIN
+        FieldCaptionVisible3_G := TRUE;
+      END;
+      IF CountryArray_G[4] <> '' THEN BEGIN
+        FieldCaptionVisible4_G := TRUE;
+      END;
+      IF CountryArray_G[5] <> '' THEN BEGIN
+        FieldCaptionVisible5_G := TRUE;
+      END;
+      IF CountryArray_G[6] <> '' THEN BEGIN
+        FieldCaptionVisible6_G := TRUE;
+      END;
+      IF CountryArray_G[7] <> '' THEN BEGIN
+        FieldCaptionVisible7_G := TRUE;
+      END;
+      IF CountryArray_G[8] <> '' THEN BEGIN
+        FieldCaptionVisible8_G := TRUE;
+      END;
+      IF CountryArray_G[9] <> '' THEN BEGIN
+        FieldCaptionVisible9_G := TRUE;
+      END;
+      IF CountryArray_G[10] <> '' THEN BEGIN
+        FieldCaptionVisible10_G := TRUE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

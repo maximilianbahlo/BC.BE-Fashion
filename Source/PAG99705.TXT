@@ -1,0 +1,520 @@
+﻿OBJECT Page 99705 Where Used?
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.08.15;
+    Time=14:45:49;
+    Version List=BE-terna bsf 018;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Wo benutzt?;
+               ENU=Where Used?];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2000000001;
+    DelayedInsert=No;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(10);
+                 SETFILTER(Type,'>0');
+                 FILTERGROUP(0);
+                 CountSearchObjects;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetEnabled;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300008;  ;ActionContainer;
+                      CaptionML=DEU=Allgemein;
+                      ActionContainerType=ActionItems }
+      { 50000   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Functions] }
+      { 1117300009;2 ;Action    ;
+                      Name=Export MetaData;
+                      CaptionML=[DEU=Export MetaData;
+                                 ENU=Export MetaData];
+                      Image=Export;
+                      OnAction=BEGIN
+                                 ExportMetaData;
+                               END;
+                                }
+      { 1117300010;2 ;Action    ;
+                      Name=Export User Code;
+                      CaptionML=[DEU=Export User Code;
+                                 ENU=Export User Code];
+                      Image=Export1099;
+                      OnAction=BEGIN
+                                 ExportUserCode;
+                               END;
+                                }
+      { 1117300011;2 ;Action    ;
+                      Name=Export C/AL;
+                      CaptionML=[DEU=Export C/AL;
+                                 ENU=Export C/AL];
+                      Image=ExportAttachment;
+                      OnAction=BEGIN
+                                 ExportUserALCode;
+                               END;
+                                }
+      { 1117300012;2 ;Action    ;
+                      Name=Where Used?;
+                      CaptionML=[DEU=Wo benutzt?;
+                                 ENU=Where Used?];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Questionaire;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ObjectMetadata_LT@63000 : Record 2000000071;
+                                 ObjectData_LTT@72300 : TEMPORARY Record 99702;
+                                 Object_LT@72301 : Record 2000000001;
+                               BEGIN
+                                 SetFilterToObject(Object_LT);
+                                 ObjectMetadata_LT.GET(Type,ID);
+                                 ObjectData_LTT.WhereUsedGlobal(ObjectMetadata_LT,Object_LT);
+                               END;
+                                }
+      { 50001   ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50002   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Object Meta Data;
+                                 ENU=Object Meta Data] }
+      { 1117300014;2 ;Action    ;
+                      Name=Trigger/Functions;
+                      CaptionML=[DEU=Trigger/Funktionen;
+                                 ENU=Trigger/Functions];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ObjectMetadata_LT@63000 : Record 2000000071;
+                                 ObjectData_LTT@72300 : TEMPORARY Record 99702;
+                                 Object_LT@72301 : Record 2000000001;
+                               BEGIN
+                                 SetFilterToObject(Object_LT);
+                                 ObjectMetadata_LT.GET(Type,ID);
+                                 ObjectData_LTT.ShowTrigger(ObjectMetadata_LT,Object_LT);
+                               END;
+                                }
+      { 1117300015;2 ;Action    ;
+                      Name=Fields;
+                      CaptionML=[DEU=Felder;
+                                 ENU=Fields];
+                      Promoted=Yes;
+                      Enabled=FieldsEnabled_G;
+                      PromotedIsBig=Yes;
+                      Image=Filed;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ObjectMetadata_LT@63000 : Record 2000000071;
+                                 ObjectData_LTT@72300 : TEMPORARY Record 99702;
+                                 Object_LT@72301 : Record 2000000001;
+                               BEGIN
+                                 SetFilterToObject(Object_LT);
+                                 ObjectMetadata_LT.GET(Type,ID);
+                                 ObjectData_LTT.ShowFields(ObjectMetadata_LT,Object_LT);
+                               END;
+                                }
+      { 1117300016;2 ;Action    ;
+                      Name=Search Text;
+                      CaptionML=[DEU=Textsuche;
+                                 ENU=Search Text];
+                      ToolTipML=[DEU=Sucht in allen MARKIERTEN Objekte nach den Suchtexten 1 bis 4.;
+                                 ENU=Searches in all SELECTED objects the search texts 1 to 4.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Find;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ObjectMetadata_LT@63000 : Record 2000000071;
+                                 ObjectData_LTT@1117300000 : TEMPORARY Record 99702;
+                                 Object_LT@72300 : Record 2000000001;
+                                 SearchText_L@1117300002 : ARRAY [4] OF Text;
+                                 i@1117300001 : Integer;
+                               BEGIN
+                                 SetFilterToObject(Object_LT);
+
+                                 ObjectMetadata_LT.GET(Type,ID);
+                                 FOR i:=1 TO ARRAYLEN(SearchText_G) DO
+                                   SearchText_L[i] := SearchText_G[i];
+                                 FOR i:=1 TO ARRAYLEN(SearchText_L) DO
+                                   ObjectData_LTT.WhereUsedText(SearchText_L[i],ObjectData_LTT,ObjectMetadata_LT,Object_LT);
+                                 IF ObjectData_LTT.FINDSET THEN
+                                   PAGE.RUN(99707,ObjectData_LTT);
+
+                                 CLEAR(SearchText_G);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 72300;1  ;Group     ;
+                CaptionML=[DEU=Filter für Objektsuche;
+                           ENU=Filter for Object Search];
+                GroupType=Group }
+
+    { 72306;2  ;Field     ;
+                CaptionML=[DEU=Anzahl Objekte in Suche;
+                           ENU=Object count for Search];
+                SourceExpr=SearchObjectCount_G;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              ShowSearchObjects;
+                            END;
+                             }
+
+    { 72302;2  ;Field     ;
+                CaptionML=[DEU=Objekttyp Filter;
+                           ENU=Object Type Filter];
+                SourceExpr=TypeFilter_G;
+                OnValidate=VAR
+                             Object_LT@72300 : Record 2000000001;
+                           BEGIN
+                             TypeFilter_G := MakeOptionFilter(TypeFilter_G);
+                             Object_LT.SETFILTER(Type,TypeFilter_G);
+                             TypeFilter_G := Object_LT.GETFILTER(Type);
+                             CountSearchObjects;
+                           END;
+                            }
+
+    { 72301;2  ;Field     ;
+                CaptionML=[DEU=Objekt ID Filter;
+                           ENU=Object ID Filter];
+                SourceExpr=IdFilter_G;
+                TableRelation=Object.ID WHERE (Type=FILTER(<>TableData));
+                OnValidate=VAR
+                             Object_LT@72300 : Record 2000000001;
+                           BEGIN
+                             Object_LT.SETFILTER(ID,IdFilter_G);
+                             IdFilter_G := Object_LT.GETFILTER(ID);
+                             CountSearchObjects;
+                           END;
+                            }
+
+    { 72303;2  ;Field     ;
+                CaptionML=[DEU=Objektname Filter;
+                           ENU=Object Name Filter];
+                SourceExpr=NameFilter_G;
+                OnValidate=VAR
+                             Object_LT@72300 : Record 2000000001;
+                           BEGIN
+                             Object_LT.SETFILTER(Name,NameFilter_G);
+                             NameFilter_G := Object_LT.GETFILTER(Name);
+                             CountSearchObjects;
+                           END;
+                            }
+
+    { 72304;2  ;Field     ;
+                CaptionML=[DEU=Versionsliste Filter;
+                           ENU=Version List Filter];
+                SourceExpr=VersionFilter_G;
+                OnValidate=VAR
+                             Object_LT@72300 : Record 2000000001;
+                           BEGIN
+                             Object_LT.SETFILTER("Version List",VersionFilter_G);
+                             VersionFilter_G := Object_LT.GETFILTER("Version List");
+                             CountSearchObjects;
+                           END;
+                            }
+
+    { 72305;2  ;Field     ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date Filter];
+                SourceExpr=DateFilter_G;
+                OnValidate=VAR
+                             ApplicationManagement_LC@72300 : Codeunit 1;
+                             Object_LT@72301 : Record 2000000001;
+                           BEGIN
+                             ApplicationManagement_LC.MakeDateFilter(DateFilter_G);
+                             Object_LT.SETFILTER(Date,DateFilter_G);
+                             DateFilter_G := Object_LT.GETFILTER(Date);
+                             CountSearchObjects;
+                           END;
+                            }
+
+    { 1117300017;1;Group  ;
+                CaptionML=[DEU=Textsuche;
+                           ENU=Text Search];
+                GroupType=Group }
+
+    { 1117300018;2;Field  ;
+                CaptionML=DEU=Suchtext 1;
+                SourceExpr=SearchText_G[1];
+                Editable=TRUE }
+
+    { 1117300019;2;Field  ;
+                CaptionML=DEU=Suchtext 2;
+                SourceExpr=SearchText_G[2];
+                Editable=TRUE }
+
+    { 1117300020;2;Field  ;
+                CaptionML=DEU=Suchtext 3;
+                SourceExpr=SearchText_G[3];
+                Editable=TRUE }
+
+    { 1117300021;2;Field  ;
+                CaptionML=DEU=Suchtext 4;
+                SourceExpr=SearchText_G[4];
+                Editable=TRUE }
+
+    { 1117300001;1;Group  ;
+                CaptionML=[DEU=Objekte;
+                           ENU=Objects];
+                GroupType=Repeater }
+
+    { 63000;2  ;Field     ;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                SourceExpr=Type;
+                Editable=FALSE }
+
+    { 63001;2  ;Field     ;
+                CaptionML=[DEU=ID;
+                           ENU=ID];
+                SourceExpr=ID;
+                Editable=FALSE }
+
+    { 63002;2  ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 63008;2  ;Field     ;
+                AssistEdit=No;
+                CaptionML=[DEU=Übersetzung;
+                           ENU=Caption];
+                SourceExpr=Caption;
+                Editable=FALSE }
+
+    { 63007;2  ;Field     ;
+                CaptionML=[DEU=Versionsliste;
+                           ENU=Version List];
+                SourceExpr="Version List";
+                Editable=FALSE }
+
+    { 63003;2  ;Field     ;
+                CaptionML=[DEU=Geändert;
+                           ENU=Modified];
+                SourceExpr=Modified;
+                Editable=FALSE }
+
+    { 63005;2  ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                SourceExpr=Date;
+                Editable=FALSE }
+
+    { 63006;2  ;Field     ;
+                CaptionML=[DEU=Zeit;
+                           ENU=Time];
+                SourceExpr=Time;
+                Editable=FALSE }
+
+    { 63004;2  ;Field     ;
+                CaptionML=[DEU=Kompiliert;
+                           ENU=Compiled];
+                SourceExpr=Compiled;
+                Editable=FALSE }
+
+    { 63009;2  ;Field     ;
+                CaptionML=[DEU=Gesperrt;
+                           ENU=Locked];
+                SourceExpr=Locked;
+                Editable=FALSE }
+
+    { 63010;2  ;Field     ;
+                CaptionML=[DEU=Gesperrt von;
+                           ENU=Locked By];
+                SourceExpr="Locked By";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      SearchText_G@1117300001 : ARRAY [4] OF Text;
+      FieldsEnabled_G@62300 : Boolean;
+      TypeFilter_G@72300 : Text;
+      IdFilter_G@72301 : Text;
+      NameFilter_G@72302 : Text;
+      VersionFilter_G@72303 : Text;
+      DateFilter_G@72304 : Text;
+      SearchObjectCount_G@72305 : Integer;
+
+    PROCEDURE SetEnabled@62300();
+    BEGIN
+      FieldsEnabled_G := Type IN [Type::Table,Type::TableData];
+    END;
+
+    PROCEDURE ExportMetaData@63001();
+    VAR
+      ObjectMetadata_LT@63004 : Record 2000000071;
+      FileName_L@63003 : Text;
+      OTypeText_L@63002 : Text;
+      File_L@63001 : File;
+      InStream_L@63000 : InStream;
+    BEGIN
+      ObjectMetadata_LT.GET(Type,ID);
+      ObjectMetadata_LT.CALCFIELDS(Metadata);
+      IF NOT ObjectMetadata_LT.Metadata.HASVALUE THEN
+        EXIT;
+      OTypeText_L := FORMAT(ObjectMetadata_LT."Object Type");
+      FileName_L := 'NAVMETADATA_'+FORMAT(OTypeText_L[1])+FORMAT(ObjectMetadata_LT."Object ID")+'.XML';
+      ObjectMetadata_LT.Metadata.CREATEINSTREAM(InStream_L);
+      DOWNLOADFROMSTREAM(InStream_L,'Download Object Metadata','','XML File *.XML| *.XML',FileName_L);
+    END;
+
+    PROCEDURE ExportUserCode@63002();
+    VAR
+      ObjectMetadata_LT@63004 : Record 2000000071;
+      FileName_L@63003 : Text;
+      OTypeText_L@63002 : Text;
+      File_L@63001 : File;
+      InStream_L@63000 : InStream;
+    BEGIN
+      ObjectMetadata_LT.GET(Type,ID);
+      ObjectMetadata_LT.CALCFIELDS("User Code");
+      IF NOT ObjectMetadata_LT."User Code".HASVALUE THEN
+        EXIT;
+      OTypeText_L := FORMAT(ObjectMetadata_LT."Object Type");
+      FileName_L := 'NAVUSERCODE_'+FORMAT(OTypeText_L[1])+FORMAT(ObjectMetadata_LT."Object ID")+'.TXT';
+      ObjectMetadata_LT."User Code".CREATEINSTREAM(InStream_L);
+      DOWNLOADFROMSTREAM(InStream_L,'Download User Code','','TXT File *.TXT| *.TXT',FileName_L);
+    END;
+
+    PROCEDURE ExportUserALCode@63004();
+    VAR
+      ObjectMetadata_LT@63004 : Record 2000000071;
+      FileName_L@63003 : Text;
+      OTypeText_L@63002 : Text;
+      File_L@63001 : File;
+      InStream_L@63000 : InStream;
+    BEGIN
+      ObjectMetadata_LT.GET(Type,ID);
+      ObjectMetadata_LT.CALCFIELDS("User AL Code");
+      IF NOT ObjectMetadata_LT."User AL Code".HASVALUE THEN
+        EXIT;
+      OTypeText_L := FORMAT(ObjectMetadata_LT."Object Type");
+      FileName_L := 'NAVUSERALCODE_'+FORMAT(OTypeText_L[1])+FORMAT(ObjectMetadata_LT."Object ID")+'.TXT';
+      ObjectMetadata_LT."User AL Code".CREATEINSTREAM(InStream_L);
+      DOWNLOADFROMSTREAM(InStream_L,'Download User AL Code','','TXT File *.TXT| *.TXT',FileName_L);
+    END;
+
+    LOCAL PROCEDURE SetFilterToObject@72317(VAR Object_PT@72300 : Record 2000000001);
+    BEGIN
+      IF TypeFilter_G = '<>TableData&<>System&<>FieldNumber' THEN
+        TypeFilter_G := '';
+      Object_PT.RESET;
+      IF TypeFilter_G = '' THEN
+        Object_PT.SETFILTER(Type,'<>TableData&<>System&<>FieldNumber')
+      ELSE
+        Object_PT.SETFILTER(Type,TypeFilter_G + '&<>TableData&<>System&<>FieldNumber');
+      Object_PT.SETRANGE("Company Name" ,'');
+      Object_PT.SETFILTER(ID            ,IdFilter_G);
+      Object_PT.SETFILTER(Name          ,NameFilter_G);
+      Object_PT.SETFILTER(Date          ,DateFilter_G);
+      Object_PT.SETFILTER("Version List",VersionFilter_G);
+    END;
+
+    LOCAL PROCEDURE ShowSearchObjects@72310();
+    VAR
+      Object_LT@72300 : Record 2000000001;
+    BEGIN
+      SetFilterToObject(Object_LT);
+      PAGE.RUN(99705,Object_LT);
+    END;
+
+    LOCAL PROCEDURE CountSearchObjects@72304();
+    VAR
+      Object_LT@72300 : Record 2000000001;
+    BEGIN
+      SetFilterToObject(Object_LT);
+      SearchObjectCount_G := Object_LT.COUNT;
+    END;
+
+    LOCAL PROCEDURE MakeOptionFilter@8(OptionFilterText_P@1000 : Text) NewFilter_R : Text;
+    VAR
+      Part_L@72301 : Text;
+      Loop_L@72302 : Integer;
+    BEGIN
+      IF OptionFilterText_P = '' THEN
+        EXIT;
+      FOR Loop_L := 1 TO STRLEN(OptionFilterText_P) DO BEGIN
+        IF FORMAT(OptionFilterText_P[Loop_L]) IN ['.','<','>','*','?','|'] THEN BEGIN
+          IF Part_L <> '' THEN BEGIN
+            NewFilter_R := NewFilter_R + GetObjectTypeOption(Part_L);
+            Part_L := '';
+          END;
+          NewFilter_R := NewFilter_R + FORMAT(OptionFilterText_P[Loop_L]);
+        END ELSE
+          Part_L := Part_L + FORMAT(OptionFilterText_P[Loop_L]);
+      END;
+      IF Part_L <> '' THEN BEGIN
+        NewFilter_R := NewFilter_R + GetObjectTypeOption(Part_L);
+        Part_L := '';
+      END;
+    END;
+
+    LOCAL PROCEDURE GetObjectTypeOption@72303(SearchText_P@72300 : Text) : Text;
+    BEGIN
+      CASE TRUE OF
+        UPPERCASE(SearchText_P) = 'TABLE'     : EXIT('Table');
+        UPPERCASE(SearchText_P) = 'REPORT'    : EXIT('Report');
+        UPPERCASE(SearchText_P) = 'CODEUNIT'  : EXIT('Codeunit');
+        UPPERCASE(SearchText_P) = 'XMLPORT'   : EXIT('XMLport');
+        UPPERCASE(SearchText_P) = 'MENUSUIITE': EXIT('Menusuite');
+        UPPERCASE(SearchText_P) = 'PAGE'      : EXIT('Page');
+        UPPERCASE(SearchText_P) = 'QUERY'     : EXIT('Query');
+        UPPERCASE(SearchText_P) = 'TABELLE'   : EXIT('Table');
+        UPPERCASE(SearchText_P) = 'BERICHT'   : EXIT('Report');
+        UPPERCASE(SearchText_P) = 'SEITE'     : EXIT('Page');
+        UPPERCASE(SearchText_P) = 'ABFRAGE'   : EXIT('Query');
+      END;
+
+      CASE TRUE OF
+        COPYSTR('TABLE'     ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Table');
+        COPYSTR('REPORT'    ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Report');
+        COPYSTR('CODEUNIT'  ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Codeunit');
+        COPYSTR('XMLPORT'   ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('XMLport');
+        COPYSTR('MENUSUIITE',1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Menusuite');
+        COPYSTR('PAGE'      ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Page');
+        COPYSTR('QUERY'     ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Query');
+        COPYSTR('TABELLE'   ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Table');
+        COPYSTR('BERICHT'   ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Report');
+        COPYSTR('SEITE'     ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Page');
+        COPYSTR('ABFRAGE'   ,1,STRLEN(SearchText_P)) = UPPERCASE(SearchText_P) : EXIT('Query');
+      END;
+
+      CASE TRUE OF
+        STRPOS('TABLE'     ,UPPERCASE(SearchText_P)) > 0 : EXIT('Table');
+        STRPOS('REPORT'    ,UPPERCASE(SearchText_P)) > 0 : EXIT('Report');
+        STRPOS('CODEUNIT'  ,UPPERCASE(SearchText_P)) > 0 : EXIT('Codeunit');
+        STRPOS('XMLPORT'   ,UPPERCASE(SearchText_P)) > 0 : EXIT('XMLport');
+        STRPOS('MENUSUIITE',UPPERCASE(SearchText_P)) > 0 : EXIT('Menusuite');
+        STRPOS('PAGE'      ,UPPERCASE(SearchText_P)) > 0 : EXIT('Page');
+        STRPOS('QUERY'     ,UPPERCASE(SearchText_P)) > 0 : EXIT('Query');
+        STRPOS('TABELLE'   ,UPPERCASE(SearchText_P)) > 0 : EXIT('Table');
+        STRPOS('BERICHT'   ,UPPERCASE(SearchText_P)) > 0 : EXIT('Report');
+        STRPOS('SEITE'     ,UPPERCASE(SearchText_P)) > 0 : EXIT('Page');
+        STRPOS('ABFRAGE'   ,UPPERCASE(SearchText_P)) > 0 : EXIT('Query');
+      ELSE
+        EXIT(SearchText_P);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

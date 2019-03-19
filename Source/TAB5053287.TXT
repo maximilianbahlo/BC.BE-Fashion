@@ -1,0 +1,167 @@
+﻿OBJECT Table 5053287 Line Campaign Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location,POS,POS Process No.,Receipt No.;
+    OnInsert=VAR
+               POSFunctions_LC@1119402000 : Codeunit 5053261;
+             BEGIN
+             END;
+
+    OnModify=VAR
+               POSFunctions_LC@1119402000 : Codeunit 5053261;
+             BEGIN
+             END;
+
+    OnDelete=VAR
+               LineCampaignAssignedTrans_LT@1117300000 : Record 5053288;
+             BEGIN
+               LineCampaignAssignedTrans_LT.RESET();
+               LineCampaignAssignedTrans_LT.SETRANGE(Location,Location);
+               LineCampaignAssignedTrans_LT.SETRANGE(POS,POS);
+               LineCampaignAssignedTrans_LT.SETRANGE("POS Process No.","POS Process No.");
+               LineCampaignAssignedTrans_LT.SETRANGE("Receipt No.","Receipt No.");
+               LineCampaignAssignedTrans_LT.SETRANGE("Receipt Line No.","Receipt Line No.");
+               LineCampaignAssignedTrans_LT.SETRANGE("Line No.","Line No.");
+               LineCampaignAssignedTrans_LT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Bonzeilen zugeordneten Kampagnen;
+               ENU=Receipt Line Campaign Assigned;
+               ESP=Campaña línea recibo asignada;
+               FRA=Ligne bon campagne attribuée;
+               ITA=Campagna assegnata a riga scontrino;
+               DES=Bonzeilen zugeordneten Kampagnen;
+               DEA=Bonzeilen zugeordneten Kampagnen];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.;
+                                                              ESP=Nº línea recibo;
+                                                              FRA=Nº ligne bon;
+                                                              ITA=Num. riga scontrino;
+                                                              DES=Bonzeilennr.;
+                                                              DEA=Bonzeilennr.] }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.;
+                                                              ESP=Nº línea;
+                                                              FRA=Nº ligne;
+                                                              ITA=Num. riga;
+                                                              DES=Zeilennr.;
+                                                              DEA=Zeilennr.] }
+    { 10  ;   ;Campaign No.        ;Code20        ;CaptionML=[DEU=Kampagnencode;
+                                                              ENU=Campaign Code;
+                                                              ESP=Código campaña;
+                                                              FRA=Code campagne;
+                                                              ITA=Codice campagna;
+                                                              DES=Kampagnencode;
+                                                              DEA=Kampagnencode] }
+    { 101 ;   ;Reversal            ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Reversal;
+                                                              ESP=Anulación;
+                                                              FRA=Annulation;
+                                                              ITA=Storno;
+                                                              DES=Storno;
+                                                              DEA=Storno] }
+    { 102 ;   ;DoNotPrint          ;Boolean       ;CaptionML=[DEU=Nicht drucken;
+                                                              ENU=Do not print;
+                                                              ESP=No imprimir;
+                                                              FRA=Ne pas imprimer;
+                                                              ITA=Non stampare;
+                                                              DES=Nicht drucken;
+                                                              DEA=Nicht drucken] }
+    { 103 ;   ;Print in Line       ;Boolean       ;CaptionML=[DEU=In Zeile andrucken;
+                                                              ENU=Print in Line;
+                                                              ESP=Imprimir en línea;
+                                                              FRA=Imprimer dans ligne;
+                                                              ITA=Stampare in riga;
+                                                              DES=In Zeile andrucken;
+                                                              DEA=In Zeile andrucken] }
+    { 200 ;   ;Discount Amount (LCY);Decimal      ;CaptionML=[DEU=Rabattbetrag (MW);
+                                                              ENU=Discount Amount (LCY);
+                                                              ESP=Use la cantidad (MW);
+                                                              FRA=quantité d'utilisation (MW);
+                                                              ITA=Uso quantità (MW);
+                                                              DES=Rabattbetrag (MW);
+                                                              DEA=Rabattbetrag (MW)] }
+    { 300 ;   ;Discount Type       ;Option        ;OptionCaptionML=[DEU=Zeilen,Bon;
+                                                                    ENU=Lines,Receipt;
+                                                                    ESP=Líneas, Bon;
+                                                                    FRA=Lignes, Bon;
+                                                                    ITA=Lines, Bon;
+                                                                    DES=Zeilen,Bon;
+                                                                    DEA=Zeilen,Bon];
+                                                   OptionString=Lines,Receipt }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=SQL archiviert;
+                                                              ENU=SQL archived;
+                                                              ESP=Archivado en SQL;
+                                                              FRA=SQL archivé;
+                                                              ITA=Archiviato SQL;
+                                                              DES=SQL archiviert;
+                                                              DEA=SQL archiviert] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.,Receipt Line No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

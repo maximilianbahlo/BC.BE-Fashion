@@ -1,0 +1,51 @@
+﻿OBJECT Page 5407539 Import/Export Paths
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.01.18;
+    Time=12:00:00;
+    Version List=FN10.07;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Import-/Exportpfade;
+               ENU=Import/Export Paths];
+    SourceTable=Table5407539;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5407539;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407540;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5407541;2;Field     ;
+                SourceExpr=Code }
+
+    { 5407542;2;Field     ;
+                SourceExpr=Description }
+
+    { 5407543;2;Field     ;
+                SourceExpr="Productive Path" }
+
+    { 5407544;2;Field     ;
+                SourceExpr="Test Path" }
+
+    { 5407545;2;Field     ;
+                SourceExpr="File Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      # 1077
+    }
+    END.
+  }
+}
+

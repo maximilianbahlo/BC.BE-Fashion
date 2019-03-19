@@ -4,7 +4,7 @@
   {
     Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW111.00.00.21836,FN7.00;
   }
   PROPERTIES
   {
@@ -675,6 +675,21 @@
         FilterString += '|' + MyNo;
     END;
 
+    PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CreateDateFilter_FN@5079203(VAR DateFilterText_P@1140000 : Text[250]);
+    VAR
+      Item_LT@1140001 : Record 27;
+    BEGIN
+      // Fashion...
+      MakeDateFilter(DateFilterText_P);
+      Item_LT.SETFILTER("Date Filter",DateFilterText_P);
+      DateFilterText_P := Item_LT.GETFILTER("Date Filter");
+      // ...Fashion
+    END;
+
     [External]
     PROCEDURE RemoveMessageTrailingDots@24(Message@1000 : Text) : Text;
     BEGIN
@@ -688,7 +703,7 @@
     END;
 
     [External]
-    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
+    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
     BEGIN
       ErrorMessageField2 := '';
       ErrorMessageField3 := '';

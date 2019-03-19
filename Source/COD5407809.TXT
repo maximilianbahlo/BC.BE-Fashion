@@ -1,0 +1,30 @@
+﻿OBJECT Codeunit 5407809 P_5079400_FNSalesOrder_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Page,5079400,OnAfterActionEvent,SetCustomerBlockReason)]
+    LOCAL PROCEDURE OnSalesHeaderChangeBlockReason_FN@5079214(VAR Rec@5079200 : Record 36);
+    VAR
+      CustomerBlockReasonMgt_LC@5079201 : Codeunit 5138653;
+    BEGIN
+      CustomerBlockReasonMgt_LC.OnSalesHeaderChangeBlockReason_FN(Rec);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,525 @@
+﻿OBJECT Page 5407804 Inventory Matrix Restacking
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bestandsanzeige Matrix Umschichtung;
+               ENU=Inventory Matrix Restacking];
+    SourceTable=Table27;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 Restacking_Quantity := 1;
+                 CurrPage.MatrixSub.PAGE.SetRestacking(Restacking_Type,Restacking_Quantity);
+                 CurrPage.AttachmentPreviewPart.PAGE.SetFlowFilterMode(TRUE);
+                 ShowInventory_G := TRUE;
+               END;
+
+    OnClosePage=VAR
+                  InvRestackingLines_LT@5079200 : Record 5407803;
+                  Text001_L@5079202 : TextConst 'DEU=%1 gefunden für %2 %3. Änderungen verwerfen?';
+                  Text002_L@5079201 : TextConst 'DEU=Bereits gedruckte %1 gefunden für %2 %3. Änderungen wirklich verwerfen?';
+                BEGIN
+                  UpdateLinesExisting;
+                  IF LinesExisting_G THEN BEGIN
+                    IF CONFIRM(Text001_L,FALSE,InvRestackingLines_LT.TABLECAPTION,InvRestackingLines_LT.FIELDCAPTION("User ID"),USERID) THEN BEGIN
+                      InvRestackingLines_LT.RESET;
+                      InvRestackingLines_LT.SETRANGE("User ID",USERID);
+                      InvRestackingLines_LT.SETFILTER("First Printing Date",'<>%1',0D);
+                      IF NOT InvRestackingLines_LT.ISEMPTY THEN BEGIN
+                        IF CONFIRM(Text002_L,FALSE,InvRestackingLines_LT.TABLECAPTION,InvRestackingLines_LT.FIELDCAPTION("User ID"),USERID) THEN BEGIN
+                          InvRestackingLines_LT.RESET;
+                          InvRestackingLines_LT.SETRANGE("User ID",USERID);
+                          InvRestackingLines_LT.DELETEALL;
+                        END;
+                      END ELSE BEGIN
+                        InvRestackingLines_LT.RESET;
+                        InvRestackingLines_LT.SETRANGE("User ID",USERID);
+                        InvRestackingLines_LT.DELETEALL;
+                      END;
+                    END;
+                  END;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       IF ("No." <> xRec."No.") OR ("No. 2" <> xRec."No. 2")  THEN BEGIN
+                         SETRANGE("Size Run Filter");
+                         SETRANGE("Colour Filter");
+                       END;
+
+                       IF ("No." <> xRec."No.") OR UpdateMatrix_G THEN BEGIN
+                         CurrPage.MatrixSub.PAGE.CallInventoryMatrixCreation(Rec,ShowSale_G,ShowPurchaseOrder_G);
+                         UpdateMatrix_G := FALSE;
+                       END;
+
+
+                       FirstShipment := 0D;
+                       LastShipment := 0D;
+
+                       FirstShippedQty := 0;
+
+                       FashionEntry.RESET;
+                       FashionEntry.SETCURRENTKEY("Item No.","Entry Type","Posting Date");
+                       FashionEntry.SETRANGE("Item No.","No.");
+                       FashionEntry.SETRANGE("Entry Type",FashionEntry."Entry Type"::Purchase);
+                       IF NOT FashionEntry.ISEMPTY THEN BEGIN
+                         FashionEntry.FINDFIRST;
+                         FirstShipment := FashionEntry."Posting Date";
+                         FashionEntry.FINDLAST;
+                         LastShipment := FashionEntry."Posting Date";
+                       END;
+                       IF FirstShipment <> 0D THEN BEGIN
+                         FashionEntry.SETRANGE(FashionEntry."Posting Date",FirstShipment);
+                         FirstShippedQty := 0;
+                         FashionEntry.CALCSUMS(Quantity);
+                         FirstShippedQty := FashionEntry.Quantity;
+                       END;
+
+                       IF LastShipment <> 0D THEN BEGIN
+                         FashionEntry.SETRANGE(FashionEntry."Posting Date",LastShipment);
+                         LastShippedQty := 0;
+                         FashionEntry.CALCSUMS(Quantity);
+                         LastShippedQty := FashionEntry.Quantity;
+                       END;
+                       FashionEntry.SETRANGE(FashionEntry."Posting Date");
+
+
+                       PurchaseLine.SETCURRENTKEY(
+                       "Document Type","Document No.",Type,"No.","Size Run",Size,"Expected Receipt Date","Outstanding Quantity"); //BEDAV LOS 07.01.11
+
+                       PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::Order);
+                       PurchaseLine.SETRANGE(Type,PurchaseLine.Type::Item);
+                       PurchaseLine.SETRANGE("No.","No.");
+
+                       PurchaseLine.SETFILTER("Outstanding Quantity",'>0');
+
+                       IF GETFILTER("Size Run Filter") <> '' THEN
+                         PurchaseLine.SETFILTER("Size Run",GETFILTER("Size Run Filter"));
+                       IF GETFILTER("Sizes Filter") <> '' THEN
+                         PurchaseLine.SETFILTER(Size,GETFILTER("Sizes Filter"));
+                       IF PurchaseLine.FINDFIRST THEN //BEDAV LOS 07.01.11 statt FIND('-')
+                         NextShipment := PurchaseLine."Expected Receipt Date"
+                       ELSE
+                         NextShipment := 0D;
+
+
+                       PurchQty := 0;
+                       IF NOT PurchaseLine.ISEMPTY THEN BEGIN //BEDAV LOS 07.01.11
+                         PurchaseLine.FINDFIRST;
+                         NextShipment := PurchaseLine."Expected Receipt Date";
+                         PurchaseLine.SETRANGE(PurchaseLine."Document No.",PurchaseLine."Document No.");
+                         PurchaseLine.CALCSUMS("Outstanding Quantity");
+                         PurchQty := PurchaseLine."Outstanding Quantity";
+                       END ELSE
+                         NextShipment := 0D;
+
+                       //TODO Prüfen, was das soll
+                       //CurrForm.SubForm.FORM.InitShapes;
+                       //IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) AND CurrPage.ACTIVE THEN BEGIN
+                       {
+                       IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) THEN BEGIN
+                         LinesCalculated_G := FALSE;
+                         ItemPosition_GT.SETPOSITION(GETPOSITION);
+                       END;
+                       }
+
+                       UpdateLinesExisting;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079230 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079231 ;1   ;Action    ;
+                      Name=UpdateMatrix;
+                      CaptionML=[DEU=Aktualisiere Bestandsmatrix;
+                                 ENU=Update Inventory Matrix];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.MatrixSub.PAGE.CallInventoryMatrixCreation(Rec,ShowSale_G,ShowPurchase_G);
+                               END;
+                                }
+      { 5079232 ;1   ;Action    ;
+                      Name=Statistics;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 RestackingStatistics_LP@5079200 : Page 5407807;
+                               BEGIN
+                                 RestackingStatistics_LP.RUN;
+                               END;
+                                }
+      { 5079235 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Freigeben;
+                                 ENU=Release];
+                      ActionContainerType=NewDocumentItems }
+      { 5079236 ;2   ;Action    ;
+                      Name=ReleasePrint;
+                      CaptionML=[DEU=Freigeben und Drucken;
+                                 ENU=Release and Print];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 RegistrationNo_L@5079200 : Code[20];
+                               BEGIN
+                                 IF CurrPage.MatrixSub.PAGE.RegRestacking("No.",RegistrationNo_L) THEN BEGIN
+                                   COMMIT;
+                                   CurrPage.MatrixSub.PAGE.PrintRegInventoryMatrix(FALSE, RegistrationNo_L);
+                                 END;
+                               END;
+                                }
+      { 5079237 ;2   ;Action    ;
+                      Name=ReleaseMail;
+                      CaptionML=[DEU=Freigeben und Mailen;
+                                 ENU=Release and Send Mail];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 RegistrationNo_L@5079200 : Code[20];
+                               BEGIN
+                                 IF CurrPage.MatrixSub.PAGE.RegRestacking("No.",RegistrationNo_L) THEN BEGIN
+                                   COMMIT;
+                                   CurrPage.MatrixSub.PAGE.PrintRegInventoryMatrix(TRUE, RegistrationNo_L);
+                                 END;
+                               END;
+                                }
+      { 5079233 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079234 ;1   ;Action    ;
+                      Name=RegRestocking;
+                      CaptionML=[DEU=reg. Umschichtungen;
+                                 ENU=reg. Restockings];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RegisteredDocs;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RegInvRestackingLines_LT@5079200 : Record 5407804;
+                               BEGIN
+                                 RegInvRestackingLines_LT.RESET;
+                                 RegInvRestackingLines_LT.SETCURRENTKEY("User ID");
+                                 RegInvRestackingLines_LT.SETRANGE("User ID",USERID);
+                                 PAGE.RUNMODAL(0,RegInvRestackingLines_LT);
+                               END;
+                                }
+      { 5079238 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5079239 ;1   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Vorschau;
+                                 ENU=Preview];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 CurrPage.MatrixSub.PAGE.PrintInventoryMatrix(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079202;2;Group     ;
+                GroupType=Group }
+
+    { 5079228;3;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 5079203;3;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5079204;3;Field     ;
+                SourceExpr="Item Category Code";
+                Editable=FALSE }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Vendor No.";
+                Editable=FALSE }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Vendor Item No.";
+                Editable=FALSE }
+
+    { 5079209;3;Field     ;
+                CaptionML=DEU=Zeilen vorhanden (F9);
+                SourceExpr=LinesExisting_G;
+                Editable=FALSE }
+
+    { 5079210;3;Field     ;
+                CaptionML=[DEU=Aktuelle Menge;
+                           ENU=Current Quantity];
+                SourceExpr=Restacking_Quantity;
+                OnValidate=BEGIN
+                             CurrPage.MatrixSub.PAGE.SetRestacking(Restacking_Type,Restacking_Quantity);
+                           END;
+                            }
+
+    { 5079227;2;Group     ;
+                GroupType=Group }
+
+    { 5079211;3;Field     ;
+                CaptionML=[DEU=Farbfilter;
+                           ENU=Colourfilter];
+                SourceExpr=ColourFilterText_G;
+                OnValidate=BEGIN
+                             SETFILTER("Colour Filter",ColourFilterText_G);
+                             ColourFilterText_G := GETFILTER("Colour Filter");
+                             UpdateMatrix;
+                           END;
+
+                OnLookup=VAR
+                           ColoursAssigned_LT@5079200 : Record 5079216;
+                         BEGIN
+                           ColoursAssigned_LT.RESET;
+                           ColoursAssigned_LT.SETRANGE("Item No.","No.");
+                           IF NOT (PAGE.RUNMODAL(0,ColoursAssigned_LT) = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE BEGIN
+                             IF Text = '' THEN
+                               Text := ColoursAssigned_LT."Colour Code"
+                             ELSE
+                               Text := Text + '|' + ColoursAssigned_LT."Colour Code";
+                             END;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 5079212;3;Field     ;
+                CaptionML=[DEU=Größengangfilter;
+                           ENU=Size Run Filter];
+                SourceExpr=SizeRunFilterText_G;
+                OnValidate=BEGIN
+                             SETFILTER("Size Run Filter",SizeRunFilterText_G);
+                             SizeRunFilterText_G := GETFILTER("Size Run Filter");
+                             UpdateMatrix;
+                           END;
+
+                OnLookup=VAR
+                           SizeRunsAssigned_LT@5079200 : Record 5079206;
+                         BEGIN
+                           SizeRunsAssigned_LT.RESET;
+                           SizeRunsAssigned_LT.SETCURRENTKEY("Item No.");
+                           SizeRunsAssigned_LT.SETRANGE("Item No.","No.");
+                           IF NOT (PAGE.RUNMODAL(0,SizeRunsAssigned_LT) = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE BEGIN
+                             IF Text = '' THEN
+                               Text := SizeRunsAssigned_LT."Size Run"
+                             ELSE
+                               Text := Text + '|' + SizeRunsAssigned_LT."Size Run";
+                             END;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 5079208;3;Field     ;
+                CaptionML=[DEU=Datumsfilter Bestellungen;
+                           ENU=Date Filter Purchase Orders];
+                SourceExpr=DateFilterText_G;
+                OnValidate=BEGIN
+                             SETFILTER("Date Filter",DateFilterText_G);
+                             DateFilterText_G := GETFILTER("Date Filter");
+                             IF ShowPurchase_G THEN
+                               UpdateMatrix;
+                           END;
+                            }
+
+    { 5079216;3;Field     ;
+                CaptionML=[DEU=Bestand;
+                           ENU=Inventory];
+                SourceExpr=ShowInventory_G }
+
+    { 5079213;3;Field     ;
+                SourceExpr=Inventory }
+
+    { 5079217;3;Field     ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sale];
+                SourceExpr=ShowSale_G;
+                OnValidate=BEGIN
+                             UpdateMatrix;
+                           END;
+                            }
+
+    { 5079214;3;Field     ;
+                SourceExpr="Sales (Qty.)" }
+
+    { 5079218;3;Field     ;
+                CaptionML=[DEU=Bestellung;
+                           ENU=Purchase Order];
+                SourceExpr=ShowPurchaseOrder_G;
+                OnValidate=BEGIN
+                             UpdateMatrix;
+                           END;
+                            }
+
+    { 5079215;3;Field     ;
+                SourceExpr="Qty. on Purch. Order" }
+
+    { 5079229;1;Part      ;
+                Name=MatrixSub;
+                SubPageLink=Item No.=FIELD(No.);
+                PagePartID=Page5407803;
+                PartType=Page }
+
+    { 5079207;1;Group     ;
+                Name=Lieferdaten;
+                GroupType=Group }
+
+    { 5079225;2;Group     ;
+                GroupType=Group }
+
+    { 5079219;3;Field     ;
+                CaptionML=[DEU=Erste Lieferung;
+                           ENU=First Shipment];
+                SourceExpr=FirstShipment;
+                Editable=FALSE }
+
+    { 5079220;3;Field     ;
+                CaptionML=[DEU=Menge der Erstlieferung;
+                           ENU=Qty. Firt Shipment];
+                DecimalPlaces=0:2;
+                SourceExpr=FirstShippedQty;
+                Editable=FALSE }
+
+    { 5079221;3;Field     ;
+                CaptionML=[DEU=Letzte Lieferung;
+                           ENU=Last Shipment];
+                SourceExpr=LastShipment;
+                Editable=FALSE }
+
+    { 5079222;3;Field     ;
+                CaptionML=[DEU=Menge der letzten Lieferung;
+                           ENU=Qty. Last Shipment];
+                DecimalPlaces=0:2;
+                SourceExpr=LastShippedQty;
+                Editable=FALSE }
+
+    { 5079226;2;Group     ;
+                GroupType=Group }
+
+    { 5079223;3;Field     ;
+                CaptionML=[DEU=Nächste Lieferung;
+                           ENU=Next Shipment];
+                SourceExpr=NextShipment;
+                Editable=FALSE }
+
+    { 5079224;3;Field     ;
+                CaptionML=[DEU=Menge der nächsten Lieferung;
+                           ENU=Qty. Next Shipment];
+                DecimalPlaces=0:2;
+                SourceExpr=PurchQty;
+                Editable=FALSE }
+
+    { 5079243;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079241;1;Part      ;
+                Name=AttachmentPreviewPart;
+                CaptionML=[DEU=Vorschaubild;
+                           ENU=Preview];
+                SubPageLink=Item Filter=FIELD(Item No.),
+                            Colour Filter=FIELD(Colour);
+                PagePartID=Page5232588;
+                ProviderID=5079229;
+                PartType=Page }
+
+    { 5079240;1;Part      ;
+                SubPageLink=No.=FIELD(No.),
+                            Date Filter=FIELD(Date Filter),
+                            Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Filter=FIELD(Global Dimension 1 Filter),
+                            Location Filter=FIELD(Location Filter),
+                            Drop Shipment Filter=FIELD(Drop Shipment Filter),
+                            Bin Filter=FIELD(Bin Filter),
+                            Variant Filter=FIELD(Variant Filter),
+                            Lot No. Filter=FIELD(Lot No. Filter),
+                            Serial No. Filter=FIELD(Serial No. Filter);
+                PagePartID=Page5232584;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      FashionEntry@5079224 : Record 32;
+      PurchaseLine@5079222 : Record 39;
+      SizeRunsAssigned@5079221 : Record 5079206;
+      FirstShippedQty@5079219 : Decimal;
+      LastShippedQty@5079218 : Decimal;
+      PurchQty@5079217 : Decimal;
+      FirstShipment@5079216 : Date;
+      LastShipment@5079215 : Date;
+      NextShipment@5079214 : Date;
+      ColourFilterText_G@5079213 : Text[30];
+      SizeRunFilterText_G@5079212 : Text[30];
+      DateFilterText_G@5079225 : Text[60];
+      ShowInventory_G@5079211 : Boolean;
+      ShowSale_G@5079210 : Boolean;
+      ShowPurchase_G@5079209 : Boolean;
+      ShowSalesOrder_G@5079208 : Boolean;
+      ShowPurchaseOrder_G@5079207 : Boolean;
+      Restacking_Type@5079206 : 'Deliver,Receive';
+      Restacking_Quantity@5079205 : Integer;
+      InventoryRestacking_Deliver_GT@5079204 : Record 5407803;
+      LinesCalculated_G@5079203 : Boolean;
+      ItemPosition_GT@5079202 : Record 27;
+      LinesExisting_G@5079201 : Boolean;
+      VerticalFilter_G@5079200 : Text[30];
+      UpdateMatrix_G@5079220 : Boolean;
+      ShowColourPicture_G@5079223 : Boolean;
+
+    PROCEDURE UpdateLinesExisting@1117300018();
+    VAR
+      InvRestackingLines_LT@1117300000 : Record 5407803;
+    BEGIN
+      InvRestackingLines_LT.RESET;
+      InvRestackingLines_LT.SETRANGE("User ID",USERID);
+      LinesExisting_G := NOT InvRestackingLines_LT.ISEMPTY;
+    END;
+
+    LOCAL PROCEDURE UpdateMatrix@5079205();
+    BEGIN
+      UpdateMatrix_G := TRUE;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      //TODO
+      //Timer aus alter Version - prüfen ob Funktionalität notwendig
+      //Prüfen subpage temporär
+    }
+    END.
+  }
+}
+

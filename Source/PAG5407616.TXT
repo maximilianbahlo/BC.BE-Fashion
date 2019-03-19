@@ -1,0 +1,328 @@
+﻿OBJECT Page 5407616 BI Test Tool Card Part 2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vergleich Bestand, Order und Kennzahlen;
+               ENU=Comparison Inventory, Order and Key Figures];
+    SourceTable=Table5407644;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       SetStyle;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079202;1;Group     ;
+                CaptionML=DEU=Bestand;
+                GroupType=Group }
+
+    { 5079201;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5079212;3;Group     ;
+                CaptionML=DEU=Menge;
+                GroupType=Group }
+
+    { 5079218;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Inventory Quantity];
+                SourceExpr="NAV Inventory Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtQuantity_G }
+
+    { 5079223;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Inventory Quantity];
+                SourceExpr="BI Inventory Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtQuantity_G }
+
+    { 5079216;3;Group     ;
+                CaptionML=DEU=Wert EP;
+                GroupType=Group }
+
+    { 5079219;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Inventory Cost Amount];
+                SourceExpr="NAV Inventory Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtCostAmount_G }
+
+    { 5079224;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Inventory Cost Amount];
+                SourceExpr="BI Inventory Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtCostAmount_G }
+
+    { 5079215;3;Group     ;
+                CaptionML=DEU=Wert VK;
+                GroupType=Group }
+
+    { 5079220;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Inventory Gross Value];
+                SourceExpr="NAV Inventory Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtGrossValue_G }
+
+    { 5079225;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Inventory Gross Value];
+                SourceExpr="BI Inventory Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtGrossValue_G }
+
+    { 5079214;3;Group     ;
+                CaptionML=DEU=Spanne;
+                GroupType=Group }
+
+    { 5079222;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Inventory Margin Sale];
+                SourceExpr="NAV Inventory Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtMargin_G }
+
+    { 5079226;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Inventory Margin Sale];
+                SourceExpr="BI Inventory Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorInvtMargin_G }
+
+    { 5079210;1;Group     ;
+                CaptionML=DEU=Order;
+                GroupType=Group }
+
+    { 5079211;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5079237;3;Group     ;
+                CaptionML=DEU=Menge;
+                GroupType=Group }
+
+    { 5079239;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Order Quantity];
+                SourceExpr="NAV Order Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderQuantity_G }
+
+    { 5079238;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Order Quantity];
+                SourceExpr="BI Order Quantity";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderQuantity_G }
+
+    { 5079240;3;Group     ;
+                CaptionML=DEU=Wert EP;
+                GroupType=Group }
+
+    { 5079246;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Order Cost Amount];
+                SourceExpr="NAV Order Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderCostAmount_G }
+
+    { 5079243;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Order Cost Amount];
+                SourceExpr="BI Order Cost Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderCostAmount_G }
+
+    { 5079241;3;Group     ;
+                CaptionML=DEU=Wert VK;
+                GroupType=Group }
+
+    { 5079247;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Order Gross Value];
+                SourceExpr="NAV Order Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderGrossValue_G }
+
+    { 5079244;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Order Gross Value];
+                SourceExpr="BI Order Gross Amount";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderGrossValue_G }
+
+    { 5079242;3;Group     ;
+                CaptionML=DEU=Spanne;
+                GroupType=Group }
+
+    { 5079248;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Order Margin Sale];
+                SourceExpr="NAV Order Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderMargin_G }
+
+    { 5079245;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Order Margin Sale];
+                SourceExpr="BI Order Margin Sale";
+                Style=Unfavorable;
+                StyleExpr=ErrorOrderMargin_G }
+
+    { 5079207;1;Group     ;
+                CaptionML=DEU=Kennzahlen;
+                GroupType=Group }
+
+    { 5079206;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5079217;3;Group     ;
+                CaptionML=DEU=Summe Rabatt und Abschriften;
+                GroupType=Group }
+
+    { 5079203;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Disc Amt Gross Incl Deduce];
+                SourceExpr="NAV Disc Amt Gross Incl Deduce";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossInclDeduce_G }
+
+    { 5079231;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Disc Amt Gross Incl Deduce];
+                SourceExpr="BI Disc Amt Gross Incl Deduce";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossInclDeduce_G }
+
+    { 5079205;3;Group     ;
+                CaptionML=DEU=Abschriften % zu Verkauf Wert VK;
+                GroupType=Group }
+
+    { 5079213;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Deducer Amt Expected Rate];
+                SourceExpr="NAV Deducer Amt Expected Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDeducerAmtExpectedRate_G }
+
+    { 5079232;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Deducer Amt Expected Rate];
+                SourceExpr="BI Deducer Amt Expected Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDeducerAmtExpectedRate_G }
+
+    { 5079204;3;Group     ;
+                CaptionML=DEU=Rabatt % zu Verkauf Wert VK;
+                GroupType=Group }
+
+    { 5079227;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Disc Amt Gross Rate];
+                SourceExpr="NAV Disc Amt Gross Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossRate_G }
+
+    { 5079233;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Disc Amt Gross Rate];
+                SourceExpr="BI Disc Amt Gross Rate";
+                Style=Unfavorable;
+                StyleExpr=ErrorDiscAmtGrossRate_G }
+
+    { 5079221;3;Group     ;
+                CaptionML=DEU=Rohertrag;
+                GroupType=Group }
+
+    { 5079228;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Gross Profit];
+                SourceExpr="NAV Sale Gross Profit";
+                Style=Unfavorable;
+                StyleExpr=ErrorGrossProfit_G }
+
+    { 5079234;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Gross Profit];
+                SourceExpr="BI Sale Gross Profit";
+                Style=Unfavorable;
+                StyleExpr=ErrorGrossProfit_G }
+
+    { 5079209;3;Group     ;
+                CaptionML=DEU=AVQ;
+                GroupType=Group }
+
+    { 5079229;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV Gross Profit Rate];
+                SourceExpr="NAV Sale Rate Cost Amount" }
+
+    { 5079235;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI Gross Profit Rate];
+                SourceExpr="BI Sale Rate Cost Amount" }
+
+    { 5079208;3;Group     ;
+                CaptionML=DEU=LUG;
+                GroupType=Group }
+
+    { 5079230;4;Field     ;
+                CaptionML=[DEU=NAV;
+                           ENU=NAV LUG];
+                SourceExpr="NAV LUG" }
+
+    { 5079236;4;Field     ;
+                CaptionML=[DEU=BI;
+                           ENU=BI LUG];
+                SourceExpr="BI LUG" }
+
+  }
+  CODE
+  {
+    VAR
+      ErrorInvtQuantity_G@5079209 : Boolean;
+      ErrorInvtCostAmount_G@5079208 : Boolean;
+      ErrorInvtGrossValue_G@5079207 : Boolean;
+      ErrorInvtMargin_G@5079206 : Boolean;
+      ErrorOrderQuantity_G@5079213 : Boolean;
+      ErrorOrderCostAmount_G@5079212 : Boolean;
+      ErrorOrderGrossValue_G@5079211 : Boolean;
+      ErrorOrderMargin_G@5079210 : Boolean;
+      ErrorDiscAmtGrossInclDeduce_G@5079205 : Boolean;
+      ErrorDeducerAmtExpectedRate_G@5079204 : Boolean;
+      ErrorDiscAmtGrossRate_G@5079203 : Boolean;
+      ErrorGrossProfit_G@5079202 : Boolean;
+      ErrorGrossProfitRate_G@5079201 : Boolean;
+
+    LOCAL PROCEDURE SetStyle@5079200();
+    BEGIN
+      ErrorInvtQuantity_G := ROUND("NAV Inventory Quantity") <> ROUND("BI Inventory Quantity");
+      ErrorInvtCostAmount_G := ROUND("NAV Inventory Cost Amount") <> ROUND("BI Inventory Cost Amount");
+      ErrorInvtGrossValue_G := ROUND("NAV Inventory Gross Amount") <> ROUND("BI Inventory Gross Amount");
+      ErrorInvtMargin_G := ROUND("NAV Inventory Margin Sale") <> ROUND("BI Inventory Margin Sale");
+      ErrorOrderQuantity_G := ROUND("NAV Order Quantity") <> ROUND("BI Order Quantity");
+      ErrorOrderCostAmount_G := ROUND("NAV Order Cost Amount") <> ROUND("BI Order Cost Amount");
+      ErrorOrderGrossValue_G := ROUND("NAV Order Gross Amount") <> ROUND("BI Order Gross Amount");
+      ErrorOrderMargin_G := ROUND("NAV Order Margin Sale") <> ROUND("BI Order Margin Sale");
+      ErrorDiscAmtGrossInclDeduce_G := ROUND("NAV Disc Amt Gross Incl Deduce") <> ROUND("BI Disc Amt Gross Incl Deduce");
+      ErrorDeducerAmtExpectedRate_G := ROUND("NAV Deducer Amt Expected Rate") <> ROUND("BI Deducer Amt Expected Rate");
+      ErrorDiscAmtGrossRate_G := ROUND("NAV Disc Amt Gross Rate") <> ROUND("BI Disc Amt Gross Rate");
+      ErrorGrossProfit_G := ROUND("NAV Sale Gross Profit") <> ROUND("BI Sale Gross Profit");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

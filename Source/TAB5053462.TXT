@@ -1,0 +1,180 @@
+﻿OBJECT Table 5053462 ColoursAssigned_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,FASHION!;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Item No.,Colour Code;
+    CaptionML=[DEU=Farben zugeordnet_Repl;
+               ENU=Colours Assigned_Repl;
+               ESP=Colores asignados_Repl;
+               FRA=Couleurs attribuées_Repl;
+               ITA=Colori assegnati_Repl;
+               DES=Farben zugeordnet_Repl;
+               DEA=Farben zugeordnet_Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnr.;
+                                                              DEA=Artikelnr.] }
+    { 2   ;   ;Colour Code         ;Code35        ;CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code;
+                                                              ESP=Código color;
+                                                              FRA=Code couleur;
+                                                              ITA=Codice colore;
+                                                              DES=Farbcode;
+                                                              DEA=Farbcode] }
+    { 4   ;   ;Colour Description  ;Text30        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description;
+                                                              ESP=Descripción del color;
+                                                              FRA=couleur description;
+                                                              ITA=colore Descrizione;
+                                                              DES=Farbbeschreibung;
+                                                              DEA=Farbbeschreibung];
+                                                   Editable=Yes }
+    { 21  ;   ;House Colour        ;Code10        ;CaptionML=[DEU=Hausfarbcode;
+                                                              ENU=House Colour Code;
+                                                              ESP=Código color casa;
+                                                              FRA=Code couleur maison;
+                                                              ITA=Codice colore fabbricato;
+                                                              DES=Hausfarbcode;
+                                                              DEA=Hausfarbcode] }
+    { 33  ;   ;Restocking by       ;Option        ;CaptionML=[DEU=Nachsortierung über;
+                                                              ENU=Restocking by;
+                                                              ESP=Llenar de nuevo por;
+                                                              FRA=Reconstituer stock;
+                                                              ITA=Rifornimento da;
+                                                              DES=Nachsortierung über;
+                                                              DEA=Nachsortierung über];
+                                                   OptionCaptionML=[DEU=" ,Sollbestand,Abverkauf";
+                                                                    ENU=" ,Keep on Stock Quantities,Sales";
+                                                                    ESP=" ,Mantener en cantidades stock, Ventas";
+                                                                    FRA=" ,stock théorique,ventes";
+                                                                    ITA=" ,Effettivo teorico,vendite";
+                                                                    ROM=" ,Keep on Stock Quantities,Sales";
+                                                                    DES=" ,Sollbestand,Abverkauf";
+                                                                    DEA=" ,Sollbestand,Abverkauf"];
+                                                   OptionString=[ ,Keep on Stock Quantities,Sales] }
+    { 34  ;   ;NOS                 ;Boolean       ;CaptionML=[DEU=NOS;
+                                                              ENU=NOS;
+                                                              ESP=NOS;
+                                                              FRA=NOS;
+                                                              ITA=NOS;
+                                                              DES=NOS;
+                                                              DEA=NOS] }
+    { 35  ;   ;NOS Starting Date   ;Date          ;CaptionML=[DEU=NOS Startdatum;
+                                                              ENU=NOS Starting Date;
+                                                              ESP=NOS fecha de inicio;
+                                                              FRA=NOS date de début;
+                                                              ITA=NOS data di inizio;
+                                                              DES=NOS Startdatum;
+                                                              DEA=NOS Startdatum] }
+    { 36  ;   ;NOS Ending Date     ;Date          ;CaptionML=[DEU=NOS Enddatum;
+                                                              ENU=NOS Ending Date;
+                                                              ESP=NOS fecha de finalización;
+                                                              FRA=NOS Date de fin;
+                                                              ITA=NOS data di fine;
+                                                              DES=NOS Enddatum;
+                                                              DEA=NOS Enddatum] }
+    { 50  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture;
+                                                              ESP=Imagen;
+                                                              FRA=Image;
+                                                              ITA=Immagine;
+                                                              DES=Bild;
+                                                              DEA=Bild];
+                                                   SubType=Bitmap }
+    { 51  ;   ;RGB Value (Red)     ;Integer       ;CaptionML=[DEU=RGB Wert (Rot);
+                                                              ENU=RGB Value (Red);
+                                                              ESP=Valor RGB (Rojo);
+                                                              FRA=Valeur RGB (rouge);
+                                                              ITA=Valore RGB (rosso);
+                                                              DES=RGB Wert (Rot);
+                                                              DEA=RGB Wert (Rot)] }
+    { 52  ;   ;RGB Value (Green)   ;Integer       ;CaptionML=[DEU=RGB Wert (Grün);
+                                                              ENU=RGB Value (Green);
+                                                              ESP=Valor RGB (Verde);
+                                                              FRA=Valeur RGB (vert);
+                                                              ITA=Valore RGB (verde);
+                                                              DES=RGB Wert (Grün);
+                                                              DEA=RGB Wert (Grün)] }
+    { 53  ;   ;RGB Value (Blue)    ;Integer       ;CaptionML=[DEU=RGB Wert (Blau);
+                                                              ENU=RGB Value (Blue);
+                                                              ESP=Valor RGB (Azul);
+                                                              FRA=Valeur RGB (bleu);
+                                                              ITA=Valore RGB (blu);
+                                                              DES=RGB Wert (Blau);
+                                                              DEA=RGB Wert (Blau)] }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5138670;;RGB Value           ;Integer       ;CaptionML=[DEU=RGB Wert;
+                                                              ENU=RGB Value;
+                                                              ESP=Valor RGB;
+                                                              FRA=Valeur RGB;
+                                                              ITA=Valore RGB;
+                                                              DES=RGB Wert;
+                                                              DEA=RGB Wert] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Colour Code                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

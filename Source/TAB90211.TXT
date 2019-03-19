@@ -1,0 +1,58 @@
+﻿OBJECT Table 90211 Excluded Source Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.03.17;
+    Time=12:39:27;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Ausgeschlossene Quelldatenbank Tabelle;
+               ENU=Excluded Source Table];
+    LookupPageID=Page90211;
+    DrillDownPageID=Page90211;
+  }
+  FIELDS
+  {
+    { 10  ;   ;SQL Source DB       ;Text100        }
+    { 30  ;   ;ID                  ;Integer        }
+    { 40  ;   ;Name                ;Text100        }
+    { 50  ;   ;Data per Company    ;Boolean        }
+    { 60  ;   ;Modified            ;Boolean       ;CaptionML=[DEU=Geändert;
+                                                              ENU=Modified] }
+    { 61  ;   ;BLOB Size           ;Integer       ;CaptionML=[DEU=BLOB Größe;
+                                                              ENU=BLOB Size] }
+    { 62  ;   ;Object Date         ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 64  ;   ;Object Time         ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time] }
+    { 65  ;   ;Version List        ;Text250       ;CaptionML=[DEU=Versionsliste;
+                                                              ENU=Version List] }
+    { 100 ;   ;SQL Table Name      ;Text100        }
+    { 103 ;   ;No. of Records      ;Integer       ;CaptionML=[DEU=Anzahl Datensätze;
+                                                              ENU=No. of Records];
+                                                   BlankZero=Yes }
+    { 200 ;   ;Insertion Timestamp ;DateTime      ;CaptionML=[DEU=Zeitstempel eingefügt;
+                                                              ENU=Insertion Timestamp] }
+    { 210 ;   ;Update Timestamp    ;DateTime      ;CaptionML=[DEU=Zeitstempel eingefügt;
+                                                              ENU=Insertion Timestamp] }
+  }
+  KEYS
+  {
+    {    ;SQL Source DB,ID                        ;Clustered=Yes }
+    {    ;Name                                     }
+    {    ;ID                                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,117 @@
+﻿OBJECT Page 5232611 Accountant Activities FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232580;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 16  ;1   ;Group     ;
+                CaptionML=[DEU=Forderungen;
+                           ENU=Receivables];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 24      ;0   ;Action    ;
+                                  CaptionML=[DEU=Zahlungseingangs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Cash Receipt Journal];
+                                  RunObject=Page 255 }
+                  { 25      ;0   ;Action    ;
+                                  CaptionML=[DEU=Navigate;
+                                             ENU=Navigate];
+                                  RunObject=Page 344;
+                                  Image=Navigate }
+                }
+                 }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Overdue Sales Invoices";
+                DrillDownPageID=Customer Ledger Entries }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="SOs Shipped Not Invoiced";
+                DrillDownPageID=Sales Order List }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr="Customers - Blocked";
+                DrillDownPageID=Customer List }
+
+    { 26  ;1   ;Group     ;
+                CaptionML=[DEU=Verbindlichkeiten;
+                           ENU=Payables];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 32      ;0   ;Action    ;
+                                  CaptionML=[DEU=Zahlungsausgangs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Payment Journal];
+                                  RunObject=Page 256 }
+                  { 33      ;0   ;Action    ;
+                                  CaptionML=[DEU=Bankkontoabstimmung bearbeiten;
+                                             ENU=Edit Bank Acc. Reconciliation];
+                                  RunObject=Page 379 }
+                }
+                 }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Purchase Invoices Due Today";
+                DrillDownPageID=Vendor Ledger Entries }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Vendors - Payment on Hold";
+                DrillDownPageID=Vendor List }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Form 9073
+      beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,184 @@
+﻿OBJECT Report 5079304 Sales Price List Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=VK Preisliste;
+               ENU=Sales Price List];
+  }
+  DATASET
+  {
+    { 62300;   ;DataItem;                    ;
+               DataItemTable=Table27;
+               OnAfterGetRecord=VAR
+                                  MasterDataMgt_LC@5079200 : Codeunit 5079306;
+                                BEGIN
+                                  MasterDataMgt_LC.CalculateSalesPrices(Item,Level_G,PriceGroup1_G,PriceGroup2_G,Date_G,Currency1_G,Currency2_G);
+                                  CurrReport.QUIT;
+                                END;
+
+               ReqFilterFields=No. 2,Main Waregroup,Item Category Code,Season }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+    }
+    CONTROLS
+    {
+      { 5079207;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5079206;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5079205;2;Field     ;
+                  CaptionML=[DEU=Datum;
+                             ENU=Date];
+                  SourceExpr=Date_G;
+                  OnValidate=VAR
+                               Season_LT@62300 : Record 5079230;
+                             BEGIN
+                             END;
+                              }
+
+      { 5079204;2;Field     ;
+                  CaptionML=[DEU=Preisgruppe 1;
+                             ENU=Pricegroup 1];
+                  SourceExpr=PriceGroup1_G;
+                  OnLookup=VAR
+                             CustomerPriceGroup_LT@62300 : Record 6;
+                           BEGIN
+                             PriceGroup1_G := '';
+                             IF PAGE.RUNMODAL(0,CustomerPriceGroup_LT) = ACTION::LookupOK THEN
+                               PriceGroup1_G := CustomerPriceGroup_LT.Code;
+                           END;
+                            }
+
+      { 5079203;2;Field     ;
+                  CaptionML=[DEU=Preisgruppe 2;
+                             ENU=Pricegroup 2];
+                  SourceExpr=PriceGroup2_G;
+                  OnLookup=VAR
+                             CustomerPriceGroup_LT@62300 : Record 6;
+                           BEGIN
+                             PriceGroup2_G := '';
+                             IF PAGE.RUNMODAL(0,CustomerPriceGroup_LT) = ACTION::LookupOK THEN
+                               PriceGroup2_G := CustomerPriceGroup_LT.Code;
+                           END;
+                            }
+
+      { 5079201;2;Field     ;
+                  CaptionML=[DEU=Währung 1;
+                             ENU=Currency 1];
+                  SourceExpr=Currency1_G;
+                  TableRelation=Currency }
+
+      { 5079202;2;Field     ;
+                  CaptionML=[DEU=Währung 2;
+                             ENU=Currency 2];
+                  SourceExpr=Currency2_G;
+                  TableRelation=Currency }
+
+      { 5079200;2;Field     ;
+                  CaptionML=[DEU=Detaillierung;
+                             ENU=Details];
+                  OptionCaptionML=[DEU=Artikel,Artikelfarbe,Artikelvariante;
+                                   ENU=Item,Item Colour,Item Variant];
+                  SourceExpr=Level_G }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Level_G@5079205 : 'Item,Item Colour,Item Variant';
+      PriceGroup1_G@5079204 : Code[10];
+      PriceGroup2_G@5079203 : Code[10];
+      Currency2_G@5079201 : Code[10];
+      Currency1_G@5079200 : Code[10];
+      Date_G@5079202 : Date;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

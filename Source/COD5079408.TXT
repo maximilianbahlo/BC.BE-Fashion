@@ -1,0 +1,42 @@
+﻿OBJECT Codeunit 5079408 Res. Journal Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###RessourceLedgerEntry###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE CopyFromResJnlLineToResLedgEntry_FN@5079201(VAR ResLedgerEntry_PT@5079201 : Record 203;ResJournalLine_PT@5079200 : Record 207);
+    BEGIN
+      // beterna USC 02.02.2018 aus C212 ...
+      ResLedgerEntry_PT."Location Code" := ResJournalLine_PT."Location Code";
+      ResLedgerEntry_PT."Total Price Gross" := ResJournalLine_PT."Total Price Gross";
+      ResLedgerEntry_PT."Salespers./Purch. Code" := ResJournalLine_PT."Salespers./Purch. Code";
+      ResLedgerEntry_PT."Sale Time" := ResJournalLine_PT."Sale Time";
+      ResLedgerEntry_PT."Cash Register No." := ResJournalLine_PT."Cash Register No.";
+      // ...beterna USC 02.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 02.02.2018 - Objekt angelegt
+                             - Quellcode aus C212 ausgelagert in Fkt. CopyFromResJnlLineToResLedgerEntry_PT_FN
+    }
+    END.
+  }
+}
+

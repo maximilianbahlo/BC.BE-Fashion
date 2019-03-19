@@ -1,0 +1,263 @@
+﻿OBJECT Page 5407522 Item Search Variants FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,Search;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelvarianten;
+               ENU=Item Variants];
+    SourceTable=Table5401;
+    SourceTableView=SORTING(Item No.,Colour,Size Run,Sequence Size)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 ColourCode_G := '';
+               END;
+
+    OnAfterGetRecord=VAR
+                       LotHeader_LT@1119402000 : Record 5079211;
+                     BEGIN
+                       CalcPrice(Rec);
+
+                       IF CalcAvailability_G THEN
+                         CalcAvail(Rec);
+
+                       CLEAR(ColourText_G);
+                       IF IsFirstColourVariant THEN BEGIN
+                         ExprEmphasize_G := TRUE;
+                         IF ColoursAssigned_GT.GET("Item No.",Colour) THEN
+                           ColourText_G := ColoursAssigned_GT."Colour Description";
+                         SetCurrIndentation(TRUE);
+                       END ELSE BEGIN
+                         ExprEmphasize_G := FALSE;
+                         SetCurrIndentation(FALSE);
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079211;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079210;1;Group     ;
+                IndentationColumnName=ItemVariant_GTT.Indentation;
+                IndentationControls=ColourText_Ctrl;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                Name=ColourText_Ctrl;
+                CaptionML=[DEU=Farbbeschreibung;
+                           ENU=Colour Description];
+                SourceExpr=ColourText_G;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Code;
+                Visible=false;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Colour;
+                Visible=false;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Statistic Colour Code";
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Size Run";
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Size;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description;
+                Visible=FALSE;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079202;2;Field     ;
+                Name=UnitPriceLCY_Ctrl;
+                CaptionML=[DEU=VK-Preis (MW);
+                           ENU=Unit Price (LCY)];
+                SourceExpr=UnitPrice_G;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079201;2;Field     ;
+                Name=Avail_Ctrl;
+                CaptionML=[DEU=Verfügbarkeit;
+                           ENU=Availability];
+                DecimalPlaces=0:5;
+                SourceExpr=Availability_G;
+                Visible=AvailCtrlVisible_G;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+    { 5079200;2;Field     ;
+                DecimalPlaces=0:5;
+                SourceExpr=Inventory;
+                Visible=InventoryVisible_G;
+                Style=Strong;
+                StyleExpr=ExprEmphasize_G }
+
+  }
+  CODE
+  {
+    VAR
+      ColoursAssigned_GT@5079217 : Record 5079216;
+      TempItemVariant_GT@5079216 : TEMPORARY Record 5401;
+      ItemVariant_GTT@5079204 : TEMPORARY Record 5407523;
+      SalesPriceCalcMgt_GC@5079215 : Codeunit 7000;
+      UnitPrice_G@5079214 : Decimal;
+      UnitCost_G@5079213 : Decimal;
+      SuggestedRetailPrice_G@5079212 : Decimal;
+      Availability_G@5079211 : Decimal;
+      CalcAvailability_G@5079210 : Boolean;
+      FreeSizeAllocation_G@5079209 : Boolean;
+      LotShortDescription_G@5079208 : Code[30];
+      ColourText_G@5079207 : Text[60];
+      InventoryVisible_G@5079206 : Boolean INDATASET;
+      AvailCtrlVisible_G@5079205 : Boolean INDATASET;
+      ExprEmphasize_G@5079203 : Boolean;
+      ColourCode_G@5079202 : Code[35];
+
+    PROCEDURE UpdateFilters@1000000000(VAR SearchTable_PT@1000000000 : Record 5407520);
+    VAR
+      SeasonColour_LT@5079202 : Record 5079405;
+      SeasonColourFilter_L@5079201 : Text[1024];
+      First_L@5079200 : Boolean;
+    BEGIN
+      RESET;
+      SETCURRENTKEY("Item No.",Colour);
+      IF NOT SearchTable_PT.ISEMPTY THEN BEGIN
+        SETRANGE("Item No.",SearchTable_PT."Item No.");
+        IF SearchTable_PT.GETFILTER("Colour Filter") <> '' THEN
+          SETFILTER(Colour,SearchTable_PT.GETFILTER("Colour Filter"));
+        IF SearchTable_PT.GETFILTER("Size Run Filter") <> '' THEN
+          SETFILTER("Size Run",SearchTable_PT.GETFILTER("Size Run Filter"));
+        IF SearchTable_PT.GETFILTER("Size Filter") <> '' THEN
+          SETFILTER(Size,SearchTable_PT.GETFILTER("Size Filter"));
+        IF SearchTable_PT.GETFILTER("Colour Season Filter") <> '' THEN BEGIN
+          SeasonColour_LT.RESET;
+          SeasonColour_LT.SETRANGE("Item No.",SearchTable_PT."Item No.");
+          IF SearchTable_PT.GETFILTER("Colour Filter") <> '' THEN
+            SeasonColour_LT.SETFILTER("Colour Code",SearchTable_PT.GETFILTER("Colour Filter"));
+          SeasonColour_LT.SETFILTER("Season Code",SearchTable_PT.GETFILTER("Colour Season Filter"));
+          SeasonColourFilter_L := '';
+          First_L := TRUE;
+          IF SeasonColour_LT.FINDSET THEN BEGIN
+            REPEAT
+              IF First_L THEN BEGIN
+                SeasonColourFilter_L := SeasonColour_LT."Colour Code";
+                First_L := FALSE;
+              END ELSE BEGIN
+                SeasonColourFilter_L := SeasonColourFilter_L + '|' + SeasonColour_LT."Colour Code";
+              END;
+            UNTIL SeasonColour_LT.NEXT = 0;
+          END;
+          SETFILTER(Colour,SeasonColourFilter_L);
+        END;
+      END ELSE
+        SETRANGE("Item No.",'');
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE SetCalcInventory@1119402000(SetCalc_P@1119402000 : Boolean);
+    BEGIN
+      InventoryVisible_G := SetCalc_P;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE SetCalcAvail@1119402006(CalcAvail_P@1119402000 : Boolean);
+    BEGIN
+      CalcAvailability_G := CalcAvail_P;
+      AvailCtrlVisible_G := CalcAvail_P;
+    END;
+
+    PROCEDURE CalcPrice@1119402001(VAR ItemVariant_PT@1119402000 : Record 5401);
+    VAR
+      SalesLine_LTT@1119402001 : TEMPORARY Record 37;
+      FashionSetup_LT@1117300000 : Record 5079200;
+    BEGIN
+      CLEAR(SalesLine_LTT);
+      CLEAR(SalesPriceCalcMgt_GC);
+
+      FashionSetup_LT.GET;
+
+      SalesPriceCalcMgt_GC.GetSalesPrice_FN(SalesLine_LTT,'',ItemVariant_PT."Item No.",ItemVariant_PT,'','',
+                                            FashionSetup_LT."Retail Price Group",
+                                            WORKDATE);
+      UnitPrice_G := SalesLine_LTT."Unit Price";
+      SuggestedRetailPrice_G := SalesLine_LTT."Suggested Retail Price";
+    END;
+
+    LOCAL PROCEDURE CalcAvail@1119402002(ItemVariant_PT@5079200 : Record 5401);
+    VAR
+      FashionSetup_LT@5079204 : Record 5079200;
+      ItemSearch_LT@5079201 : Record 5407520;
+      AvailCalcMgt_LC@5079203 : Codeunit 5079201;
+      SearchMgt_LC@5079202 : Codeunit 5407520;
+    BEGIN
+      CLEAR(Availability_G);
+      FashionSetup_LT.GET;
+      // Availability_G := SearchMgt_LC.CalcImmediateAvailability(ItemSearch_LT,ItemVariant_PT."Item No.",ItemVariant_PT.Code);
+    END;
+
+    LOCAL PROCEDURE IsFirstColourVariant@2() : Boolean;
+    VAR
+      ItemVariant_LT@1000 : Record 5401;
+    BEGIN
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETCURRENTKEY("Item No.",Colour,"Size Run","Sequence Size");
+      ItemVariant_LT.SETRANGE("Item No.","Item No.");
+      ItemVariant_LT.SETRANGE(Colour,Colour);
+      ItemVariant_LT.SETRANGE("Size Run","Size Run");
+      IF ItemVariant_LT.FINDFIRST AND (ItemVariant_LT.Code = Code) THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE SetCurrIndentation@1117300011(CurrIndentation@1117300000 : Boolean);
+    BEGIN
+      ItemVariant_GTT.RESET;
+      ItemVariant_GTT.SETRANGE("Item No.","Item No.");
+      ItemVariant_GTT.SETRANGE("Variant Code",Code);
+      IF NOT ItemVariant_GTT.FIND('-') THEN BEGIN
+        ItemVariant_GTT.INIT;
+        ItemVariant_GTT."Item No."  := "Item No.";
+        ItemVariant_GTT."Variant Code" := Code;
+        IF CurrIndentation = TRUE THEN
+          ItemVariant_GTT.Indentation := 0
+        ELSE
+          ItemVariant_GTT.Indentation := 1;
+        ItemVariant_GTT.INSERT;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 14.02.13 aus ML übernommen
+      BEDAV USC 02.12.14 Variable ItemNo_G entfernt
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

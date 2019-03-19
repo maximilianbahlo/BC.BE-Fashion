@@ -1,0 +1,40 @@
+﻿OBJECT Codeunit 5079409 Dimension Mgt. Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetupObjectNoList_FN@5079200(VAR TempAllObjWithCaption_PTT@5079200 : TEMPORARY Record 2000000058);
+    VAR
+      DimensionManagement_LC@5079201 : Codeunit 408;
+    BEGIN
+      // beterna USC 07.02.2018...
+      // Fashion...
+      DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT,DATABASE::"Item Category");
+      DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT,DATABASE::Location);
+      DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT,DATABASE::Brand);
+      // ...Fashion
+      // ...beterna USC 07.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna 07.02.2018 - Objekt angelegt
+                         - Quellcode aus CU 408 ausgelagert
+    }
+    END.
+  }
+}
+

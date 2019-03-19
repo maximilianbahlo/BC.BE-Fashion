@@ -1,0 +1,224 @@
+﻿OBJECT Page 5407694 Whse. Picking Card Doc. MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=WA Karte;
+               ENU=Whse. Card];
+    SourceTable=Table7320;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcFieldsInPage;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079225 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079224 ;1   ;Action    ;
+                      Name=Start Process;
+                      CaptionML=[DEU=Kommissionierung starten;
+                                 ENU=Start Process];
+                      Promoted=Yes;
+                      Image=PickWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                               BEGIN
+                                 Input_G := "No.";
+                                 ProcessInput;
+                               END;
+                                }
+      { 5079208 ;1   ;Action    ;
+                      Name=Start ProcessV2;
+                      CaptionML=[DEU=TEST V2 - Kommissionierung starten;
+                                 ENU=Start Process];
+                      Promoted=Yes;
+                      Image=PickWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                               BEGIN
+                                 Input_G := "No.";
+                                 ProcessInput_V2;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079217;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079213;1;Group     ;
+                GroupType=Group }
+
+    { 5079215;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079211;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("No."),"No.") }
+
+    { 5079210;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Customer Name"),"Customer Name");
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079209;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Assigned User ID"),"Assigned User ID") }
+
+    { 5079218;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Shipment Date"),"Shipment Date") }
+
+    { 5079207;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',Text004_G,WhseShipmentMDE_GC.CalcWhseShptQuantityToPick(Rec));
+                Style=Favorable;
+                StyleExpr=TRUE }
+
+    { 5079206;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Shipping Agent Code"),"Shipping Agent Code");
+                Visible=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Shipping Agent Name"),"Shipping Agent Name") }
+
+    { 5079204;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Shipment Method Code"),"Shipment Method Code");
+                Visible=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Shipment Method Description"),"Shipment Method Description") }
+
+    { 5079222;1;Group     ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipment];
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Ship-to Name"),"Ship-to Name") }
+
+    { 5079221;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Ship-to Address"),"Ship-to Address") }
+
+    { 5079212;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Ship-to Post Code"),"Ship-to Post Code") }
+
+    { 5079223;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Ship-to City"),"Ship-to City") }
+
+    { 5079220;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',FIELDCAPTION("Ship-to Country/Region Code"),"Ship-to Country/Region Code") }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      ChangeStatusWhseMovemMDE_GT@5079201 : Page 5407689;
+      BEWarehouseSetup_GT@5079202 : Record 5232650;
+      WhseShipmentMDE_GC@5079200 : Codeunit 5407678;
+      Input_G@5079203 : Text;
+      GeneralMDE_GC@5079204 : Codeunit 5407672;
+      Text001_G@5079207 : TextConst 'DEU=WA Beleg;ENU=Picking Document';
+      Text003_G@5079205 : TextConst 'DEU=WA Beleg Nr. %1 nicht gefunden.;ENU=Whse. Shpt. Doc. No. %1 not found.';
+      DataCaptionExpr_G@5079206 : Text;
+      OutstandingQty_G@5079210 : Decimal;
+      QtyPacked_G@5079209 : Decimal;
+      QtyToPack_G@5079208 : Decimal;
+      Text004_G@5079211 : TextConst 'DEU=Menge zu packen;ENU=Qty. to pack';
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      WhsePickingSingeStepMDE_LP@5079200 : Page 5407693;
+    BEGIN
+      //CurrPage.BeMobileControl.Deactivate;
+
+      IF NOT GET(Input_G) THEN
+        GeneralMDE_GC.ShowErrorText(STRSUBSTNO(Text003_G,Input_G));
+
+      CLEAR(WhsePickingSingeStepMDE_LP);
+      IF NOT WhsePickingSingeStepMDE_LP.SetWhseShptRec(Rec,TRUE) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+      END ELSE BEGIN
+        WhsePickingSingeStepMDE_LP.RUN;
+
+      END;
+      CurrPage.BeMobileControl.Activate;
+
+
+      CurrPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CalcFieldsInPage@5079201();
+    BEGIN
+      CALCFIELDS("Total Quantity","Shipping Agent Name","Shipment Method Description","Customer Name");
+    END;
+
+    LOCAL PROCEDURE "---Test----"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInput_V2@5079202();
+    VAR
+      WhsePickSingeStepMDEV2_LP@5079200 : Page 5407733;
+    BEGIN
+      //CurrPage.BeMobileControl.Deactivate;
+
+      IF NOT GET(Input_G) THEN
+        GeneralMDE_GC.ShowErrorText(STRSUBSTNO(Text003_G,Input_G));
+
+      CLEAR(WhsePickSingeStepMDEV2_LP);
+      IF NOT WhsePickSingeStepMDEV2_LP.SetWhseShptRec(Rec,TRUE) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+      END ELSE BEGIN
+        WhsePickSingeStepMDEV2_LP.RUN;
+
+      END;
+      CurrPage.BeMobileControl.Activate;
+
+      // nur testweise auskommentiert
+      CurrPage.CLOSE;
+    END;
+
+    EVENT BeMobileControl@-5079215::OnAddInReady@6();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(BEWarehouseSetup_GT."Phone Client Control Size");
+    END;
+
+    EVENT BeMobileControl@-5079215::OnScan@7(barcode@5079200 : Text);
+    BEGIN
+    END;
+
+    EVENT BeMobileControl@-5079215::OnError@8(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,61 @@
+﻿OBJECT Page 5407775 EDI Partner Product Grp Convs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Partner Produktgruppenumschlüsselungen;
+               ENU=EDI Product Group Conversions];
+    SourceTable=Table5407715;
+    DelayedInsert=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Allocation Type" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Allocation No." }
+
+    { 5079208;2;Field     ;
+                SourceExpr="EDI Partner Product Group" }
+
+    { 5079205;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079202;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079203;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 10.03.2016 : erstellt
+    }
+    END.
+  }
+}
+

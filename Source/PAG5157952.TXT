@@ -1,0 +1,158 @@
+﻿OBJECT Page 5157952 Imported C/V Bank Account List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Importierte Deb./Kred. Bankkonten;
+               ENU=Imported C/V Bank Account List];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157831;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(3);
+                 IF GETFILTER("Account Type") = '' THEN BEGIN
+                   FILTERGROUP(0);
+                   IF Blocked THEN BEGIN
+                     SETRANGE("Account Type",0);
+                     SETRANGE("Account No.",'');
+                   END ELSE BEGIN
+                     SETRANGE("Account Type",1,2);
+                     SETFILTER("Account No.",'<>%1','');
+                   END;
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157818 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157819 ;1   ;Action    ;
+                      Name=CreateCVBankAccount;
+                      CaptionML=[DEU=Deb./Kred. Bankkonto erzeugen;
+                                 ENU=Create Cust./Vend. Bank Account];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BankAccount;
+                      OnAction=BEGIN
+                                 CreateCVBankAccount;
+                               END;
+                                }
+      { 5157817 ;1   ;Action    ;
+                      Name=BlockAccount;
+                      CaptionML=[DEU=Für Import &sperren;
+                                 ENU=&Blocked for Import];
+                      Promoted=Yes;
+                      Image=Lock;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FinanceTools@5157803 : Codeunit 5157802;
+                               BEGIN
+                                 FinanceTools.BlockBankAccount("Bank Branch No.","Bank Account No.","SWIFT Code",IBAN,TRUE);
+                               END;
+                                }
+      { 5157816 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157815 ;1   ;Action    ;
+                      Name=ShowBlockedAccounts;
+                      CaptionML=[DEU=Übersicht &gesperrte;
+                                 ENU=List Bloc&ked Accounts];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=List;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FinanceTools@5157802 : Codeunit 5157802;
+                               BEGIN
+                                 FinanceTools.ShowBlockedBankAccounts;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Account Type" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Account No." }
+
+    { 5157806;2;Field     ;
+                SourceExpr=Code }
+
+    { 5157807;2;Field     ;
+                SourceExpr=Name }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Name 2" }
+
+    { 5157809;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Description 2" }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Bank Branch No." }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Bank Account No." }
+
+    { 5157813;2;Field     ;
+                SourceExpr=IBAN }
+
+    { 5157814;2;Field     ;
+                SourceExpr="SWIFT Code" }
+
+    { 5157822;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157821;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157820;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Blocked@5157802 : Boolean;
+
+    PROCEDURE SetBlocked@5157802();
+    BEGIN
+      Blocked := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

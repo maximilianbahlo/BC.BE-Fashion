@@ -1,0 +1,181 @@
+﻿OBJECT Page 5053625 POS Lookup Contact
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontaktauswahl;
+               ENU=Contact selection;
+               ESP=seleccione el contacto;
+               FRA=Sélectionner un contact;
+               ITA=Seleziona contatto;
+               DES=Kontaktauswahl;
+               DEA=Kontaktauswahl];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5050;
+    PageType=List;
+    CardPageID=Contact Card;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300010;1;Group  ;
+                GroupType=Group }
+
+    { 1117300009;2;Field  ;
+                Name=NoFilter;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.;
+                           ESP=No.;
+                           FRA=Non.;
+                           ITA=No.;
+                           DES=Nr.;
+                           DEA=Nr.];
+                SourceExpr=No_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300008;2;Field  ;
+                Name=NameFilter;
+                CaptionML=[DEU=Name;
+                           ENU=Name;
+                           ESP=Name;
+                           FRA=Name;
+                           ITA=Name;
+                           DES=Name;
+                           DEA=Name];
+                SourceExpr=Name_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300007;2;Field  ;
+                Name=AddressFilter;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address;
+                           ESP=dirección;
+                           FRA=adresse;
+                           ITA=indirizzo;
+                           DES=Adresse;
+                           DEA=Adresse];
+                SourceExpr=Address_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300011;2;Field  ;
+                Name=PostCodeFilter;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code;
+                           ESP=código postal;
+                           FRA=Code postal;
+                           ITA=codice postale;
+                           DES=PLZ-Code;
+                           DEA=PLZ-Code];
+                SourceExpr=PostCode_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300012;2;Field  ;
+                Name=CityFilter;
+                CaptionML=[DEU=Ort;
+                           ENU=City;
+                           ESP=lugar;
+                           FRA=lieu;
+                           ITA=posto;
+                           DES=Ort;
+                           DEA=Ort];
+                SourceExpr=City_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="No.";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Name }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Address }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Post Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=City }
+
+  }
+  CODE
+  {
+    VAR
+      No_G@1117300000 : Code[20];
+      Name_G@1117300001 : Text;
+      Address_G@1117300002 : Text;
+      PostCode_G@1117300003 : Code[20];
+      City_G@1117300004 : Text;
+
+    LOCAL PROCEDURE PerformFilter@1117300002();
+    BEGIN
+
+      SETRANGE("No.");
+      SETRANGE(Name);
+      SETRANGE(Address);
+      SETRANGE("Post Code");
+      SETRANGE(City);
+
+      IF No_G <> '' THEN
+        SETFILTER("No.", '%1', STRSUBSTNO('@*%1*', No_G));
+
+      IF Name_G <> '' THEN
+        SETFILTER(Name, STRSUBSTNO('@*%1*', Name_G));
+
+      IF Address_G <> '' THEN
+        SETFILTER(Address, STRSUBSTNO('@*%1*', Address_G));
+
+      IF PostCode_G <> '' THEN
+        SETFILTER("Post Code", STRSUBSTNO('@*%1*', PostCode_G));
+
+      IF City_G <> '' THEN
+        SETFILTER(City, STRSUBSTNO('@*%1*', City_G));
+
+      IF FINDSET THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+    }
+    END.
+  }
+}
+

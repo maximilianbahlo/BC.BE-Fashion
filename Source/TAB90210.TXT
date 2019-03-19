@@ -1,0 +1,45 @@
+﻿OBJECT Table 90210 SQL Migr. set Field Map. Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.03.17;
+    Time=10:53:30;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 10  ;   ;Key                 ;Code10         }
+    { 20  ;   ;F. Map. Type Source missing;Option ;CaptionML=[DEU=Quelle fehlt - Feld Mapping Art;
+                                                              ENU=F. Map. Type Source missing];
+                                                   OptionCaptionML=[DEU=Prüfen,,Initialisieren;
+                                                                    ENU=Check,,Initialize];
+                                                   OptionString=Check,,Initialize }
+    { 30  ;   ;F. Map. Type Target missing;Option ;CaptionML=[DEU=Ziel fehlt - Feld Mapping Art;
+                                                              ENU=F. Map. Type Target missing];
+                                                   OptionCaptionML=[DEU=Prüfen,,,Keine Übernahme;
+                                                                    ENU=Check,,,Skip];
+                                                   OptionString=Check,,,Skip }
+    { 40  ;   ;F. Map. Type Name not ident.;Option;CaptionML=[DEU=Name ungleich - Feld Mapping Art;
+                                                              ENU=F. Map. Type Name not ident.];
+                                                   OptionCaptionML=[DEU=Prüfen,Migrieren,Initialisieren,Keine Übernahme;
+                                                                    ENU=Check,Migrate,Initialize,Skip];
+                                                   OptionString=Check,Migrate,Initialize,Skip }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

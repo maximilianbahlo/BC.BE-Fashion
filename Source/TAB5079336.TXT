@@ -1,0 +1,172 @@
+﻿OBJECT Table 5079336 Document Commission Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Beleg Provisionszeile;
+               ENU=Document Commission Line];
+    LookupPageID=Page5232630;
+    DrillDownPageID=Page5232630;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;CaptionML=DEU=Art;
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf;
+                                                                    ENU=Purchase,Sale];
+                                                   OptionString=Purchase,Sale }
+    { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   NotBlank=Yes }
+    { 3   ;   ;Document No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Beleg Zeilennr.;
+                                                              ENU=Document Line No.];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Agent No.           ;Code20        ;TableRelation=Agent;
+                                                   CaptionML=DEU=Vertreternr.;
+                                                   NotBlank=Yes }
+    { 7   ;   ;Agent Name          ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Agent.Description WHERE (Code=FIELD(Agent No.)));
+                                                   CaptionML=DEU=Vertretername;
+                                                   Editable=No }
+    { 10  ;   ;Main Agent          ;Boolean       ;CaptionML=[DEU=Hauptvertreter;
+                                                              ENU=Main Agent];
+                                                   Editable=No }
+    { 14  ;   ;Commission Code     ;Code10        ;TableRelation=Commission;
+                                                   OnValidate=BEGIN
+                                                                "Commission %" := 0;
+
+                                                                IF NOT "Manual Commission" THEN BEGIN
+                                                                  "Manual Commission" := TRUE;
+                                                                  "Changing Date" := CURRENTDATETIME;
+                                                                  "Changed by" := USERID;
+                                                                END ELSE IF "Original Commission Code" = "Commission Code" THEN BEGIN
+                                                                  "Manual Commission" := FALSE;
+                                                                  "Changing Date" := 0DT;
+                                                                  "Changed by" := '';
+                                                                  IF "Commission Code" = '' THEN
+                                                                    "Commission %" := "Original Commission %";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Provisionscode;
+                                                              ENU=Commission Code] }
+    { 15  ;   ;Commission %        ;Decimal       ;OnValidate=BEGIN
+                                                                "Commission Code" := '';
+
+                                                                IF NOT "Manual Commission" THEN BEGIN
+                                                                  "Manual Commission" := TRUE;
+                                                                  "Changing Date" := CURRENTDATETIME;
+                                                                  "Changed by" := USERID;
+                                                                END ELSE IF "Original Commission %" = "Commission %" THEN BEGIN
+                                                                  "Manual Commission" := FALSE;
+                                                                  "Changing Date" := 0DT;
+                                                                  "Changed by" := '';
+                                                                  IF "Commission %" = 0 THEN
+                                                                    "Commission Code" := "Original Commission Code";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Provision %;
+                                                              ENU=Commission %] }
+    { 16  ;   ;Manual Commission   ;Boolean       ;CaptionML=[DEU=Manuelle Provision;
+                                                              ENU=Manual Commission] }
+    { 17  ;   ;Original Commission %;Decimal      ;CaptionML=[DEU=Original Provision %;
+                                                              ENU=Original Commission %] }
+    { 18  ;   ;Original Commission Code;Code10    ;TableRelation=Commission;
+                                                   CaptionML=[DEU=Original Provisionscode;
+                                                              ENU=Original Commission Code] }
+    { 20  ;   ;Commission From Posted Invoice;Boolean;
+                                                   CaptionML=[DEU=Provision aus Geb. Rechnung;
+                                                              ENU=Commission From Posted Invoice];
+                                                   Description=BEDAV SF 20.03.15 }
+    { 100 ;   ;Changed by          ;Code50        ;TableRelation=User;
+                                                   CaptionML=[DEU=Geändert von;
+                                                              ENU=Changed by] }
+    { 101 ;   ;Changing Date       ;DateTime      ;CaptionML=[DEU=Änderungsdatum;
+                                                              ENU=Changing Date];
+                                                   Editable=No }
+    { 102 ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+    { 103 ;   ;Amount Including VAT;Decimal       ;CaptionML=[DEU=Betrag inkl. MwSt.;
+                                                              ENU=Amount Including VAT];
+                                                   AutoFormatType=1 }
+    { 104 ;   ;Discount Amount     ;Decimal       ;CaptionML=[DEU=Rabattbetrag;
+                                                              ENU=Discount Amount] }
+    { 105 ;   ;Base Amount         ;Decimal       ;CaptionML=[DEU=Basisbetrag;
+                                                              ENU=Base Amount];
+                                                   AutoFormatType=1 }
+    { 106 ;   ;Commission Amount   ;Decimal       ;OnValidate=VAR
+                                                                Currency_LT@1117300001 : Record 4;
+                                                                CurrencyExchangeRate_LT@1117300000 : Record 330;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Provisionsbetrag;
+                                                              ENU=Commission Amount];
+                                                   AutoFormatType=1 }
+    { 107 ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 108 ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungdatum;
+                                                              ENU=Posting Date] }
+    { 109 ;   ;Calculated Commission %;Decimal    ;CaptionML=[DEU=Errechnete Provision %;
+                                                              ENU=Calculated Commission %] }
+    { 110 ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 111 ;   ;Discount Amount Including VAT;Decimal;
+                                                   CaptionML=[DEU=Rabattbetrag inkl. MwSt.;
+                                                              ENU=Discount Amount Including VAT] }
+    { 112 ;   ;Discount %          ;Decimal       ;CaptionML=[DEU=Rabatt %;
+                                                              ENU=Discount %] }
+    { 120 ;   ;Manually Created Line;Boolean      ;OnValidate=BEGIN
+                                                                "Manually Created Line by" := USERID;
+                                                                "Manually Created Line at" := WORKDATE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Manuell erzeugte Zeile;
+                                                              ENU=Manually Created Line];
+                                                   Description=BEDAV SF 04.05.15 }
+    { 121 ;   ;Manually Created Line by;Code50    ;CaptionML=[DEU=Manuell erzeugte Zeile von;
+                                                              ENU=Manually Created Line by];
+                                                   Description=BEDAV SF 04.05.15 }
+    { 122 ;   ;Manually Created Line at;Date      ;CaptionML=[DEU=Manuell erzeugte Zeile am;
+                                                              ENU=Manually Created Line at];
+                                                   Description=BEDAV SF 04.05.15 }
+  }
+  KEYS
+  {
+    {    ;Type,Document Type,Document No.,Document Line No.,Agent No. }
+    {    ;Document No.,Document Line No.,Agent No.,Type,Document Type;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 04.07.13 neuer clustered Key
+      BEDAV SF 20.03.15 new field 20
+      BEDAV SF 04.05.15 new fields 120..122
+    }
+    END.
+  }
+}
+

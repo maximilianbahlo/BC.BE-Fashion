@@ -1,0 +1,170 @@
+﻿OBJECT Table 5053470 PricesAssignedPOSCampaign_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassenkampagne Verkaufspreis;
+               ENU=Prices Assigned POS Campaign;
+               ESP=Campaña precio al contado;
+               FRA=Campagne prix de vente de trésorerie;
+               ITA=Campagna prezzo di vendita in contanti;
+               DES=Kassenkampagne Verkaufspreis;
+               DEA=Kassenkampagne Verkaufspreis];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnr.;
+                                                              DEA=Artikelnr.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode] }
+    { 5   ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price;
+                                                              ESP=Precio unidad;
+                                                              FRA=Prix unitaire;
+                                                              ITA=Prezzo unità;
+                                                              DES=VK-Preis;
+                                                              DEA=VK-Preis];
+                                                   MinValue=0;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr="Currency Code" }
+    { 7   ;   ;Price Includes VAT  ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=VK-Preis inkl. MwSt.;
+                                                              ENU=Price Includes VAT;
+                                                              ESP=Retail incl precio. IVA.;
+                                                              FRA=Prix de détail incl. TVA.;
+                                                              ITA=Incl Prezzo al pubblico. IVA.;
+                                                              DES=VK-Preis inkl. MwSt.;
+                                                              DEA=VK-Preis inkl. MwSt.] }
+    { 10  ;   ;Allow Invoice Disc. ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Rech.-Rabatt zulassen;
+                                                              ENU=Allow Invoice Disc.;
+                                                              ESP=Permitir descuento factura;
+                                                              FRA=Autoriser réduction facture;
+                                                              ITA=Consentire sconto fattura;
+                                                              DES=Rech.-Rabatt zulassen;
+                                                              DEA=Rech.-Rabatt zulassen] }
+    { 11  ;   ;VAT Bus. Posting Gr. (Price);Code10;CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              ENU=VAT Bus. Posting Gr. (Price);
+                                                              ESP=IVA GeschΣftsbuch.-G (precio).;
+                                                              FRA=TVA GeschΣftsbuch.-G (prix).;
+                                                              ITA=IVA GeschΣftsbuch.-G (prezzo).;
+                                                              DES=MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              DEA=MwSt.-Geschäftsbuch.-G.(Preis)] }
+    { 20  ;   ;POS Campaign        ;Code20        ;CaptionML=[DEU=Kassenkampagne;
+                                                              ENU=POS Campaign;
+                                                              ESP=Campaña de Efectivo;
+                                                              FRA=campagne de trésorerie;
+                                                              ITA=Campagna Cash;
+                                                              DES=Kassenkampagne;
+                                                              DEA=Kassenkampagne] }
+    { 5400;   ;Unit of Measure Code;Code10        ;CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code;
+                                                              ESP=Código Unidad;
+                                                              FRA=Unité Code;
+                                                              ITA=Unit Code;
+                                                              DES=Einheitencode;
+                                                              DEA=Einheitencode] }
+    { 5700;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              ESP=Código variante;
+                                                              FRA=Code variante;
+                                                              ITA=Codice variante;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 7001;   ;Allow Line Disc.    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Zeilenrabatt zulassen;
+                                                              ENU=Allow Line Disc.;
+                                                              ESP=Permitir descuento línea;
+                                                              FRA=Autoriser réduction ligne;
+                                                              ITA=Consentire sconto riga;
+                                                              DES=Zeilenrabatt zulassen;
+                                                              DEA=Zeilenrabatt zulassen] }
+    { 5053260;;Origin Price incl. VAT;Decimal     ;CaptionML=[DEU=Ursprungspreis inkl. MwSt.;
+                                                              ENU=Origin Price incl. VAT;
+                                                              ESP=incl precio original. IVA.;
+                                                              FRA=Prix d'origine incl. TVA.;
+                                                              ITA=Prezzo originale incl. IVA.;
+                                                              DES=Ursprungspreis inkl. MwSt.;
+                                                              DEA=Ursprungspreis inkl. MwSt.] }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+  }
+  KEYS
+  {
+    {    ;POS Campaign,Item No.,Currency Code,Variant Code,Unit of Measure Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CustPriceGr@1000 : Record 6;
+      Text000@1001 : TextConst 'DEU=Das %1 kann nicht nach dem %2 sein.;ENU=%1 cannot be after %2;ESP=%1 no puede estar después de %2;FRA=%1 ne peut pas être après %2;ITA=%1 non può essere dopo %2;DES=Das %1 kann nicht nach dem %2 sein.;DEA=Das %1 kann nicht nach dem %2 sein.';
+      Cust@1002 : Record 18;
+      Text001@1003 : TextConst 'DEU=%1 muss leer sein.;ENU=%1 must be blank.;ESP=%1 debe estar vacío.;FRA=%1 doit être vide.;ITA=%1 deve essere vuoto.;DES=%1 muss leer sein.;DEA=%1 muss leer sein.';
+      Campaign@1005 : Record 5071;
+      Item@1004 : Record 27;
+      Text002@1006 : TextConst 'DEU="Bei Verkaufsart = ''%1'' können über die Kampagnenkarte nur das Start- und das Enddatum geändert werden.";ENU="If Sales Type = %1, then you can only change Starting Date and Ending Date from the Campaign Card.";ESP="Venta = '' %1'' se puede cambiar en el mapa de campaña, sólo la fechas de inicio y fin.";FRA="╖ Vendre = ''%1'' peut être changé sur la carte de campagne, seule la date de début et de fin.";ITA="In vendita = '' %1'' può essere modificato sulla mappa della campagna, solo l''inizio e di fine.";DES="Bei Verkaufsart = ''%1'' können über die Kampagnenkarte nur das Start- und das Enddatum geändert werden.";DEA="Bei Verkaufsart = ''%1'' können über die Kampagnenkarte nur das Start- und das Enddatum geändert werden."';
+
+    BEGIN
+    END.
+  }
+}
+

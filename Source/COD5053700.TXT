@@ -1,0 +1,688 @@
+﻿OBJECT Codeunit 5053700 BEPOS Release Notes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.09.17;
+    Time=12:37:12;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+
+
+                                        ##############################################
+                                        #           Bedav.Pos.Surface                #
+                                        #            b0e20e1e09c641c4                #
+                                        ##############################################
+                                        #   Beterna.Bepos.Web.Html.INavHtmlWrapper   #
+                                        #            54bef7455254d997                #
+                                        ##############################################
+                                        #    Beterna.Bepos.Web.Wcf.INavWcfWrapper    #
+                                        #            54bef7455254d997                #
+                                        ##############################################
+
+
+
+      BEDAV BEPOS Versionsverfolgung
+
+      *******************************************************************************************************************
+      *******************************************************************************************************************
+      TO DO für Integration WWS
+
+      - Postentabellen & Buchblätter (Item, Resource) erweitern um Bonzeilen Felder
+      - CU 408 (Kassenstamm Dimension)
+      - CU 5053307 anpassen
+
+      *******************************************************************************************************************
+      *******************************************************************************************************************
+
+
+      03.07.14 LL BEPOS2017 Version 10.00
+
+      DATUM       |BENUTZER         |KUNDE      |TRACKING-CODE        |Objekt                   |BESCHREIBUNG
+      -----------------------------------------------------------------------------------------------------------
+      11.07.2017  |EE               |STANDARD   |TC100001             |T 5053294                |"GetByteArray" -> RUNONCLIENT = FALSE
+                                                                      |T 5053701                |Neue Tabelle für das Design der WC-Kasse
+                                                                      |C 5053348                |Neue Funktion "GetSession"
+                                                                                                |Neue Funktion "GetPOSSession"
+                                                                                                |Neue Funktion "GetWebStyle"
+                                                                                                |Neue Funktion "GetReceiptRoll"
+                                                                                                |Überarbeitung der Funktion "GetCashRegisterSetup"
+                                                                      |C 5053250                |Überarbeitung der Funktion "GetCashRegister"
+                                                                                                |GetHostName -> <> LOCAL
+                                                                                                |Neue Funktion "GetApplicationName"
+                                                                                                |Neue Funktion "GetClientname"
+                                                                                                |Neue Funktion "GetServerName"
+                                                                                                |"GetDatabase" durch "GetDatabaseName" ersetzt
+                                                                                                |"GetCompany" durch "GetCompanyName" ersetzt
+                                                                      |C 5053281                |"CheckPictureFileExists" -> Abbruch bei WC-Kasse
+                                                                                                |"ReadTender" -> Direkter Aufruf der Kartenauswahl in der WC-Kasse
+                                                                                                |"ShowParkedReceipt" -> Direkter Aufruf der Bonauswahl in der WC-Kasse
+                                                                      |C 5053283                |"FillPOSSetup" -> Verzeichnisanlage deaktiviert
+                                                                                                |"FillClientAddIn" -> JS-Interface-Registrierung
+                                                                      |C 5053330                |"SetQRCodeToTempBLOB" -> RUNONCLIENT = FALSE
+                                                                                                |Neue Funktion "Convert2Base64"
+                                                                      |C 5053721                |Neue Codeunit für die HTML-Tags
+                                                                      |C 5053725                |Neue Codeunit für Text-Konstanten
+                                                                      |P 5053610                |Neue Page für die Kassierung
+                                                                      |P 5053611                |Neue Page für die Design-Liste
+                                                                      |P 5053612                |Neue Page für die Design-Karte
+                                                                      |P 5053620                |Neue Page für die Verkäuferauswahl
+                                                                      |P 5053621                |Neue Page für die Artikelauswahl
+                                                                      |P 5053622                |Neue page für die Serviceauswahlt
+                                                                      |P 5053623                |Neue Page für die Rabattgrundauswahl
+                                                                      |P 5053624                |Neue Page für die Kundenauswahl
+                                                                      |P 5053625                |Neue page für die Kontaktauswahl
+                                                                      |P 5053626                |Neue Page für die Zahlungsmittelauswahl
+                                                                      |P 5053627                |Neue Page für die Variantenauswahl
+                                                                      |P 5053628                |Neue Page für die Gutscheinauswahl
+                                                                      |P 5053629                |Neue Page für die Mitarbeiterauswahl
+                                                                      |P 5053630                |Neue Page für die Bonauswahl
+                                                                      |P 5053690                |Neue Page für die Zählung
+      -----------------------------------------------------------------------------------------------------------
+      11.07.2017  |EE               |STANDARD   |TC100002             |T 5053256                |Korrektur
+      -----------------------------------------------------------------------------------------------------------
+      18.07.2017  |MSC              |STANDARD   |TC100003             |P 5053537                |Neue PageAction "Test QR Receipt Printer"
+      -----------------------------------------------------------------------------------------------------------
+      18.07.2017  |EE               |STANDARD   |TC100004             |C 5053284                |Neue Funktion "IsButtonInCurrentProcess"
+                                                                                                |"ProceedShortcut" -> Aufruf der neuen Funktion
+      -----------------------------------------------------------------------------------------------------------
+      18.07.2017  |MSC              |STANDARD   |TC100005             |C 5053264                |Fkt. "GenerateVoucher": Gutscheine dürfen auch von Online-Kassen erzeugt werden
+      -----------------------------------------------------------------------------------------------------------
+      20.07.2017  |EE               |STANDARD   |TC100006             |T 5053250                |Funktion "SetButtonActiv" entfernt
+      bis                                                                                       |Funktion "SetVoucherButtonAktiv" entfernt
+      04.08.2017                                                                                |Funktion "CheckLayout" entfernt
+                                                                                                |"Voucher Management" -> OnValidate -> Code entfernt
+                                                                                                |"Receipt Type Transfer" -> OnValidate -> Code entfernt
+                                                                                                |"Receipt Type Warehouse Receipt" -> OnValidate -> Code entfernt
+                                                                                                |"Receipt Type Withdrawal" -> OnValidate -> Code entfernt
+                                                                                                |"Receipt Type Receive Cash" -> OnValidate -> Code entfernt
+                                                                                                |"Receipt Type Selection" -> OnValidate -> Code entfernt
+                                                                                                |"Receipt Type Open Item Balance" -> OnValidate -> Code entfernt
+                                                                                                |"Sale with Quantity" -> OnValidate -> Code entfernt
+                                                                                                |"Change Price not allowed" -> OnValidate -> Code entfernt
+                                                                                                |"Set Sale Active" -> OnValidate -> Code entfernt
+                                                                                                |"Belated Receipt Reversal" -> OnValidate -> Code entfernt
+                                                                                                |"Template Code" -> OnValidate -> Code entfernt
+                                                                      |T 5053260                |"ShowItemPicture" -> OnValidate -> "FillPOSStyle" Aufruf angepasst
+                                                                                                |"ShowPOSToolbar" -> OnValidate -> "FillPOSStyle" Aufruf angepasst
+                                                                      |T 5053410                |Feld "POS Style Code" entfernt
+                                                                                                |Feldlänge von "Code" erweitert (10 -> 20)
+                                                                      |T 5053412                |entfernt
+                                                                      |T 5053414                |Übernahme der Feldstruktur aus 5053606
+                                                                      |T 5053415                |Übernahme der Feldstruktur aus 5053607
+                                                                      |T 5053503                |Neues Feld "Level"
+                                                                                                |Neues Feld "Position"
+                                                                      |T 5053600                |Feld "POS Style Code" entfernt
+                                                                                                |Feldlänge von "Code" erweitert (10 -> 20)
+                                                                                                |Neues Feld "Default Template"
+                                                                      |T 5053602                |entfernt
+                                                                      |T 5053606                |Feld "Button Type No." entfernt
+                                                                                                |Feld "Function Button" entfernt
+                                                                                                |Feld "Print Receipt" entfernt
+                                                                                                |Feld "Button Caption Line 1" entfernt
+                                                                                                |Feld "Button Caption Line 2" entfernt
+                                                                                                |Feld "Button Line 1#" entfernt
+                                                                                                |Feld "Button Line 2#" entfernt
+                                                                                                |Feld "Language Code Filter" entfernt
+                                                                                                |Feld "Function Level" in "Level" umbenannt
+                                                                                                |Feld "Button No." entfernt
+                                                                                                |Feld "Button2 No." in "Bundle Position" umbenannt (Option -> Integer)
+                                                                                                |Feld "Button Type" in "Bundle Type" umbenannt
+                                                                                                |Feld "Colour" in "Background" umbenannt
+                                                                                                |Feld "Font Color" in "Foreground" umbenannt
+                                                                      |T 5053607                |Feld "Print Receipt" entfernt
+                                                                                                |Feld "Keyboard" entfernt
+                                                                                                |Feld "Button Image" entfernt
+                                                                                                |Feld "State" entfernt
+                                                                                                |Feld "State Name DEU" entfernt
+                                                                                                |Feld "State Name ENU" entfernt
+                                                                                                |Feld "Favorite" entfernt
+                                                                                                |Feld "Function No." entfernt
+                                                                                                |Feld "Button Type No." entfernt
+                                                                                                |Feld "Button Line 1#" entfernt
+                                                                                                |Feld "Button Line 2#" entfernt
+                                                                                                |Feld "Language Code Filter" entfernt
+                                                                                                |Feld "Not Active" in "Active" umbenannt
+                                                                                                |Feld "Disc. Button No." entfernt
+                                                                                                |Feld "QD Button No." in "Bundle Position" umbenannt (Option -> Integer)
+                                                                                                |Feld "Button Type" in "Bundle Type" umbenannt
+                                                                                                |TableRelation für Feld "Button No." hinterlegt
+                                                                                                |Feld "Button No." -> OnValidate -> notwendige Tastendaten laden
+                                                                                                |Feld "Colour" in "Background" umbenannt
+                                                                                                |Neues Feld "Foreground"
+                                                                                                |Neues Feld "Level"
+                                                                                                |Neue Funktion "CheckPosition"
+                                                                                                |"Levek" -> OnValidate -> Aufruf von "CheckPosition"
+                                                                                                |"Position" -> OnValidate -> Aufruf von "CheckPosition"
+                                                                                                |"Option No." Felder entfernt
+                                                                                                #Guter Ansatz mit der "POS Control Table", jedoch muss hierfür auch die Steuerung auf Bon/Prozessebene entfernt werden
+                                                                                                #Hierfür benötigt man eine separate Steuereinheit für die Kasse
+                                                                                                #Irgendwann einmal...
+                                                                                                |Primärschlüssel wieder Option ("POS Mode", "POS Receipt Type", "POS Receipt Mode", "POS Action Type", "POS Line Type"
+                                                                      |T 5053608                |Umbenennung von "Text" -> "Code" & Datentyp Text -> Code
+                                                                                                |Feld "Button Type" in "Bundle Type" umbenannt
+                                                                                                |Neues Feld "ID"
+                                                                                                |"AddColor" -> Feld "ID" wird gefüll
+                                                                      |T 5053700                |entfernt
+                                                                      |T 5053702                |entfernt
+                                                                      |T 5053704                |entfernt
+                                                                      |T 5053705                |TableRelation für Feld "Code" hinterlegt
+                                                                      |P 5053268                |"Page Actions" -> "Designerdaten aufbereiten" entfernt
+                                                                                                |"Page Actions" -> "Designerdaten auslesen" entfernt
+                                                                      |P 5053600                |entfernt
+                                                                      |P 5053730                |"OnOpenPage" -> Aufruf von "Initialize" entfernt
+                                                                                                |Re-Design
+                                                                      |P 5053740                |Feld "POS Style Code" entfernt
+                                                                      |P 5053742                |entfernt
+                                                                      |P 5053744                |Re-Design
+                                                                      |P 5053745                |Re-Design
+                                                                      |C 5053281                |Funktion "FunctionButtonF11On" entfernt
+                                                                                                |Funktion "DiscountReasonButtonOn" entfernt
+                                                                                                |Funktion "DiscountReasonButtonCheck" entfernt
+                                                                                                |Funktion "DiscountQuickButtonOn" entfernt
+                                                                                                |Funktion "DiscountQuickButtonCheck" entfernt
+                                                                                                |Funktion "QuickDiscountButtonOn" entfernt
+                                                                                                |Funktion "QuickCustomerButtonOn" entfernt
+                                                                                                |Funktion "QuickTenderButtonOn" entfernt
+                                                                                                |Funktion "QuickItemButtonOn" entfernt
+                                                                                                |Funktion "ServiceButtonOn" entfernt
+                                                                                                |Funktion "ServiceButtonCheck" entfernt
+                                                                                                |Funktion "CABButtonOn" entfernt
+                                                                                                |Funktion "POSTenderButtonOn" entfernt
+                                                                                                |Funktion "POSSelectionButtonOn" entfernt
+                                                                                                |Funktion "POSStartButtonOn" entfernt
+                                                                                                |Funktion "POSSetButtonOn" entfernt
+                                                                                                |Funktion "POSReceiptTypeButtonOn" entfernt
+                                                                                                |Funktion "CashButtonOn" entfernt
+                                                                                                |Funktion "CashButtonCheck" entfernt
+                                                                                                |Funktion "FillPOSButtonInfo" entfernt
+                                                                                                |Funktion "CheckFunctionButtonLevel" entfernt
+                                                                                                |Funktion "StartFunctionButton" entfernt
+                                                                                                |Funktion "CheckButtonFunctions" entfernt
+                                                                                                |Funktion "FunctionButtonOn" entfernt
+                                                                                                |Neue Funktion "StartFunctionButton"
+                                                                                                |Neue Funktion "CheckButtonFunctions"
+                                                                                                |Neue Funktion "FunctionButtonOn"
+                                                                                                |Re-Design "ProceedFunctionNo"
+                                                                                                |Re-Design "ReadQuickDiscount"
+                                                                                                |Re-Design "ReadQuickCustomer"
+                                                                                                |Re-Design "ReadQuickTender"
+                                                                                                |Re-Design "ReadQuickItem"
+                                                                      |C 5053283                |"FillPOSTemplateLine" -> Neuer Funktionsaufruf "CreateButtonStatus"
+                                                                                                |"FillPOSButton" -> Neuer Funktionsaufruf "CreateButton"
+                                                                                                |Funktion "EvaluateButtonDesigner" entfernt
+                                                                                                |Funktion "FillPOSControlTable"
+                                                                                                |Funktion "FillPOSTemplate" entfernt
+                                                                                                |Funktion "CreatePOSTemplateLine" entfernt
+                                                                                                |Funktion "CreatePOSModeStart" entfernt
+                                                                                                |Funktion "CreatePOSModeSale" entfernt
+                                                                                                |Funktion "CreatePOSModeClosing" entfernt
+                                                                                                |Funktion "CreatePOSModeFinished" entfernt
+                                                                                                |Funktion "CreatePOSModeBreak" entfernt
+                                                                                                |Funktion "CreateStandardReceipt" entfernt
+                                                                                                |Funktion "CreateCABReceipt" entfernt
+                                                                                                |Funktion "CreateTransferReceipt" entfernt
+                                                                                                |Funktion "CreateSelectionReceipt" entfernt
+                                                                                                |Funktion "CreateWarehouseReceipt" entfernt
+                                                                                                |Funktion "CreatePOSButton" entfernt
+                                                                                                |Funktion "CreatePOSButton2" entfernt
+                                                                                                |Funktion "SetButtonTypeNo" entfernt
+                                                                                                |Funktion "FillPOSButton" entfernt
+                                                                                                |Funktion "FillPOSButtonStatus" entfernt
+                                                                                                |Funktion "CreateOpenItemBalanceReceipt" entfernt
+                                                                                                |Funktion "InitStandardTemplate" entfernt
+                                                                                                |Funktion "FillPOSStyle" entfenrt
+                                                                                                |Funktion "DisableUnusedButtons" entfernt
+                                                                                                |Neue Funktion "InitStandardTemplate"
+                                                                                                |Neue Funktion "FillPOSStyle"
+                                                                      |C 5053284                |Re-Design "InsertFormButton1"
+                                                                                                |Re-Design "InsertFormButton2"
+                                                                                                |Re-Design "InsertFormButton3"
+                                                                                                |Re-Design "InsertFormButton4"
+                                                                                                |Neue Funktion "UpdateFormButton"
+                                                                                                |Neue Funktion "FunctionButtonOn"
+                                                                                                |Neue Funktion "DefaultButtonOn"
+                                                                                                |Neue Funktion "QuickCustomerButtonOn"
+                                                                                                |Neue Funktion "QuickTenderButtonOn"
+                                                                                                |Neue Funktion "QuickDiscountButtonOn"
+                                                                                                |Neue Funktion "DiscountReasonButtonOn"
+                                                                                                |Neue Funktion "ServiceButtonOn"
+                                                                                                |Neue Funktion "CABButtonOn"
+                                                                                                |Neue Funktion "TenderButtonOn"
+                                                                                                |Neue Funktion "SelectionButtonOn"
+                                                                                                |Neue Funktion "ReceiptTypeButtonOn"
+                                                                                                |Neue Funktion "SetButtonOn"
+                                                                                                |Neue Funktion "CashButtonOn"
+                                                                                                |Neue Funktion "StartButtonOn"
+                                                                                                |Neue Funktion "CustomerButtonOn"
+                                                                                                |Neue Funktion "CreateButton"
+                                                                                                |Neue Funktion "InsertButton"
+                                                                                                |Neue Funktion "CreateButtonStatus"
+                                                                                                |Neue Funktion "InsertButtonStatus"
+                                                                                                |Neue Funktion "CreateButtonStatusTemplate"
+                                                                                                |Neue Funktion "CreateSimpleButton"
+                                                                                                |Neue Funktion "InsertSimpleButton"
+                                                                                                |Neue Funktion "CreateFunctionMode"
+                                                                                                |Neue Funktion "CreateStartMode"
+                                                                                                |Neue Funktion "CreateSaleMode"
+                                                                                                |Neue Funktion "CreateTotalMode"
+                                                                                                |Neue Funktion "CreatePaymentMode"
+                                                                                                |Neue Funktion "CreateCABMode"
+                                                                                                |Neue Funktion "CreateTransferMode"
+                                                                                                |Neue Funktion "CreateSelectionMode"
+                                                                                                |Neue Funktion "CreateWarehouseMode"
+                                                                                                |Neue Funktion "CreateClosingMode"
+                                                                                                |Neue Funktion "CreateFinishedMode"
+                                                                                                |Neue Funktion "CreatePauseMode"
+                                                                                                |Neue Funktion "GetColor"
+                                                                                                |Neue Funktion "GetButtonStatus"
+                                                                                                |Funktion "FillButtonTranslation" in "CreateButtonTranslation" umbenannt
+                                                                                                |Funktion "StartTranslation" entfernt
+                                                                                                |Neue Funktion "StartButtonTranslation"
+                                                                                                |Neue Funktion "DisableInactiveButtons"
+                                                                                                |Re-Design Funktion "IsButtonInCurrentProcess"
+                                                                      |C 5053292                |"FillConnectorTransferTable" -> Aufruf "POSLayoutTemplateLine" auskommentiert
+                                                                      |C 5053348                |Neue Funktion "GetEftCashRegisterSetup"
+                                                                                                |Funktion "GetButtonStatus" entfernt
+      -----------------------------------------------------------------------------------------------------------
+      18.07.2017  |EE               |STANDARD   |TC100007             |P 5053297                |"OnAfterGetInput" -> notwendiges COMMIT für Bon-Retoure
+      -----------------------------------------------------------------------------------------------------------
+      21.07.2017  |LL               |STANDARD   |TC100008             |C 5053720                |@CheckFields() -> Nicht mehr vorhandene Tabellenfelder aus Transfer löschen
+      -----------------------------------------------------------------------------------------------------------
+      24.07.2017  |os               |STANDARD   |TC100009             |T 5053413, 5053522       |Option "Type" um Rabatt und Artikel erweitert
+                                                                      |T 5053606                |Option "Button Type" erweitert
+                                                                      |T 5053381, 5053420       |entfernt
+                                                                      |T 5053481, 5053521       |entfernt
+                                                                      |C 5053281                |neue Fkt. QuickDiscountButtonOn, ReadQuickDiscount, alte Rabattfunktionen deaktiviert
+                                                                      |C 5053720                |Fkt. zu entfernten Tabellen gelöscht
+                                                                      |C 5053283                |Fkt. CreateQuickDiscountReason gelöscht
+                                                                      |P 5053427                |neue Page
+                                                                      |P 5053431, 5053432       |entfernt
+      -----------------------------------------------------------------------------------------------------------
+      26.07.2017  |DK               |STANDARD   |TC100010             |T 5053308                |Artikelpostenberechnung
+                                                                      |R 5053340                |Kontobezeichnung abhängig von Art
+                                                                      |R 5053342                |Artikelpostenberechnung
+                                                                      |C 5053344                |Buchung durchführbar bei Status=prüfen
+      -----------------------------------------------------------------------------------------------------------
+      28.07.2017  |DK               |STANDARD   |TC100011             |T 5053308                |Aufruf Fibu Ausgleich mit Beleg setzen in ValidateStatus
+                                                                      |R 5053263                |Prüfung von Rechnung erstellen aktiv im KSt,
+                                                                                                |neue Funktion SetAutomaticProcess um Message bei automatischen Aufruf zu unterbinden
+      -----------------------------------------------------------------------------------------------------------
+      28.07.2017  |DK               |STANDARD   |TC100012             |C 5053344                |Behebung Problem Fibu Verbuchung
+      -----------------------------------------------------------------------------------------------------------
+      01.08.2017  |os               |STANDARD   |TC100013             |T 5053522                |Funktionalität f. Artikel implementiert
+                                                                      |T 5053606, 5053607       |Option "Button Type" erweitert
+                                                                      |C 5053281                |neue Fkt. ReadQuickItem
+                                                                      |C 5053284                |neue Fkt. QuickItemButtonOn, Anlegen 12 Schnelltasten f. Artikel
+                                                                      |P 5053426                |neue Page
+                                                                      |M 1054                   |neuer Menupunkt Artikel unter Einrichtung - Schnellauswahl
+      -----------------------------------------------------------------------------------------------------------
+      02.08.2017  |EE               |STANDARD   |TC100014             |P 5053265                |entfernt
+                                                                      |C 5053281                |Funktion "StartPriceInfo" entfernt
+                                                                                                |"ProceedFunctionNo" -> Aufruf entfernt
+                                                                      |C 5053284                |"FillButtonTranslation" -> Button 92 deaktiviert
+                                                                                                |"CreateButton" -> Button 92 deaktiviert
+                                                                                                |"CreateFunctionMode" -> Button 92 deaktiviert
+      -----------------------------------------------------------------------------------------------------------
+      02.08.2017  |LL               |STANDARD   |TC100015             |                         |Anpassungen Retoure Online-Rechnungen --> Retoure-Mengen werden in Fashion auf Rechnungszeilen registriert
+                                                                      |C 5053271                |Bei Rechnungsretoure keine Bonnummer und Vorgangsnummer, da aber u.U. diese Felder als Kennzeichen für <Bonretoure> gelten (<> 0 --> -1)
+                                                                      |C 5053304                |@GetReceiptDataRetoure() überarbeitet
+                                                                                                | neue Funktion @CutPrefix()
+                                                                      |C 5053550                |Erweiterung Funktion @ImportReturnReceipt()  --> Retoure-Mengen auf Rechnungszeilen registrieren
+                                                                      |C 5053553                |neue Funktionen
+                                                                                                | @Set_SalesInvoiceLineQuantity()
+                                                                                                | @Get_SalesInvoiceLineQuantity()
+                                                                                                | @Set_SalesInvoiceLineRetoureQuantity()
+                                                                                                | @Get_ReceiptDataRetoureFromSalesInvoiceLine()
+      -----------------------------------------------------------------------------------------------------------
+      02.08.2017  |DK               |STANDARD   |TC100016             |R 5053271                |Report wurde gelöscht, wird nicht mehr benötigt
+                                                                      |R 5053273                |Optimierung Report Manipulationsliste
+      -----------------------------------------------------------------------------------------------------------
+      02.08.2017  |LL               |STANDARD   |TC100017             |                         |Anpassungen OP-Ausgleich - Übertragung Debitorenposten
+                                                                      |T 21                     |Repl-Felder eingefügt
+                                                                      |T 379                    |Repl-Felder eingefügt
+                                                                      |T 5053487                |neue Repl-Tabelle für 21
+                                                                      |T 5053488                |neue Repl-Tabelle für 379
+                                                                      |C 5053261                |neue Funktionen @CloseCustomerLedgerEntries(), @CheckOpenBalanceAmount() + Rechte an CU angepasst für indirektes Ändern der Debitorenposten
+                                                                      |C 5053281                |div. Anpassungen (keine Überzahlung bei vk-neu, öffnen der Rechnungsübersicht, wenn Kunde schon angemeldet
+                                                                                                |Schließen des Debitorenpostens an der Kasse,...
+                                                                      |C 5053720                |Transfer in Repl-Tabelle neue Funktionen  <CustLedgerEntry()> | <DetailedCustLedgEntry()>
+
+      -----------------------------------------------------------------------------------------------------------
+      02.08.2017  |EE               |STANDARD   |TC100018             |5053250..5053750|1054    |Caption-Anpassung (ESP/FRA/ITA/DES/DEA)
+                                                                                                |Alle angegebenen Objekte wurden auf den 02.08.2017 12:00 Uhr gesetzt!
+      -----------------------------------------------------------------------------------------------------------
+      03.08.2017  |LL               |STANDARD   |TC100019             |                         |Umsetzung Click & Reserve
+                                                                      |T 5053250                |neues Feld 118 --> <Click and Reserve>
+                                                                      |T 5053251                |neues Feld 5300 --> <Online Order>
+                                                                                                |neues Feld 5301 --> <Online Order No.>
+                                                                                                |neues Feld 5302 --> <Online Order Line No.>
+                                                                      |T 5053273                |neues Feld 5300 --> <Online Order>
+                                                                                                |neues Feld 5301 --> <Online Order No.>
+                                                                                                |neues Feld 5302 --> <Online Order Line No.>
+                                                                      |T 5053370                |neues Feld 5300 --> <Online Order>
+                                                                                                |neues Feld 5301 --> <Online Order No.>
+                                                                                                |neues Feld 5302 --> <Online Order Line No.>
+                                                                      |T 5053501                |neues Feld 5300 --> <Online Order>
+                                                                                                |neues Feld 5301 --> <Online Order No.>
+                                                                                                |neues Feld 5302 --> <Online Order Line No.>
+                                                                      |T 5053510                |neues Feld 5300 --> <Online Order>
+                                                                                                |neues Feld 5301 --> <Online Order No.>
+                                                                                                |neues Feld 5302 --> <Online Order Line No.>
+                                                                      |T 5053252                |Feld 52 <Line Type> --> Option erweitert <Order>
+                                                                                                |neues Flowfield 40000 <Online Order>
+                                                                      |T 5053274                |Feld 52 <Line Type> --> Option erweitert <Order>
+                                                                      |T 5053371                |Feld 52 <Line Type> --> Option erweitert <Order>
+                                                                      |T 5053280                |Feld 5 <Barcode Type> --> Option erweitert <Order>
+                                                                      |T 5053305                |neues Feld 21 --> <Click an reserve allowed> ...neues Verkäuferrecht
+                                                                      |T 5053322                |neues Feld 105 --> <Sale Quantity>
+                                                                      |T 5053511                |Feld 8 <POS Action> --> Option erweitert <onlinereserve>
+                                                                      |T 5053512                |Feld 8 <POS Action> --> Option erweitert <onlinereserve>
+                                                                      |T 5053513                |neues Feld 205 --> <Online Order No.>
+                                                                                                |neues Feld 206 --> <Online Order Line No.>
+                                                                                                |neues Feld 207 --> <Online Reserve>
+                                                                      |T 5053606                |<Bundle Type> -> Option erweitert <OnlineReserve>
+                                                                      |T 5053607                |<Bundle Type> -> Option erweitert <OnlineReserve>
+                                                                      |T 5053414                |<Bundle Type> -> Option erweitert <OnlineReserve>
+                                                                      |T 5053415                |<Bundle Type> -> Option erweitert <OnlineReserve>
+                                                                      |P 5053260                |neues Feld 118 --> <Click and Reserve> eingeblendet
+                                                                      |P 5053344                |neues Feld 21 --> <Click an reserve allowed> eingeblendet
+                                                                      |P 5053297                |neues Event <OnOnlineReserve>
+                                                                      |C 5053260                |Case für Option erweitert + zugehörige Funktionen @SetOrder(), @CheckSetOrder()
+                                                                      |C 5053261                |neuer Zustand VST-ZA --> Anzeigetexte
+
+                                                                      |C 5053288                |neue Codeunit <POS Online Reserve Management>
+                                                                      |C 5053304                |neue Funktionen @GetOnlineOrderData(), @RegisterOnlineOrder()
+                                                                      |C 5053553                |neue Funktionen
+                                                                                                |  @Get_ReceiptDataSelectionFromOnlineOrder()
+                                                                                                |  @SetRange_SalesHeader_ReserveStatus()
+                                                                                                |  @Set_ReturnQuantity_SalesLine()
+                                                                                                |  @Set_ReserveStatus_SalesHeader()
+                                                                                                |  @RegisterWSOnlineOrder()
+                                                                      |C 5053550                |neue Funktionen
+                                                                                                |  @WriteInOnlineOrder()
+                                                                                                |  @ImportReserveLine()
+                                                                                                |  @ImportReserveHeader()
+                                                                      |C 5053284                |neuer Button 184 <Click & Collect> als Funktionstaste
+                                                                      |C 5053281                |neues Eventfkt. @CheckOnlineReserve()
+                                                                                                |Protokoll Optionen in allen Events
+                                                                                                |neuer Funktionsaufruf für Button
+                                           XXXXXXXXXXX!!!!!!!!!!!!!!!                           | Protokoll für Shortcut-Events fehlt noch
+      -----------------------------------------------------------------------------------------------------------
+      03.08.2017  |LL               |STANDARD   |TC100020             |C 5053550                |Bugfix - Filter falsch
+      -----------------------------------------------------------------------------------------------------------
+      07.08.2017  |DK               |STANDARD   |TC100021             |R 5053344                |Neuer Report: Differenzbericht
+      09.08.2017                                                      |R 5053343                |Neuer Report: Nebenbuchblattbericht
+      -----------------------------------------------------------------------------------------------------------
+      14.08.2017  |EE               |STANDARD   |TC100022             |T 5053252                |Neues Feld "Tax Free"
+                                                                      |T 5053256                |Erweiterung der "Tender Group" um die TOPOS-Funktionalität
+                                                                      |T 5053371                |Neues Feld "Tax Free"
+                                                                      |T 5053481                |Neue Tabelle "TaxFreeSetup_Repl"
+                                                                      |T 5053735                |Neue Tabelle "Tax Free Setup"
+                                                                      |T 5053736                |Neue Tabelle "Tax Free Print Lines"
+                                                                      |T 5053737                |Neue Tabelle "Tax Free Log"
+                                                                      |C 5053281                |Neue Funktion "StartTaxFreeProcess"
+                                                                                                |Neue Funktion "PerformTaxFreeProcess"
+                                                                                                |Neue Funktion "PerformTOPOSProcess"
+                                                                                                |"CaptionUpdate" -> Info-Text bei aktiviertem Tax-Free
+                                                                                                |"ReadTender" -> TOPOS-Durchführung
+                                                                                                |CloseReceipt" -> Tax Free-Durchführung
+                                                                      |C 5053284                |"CreateButton" -> Neue Taste 185
+                                                                                                |"CreateButtonStatus" -> Zustand für neue Taste
+                                                                                                |"CreateButtonTranslation" -> Caption für neue Taste 185
+                                                                                                |"DisableInactiveButtons" -> Ausblendung der TF-Taste
+                                                                      |C 5053304                |Neue Funktion "CheckTaxFreeReceipt"
+                                                                      |C 5053348                |Neue Funktion "GetTaxFreeSetup"
+                                                                                                |Neue Funktion "GetLastReceiptLine"
+                                                                      |C 5053735                |Neue Codeunit "Tax Free Management"
+                                                                      |C 5053736                |Neue Codeunit "Tax Free Xml Management"
+                                                                      |C 5053737                |Neue Codeunit "Tax Free Request Management"
+                                                                      |M    1054                |Neuer Einrichtungsmenüpunkt "Tax Free"
+                                                                      |P 5053732                |Neue Page "Tax Free Setup List"
+                                                                      |P 5053733                |Neue Page "Tax Free Setup Card"
+                                                                      |P 5053734                |Neue Page "Tax Free Log List"
+                                                                      |P 5053735                |Neue Page "Tax Free Log Card"
+                                                                      |P 5053736                |Neue Page "Tax Free Customer Data"
+                                                                      |P 5053737                |Neue Page "Tax Free Search Customer"
+                                                                      |P 5053738                |Neue Page "Tax Free Management"
+                                                                      |P 5053739                |Neue Page "Tax Free TOPOS"
+      -----------------------------------------------------------------------------------------------------------
+      07.08.2017  |MSC              |STANDARD   |TC100023             |P 5053297                |COMMIT vor Aktualisierung der Add-In Dateien
+      -----------------------------------------------------------------------------------------------------------
+      08.08.2017  |MSC              |STANDARD   |TC100024             |C 5053330                |Fkt. "SetQRCodeToTempBLOB": QRCodeProvider -> RunOnClient=TRUE für Report-Nachdruck von EFSTA-Belegen
+      -----------------------------------------------------------------------------------------------------------
+      10.08.2017  |DK               |STANDARD   |TC100025             |C 5053281                |OP-Ausgleich und anderer Verkauf in einem Bon möglich
+      -----------------------------------------------------------------------------------------------------------
+      10.08.2017  |DK               |STANDARD   |TC100026             |                         |OP-Ausgleich auf gesondertes Buchblatt mit automatischer Verbuchung
+                                                                      |T 5053260                |Neue Felder für OP-Auslgeichsbuchung
+                                                                      |C 5053550                |Anpassungen an Logik für OP-Ausgleich
+                                                                      |P 5053268                |Einblenden der neuen Felder
+      -----------------------------------------------------------------------------------------------------------
+      11.08.2017  |NL EE            |STANDARD   |TC100027             |C 5053251                |Neue Codeunit für die GUI-Unterscheidung zwischen Web- & Windows-Client
+                                                                      |P 5053295                |Aktion "Codeunit POS Start Management" ruft jetzt "POS Start Management"
+                                                                                                |(OnRun-Aufruf, da Trigger-Code nicht zulässig)
+                                                                      |M 1054                   |Aktion "Kassierung" ebenfalls angepasst -> "POS Start Management"
+      -----------------------------------------------------------------------------------------------------------
+      15.08.2017  |SSW              |STANDARD   |TC100028             |C 5053550                |Korrektur Start mit Datentransfer lfd = 0 bei neuer Kasse
+      -----------------------------------------------------------------------------------------------------------
+      15.08.2017  |MSC              |STANDARD   |TC100029             |T 5053532                |Fkt. "CopySetup": Kopieren der EFSTA Einrichtung nun auch durch Kopieren des Kassenstammes möglich
+      -----------------------------------------------------------------------------------------------------------
+      15.08.2017  |DK               |STANDARD   |TC100030             |P 5053260                |Videodatei und Diashow-Pfad über AssistEdit auswählbar
+      -----------------------------------------------------------------------------------------------------------
+      15.08.2017  |os               |STANDARD   |TC100031             |C 5053284                |bei Zahlung auf Rechnung Schnellkunden einblenden
+      -----------------------------------------------------------------------------------------------------------
+      15.08.2017  |EE               |STANDARD   |TC100032             |C 5053250                |Keine Unterscheidung bei der Ermittlung des Client-FQDN
+      -----------------------------------------------------------------------------------------------------------
+      15.08.2017  |os               |STANDARD   |TC100033             |C 5053262                |bei Kassenstamm kopieren Schnellauswahltasten mit kopieren, neue Fkt. CopyQuickSelection
+                                                                      |T 5053250                |OnDelete - Schnellauswahltasten löschen
+      -----------------------------------------------------------------------------------------------------------
+      16.08.2017  |EE               |STANDARD   |TC100034             |C 5053284                |Inaktive Tasten müssen auch bei bei den Funktionstasten geprüft werden
+      -----------------------------------------------------------------------------------------------------------
+      17.08.2017  |EE               |STANDARD   |TC100035             |T 5053701                |Lookup-Korrektur
+      -----------------------------------------------------------------------------------------------------------
+      17.08.2017  |DK               |STANDARD   |TC100036             |C 5053250                |keine Verwendung der veralteten Session Tabelle
+                                                                      |C 5053348
+      -----------------------------------------------------------------------------------------------------------
+      22.08.2017  |os               |STANDARD   |TC100037             |P 5053264                |Optimierung Action GenerateVouchers
+      -----------------------------------------------------------------------------------------------------------
+      25.08.2017  |EE               |STANDARD   |TC100038             |T 5053523                |Neue Tabelle "POS Dynamic Data Column"
+                                                                      |T 5053524                |Neue Tabelle "POS Dynamic Data Line"
+                                                                      |T 5053525                |Neue Tabelle "POS Dynamic Data Property"
+                                                                      |C 5053590                |Neue Codeunit "POS Dynamic Data Management"
+                                                                      |C 5053591                |Neue Codeunit "POS Dynamic Data Call"
+      -----------------------------------------------------------------------------------------------------------
+      23.08.2017  |MSC              |STANDARD   |TC100039             |T 5053538                |Neue Tabelle "JSON Data"
+                                                                      |P 5053540                |Neue Page "JSON Data Card"
+                                                                      |P 5053541                |Neue Page "JSON Data SubPage"
+      -----------------------------------------------------------------------------------------------------------
+      24.08.2017  |MSC              |STANDARD   |TC100040             |C 5053254                |Neue Fkt. "ReprintOnReceiptPage"
+                                                                      |C 5053530                |Fkt. "Reprint": Prüft nur noch auf initialisiertem Kassenstamm und angeschlossenem Bondrucker
+                                                                      |P 5053282                |PageAction "Nachdrucken": Verwendet nun neue Fkt. "ReprintOnReceiptPage"
+                                                                      |P 5053283                |PageAction "Nachdrucken": Verwendet nun neue Fkt. "ReprintOnReceiptPage"
+                                                                      |P 5053533                |Neue Fkt. "SetColor": Farbe setzen abhängig von Ergebniscode und Fehlerstatus
+      -----------------------------------------------------------------------------------------------------------
+      24.08.2017  |MSC              |STANDARD   |TC100041             |P 5053540                |Neue Funktionen "SetJson", "ParseJson"
+                                                                      |                         |Fkt. "OnOpenPage": Aufruf von "ParseJson"
+                                                                      |                         |PageAction "ParseJson": Aufruf von "ParseJson"
+      -----------------------------------------------------------------------------------------------------------
+      25.08.2017  |MSC EE           |STANDARD   |TC100042             |T 5053250                |Anpassung Baudrate/Parity/Data Bit/Stop Bit
+                                                                      |T 5053400                |Anpassung Baudrate/Parity/Data Bit/Stop Bit
+                                                                      |T 5053570                |Anpassung Baudrate/Parity/Data Bit/Stop Bit
+                                                                      |C 5053254                |"SendToDevice" -> Anpassung an Option-Felder
+                                                                      |C 5053283                |"FillCashRegisterSetup" -> Standardwerte werden nun per "InitValue" gesetzt
+      -----------------------------------------------------------------------------------------------------------
+      25.08.2017  |MSC EE           |STANDARD   |TC100043             |C 5053283                |"FillClientAddIn" Web-Token korrigiert
+      -----------------------------------------------------------------------------------------------------------
+      25.08.2017  |EE               |STANDARD   |TC100044             |C 5053284                |Neue Funktion "GetTranslation"
+                                                                                                |"DiscountReasonButtonOn" -> Neuer Parameter "CashRegisterSetup_PT" & Aufruf von "GetTranslation"
+                                                                                                |"ServiceButtonOn" -> Neuer Parameter "CashRegisterSetup_PT" & Aufruf von "GetTranslation"
+                                                                                                |"CABButtonOn" -> Neuer Parameter "CashRegisterSetup_PT" & Aufruf von "GetTranslation"
+                                                                                                |"UpdateFormButton" Aufruf-Anpassung für "DiscountReasonButtonOn" & "ServiceButtonOn" & "CABButtonOn"
+                                                                      |C 5053266                |entfernt
+      -----------------------------------------------------------------------------------------------------------
+      28.08.2017  |MSC              |STANDARD   |TC100045             |T 5053250                |Feld 1161 "Print Line 2": CaptionML für Option "Item No. with Quantity" geändert zu "Artikelnummer mit Menge und Verkäfuer"
+                                                                      |T 5053400                |Feld 1161 "Print Line 2": CaptionML für Option "Item No. with Quantity" geändert zu "Artikelnummer mit Menge und Verkäfuer"
+                                                                      |T 5053570                |Feld 1161 "Print Line 2": CaptionML für Option "Item No. with Quantity" geändert zu "Artikelnummer mit Menge und Verkäfuer"
+                                                                      |C 5053254                |Fkt. "AddClosingStatistics": Andruck von "Bons des Tages"
+                                                                      |C 5053261                |Fkt. "FindReceiptRollText": Bei der Option "Print Line 2"::"Item No. with Quantity" wird nun der Verkäufercode mit angedruckt
+      -----------------------------------------------------------------------------------------------------------
+      28.08.2017  |os               |STANDARD   |TC100046             |P 5053621                |Action "Bestandsmatrix anzeigen"
+      -----------------------------------------------------------------------------------------------------------
+      28.08.2017  |EE               |STANDARD   |TC100047             |C 5053281                |Prüfung, ob Tax-Free Setup existiert
+                                                                      |C 5053348
+                                                                      |C 5053735
+      -----------------------------------------------------------------------------------------------------------
+      30.08.2017  |MSC              |STANDARD   |TC100048             |P 5053280                |PageAction "Nachdrucken": Verwendet nun neue Fkt. "ReprintOnReceiptPage"
+                                                                      |P 5053281                |PageAction "Nachdrucken": Verwendet nun neue Fkt. "ReprintOnReceiptPage"
+      -----------------------------------------------------------------------------------------------------------
+      30.08.2017  |LL               |STANDARD   |TC100049             |T 5053397                |Prüfung Kampagnencode darf nicht gleich Rabattgrund
+                                                                      |T 5053258                |Prüfung Rabattgrund darf nicht gleich Kampagnencode
+      -----------------------------------------------------------------------------------------------------------
+      30.08.2017  |EE               |STANDARD   |TC100050             |T 5053250                |Neue Felder "Automatic Pause Allowed" & "Waiting Time Seconds"
+                                                                      |T 5053400                |Neue Felder "Automatic Pause Allowed" & "Waiting Time Seconds"
+                                                                      |T 5053570                |Neue Felder "Automatic Pause Allowed" & "Waiting Time Seconds"
+                                                                      |P 5053260                |Einblendung der neuen Felder "Automatic Pause Allowed" & "Waiting Time Seconds"
+                                                                      |P 5053297                |Beendigung aller Threads beim Schließen der Kassierung
+      -----------------------------------------------------------------------------------------------------------
+      30.08.2017  |LL               |STANDARD   |TC100051             |                         |Erweiterung neue Tabelle Bon Werbetexte nach Datum + Übertragung
+      31.08.2017                                                      |T 5053250                |alte Felder für Werbetexte entfernt
+                                                                      |T 5053400                |alte Felder für Werbetexte entfernt
+                                                                      |T 5053266                |neue Tabelle für zugeordnete Bon-Werbetexte für Bondruck
+                                                                      |T 5053489                |Repl-Tabelle für Tabelle 5053266
+                                                                      |T 5053570                |alte Felder für Werbetexte entfernt
+                                                                      |T 5053573                |Enterprise Tabelle für Tabelle 5053266
+                                                                      |P 5053266                |neue Page für Werbetexte
+                                                                      |P 5053260                |alte Felder für Werbetexte entfernt, Button für Anlage Werbetexte
+                                                                      |P 5053570                |alte Felder für Werbetexte entfernt
+                                                                      |P 5053571                |alte Felder für Werbetexte entfernt
+                                                                      |P 5053576                |neue Card-Page für Tabelle 5053573 (Enterprise)
+                                                                      |P 5053577                |neue List-Page für Tabelle 5053573 (Enterprise)
+                                                                      |C 5053254                |Anpassung Bondruck für Werbetexte
+                                                                      |C 5053262                |Anpassung Kopierfunktion Kassenstamm --> Werbetexte mit kopieren
+                                                                      |C 5053283                |Anpassung Werbetexte bei Anlage <Cronus - POS>
+                                                                      |C 5053570                |Integration Tabelle 5053266
+                                                                      |C 5053720                |Transfer in Repl-Tabelle neue Funktion  <CustLedgerEntry()> | <DetailedCustLedgEntry()>
+      -----------------------------------------------------------------------------------------------------------
+      30.08.2017  |MSC              |STANDARD   |TC100052             |C 5053254                |Fkt. "TestDisplay": Es werden nur noch 40 Zeichen ans Display übertragen
+      -----------------------------------------------------------------------------------------------------------
+      31.08.2017  |LL               |STANDARD   |TC100053             |                         |Aktualisierung Optionen Protokollzeilen - Protocollzeilen für Shortcut-Event
+                                                                      |T 5053511                |Feld 8 <POS Action> - Option erweitert
+                                                                                                |   <input,button,tender,tenderdenomination,password,toolbar,counting,receiptreturn,signpad,
+                                                                                                |    epc,selection,collective,mainwareitem,demoscopic,customer,custcard,newcustomer,break,onlinereserve,shortcut>
+                                                                      |T 5053512                |Feld 8 <POS Action> - Option erweitert
+                                                                                                |   <input,button,tender,tenderdenomination,password,toolbar,counting,receiptreturn,signpad,
+                                                                                                |    epc,selection,collective,mainwareitem,demoscopic,customer,custcard,newcustomer,break,onlinereserve,shortcut>
+                                                                      |C 5053281                |Option-Variable Action_L in allen Check-Eventfunktionen ebenfalls erweitert
+                                                                                                |    Action_L -> Optionstring
+                                                                                                |     <input,button,tender,tenderdenomination,password,toolbar,counting,receiptreturn,signpad,
+                                                                                                |      epc,selection,collective,mainwareitem,demoscopic,customer,custcard,newcustomer,break,onlinereserve,shortcut>
+                                                                      |C 5053284                |Protocollzeilen für Shortcut-Event
+      -----------------------------------------------------------------------------------------------------------
+      31.08.2017  |LL               |STANDARD   |TC100054             |C 5053271                |Bugfix - Rundungsdifferenz nur aufteilen, wenn notwendig
+      -----------------------------------------------------------------------------------------------------------
+      31.08.2017  |EE               |STANDARD   |TC100055             |P 5053297                |Re-Design Shortcut-Handling
+                                                                      |P 5053729                |Neue Page "POS Button Shortcut"
+                                                                      |C 5053293                |Neue Funktion "SetShortcut"
+                                                                                                |"OnRun" -> Shortcut-Auswertung
+                                                                                                |"SetReceiptLine" -> aktuelle Bonzeile wird ebenfalls in "POS Form Text Info" gespeichert
+                                                                      |C 5053284                |TC100053 entfernt
+                                                                      |M    1054                |Einblendung der Page "POS Button Shortcut" im Menü "BE-POS Designer"
+      -----------------------------------------------------------------------------------------------------------
+      04.09.2017  |EE               |STANDARD   |TC100056             |T 5053606                |Neue Funktion "IsValidShortcut"
+                                                                                                |"Shortcut" - "OnValidate" -> Auswertung der Funktion "IsValidShortcut"
+                                                                      |C 5053284                |"InsertButton" -> Shortcut-Validierung
+      -----------------------------------------------------------------------------------------------------------
+      05.09.2017  |DH EE            |STANDARD   |TC100057             |C 5053284                |Caption "Text159_G" angepasst
+                                                                                                |"SelectionButtonOn" Korrektur "Auswahl erlaubt"-Prüfung
+      -----------------------------------------------------------------------------------------------------------
+      06.09.2017  |EE               |STANDARD   |TC100058             |C 5053720                |"TaxFree" -> Initial-Befüllung von"TaxFreeSetup_Repl"
+                                                                      |T 5053477                |entfernt
+                                                                      |T 5053478                |entfernt
+                                                                      |T 5053479                |entfernt
+                                                                      |T 5053582                |entfernt
+                                                                      |T 5053584                |entfernt
+                                                                      |T 5053585                |entfernt
+      -----------------------------------------------------------------------------------------------------------
+      06.09.2017  |EE               |STANDARD   |TC100059             |P 5053641                |Neue Page "POS Receipt Retoure"
+      18.09.2017                                                      |C 5053271                |"StartReceiptReturn" -> Aufruf der Page (im Web-Client)
+                                                                      |C 5053406                |Neue Funktion "GetValue_Code"
+                                                                                                |Neue Funktion "GetValue_BigInteger"
+                                                                                                |"RUNONCLIENT" = FALSE
+                                                                      |C 5053407                |Umbenennung "Reset_Params" -> "Reset"
+                                                                                                |Neue Funktion "GetParam_BigInteger"
+                                                                                                |Neue Funktion "CallFunction_BigInteger"
+                                                                                                |"RUNONCLIENT" = FALSE
+                                                                      |C 5053722                |Neue Funktion "GetRetoureData"
+      -----------------------------------------------------------------------------------------------------------
+      06.09.2017  |os               |STANDARD   |TC100060             |C 5053261                |Fkt. FillEmptyRollLine nur für Fashion Kasse
+      -----------------------------------------------------------------------------------------------------------
+      07.09.2017  |EE MSC           |STANDARD   |TC100061             |T 5053737                |Feld "Line No." Autoincrement entfernt, Trans-Felder hinzugefügt, Trigger angepasst
+                                                                                                |Neue Funktion "GetNextLineNo"
+                                                                      |T 5053738                |Feld "Line No." Autoincrement entfernt, Trans-Felder hinzugefügt
+                                                                      |C 5053735                |Feldzuweisung "Line No."
+      -----------------------------------------------------------------------------------------------------------
+      07.09.2017  |NL               |STANDARD   |TC100062             |C 5053304                |Name validieren damit Search Name gefüllt wird
+      -----------------------------------------------------------------------------------------------------------
+      08.09.2017  |DH SSW MSC       |STANDARD   |TC100063             |C 5053550                |Homeorder Korrektur
+                                                                      |C 5053340
+                                                                      |C 5053254                |Neue Fkt. "AddHomeOrderItems"
+                                                                      |                         |Fkt. "CreateStandardReceipt": Andruck Homeorder-Artikel
+      -----------------------------------------------------------------------------------------------------------
+      11.09.2017  |LL               |STANDARD   |TC100064             |                         |Kein Löschen der der manuell stornierten Zeilen
+                                                                      |T 5053251                |neues Feld 5400 <Delete Reversal Line>
+                                                                      |T 5053273                |neues Feld 5400 <Delete Reversal Line>
+                                                                      |T 5053370                |neues Feld 5400 <Delete Reversal Line>
+                                                                      |T 5053501                |neues Feld 5400 <Delete Reversal Line>
+                                                                      |T 5053510                |neues Feld 5400 <Delete Reversal Line>
+                                                                      |C 5053281                |Erweiterung der Parameter der Funktion @ReversalSelectEntry() <Delete_L>
+                                                                                                |Anpassung der Funktionsaufrufe
+                                                                      |C 5053285                |Anpassung des Funktionsaufrufs @ReversalSelectEntry()
+      -----------------------------------------------------------------------------------------------------------
+      12.09.2017  |DK               |STANDARD   |TC100065             |R 5053286                |Andruck der Werbetexte
+      -----------------------------------------------------------------------------------------------------------
+      14.09.2017  |MSC DK           |STANDARD   |TC100066             |C 5053550                |Fkt. "IsValidPOSGeneralLedgerLine": Fehlerbehandlung bei OP-Ausgleich
+      -----------------------------------------------------------------------------------------------------------
+      15.09.2017  |MSC              |STANDARD   |TC100067             |C 5053403                |Für das SignPad wurden alle OPI-Rückgabewerte an die ZVT-Rückgabewerte angepasst & in der OPI-Schnittstelle wurde die fehlende Belegnummer ergänzt
+                                                                      |                         |Funktionen "DoTransaction", "SetOriginalTransaction": Stornofunktion nutzt nun die Trace-ID
+                                                                      |                         |Fkt. "WriteResults":
+                                                                      |                         | - Format für Datum & Uhrzeit angepasst
+                                                                      |                         | - Belegnummer wird nun "CardServiceResponse/Tender/Authorisation/ReceiptNumber" zugewiesen
+                                                                      |                         | - Ergebniscode wird im Erfolgsfall auf '0' gesetzt
+                                                                      |                         | - Betrag verwendet Komma als Dezimaltrennzeichen
+                                                                      |                         | - Währungsangaben werden zu Währungscode konvertiert falls möglich
+                                                                      |                         | - Auslesen der KTO & BLZ aus PAN
+      -----------------------------------------------------------------------------------------------------------
+      15.09.2017  |DAN EE           |STANDARD   |TC100068             |T 5053260                |Neues Feld "No. Series Omnichannel" (58)
+      18.09.2017                                                      |T 5053366                |Neue Tabelle "POS Omnichannel Header"
+                                                                      |T 5053367                |Neue Tabelle "POS Omnichannel Line"
+                                                                      |T 5053490                |Neue Tabelle "POSOmnichanneHeader_Repl"
+                                                                      |T 5053491                |Neue Tabelle "POSOmnichanneLine_Repl"
+                                                                      |P 5053268                |Einblendung von Feld "No. Series Omnichannel" (Nummerierung)
+                                                                      |P 5053413                |Neue Page "POS Omnichannel List"
+                                                                      |P 5053414                |Neue Page "POS Omnichannel Header"
+                                                                      |P 5053415                |Neue Page "POS Omnichannel Sub"
+                                                                      |C 5053720                |Neue Funktion "Omnichannel" & Aufruf in "FillConnectorTransferTable"
+                                                                      |M    1054                |Neuer Menüpunkt "Omnichannel" & Einbettung der Übersicht
+                                                                      |C 5053284                |"CreateButtonTranslation", "CreateButton", "CreateFunctionMode" -> Neue Tasten 186-188
+                                                                      |C 5053740                |Neue Codeunit "POS Omnichannel Management"
+
+
+
+      ##############################################################################################################
+      18.09.2017  |SSW            |STANDARD    |BGF00001              |C 5053284                |Anzeige Nachlassbuttons bei Nachlass statt VK-Neu Gründe
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,487 @@
+﻿OBJECT Codeunit 5053253 Display Control
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    TableNo=5053250;
+    OnRun=BEGIN
+            // Gerät=1, Normalansteuerung EPSON, Peacock
+            //      =2, Gigatec DSP 800
+            //      =3, unbekanntes Peakock
+            //      =4, Parallele Schnittstelle
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ChangeChar_G@1003 : Text[7];
+      Unit_G@1004 : Integer;
+      Interface_G@1005 : Text[4];
+      Text001@1117300006 : TextConst 'DEU=<precision,2:2><sign><integer thousand><decimals>;ENU=<precision,2:2><sign><integer thousand><decimals>;ESP=<precision,2:2><sign><integer thousand><decimals>;FRA=<precision,2:2><sign><integer thousand><decimals>;ITA=<precision,2:2><sign><integer thousand><decimals>;DES=<precision,2:2><sign><integer thousand><decimals>;DEA=<precision,2:2><sign><integer thousand><decimals>';
+      Text005@1119402000 : TextConst 'DEU=12345678901234567890***Displaytest***;ESP=12345678901234567890 *** *** Test de pantalla;FRA=12345678901234567890 *** Test d''affichage ***;ITA=12345678901234567890 *** Test del display ***;DES=12345678901234567890***Displaytest***;DEA=12345678901234567890***Displaytest***';
+      Text089@1117300005 : TextConst 'DEU=Bonsumme;ENU=Sales check sum;ESP=Suma recibo;FRA=Total bon;ITA=Somma scontrino;DES=Bonsumme;DEA=Bonsumme';
+      Text187@1117300004 : TextConst 'DEU="Rabatt ";ENU=Discount;ESP=Descuento;FRA=Réduction;ITA=Sconto;DES="Rabatt ";DEA="Rabatt "';
+      Text188@1117300003 : TextConst 'DEU="Nachlass            ";ENU=Reduction;ESP=Reducir;FRA=Remise;ITA=Ribasso;DES="Nachlass            ";DEA="Nachlass            "';
+      Text189@1117300002 : TextConst 'DEU=Gegeben;ENU=Paid;ESP=Importe efectivo por medio pago;FRA=Montant liquide remis;ITA=Importo contanti offerto;DES=Gegeben;DEA=Gegeben';
+      Text190@1117300001 : TextConst 'DEU=offen;ENU=Open;ESP=abierto;FRA=ouvert;ITA=aperto;DES=offen;DEA=offen';
+      Text191@1117300000 : TextConst 'DEU=Rueckgeld;ENU=Money retour;ESP=Rueckgeld;FRA=Rueckgeld;ITA=Rueckgeld;DES=Rueckgeld;DEA=Rueckgeld';
+
+    PROCEDURE ClrUmlaute@4(With_P@1001 : Text[20]) WithOut_R@1000 : Text[20];
+    VAR
+      "BsgÄ_L"@1002 : Char;
+      "Bskä_L"@1003 : Char;
+      "BsgÜ_L"@1004 : Char;
+      "Bskü_L"@1005 : Char;
+      "BsgÖ_L"@1006 : Char;
+      "Bskö_L"@1007 : Char;
+      BsSZ_L@1008 : Char;
+    BEGIN
+      // Umlaute müssen umgesetzt werden
+      // 20 Stellen Text -> 20 Stellen Text
+
+
+      BsgÄ_L := 65;
+      Bskä_L := 97;
+      BsgÜ_L := 85;
+      Bskü_L := 117;
+      BsgÖ_L := 79;
+      Bskö_L := 111;
+      BsSZ_L := 115;
+
+      ChangeChar_G := FORMAT(BsgÄ_L) + FORMAT(Bskä_L) +
+                      FORMAT(BsgÖ_L) + FORMAT(BsgÖ_L) +
+                      FORMAT(Bskü_L) + FORMAT(BsgÜ_L) +
+                      FORMAT(BsSZ_L);
+
+      WithOut_R := CONVERTSTR(With_P,'ÄäÖöÜüß',ChangeChar_G);
+      EXIT(WithOut_R);
+    END;
+
+    PROCEDURE KundenDisplayAnsteuern@81(VAR Receipt_PT@1117300000 : Record 5053252;VAR DisplayText1_P@1117300002 : Text[20];VAR DisplayText2_P@1117300003 : Text[20]);
+    VAR
+      POSReceiptLine_LT@1117300001 : Record 5053251;
+      POSProcess_LT@1117300004 : Record 5053253;
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+    BEGIN
+      // @KundenDisplayAnsteuern()
+
+      POSReceiptLine_LT.RESET;
+      POSReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      POSReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      POSReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      POSReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+
+      POSProcess_LT.GET(Receipt_PT.Location,Receipt_PT.POS,Receipt_PT."POS Process No.");
+
+      CashRegisterSetup_LT.GET(Receipt_PT.Location,Receipt_PT.POS);
+      CLEAR(DisplayText1_P);
+      CLEAR(DisplayText2_P);
+
+      IF POSReceiptLine_LT.FINDLAST() THEN BEGIN
+        POSReceiptLine_LT.CALCFIELDS("Position Sum#","Position Quantity#");
+        Receipt_PT.CALCFIELDS("Receipt Total#","Cash Amount Tendered#","Balance (LCY)#");
+        IF POSProcess_LT."POS Mode" = POSProcess_LT."POS Mode"::"Sales Mode" THEN BEGIN
+          CASE Receipt_PT."Receipt Mode" OF
+            Receipt_PT."Receipt Mode"::Sale : BEGIN
+              CASE Receipt_PT."Action Type" OF
+                Receipt_PT."Action Type"::Sale : BEGIN
+                  DisplayText1_P := PADSTR(COPYSTR(POSReceiptLine_LT.Name,1,20),20,' ');
+                  DisplayText2_P := COPYSTR(FORMAT(POSReceiptLine_LT."Position Quantity#") + 'x' +
+                                    FORMAT(POSReceiptLine_LT."Price (LCY)",0,Text001),1,10);
+                  DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(POSReceiptLine_LT."Position Sum#",0,Text001)));
+                  DisplayText2_P := DisplayText2_P + ' ' + FORMAT(POSReceiptLine_LT."Position Sum#",0,Text001);
+                  DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                END;
+                Receipt_PT."Action Type"::Discount : BEGIN
+                  DisplayText1_P := PADSTR(' ',20,' ');
+                  DisplayText2_P := Text187 + FORMAT(POSReceiptLine_LT.Quantity * 100) + '%';
+                  DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001)));
+                  DisplayText2_P := DisplayText2_P + ' ' + FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001);
+                  DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                END;
+                Receipt_PT."Action Type"::Reduce : BEGIN
+                  DisplayText1_P := PADSTR(' ',20,' ');
+                  DisplayText2_P := Text188;
+                  DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001)));
+                  DisplayText2_P := DisplayText2_P + ' ' + FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001);
+                  DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                END;
+              END;
+            END;
+            Receipt_PT."Receipt Mode"::Total : BEGIN
+              CASE Receipt_PT."Line Type" OF
+                Receipt_PT."Line Type"::Total : BEGIN
+                  DisplayText1_P := PADSTR(Text089,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Receipt Total#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Receipt Total#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  DisplayText2_P := PADSTR(' ',19,' ');
+                END;
+                Receipt_PT."Line Type"::"Discount%" : BEGIN
+                  DisplayText1_P := Text187 + FORMAT(POSReceiptLine_LT.Quantity * 100) + '%';
+                  DisplayText1_P := FORMAT(DisplayText1_P,20 - STRLEN(FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  DisplayText2_P := PADSTR(Text089,19,' ');
+                  DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Receipt Total#",0,Text001)));
+                  DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Receipt Total#",0,Text001);
+                  DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                END;
+                Receipt_PT."Line Type"::Reduce :BEGIN
+                  DisplayText1_P := Text188;
+                  DisplayText1_P := FORMAT(DisplayText1_P,20 - STRLEN(FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  DisplayText2_P := PADSTR(Text089,19,' ');
+                  DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Receipt Total#",0,Text001)));
+                  DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Receipt Total#",0,Text001);
+                  DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                END;
+                Receipt_PT."Line Type"::Receipt : BEGIN
+                  DisplayText1_P := PADSTR(Text089,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Receipt Total#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Receipt Total#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  DisplayText2_P := PADSTR(' ',19,' ');
+                END;
+              END;
+            END;
+            Receipt_PT."Receipt Mode"::Payment : BEGIN
+              Receipt_PT.CALCFIELDS("Cash Amount Tendered#");
+              CASE Receipt_PT."Line Type" OF
+                Receipt_PT."Line Type"::Total : BEGIN
+                  DisplayText1_P := PADSTR(Text089,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Receipt Total#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Receipt Total#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  DisplayText2_P := PADSTR(' ',19,' ');
+                END;
+                Receipt_PT."Line Type"::Amount : BEGIN
+                  DisplayText1_P := PADSTR(Text189,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    DisplayText2_P := PADSTR(Text190,19,' ');
+                    DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Balance (LCY)#",0,Text001)));
+                    DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Balance (LCY)#",0,Text001);
+                    DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      DisplayText2_P := PADSTR(Text191,19,' ');
+                      DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT.Change,0,Text001)));
+                      DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT.Change,0,Text001);
+                      DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                    END;
+                  END;
+                END;
+                Receipt_PT."Line Type"::Tender : BEGIN
+                  DisplayText1_P := PADSTR(Text189,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    DisplayText2_P := PADSTR(Text190,19,' ');
+                    DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Balance (LCY)#",0,Text001)));
+                    DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Balance (LCY)#",0,Text001);
+                    DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      DisplayText2_P := PADSTR(Text191,19,' ');
+                      DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT.Change,0,Text001)));
+                      DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT.Change,0,Text001);
+                      DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                    END;
+                  END;
+                END;
+                Receipt_PT."Line Type"::Cash : BEGIN
+                  DisplayText1_P := PADSTR(Text189,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    DisplayText2_P := PADSTR(Text190,19,' ');
+                    DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Balance (LCY)#",0,Text001)));
+                    DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Balance (LCY)#",0,Text001);
+                    DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      DisplayText2_P := PADSTR(Text191,19,' ');
+                      DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT.Change,0,Text001)));
+                      DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT.Change,0,Text001);
+                      DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                    END;
+                  END;
+                END;
+                Receipt_PT."Line Type"::"Check No." : BEGIN
+                  DisplayText1_P := PADSTR(Text189,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    DisplayText2_P := PADSTR(Text190,19,' ');
+                    DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Balance (LCY)#",0,Text001)));
+                    DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Balance (LCY)#",0,Text001);
+                    DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      DisplayText2_P := PADSTR(Text191,19,' ');
+                      DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT.Change,0,Text001)));
+                      DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT.Change,0,Text001);
+                      DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                    END;
+                  END;
+                END;
+                Receipt_PT."Line Type"::"V-No." : BEGIN
+                  DisplayText1_P := PADSTR(Text189,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001);
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    DisplayText2_P := PADSTR(Text190,19,' ');
+                    DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Balance (LCY)#",0,Text001)));
+                    DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Balance (LCY)#",0,Text001);
+                    DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      DisplayText2_P := ' ' + PADSTR(Text191,19,' ');
+                      DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT.Change,0,Text001)));
+                      DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT.Change,0,Text001);
+                      DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                    END;
+                  END;
+                END;
+                Receipt_PT."Line Type"::"Card No." : BEGIN
+                  DisplayText1_P := PADSTR(Text189,20,' ');
+                  DisplayText1_P := FORMAT(DisplayText1_P,18 - STRLEN(FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001)));
+                  DisplayText1_P := DisplayText1_P + ' ' + FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001) + ' ';
+                  DisplayText1_P := PADSTR(DisplayText1_P,20,' ');
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    DisplayText2_P := PADSTR(Text190,19,' ');
+                    DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT."Balance (LCY)#",0,Text001)));
+                    DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT."Balance (LCY)#",0,Text001);
+                    DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      DisplayText2_P := PADSTR(Text191,19,' ');
+                      DisplayText2_P := FORMAT(DisplayText2_P,18 - STRLEN(FORMAT(Receipt_PT.Change,0,Text001)));
+                      DisplayText2_P := DisplayText2_P + ' ' + FORMAT(Receipt_PT.Change,0,Text001);
+                      DisplayText2_P := PADSTR(DisplayText2_P,19,' ');
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE MonitorDisplayAnsteuern@1117300000(VAR Receipt_PT@1117300000 : Record 5053252;VAR DisplayText1_P@1117300002 : Text[100];VAR DisplayText2_P@1117300003 : Text[100]);
+    VAR
+      POSReceiptLine_LT@1117300001 : Record 5053251;
+      POSProcess_LT@1117300004 : Record 5053253;
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+      CashRegisterSetupII_LT@1117300006 : Record 5053261;
+      POSFormTextInfo_LT@1117300010 : Record 5053500;
+      NoOfChar_L@1117300007 : Integer;
+      Text1_L@1117300008 : Text[100];
+      Text2_L@1117300009 : Text[100];
+    BEGIN
+      // @MonitorDisplayAnsteuern()
+
+      POSReceiptLine_LT.RESET;
+      POSReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      POSReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      POSReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      POSReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+
+      POSProcess_LT.RESET();
+      POSProcess_LT.GET(Receipt_PT.Location,Receipt_PT.POS,Receipt_PT."POS Process No.");
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(Receipt_PT.Location,Receipt_PT.POS);
+      CashRegisterSetupII_LT.RESET();
+      CashRegisterSetupII_LT.GET(Receipt_PT.Location,Receipt_PT.POS);
+      POSFormTextInfo_LT.RESET();
+      POSFormTextInfo_LT.GET(Receipt_PT.Location,Receipt_PT.POS);
+
+      CLEAR(NoOfChar_L);
+      IF CashRegisterSetupII_LT."No. of Char. for 2nd Monitor" <> 0 THEN
+        NoOfChar_L := CashRegisterSetupII_LT."No. of Char. for 2nd Monitor"
+      ELSE
+        NoOfChar_L := 50;
+
+
+      CLEAR(DisplayText1_P);
+      CLEAR(DisplayText2_P);
+
+      IF POSReceiptLine_LT.FINDLAST() THEN BEGIN
+        POSReceiptLine_LT.CALCFIELDS("Position Sum#","Position Quantity#");
+        Receipt_PT.CALCFIELDS("Receipt Total#","Cash Amount Tendered#","Balance (LCY)#");
+        IF POSProcess_LT."POS Mode" = POSProcess_LT."POS Mode"::"Sales Mode" THEN BEGIN
+          CASE Receipt_PT."Receipt Mode" OF
+            Receipt_PT."Receipt Mode"::Sale : BEGIN
+              CASE Receipt_PT."Action Type" OF
+                Receipt_PT."Action Type"::Sale : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  DisplayText1_P := PADSTR(COPYSTR(POSReceiptLine_LT.Name,1,NoOfChar_L),NoOfChar_L,' ');
+                  Text1_L := FORMAT(POSReceiptLine_LT."Position Quantity#") + 'x' +
+                             FORMAT(POSReceiptLine_LT."Price (LCY)",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  Text2_L := FORMAT(POSReceiptLine_LT."Position Sum#",0,Text001)  + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                END;
+                Receipt_PT."Action Type"::Discount : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  DisplayText1_P := PADSTR(' ',NoOfChar_L,' ');
+                  Text1_L := Text187 + FORMAT(POSReceiptLine_LT.Quantity * 100) + '%';
+                  Text2_L := FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                END;
+                Receipt_PT."Action Type"::Reduce : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  DisplayText1_P := PADSTR(' ',NoOfChar_L,' ');
+                  Text1_L := Text188;
+                  Text2_L := FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                END;
+              END;
+            END;
+            Receipt_PT."Receipt Mode"::Total : BEGIN
+              CASE Receipt_PT."Line Type" OF
+                Receipt_PT."Line Type"::Total : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text089;
+                  Text2_L := FORMAT(Receipt_PT."Receipt Total#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  DisplayText2_P := PADSTR(' ',NoOfChar_L,' ');
+                END;
+                Receipt_PT."Line Type"::"Discount%" : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text187 + FORMAT(POSReceiptLine_LT.Quantity * 100) + '%';
+                  Text2_L := FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text089;
+                  Text2_L := FORMAT(Receipt_PT."Receipt Total#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                END;
+                Receipt_PT."Line Type"::Reduce :BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text188;
+                  Text1_L := FORMAT(POSReceiptLine_LT."Amount (LCY)",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text089;
+                  Text2_L := FORMAT(Receipt_PT."Receipt Total#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                END;
+                Receipt_PT."Line Type"::Receipt : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text089;
+                  Text2_L := FORMAT(Receipt_PT."Receipt Total#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  DisplayText2_P := PADSTR(' ',NoOfChar_L,' ');
+                END;
+              END;
+            END;
+            Receipt_PT."Receipt Mode"::Payment : BEGIN
+              Receipt_PT.CALCFIELDS("Cash Amount Tendered#");
+              CASE Receipt_PT."Line Type" OF
+                Receipt_PT."Line Type"::Total : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text089;
+                  Text2_L := FORMAT(Receipt_PT."Receipt Total#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  DisplayText2_P := PADSTR(' ',NoOfChar_L,' ');
+                END;
+                Receipt_PT."Line Type"::Amount : BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text189;
+                  Text2_L := FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    CLEAR(Text1_L);
+                    CLEAR(Text2_L);
+                    Text1_L := Text190;
+                    Text2_L := FORMAT(Receipt_PT."Balance (LCY)#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                    DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      CLEAR(Text1_L);
+                      CLEAR(Text2_L);
+                      Text1_L := Text191;
+                      Text2_L := FORMAT(Receipt_PT.Change,0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                      DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                    END;
+                  END;
+                END;
+                Receipt_PT."Line Type"::Tender,
+                Receipt_PT."Line Type"::Cash,
+                Receipt_PT."Line Type"::"Check No.",
+                Receipt_PT."Line Type"::"V-No.",
+                Receipt_PT."Line Type"::"Card No.": BEGIN
+                  CLEAR(Text1_L);
+                  CLEAR(Text2_L);
+                  Text1_L := Text189;
+                  Text2_L := FORMAT(Receipt_PT."Cash Amount Tendered#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                  DisplayText1_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  IF Receipt_PT."Balance (LCY)#" > 0 THEN BEGIN
+                    CLEAR(Text1_L);
+                    CLEAR(Text2_L);
+                    Text1_L := Text190;
+                    Text2_L := FORMAT(Receipt_PT."Balance (LCY)#",0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                    DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                  END ELSE BEGIN
+                    IF Receipt_PT.Change >= 0 THEN BEGIN
+                      CLEAR(Text1_L);
+                      CLEAR(Text2_L);
+                      Text1_L := Text191;
+                      Text2_L := FORMAT(Receipt_PT.Change,0,Text001) + ' ' + POSFormTextInfo_LT."POS Curreny Code";
+                      DisplayText2_P := ConvertText(Text1_L,Text2_L,NoOfChar_L);
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END ELSE BEGIN
+          DisplayText1_P := PADSTR(' ',NoOfChar_L,' ');
+          DisplayText2_P := PADSTR(' ',NoOfChar_L,' ');
+        END;
+      END;
+    END;
+
+    PROCEDURE ConvertText@1117300002(Text1_P@1117300000 : Text[100];Text2_P@1117300001 : Text[100];NoOfChar_P@1117300002 : Integer) Text_R : Text[100];
+    VAR
+      Integer_L@1117300003 : Integer;
+    BEGIN
+      CLEAR(Text_R);
+      CLEAR(Integer_L);
+
+      Integer_L := NoOfChar_P - STRLEN(Text1_P) - STRLEN(Text2_P);
+
+      Text_R := PADSTR(Text1_P,Integer_L,' ') + Text2_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

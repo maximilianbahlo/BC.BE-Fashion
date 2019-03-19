@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.20783,OPP11.00,INS;
   }
   PROPERTIES
   {
@@ -17,6 +17,9 @@
                BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
                  ReminderTerms.SetAccountVisibility(InterestAccountVisible,AddFeeAccountVisible,AddFeePerLineAccountVisible);
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 INSEnabled := OPPLicenseInfo.IsINS;
+                 // gbedv OPP ------------------------------------------------- END
                END;
 
   }
@@ -54,6 +57,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Service Charge Acc.";
                 Importance=Additional }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Installment Account";
+                Enabled=INSEnabled }
 
     { 16  ;2   ;Group     ;
                 Name=Discounts;
@@ -172,8 +179,20 @@
       InterestAccountVisible@1004 : Boolean;
       AddFeeAccountVisible@1005 : Boolean;
       AddFeePerLineAccountVisible@1006 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      INSEnabled@5157805 : Boolean INDATASET;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  18.12.17   Installment
+                      - Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

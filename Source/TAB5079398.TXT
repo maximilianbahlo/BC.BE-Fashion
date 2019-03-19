@@ -1,0 +1,93 @@
+﻿OBJECT Table 5079398 NOS Sales Entry to Replenish
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,NOS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=NOS Abverkaufsposten zum Nachsortieren;
+               ENU=NOS Default Quantities to Replenish];
+    LookupPageID=Page5079365;
+    DrillDownPageID=Page5079365;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Item Ledger Entry No.;Integer      ;CaptionML=[DEU=Artikelposten Lfd. Nr.;
+                                                              ENU=Item Ledger Entry No.] }
+    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 4   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Ausgabe, ,Verbrauch für Montage,Montageausstoß;
+                                                                    ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output];
+                                                   OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output }
+    { 5   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 6   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 7   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 8   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 9   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 29.10.15 Code10 => Code35 }
+    { 10  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 11  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 12  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=Artikelposten,Nachsortierung;
+                                                                    ENU=Item Ledger Entry,Replenishment];
+                                                   OptionString=Item Ledger Entry,Replenishment;
+                                                   Editable=No }
+    { 13  ;   ;In Replenishment No.;Code20        ;TableRelation="Replenishment Header";
+                                                   CaptionML=[DEU=In Nachsortierbelegnr.;
+                                                              ENU=In Replenishment No.] }
+    { 14  ;   ;In Replenishment Line No.;Integer  ;CaptionML=[DEU=In Nachsortierbelegzeilennr.;
+                                                              ENU=In Replenishment Lineno.];
+                                                   BlankZero=Yes }
+    { 15  ;   ;From Replenishment No.;Code20      ;TableRelation="Replenishment Header";
+                                                   CaptionML=[DEU=Aus Nachsortierbelegnr.;
+                                                              ENU=From Replenishment No.] }
+    { 16  ;   ;From Replenishment Line No.;Integer;CaptionML=[DEU=Aus Nachsortierbelegzeilennr.;
+                                                              ENU=From Replenishment Lineno.];
+                                                   BlankZero=Yes }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Posting Date,Location Code,Item No.,Colour }
+    {    ;Item No.                                 }
+    {    ;In Replenishment No.,In Replenishment Line No. }
+    {    ;Source Type,Item No.,Variant Code,Location Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+
+      BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

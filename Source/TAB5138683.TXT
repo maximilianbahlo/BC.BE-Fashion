@@ -1,0 +1,64 @@
+﻿OBJECT Table 5138683 Property Definitions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Eigenschaftsdefinitionen;
+               ENU=Property Definitions];
+    LookupPageID=Page5138714;
+    DrillDownPageID=Page5138714;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Property            ;Text30        ;CaptionML=[DEU=Eigenschaft;
+                                                              ENU=Property];
+                                                   NotBlank=Yes;
+                                                   Description=BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Text,Zahl,Material,Accessoire;
+                                                                    ENU=Text,Number,Material,Accessoire];
+                                                   OptionString=Text,Number,Material,Accessoire }
+    { 7   ;   ;Property Class      ;Code10        ;TableRelation=IF (Type=CONST(Accessoire)) "Accessory Class"
+                                                                 ELSE IF (Type=CONST(Material)) "Material Class"
+                                                                 ELSE IF (Type=CONST(Text)) "Property Text Class";
+                                                   OnValidate=BEGIN
+                                                                IF Type <> xRec.Type THEN
+                                                                  "Property Class" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenschaftsklasse;
+                                                              ENU=Property Class] }
+  }
+  KEYS
+  {
+    {    ;Property                                ;Clustered=Yes }
+    {    ;Type                                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1119402000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renamig is not allowed.';
+
+    BEGIN
+    {
+      BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+    }
+    END.
+  }
+}
+

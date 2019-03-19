@@ -1,0 +1,55 @@
+﻿OBJECT Page 5053741 POS Control Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=POS Parameter Steuerung;
+               ENU=POS Control Table;
+               ESP=Tabla control par. TPV;
+               FRA=Table contrôle paramèt. caisse;
+               ITA=Tabella comandi parametri POS;
+               DES=POS Parameter Steuerung;
+               DEA=POS Parameter Steuerung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053601;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Control Level" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Option Name" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Option No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

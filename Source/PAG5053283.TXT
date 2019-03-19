@@ -1,0 +1,173 @@
+﻿OBJECT Page 5053283 POS Receipt List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.08.17;
+    Time=08:59:33;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bon Übersicht;
+               ENU=Receipt List;
+               ESP=Bon Información general;
+               FRA=Vue d'ensemble Bon;
+               ITA=Bon Panoramica;
+               DES=Bon Übersicht;
+               DEA=Bon Übersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053252;
+    PageType=List;
+    CardPageID=POS Receipt Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300050;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300018;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 1117300017;2 ;Action    ;
+                      Name=Nachdrucken;
+                      CaptionML=[DEU=Nachdrucken;
+                                 ENU=Reprint;
+                                 ESP=reimpresión;
+                                 FRA=réimpression;
+                                 ITA=ristampa;
+                                 DES=Nachdrucken;
+                                 DEA=Nachdrucken];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintForm;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@5079200 : Codeunit 5053254;
+                               BEGIN
+                                 // TC100040 +++
+                                 //Setup_LT.GET();
+                                 //IF Setup_LT."Allow Read in POS Data" THEN BEGIN // Kasse
+                                 //  TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+                                 //  IF (CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Online) OR (CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::OnlineJobQueue) THEN
+                                 //    ReceiptPrint_LC.PrintReceiptSlipWithPrintDialog2(Location,POS,"POS Process No.","Receipt No.")
+                                 //  ELSE
+                                 //    ReceiptPrint_LC.PrintReceiptSlip2(Location,POS,"POS Process No.","Receipt No.")
+                                 //END ELSE BEGIN// ERP
+                                 //  ReceiptPrint_LC.PrintReceiptSlipWithPrintDialog2(Location,POS,"POS Process No.","Receipt No.");
+                                 //END;
+
+                                 ReceiptPrint_LC.ReprintOnReceiptPage(Location, POS, "POS Process No.", "Receipt No.");
+                                 // TC100040 ---
+                               END;
+                                }
+      { 1117300019;2 ;Action    ;
+                      Name=Send by e-mail;
+                      CaptionML=[DEU=Per E-Mail versenden;
+                                 ENU=Send by e-mail;
+                                 ESP=Enviar por correo electrónico;
+                                 FRA=Envoyer par e-mail;
+                                 ITA=Invia per e-mail;
+                                 DES=Per E-Mail versenden;
+                                 DEA=Per E-Mail versenden];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Email;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EReceiptMgt_LC@1117300001 : Codeunit 5053331;
+                                 EReceiptInputDialog_LP@1117300003 : Page 5053331;
+                                 Recipient_L@1117300004 : Text;
+                                 ErrorMessage_L@1117300000 : Text;
+                                 Text001_L@1117300002 : TextConst 'DEU=Die E-Mail wurde für den Versand vorgemerkt.;ENU=The e-mail was marked for sending.;ESP=El correo electrónico se ha marcado para el envío.;FRA=L''e-mail a été marquée pour l''expédition.;ITA=L''e-mail è stato contrassegnato per la spedizione.;DES=Die E-Mail wurde für den Versand vorgemerkt.;DEA=Die E-Mail wurde für den Versand vorgemerkt.';
+                               BEGIN
+                                 IF EReceiptMgt_LC.IsValidReceipt2(Location, POS, "POS Process No.", "Receipt No.", ErrorMessage_L) THEN BEGIN
+                                   CLEAR(EReceiptInputDialog_LP);
+                                   EReceiptInputDialog_LP.SetRecipient(EReceiptMgt_LC.GetAssignedRecipient2(Location, POS, "POS Process No.", "Receipt No."));
+                                   IF EReceiptInputDialog_LP.RUNMODAL() = ACTION::OK THEN BEGIN
+                                     IF EReceiptMgt_LC.LogEreceipt2(Location, POS, "POS Process No.", "Receipt No.", EReceiptInputDialog_LP.GetRecipient(), ErrorMessage_L) THEN
+                                       MESSAGE(Text001_L)
+                                   END;
+                                 END;
+
+                                 IF ErrorMessage_L <> '' THEN
+                                   MESSAGE(ErrorMessage_L);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                Editable=false;
+                GroupType=Repeater }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=POS;
+                Editable=false }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Date;
+                Editable=false }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Clock Time" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Cashier Code";
+                Editable=false }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Receipt ID" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt Type";
+                Editable=false }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Number of Items#" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Customer No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Customer Name" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Only Sale Sum#" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Receipt Total#" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Reversal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100040
+    }
+    END.
+  }
+}
+

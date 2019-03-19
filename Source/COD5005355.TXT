@@ -2,17 +2,30 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH7.00,FN10.00,INV;
   }
   PROPERTIES
   {
     TableNo=5005350;
-    OnRun=BEGIN
+    OnRun=VAR
+            PhysInventoryManagement_LT@5079200 : Record 5407531;
+          BEGIN
             PhysInvtOrderHeader.COPY(Rec);
             Code;
             Rec := PhysInvtOrderHeader;
+
+            // Fashion...
+            IF "Created by Phys. Inv. Mgt." THEN BEGIN
+              PhysInventoryManagement_LT.RESET;
+              PhysInventoryManagement_LT.SETRANGE("Document No.","No.");
+              IF PhysInventoryManagement_LT.FINDFIRST THEN BEGIN
+                 PhysInventoryManagement_LT."Phys. Inventory Checked" := TRUE;
+                PhysInventoryManagement_LT.MODIFY;
+              END;
+            END;
+            // ...Fashion
           END;
 
   }
@@ -76,8 +89,13 @@
               PhysInvtOrderLine.TESTFIELD("Qty. Exp. Calculated",TRUE);
               PhysInvtOrderLine.TestQtyExpected;
 
-              PhysInvtOrderLine.TESTFIELD("In Recording Lines",TRUE);
-              PhysInvtOrderLine.TestQtyRecorded;
+              // Fashion...
+              // statt:
+              // PhysInvtOrderLine.TESTFIELD("In Recording Lines",TRUE);
+              // PhysInvtOrderLine.TestQtyRecorded;
+              IF PhysInvtOrderLine."In Recording Lines" THEN  // auch Zeilen ohne Erfassung zulassen - für Nullzeilen
+                PhysInvtOrderLine.TestQtyRecorded;
+              // ...Fashion
 
               IF GetSamePhysInvtOrderLine(
                    PhysInvtOrderLine."Item No.",PhysInvtOrderLine."Variant Code",

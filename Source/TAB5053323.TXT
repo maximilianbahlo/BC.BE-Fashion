@@ -1,0 +1,190 @@
+﻿OBJECT Table 5053323 POS-WS Collective Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS-WS Sammelkauf;
+               ENU=POS-WS Collective Sale;
+               ESP=POS WS compra en bloque;
+               FRA=achat bloc POS WS;
+               ITA=POS WS di acquisto in blocco;
+               DES=POS-WS Sammelkauf;
+               DEA=POS-WS Sammelkauf];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Laufende Nummer;
+                                                              ENU=Entry No.;
+                                                              ESP=Nº ser.;
+                                                              FRA=Nº de série;
+                                                              ITA=Num. di serie;
+                                                              DES=laufende Nummer;
+                                                              DEA=laufende Nummer] }
+    { 2   ;   ;Document No.        ;Code20         }
+    { 3   ;   ;Line No.            ;Integer        }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@1117300000 : Record 27;
+                                                                Setup_LT@1117300001 : Record 5053260;
+                                                                FashionMgt_LC@1117300003 : Codeunit 5053553;
+                                                              BEGIN
+                                                                IF "Item No." <> '' THEN BEGIN
+                                                                  IF Item_LT.GET("Item No.") THEN BEGIN
+                                                                    Description := Item_LT.Description;
+                                                                    "Description 2" := Item_LT."Description 2";
+                                                                    "Vendor Item No." := Item_LT."Vendor Item No.";
+
+                                                                    Setup_LT.GET;
+                                                                    IF Setup_LT."POS Module" = Setup_LT."POS Module"::Fashion THEN
+                                                                      FashionMgt_LC.SetWSCollectiveSaleFieldsForItemNo(Rec, Item_LT);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnr.;
+                                                              DEA=Artikelnr.] }
+    { 5   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant_LT@1117300000 : Record 5401;
+                                                                Setup_LT@1117300002 : Record 5053260;
+                                                                FashionMgt_LC@1117300001 : Codeunit 5053553;
+                                                              BEGIN
+                                                                IF "Variant Code" <> '' THEN BEGIN
+                                                                  ItemVariant_LT.RESET();
+                                                                  IF ItemVariant_LT.GET("Item No.","Variant Code") THEN BEGIN
+                                                                    Setup_LT.GET;
+                                                                    IF Setup_LT."POS Module" = Setup_LT."POS Module"::Fashion THEN
+                                                                      FashionMgt_LC.SetWSCollectiveSaleFieldsForVariantCode(Rec, ItemVariant_LT);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Variante;
+                                                              ENU=Variant Code;
+                                                              ESP=Alternativa;
+                                                              FRA=Variante;
+                                                              ITA=Alternativa;
+                                                              DES=Variante;
+                                                              DEA=Variante] }
+    { 6   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity;
+                                                              ESP=Cantidad;
+                                                              FRA=Quantité;
+                                                              ITA=Quantità;
+                                                              DES=Menge;
+                                                              DEA=Menge];
+                                                   DecimalPlaces=0:5 }
+    { 7   ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verkäufer Code;
+                                                              ENU=Salesperson Code;
+                                                              ESP=clave del comerciante;
+                                                              FRA=Merchant Key;
+                                                              ITA=chiave commerciante;
+                                                              DES=Verkäufer Code;
+                                                              DEA=Verkäufer Code] }
+    { 8   ;   ;GTIN/EAN            ;Code35        ;TableRelation=EAN;
+                                                   CaptionML=[DEU=GTIN/EAN;
+                                                              ENU=GTIN/EAN;
+                                                              ESP=GTIN/EAN;
+                                                              FRA=GTIN/EAN;
+                                                              ITA=GTIN/EAN;
+                                                              DES=GTIN/EAN;
+                                                              DEA=GTIN/EAN] }
+    { 9   ;   ;EPC                 ;Code35        ;CaptionML=[DEU=EPC;
+                                                              ENU=EPC;
+                                                              ESP=EPC;
+                                                              FRA=EPC;
+                                                              ITA=EPC;
+                                                              DES=EPC;
+                                                              DEA=EPC] }
+    { 10  ;   ;Colour              ;Code10        ;CaptionML=[DEU=Farbe;
+                                                              ENU=Colour;
+                                                              ESP=Color;
+                                                              FRA=Couleur;
+                                                              ITA=Colore;
+                                                              DES=Farbe;
+                                                              DEA=Farbe] }
+    { 11  ;   ;Size                ;Code10        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size;
+                                                              ESP=Talla;
+                                                              FRA=Taille;
+                                                              ITA=Dimensione;
+                                                              DES=Größe;
+                                                              DEA=Größe] }
+    { 30  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 31  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2;
+                                                              ESP=Descripción 2;
+                                                              FRA=Description 2;
+                                                              ITA=Descrizione 2;
+                                                              DES=Beschreibung 2;
+                                                              DEA=Beschreibung 2] }
+    { 32  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Lief. Artikelnr.;
+                                                              ENU=Vendor Item No.;
+                                                              ESP=Nº elemento proveedor;
+                                                              FRA=Nº article fournisseur;
+                                                              ITA=Num. articolo fornitore;
+                                                              DES=Lief. Artikelnr.;
+                                                              DEA=Lief. Artikelnr.] }
+    { 33  ;   ;Brand               ;Text30        ;CaptionML=[DEU=Marke;
+                                                              ENU=Brand;
+                                                              ESP=Marca;
+                                                              FRA=Marque;
+                                                              ITA=Marchio;
+                                                              DES=Marke;
+                                                              DEA=Marke] }
+    { 40  ;   ;Package             ;Code10        ;CaptionML=[DEU=Verpackung;
+                                                              ENU=Package;
+                                                              ESP=embalaje;
+                                                              FRA=conditionnement;
+                                                              ITA=imballaggio;
+                                                              DES=Verpackung;
+                                                              DEA=Verpackung] }
+    { 100 ;   ;Client Location     ;Code10        ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Client Lagerort;
+                                                              ENU=Client Location;
+                                                              ESP=Ubicación cliente;
+                                                              FRA=Site client;
+                                                              ITA=Ubicazione cliente;
+                                                              DES=Client Lagerort;
+                                                              DEA=Client Lagerort] }
+    { 101 ;   ;Client POS          ;Code10        ;CaptionML=[DEU=Client Kasse;
+                                                              ENU=Client POS;
+                                                              ESP=TPV cliente;
+                                                              FRA=Caisse client;
+                                                              ITA=POS cliente;
+                                                              DES=Client Kasse;
+                                                              DEA=Client Kasse] }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Client Location,Client POS,Document No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

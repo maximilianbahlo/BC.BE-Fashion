@@ -1,0 +1,207 @@
+﻿OBJECT Page 5157860 Open G/L Accounts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Offene Sachposten;
+               ENU=Open G/L Accounts];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table15;
+    DataCaptionExpr="No." + ' ' + Name;
+    SourceTableView=SORTING(No.)
+                    WHERE(Account Type=CONST(Posting),
+                          Build Open Entries=CONST(Yes));
+    PageType=List;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             ApplicationButtonEnable := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       ApplicationButtonEnable := "Build Open Entries";
+                       AccountNo := "No.";
+                       IF AccNo <> "No." THEN BEGIN
+                         CLEAR(Total);
+                         AccNo := "No.";
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157818 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157819 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      Image=ChartOfAccounts }
+      { 5157817 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Account;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 GenJnlLIne."Account Type" := GenJnlLIne."Account Type"::"G/L Account";
+                                 GenJnlLIne."Account No." := "No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157805;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157804;1;Group     ;
+                CaptionML=[DEU=Sachkonto;
+                           ENU=G/L Account];
+                Editable=FALSE;
+                GroupType=Repeater;
+                FreezeColumnID=Name }
+
+    { 5157803;2;Field     ;
+                SourceExpr="No.";
+                TableRelation="G/L Account";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"G/L Account List",Rec) = ACTION::LookupOK THEN BEGIN
+                             GET(Rec."No.");
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+                          }
+
+    { 5157813;2;Field     ;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Income/Balance";
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Account Type";
+                Editable=FALSE }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Gen. Posting Type";
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Editable=FALSE }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Gen. Prod. Posting Group";
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Net Change";
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Balance at Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157825;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Balance;
+                Editable=FALSE }
+
+    { 5157824;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Additional-Currency Net Change";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157823;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Add.-Currency Balance at Date";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157822;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Additional-Currency Balance";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157802;1;Part      ;
+                Name=Entries;
+                CaptionML=[DEU=Posten;
+                           ENU=Entries];
+                SubPageView=SORTING(G/L Account No.,Posting Date);
+                SubPageLink=G/L Account No.=FIELD(No.),
+                            Open=CONST(Yes),
+                            Posting Date=FIELD(Date Filter),
+                            Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                            Global Dimension 2 Code=FIELD(Global Dimension 2 Filter);
+                PagePartID=Page5157861 }
+
+    { 5157816;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157815;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157814;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      AccNo@5157803 : Code[20];
+      Total@5157804 : Decimal;
+      ApplicationButtonEnable@5157802 : Boolean INDATASET;
+      AccountNo@5157805 : Code[20];
+
+    LOCAL PROCEDURE CalcSum@5157802();
+    BEGIN
+      Total := CurrPage.Entries.PAGE.CalcSum;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE  01.10.14   G/L Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

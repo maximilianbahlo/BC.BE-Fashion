@@ -1,0 +1,86 @@
+﻿OBJECT Codeunit 5407725 Process File Trans. Log Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,FT;
+  }
+  PROPERTIES
+  {
+    TableNo=5407800;
+    OnRun=BEGIN
+            Code(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FileTransfer_GDNET@1117300000 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.FileTransfer.FileTransfer";
+
+    LOCAL PROCEDURE Code@1117300000(VAR FileTransferLogEntry_PT@1117300000 : Record 5407800);
+    BEGIN
+      FileTransferLogEntry_PT."Start Time" := CURRENTDATETIME;
+
+      // Senden od. Empfangen
+      IF FileTransferLogEntry_PT."Transfer Type" <> FileTransferLogEntry_PT."Transfer Type"::"Local" THEN BEGIN
+        IF FileTransferLogEntry_PT.Type = FileTransferLogEntry_PT.Type::Send THEN
+          SendRemote(FileTransferLogEntry_PT)
+        ELSE
+          ReceiveRemote(FileTransferLogEntry_PT);
+      END; //TODO: LOCAL
+
+      FileTransferLogEntry_PT."End Time" := CURRENTDATETIME;
+      FileTransferLogEntry_PT.MODIFY;
+    END;
+
+    PROCEDURE SetFileTransferConnection@1117300001(VAR FileTransfer_PDNET@1117300000 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.FileTransfer.FileTransfer");
+    BEGIN
+      FileTransfer_GDNET := FileTransfer_PDNET;
+    END;
+
+    LOCAL PROCEDURE SendRemote@1117300002(VAR FileTransferLogEntry_PT@1117300003 : Record 5407800);
+    VAR
+      TempBlob_LTT@1117300002 : TEMPORARY Record 99008535;
+      InStream_L@1117300004 : InStream;
+      OutStream_L@1117300005 : OutStream;
+      FileTransferMgt_LC@1117300001 : Codeunit 5407720;
+      FileManagement_LC@1117300000 : Codeunit 419;
+    BEGIN
+      FileManagement_LC.BLOBImportFromServerFile(TempBlob_LTT,FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename);
+      TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L); // TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      FileTransfer_GDNET.UploadFile(InStream_L, FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename, FileTransferLogEntry_PT."Overwrite Allowed");
+    END;
+
+    LOCAL PROCEDURE ReceiveRemote@1117300003(VAR FileTransferLogEntry_PT@1117300005 : Record 5407800);
+    VAR
+      TempBlob_LTT@1117300003 : TEMPORARY Record 99008535;
+      File_L@1117300007 : File;
+      InStream_L@1117300004 : InStream;
+      OutStream_L@1117300002 : OutStream;
+      FileTransferMgt_LC@1117300001 : Codeunit 5407720;
+      FileManagement_LC@1117300000 : Codeunit 419;
+      Text001_L@1117300006 : TextConst 'DEU=Der Dateiname ist bereits vorhanden.;ENU=The file name %1 already exists.';
+    BEGIN
+      // UploadResult := UPLOADINTOSTREAM('Import','','*',Name,InStream_L);
+      TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      FileTransfer_GDNET.DownloadFile(FileTransferLogEntry_PT."Remote Folder" + FileTransferLogEntry_PT.Filename,OutStream_L); //InStream_L
+
+      // COPYSTREAM(OutStream_L,InStream_L);
+      IF (FILE.EXISTS(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename)) THEN
+        IF (NOT FileTransferLogEntry_PT."Overwrite Allowed") THEN
+          ERROR(Text001_L)
+        ELSE
+          FILE.ERASE(FileTransferLogEntry_PT."Local Folder" + FileTransferLogEntry_PT.Filename);
+      FileManagement_LC.BLOBExportToServerFile(TempBlob_LTT,FileTransferLogEntry_PT."Local Folder" + '\' + FileTransferLogEntry_PT.Filename);
+    END;
+
+    BEGIN
+    {
+      beterna StK 16.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

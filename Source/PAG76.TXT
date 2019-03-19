@@ -4,7 +4,7 @@
   {
     Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW111.00.00.21836,FN10.00,EDI;
   }
   PROPERTIES
   {
@@ -469,6 +469,10 @@
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Approver User ID" }
 
+    { 5079200;2;Field     ;
+                SourceExpr="EDI Charge Sign Code";
+                Importance=Additional }
+
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Fakturierung;
                            ENU=Invoicing] }
@@ -647,6 +651,11 @@
     END;
 
     BEGIN
+    {
+      Fashion EDI
+
+      BEDAV BL 09.05.2016 EDI Zu-/Abschlagskennzeichen
+    }
     END.
   }
 }

@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN7.00;
   }
   PROPERTIES
   {
@@ -260,6 +260,15 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="Description 2";
                 Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Fertigungsstückliste an, die die Basis für das Erstellen der FA-Komponentenübersicht für diese Zeile ist.;
@@ -555,6 +564,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

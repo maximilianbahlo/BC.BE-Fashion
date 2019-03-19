@@ -1,0 +1,452 @@
+﻿OBJECT Page 5053291 POS Role Center old
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center;
+               ESP=centros de funciones;
+               FRA=centres de rôle;
+               ITA=centri di ruolo;
+               DES=Rollencenter;
+               DEA=Rollencenter];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000000;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 13      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitor - Auftra&gsübersicht;
+                                 ENU=Customer - &Order Summary;
+                                 ESP=Cliente - Appli;
+                                 FRA=Client - Appli;
+                                 ITA=Clienti - Appli;
+                                 DES=Debitor - Auftra&gsübersicht;
+                                 DEA=Debitor - Auftra&gsübersicht];
+                      RunObject=Report 107;
+                      Image=Customer }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitor - &Top 10 Liste;
+                                 ENU=Customer - &Top 10 List;
+                                 ESP=al cliente -;
+                                 FRA=client -;
+                                 ITA=cliente -;
+                                 DES=Debitor - &Top 10 Liste;
+                                 DEA=Debitor - &Top 10 Liste];
+                      RunObject=Report 111;
+                      Image=CustomerList }
+      { 47      ;1   ;Action    ;
+                      CaptionML=[DEU=De&bitor/Artikel Statistik;
+                                 ENU=Customer/&Item Sales;
+                                 ESP=de;
+                                 FRA=de;
+                                 ITA=de;
+                                 DES=De&bitor/Artikel Statistik;
+                                 DEA=De&bitor/Artikel Statistik];
+                      RunObject=Report 113;
+                      Image=PurchaseTaxStatement }
+      { 17      ;1   ;Separator  }
+      { 19      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkäufer - Ver&käuferstatistik;
+                                 ENU=Salesperson - Sales &Statistics;
+                                 ESP=Vendedores - VER;
+                                 FRA=Vendeurs - Ver;
+                                 ITA=Venditori - Ver;
+                                 DES=Verkäufer - Ver&käuferstatistik;
+                                 DEA=Verkäufer - Ver&käuferstatistik];
+                      RunObject=Report 114;
+                      Image=SalesTaxStatement }
+      { 20      ;1   ;Action    ;
+                      CaptionML=[DEU=VK-Preis&liste;
+                                 ENU=Price &List;
+                                 ESP=precio al por menor;
+                                 FRA=prix au détail;
+                                 ITA=prezzo al minuto;
+                                 DES=VK-Preis&liste;
+                                 DEA=VK-Preis&liste];
+                      RunObject=Report 715;
+                      Image=List }
+      { 22      ;1   ;Separator  }
+      { 24      ;1   ;Action    ;
+                      CaptionML=[DEU=Lager - Verkaufs&rückstände;
+                                 ENU=Inventory - Sales &Back Orders;
+                                 ESP=De archivo - ventas;
+                                 FRA=Licence - ventes;
+                                 ITA=Stock - vendite;
+                                 DES=Lager - Verkaufs&rückstände;
+                                 DEA=Lager - Verkaufs&rückstände];
+                      RunObject=Report 718;
+                      Image=Warehouse }
+      { 1900000001;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 2       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders;
+                                 ESP=órdenes de venta;
+                                 FRA=ordres de vente;
+                                 ITA=vendere gli ordini;
+                                 DES=Verkaufsaufträge;
+                                 DEA=Verkaufsaufträge];
+                      RunObject=Page 9305;
+                      Image=Document }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Lief. nicht fakt. Betrag;
+                                 ENU=Shipped Not Invoiced;
+                                 ESP=Ran. No falsificaciones. Monto;
+                                 FRA=Ran. Pas faux. Montant;
+                                 ITA=Ran. Non falsi. Importo;
+                                 DES=Lief. nicht fakt. Betrag;
+                                 DEA=Lief. nicht fakt. Betrag];
+                      RunObject=Page 9305;
+                      RunPageView=WHERE(Completely Shipped=FILTER(Yes),
+                                        Invoice=FILTER(No));
+                      Image=Shipment }
+      { 11      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebote;
+                                 ENU=Sales Quotes;
+                                 ESP=Artículos para la venta;
+                                 FRA=Articles à vendre;
+                                 ITA=I prodotti in vendita;
+                                 DES=Verkaufsangebote;
+                                 DEA=Verkaufsangebote];
+                      RunObject=Page 9300;
+                      Image=Quote }
+      { 49      ;1   ;Action    ;
+                      CaptionML=[DEU=Rahmenaufträge;
+                                 ENU=Sales Blanket Orders;
+                                 ESP=pedidos abiertos;
+                                 FRA=commandes de couverture;
+                                 ITA=ordini aperti;
+                                 DES=Rahmenaufträge;
+                                 DEA=Rahmenaufträge];
+                      RunObject=Page 9303;
+                      Image=BlanketOrder }
+      { 50      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnungen;
+                                 ENU=Sales Invoices;
+                                 ESP=facturas de venta;
+                                 FRA=factures de vente;
+                                 ITA=fatture di vendita;
+                                 DES=Verkaufsrechnungen;
+                                 DEA=Verkaufsrechnungen];
+                      RunObject=Page 9301;
+                      Image=Invoice }
+      { 51      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsreklamationen;
+                                 ENU=Sales Return Orders;
+                                 ESP=Recuperación de las ventas;
+                                 FRA=Remise en état des ventes;
+                                 ITA=Bonifica vendite;
+                                 DES=Verkaufsreklamationen;
+                                 DEA=Verkaufsreklamationen];
+                      RunObject=Page 9304;
+                      Image=ReturnOrder }
+      { 52      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsgutschriften;
+                                 ENU=Sales Credit Memos;
+                                 ESP=comprar créditos;
+                                 FRA=Acheter des crédits;
+                                 ITA=Acquista crediti;
+                                 DES=Verkaufsgutschriften;
+                                 DEA=Verkaufsgutschriften];
+                      RunObject=Page 9302;
+                      Image=CreditMemo }
+      { 23      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items;
+                                 ESP=artículo;
+                                 FRA=article;
+                                 ITA=articolo;
+                                 DES=Artikel;
+                                 DEA=Artikel];
+                      RunObject=Page 31;
+                      Image=Item }
+      { 26      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers;
+                                 ESP=Las cuentas por cobrar;
+                                 FRA=débiteurs;
+                                 ITA=crediti;
+                                 DES=Debitoren;
+                                 DEA=Debitoren];
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 3       ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel Buch.-Blätter;
+                                 ENU=Item Journals;
+                                 ESP=Artículo Buch. Hojas;
+                                 FRA=Article Buch. Feuilles;
+                                 ITA=Articolo Buch. Foglie;
+                                 DES=Artikel Buch.-Blätter;
+                                 DEA=Artikel Buch.-Blätter];
+                      RunObject=Page 262;
+                      RunPageView=WHERE(Template Type=CONST(Item),
+                                        Recurring=CONST(No));
+                      Image=ItemRegisters }
+      { 5       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufs Buch.-Blätter;
+                                 ENU=Sales Journals;
+                                 ESP=Buch ventas. Hojas;
+                                 FRA=Ventes Buch. Feuilles;
+                                 ITA=Vendite Buch. Foglie;
+                                 DES=Verkaufs Buch.-Blätter;
+                                 DEA=Verkaufs Buch.-Blätter];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Sales),
+                                        Recurring=CONST(No));
+                      Image=Journals }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungseingangsbuch.-Blätter;
+                                 ENU=Cash Receipt Journals;
+                                 ESP=Zahlungseingangsbuch. Hojas;
+                                 FRA=Zahlungseingangsbuch. Feuilles;
+                                 ITA=Zahlungseingangsbuch. Foglie;
+                                 DES=Zahlungseingangsbuch.-Blätter;
+                                 DEA=Zahlungseingangsbuch.-Blätter];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Cash Receipts),
+                                        Recurring=CONST(No));
+                      Image=CashReceiptJournal }
+      { 1900000002;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 39      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents;
+                                 ESP=documentos publicados;
+                                 FRA=documents affichés;
+                                 ITA=documenti pubblicati;
+                                 DES=Gebuchte Belege;
+                                 DEA=Gebuchte Belege];
+                      Image=FiledPosted }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufslieferungen;
+                                 ENU=Posted Sales Shipments;
+                                 ESP=venta nacido de las disposiciones;
+                                 FRA=Né vente de dispositions;
+                                 ITA=vendita nato da disposizioni;
+                                 DES=Geb. Verkaufslieferungen;
+                                 DEA=Geb. Verkaufslieferungen];
+                      RunObject=Page 142;
+                      Image=PostedShipment }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices;
+                                 ESP=Nacidos facturas de venta;
+                                 FRA=Born factures de vente;
+                                 ITA=fatture di vendita Born;
+                                 DES=Geb. Verkaufsrechnungen;
+                                 DEA=Geb. Verkaufsrechnungen];
+                      RunObject=Page 143;
+                      Image=PostedTaxInvoice }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Rücksendungen;
+                                 ENU=Posted Return Receipts;
+                                 ESP=Las devoluciones Reservados;
+                                 FRA=Retours réservés;
+                                 ITA=Restituisce prenotati;
+                                 DES=Gebuchte Rücksendungen;
+                                 DEA=Gebuchte Rücksendungen];
+                      RunObject=Page 6662;
+                      Image=PostedReturnReceipt }
+      { 34      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsgutschriften;
+                                 ENU=Posted Sales Credit Memos;
+                                 ESP=créditos nacidos de venta;
+                                 FRA=Crédits de vente Born;
+                                 ITA=crediti di vendita Born;
+                                 DES=Geb. Verkaufsgutschriften;
+                                 DEA=Geb. Verkaufsgutschriften];
+                      RunObject=Page 144;
+                      Image=PostedCreditMemo }
+      { 53      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufslieferungen;
+                                 ENU=Posted Purchase Receipts;
+                                 ESP=recibos de compra nacidos;
+                                 FRA=Born reçus d'achat;
+                                 ITA=ricevute di acquisto Born;
+                                 DES=Geb. Einkaufslieferungen;
+                                 DEA=Geb. Einkaufslieferungen];
+                      RunObject=Page 145;
+                      Image=PostedReceipt }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsrechnungen;
+                                 ENU=Posted Purchase Invoices;
+                                 ESP=facturas de compra nacidos;
+                                 FRA=Born factures d'achat;
+                                 ITA=fatture di acquisto Born;
+                                 DES=Geb. Einkaufsrechnungen;
+                                 DEA=Geb. Einkaufsrechnungen];
+                      RunObject=Page 146;
+                      Image=PostDocument }
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 48      ;1   ;Separator  }
+      { 37      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsa&ngebot;
+                                 ENU=Sales &Quote;
+                                 ESP=Verkaufsa;
+                                 FRA=Verkaufsa;
+                                 ITA=Verkaufsa;
+                                 DES=Verkaufsa&ngebot;
+                                 DEA=Verkaufsa&ngebot];
+                      RunObject=Page 41;
+                      Promoted=No;
+                      Image=Quote;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkauf&srechnung;
+                                 ENU=Sales &Invoice;
+                                 ESP=venta;
+                                 FRA=vente;
+                                 ITA=vendita;
+                                 DES=Verkauf&srechnung;
+                                 DEA=Verkauf&srechnung];
+                      RunObject=Page 43;
+                      Promoted=No;
+                      Image=Invoice;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 9       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsau&ftrag;
+                                 ENU=Sales &Order;
+                                 ESP=Verkaufsau;
+                                 FRA=Verkaufsau;
+                                 ITA=Verkaufsau;
+                                 DES=Verkaufsau&ftrag;
+                                 DEA=Verkaufsau&ftrag];
+                      RunObject=Page 42;
+                      Promoted=No;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufs&reklamation;
+                                 ENU=Sales &Return Order;
+                                 ESP=venta;
+                                 FRA=vente;
+                                 ITA=vendita;
+                                 DES=Verkaufs&reklamation;
+                                 DEA=Verkaufs&reklamation];
+                      RunObject=Page 6630;
+                      Promoted=No;
+                      Image=ReturnOrder;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsgutschrif&t;
+                                 ENU=Sales &Credit Memo;
+                                 ESP=Verkaufsgutschrif;
+                                 FRA=Verkaufsgutschrif;
+                                 ITA=Verkaufsgutschrif;
+                                 DES=Verkaufsgutschrif&t;
+                                 DEA=Verkaufsgutschrif&t];
+                      RunObject=Page 44;
+                      Promoted=No;
+                      Image=CreditMemo;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 35      ;1   ;Separator  }
+      { 36      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufs &Buch.-Blatt;
+                                 ENU=Sales &Journal;
+                                 ESP=venta;
+                                 FRA=vente;
+                                 ITA=vendita;
+                                 DES=Verkaufs &Buch.-Blatt;
+                                 DEA=Verkaufs &Buch.-Blatt];
+                      RunObject=Page 253;
+                      Image=Journals }
+      { 38      ;1   ;Action    ;
+                      CaptionML=[DEU=VK-Preis&vorschlag;
+                                 ENU=Sales Price &Worksheet;
+                                 ESP=precio al por menor;
+                                 FRA=prix au détail;
+                                 ITA=prezzo al minuto;
+                                 DES=VK-Preis&vorschlag;
+                                 DEA=VK-Preis&vorschlag];
+                      RunObject=Page 7023;
+                      Image=CompareCost }
+      { 42      ;1   ;Separator  }
+      { 43      ;1   ;Action    ;
+                      CaptionML=[DEU=VK-&Preise;
+                                 ENU=Sales &Prices;
+                                 ESP=VK;
+                                 FRA=VK;
+                                 ITA=VK;
+                                 DES=VK-&Preise;
+                                 DEA=VK-&Preise];
+                      RunObject=Page 7002;
+                      Image=SalesPrices }
+      { 44      ;1   ;Action    ;
+                      CaptionML=[DEU=VK-&Zeilenrabatte;
+                                 ENU=Sales &Line Discounts;
+                                 ESP=VK;
+                                 FRA=VK;
+                                 ITA=VK;
+                                 DES=VK-&Zeilenrabatte;
+                                 DEA=VK-&Zeilenrabatte];
+                      RunObject=Page 7004;
+                      Image=SalesLineDisc }
+      { 45      ;1   ;Separator  }
+      { 46      ;1   ;Action    ;
+                      CaptionML=[DEU=Navigat&e;
+                                 ENU=Navi&gate;
+                                 ESP=navigat;
+                                 FRA=navig;
+                                 ITA=Navigat;
+                                 DES=Navigat&e;
+                                 DEA=Navigat&e];
+                      RunObject=Page 344;
+                      Image=Navigate }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000004;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900000007;1;Group   }
+
+    { 1900000005;2;Part   ;
+                Name=POS Activities;
+                PagePartID=Page5053292;
+                PartType=Page }
+
+    { 1900000006;2;Part   ;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 1900000011;1;Group   }
+
+    { 1900000008;2;Part   ;
+                PagePartID=Page9150;
+                PartType=Page }
+
+    { 1900000009;2;Part   ;
+                PagePartID=Page9152;
+                PartType=Page }
+
+    { 1903012608;2;Part   ;
+                PagePartID=Page9175;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900000010;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

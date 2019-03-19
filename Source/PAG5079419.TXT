@@ -1,0 +1,986 @@
+﻿OBJECT Page 5079419 Prod. BOM Size Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,BOM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modellstückliste Größenmatrix;
+               ENU=Prod. BOM Matrix Size];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138664;
+    PageType=Worksheet;
+    OnInit=BEGIN
+             FieldEditable1_G := TRUE;
+             FieldEditable2_G := TRUE;
+             FieldEditable3_G := TRUE;
+             FieldEditable4_G := TRUE;
+             FieldEditable5_G := TRUE;
+             FieldEditable6_G := TRUE;
+             FieldEditable7_G := TRUE;
+             FieldEditable8_G := TRUE;
+             FieldEditable9_G := TRUE;
+             FieldEditable10_G := TRUE;
+             FieldEditable11_G := TRUE;
+             FieldEditable12_G := TRUE;
+             FieldEditable13_G := TRUE;
+             FieldEditable14_G := TRUE;
+             FieldEditable15_G := TRUE;
+             FieldEditable16_G := TRUE;
+             FieldEditable17_G := TRUE;
+             FieldEditable18_G := TRUE;
+             FieldEditable19_G := TRUE;
+             FieldEditable20_G := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 Item_GT.GET(ModelNo_G);
+                 ProdBOMMatrix_GC.CreateMatrixSize(ProdBOMNo_G,Item_GT,ProdBOMMatrixSizeTmp_GT);
+                 ModelNo2_G := Item_GT."No. 2";
+               END;
+
+    OnFindRecord=VAR
+                   Found_L@1117300000 : Boolean;
+                 BEGIN
+                   ProdBOMMatrixSizeTmp_GT.COPY(Rec);
+                   Found_L := ProdBOMMatrixSizeTmp_GT.FIND(Which);
+                   Rec := ProdBOMMatrixSizeTmp_GT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@1117300000 : Integer;
+                 BEGIN
+                   ProdBOMMatrixSizeTmp_GT.COPY(Rec);
+                   ResultSteps_L := ProdBOMMatrixSizeTmp_GT.NEXT(Steps);
+                   Rec := ProdBOMMatrixSizeTmp_GT;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       IF ISSERVICETIER THEN
+                         SetFieldsEditable;
+                       FieldOnFormat;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     ModifyTempRecord;
+                     EXIT(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5079239 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079238 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 5079237 ;2   ;Action    ;
+                      CaptionML=[DEU=Komponentengrößen intialisieren (wenn diese nur 1 Größe!);
+                                 ENU=&Init component sizes (if only one size included!)];
+                      Image=Insert;
+                      OnAction=VAR
+                                 ProdBOMHeader_LT@1117300000 : Record 99000771;
+                               BEGIN
+                                 IF NOT CONFIRM(Text001) THEN
+                                   EXIT;
+
+                                 ProdBOMHeader_LT.RESET;
+                                 ProdBOMHeader_LT.GET(ProdBOMNo_G);
+                                 ProdBOMMatrix_GC.InitIngridSizeIfOnlyOneSize(ProdBOMHeader_LT);
+
+                                 ProdBOMMatrixSizeTmp_GT.DELETEALL;
+                                 ProdBOMMatrix_GC.CreateMatrixSize(ProdBOMNo_G,Item_GT,ProdBOMMatrixSizeTmp_GT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079236;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079235;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079234;2;Field     ;
+                CaptionML=[DEU=Stückliste;
+                           ENU=Prod. BOM];
+                SourceExpr=ProdBOMNo_G;
+                Editable=FALSE }
+
+    { 5079233;2;Field     ;
+                CaptionML=[DEU=Modellnr.;
+                           ENU=Model No.];
+                SourceExpr=ModelNo_G;
+                Editable=FALSE }
+
+    { 5079232;2;Field     ;
+                CaptionML=[DEU=Modellnr. 2;
+                           ENU=Model No. 2];
+                SourceExpr=ModelNo2_G;
+                Editable=false }
+
+    { 5079231;2;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Item_GT.Description;
+                Editable=FALSE }
+
+    { 5079230;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Ingredient No.";
+                Editable=FALSE }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Ingredient No. 2";
+                Editable=false }
+
+    { 5079227;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                CaptionML=[DEU=Komponente Beschreibung;
+                           ENU=Ingredient Description];
+                SourceExpr="Item Description" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Ingredient Size Run";
+                Editable=FALSE }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Ingredient Unit of Measure";
+                Editable=FALSE }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Line Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1);
+                Editable=FieldEditable1_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 1",FIELDNO("Field 1"),xRec."Field 1");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 1" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 1",FIELDNO("Field 1"),xRec."Field 1");
+                         END;
+                          }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Editable=FieldEditable2_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 2",FIELDNO("Field 2"),xRec."Field 2");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 2" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 2",FIELDNO("Field 2"),xRec."Field 2");
+                         END;
+                          }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Editable=FieldEditable3_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 3",FIELDNO("Field 3"),xRec."Field 3");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 3" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 3",FIELDNO("Field 3"),xRec."Field 3");
+                         END;
+                          }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Editable=FieldEditable4_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 4",FIELDNO("Field 4"),xRec."Field 4");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 4" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 4",FIELDNO("Field 4"),xRec."Field 4");
+                         END;
+                          }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Editable=FieldEditable5_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 5",FIELDNO("Field 5"),xRec."Field 5");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 5" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 5",FIELDNO("Field 5"),xRec."Field 5");
+                         END;
+                          }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Editable=FieldEditable6_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 6",FIELDNO("Field 6"),xRec."Field 6");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 6" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 6",FIELDNO("Field 6"),xRec."Field 6");
+                         END;
+                          }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Editable=FieldEditable7_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 7",FIELDNO("Field 7"),xRec."Field 7");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 7" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 7",FIELDNO("Field 7"),xRec."Field 7");
+                         END;
+                          }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Editable=FieldEditable8_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 8",FIELDNO("Field 8"),xRec."Field 8");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 8" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 8",FIELDNO("Field 8"),xRec."Field 8");
+                         END;
+                          }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Editable=FieldEditable9_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 9",FIELDNO("Field 9"),xRec."Field 9");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 9" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 9",FIELDNO("Field 9"),xRec."Field 9");
+                         END;
+                          }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Editable=FieldEditable10_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 10",FIELDNO("Field 10"),xRec."Field 10");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 10" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 10",FIELDNO("Field 10"),xRec."Field 10");
+                         END;
+                          }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Editable=FieldEditable11_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 11",FIELDNO("Field 11"),xRec."Field 11");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 11" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 11",FIELDNO("Field 11"),xRec."Field 11");
+                         END;
+                          }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Editable=FieldEditable12_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 12",FIELDNO("Field 12"),xRec."Field 12");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 12" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 12",FIELDNO("Field 12"),xRec."Field 12");
+                         END;
+                          }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Editable=FieldEditable13_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 13",FIELDNO("Field 13"),xRec."Field 13");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 13" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 13",FIELDNO("Field 13"),xRec."Field 13");
+                         END;
+                          }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Editable=FieldEditable14_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 14",FIELDNO("Field 14"),xRec."Field 14");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 14" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 14",FIELDNO("Field 14"),xRec."Field 14");
+                         END;
+                          }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Editable=FieldEditable15_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 15",FIELDNO("Field 15"),xRec."Field 15");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 15" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 15",FIELDNO("Field 15"),xRec."Field 15");
+                         END;
+                          }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Editable=FieldEditable16_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 16",FIELDNO("Field 16"),xRec."Field 16");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 16" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 16",FIELDNO("Field 16"),xRec."Field 16");
+                         END;
+                          }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Editable=FieldEditable17_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 17",FIELDNO("Field 17"),xRec."Field 17");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 17" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 17",FIELDNO("Field 17"),xRec."Field 17");
+                         END;
+                          }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Editable=FieldEditable18_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 18",FIELDNO("Field 18"),xRec."Field 18");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 18" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 18",FIELDNO("Field 18"),xRec."Field 18");
+                         END;
+                          }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Editable=FieldEditable19_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 19",FIELDNO("Field 19"),xRec."Field 19");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 19" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 19",FIELDNO("Field 19"),xRec."Field 19");
+                         END;
+                          }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Editable=FieldEditable20_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 20",FIELDNO("Field 20"),xRec."Field 20");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 20" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 20",FIELDNO("Field 20"),xRec."Field 20");
+                         END;
+                          }
+
+    { 5079259;2;Field     ;
+                SourceExpr="Field 21";
+                CaptionClass=GetCaptionClassValue(21);
+                Editable=FieldEditable21_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 21",FIELDNO("Field 21"),xRec."Field 21");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 21" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 21",FIELDNO("Field 21"),xRec."Field 21");
+                         END;
+                          }
+
+    { 5079258;2;Field     ;
+                SourceExpr="Field 22";
+                CaptionClass=GetCaptionClassValue(22);
+                Editable=FieldEditable22_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 22",FIELDNO("Field 22"),xRec."Field 22");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 22" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 22",FIELDNO("Field 22"),xRec."Field 22");
+                         END;
+                          }
+
+    { 5079257;2;Field     ;
+                SourceExpr="Field 23";
+                CaptionClass=GetCaptionClassValue(23);
+                Editable=FieldEditable23_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 23",FIELDNO("Field 23"),xRec."Field 23");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 23" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 23",FIELDNO("Field 23"),xRec."Field 23");
+                         END;
+                          }
+
+    { 5079256;2;Field     ;
+                SourceExpr="Field 24";
+                CaptionClass=GetCaptionClassValue(24);
+                Editable=FieldEditable24_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 24",FIELDNO("Field 24"),xRec."Field 24");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 24" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 24",FIELDNO("Field 24"),xRec."Field 24");
+                         END;
+                          }
+
+    { 5079255;2;Field     ;
+                SourceExpr="Field 25";
+                CaptionClass=GetCaptionClassValue(25);
+                Editable=FieldEditable25_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 25",FIELDNO("Field 25"),xRec."Field 25");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 25" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 25",FIELDNO("Field 25"),xRec."Field 25");
+                         END;
+                          }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Field 26";
+                CaptionClass=GetCaptionClassValue(26);
+                Editable=FieldEditable26_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 26",FIELDNO("Field 26"),xRec."Field 26");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 26" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 26",FIELDNO("Field 26"),xRec."Field 26");
+                         END;
+                          }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Field 27";
+                CaptionClass=GetCaptionClassValue(27);
+                Editable=FieldEditable27_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 27",FIELDNO("Field 27"),xRec."Field 27");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 27" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 27",FIELDNO("Field 27"),xRec."Field 27");
+                         END;
+                          }
+
+    { 5079252;2;Field     ;
+                SourceExpr="Field 28";
+                CaptionClass=GetCaptionClassValue(28);
+                Editable=FieldEditable28_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 28",FIELDNO("Field 28"),xRec."Field 28");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 28" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 28",FIELDNO("Field 28"),xRec."Field 28");
+                         END;
+                          }
+
+    { 5079251;2;Field     ;
+                SourceExpr="Field 29";
+                CaptionClass=GetCaptionClassValue(29);
+                Editable=FieldEditable29_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 29",FIELDNO("Field 29"),xRec."Field 29");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 29" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 29",FIELDNO("Field 29"),xRec."Field 29");
+                         END;
+                          }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Field 30";
+                CaptionClass=GetCaptionClassValue(30);
+                Editable=FieldEditable30_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 30",FIELDNO("Field 30"),xRec."Field 30");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 30" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 30",FIELDNO("Field 30"),xRec."Field 30");
+                         END;
+                          }
+
+    { 5079249;2;Field     ;
+                SourceExpr="Field 31";
+                CaptionClass=GetCaptionClassValue(31);
+                Editable=FieldEditable31_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 31",FIELDNO("Field 31"),xRec."Field 31");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 31" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 31",FIELDNO("Field 31"),xRec."Field 31");
+                         END;
+                          }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Field 32";
+                CaptionClass=GetCaptionClassValue(32);
+                Editable=FieldEditable32_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 32",FIELDNO("Field 32"),xRec."Field 32");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 32" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 32",FIELDNO("Field 32"),xRec."Field 32");
+                         END;
+                          }
+
+    { 5079247;2;Field     ;
+                SourceExpr="Field 33";
+                CaptionClass=GetCaptionClassValue(33);
+                Editable=FieldEditable33_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 33",FIELDNO("Field 33"),xRec."Field 33");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 33" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 33",FIELDNO("Field 33"),xRec."Field 33");
+                         END;
+                          }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Field 34";
+                CaptionClass=GetCaptionClassValue(34);
+                Editable=FieldEditable34_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 34",FIELDNO("Field 34"),xRec."Field 34");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 34" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 34",FIELDNO("Field 34"),xRec."Field 34");
+                         END;
+                          }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Field 35";
+                CaptionClass=GetCaptionClassValue(35);
+                Editable=FieldEditable35_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 35",FIELDNO("Field 35"),xRec."Field 35");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 35" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 35",FIELDNO("Field 35"),xRec."Field 35");
+                         END;
+                          }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Field 36";
+                CaptionClass=GetCaptionClassValue(36);
+                Editable=FieldEditable36_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 36",FIELDNO("Field 36"),xRec."Field 36");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 36" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 36",FIELDNO("Field 36"),xRec."Field 36");
+                         END;
+                          }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Field 37";
+                CaptionClass=GetCaptionClassValue(37);
+                Editable=FieldEditable37_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 37",FIELDNO("Field 37"),xRec."Field 37");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 37" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 37",FIELDNO("Field 37"),xRec."Field 37");
+                         END;
+                          }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Field 38";
+                CaptionClass=GetCaptionClassValue(38);
+                Editable=FieldEditable38_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 38",FIELDNO("Field 38"),xRec."Field 38");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 38" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 38",FIELDNO("Field 38"),xRec."Field 38");
+                         END;
+                          }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Field 39";
+                CaptionClass=GetCaptionClassValue(39);
+                Editable=FieldEditable39_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 39",FIELDNO("Field 39"),xRec."Field 39");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 39" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 39",FIELDNO("Field 39"),xRec."Field 39");
+                         END;
+                          }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Field 40";
+                CaptionClass=GetCaptionClassValue(40);
+                Editable=FieldEditable40_G;
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 40",FIELDNO("Field 40"),xRec."Field 40");
+                             ModifyTempRecord;
+                           END;
+
+                OnLookup=BEGIN
+                           "Field 40" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                           ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec,ProdBOMMatrixSizeTmp_GT,"Field 40",FIELDNO("Field 40"),xRec."Field 40");
+                         END;
+                          }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079202;1;Part      ;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(Model No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Item_GT@5079240 : Record 27;
+      ProdBOMMatrixSizeTmp_GT@5079247 : TEMPORARY Record 5138664;
+      ProdBOMMatrix_GC@5079246 : Codeunit 5138650;
+      ProdBOMNo_G@5079245 : Code[20];
+      ModelNo_G@5079244 : Code[20];
+      ModelNo2_G@5079243 : Code[20];
+      ModelColour_G@5079242 : Code[35];
+      SizeCaptions_G@5079241 : ARRAY [40] OF Code[30];
+      FieldsEmphasize_G@5079239 : Boolean INDATASET;
+      Text001@5079248 : TextConst 'DEU=Wollen Sie die Komponentengrößen initialisieren (wenn Komponenten nur 1 Größe haben)?;ENU=Do you want to inititialize?';
+      FieldEditable1_G@5079249 : Boolean INDATASET;
+      FieldEditable2_G@5079238 : Boolean INDATASET;
+      FieldEditable3_G@5079237 : Boolean INDATASET;
+      FieldEditable4_G@5079236 : Boolean INDATASET;
+      FieldEditable5_G@5079235 : Boolean INDATASET;
+      FieldEditable6_G@5079234 : Boolean INDATASET;
+      FieldEditable7_G@5079233 : Boolean INDATASET;
+      FieldEditable8_G@5079232 : Boolean INDATASET;
+      FieldEditable9_G@5079231 : Boolean INDATASET;
+      FieldEditable10_G@5079230 : Boolean INDATASET;
+      FieldEditable11_G@5079229 : Boolean INDATASET;
+      FieldEditable12_G@5079228 : Boolean INDATASET;
+      FieldEditable13_G@5079227 : Boolean INDATASET;
+      FieldEditable14_G@5079226 : Boolean INDATASET;
+      FieldEditable15_G@5079225 : Boolean INDATASET;
+      FieldEditable16_G@5079224 : Boolean INDATASET;
+      FieldEditable17_G@5079223 : Boolean INDATASET;
+      FieldEditable18_G@5079222 : Boolean INDATASET;
+      FieldEditable19_G@5079221 : Boolean INDATASET;
+      FieldEditable20_G@5079220 : Boolean INDATASET;
+      FieldEditable21_G@5079219 : Boolean INDATASET;
+      FieldEditable22_G@5079218 : Boolean INDATASET;
+      FieldEditable23_G@5079217 : Boolean INDATASET;
+      FieldEditable24_G@5079216 : Boolean INDATASET;
+      FieldEditable25_G@5079215 : Boolean INDATASET;
+      FieldEditable26_G@5079214 : Boolean INDATASET;
+      FieldEditable27_G@5079213 : Boolean INDATASET;
+      FieldEditable28_G@5079212 : Boolean INDATASET;
+      FieldEditable29_G@5079211 : Boolean INDATASET;
+      FieldEditable30_G@5079210 : Boolean INDATASET;
+      FieldEditable31_G@5079209 : Boolean INDATASET;
+      FieldEditable32_G@5079208 : Boolean INDATASET;
+      FieldEditable33_G@5079207 : Boolean INDATASET;
+      FieldEditable34_G@5079206 : Boolean INDATASET;
+      FieldEditable35_G@5079205 : Boolean INDATASET;
+      FieldEditable36_G@5079204 : Boolean INDATASET;
+      FieldEditable37_G@5079203 : Boolean INDATASET;
+      FieldEditable38_G@5079202 : Boolean INDATASET;
+      FieldEditable39_G@5079201 : Boolean INDATASET;
+      FieldEditable40_G@5079200 : Boolean INDATASET;
+
+    PROCEDURE SetHeaderInfos@5079203(ProdBomNo_P@5079202 : Code[20];ModellNo_P@5079201 : Code[20];ModellColour_P@5079200 : Code[35]);
+    BEGIN
+      // BEDAV USC 04.11.15 ModellColour_P Code10=>Code35
+      ProdBOMNo_G := ProdBomNo_P;
+      ModelNo_G := ModellNo_P;
+      ModelColour_G := ModellColour_P;
+    END;
+
+    LOCAL PROCEDURE ModifyTempRecord@5079202();
+    BEGIN
+      ProdBOMMatrixSizeTmp_GT := Rec;
+      ProdBOMMatrixSizeTmp_GT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@5079201();
+    BEGIN
+      FieldEditable1_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 1"));
+      FieldEditable2_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 2"));
+      FieldEditable3_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 3"));
+      FieldEditable4_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 4"));
+      FieldEditable5_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 5"));
+      FieldEditable6_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 6"));
+      FieldEditable7_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 7"));
+      FieldEditable8_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 8"));
+      FieldEditable9_G  := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 9"));
+      FieldEditable10_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 10"));
+      FieldEditable11_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 11"));
+      FieldEditable12_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 12"));
+      FieldEditable13_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 13"));
+      FieldEditable14_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 14"));
+      FieldEditable15_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 15"));
+      FieldEditable16_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 16"));
+      FieldEditable17_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 17"));
+      FieldEditable18_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 18"));
+      FieldEditable19_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 19"));
+      FieldEditable20_G := ProdBOMMatrix_GC.CheckIfFieldEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 20"));
+    END;
+
+    LOCAL PROCEDURE FieldOnFormat@5079200();
+    BEGIN
+      FieldsEmphasize_G  := "Line Type" = "Line Type"::Size;
+    END;
+
+    LOCAL PROCEDURE GetCaptionClassValue@5079208(FieldNo_P@5079200 : Integer) : Text;
+    VAR
+      RecordRef_LRR@5079201 : RecordRef;
+      FieldRef_LFR@5079202 : FieldRef;
+    BEGIN
+      IF SizeCaptions_G[FieldNo_P] = '' THEN BEGIN
+        RecordRef_LRR.GETTABLE(Rec);
+        FieldRef_LFR := RecordRef_LRR.FIELD(FieldNo_P + (Rec.FIELDNO("Field 1") - 1));
+        EXIT(FieldRef_LFR.CAPTION);
+      END ELSE BEGIN
+        EXIT(SizeCaptions_G[FieldNo_P]);
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV   USC 04.11.15 Anpassung an neues Farbdatenmodell (ModelColour_G Code10 => Code35)
+      beterna ROP 13.06.18 #1141, "Field 21".."Field 40"
+    }
+    END.
+  }
+}
+

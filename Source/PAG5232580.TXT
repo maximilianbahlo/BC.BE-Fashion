@@ -1,0 +1,67 @@
+﻿OBJECT Page 5232580 Cust. Block Changelog Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Debitorensperrgrund Änderungsprotokollposten;
+               ENU=Cust. Block Changelog Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5138722;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Entry No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Source Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Source Subtype" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Source No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Customer No." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Bill-To Customer No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Old Value" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="New Value" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Changed By User" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Changed At Datetime" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

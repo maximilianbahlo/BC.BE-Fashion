@@ -1,0 +1,93 @@
+﻿OBJECT Page 5232715 Picking Proposal List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kommissioniervorschläge;
+               ENU=Picking Proposals];
+    SourceTable=Table5232714;
+    PageType=List;
+    CardPageID=Picking Proposal;
+    OnAfterGetRecord=BEGIN
+                       StatusOnFormat;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079212;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079211;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079210;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079209;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="No. fixed shipment date";
+                Visible=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Created by User" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Status;
+                Style=Attention;
+                StyleExpr=StatusAttention }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Qty. not allocated" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      StatusAttention@5079200 : Boolean INDATASET;
+
+    LOCAL PROCEDURE StatusOnFormat@5079200();
+    BEGIN
+      IF Status <> Status::Finished THEN
+        StatusAttention := TRUE
+      ELSE
+        StatusAttention := FALSE;
+    END;
+
+    BEGIN
+    {
+      BEDAV FLB 02.01.09 Status
+      BEDAV LT 15.03.09 Status OnFormat
+    }
+    END.
+  }
+}
+

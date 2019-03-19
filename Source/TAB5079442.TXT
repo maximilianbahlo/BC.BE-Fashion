@@ -1,0 +1,50 @@
+﻿OBJECT Table 5079442 EDI File Browser
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Dateibrowser;
+               ENU=EDI File Browser];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;File Name           ;Text200       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 3   ;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key] }
+    { 4   ;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name] }
+    { 5   ;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 6   ;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 7   ;   ;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
+                                                              ENU=Priority] }
+    { 8   ;   ;For Current Company ;Boolean       ;CaptionML=[DEU=Datei für akt. Mandant gedacht;
+                                                              ENU=For Current Company] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;File Name                                }
+    {    ;Message Name                             }
+    {    ;Priority                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

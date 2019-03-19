@@ -1,0 +1,268 @@
+﻿OBJECT Table 5232728 Ship. Ag. Label Buffer Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Versandlabel Puffer;
+               ENU=Ship. Ag. Label Buffer Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Interface Type      ;Option        ;CaptionML=[DEU=Schnittstellenart;
+                                                              ENU=Interface Type];
+                                                   OptionCaptionML=[DEU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH";
+                                                                    ENU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH"];
+                                                   OptionString=[ ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH] }
+    { 20  ;   ;Print Label         ;Boolean       ;CaptionML=[DEU=Versandlabel drucken;
+                                                              ENU=Print Label] }
+    { 1000;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   AccessByPermission=TableData 5790=R;
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code] }
+    { 1001;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code] }
+    { 1010;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 1019;   ;COD Payment Type    ;Text10        ;CaptionML=[DEU=Nachnahme Zahlungsart;
+                                                              ENU=COD Payment Type] }
+    { 1020;   ;Is COD              ;Boolean       ;CaptionML=[DEU=Nachnahme;
+                                                              ENU=Is COD] }
+    { 1021;   ;COD Currency Code   ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Nachnahme Währungscode;
+                                                              ENU=COD Currency Code] }
+    { 1022;   ;COD Amount          ;Decimal       ;CaptionML=[DEU=Nachnahme Gesamtbetrag;
+                                                              ENU=COD Total Amount];
+                                                   MinValue=0 }
+    { 1023;   ;Bank Account Owner  ;Text30        ;CaptionML=[DEU=Bankkonto Inhaber;
+                                                              ENU=Bank Account Owner] }
+    { 1024;   ;Bank Account Number ;Text15        ;CaptionML=[DEU=Bankkontonr.;
+                                                              ENU=Bank Account Number] }
+    { 1025;   ;Bank Code           ;Text15        ;CaptionML=[DEU=Bankleitzahl;
+                                                              ENU=Bank Code] }
+    { 1026;   ;Bank Name           ;Text30        ;CaptionML=[DEU=Bank Name;
+                                                              ENU=Bank Name] }
+    { 1027;   ;Bank Iban           ;Text34        ;CaptionML=[DEU=Bank Iban;
+                                                              ENU=Bank Iban] }
+    { 1028;   ;Bank Bic            ;Code11        ;CaptionML=[DEU=Bank Bic;
+                                                              ENU=Bank Bic] }
+    { 1029;   ;Bank Note           ;Text100       ;CaptionML=[DEU=Bank Verwendungszweck;
+                                                              ENU=Bank Note] }
+    { 1030;   ;To Name             ;Text50        ;CaptionML=[DEU=Lief. an Name;
+                                                              ENU=To Name] }
+    { 1031;   ;To Name 2           ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
+                                                              ENU=Ship-to Name 2] }
+    { 1032;   ;To Address          ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+                                                              ENU=Ship-to Address] }
+    { 1033;   ;To Address 2        ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
+                                                              ENU=Ship-to Address 2] }
+    { 1034;   ;To Post Code        ;Code20        ;CaptionML=[DEU=Lief. an PLZ-Code;
+                                                              ENU=Ship-to Post Code] }
+    { 1035;   ;To City             ;Text30        ;CaptionML=[DEU=Lief. an Ort;
+                                                              ENU=Ship-to City] }
+    { 1036;   ;To Contact          ;Text50        ;CaptionML=[DEU=Lief. an Kontakt;
+                                                              ENU=Ship-to Contact] }
+    { 1037;   ;To County           ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County] }
+    { 1038;   ;To Country/Region Code;Code10      ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 1039;   ;To Email            ;Text80        ;CaptionML=[DEU=Lief.-an Email;
+                                                              ENU=To Email] }
+    { 1040;   ;From Name           ;Text50        ;CaptionML=[DEU=Von Name;
+                                                              ENU=From Name] }
+    { 1041;   ;From Name 2         ;Text50        ;CaptionML=[DEU=Von Name 2;
+                                                              ENU=From Name 2] }
+    { 1042;   ;From Address        ;Text50        ;CaptionML=[DEU=Von Adresse;
+                                                              ENU=From Address] }
+    { 1043;   ;From Address 2      ;Text50        ;CaptionML=[DEU=Von Adresse 2;
+                                                              ENU=From Address 2] }
+    { 1044;   ;From Post Code      ;Code20        ;CaptionML=[DEU=Von PLZ-Code;
+                                                              ENU=From Post Code] }
+    { 1045;   ;From City           ;Text30        ;CaptionML=[DEU=Von Ort;
+                                                              ENU=From City] }
+    { 1046;   ;From Contact        ;Text50        ;CaptionML=[DEU=Von Kontakt;
+                                                              ENU=From Contact] }
+    { 1047;   ;From County         ;Text30        ;CaptionML=[DEU=Von Bundesregion;
+                                                              ENU=From County] }
+    { 1048;   ;From Country/Region Code;Code10    ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Von Länder-/Regionscode;
+                                                              ENU=From Country/Region Code] }
+    { 1049;   ;From Email          ;Text80        ;CaptionML=[DEU=Von Email;
+                                                              ENU=From Email] }
+    { 1050;   ;From Phone          ;Text30        ;CaptionML=[DEU=Von Telefonnr.;
+                                                              ENU=From Phone] }
+    { 1051;   ;To Phone            ;Text30        ;CaptionML=[DEU=Lief.-an Telefonnr.;
+                                                              ENU=To Phone] }
+    { 1052;   ;From Phone Ext.     ;Text4         ;CaptionML=[DEU=Von Telefonnr. Durchwahl;
+                                                              ENU=From Phone Extension] }
+    { 1053;   ;To Phone Ext.       ;Text4         ;CaptionML=[DEU=Lief.-an Telefonnr. Durchwahl;
+                                                              ENU=To Phone Extension] }
+    { 1060;   ;From Street No.     ;Text30        ;CaptionML=[DEU=Von Hausnr.;
+                                                              ENU=From Street No.] }
+    { 1061;   ;To Street No.       ;Text30        ;CaptionML=[DEU=Lief.-an Hausnr.;
+                                                              ENU=To Street No.] }
+    { 1070;   ;From Fax. No.       ;Text30        ;CaptionML=[DEU=Von Faxnr.;
+                                                              ENU=From Fax. No.] }
+    { 1071;   ;To Fax. No.         ;Text30        ;CaptionML=[DEU=Lief.-an Faxnr.;
+                                                              ENU=To Fax. No.] }
+    { 1080;   ;From Salutation     ;Text30        ;CaptionML=[DEU=Von Anrede;
+                                                              ENU=From Salutation] }
+    { 1081;   ;To Salutation       ;Text30        ;CaptionML=[DEU=An Anrede;
+                                                              ENU=To Salutation] }
+    { 1090;   ;Ship. Reference No. ;Text30        ;CaptionML=[DEU=Referenznr. der Lieferung;
+                                                              ENU=Ship. Reference No.];
+                                                   Description=BEDAV BSF 19.09.2016 - Bedav Ticket ID #943 }
+    { 1100;   ;Ext. Doc. No.       ;Text35        ;CaptionML=[DEU=Ext. Belegnr.;
+                                                              ENU=Ext. Doc. No.];
+                                                   Description=BEDAV BSF 19.09.2016 - Bedav Ticket ID #943 }
+    { 1200;   ;Notification        ;Option        ;CaptionML=[DEU=Versandbestätigung;
+                                                              ENU=Notification];
+                                                   OptionCaptionML=[DEU=Nein,Ja,Wenn Mail vorhanden;
+                                                                    ENU=No,Yes,If Mail Address];
+                                                   OptionString=No,Yes,If Mail Address }
+    { 1300;   ;Insurance Amount    ;Decimal       ;CaptionML=[DEU=Transportversicherungsbetrag;
+                                                              ENU=Insurance Amount] }
+    { 1400;   ;Pickup              ;Boolean       ;CaptionML=[DEU=Abholauftrag;
+                                                              ENU=Pickup];
+                                                   Description=beterna LF bsf 23.08.2017 }
+    { 1401;   ;Pickup Date         ;Date          ;CaptionML=[DEU=Abholdatum;
+                                                              ENU=Pickup Date];
+                                                   Description=beterna LF bsf 23.08.2017 }
+    { 2000;   ;DHL Verfahren       ;Code2         ;CaptionML=[DEU=DHL Verfahren;
+                                                              ENU=DHL Verfahren];
+                                                   Description=DHL }
+    { 60000;  ;Own Auth. Type      ;Option        ;CaptionML=[DEU=Eigene Anmeldung Typ;
+                                                              ENU=Own Auth. Type];
+                                                   OptionCaptionML=[DEU=" ,Lagerort";
+                                                                    ENU=" ,Location"];
+                                                   OptionString=[ ,Location];
+                                                   Description=BEDAV BSF 19.09.2016 - Bedav Ticket ID #943 }
+    { 60010;  ;Own Auth. Code      ;Code10        ;TableRelation=IF (Own Auth. Type=CONST(Location)) Location.Code;
+                                                   CaptionML=[DEU=Eigene Anmeldung Code;
+                                                              ENU=Own Auth. Code];
+                                                   Description=BEDAV BSF 19.09.2016 - Bedav Ticket ID #943 }
+    { 5079300;;DHL ProductCode     ;Code10        ;CaptionML=[DEU=DHL ProductCode;
+                                                              ENU=DHL ProductCode];
+                                                   Description=DHL }
+    { 5079301;;DHL allow partially delivery;Boolean;
+                                                   CaptionML=[DEU=DHL Teillieferung erlaubt;
+                                                              ENU=DHL allow partially delivery];
+                                                   Description=DHL }
+    { 5079302;;DHL Multipack       ;Boolean       ;CaptionML=[DEU=DHL Mehrpaketsendung;
+                                                              ENU=DHL Multipack];
+                                                   Description=DHL }
+    { 5079303;;DHL Receiver Type   ;Option        ;CaptionML=[DEU=DHL Empfängerart;
+                                                              ENU=DHL Receiver Type];
+                                                   OptionCaptionML=[DEU=Adresse,Packstation,Postfiliale,Paketshop;
+                                                                    ENU=Address,Packstation,Post Office,Parcel Shop];
+                                                   OptionString=Address,Packstation,Post Office,Parcel Shop;
+                                                   Description=DHL }
+    { 5079304;;DHL Packstation No. ;Text30        ;CaptionML=[DEU=DHL Packstationsnr.;
+                                                              ENU=DHL Packstation No.];
+                                                   Description=DHL }
+    { 5079305;;DHL Post No.        ;Text30        ;CaptionML=[DEU=DHL Post Nr.;
+                                                              ENU=DHL Post No.];
+                                                   Description=DHL }
+    { 5079306;;DHL Shop No.        ;Text30        ;CaptionML=[DEU=DHL Filial Nr.;
+                                                              ENU=DHL Shop No.];
+                                                   Description=DHL }
+    { 5079307;;DHL Retoure         ;Boolean       ;CaptionML=[DEU=DHL Retoure;
+                                                              ENU=DHL Retoure];
+                                                   Description=DHL }
+    { 5079308;;DHL Teilnahme       ;Code2         ;CaptionML=[DEU=DHL Teilnahme;
+                                                              ENU=DHL Teilnahme];
+                                                   Description=DHL }
+    { 5079309;;DHL Go Green        ;Boolean       ;CaptionML=[DEU=DHL Go Green;
+                                                              ENU=DHL Go Green];
+                                                   Description=DHL }
+    { 5079310;;DHL Return Label    ;Boolean       ;CaptionML=[DEU=DHL Retoure beigelegt;
+                                                              ENU=DHL Return Label];
+                                                   Description=DHL }
+    { 5079311;;DHL Export Doc.     ;Boolean       ;CaptionML=[DEU=DHL Export Dokument;
+                                                              ENU=DHL Export Document];
+                                                   Description=DHL }
+    { 5079312;;DHL Notice of non Deliverabil.;Boolean;
+                                                   CaptionML=[DEU=DHL Unzustellbarkeitsnachricht;
+                                                              ENU=DHL Notice of non Deliverability];
+                                                   Description=FN SAL }
+    { 5079313;;DHL Add. Insurance  ;Boolean       ;CaptionML=[DEU=DHL Transportversicherung;
+                                                              ENU=DHL Add. Insurance];
+                                                   Description=FN SAL }
+    { 5079330;;UPS Customer Context;Text20        ;CaptionML=[DEU=UPS Customer Context;
+                                                              ENU=UPS Customer Context];
+                                                   Description=max. 512 - bei uns 20 wg. Belegnr. }
+    { 5079331;;UPS Goods Description;Text35       ;CaptionML=[DEU=UPS Warenbeschreibung;
+                                                              ENU=UPS Goods Description];
+                                                   Description=UPS }
+    { 5079332;;UPS Multipack       ;Boolean       ;CaptionML=[DEU=UPS Mehrpaketsendung;
+                                                              ENU=UPS Multipack];
+                                                   Description=UPS }
+    { 5079333;;UPS Service Code    ;Code2         ;CaptionML=[DEU=UPS Service Code;
+                                                              ENU=UPS Service Code];
+                                                   Description=UPS }
+    { 5079334;;UPS Return Shipment ;Boolean       ;CaptionML=[DEU=UPS Return Shipment;
+                                                              ENU=UPS Return Shipment];
+                                                   Description=UPS }
+    { 5079335;;UPS Ret. Ship. Code ;Code2         ;CaptionML=[DEU=UPS Return Shipment Code;
+                                                              ENU=UPS Return Shipment Code];
+                                                   Description=UPS }
+    { 5079336;;UPS Shipment Digest ;BLOB          ;CaptionML=[DEU=UPS Shipment Digest;
+                                                              ENU=UPS Shipment Digest];
+                                                   Description=UPS }
+    { 5079350;;DPD Ship. Service   ;Text30        ;CaptionML=[DEU=DPD Ship. Service;
+                                                              ENU=DPD Ship. Service];
+                                                   Description=DPD Cloud/Core }
+    { 5079351;;DPD COD             ;Boolean       ;CaptionML=[DEU=DPD COD;
+                                                              ENU=DPD COD];
+                                                   Description=DPD Core }
+    { 5079352;;DPD Predict         ;Boolean       ;CaptionML=[DEU=DPD Predict;
+                                                              ENU=DPD Predict];
+                                                   Description=DPD Core }
+    { 5079353;;DPD Return          ;Boolean       ;CaptionML=[DEU=DPD Return;
+                                                              ENU=DPD Return];
+                                                   Description=DPD Core }
+    { 5079354;;DPD Shop Del./Ret.  ;Boolean       ;CaptionML=[DEU=DPD Shop Auslieferung/Retoure;
+                                                              ENU=DPD Shop Delivery/Return];
+                                                   Description=DPD Core }
+    { 5079355;;DPD Complete Delivery;Boolean      ;CaptionML=[DEU=DPD Komplettlieferung;
+                                                              ENU=DPD Complete Delivery];
+                                                   Description=DPD Core }
+    { 5079356;;DPD ex Works Delivery;Boolean      ;CaptionML=[DEU=DPD Unfrei;
+                                                              ENU=DPD ex Works Delivery];
+                                                   Description=DPD Core }
+    { 5079357;;DPD Shop ID         ;Code4         ;CaptionML=[DEU=DPD Shop ID;
+                                                              ENU=DPD Shop ID];
+                                                   Description=DPD Core }
+    { 5079360;;PCH GAS Retoure     ;Boolean       ;CaptionML=[DEU=PCH Geschäftsantwortsendung/Rücklieferung;
+                                                              ENU=PCH GAS;
+                                                              DES=PCH Geschäftsantwortsendung/Rücklieferung];
+                                                   Description=PCH }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna LF bsf 23.08.2017 - neues Feld "Pickup"
+      beterna YB 28.08.17 - neue Option in "Interface Type" - "Post CH"
+      beterna YB 28.08.17 - neue Felder für "Post CH" - 5079358-5079360 angelegt
+    }
+    END.
+  }
+}
+

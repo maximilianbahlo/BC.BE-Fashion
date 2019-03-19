@@ -1,0 +1,123 @@
+﻿OBJECT Page 5053739 Tax Free TOPOS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=14:26:38;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    PageType=Worksheet;
+    OnQueryClosePage=VAR
+                       Month_L@1117300003 : Integer;
+                       Year_L@1117300002 : Integer;
+                       Date_L@1117300001 : Date;
+                     BEGIN
+
+                       IF (CardNumber_G = '') AND (ExpiryDate_G = '') THEN EXIT;
+
+                       IF STRLEN(CardNumber_G) = 0 THEN BEGIN
+                         ERROR(Text001_G);
+                         EXIT(FALSE);
+                       END;
+
+                       IF STRLEN(ExpiryDate_G) <> 4 THEN BEGIN
+                         ERROR(Text002_G);
+                         EXIT(FALSE);
+                       END;
+
+                       IF NOT EVALUATE(Month_L, COPYSTR(ExpiryDate_G, 1, 2)) OR NOT EVALUATE(Year_L, COPYSTR(ExpiryDate_G, 3, 2)) THEN BEGIN
+                         ERROR(Text003_G);
+                         EXIT(FALSE);
+                       END;
+
+                       IF (Month_L < 1) OR (Month_L > 12) THEN BEGIN
+                         ERROR(Text004_G);
+                         EXIT(FALSE);
+                       END;
+
+                       Date_L := DMY2DATE(1, Month_L, 2000 + Year_L);
+                       Date_L := CALCDATE('-3M', Date_L);
+                       IF TODAY > Date_L THEN BEGIN
+                         ERROR(Text005_G);
+                       END;
+
+                       InputResult_G := TRUE;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                CaptionML=[DEU=Kartennr.;
+                           ENU=Card no.];
+                Numeric=Yes;
+                SourceExpr=CardNumber_G }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Ablaufdatum (MMJJ);
+                           ENU=Expiry Date  (MMYY)];
+                Numeric=Yes;
+                SourceExpr=ExpiryDate_G }
+
+  }
+  CODE
+  {
+    VAR
+      CardNumber_G@1117300000 : Text;
+      ExpiryDate_G@1117300001 : Text;
+      Text001_G@1117300004 : TextConst 'DEU=Kartennummer muss gefüllt sein!;ENU=Card Number must be filled!';
+      Text002_G@1117300003 : TextConst 'DEU=Ablaufdatum muss gefüllt sein (MMYY)!;ENU=Expiry Date must be filled (MMYY)!';
+      Text003_G@1117300005 : TextConst 'DEU=Ungültige Eingabe!;ENU=Invalid input!';
+      Text004_G@1117300002 : TextConst 'DEU=Ungültiges Datum!;ENU=Invalid date!';
+      InputResult_G@1117300006 : Boolean;
+      Text005_G@1117300007 : TextConst 'DEU=Karte muss noch mindestens 3 Monate gültig sein!;ENU=Card must be still valid at least 3 months!';
+
+    PROCEDURE SetCardNumber@1117300002(Value_P@1117300000 : Text);
+    BEGIN
+
+      CardNumber_G := Value_P;
+    END;
+
+    PROCEDURE GetCardNumber@1117300005() : Text;
+    BEGIN
+
+      EXIT(CardNumber_G);
+    END;
+
+    PROCEDURE SetExpiryDate@1117300003(Value_P@1117300000 : Text) : Text;
+    BEGIN
+
+      ExpiryDate_G := Value_P;
+    END;
+
+    PROCEDURE GetExpiryDate@1117300004() : Text;
+    BEGIN
+
+      EXIT(ExpiryDate_G);
+    END;
+
+    PROCEDURE GetInputResult@1117300000() : Boolean;
+    BEGIN
+
+      EXIT(InputResult_G);
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

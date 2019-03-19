@@ -1,0 +1,44 @@
+﻿OBJECT Report 5079303 FREE REPORT 6
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN FREI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Nachsortier-Lieferschein err.;
+               ENU=Create Replacement Document];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 7992;    ;DataItem;ReplLine            ;
+               DataItemTable=Table5079302;
+               ReqFilterFields=Applies-to Doc. No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

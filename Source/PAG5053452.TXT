@@ -1,0 +1,72 @@
+﻿OBJECT Page 5053452 Demoscopic Queries Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Demoskopische Abfragen Karte;
+               ENU=Demoscopic Questions Card;
+               ESP=Mapa de consultas demoscópicos;
+               FRA=carte des requêtes démoscopiques;
+               ITA=query demoscopiche mappa;
+               DES=Demoskopische Abfragen Karte;
+               DEA=Demoskopische Abfragen Karte];
+    SourceTable=Table5053316;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Question Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Question }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Active }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Sorting }
+
+    { 1117300007;2;Part   ;
+                CaptionML=[DEU=Antworten;
+                           ENU=Answers;
+                           ESP=responder;
+                           FRA=répondre;
+                           ITA=rispondere;
+                           DES=Antworten;
+                           DEA=Antworten];
+                SubPageView=SORTING(Location,Question Code,Answer Code)
+                            ORDER(Ascending);
+                SubPageLink=Location=FIELD(Location),
+                            Question Code=FIELD(Question Code);
+                PagePartID=Page5053453;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

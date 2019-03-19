@@ -1,0 +1,76 @@
+﻿OBJECT Page 5053333 POS Ereceipt Message Dialog
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=E-Receipt Nachricht;
+               ENU=E-Receipt Message;
+               ESP=E-Tiquet mensaje;
+               FRA=E-Réception message;
+               ITA=E-Ricevuta messaggio;
+               DES=E-Receipt Nachricht;
+               DEA=E-Receipt Nachricht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053332;
+    PageType=Card;
+    ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+                       CLEAR(Message_G);
+                       Message_G := GetBody();
+                       FILTERGROUP(10);
+                       SETRANGE("Language Code", "Language Code");
+                       FILTERGROUP(0);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgmein;
+                           ENU=General;
+                           ESP=General;
+                           FRA=Général;
+                           ITA=generale;
+                           DES=Allgmein;
+                           DEA=Allgmein];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                Name=Message;
+                CaptionML=[DEU=Nachricht;
+                           ENU=Message;
+                           ESP=Mensaje;
+                           FRA=Message;
+                           ITA=Messaggio;
+                           DES=Nachricht;
+                           DEA=Nachricht];
+                SourceExpr=Message_G;
+                MultiLine=Yes }
+
+  }
+  CODE
+  {
+    VAR
+      Message_G@1117300000 : Text;
+
+    PROCEDURE GetMessage@1117300002() : Text;
+    BEGIN
+      EXIT(Message_G);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,482 @@
+﻿OBJECT Table 5407654 Logistic Correction Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,LKB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerkorrekturzeilen;
+               ENU=Logistic Correction Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Logistic Correction Header";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 4   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Zugang,Abgang;
+                                                                    ENU=Positive Adjmt.,Negative Adjmt.];
+                                                   OptionString=Positive Adjmt.,Negative Adjmt. }
+    { 5   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@63000 : Record 27;
+                                                              BEGIN
+                                                                IF "Item No." <> xRec."Item No." THEN BEGIN
+                                                                  CLEAR("Size Run");
+                                                                  CLEAR(Size);
+                                                                  CLEAR(Colour);
+                                                                  CLEAR("Variant Code");
+                                                                  CLEAR("EAN-Code");
+                                                                END;
+
+                                                                IF "Item No." <> '' THEN BEGIN
+                                                                  GetHeader;
+
+                                                                  LogisticCorrectionHeader_GT.TESTFIELD("Gen. Bus. Posting Group");
+                                                                  LogisticCorrectionHeader_GT.TESTFIELD("Location Code");
+
+                                                                  Item_LT.GET("Item No.");
+                                                                  "Item No. 2" := Item_LT."No. 2";
+                                                                  "Item Description" := Item_LT.Description;
+
+                                                                  GetSingleFashionAttributes(Rec);
+
+                                                                  "Location Code" := LogisticCorrectionHeader_GT."Location Code";
+                                                                  "Entry Type" := LogisticCorrectionHeader_GT."Entry Type";
+                                                                  "Reason Code" := LogisticCorrectionHeader_GT."Reason Code";
+                                                                  "Gen. Bus. Posting Group" := LogisticCorrectionHeader_GT."Gen. Bus. Posting Group";
+                                                                  "Posting Date" := LogisticCorrectionHeader_GT."Posting Date";
+                                                                  "Unit of Measure Code" := Item_LT."Base Unit of Measure";     //### BEDAV SCH ASH 160125
+
+                                                                  CreateDim(DATABASE::Item,"Item No.",
+                                                                            DATABASE::Location,"Location Code");
+
+                                                                  CalcCosts(Rec); // Fashion beterna SFI 11.06.18
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 6   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant_LT@1117300000 : Record 5401;
+                                                              BEGIN
+                                                                VerifyFashionAttributes(Rec, FIELDNO("Variant Code"));
+                                                                GetEAN(Rec);
+                                                                CalcCosts(Rec); // Fashion beterna SFI 11.06.18
+                                                              END;
+
+                                                   CaptionML=[DEU=Variante;
+                                                              ENU=Variant Code] }
+    { 7   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   OnValidate=BEGIN
+                                                                CreateDim(DATABASE::Item,"Item No.",
+                                                                          DATABASE::Location,"Location Code");
+                                                                CalcCosts(Rec); // Fashion beterna SFI 11.06.18
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location Code] }
+    { 8   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0 }
+    { 9   ;   ;Size Run            ;Code10        ;TableRelation=IF (Item No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.))
+                                                                 ELSE IF (Item No.=FILTER('')) "Size Runs Total";
+                                                   OnValidate=BEGIN
+                                                                VerifyFashionAttributes(Rec,FIELDNO("Size Run"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 10  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                VerifyFashionAttributes(Rec,FIELDNO(Size));
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 11  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                VerifyFashionAttributes(Rec,FIELDNO("Size Run"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV FD 29.04.16 Code10 -> Code35 }
+    { 12  ;   ;Colour Text         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbtext;
+                                                              ENU=Colour Text];
+                                                   Description=BEDAV USC 19.01.17 Text30=>Text50;
+                                                   Editable=No }
+    { 13  ;   ;Vendor Item No.     ;Text35        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."Vendor Item No." WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Kreditoren Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Editable=No }
+    { 14  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 15  ;   ;EAN-Code            ;Code20        ;TableRelation=IF (Item No.=FILTER(<>''),
+                                                                     Variant Code=FILTER(='')) EAN WHERE (Item No.=FIELD(Item No.))
+                                                                     ELSE IF (Item No.=FILTER(<>''),
+                                                                              Variant Code=FILTER(<>'')) EAN WHERE (Item No.=FIELD(Item No.),
+                                                                                                                    Variant Code=FIELD(Variant Code));
+                                                   OnValidate=VAR
+                                                                EAN_LT@1117300000 : Record 5079220;
+                                                              BEGIN
+                                                                IF "EAN-Code" <> '' THEN BEGIN
+                                                                  IF NOT EAN_LT.GET("EAN-Code") THEN
+                                                                    CLEAR(EAN_LT);
+                                                                  "Item No." := EAN_LT."Item No.";
+                                                                  "EAN-Code" := EAN_LT.Code;
+                                                                  VALIDATE("Variant Code",EAN_LT."Variant Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code] }
+    { 16  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 17  ;   ;Reason Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Reason Code".Description WHERE (Code=FIELD(Reason Code)));
+                                                   CaptionML=[DEU=Ursachenbeschhreibung;
+                                                              ENU=Reason Description];
+                                                   Editable=No }
+    { 18  ;   ;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Item_LT@1119402000 : Record 27;
+                                                                Text001_L@1119402001 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
+                                                              BEGIN
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
+                                                                    VALIDATE("Item No.",Item_LT."No.");
+                                                                  END ELSE
+                                                                    ERROR(Text001_L);
+                                                                END ELSE
+                                                                  VALIDATE("Item No.",'');
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@63000 : Record 27;
+                                                            BEGIN
+                                                              Item_LT.RESET;
+                                                              IF "Item No." <> '' THEN
+                                                                Item_LT.GET("Item No.");
+                                                              IF PAGE.RUNMODAL(0,Item_LT) <> ACTION::LookupOK THEN
+                                                                EXIT;
+
+                                                              VALIDATE("Item No.",Item_LT."No.");
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 19  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 20  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group];
+                                                   Description=beterna USC 13.03.2018 Code10 => Code20 }
+    { 21  ;   ;Unit Cost (LCY)     ;Decimal       ;CaptionML=[DEU=Einstandspreis (MW);
+                                                              ENU=Unit Cost (LCY)];
+                                                   AutoFormatType=2 }
+    { 22  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 23  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 24  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 25  ;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                Item_LT@71800 : Record 27;
+                                                              BEGIN
+                                                                //SCH AxS 14.03.16... Es wird immer mit der Basiseinheit des Artikels gearbeitet
+                                                                TESTFIELD("Item No.");
+                                                                Item_LT.GET("Item No.");
+                                                                TESTFIELD("Unit of Measure Code",Item_LT."Base Unit of Measure");
+                                                              END;
+
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 100 ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type;
+                                                              ITA=Tipo origine];
+                                                   Editable=No }
+    { 101 ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype;
+                                                              ITA=SottoTipo Origine];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ITA=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Editable=No }
+    { 102 ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.;
+                                                              ITA=Nr. Origine];
+                                                   Editable=No }
+    { 103 ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
+                                                              ENU=Source Line No.;
+                                                              ITA=Nr. Riga Origine];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      LogisticCorrectionHeader_GT@63000 : Record 5407653;
+
+    LOCAL PROCEDURE GetHeader@1117300000();
+    BEGIN
+      LogisticCorrectionHeader_GT.GET("Document No.");
+    END;
+
+    LOCAL PROCEDURE VerifyFashionAttributes@5079217(VAR LogisticCorrectionLine_PT@5079201 : Record 5407654;CalledByFieldNo_P@5079200 : Integer);
+    VAR
+      ItemVariant_LT@5079203 : Record 5401;
+      ColoursAssigned_LT@5079202 : Record 5079216;
+    BEGIN
+      IF LogisticCorrectionLine_PT."Item No." = '' THEN
+        EXIT;
+
+      CASE TRUE OF
+        CalledByFieldNo_P IN [LogisticCorrectionLine_PT.FIELDNO("Variant Code")] :
+          BEGIN
+            IF LogisticCorrectionLine_PT."Variant Code" <> '' THEN BEGIN
+              ItemVariant_LT.GET(LogisticCorrectionLine_PT."Item No.", LogisticCorrectionLine_PT."Variant Code");
+              LogisticCorrectionLine_PT."Size Run" := ItemVariant_LT."Size Run";
+              LogisticCorrectionLine_PT.Size := ItemVariant_LT.Size;
+              LogisticCorrectionLine_PT.Colour := ItemVariant_LT.Colour;
+              LogisticCorrectionLine_PT.VALIDATE("Size Run");
+              LogisticCorrectionLine_PT.VALIDATE(Size);
+              LogisticCorrectionLine_PT.VALIDATE(Colour);
+            END ELSE BEGIN
+              LogisticCorrectionLine_PT.VALIDATE("Size Run",'');
+              LogisticCorrectionLine_PT.VALIDATE(Size,'');
+              LogisticCorrectionLine_PT.VALIDATE(Colour,'');
+            END;
+          END;
+
+        CalledByFieldNo_P IN [LogisticCorrectionLine_PT.FIELDNO("Size Run"),
+                              LogisticCorrectionLine_PT.FIELDNO(Size),
+                              LogisticCorrectionLine_PT.FIELDNO(Colour)] :
+          BEGIN
+            IF (LogisticCorrectionLine_PT."Size Run" <> '') AND (LogisticCorrectionLine_PT.Size <> '') AND (LogisticCorrectionLine_PT.Colour <> '') THEN BEGIN
+              GetItemVariant(ItemVariant_LT,
+                             LogisticCorrectionLine_PT."Item No.",
+                             LogisticCorrectionLine_PT."Size Run",
+                             LogisticCorrectionLine_PT.Size,
+                             LogisticCorrectionLine_PT.Colour,TRUE);
+              IF ItemVariant_LT.Code <> LogisticCorrectionLine_PT."Variant Code" THEN
+                LogisticCorrectionLine_PT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+            END ELSE BEGIN
+              IF LogisticCorrectionLine_PT."Variant Code" <> '' THEN
+                LogisticCorrectionLine_PT.VALIDATE("Variant Code",'');
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetItemVariant@5079216(VAR ItemVariant_PT@5079205 : Record 5401;ItemNo_P@5079204 : Code[20];SizeRunCode_P@5079203 : Code[10];SizeCode_P@5079202 : Code[10];ColourCode_P@5079201 : Code[35];ThrowError_P@5079200 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
+    BEGIN
+      ItemVariant_PT.RESET;
+      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
+      IF ThrowError_P THEN BEGIN
+        ItemVariant_PT.FINDFIRST;
+        IF ItemVariant_PT.NEXT <> 0 THEN
+          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
+            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
+            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
+      END ELSE BEGIN
+        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSingleFashionAttributes@1140013(VAR LogisticCorrectionLine_PT@1140000 : Record 5407654);
+    VAR
+      ColoursAssigned_LT@1140001 : Record 5079216;
+      SizeRunsAssigned_LT@1140002 : Record 5079206;
+      ItemVariant_LT@1140003 : Record 5401;
+      SizesAss_LT@1119402000 : Record 5079208;
+    BEGIN
+      IF LogisticCorrectionLine_PT."Item No." = '' THEN
+        EXIT;
+
+      WITH LogisticCorrectionLine_PT DO BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETRANGE("Item No.","Item No.");
+        IF ItemVariant_LT.FIND('-') AND (ItemVariant_LT.NEXT = 0) THEN
+          VALIDATE("Variant Code",ItemVariant_LT.Code)
+        ELSE BEGIN
+          ColoursAssigned_LT.RESET;
+          ColoursAssigned_LT.SETRANGE("Item No.","Item No.");
+          IF ColoursAssigned_LT.FIND('-') AND (ColoursAssigned_LT.NEXT = 0) THEN
+            VALIDATE(Colour,ColoursAssigned_LT."Colour Code");
+
+          SizeRunsAssigned_LT.RESET;
+          SizeRunsAssigned_LT.SETRANGE("Item No.","Item No.");
+          IF SizeRunsAssigned_LT.FIND('-') AND (SizeRunsAssigned_LT.NEXT = 0) THEN BEGIN
+            VALIDATE("Size Run",SizeRunsAssigned_LT."Size Run");
+
+            SizesAss_LT.RESET;
+            SizesAss_LT.SETRANGE("Size Run",SizeRunsAssigned_LT."Size Run");
+            IF SizesAss_LT.FIND('-') AND (SizesAss_LT.NEXT = 0) THEN
+              VALIDATE(Size,SizesAss_LT.Size);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetEAN@5079215(VAR LogisticCorrectionLine_PT@5079200 : Record 5407654) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+
+
+      WITH LogisticCorrectionLine_PT DO BEGIN
+        IF ("Variant Code" = '')THEN
+          EXIT;
+
+        //BEDAV SF 22.02.16...
+        IF EAN_LT.GetEAN_FN("Item No.", "Variant Code", EAN_LT) THEN
+          "EAN-Code" := EAN_LT.Code
+        //...BEDAV SF 22.02.16
+      END;
+    END;
+
+    LOCAL PROCEDURE ValidateShortcutDimCode@9(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    VAR
+      DimMgt_LC@71800 : Codeunit 408;
+    BEGIN
+      DimMgt_LC.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
+    END;
+
+    PROCEDURE ShowDimensions@41();
+    VAR
+      DimMgt_LC@71800 : Codeunit 408;
+    BEGIN
+      "Dimension Set ID" :=
+        DimMgt_LC.EditDimensionSet2(
+          "Dimension Set ID",STRSUBSTNO('%1 %2 %3',TABLECAPTION,"Document No.","Line No."),
+          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+    END;
+
+    LOCAL PROCEDURE CreateDim@26(Type1@1000 : Integer;No1@1001 : Code[20];Type2@5079203 : Integer;No2@5079202 : Code[20]);
+    VAR
+      SourceCodeSetup_LT@1002 : Record 242;
+      DimMgt_LC@71800 : Codeunit 408;
+      TableID@1003 : ARRAY [10] OF Integer;
+      No@1004 : ARRAY [10] OF Code[20];
+    BEGIN
+      GetHeader;
+      SourceCodeSetup_LT.GET;
+      TableID[1] := Type1;
+      No[1] := No1;
+      TableID[2] := Type2;
+      No[2] := No2;
+
+      "Shortcut Dimension 1 Code" := '';
+      "Shortcut Dimension 2 Code" := '';
+
+      "Dimension Set ID" := DimMgt_LC.GetDefaultDimID(TableID,No,
+                                                      SourceCodeSetup_LT."Item Journal",
+                                                      "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
+                                                      LogisticCorrectionHeader_GT."Dimension Set ID",DATABASE::Item);
+
+      DimMgt_LC.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+    END;
+
+    PROCEDURE CalcCosts@5079206(VAR LogisticCorrectionLine_PT@5079200 : Record 5407654);
+    VAR
+      ItemJnlLine@1140000 : Record 83;
+      Text1000@1140001 : TextConst 'DEU=Unbekannter Eintragstyp.;ENU=Unknown Entry Type.';
+    BEGIN
+      // Fashion beterna SFI 11.06.18 1118
+      IF LogisticCorrectionLine_PT."Item No." = '' THEN
+        EXIT;
+
+      IF LogisticCorrectionLine_PT."Variant Code" = '' THEN
+        EXIT;
+
+      IF LogisticCorrectionLine_PT."Location Code" = '' THEN
+        EXIT;
+
+      ItemJnlLine.INIT;
+      ItemJnlLine."Posting Date" := LogisticCorrectionLine_PT."Posting Date";
+      CASE LogisticCorrectionLine_PT."Entry Type" OF
+        LogisticCorrectionLine_PT."Entry Type"::"Positive Adjmt.":
+          ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Positive Adjmt.";
+        LogisticCorrectionLine_PT."Entry Type"::"Negative Adjmt.":
+          ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Negative Adjmt.";
+        ELSE
+          ERROR(Text1000);
+      END;
+
+      ItemJnlLine.VALIDATE("Item No.",LogisticCorrectionLine_PT."Item No.");
+      ItemJnlLine.VALIDATE("Variant Code",LogisticCorrectionLine_PT."Variant Code");
+      ItemJnlLine.VALIDATE("Location Code",LogisticCorrectionLine_PT."Location Code");
+
+      LogisticCorrectionLine_PT.VALIDATE("Unit Cost (LCY)",ItemJnlLine."Unit Cost");
+    END;
+
+    BEGIN
+    {
+      BEDAV SCH ASH 160125 : Basiseinheit von Artikel übernehmen
+      BEDAV FD 29.04.16  - Feldlänge neues Farbdatenmodell Code10 --> Code35
+      BEDAV USC 19.01.17 - Feldlänge von Colour Text Text30=>Text50 (#823)
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+      beterna SFI 11.06.18 1118 Unit Cost, new fkt.CalcCosts
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,1183 @@
+﻿OBJECT Codeunit 5079205 Whse Receipt Line Matrix Mgmt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text013@1117300012 : TextConst 'DEU=Keine Zeile mit Wareneingangsmengen gefunden.;ENU=No Line with Receipt Quantities found.';
+      Text014@1117300013 : TextConst 'DEU=Es wurden Überlieferungen erfasst. Sollen diese akzeptiert werden?;ENU=There are surpluses in receipt. Accept them?';
+      Text015@1117300014 : TextConst 'DEU=Die Verarbeitung wurde abgebrochen.;ENU=Processing was canceled.';
+      Text016@1000000000 : TextConst 'DEU=Keine oder mehrere Varianten für Artikel %1 Farbe %2, Größengang %3, Größe %4 gefunden.;ENU=No Variants found to Item %1 Colour %2, Size Run %3, Size %4.';
+
+    PROCEDURE "-----Create Matrix-----"@1117300005();
+    BEGIN
+    END;
+
+    PROCEDURE GetSizesAndOrders@1(WhseReceiptLine_PT@1117300001 : Record 7317);
+    VAR
+      WarehouseRequest_LT@1117300000 : Record 5765;
+      WhseReceiptLineMatrix_LT@1117300013 : Record 5079280;
+      WhseReceiptLine_LT@1117300015 : Record 7317;
+      PurchaseHeader_LT@1117300011 : Record 38;
+      PurchaseLine_LT@1117300010 : Record 39;
+      PurchaseLine2_LT@1117300009 : Record 39;
+      SizeRunsAssigned_LT@1117300008 : Record 5079206;
+      SizesAssigned_LT@1117300007 : Record 5079208;
+      RR_L@1117300006 : RecordRef;
+      FR_L@1117300005 : FieldRef;
+      RRSize_L@1117300004 : RecordRef;
+      FRSize_L@1117300003 : FieldRef;
+      RRReceipt_L@1117300016 : RecordRef;
+      FRReceipt_L@1117300012 : FieldRef;
+      Counter@1117300014 : Integer;
+      LineNo_L@1117300002 : Integer;
+      DecTemp_L@1117300017 : Decimal;
+    BEGIN
+      WITH WhseReceiptLine_PT DO BEGIN
+        CLEAR(LineNo_L);
+        WhseReceiptLineMatrix_LT.RESET;
+
+        // Purchase Lines filtern
+        PurchaseLine2_LT.RESET;
+        PurchaseLine2_LT.SETCURRENTKEY("Document No.",Status,"Document Type",Type,"No.",Colour,"Size Run",Size,"Outstanding Quantity");
+        PurchaseLine_LT.RESET;
+        PurchaseLine_LT.SETCURRENTKEY("Document No.",Status,"Document Type",Type,"No.",Colour,"Size Run",Size,"Outstanding Quantity");
+        PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type"::Order);
+        PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.SETRANGE("No.","Item No.");
+        PurchaseLine_LT.SETRANGE("Size Run","Size Run");
+        PurchaseLine_LT.SETRANGE(Colour,Colour);  //BEDAV CLI 05.08.16
+
+        // BEDAV CLI 27.01.16 ..
+        PurchaseLine_LT.SETRANGE("Location Code","Location Code");
+        //.. BEDAV CLI 27.01.16
+
+        PurchaseLine_LT.SETRANGE("Buy-from Vendor No.",WhseReceiptLine_PT."Vendor No."); // BEDAV TK  01.08.17 Ticket 980
+
+        PurchaseLine_LT.SETRANGE(Status,PurchaseLine_LT.Status::Released);
+        PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+        IF NOT PurchaseLine_LT.FIND('-') THEN
+          EXIT;
+
+        // Receipt Lines filtern
+        WhseReceiptLine_LT.RESET;
+        WhseReceiptLine_LT.SETCURRENTKEY("No.","Source Type","Source Subtype","Source No.");
+        WhseReceiptLine_LT.SETRANGE("No.","No.");
+        WhseReceiptLine_LT.SETRANGE("Source Type",DATABASE::"Purchase Line");
+        WhseReceiptLine_LT.SETRANGE("Source Subtype",PurchaseLine_LT."Document Type"::Order);
+        WhseReceiptLine_LT.SETRANGE("Item No.","Item No.");
+        WhseReceiptLine_LT.SETRANGE("Size Run","Size Run");
+        WhseReceiptLine_LT.SETRANGE(Colour,Colour);
+        WhseReceiptLine_LT.SETRANGE("Location Code","Location Code");  // BEDAV CLI 27.01.16
+
+        // Size Runs Assigned filtern
+        SizeRunsAssigned_LT.RESET;
+        SizeRunsAssigned_LT.SETRANGE("Item No.","Item No.");
+        SizeRunsAssigned_LT.SETRANGE("Size Run","Size Run");
+        IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+          SizesAssigned_LT.SETCURRENTKEY("Size Run",SizesAssigned_LT.Sequence,SizesAssigned_LT.Size);
+          SizesAssigned_LT.SETRANGE("Size Run","Size Run");
+
+          CLEAR(Counter);
+          IF SizesAssigned_LT.FIND('-') THEN BEGIN
+            // Matrix Size Line erzeugen
+            CreateMatrixLine(WhseReceiptLineMatrix_LT,WhseReceiptLine_PT,'','',WhseReceiptLineMatrix_LT."Line Type"::Size,0D,LineNo_L);
+            RRSize_L.GETTABLE(WhseReceiptLineMatrix_LT);
+            CLEAR(Counter);
+            REPEAT
+              Counter := Counter + 1;
+              FRSize_L := RRSize_L.FIELD(199 + Counter);
+              FRSize_L.VALUE := FORMAT(SizesAssigned_LT.Size);
+            UNTIL SizesAssigned_LT.NEXT = 0;
+
+            RRSize_L.MODIFY;
+          END ELSE
+            EXIT;
+        END ELSE
+          EXIT;
+
+        // Matrix Receipt Line erzeugen
+        CreateMatrixLine(WhseReceiptLineMatrix_LT,WhseReceiptLine_PT,'','',WhseReceiptLineMatrix_LT."Line Type"::Receipt,0D,LineNo_L);
+        RRReceipt_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+        REPEAT
+        // Schleife über Purchase Lines
+          IF WarehouseRequest_LT.GET(WarehouseRequest_LT.Type::Inbound,
+                                     PurchaseLine_LT."Location Code",39,1,PurchaseLine_LT."Document No.")
+          THEN BEGIN
+            PurchaseHeader_LT.GET(PurchaseLine_LT."Document Type",PurchaseLine_LT."Document No.");
+            WhseReceiptLine_LT.SETRANGE("Source No.",PurchaseHeader_LT."No.");
+            WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.","No.");
+            WhseReceiptLineMatrix_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type");
+            WhseReceiptLineMatrix_LT.SETRANGE("Document No.",PurchaseLine_LT."Document No.");
+            WhseReceiptLineMatrix_LT.SETRANGE("Item No.",PurchaseLine_LT."No.");
+            WhseReceiptLineMatrix_LT.SETRANGE("Size Run",PurchaseLine_LT."Size Run");
+            WhseReceiptLineMatrix_LT.SETRANGE(Colour,PurchaseLine_LT.Colour);
+            WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Ordered);
+            IF NOT WhseReceiptLineMatrix_LT.FIND('+') THEN BEGIN
+              WhseReceiptLineMatrix_LT.RESET;
+
+              // Matrix Order Line erzeugen
+              CreateMatrixLine(WhseReceiptLineMatrix_LT,
+                               WhseReceiptLine_PT,
+                               PurchaseLine_LT."Document No.",
+                               PurchaseLine_LT."Location Code",
+                               WhseReceiptLineMatrix_LT."Line Type"::Ordered,
+                               PurchaseHeader_LT."Expected Receipt Date",
+                               LineNo_L);
+
+              RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+              PurchaseLine2_LT.COPYFILTERS(PurchaseLine_LT);
+              PurchaseLine2_LT.SETRANGE("Document No.",PurchaseLine_LT."Document No.");
+
+              SizesAssigned_LT.FIND('-');
+
+              CLEAR(Counter);
+              REPEAT
+                Counter := Counter + 1;
+                FRSize_L := RRSize_L.FIELD(199 + Counter);
+
+                PurchaseLine2_LT.SETRANGE(Size,FORMAT(FRSize_L.VALUE));
+                PurchaseLine2_LT.CALCSUMS("Outstanding Quantity");
+
+                FR_L := RR_L.FIELD(199 + Counter);
+
+                IF PurchaseLine2_LT."Outstanding Quantity" <> 0 THEN
+                  FR_L.VALUE := FORMAT(PurchaseLine2_LT."Outstanding Quantity")
+                ELSE
+                  FR_L.VALUE := '';
+              UNTIL SizesAssigned_LT.NEXT = 0;
+
+              RR_L.MODIFY;
+
+              // Matrix "To Receive" Line erzeugen
+              CreateMatrixLine(WhseReceiptLineMatrix_LT,
+                               WhseReceiptLine_PT,
+                               PurchaseLine_LT."Document No.",
+                               PurchaseLine_LT."Location Code",
+                               WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
+                               PurchaseHeader_LT."Expected Receipt Date",
+                               LineNo_L);
+
+              RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+              SizesAssigned_LT.FIND('-');
+
+              CLEAR(Counter);
+              REPEAT
+                Counter := Counter + 1;
+                FRSize_L := RRSize_L.FIELD(199 + Counter);
+
+                WhseReceiptLine_LT.SETRANGE(Size,FORMAT(FRSize_L.VALUE));
+                WhseReceiptLine_LT.CALCSUMS("Qty. to Receive");
+
+                FR_L := RR_L.FIELD(199 + Counter);
+                FRReceipt_L := RRReceipt_L.FIELD(199 + Counter);
+
+                IF WhseReceiptLine_LT."Qty. to Receive" <> 0 THEN
+                  FR_L.VALUE := FORMAT(WhseReceiptLine_LT."Qty. to Receive")
+                ELSE
+                  FR_L.VALUE := '';
+
+                // Increment Matrix Receipt Line
+                IF NOT EVALUATE(DecTemp_L,FORMAT(FRReceipt_L.VALUE)) THEN
+                  DecTemp_L := 0;
+                IF (DecTemp_L + WhseReceiptLine_LT."Qty. to Receive") <> 0 THEN
+                  FRReceipt_L.VALUE := FORMAT(DecTemp_L + WhseReceiptLine_LT."Qty. to Receive")
+                ELSE
+                  FRReceipt_L.VALUE := '';
+              UNTIL SizesAssigned_LT.NEXT = 0;
+
+              RR_L.MODIFY;
+            END;
+          END;
+        UNTIL PurchaseLine_LT.NEXT=0;
+
+        RRReceipt_L.MODIFY;
+        RRReceipt_L.CLOSE;
+        RR_L.CLOSE;
+        RRSize_L.CLOSE;
+        PurchaseLine_LT.RESET;
+
+        // Matrix Outstanding Line erzeugen
+        CreateMatrixLine(WhseReceiptLineMatrix_LT,WhseReceiptLine_PT,'','',
+                         WhseReceiptLineMatrix_LT."Line Type"::Outstanding,0D,LineNo_L);
+
+        WhseReceiptLineMatrix_LT.RESET;
+        WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.","No.");
+        WhseReceiptLineMatrix_LT.SETRANGE("Item No.","Item No.");
+        WhseReceiptLineMatrix_LT.SETRANGE("Size Run","Size Run");
+        WhseReceiptLineMatrix_LT.SETRANGE(Colour,Colour);
+        WhseReceiptLineMatrix_LT.SETFILTER("Line Type",'%1|%2',
+                                           WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
+                                           WhseReceiptLineMatrix_LT."Line Type"::Receipt);
+        IF WhseReceiptLineMatrix_LT.FIND('-') THEN REPEAT
+          WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
+          WhseReceiptLineMatrix_LT.MODIFY;
+        UNTIL WhseReceiptLineMatrix_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateMatrixLine@1117300002(VAR WhseReceiptLineMatrix_PT@1117300002 : Record 5079280;WhseReceiptLine_PT@1117300004 : Record 7317;DocumentNo_L@1117300003 : Code[20];LocationCode_L@1117300006 : Code[20];TypeOfLine@1117300000 : Integer;LineDate_L@1117300001 : Date;VAR LineNo_L@1117300005 : Integer);
+    BEGIN
+      LineNo_L := LineNo_L + 10000;
+
+      WhseReceiptLineMatrix_PT.INIT;
+      WhseReceiptLineMatrix_PT."Warehouse Receipt No." := WhseReceiptLine_PT."No.";
+      WhseReceiptLineMatrix_PT."Assigned Receipt Line No." := WhseReceiptLine_PT."Line No.";
+      WhseReceiptLineMatrix_PT."Line No." := LineNo_L;
+      WhseReceiptLineMatrix_PT."Item No." := WhseReceiptLine_PT."Item No.";
+      WhseReceiptLineMatrix_PT."Size Run" := WhseReceiptLine_PT."Size Run";
+      WhseReceiptLineMatrix_PT.Colour := WhseReceiptLine_PT.Colour;
+
+      // BEDAV CLI 28.01.16 ..
+      WhseReceiptLineMatrix_PT."Colour Description" := WhseReceiptLine_PT."Colour Description";
+      WhseReceiptLineMatrix_PT."Vendor Colour Code" := WhseReceiptLine_PT."Vendor Colour Code";
+      WhseReceiptLineMatrix_PT."Vendor Colour Description" := WhseReceiptLine_PT."Vendor Colour Description";
+      // .. BEDAV CLI 28.01.16
+
+      WhseReceiptLineMatrix_PT."Line Type" :=TypeOfLine;
+      WhseReceiptLineMatrix_PT."Document Type" := WhseReceiptLineMatrix_PT."Document Type"::"1";
+      WhseReceiptLineMatrix_PT."Document No." := DocumentNo_L;
+      WhseReceiptLineMatrix_PT."Location Code" := LocationCode_L;
+      WhseReceiptLineMatrix_PT.Date := LineDate_L;
+      WhseReceiptLineMatrix_PT."Document Class" := WhseReceiptLineMatrix_PT."Document Class"::Inbound;
+      WhseReceiptLineMatrix_PT.INSERT;
+    END;
+
+    PROCEDURE "-----Matrix-Processing-----"@1117300000();
+    BEGIN
+    END;
+
+    PROCEDURE CalculateSum@1000000000(WhseReceiptLineMatrix_PT@1000000002 : Record 5079280) : Decimal;
+    VAR
+      FieldTab_R_L@1117300002 : Record 2000000041;
+      RR_L@1117300001 : RecordRef;
+      FR_L@1117300000 : FieldRef;
+      Total_L@1000000000 : Decimal;
+      Decimal_L@1000000001 : Decimal;
+    BEGIN
+      // Berechnet Zeilensummen
+      CLEAR(Total_L);
+
+      IF WhseReceiptLineMatrix_PT."Line Type" > 0 THEN BEGIN
+        RR_L.GETTABLE(WhseReceiptLineMatrix_PT);
+
+        FieldTab_R_L.RESET;
+        FieldTab_R_L.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+        FieldTab_R_L.SETFILTER(FieldName,'Field*');
+
+        IF FieldTab_R_L.FIND('-') THEN REPEAT
+          // Schleife über Größen bzw. Mengenfelder
+          FR_L := RR_L.FIELD(FieldTab_R_L."No.");
+
+          IF EVALUATE(Decimal_L,FORMAT(FR_L.VALUE)) THEN
+            Total_L := Total_L + Decimal_L;
+        UNTIL FieldTab_R_L.NEXT = 0;
+      END;
+
+      EXIT(Total_L);
+    END;
+
+    PROCEDURE CalculateOutstanding@1117300004(WhseReceiptLineMatrix_PT@1117300002 : Record 5079280;VAR CodeQty_L@1117300000 : Code[10];FieldNo_L@1117300001 : Integer);
+    VAR
+      WhseReceiptLineMatrix_LT@1117300020 : Record 5079280;
+      RR_L@1117300021 : RecordRef;
+      FR_L@1117300022 : FieldRef;
+      DecQty_L@1117300003 : Decimal;
+      DecTemp_L@1117300004 : Decimal;
+    BEGIN
+      WhseReceiptLineMatrix_LT.RESET;
+      WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLineMatrix_LT.SETFILTER("Line No.",'<>%1',WhseReceiptLineMatrix_PT."Line No.");
+
+      CASE WhseReceiptLineMatrix_PT."Line Type" OF
+
+        WhseReceiptLineMatrix_PT."Line Type"::Receipt :
+          BEGIN
+            IF NOT EVALUATE(DecQty_L,CodeQty_L) THEN
+              DecQty_L := 0;
+          END;
+
+        WhseReceiptLineMatrix_PT."Line Type"::"To Receive" :
+          BEGIN
+            // Ermittle Wareneingangsmenge
+            IF NOT EVALUATE(DecQty_L,CodeQty_L) THEN
+              DecQty_L := 0;
+
+            WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Receipt);
+            IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+              ERROR(Text013);
+
+            RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+            FR_L := RR_L.FIELD(FieldNo_L);
+
+            IF NOT EVALUATE(DecTemp_L,FORMAT(FR_L.VALUE)) THEN
+              DecTemp_L := 0;
+
+            DecTemp_L := DecTemp_L - DecQty_L;
+            DecQty_L := DecTemp_L;
+          END;
+
+        ELSE BEGIN
+          EXIT;
+        END;
+      END;
+
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::"To Receive");
+      IF WhseReceiptLineMatrix_LT.FIND('-') THEN
+        REPEAT
+          // Ermittle "To Receipt" Quantities
+          RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+          FR_L := RR_L.FIELD(FieldNo_L);
+
+          IF NOT EVALUATE(DecTemp_L,FORMAT(FR_L.VALUE)) THEN
+            DecTemp_L := 0;
+
+          DecQty_L := DecQty_L - DecTemp_L;
+        UNTIL WhseReceiptLineMatrix_LT.NEXT = 0;
+
+      // Übertrage "Minus"-Restmengen in Wareneingangsmenge
+      IF DecQty_L < 0 THEN BEGIN
+
+        CASE WhseReceiptLineMatrix_PT."Line Type" OF
+
+          WhseReceiptLineMatrix_PT."Line Type"::Receipt :
+            BEGIN
+              IF NOT EVALUATE(DecTemp_L,CodeQty_L) THEN
+                DecTemp_L := 0;
+
+              DecTemp_L := DecTemp_L - DecQty_L;
+              CodeQty_L := FORMAT(DecTemp_L);
+            END;
+
+          WhseReceiptLineMatrix_PT."Line Type"::"To Receive" :
+            BEGIN
+              WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Receipt);
+              IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+                ERROR(Text013);
+
+              RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+              FR_L := RR_L.FIELD(FieldNo_L);
+
+              IF NOT EVALUATE(DecTemp_L,FORMAT(FR_L.VALUE)) THEN
+                DecTemp_L := 0;
+
+              DecTemp_L := DecTemp_L - DecQty_L;
+
+              IF DecTemp_L <> 0 THEN
+                FR_L.VALUE := FORMAT(DecTemp_L)
+              ELSE
+                FR_L.VALUE := '';
+
+              RR_L.MODIFY;
+
+              // Berechne Summe
+              WhseReceiptLineMatrix_LT.FIND('-');
+              WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
+              WhseReceiptLineMatrix_LT.MODIFY;
+            END;
+
+          ELSE BEGIN
+            EXIT;
+          END;
+        END;
+
+        DecQty_L := 0;
+      END;
+
+      // Schreibe Restmenge
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Outstanding);
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+      FR_L := RR_L.FIELD(FieldNo_L);
+
+      IF DecQty_L <> 0 THEN
+        FR_L.VALUE := FORMAT(DecQty_L)
+      ELSE
+        FR_L.VALUE := '';
+
+      RR_L.MODIFY;
+      RR_L.CLOSE;
+
+      // Berechne Summen
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Outstanding);
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
+      WhseReceiptLineMatrix_LT.MODIFY;
+    END;
+
+    PROCEDURE SetShipToZero@1117300003(WhseReceiptLineMatrix_PT@1117300007 : Record 5079280);
+    VAR
+      WhseReceiptLineMatrix_LT@1117300001 : Record 5079280;
+      WhseReceiptLineMatrix2_LT@1117300002 : Record 5079280;
+      FieldTab_R_L@1117300006 : Record 2000000041;
+      RR_L@1117300005 : RecordRef;
+      FR_L@1117300004 : FieldRef;
+      Temp_L@1117300003 : Integer;
+    BEGIN
+      // Setzt bereits verteilte Mengen zurück
+      WhseReceiptLineMatrix_LT.RESET;
+      WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::"To Receive");
+      IF WhseReceiptLineMatrix_LT.FIND('-') THEN REPEAT
+        RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+        FieldTab_R_L.RESET;
+        FieldTab_R_L.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+        FieldTab_R_L.SETFILTER(FieldName,'Field*');
+
+        IF FieldTab_R_L.FIND('-') THEN BEGIN
+          REPEAT
+            // Schleife über Größenfelder
+            FR_L := RR_L.FIELD(FieldTab_R_L."No.");
+            FR_L.VALUE := FORMAT('');
+          UNTIL FieldTab_R_L.NEXT = 0;
+        END;
+
+        FieldTab_R_L.SETFILTER(FieldName,'Total*');
+
+        IF FieldTab_R_L.FIND('-') THEN BEGIN
+          REPEAT
+            // Schleife über Summenfelder
+            FR_L := RR_L.FIELD(FieldTab_R_L."No.");
+            FR_L.VALUE := 0;
+          UNTIL FieldTab_R_L.NEXT = 0;
+        END;
+
+        RR_L.MODIFY;
+        RR_L.CLOSE;
+
+      UNTIL WhseReceiptLineMatrix_LT.NEXT =0 ;
+
+      // Reset Restmengensatz
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Receipt);
+      WhseReceiptLineMatrix_LT.FIND('-');
+
+      WhseReceiptLineMatrix2_LT.RESET;
+      WhseReceiptLineMatrix2_LT.COPYFILTERS(WhseReceiptLineMatrix_LT);
+      WhseReceiptLineMatrix2_LT.SETRANGE("Line Type",WhseReceiptLineMatrix2_LT."Line Type"::Outstanding);
+      WhseReceiptLineMatrix2_LT.FIND('-');
+
+      Temp_L := WhseReceiptLineMatrix2_LT."Line No.";
+      WhseReceiptLineMatrix2_LT := WhseReceiptLineMatrix_LT;
+      WhseReceiptLineMatrix2_LT."Line No." := Temp_L;
+      WhseReceiptLineMatrix2_LT."Line Type" := WhseReceiptLineMatrix2_LT."Line Type"::Outstanding;
+      WhseReceiptLineMatrix2_LT.MODIFY;
+    END;
+
+    PROCEDURE SetShipToFirstDate@1117300001(WhseReceiptLineMatrix_PT@1117300008 : Record 5079280);
+    VAR
+      FieldTab_R_L@1117300011 : Record 2000000041;
+      RROut_L@1117300010 : RecordRef;
+      FROut_L@1117300009 : FieldRef;
+      RROrder_L@1117300007 : RecordRef;
+      FROrder_L@1117300003 : FieldRef;
+      RRToReceive_L@1117300015 : RecordRef;
+      FRToReceive_L@1117300014 : FieldRef;
+      DecOut_L@1117300000 : Decimal;
+      DecOrder_L@1117300017 : Decimal;
+      DecToReceive_L@1117300016 : Decimal;
+      DecRest_L@1117300001 : Decimal;
+    BEGIN
+      // Übernimmt alle Liefermengen soweit möglich in die erste Order
+      WhseReceiptLineMatrix_PT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_PT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_PT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_PT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLineMatrix_PT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Outstanding);
+
+      IF NOT WhseReceiptLineMatrix_PT.FIND('-') THEN
+        EXIT;
+
+      RROut_L.GETTABLE(WhseReceiptLineMatrix_PT);
+      // Recordref Restmengen
+
+      WhseReceiptLineMatrix_PT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::"To Receive");
+
+      IF NOT WhseReceiptLineMatrix_PT.FIND('-') THEN
+        EXIT;
+
+      RRToReceive_L.GETTABLE(WhseReceiptLineMatrix_PT);
+      // Recordref "To Receive"-Mengen
+
+      WhseReceiptLineMatrix_PT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Ordered);
+
+      IF NOT WhseReceiptLineMatrix_PT.FIND('-') THEN
+        EXIT;
+
+      RROrder_L.GETTABLE(WhseReceiptLineMatrix_PT);
+      // Recordref Restbestellungsmengen
+
+      FieldTab_R_L.RESET;
+      FieldTab_R_L.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+      FieldTab_R_L.SETFILTER(FieldName,'Field*');
+
+      IF FieldTab_R_L.FIND('-') THEN BEGIN
+        REPEAT
+          // Schleife über Größen bzw. Mengenfelder
+          FROut_L := RROut_L.FIELD(FieldTab_R_L."No.");
+          FRToReceive_L := RRToReceive_L.FIELD(FieldTab_R_L."No.");
+          FROrder_L := RROrder_L.FIELD(FieldTab_R_L."No.");
+
+          IF NOT EVALUATE(DecOut_L,FORMAT(FROut_L.VALUE)) THEN
+            DecOut_L := 0;
+
+          IF NOT EVALUATE(DecToReceive_L,FORMAT(FRToReceive_L.VALUE)) THEN
+            DecToReceive_L := 0;
+
+          IF NOT EVALUATE(DecOrder_L,FORMAT(FROrder_L.VALUE)) THEN
+            DecOrder_L := 0;
+
+          // Berechnung Mengen
+          IF (DecToReceive_L <> DecOrder_L) AND (DecOut_L <> 0) THEN BEGIN
+            DecRest_L := DecOrder_L - DecToReceive_L;
+            IF DecOut_L >= DecRest_L THEN BEGIN
+              DecToReceive_L := DecToReceive_L + DecRest_L;
+              DecOut_L := DecOut_L - DecRest_L;
+            END ELSE BEGIN
+              DecToReceive_L := DecToReceive_L + DecOut_L;
+              DecOut_L := 0;
+            END;
+          END;
+
+          // Speicherung Mengen
+          IF DecOut_L <> 0 THEN
+            FROut_L.VALUE := FORMAT(DecOut_L)
+          ELSE
+            FROut_L.VALUE := '';
+
+          IF DecToReceive_L <> 0 THEN
+            FRToReceive_L.VALUE := FORMAT(DecToReceive_L)
+          ELSE
+            FRToReceive_L.VALUE := '';
+
+        UNTIL FieldTab_R_L.NEXT = 0;
+      END;
+
+      // Speicherung Records
+      RROut_L.MODIFY;
+      RRToReceive_L.MODIFY;
+
+      RROut_L.CLOSE;
+      RRToReceive_L.CLOSE;
+
+      // Neuberechnung Summen
+      WhseReceiptLineMatrix_PT.SETFILTER("Line Type",'%1|%2',
+                                         WhseReceiptLineMatrix_PT."Line Type"::"To Receive",
+                                         WhseReceiptLineMatrix_PT."Line Type"::Outstanding);
+
+      IF WhseReceiptLineMatrix_PT.FIND('-') THEN REPEAT
+        WhseReceiptLineMatrix_PT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_PT);
+        WhseReceiptLineMatrix_PT.MODIFY;
+      UNTIL WhseReceiptLineMatrix_PT.NEXT=0;
+    END;
+
+    PROCEDURE SetShipToAllQuantities@1000000002(WhseReceiptLineMatrix_PT@1000000000 : Record 5079280;LocationFilter_P@1000000016 : Text[1024];DocumentNoFilter_P@1000000015 : Text[1024];DateFilter_P@1000000014 : Text[1024]);
+    VAR
+      FieldTab_LT@1000000011 : Record 2000000041;
+      WhseReceiptLineMatrix_LT@1000000012 : Record 5079280;
+      WhseReceiptLineMatrix2_LT@1000000013 : Record 5079280;
+      RROut_L@1000000010 : RecordRef;
+      FROut_L@1000000009 : FieldRef;
+      RROrder_L@1000000008 : RecordRef;
+      FROrder_L@1000000007 : FieldRef;
+      RRToReceive_L@1000000006 : RecordRef;
+      FRToReceive_L@1000000005 : FieldRef;
+      DecOut_L@1000000004 : Decimal;
+      DecOrder_L@1000000003 : Decimal;
+      DecToReceive_L@1000000002 : Decimal;
+      DecRest_L@1000000001 : Decimal;
+    BEGIN
+      // Übernimmt alle Liefermengen soweit möglich in alle Orders
+      WhseReceiptLineMatrix_LT.RESET;
+      WhseReceiptLineMatrix_LT.COPYFILTERS(WhseReceiptLineMatrix_PT);
+      WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Outstanding);
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      // Recordref WE-Restmengen
+      RROut_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix2_LT."Line Type"::"To Receive");
+      WhseReceiptLineMatrix_LT.SETFILTER("Location Code",LocationFilter_P);
+      WhseReceiptLineMatrix_LT.SETFILTER(Date,DateFilter_P);
+      WhseReceiptLineMatrix_LT.SETFILTER("Document No.",DocumentNoFilter_P);
+
+      WhseReceiptLineMatrix2_LT.RESET;
+      WhseReceiptLineMatrix2_LT.COPYFILTERS(WhseReceiptLineMatrix_LT);
+
+      IF WhseReceiptLineMatrix_LT.FIND('-') THEN REPEAT
+        // Recordref "To Receive"-Mengen
+        RRToReceive_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+        WhseReceiptLineMatrix2_LT.SETRANGE("Document No.",WhseReceiptLineMatrix_LT."Document No.");
+        WhseReceiptLineMatrix2_LT.SETRANGE("Document Type",WhseReceiptLineMatrix_LT."Document Type");
+        WhseReceiptLineMatrix2_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Ordered);
+
+        IF WhseReceiptLineMatrix2_LT.FIND('-') THEN BEGIN
+          // Recordref Restbestellungsmengen
+          RROrder_L.GETTABLE(WhseReceiptLineMatrix2_LT);
+
+          FieldTab_LT.RESET;
+          FieldTab_LT.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+          FieldTab_LT.SETFILTER(FieldName,'Field*');
+
+          IF FieldTab_LT.FIND('-') THEN REPEAT
+            // Schleife über Größen bzw. Mengenfelder
+            FROut_L := RROut_L.FIELD(FieldTab_LT."No.");
+            FRToReceive_L := RRToReceive_L.FIELD(FieldTab_LT."No.");
+            FROrder_L := RROrder_L.FIELD(FieldTab_LT."No.");
+
+            IF NOT EVALUATE(DecOut_L,FORMAT(FROut_L.VALUE)) THEN
+              DecOut_L := 0;
+
+            IF NOT EVALUATE(DecToReceive_L,FORMAT(FRToReceive_L.VALUE)) THEN
+              DecToReceive_L := 0;
+
+            IF NOT EVALUATE(DecOrder_L,FORMAT(FROrder_L.VALUE)) THEN
+              DecOrder_L := 0;
+
+            // Berechnung Mengen
+            IF (DecToReceive_L <> DecOrder_L) AND (DecOut_L <> 0) THEN BEGIN
+              DecRest_L := DecOrder_L - DecToReceive_L;
+              IF DecOut_L >= DecRest_L THEN BEGIN
+                DecToReceive_L := DecToReceive_L + DecRest_L;
+                DecOut_L := DecOut_L - DecRest_L;
+              END ELSE BEGIN
+                DecToReceive_L := DecToReceive_L + DecOut_L;
+                DecOut_L := 0;
+              END;
+            END;
+
+            // Speicherung Mengen
+            IF DecOut_L <> 0 THEN
+              FROut_L.VALUE := FORMAT(DecOut_L)
+            ELSE
+              FROut_L.VALUE := '';
+
+            IF DecToReceive_L <> 0 THEN
+              FRToReceive_L.VALUE := FORMAT(DecToReceive_L)
+            ELSE
+              FRToReceive_L.VALUE := '';
+
+          UNTIL FieldTab_LT.NEXT = 0;
+
+          // Speicherung Records
+          RROut_L.MODIFY;
+          RRToReceive_L.MODIFY;
+          RRToReceive_L.CLOSE;
+        END;
+
+      UNTIL WhseReceiptLineMatrix_LT.NEXT = 0;
+
+      RROut_L.CLOSE;
+
+      // Neuberechnung Summen
+      WhseReceiptLineMatrix_LT.SETRANGE("Location Code");
+      WhseReceiptLineMatrix_LT.SETRANGE(Date);
+      WhseReceiptLineMatrix_LT.SETRANGE("Document No.");
+      WhseReceiptLineMatrix_LT.SETFILTER("Line Type",'%1|%2',
+                                         WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
+                                         WhseReceiptLineMatrix_LT."Line Type"::Outstanding);
+      IF WhseReceiptLineMatrix_LT.FIND('-') THEN REPEAT
+        WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
+        WhseReceiptLineMatrix_LT.MODIFY;
+      UNTIL WhseReceiptLineMatrix_LT.NEXT=0;
+    END;
+
+    PROCEDURE SetShipToOrderQuantities@1117300008(WhseReceiptLineMatrix_PT@1000000000 : Record 5079280;LocationFilter_P@1000000016 : Text[1024];DocumentNoFilter_P@1000000015 : Text[1024];DateFilter_P@1000000014 : Text[1024]);
+    VAR
+      FieldTab_LT@1000000011 : Record 2000000041;
+      WhseReceiptLineMatrix_LT@1000000012 : Record 5079280;
+      WhseReceiptLineMatrix2_LT@1000000013 : Record 5079280;
+      RROut_L@1000000010 : RecordRef;
+      FROut_L@1000000009 : FieldRef;
+      RROrder_L@1000000008 : RecordRef;
+      FROrder_L@1000000007 : FieldRef;
+      RRToReceive_L@1000000006 : RecordRef;
+      FRToReceive_L@1000000005 : FieldRef;
+      DecOut_L@1117300000 : Decimal;
+      DecOrder_L@1000000003 : Decimal;
+    BEGIN
+      // Übernimmt Bestellmengen in Wareneingangsmenge
+      WhseReceiptLineMatrix_LT.RESET;
+      WhseReceiptLineMatrix_LT.COPYFILTERS(WhseReceiptLineMatrix_PT);
+      WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Outstanding);
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      // Recordref WE-Restmengen
+      RROut_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+      // Setze WE-Mengen auf 0
+      FieldTab_LT.RESET;
+      FieldTab_LT.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+      FieldTab_LT.SETFILTER(FieldName,'Field*');
+
+      IF FieldTab_LT.FIND('-') THEN BEGIN
+        REPEAT
+          FROut_L := RROut_L.FIELD(FieldTab_LT."No.");
+          FROut_L.VALUE := FORMAT('');
+          RROut_L.MODIFY;
+        UNTIL FieldTab_LT.NEXT = 0;
+      END;
+
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_LT."Line Type"::Receipt);
+
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      // Recordref WE-Menge
+      RROut_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix2_LT."Line Type"::"To Receive");
+      WhseReceiptLineMatrix_LT.SETFILTER("Location Code",LocationFilter_P);
+      WhseReceiptLineMatrix_LT.SETFILTER(Date,DateFilter_P);
+      WhseReceiptLineMatrix_LT.SETFILTER("Document No.",DocumentNoFilter_P);
+
+      WhseReceiptLineMatrix2_LT.RESET;
+      WhseReceiptLineMatrix2_LT.COPYFILTERS(WhseReceiptLineMatrix_LT);
+
+      IF WhseReceiptLineMatrix_LT.FIND('-') THEN BEGIN
+        REPEAT
+        // Recordref "To Receive"-Mengen
+          RRToReceive_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+          WhseReceiptLineMatrix2_LT.SETRANGE("Document No.",WhseReceiptLineMatrix_LT."Document No.");
+          WhseReceiptLineMatrix2_LT.SETRANGE("Document Type",WhseReceiptLineMatrix_LT."Document Type");
+          WhseReceiptLineMatrix2_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Ordered);
+
+          IF WhseReceiptLineMatrix2_LT.FIND('-') THEN BEGIN
+            // Recordref Restbestellungsmengen
+            RROrder_L.GETTABLE(WhseReceiptLineMatrix2_LT);
+
+            FieldTab_LT.RESET;
+            FieldTab_LT.SETRANGE(TableNo,DATABASE::"Warehouse Receipt Line Matrix");
+            FieldTab_LT.SETFILTER(FieldName,'Field*');
+
+            IF FieldTab_LT.FIND('-') THEN BEGIN
+              REPEAT
+                // Schleife über Größen bzw. Mengenfelder
+                FROut_L := RROut_L.FIELD(FieldTab_LT."No.");
+                FRToReceive_L := RRToReceive_L.FIELD(FieldTab_LT."No.");
+                FROrder_L := RROrder_L.FIELD(FieldTab_LT."No.");
+                IF NOT EVALUATE(DecOut_L,FORMAT(FROut_L.VALUE)) THEN
+                  DecOut_L := 0;
+                IF NOT EVALUATE(DecOrder_L,FORMAT(FROrder_L.VALUE)) THEN
+                  DecOrder_L := 0;
+                // Speicherung Mengen
+                DecOut_L := DecOut_L + DecOrder_L;
+                IF DecOut_L <> 0 THEN
+                  FROut_L.VALUE := FORMAT(DecOut_L)
+                ELSE
+                  FROut_L.VALUE := '';
+                IF DecOrder_L <> 0 THEN
+                  FRToReceive_L.VALUE := FORMAT(DecOrder_L)
+                ELSE
+                  FRToReceive_L.VALUE := '';
+              UNTIL FieldTab_LT.NEXT = 0;
+            END;
+
+            // Speicherung Records
+            RROut_L.MODIFY;
+            RRToReceive_L.MODIFY;
+            RRToReceive_L.CLOSE;
+          END;
+
+        UNTIL WhseReceiptLineMatrix_LT.NEXT = 0;
+      END;
+
+      RROut_L.CLOSE;
+
+      // Neuberechnung Summen
+      WhseReceiptLineMatrix_LT.SETRANGE("Location Code");
+      WhseReceiptLineMatrix_LT.SETRANGE(Date);
+      WhseReceiptLineMatrix_LT.SETRANGE("Document No.");
+      WhseReceiptLineMatrix_LT.SETFILTER("Line Type",'%1|%2',
+                                         WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
+                                         WhseReceiptLineMatrix_LT."Line Type"::Outstanding);
+
+      IF WhseReceiptLineMatrix_LT.FIND('-') THEN REPEAT
+        WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
+        WhseReceiptLineMatrix_LT.MODIFY;
+      UNTIL WhseReceiptLineMatrix_LT.NEXT=0;
+    END;
+
+    PROCEDURE CheckSurplus@1117300007(WhseReceiptLineMatrix_PT@1117300000 : Record 5079280;FieldNo_LT@1117300001 : Integer;TempText_L@1117300007 : Text[30]) : Boolean;
+    VAR
+      WhseReceiptLineMatrix_LT@1117300004 : Record 5079280;
+      RR_L@1117300002 : RecordRef;
+      FR_L@1117300003 : FieldRef;
+      QtyOrder_L@1117300006 : Decimal;
+      QtyReceive_L@1117300005 : Decimal;
+    BEGIN
+      // Ermittle Überlieferung
+      IF WhseReceiptLineMatrix_PT."Line Type" <> WhseReceiptLineMatrix_PT."Line Type"::"To Receive" THEN
+        EXIT(FALSE);
+      IF FieldNo_LT = 0 THEN
+        EXIT(FALSE);
+
+      WhseReceiptLineMatrix_LT.RESET;
+      WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Ordered);
+      WhseReceiptLineMatrix_LT.SETRANGE("Document Type",WhseReceiptLineMatrix_PT."Document Type");
+      WhseReceiptLineMatrix_LT.SETRANGE("Document No.",WhseReceiptLineMatrix_PT."Document No.");
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT(FALSE);
+
+      RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+      FR_L := RR_L.FIELD(FieldNo_LT);
+
+      IF NOT EVALUATE(QtyOrder_L,FORMAT(FR_L.VALUE)) THEN
+        QtyOrder_L := 0;
+
+      IF NOT EVALUATE(QtyReceive_L,TempText_L) THEN
+        EXIT(FALSE);
+
+      EXIT(QtyReceive_L > QtyOrder_L);
+    END;
+
+    PROCEDURE "-----Disband Matrix-----"@1117300006();
+    BEGIN
+    END;
+
+    PROCEDURE DisbandReceiptLineMatrix@5079204(WhseReceiptLineMatrix_PT@1011 : Record 5079280;WhseReceiptLine_PT@1117300010 : Record 7317);
+    VAR
+      WhseReceiptLineMatrix_LT@1010 : Record 5079280;
+      WhseReceiptLine_LT@1117300000 : Record 7317;
+      WhseReceiptLine2_LT@1117300003 : Record 7317;
+      PurchaseLine_LT@1117300001 : Record 39;
+      PurchaseHeader_LT@1117300004 : Record 38;
+      WarehouseReceiptHeader_LT@5079200 : Record 7316;
+      ReleasePurchaseDoc_LC@1117300013 : Codeunit 415;
+      RRSize_L@1117300005 : RecordRef;
+      FRSize_L@1117300006 : FieldRef;
+      RR_L@1117300008 : RecordRef;
+      FR_L@1117300007 : FieldRef;
+      DecQty_L@1006 : Decimal;
+      Text69000@1117300002 : TextConst 'DEU=Restmenge muss 0 sein.;ENU=Remaining quantity must be 0.';
+      DecTemp_L@1117300011 : Decimal;
+      LineNo_L@1117300012 : Integer;
+      AcceptSurplus_L@1117300014 : Boolean;
+      i@1119402000 : Integer;
+      CreateOrderLine_L@1119402001 : Boolean;
+      Text001_L@1119402002 : TextConst 'DEU=Die Mengen konnten nicht korrekt verteilt werden.;ENU=Quantities could not be splitted correctly.';
+    BEGIN
+      // Löst Matrix auf - Übertragung der Mengen in Wareneingang
+      AcceptSurplus_L := FALSE;
+
+      WhseReceiptLineMatrix_LT.RESET;
+      WhseReceiptLineMatrix_LT.SETRANGE("Warehouse Receipt No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLineMatrix_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLineMatrix_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+
+      // Error, wenn Restmengen übrig
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Outstanding);
+      IF (WhseReceiptLineMatrix_LT.FIND('-')) AND (WhseReceiptLineMatrix_LT."Total Quantity" <> 0) THEN
+        ERROR(Text69000);
+
+      // Initialisiere Size-RecRef, wenn keine Sizeline gefunden, dann Exit
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::Size);
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      RRSize_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+      // Exit wenn keine "To Receive" Zeile gefunden
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type",WhseReceiptLineMatrix_PT."Line Type"::"To Receive");
+      IF NOT WhseReceiptLineMatrix_LT.FIND('-') THEN
+        EXIT;
+
+      //BEDAV DAN 22.11.16 Source Type auf Kopf prüfen
+      WarehouseReceiptHeader_LT.GET(WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      IF WarehouseReceiptHeader_LT."Source Type" = 0 THEN BEGIN
+        WarehouseReceiptHeader_LT."Source Type" := DATABASE::"Purchase Line";
+        WarehouseReceiptHeader_LT.MODIFY;
+      END ELSE
+        WarehouseReceiptHeader_LT.TESTFIELD("Source Type",DATABASE::"Purchase Line");
+      //..BEDAV DAN 22.11.16
+
+      // Wareneingangsmenge auf 0 setzen in Receiptlines die bereits für diese Artikelvariante angelegt wurden
+      WhseReceiptLine_LT.RESET;
+      WhseReceiptLine_LT.SETRANGE("No.",WhseReceiptLineMatrix_PT."Warehouse Receipt No.");
+      WhseReceiptLine_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLine_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLine_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLine_LT.MODIFYALL("Qty. to Receive",0,TRUE);
+
+      // Orderzeile(n) holen
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.",Status,"Document Type",Type,"No.",Colour,"Size Run",Size,"Outstanding Quantity");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type"::Order);
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETRANGE("No.",WhseReceiptLineMatrix_PT."Item No.");
+      PurchaseLine_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      PurchaseLine_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      PurchaseLine_LT.SETRANGE(Status,PurchaseLine_LT.Status::Released);
+      PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+      PurchaseLine_LT.ASCENDING(FALSE);
+
+      // letzte Receiptline LineNo holen
+      WhseReceiptLine_LT.RESET;
+      WhseReceiptLine_LT.SETRANGE("No.",WhseReceiptLine_PT."No.");
+      WhseReceiptLine_LT.LOCKTABLE;
+      IF WhseReceiptLine_LT.FIND('+') THEN
+        LineNo_L := WhseReceiptLine_LT."Line No."
+      ELSE
+        LineNo_L := 0;
+
+      REPEAT
+        PurchaseLine_LT.SETRANGE("Document No.",WhseReceiptLineMatrix_LT."Document No.");
+        RR_L.GETTABLE(WhseReceiptLineMatrix_LT);
+
+        //FN ROP 12.06.18...
+        FOR i := WhseReceiptLineMatrix_LT.FIELDNO("Field 1") TO WhseReceiptLineMatrix_LT.FIELDNO("Field 40") DO BEGIN
+        //FOR i := WhseReceiptLineMatrix_LT.FIELDNO("Field 1") TO WhseReceiptLineMatrix_LT.FIELDNO("Field 20") DO BEGIN
+        // ...FN ROP 12.06.18
+          FRSize_L := RRSize_L.FIELD(i);
+          FR_L := RR_L.FIELD(i);
+
+          IF (EVALUATE(DecQty_L,FORMAT(FR_L.VALUE))) AND (DecQty_L > 0) THEN BEGIN
+            // Orderzeile(n) holen
+            CreateOrderLine_L := FALSE;
+
+            PurchaseLine_LT.SETRANGE(Size,FORMAT(FRSize_L.VALUE));
+            IF PurchaseLine_LT.FIND('-') THEN BEGIN
+              REPEAT
+                // Create Receipt Lines
+                IF DecQty_L > PurchaseLine_LT."Outstanding Quantity" THEN
+                  DecTemp_L := PurchaseLine_LT."Outstanding Quantity"
+                ELSE
+                  DecTemp_L := DecQty_L;
+                CreateReceiptLine(WhseReceiptLineMatrix_PT,PurchaseLine_LT,DecTemp_L,LineNo_L,FALSE);
+                DecQty_L := DecQty_L - DecTemp_L;
+              UNTIL (PurchaseLine_LT.NEXT = 0) OR (DecQty_L = 0);
+            END ELSE BEGIN
+              CreateOrderLine_L := TRUE;
+            END;
+
+            IF DecQty_L > 0 THEN BEGIN
+              IF NOT AcceptSurplus_L THEN BEGIN
+                IF NOT CONFIRM(Text014,FALSE) THEN
+                  ERROR(Text015)
+                ELSE
+                  AcceptSurplus_L := TRUE;
+              END;
+
+              IF NOT CreateOrderLine_L THEN BEGIN
+                // Überlieferung auf letzte Zeile übertragen
+                CreateReceiptLine(WhseReceiptLineMatrix_PT,PurchaseLine_LT,DecQty_L,LineNo_L,TRUE)
+              END ELSE BEGIN
+                // Komplettüberlieferung auf neue EK-Zeile
+                // Reopen Purchase Header
+                PurchaseHeader_LT.GET(WhseReceiptLineMatrix_LT."Document Type",WhseReceiptLineMatrix_LT."Document No.");
+                ReleasePurchaseDoc_LC.Reopen(PurchaseHeader_LT);
+                IF NOT CreateOrderLine(PurchaseHeader_LT,WhseReceiptLineMatrix_PT,FORMAT(FRSize_L.VALUE),DecQty_L,PurchaseLine_LT) THEN
+                  ERROR(Text001_L);
+
+                // Release Purchase Header
+                ReleasePurchaseDoc_LC.RUN(PurchaseHeader_LT);
+                // Überlieferung in WE übernehmen
+                CreateReceiptLine(WhseReceiptLineMatrix_PT,PurchaseLine_LT,DecQty_L,LineNo_L,TRUE);
+                DecQty_L := 0;
+              END;
+            END;
+          END;
+        END;
+
+      UNTIL WhseReceiptLineMatrix_LT.NEXT = 0;
+
+      // Lösche Receiptlines mit leerer Wareneingangsmenge
+      WhseReceiptLine2_LT.RESET;
+      WhseReceiptLine2_LT.SETRANGE("No.",WhseReceiptLine_PT."No.");
+      WhseReceiptLine2_LT.SETRANGE("Item No.",WhseReceiptLineMatrix_PT."Item No.");
+      WhseReceiptLine2_LT.SETRANGE("Size Run",WhseReceiptLineMatrix_PT."Size Run");
+      WhseReceiptLine2_LT.SETRANGE(Colour,WhseReceiptLineMatrix_PT.Colour);
+      WhseReceiptLine2_LT.SETRANGE("Qty. to Receive",0);
+      WhseReceiptLine2_LT.DELETEALL(TRUE);
+
+      // Lösche Matrixzeilen
+      WhseReceiptLineMatrix_LT.SETRANGE("Line Type");
+      WhseReceiptLineMatrix_LT.DELETEALL;
+    END;
+
+    PROCEDURE CreateReceiptLine@5079205(WhseRecieptLineMatrix_PT@1000 : Record 5079280;PurchaseLine_PT@1001 : Record 39;DecQty_L@1006 : Decimal;VAR LineNo_L@1117300000 : Integer;Surplus_L@1117300002 : Boolean);
+    VAR
+      WhseReceiptLine_LT@1117300001 : Record 7317;
+      WhseReceiptHeader_LT@1140000 : Record 7316;
+      OldQtyDec_L@1117300004 : Decimal;
+    BEGIN
+      WITH WhseReceiptLine_LT DO BEGIN
+        // Prüfe, ob Receiptline bereits existiert
+        RESET;
+        SETRANGE("No.",WhseRecieptLineMatrix_PT."Warehouse Receipt No.");
+        SETRANGE("Item No.",PurchaseLine_PT."No.");
+        SETRANGE("Variant Code",PurchaseLine_PT."Variant Code");
+        SETRANGE("Source No.",PurchaseLine_PT."Document No.");
+        SETRANGE("Source Line No.",PurchaseLine_PT."Line No.");
+        IF FIND('-') THEN BEGIN
+          // Trage Wareneingangsmenge neu ein
+          OldQtyDec_L := "Qty. to Receive";
+          VALIDATE(Quantity,PurchaseLine_PT."Outstanding Quantity");
+          IF Surplus_L THEN BEGIN
+            WhseReceiptLine_LT.AllowingOverShip_FN(TRUE);
+            VALIDATE("Qty. to Receive",OldQtyDec_L + DecQty_L);
+          END ELSE BEGIN
+            VALIDATE("Qty. to Receive",DecQty_L);
+          END;
+
+          "Starting Date" := WORKDATE;
+          Status := GetLineStatus;
+          FillWhseRcptLineFields_FN(WhseReceiptLine_LT,PurchaseLine_PT);
+          MODIFY;
+        END ELSE BEGIN
+          // Füge neue Receiptline ein
+          LineNo_L := LineNo_L + 10000;
+          INIT;
+          "No." := WhseRecieptLineMatrix_PT."Warehouse Receipt No.";
+          "Line No." := LineNo_L;
+          "Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
+          VALIDATE("Item No.",PurchaseLine_PT."No.");
+          VALIDATE("Variant Code",PurchaseLine_PT."Variant Code");
+          "Source Document" := "Source Document"::"Purchase Order";
+          "Source Type" := DATABASE::"Purchase Line";
+          "Source No." := PurchaseLine_PT."Document No.";
+          "Source Line No." := PurchaseLine_PT."Line No.";
+          "Source Subtype" := 1;
+          "Unit of Measure Code" := PurchaseLine_PT."Unit of Measure Code";
+          "Qty. per Unit of Measure" := PurchaseLine_PT."Qty. per Unit of Measure";
+          Description := PurchaseLine_PT.Description;
+          "Description 2" := PurchaseLine_PT."Description 2";
+          "Location Code" := PurchaseLine_PT."Location Code";
+          VALIDATE(Quantity,PurchaseLine_PT."Outstanding Quantity");
+          VALIDATE("Qty. to Receive",DecQty_L);
+          "Starting Date" := WORKDATE;
+          Status := GetLineStatus;
+
+          WhseReceiptHeader_LT.RESET;
+          IF WhseReceiptHeader_LT.GET(WhseReceiptLine_LT."No.") THEN BEGIN
+            UpdateReceiptLine(WhseReceiptLine_LT,WhseReceiptHeader_LT);
+          END;
+
+          FillWhseRcptLineFields_FN(WhseReceiptLine_LT,PurchaseLine_PT);
+          INSERT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateOrderLine@1000000001(PurchaseHeader_PT@1000000000 : Record 38;WarehouseReceiptLineMatrix_PT@1000 : Record 5079280;Size_P@1000000002 : Code[10];DecQty_P@1006 : Decimal;VAR PurchaseLine_PT@1117300001 : Record 39) : Boolean;
+    VAR
+      ItemVariant_LT@1000000003 : Record 5401;
+      LastNo_L@1000000004 : Integer;
+      PurchaseLine_LT@1117300000 : Record 39;
+    BEGIN
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",WarehouseReceiptLineMatrix_PT."Item No.");
+      ItemVariant_LT.SETRANGE("Size Run",WarehouseReceiptLineMatrix_PT."Size Run");
+      ItemVariant_LT.SETRANGE(Size,Size_P);
+      ItemVariant_LT.SETRANGE(Colour,WarehouseReceiptLineMatrix_PT.Colour);
+      IF (NOT ItemVariant_LT.FINDFIRST) OR
+         (ItemVariant_LT.NEXT <> 0)
+      THEN
+        ERROR(Text016,WarehouseReceiptLineMatrix_PT."Item No.",WarehouseReceiptLineMatrix_PT."Size Run",Size_P,
+               WarehouseReceiptLineMatrix_PT.Colour);
+
+      WITH PurchaseLine_LT DO BEGIN
+        // Prüfe, ob Purchase Line bereits existiert
+        RESET;
+        SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+        SETRANGE("Document No.",PurchaseHeader_PT."No.");
+        LOCKTABLE;
+        IF FIND ('+') THEN
+          LastNo_L := "Line No."
+        ELSE
+          LastNo_L := 0;
+
+        SETCURRENTKEY(Type,"No.","Variant Code");
+        SETRANGE(Type,Type::Item);
+        SETRANGE("No.",ItemVariant_LT."Item No.");
+        SETRANGE("Variant Code",ItemVariant_LT.Code);
+        IF NOT FINDFIRST THEN BEGIN
+          WareHouseAllowOvership_FN(TRUE);
+          LastNo_L := LastNo_L + 10000;
+          INIT;
+          "Document Type" := PurchaseHeader_PT."Document Type";
+          "Document No." := PurchaseHeader_PT."No.";
+          "Line No." := LastNo_L;
+          VALIDATE("Buy-from Vendor No.",PurchaseHeader_PT."Buy-from Vendor No.");
+          VALIDATE(Type,Type::Item);
+          VALIDATE("Location Code",PurchaseHeader_PT."Location Code");
+          VALIDATE("No.",WarehouseReceiptLineMatrix_PT."Item No.");
+          VALIDATE("Variant Code",ItemVariant_LT.Code);
+          VALIDATE(Quantity,0);
+          VALIDATE("Qty. to Receive",DecQty_P);
+          INSERT(TRUE);
+
+          PurchaseLine_PT.GET("Document Type","Document No.","Line No.");
+          EXIT(TRUE);
+        END ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateReceiptLine@8(VAR WhseReceiptLine@1001 : Record 7317;WhseReceiptHeader@1000 : Record 7316);
+    BEGIN
+      WITH WhseReceiptLine DO BEGIN
+        IF WhseReceiptHeader."Zone Code" <> '' THEN
+          VALIDATE("Zone Code",WhseReceiptHeader."Zone Code");
+        IF WhseReceiptHeader."Bin Code" <> '' THEN
+          VALIDATE("Bin Code",WhseReceiptHeader."Bin Code");
+        IF WhseReceiptHeader."Cross-Dock Zone Code" <> '' THEN
+          VALIDATE("Cross-Dock Zone Code",WhseReceiptHeader."Cross-Dock Zone Code");
+        IF WhseReceiptHeader."Cross-Dock Bin Code" <> '' THEN
+          VALIDATE("Cross-Dock Bin Code",WhseReceiptHeader."Cross-Dock Bin Code");
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV   CLI 27.01.16 Fkt. GetSizesAndOrders erweitert
+      BEDAV   CLI 28.01.16 Fkt. CreateMatrixLine erweitert
+      BEDAV   CLI 05.08.16 Fkt. GetSizesAndOrders erweitert -> Filtern der EK-Zeile auf Farbe
+      BEDAV   DAN 22.11.16 Source Type auf WE-Kopf setzen für Buchung Avis
+      BEDAV   TK  01.08.17 Ticket 980 WE Matrix filtert nicht auf Lieferant
+      beterna ROP 12.06.18 - #1141 Anp. Fkt. DisbandReceiptLineMatrix
+    }
+    END.
+  }
+}
+

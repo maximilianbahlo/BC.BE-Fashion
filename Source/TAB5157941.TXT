@@ -1,0 +1,63 @@
+﻿OBJECT Table 5157941 CH Payment Supp. Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.10.15;
+    Time=12:00:00;
+    Version List=OPP9.00,CH;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CH Weisungsschlüssel;
+               ENU=CH Payment Supp. Code;
+               DES=CH Weisungsschlüssel];
+    LookupPageID=Page5157942;
+    DrillDownPageID=Page5157942;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type;
+                                                              DES=Typ];
+                                                   OptionCaptionML=[DEU=Bundesland,Weisungsschlüssel;
+                                                                    ENU=Federal State,Pmt. Instruction;
+                                                                    DES=Bundesland,Weisungsschlüssel];
+                                                   OptionString=Bundesland,Instruction }
+    { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code;
+                                                              DES=Code] }
+    { 3   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              DES=Beschreibung] }
+    { 4   ;   ;Code 2              ;Code20        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Code 2;
+                                                              ENU=Code 2;
+                                                              DES=Code 2] }
+    { 5   ;   ;Marked              ;Boolean       ;CaptionML=[DEU=Markiert;
+                                                              ENU=Marked;
+                                                              DES=Markiert] }
+  }
+  KEYS
+  {
+    {    ;Type,Code                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      CH   20.05.10   OPplus Payment CH
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

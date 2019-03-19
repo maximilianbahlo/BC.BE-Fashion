@@ -1,0 +1,163 @@
+﻿OBJECT Page 5079359 Stocktaking Depreciation Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inv.-Abschreibung Karte;
+               ENU=Stocktaking  Depreciation Card];
+    SourceTable=Table5079350;
+    PageType=Card;
+    OnInit=BEGIN
+             "Calculation BaseEditable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       IF Status = Status::Open THEN
+                         "Calculation BaseEditable" := TRUE
+                       ELSE
+                         "Calculation BaseEditable" := FALSE;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300025;1 ;ActionGroup;
+                      CaptionML=[DEU=&Inv.-Abschreibung;
+                                 ENU=&Stockt. Depreciation] }
+      { 1117300029;2 ;Action    ;
+                      CaptionML=[DEU=&Abteilung;
+                                 ENU=&Division];
+                      RunObject=Page 5079356;
+                      RunPageLink=No.=FIELD(No.) }
+      { 1117300030;2 ;Action    ;
+                      CaptionML=[DEU=&Artikelkategorie;
+                                 ENU=Item &Category];
+                      RunObject=Page 5079357;
+                      RunPageLink=No.=FIELD(No.),
+                                  Stocktaking Date=FIELD(Stocktaking Date) }
+      { 1117300031;2 ;Action    ;
+                      CaptionML=[DEU=&Artikel;
+                                 ENU=&Items];
+                      RunObject=Page 5079353;
+                      RunPageLink=No.=FIELD(No.) }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300026;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300032;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bewertung vorbereiten;
+                                 ENU=Prepare Evaluation];
+                      OnAction=BEGIN
+                                 TESTFIELD("Stocktaking Date");
+                                 TESTFIELD(Status,Status::Open);
+
+                                 StocktakingAmortise_GT.SETRANGE("No.","No.");
+                                 StocktakingAmortise_GT.SETRANGE("Stocktaking Date","Stocktaking Date");
+                                 REPORT.RUNMODAL(REPORT::"Prepare Stockt. Depreciation",TRUE,FALSE,StocktakingAmortise_GT);
+                               END;
+                                }
+      { 1117300033;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Werte berechnen;
+                                 ENU=&Calculate Values];
+                      OnAction=BEGIN
+                                 StocktakingAmortise_GT.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Calculate Stockt. Depreciation",TRUE,FALSE,StocktakingAmortise_GT);
+                               END;
+                                }
+      { 1117300024;1 ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 1117300027;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Abschrift drucken;
+                                 ENU=&Print Stocktaking];
+                      OnAction=BEGIN
+                                 StocktakingAmortise_GT.SETRANGE("No.","No.");
+                                 IF StocktakingAmortise_GT.FIND('-') THEN
+                                   REPORT.RUN(REPORT::"Stocktaking by Valuation",TRUE,FALSE,StocktakingAmortise_GT);
+                               END;
+                                }
+      { 1117300028;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Abschrift nach Artikel&kategorie/Saison drucken;
+                                 ENU=Print &Stocktaking Item Category/Season];
+                      OnAction=BEGIN
+                                 StocktakingAmortise_GT.SETRANGE("No.","No.");
+                                 IF StocktakingAmortise_GT.FIND('-') THEN
+                                   REPORT.RUN(REPORT::"Stocktaking Item Cat/Season",TRUE,FALSE,StocktakingAmortise_GT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Stocktaking Date" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Calculation Base";
+                Editable="Calculation BaseEditable" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Depreciation Type" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Number of Item Categories" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="No. of Divisions" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Quantity }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Value before Depreciation" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Value after Depreciation" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Depreciation Amount" }
+
+  }
+  CODE
+  {
+    VAR
+      StocktakingAmortise_GT@1117300000 : Record 5079350;
+      "Calculation BaseEditable"@19040049 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+
