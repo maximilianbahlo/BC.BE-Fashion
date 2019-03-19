@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.04;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -291,42 +291,6 @@
                       PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CancelBackgroundPosting;
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Markierte Rechnungen buchen;
-                                 ENU=Post and print marked Invoices];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=PostOrder;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalesHeader_LT@62301 : Record 36;
-                               BEGIN
-                                 //BEDAV SF 17.04.15...
-                                 CLEAR(SalesHeader_LT);
-                                 CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
-
-                                 PostMarkedDocuments_FN(SalesHeader_LT,FALSE,TRUE);
-                                 //...BEDAV SF 17.04.15
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      CaptionML=[DEU=Markierte Rechnungen buchen und drucken;
-                                 ENU=Post and print marked Invoices];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=PostPrint;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalesHeader_LT@62301 : Record 36;
-                               BEGIN
-                                 //BEDAV SF 17.04.15...
-                                 CLEAR(SalesHeader_LT);
-                                 CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
-
-                                 PostMarkedDocuments_FN(SalesHeader_LT,TRUE,TRUE);
-                                 //...BEDAV SF 17.04.15
                                END;
                                 }
       { 10      ;2   ;Action    ;
@@ -644,6 +608,13 @@
                 SourceExpr=Status;
                 Visible=FALSE }
 
+    { 1102601007;2;Field  ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
     { 1102601009;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Verkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the sales invoice must be paid.];
@@ -655,6 +626,27 @@
                            ENU=Specifies the payment discount percentage granted if the customer pays on or before the date entered in the Pmt. Discount Date field.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Payment Discount %";
+                Visible=FALSE }
+
+    { 1102601022;2;Field  ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Advanced;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
+                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Service Code";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
@@ -678,66 +670,11 @@
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
 
-    { 5079213;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Order Quantity" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
                            ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
                 ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
                 SourceExpr=Amount }
-
-    { 5079209;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079207;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
-    { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
-                           ENU=Specifies the code for the shipping agent who is transporting the items.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Code" }
-
-    { 1102601022;2;Field  ;
-                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
-                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
-                ApplicationArea=#Advanced;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Service an, wie etwa 24 St.-Lieferung, den der Zusteller anbietet.;
-                           ENU=Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Service Code";
-                Visible=FALSE }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 1102601007;2;Field  ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Description" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -784,7 +721,6 @@
       OpenApprovalEntriesExist@1004 : Boolean;
       OpenPostedSalesInvQst@1006 : TextConst 'DEU=Die Rechnung wurde gebucht und in die Liste "Geb. Verkaufsrechnung" verschoben.\\Möchten Sie die gebuchte Rechnung öffnen?;ENU=The invoice has been posted and moved to the Posted Sales Invoice list.\\Do you want to open the posted invoice?';
       CanCancelApprovalForRecord@1002 : Boolean;
-      SalesHeaderExtended_GT@5079200 : Record 5232540;
       ReadyToPostQst@1005 : TextConst '@@@=%1 - selected count, %2 - total count;DEU=%1 von %2 ausgewählten Rechnungen sind für die Buchung bereit. \Möchten Sie fortfahren und diese buchen?;ENU=%1 out of %2 selected invoices are ready for post. \Do you want to continue and post them?';
       CanRequestApprovalForFlow@1007 : Boolean;
       CanCancelApprovalForFlow@1008 : Boolean;
@@ -835,11 +771,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV SF 17.04.15 im Stapel buchen / oder buchen und drucken
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

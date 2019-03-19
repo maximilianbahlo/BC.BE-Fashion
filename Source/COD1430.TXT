@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -313,6 +313,7 @@
     PROCEDURE ShowNotifications@34() : Boolean;
     VAR
       DataMigrationMgt@1006 : Codeunit 1798;
+      DataClassificationMgt@1007 : Codeunit 1750;
       ResultEvaluation@1001 : Boolean;
       ResultTrial@1000 : Boolean;
       ResultTrialSuspended@1003 : Boolean;
@@ -328,6 +329,7 @@
       ResultSandbox := ShowSandboxNotification;
 
       DataMigrationMgt.ShowDataMigrationRelatedGlobalNotifications;
+      DataClassificationMgt.ShowNotifications;
 
       COMMIT;
       EXIT(

@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN9.03,QS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -82,69 +82,6 @@
                                                                                         Percent Complete=FILTER(<>100)));
                                                    CaptionML=[DEU=Ausstehende Aufgaben;
                                                               ENU=Pending Tasks] }
-    { 5079200;;Overdue Date Filter ;Date          ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Überfalligkeitsdatumsfilter;
-                                                              ENU=Overdue Date Filter];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Purchase Invoices - All;Integer    ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Invoice)));
-                                                   CaptionML=[DEU=Rechnungen - Alle;
-                                                              ENU=Purchase Invoices - All];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079210;;Purchase Orders - All;Integer      ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Order)));
-                                                   CaptionML=[DEU=Bestellungen - Alle;
-                                                              ENU=Purchase Orders - All];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079211;;Purchase Orders - Overdue;Integer  ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Order),
-                                                                                              Expected Receipt Date=FIELD(Overdue Date Filter),
-                                                                                              Total Outst. Quantity Items=FILTER(>0)));
-                                                   CaptionML=[DEU=Bestellungen - Überfällig;
-                                                              ENU=Purchase Orders - All];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079215;;Purchase Credit Memos - All;Integer;FieldClass=FlowField;
-                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Credit Memo)));
-                                                   CaptionML=[DEU=Gutschriften - Alle;
-                                                              ENU=Purchase Credit Memos - All];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079220;;Advices - All       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Advice Header");
-                                                   CaptionML=[DEU=Avise - Alle;
-                                                              ENU=Advices - All];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079221;;Advices - Overdue   ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Advice Header" WHERE (Expected Receipt Date=FIELD(Overdue Date Filter)));
-                                                   CaptionML=[DEU=Avise - Überfällig;
-                                                              ENU=Advices - Overdue];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079222;;Received Not Invoiced;Integer      ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Purch. Rcpt. Header" WHERE (Received Not Invoiced=FILTER(Yes)));
-                                                   CaptionML=[DEU=Geliefert nicht fakturiert;
-                                                              ENU=Received Not Invoiced];
-                                                   Description=FN BEDAV LT 20.04.15;
-                                                   Editable=No }
-    { 5079262;;Not Relased QC Documents;Integer   ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Quality Check Header" WHERE (QM Released (Yes/No)=CONST(No),
-                                                                                                   Finished=CONST(No)));
-                                                   CaptionML=[DEU=Nicht freigegebene QS Belege;
-                                                              ENU=Not Relased QC Documents];
-                                                   Description=FN BEDAV SF 30.05.16;
-                                                   Editable=No }
-    { 5079263;;Not Finished QC Documents;Integer  ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Quality Check Header" WHERE (QM Released (Yes/No)=CONST(Yes),
-                                                                                                   Finished=CONST(No)));
-                                                   CaptionML=[DEU=Nicht abgeschlossene QS Belege;
-                                                              ENU=Not Finished QC Documents];
-                                                   Description=FN BEDAV SF 30.05.16;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -236,10 +173,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV LT 20.04.15 Field 5079222
-      BEDAV SF 30.05.16 new fields 5079262..5079263
-    }
     END.
   }
 }

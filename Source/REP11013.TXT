@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN7.05;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -82,10 +82,9 @@
                                     TESTFIELD("Transaction Specification");
                                   IF Type = Type::Receipt THEN BEGIN
                                     TESTFIELD("Country/Region of Origin Code");
-                                    OriginCountry.GET("Country/Region of Origin Code");
-                                    OriginCountry.TESTFIELD("Intrastat Code");
+                                    OriginCountryIntrastatCode := IntrastatExportMgtDACH.GetOriginCountryCode("Country/Region of Origin Code");
                                   END ELSE
-                                    CLEAR(OriginCountry);
+                                    OriginCountryIntrastatCode := '';
                                   IF "Supplementary Units" THEN
                                     TESTFIELD(Quantity);
 
@@ -182,7 +181,7 @@
                SourceExpr=Area }
 
     { 1140042;2;Column  ;OriginCountry__Intrastat_Code_;
-               SourceExpr=OriginCountry."Intrastat Code" }
+               SourceExpr=OriginCountryIntrastatCode }
 
     { 1140044;2;Column  ;Intrastat_Jnl__Line__Item_Description_;
                SourceExpr="Item Description" }
@@ -223,7 +222,7 @@
                SourceExpr="Statistical Value" }
 
     { 1140056;2;Column  ;OriginCountry__Intrastat_Code__Control1140056;
-               SourceExpr=OriginCountry."Intrastat Code" }
+               SourceExpr=OriginCountryIntrastatCode }
 
     { 1140057;2;Column  ;Intrastat_Jnl__Line__Transaction_Specification__Control1140057;
                SourceExpr="Transaction Specification" }
@@ -417,14 +416,15 @@
       CompanyInfo@1140003 : Record 79;
       Country@1140004 : Record 9;
       GLSetup@1140005 : Record 98;
-      OriginCountry@1140006 : Record 9;
       IntrastatJnlLine1@1140014 : Record 263;
+      IntrastatExportMgtDACH@1140017 : Codeunit 11002;
       NoOfRecords@1140007 : Integer;
       PrintJnlLines@1140008 : Boolean;
       Heading@1140009 : Boolean;
       HeaderText@1140010 : Text[30];
-      OldTariffNo@1140011 : Code[20];
+      OldTariffNo@1140011 : Code[10];
       VATIDNo@1140012 : Code[11];
+      OriginCountryIntrastatCode@1140016 : Code[10];
       SumTotalWeight@1140013 : Decimal;
       Number@1140015 : Integer;
       Transctotal@1140018 : Decimal;
@@ -447,9 +447,6 @@
       NoOfRecords_Control1140075CaptionLbl@1147523 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
-    {
-      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
-    }
     END.
   }
   RDLDATA

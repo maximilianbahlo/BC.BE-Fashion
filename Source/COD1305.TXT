@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -26,6 +26,8 @@
             Cust.GET("Sell-to Customer No.");
             Cust.CheckBlockedCustOnDocs(Cust,"Document Type"::Quote,TRUE,FALSE);
             CALCFIELDS("Amount Including VAT","Invoice Discount Amount","Work Description");
+
+            ValidateSalesPersonOnSalesHeader(Rec,TRUE,FALSE);
 
             SalesInvoiceHeader := Rec;
 
@@ -89,6 +91,7 @@
     VAR
       SalesQuoteLine@1000 : Record 37;
       SalesInvoiceLine@1004 : Record 37;
+      Resource@1001 : Record 156;
     BEGIN
       WITH SalesQuoteHeader DO BEGIN
         SalesQuoteLine.RESET;
@@ -97,6 +100,12 @@
 
         IF SalesQuoteLine.FINDSET THEN
           REPEAT
+            IF SalesQuoteLine.Type = SalesQuoteLine.Type::Resource THEN
+              IF SalesQuoteLine."No." <> '' THEN
+                IF Resource.GET(SalesQuoteLine."No.") THEN BEGIN
+                  Resource.CheckResourcePrivacyBlocked(FALSE);
+                  Resource.TESTFIELD(Blocked,FALSE);
+                END;
             SalesInvoiceLine := SalesQuoteLine;
             SalesInvoiceLine."Document Type" := SalesInvoiceHeader."Document Type";
             SalesInvoiceLine."Document No." := SalesInvoiceHeader."No.";

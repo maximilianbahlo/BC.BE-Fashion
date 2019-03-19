@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
       ProdEndpointTxt@1002 : TextConst '@@@={Locked};DEU=https://outlook.office365.com/EWS/Exchange.asmx;ENU=https://outlook.office365.com/EWS/Exchange.asmx';
       ExpiredTokenErr@1003 : TextConst 'DEU=Fehler beim Wiederherstellen der Verbindung. Schließen Sie das Add-In und öffnen Sie es wieder.;ENU=Trying to reconnect. Please close and reopen the add-in.';
 
-    LOCAL PROCEDURE InitializeForVersion@26(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean;ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion") Result : Boolean;
+    LOCAL PROCEDURE InitializeForVersion@26(AutodiscoveryEmail@1000 : Text[250];VAR ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean;ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion") Result : Boolean;
     VAR
       ServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
     BEGIN
@@ -33,9 +33,10 @@
       IF NOT ISNULL(Credentials) THEN
         Service.SetNetworkCredential(Credentials);
 
-      IF (Service.ExchangeServiceUrl = '') OR Rediscover THEN
-        Result := Service.AutodiscoverServiceUrl(AutodiscoveryEmail)
-      ELSE
+      IF (Service.ExchangeServiceUrl = '') OR Rediscover THEN BEGIN
+        Result := Service.AutodiscoverServiceUrl(AutodiscoveryEmail);
+        ServiceUri := Service.ExchangeServiceUrl;
+      END ELSE
         Result := TRUE;
     END;
 
@@ -45,6 +46,28 @@
       ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion";
     BEGIN
       Result := InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,Rediscover,ExchangeVersion.Exchange2013);
+    END;
+
+    [Internal]
+    PROCEDURE InitializeAndValidate@24(AutodiscoveryEmail@1000 : Text[250];VAR ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials") Result : Boolean;
+    VAR
+      ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion";
+    BEGIN
+      IF ServiceUri = '' THEN
+        ServiceUri := GetEndpoint;
+
+      IF InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,FALSE,ExchangeVersion.Exchange2013) THEN BEGIN
+        Result := ValidCredentials;
+
+        // If the email address was not found in the exchange server (404 error) then attempt to discover the exchange service endpoint.
+        IF NOT Result AND (STRPOS(GETLASTERRORTEXT,'404') > 0) THEN
+          IF InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,TRUE,ExchangeVersion.Exchange2013) AND
+             ValidCredentials
+          THEN BEGIN
+            Result := TRUE;
+            ServiceUri := Service.ExchangeServiceUrl;
+          END;
+      END;
     END;
 
     [Internal]

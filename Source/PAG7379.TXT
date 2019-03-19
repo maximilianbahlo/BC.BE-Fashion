@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.03,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,33 +35,12 @@
                 SourceExpr="Item No.";
                 Visible=FALSE }
 
-    { 5232659;2;Field     ;
-                SourceExpr="Item No. 2" }
-
-    { 5232660;2;Field     ;
-                SourceExpr="Item Description" }
-
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232655;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232656;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232657;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232658;2;Field     ;
-                SourceExpr="Item Category Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode für den Lagerplatz an.;
@@ -74,9 +53,6 @@
                            ENU=Specifies the bin code.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
-
-    { 5232661;2;Field     ;
-                SourceExpr="Bin Description" }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel (der Lagerplatzinhalt) mit diesem Lagerplatz verknüpft wurde und dass der Lagerplatz normalerweise diesen Artikel enthalten sollte.;
@@ -130,18 +106,6 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Zone Code";
                 Visible=FALSE }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Last Phys. Inv. Date" }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Last Phys. Inv. User" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Last Phys. Inv. Time" }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Registering Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -211,9 +175,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

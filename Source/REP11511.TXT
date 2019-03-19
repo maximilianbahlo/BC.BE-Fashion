@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783,FN11.02;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -46,19 +46,10 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnInit=BEGIN
-               ButtonCtrlEnable_G := TRUE;  // Fashion
-             END;
-
       OnOpenPage=BEGIN
                    Item := TmpItem;
                    CLEAR(InItem);
                    NewNoSeries := '';
-
-                   // Fashion...
-                   ButtonCtrlEnable_G := CopySelectVariants_G;
-                   NumberOfSelectedVariants_G := 0;
-                   // ...Fashion
                  END;
 
     }
@@ -140,11 +131,6 @@
                              ENU=Specifies if the selected data type if also copied to the new item.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CopyPic }
-
-      { 5079200;3;Field     ;
-                  CaptionML=[DEU=Externe Dokumente;
-                             ENU=External Documents];
-                  SourceExpr=CopyFashionDoc_G }
 
       { 41  ;2   ;Group     ;
                   CaptionML=[DEU=Verkauf;
@@ -232,8 +218,7 @@
                   ToolTipML=[DEU=Gibt an, ob der ausgewählte Datentyp auch in den neuen Artikel kopiert wird.;
                              ENU=Specifies if the selected data type if also copied to the new item.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=CopyVariants;
-                  Visible=FALSE }
+                  SourceExpr=CopyVariants }
 
       { 9   ;3   ;Field     ;
                   Name=Translations;
@@ -279,90 +264,14 @@
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CopyItemVendor }
 
-      { 5079205;2;Group     ;
-                  CaptionML=[DEU=Artikelvarianten;
-                             ENU=Item Variants] }
-
-      { 5079204;3;Field     ;
-                  CaptionML=[DEU=alle Artikelvarianten;
-                             ENU=all Item Variants];
+      { 1140002;3;Field     ;
+                  Name=Attributes;
+                  CaptionML=[DEU=Attributes;
+                             ENU=Attributes];
+                  ToolTipML=[DEU=Specifies if the selected data type if also copied to the new item.;
+                             ENU=Specifies if the selected data type if also copied to the new item.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=CopyVariants;
-                  OnValidate=VAR
-                               ItemVariant_LT@5079200 : Record 5401;
-                             BEGIN
-                               // Fashion..
-                               IF CopyVariants THEN BEGIN
-                                 CopySelectVariants_G := FALSE;
-                                 CopyOnlyColours_G := FALSE;
-                                 ButtonCtrlEnable_G := CopySelectVariants_G;
-
-                                 ItemVariant_LT.RESET;
-                                 ItemVariant_LT.SETRANGE("Item No.",Item."No.");
-                                 NumberOfSelectedVariants_G := ItemVariant_LT.COUNT;
-                               END ELSE
-                                 NumberOfSelectedVariants_G := 0;
-                               // ..Fashion
-                             END;
-                              }
-
-      { 5079203;3;Field     ;
-                  CaptionML=[DEU=keine Varianten - nur Farben;
-                             ENU=no Variants - only Colours];
-                  ApplicationArea=#Basic,#Suite;
-                  SourceExpr=CopyOnlyColours_G;
-                  OnValidate=BEGIN
-                               // Fashion..
-                               IF CopyOnlyColours_G THEN BEGIN
-                                 CopyVariants := FALSE;
-                                 CopySelectVariants_G := FALSE;
-                               END;
-                               ButtonCtrlEnable_G := CopySelectVariants_G;
-                               NumberOfSelectedVariants_G := 0;
-                               // ..Fashion
-                             END;
-                              }
-
-      { 5079202;3;Field     ;
-                  CaptionML=[DEU=ausgewählte Artikelvarianten;
-                             ENU=selected Item Variants];
-                  ApplicationArea=#Basic,#Suite;
-                  SourceExpr=CopySelectVariants_G;
-                  OnValidate=BEGIN
-                               // Fashion..
-                               IF CopySelectVariants_G THEN BEGIN
-                                 CopyVariants := FALSE;
-                                 CopyOnlyColours_G := FALSE;
-                               END;
-                               ButtonCtrlEnable_G := CopySelectVariants_G;
-                               RequestOptionsPage.UPDATE;
-                               // ..Fashion
-                             END;
-                              }
-
-      { 5079201;3;Field     ;
-                  CaptionML=[DEU=Anzahl ausgewählter Varianten;
-                             ENU=Number of selected Variants];
-                  ApplicationArea=#Basic,#Suite;
-                  SourceExpr=NumberOfSelectedVariants_G;
-                  Enabled=ButtonCtrlEnable_G;
-                  Editable=false;
-                  OnLookup=VAR
-                             ItemVariants_LP@5079201 : Page 5401;
-                             ItemVariant_LT@5079200 : Record 5401;
-                           BEGIN
-                             // Fashion..
-                             CLEAR(ItemVariants_LP);
-                             ItemVariants_LP.SetCalledFromItemCopy(TRUE);
-                             ItemVariant_LT.RESET;
-                             ItemVariant_LT.SETRANGE("Item No.",Item."No.");
-                             ItemVariants_LP.SETTABLEVIEW(ItemVariant_LT);
-                             ItemVariants_LP.RUNMODAL;
-                             ItemVariant_LT.SETRANGE(Selected,TRUE);
-                             NumberOfSelectedVariants_G := ItemVariant_LT.COUNT;
-                             // ..Fashion
-                           END;
-                            }
+                  SourceExpr=CopyAttributes }
 
     }
   }
@@ -374,23 +283,9 @@
     VAR
       Item@1150000 : Record 27;
       InItem@1150001 : Record 27;
-      Comments@1150002 : Record 97;
-      ItemUnitOfMeasure@1150003 : Record 5404;
-      ItemVariant@1150004 : Record 5401;
       ItemTranslation@1150005 : Record 30;
-      ExtTxtHead@1150006 : Record 279;
-      ExtTxtLine@1150007 : Record 280;
-      BOMComponent@1150008 : Record 90;
-      ItemVendor@1150013 : Record 99;
       TmpItem@1150020 : Record 27;
       ItemSetup@1150021 : Record 313;
-      DefaultDim@1150072 : Record 352;
-      TroubleshootingSetup@1150074 : Record 5945;
-      ResSkills@1150076 : Record 5956;
-      SalesPrice@1150032 : Record 7002;
-      SalesLineDisc@1150033 : Record 7004;
-      PurchPrice@1150035 : Record 7012;
-      PurchLineDisc@1150036 : Record 7014;
       NoSeriesMgt@1140000 : Codeunit 396;
       Window@1140001 : Dialog;
       CopyGenItemInfo@1150022 : Boolean;
@@ -409,6 +304,7 @@
       CopySalesLineDisc@1150010 : Boolean;
       CopyPurchPrices@1150011 : Boolean;
       CopyPurchLineDisc@1150012 : Boolean;
+      CopyAttributes@1140002 : Boolean;
       DialogTxt@1150038 : ARRAY [30] OF Text[250];
       DialogTitle@1150039 : Text[50];
       RecCount@1150041 : Integer;
@@ -440,19 +336,8 @@
       Text031@1150030 : TextConst 'DEU=EK-Preise;ENU=Purchase Prices';
       Text032@1150031 : TextConst 'DEU=EK-Zeilenrabatte;ENU=Purchase Line Disc.';
       NewNoSeries@1150064 : Code[20];
-      CopyFashionDoc_G@5079200 : Boolean;
-      Text5079200_G@5079201 : TextConst 'DEU=Externe Dokumente;ENU=External Documents';
-      CopySelectVariants_G@5079203 : Boolean;
-      CopyOnlyColours_G@5079202 : Boolean;
-      ButtonCtrlEnable_G@5079204 : Boolean INDATASET;
-      NumberOfSelectedVariants_G@5079205 : Integer;
 
     PROCEDURE CopyItem@8(_FromItemNo@1150000 : Code[20];_InItemNo@1150001 : Code[20]);
-    VAR
-      ColoursAssigned_LT@5079204 : Record 5079216;
-      SizeRunsAssigned_LT@5079203 : Record 5079206;
-      ItemVariant_LT@5079202 : Record 5401;
-      FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
     BEGIN
       IF NOT Item.GET(_FromItemNo) THEN
         ERROR(Text007,_FromItemNo);
@@ -474,364 +359,22 @@
         InItem.MODIFY;
       END;
 
-      // Copy picture
-      IF CopyPic THEN BEGIN
-        InItem.Picture := Item.Picture;
-        InItem.MODIFY;
-      END ELSE BEGIN
-        CLEAR(InItem.Picture);
-        InItem.MODIFY;
-      END;
-
-      // Fashion BEDAV USC 08.06.16..
-      IF CopyFashionDoc_G THEN BEGIN
-        //BEDAV DAN 18.11.16 komplette Ersetzung durch eigene Funktion für Kopieren externer Dokumente
-        FashionDocumentMgt_LC.CopyFashionDocuments(DATABASE::Item,Item."No.",'','','',
-                                                   DATABASE::Item,InItem."No.",'','','',
-                                                   FALSE,TRUE);
-      END;
-      // ...Fashion BEDAV USC 08.06.16
-
-      // Copy Comments
-      IF CopyComments THEN BEGIN
-        Comments.SETRANGE("Table Name",Comments."Table Name"::Item);
-        Comments.SETRANGE("No.",Item."No.");
-        IF Comments.FINDSET THEN BEGIN
-          InitDialog(Text013);
-          REPEAT
-            Comments."No." := InItem."No.";
-            Comments.INSERT;
-            Comments."No." := Item."No.";
-            UpdateDialog;
-          UNTIL Comments.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      // copy units of measure
-      IF CopyUnitOfMeasure THEN BEGIN
-        ItemUnitOfMeasure.SETRANGE("Item No.",Item."No.");
-        IF ItemUnitOfMeasure.FINDSET THEN BEGIN
-          InitDialog(Text014);
-          REPEAT
-            ItemUnitOfMeasure."Item No." := InItem."No.";
-            ItemUnitOfMeasure.INSERT;
-            ItemUnitOfMeasure."Item No." := Item."No.";
-            UpdateDialog;
-          UNTIL ItemUnitOfMeasure.NEXT = 0;
-          EndDialog;
-        END;
-      END ELSE
-        IF CopyGenItemInfo THEN BEGIN
-          InItem."Base Unit of Measure" := '';
-          InItem."Sales Unit of Measure" := '';
-          InItem."Purch. Unit of Measure" := '';
-          InItem.MODIFY;
-        END;
-
-      // Fashion..
-      IF CopyOnlyColours_G THEN BEGIN
-        ColoursAssigned_LT.RESET;
-        ColoursAssigned_LT.SETRANGE("Item No.",Item."No.");
-        IF ColoursAssigned_LT.FIND('-') THEN BEGIN
-          REPEAT
-            ColoursAssigned_LT."Item No." := InItem."No.";
-            ColoursAssigned_LT.INSERT;
-            ColoursAssigned_LT.VALIDATE("RGB Value");  // Fashion BEDAV USC 08.06.16
-            ColoursAssigned_LT.MODIFY;  // Fashion BEDAV USC 08.06.16
-            ColoursAssigned_LT."Item No." := Item."No.";
-          UNTIL ColoursAssigned_LT.NEXT = 0;
-        END;
-      END;
-      // ...Fashion
-
-      // copy variants
-      IF CopyVariants
-        OR CopySelectVariants_G  // Fashion
-      THEN BEGIN
-        // Fashion...
-        SizeRunsAssigned_LT.RESET;
-        SizeRunsAssigned_LT.SETRANGE("Item No.",Item."No.");
-        IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
-          REPEAT
-            SizeRunsAssigned_LT."Item No." := InItem."No.";
-            SizeRunsAssigned_LT.INSERT;
-            SizeRunsAssigned_LT."Item No." := Item."No.";
-          UNTIL SizeRunsAssigned_LT.NEXT = 0;
-        END;
-        // ..Fashion
-        ItemVariant.SETRANGE("Item No.",Item."No.");
-        // Fashion..
-        IF CopySelectVariants_G THEN
-          ItemVariant.SETRANGE(Selected,TRUE);
-        // ..Fashion
-        IF ItemVariant.FINDSET THEN BEGIN
-          InitDialog(Text015);
-          REPEAT
-            // Fashion..
-            IF NOT ColoursAssigned_LT.GET(InItem."No.",ItemVariant.Colour) THEN BEGIN
-              ColoursAssigned_LT.GET(Item."No.",ItemVariant.Colour);
-              ColoursAssigned_LT."Item No." := InItem."No.";
-              ColoursAssigned_LT.INSERT;
-              ColoursAssigned_LT.VALIDATE("RGB Value");  // Fashion BEDAV USC 08.06.16
-              ColoursAssigned_LT.MODIFY;  // Fashion BEDAV USC 08.06.16
-            END;
-            // ..Fashion
-            ItemVariant."Item No." := InItem."No.";
-            ItemVariant.INSERT;
-            ItemVariant."Item No." := Item."No.";
-            UpdateDialog;
-          UNTIL ItemVariant.NEXT = 0;
-          // Fashion..
-          IF CopySelectVariants_G THEN BEGIN
-            ItemVariant.SETFILTER("Item No.",'%1|%2',Item."No.",InItem."No.");
-            ItemVariant.MODIFYALL(Selected,FALSE);
-          END;
-          // ..Fashion
-          EndDialog;
-        //BEDAV DAN 22.11.16 Farben anlegen, wenn keine Varianten existieren..
-        END ELSE BEGIN
-          IF CopyVariants AND NOT CopyOnlyColours_G THEN BEGIN
-            ColoursAssigned_LT.RESET;
-            ColoursAssigned_LT.SETRANGE("Item No.",Item."No.");
-            IF ColoursAssigned_LT.FIND('-') THEN BEGIN
-              REPEAT
-                ColoursAssigned_LT."Item No." := InItem."No.";
-                ColoursAssigned_LT.INSERT;
-                ColoursAssigned_LT.VALIDATE("RGB Value");  // Fashion BEDAV USC 08.06.16
-                ColoursAssigned_LT.MODIFY;  // Fashion BEDAV USC 08.06.16
-                ColoursAssigned_LT."Item No." := Item."No.";
-              UNTIL ColoursAssigned_LT.NEXT = 0;
-            END;
-          END;
-        //..BEDAV DAN 22.11.16
-        END;
-      END;
-
-      // copy item translations
-      IF CopyTranslations THEN BEGIN
-        ItemTranslation.SETRANGE("Item No.",Item."No.");
-        IF NOT CopyVariants THEN
-          ItemTranslation.SETRANGE("Variant Code",'');
-        IF ItemTranslation.FINDSET THEN BEGIN
-          InitDialog(Text016);
-          REPEAT
-            ItemTranslation."Item No." := InItem."No.";
-            ItemTranslation.INSERT;
-            ItemTranslation."Item No." := Item."No.";
-            UpdateDialog;
-          UNTIL ItemTranslation.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      // Copy extended texts
-      IF CopyExtTxt THEN BEGIN
-        ExtTxtHead.SETRANGE("Table Name",ExtTxtHead."Table Name"::Item);
-        ExtTxtHead.SETRANGE("No.",Item."No.");
-        IF ExtTxtHead.FINDSET THEN BEGIN
-          InitDialog(Text017);
-          REPEAT
-            ExtTxtLine.SETRANGE("Table Name",ExtTxtHead."Table Name");
-            ExtTxtLine.SETRANGE("No.",ExtTxtHead."No.");
-            ExtTxtLine.SETRANGE("Language Code",ExtTxtHead."Language Code");
-            ExtTxtLine.SETRANGE("Text No.",ExtTxtHead."Text No.");
-            IF ExtTxtLine.FINDSET THEN
-              REPEAT
-                ExtTxtLine."No." := InItem."No.";
-                ExtTxtLine.INSERT;
-                ExtTxtLine."No." := Item."No.";
-              UNTIL ExtTxtLine.NEXT = 0;
-
-            // change header
-            ExtTxtHead."No." := InItem."No.";
-            ExtTxtHead.INSERT;
-            ExtTxtHead."No." := Item."No.";
-            UpdateDialog;
-          UNTIL ExtTxtHead.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      // copy BOM
-      IF CopyBOM THEN BEGIN
-        BOMComponent.SETRANGE("Parent Item No.",Item."No.");
-        IF BOMComponent.FINDSET THEN BEGIN
-          InitDialog(Text018);
-          REPEAT
-            BOMComponent."Parent Item No." := InItem."No.";
-            BOMComponent.INSERT;
-            BOMComponent."Parent Item No." := Item."No.";
-            UpdateDialog;
-          UNTIL BOMComponent.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      // copy item vendors
-      IF CopyItemVendor THEN BEGIN
-        ItemVendor.SETRANGE("Item No.",Item."No.");
-        IF ItemVendor.FINDSET THEN BEGIN
-          InitDialog(Text021);
-          REPEAT
-            ItemVendor."Item No." := InItem."No.";
-            ItemVendor.INSERT;
-            ItemVendor."Item No." := Item."No.";
-            UpdateDialog;
-          UNTIL ItemVendor.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      IF CopyDimensions THEN BEGIN
-        DefaultDim.SETRANGE("Table ID",27);
-        DefaultDim.SETRANGE("No.",Item."No.");
-        IF DefaultDim.FINDSET THEN BEGIN
-          InitDialog(Text027);
-          REPEAT
-            DefaultDim."No." := InItem."No.";
-            DefaultDim.INSERT;
-            DefaultDim."No." := Item."No.";
-            UpdateDialog;
-          UNTIL DefaultDim.NEXT = 0;
-          EndDialog;
-        END;
-        InItem."Global Dimension 1 Code" := Item."Global Dimension 1 Code";
-        InItem."Global Dimension 2 Code" := Item."Global Dimension 2 Code";
-        InItem.MODIFY;
-      END ELSE
-        IF CopyGenItemInfo THEN BEGIN
-          InItem."Global Dimension 1 Code" := '';
-          InItem."Global Dimension 2 Code" := '';
-          InItem.MODIFY;
-        END;
-
-      IF CopyTroubleshooting THEN BEGIN
-        TroubleshootingSetup.SETRANGE(Type,TroubleshootingSetup.Type::Item);
-        TroubleshootingSetup.SETRANGE("No.",Item."No.");
-        IF TroubleshootingSetup.FINDSET THEN BEGIN
-          InitDialog(Text028);
-          REPEAT
-            TroubleshootingSetup."No." := InItem."No.";
-            TroubleshootingSetup.INSERT;
-            TroubleshootingSetup."No." := Item."No.";
-            UpdateDialog;
-          UNTIL TroubleshootingSetup.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      // copy resource skills
-      IF CopyResourceSkills THEN BEGIN
-        ResSkills.SETRANGE(Type,ResSkills.Type::Item);
-        ResSkills.SETRANGE("No.",Item."No.");
-        IF ResSkills.FINDSET THEN BEGIN
-          InitDialog(Text026);
-          REPEAT
-            ResSkills."No." := InItem."No.";
-            ResSkills.INSERT;
-            ResSkills."No." := Item."No.";
-            UpdateDialog;
-          UNTIL ResSkills.NEXT = 0;
-          EndDialog;
-        END;
-      END;
-
-      // copy discounts
-      IF CopySalesPrices THEN BEGIN
-        SalesPrice.SETRANGE("Item No.",Item."No.");
-        IF SalesPrice.FINDSET THEN BEGIN
-          InitDialog(Text029);
-          REPEAT
-            IF SalesPrice."Variant Code" <> '' THEN BEGIN  // Fashion
-              IF ItemVariant_LT.GET(InItem."No.",SalesPrice."Variant Code") THEN BEGIN  // Fashion
-                SalesPrice."Item No." := InItem."No.";
-                SalesPrice.INSERT;
-                SalesPrice."Item No." := Item."No.";
-              // Fashion..
-              END;
-            END ELSE BEGIN
-              SalesPrice."Item No." := InItem."No.";
-              SalesPrice.INSERT;
-              SalesPrice."Item No." := Item."No.";
-            END;
-            // ..Fashion
-            UpdateDialog;
-          UNTIL SalesPrice.NEXT = 0;
-        END;
-      END;
-
-      IF CopySalesLineDisc THEN BEGIN
-        SalesLineDisc.SETRANGE(Type,SalesLineDisc.Type::Item);
-        SalesLineDisc.SETRANGE(Code,Item."No.");
-        IF SalesLineDisc.FINDSET THEN BEGIN
-          InitDialog(Text030);
-          REPEAT
-            IF SalesLineDisc."Variant Code" <> '' THEN BEGIN  // Fashion
-              IF ItemVariant_LT.GET(InItem."No.",SalesLineDisc."Variant Code") THEN BEGIN  // Fashion
-                SalesLineDisc.Code := InItem."No.";
-                SalesLineDisc.INSERT;
-                SalesLineDisc.Code := Item."No.";
-              // Fashion...
-              END;
-            END ELSE BEGIN
-              SalesLineDisc.Code := InItem."No.";
-              SalesLineDisc.INSERT;
-              SalesLineDisc.Code := Item."No.";
-            END;
-            // ...Fashion
-            UpdateDialog;
-          UNTIL SalesLineDisc.NEXT = 0;
-        END;
-      END;
-
-      IF CopyPurchPrices THEN BEGIN
-        PurchPrice.SETRANGE("Item No.",Item."No.");
-        IF PurchPrice.FINDSET THEN BEGIN
-          InitDialog(Text031);
-          REPEAT
-            IF PurchPrice."Variant Code" <> '' THEN BEGIN  // Fashion
-              IF ItemVariant_LT.GET(InItem."No.",PurchPrice."Variant Code") THEN BEGIN  // Fashion
-                PurchPrice."Item No." := InItem."No.";
-                PurchPrice.INSERT;
-                PurchPrice."Item No." := Item."No.";
-              // Fashion...
-              END;
-            END ELSE BEGIN
-              PurchPrice."Item No." := InItem."No.";
-              PurchPrice.INSERT;
-              PurchPrice."Item No." := Item."No.";
-            END;
-            // ...Fashion
-            UpdateDialog;
-          UNTIL PurchPrice.NEXT = 0;
-        END;
-      END;
-
-      IF CopyPurchLineDisc THEN BEGIN
-        PurchLineDisc.SETRANGE("Item No.",Item."No.");
-        IF PurchLineDisc.FINDSET THEN BEGIN
-          InitDialog(Text032);
-          REPEAT
-            IF PurchLineDisc."Variant Code" <> '' THEN BEGIN  // Fashion
-              IF ItemVariant_LT.GET(InItem."No.",PurchLineDisc."Variant Code") THEN BEGIN  // Fashion
-                PurchLineDisc."Item No." := InItem."No.";
-                PurchLineDisc.INSERT;
-                PurchLineDisc."Item No." := Item."No.";
-              // Fashion..
-              END;
-            END ELSE BEGIN
-              PurchLineDisc."Item No." := InItem."No.";
-              PurchLineDisc.INSERT;
-              PurchLineDisc."Item No." := Item."No.";
-            END;
-            // ...Fashion
-            UpdateDialog;
-          UNTIL PurchLineDisc.NEXT = 0;
-        END;
-      END;
-
-      OnAfterCopyItem_FN(Item,InItem); //beterna TK #1129
+      CopyItemPicture(Item,InItem);
+      CopyItemComments(Item."No.",InItem."No.");
+      CopyItemUnisOfMeasure(Item,InItem);
+      CopyItemVariants(Item."No.",InItem."No.");
+      CopyItemTranslations(Item."No.",InItem."No.");
+      CopyExtendedTexts(Item."No.",InItem."No.");
+      CopyBOMComponents(Item."No.",InItem."No.");
+      CopyItemVendors(Item."No.",InItem."No.");
+      CopyItemDimensions(Item,InItem);
+      CopyTroubleshootingSetup(Item."No.",InItem."No.");
+      CopyItemResourceSkills(Item."No.",InItem."No.");
+      CopyItemSalesPrices(Item."No.",InItem."No.");
+      CopySalesLineDiscounts(Item."No.",InItem."No.");
+      CopyPurchasePrices(Item."No.",InItem."No.");
+      CopyPurchaseLineDiscounts(Item."No.",InItem."No.");
+      CopyItemAttributes(Item."No.",InItem."No.");
     END;
 
     PROCEDURE InitDialog@1(Txt@1150000 : Text[50]);
@@ -871,22 +414,8 @@
     LOCAL PROCEDURE SetTargetItemNo@1140003(NewItemNo@1140000 : Code[20];VAR TargetItemNo@1140002 : Code[20];VAR TargetNoSeries@1140003 : Code[20]);
     VAR
       TmpItemNo@1140001 : Code[20];
-      PDMSetup_LT@5079200 : Record 5138661;
     BEGIN
-      // BEDAV TK 13.05.16 Ticket 571...
-      //IF NewItemNo = '' THEN
-      IF NewItemNo = '' THEN BEGIN
-
-        IF Item.Ingredient AND
-           (NewNoSeries = '') AND
-           PDMSetup_LT.GET AND
-           (PDMSetup_LT.Ingredients <> '')
-           THEN BEGIN
-          NoSeriesMgt.TestSeries(PDMSetup_LT.Ingredients,PDMSetup_LT.Ingredients);
-          NewNoSeries := PDMSetup_LT.Ingredients;
-        END;
-      // ...BEDAV TK 13.05.16
-
+      IF NewItemNo = '' THEN
         IF NewNoSeries <> '' THEN BEGIN
           NoSeriesMgt.SetSeries(TargetItemNo);
           TargetNoSeries := NewNoSeries;
@@ -894,10 +423,7 @@
           ItemSetup.TESTFIELD("Item Nos.");
           NoSeriesMgt.InitSeries(ItemSetup."Item Nos.",Item."No. Series",0D,TargetItemNo,TargetNoSeries);
         END
-      // BEDAV TK 13.05.16 Ticket 571...
-      //ELSE BEGIN
-      END ELSE BEGIN
-      // ...BEDAV TK 13.05.16
+      ELSE BEGIN
         IF InItem.GET(NewItemNo) THEN
           ERROR(Text010,NewItemNo);
         IF ItemSetup."Item Nos." <> '' THEN
@@ -926,25 +452,342 @@
       EndDialog;
     END;
 
-    [Integration(DEFAULT,TRUE)]
-    LOCAL PROCEDURE OnAfterCopyItem_FN@5079200(VAR FromItem@5079200 : Record 27;VAR InItem@5079201 : Record 27);
+    LOCAL PROCEDURE CopyItemPicture@1140033(FromItem@1140000 : Record 27;VAR ToItem@1140001 : Record 27);
     BEGIN
+      IF CopyPic THEN BEGIN
+        ToItem.Picture := FromItem.Picture;
+        ToItem.MODIFY;
+      END ELSE BEGIN
+        CLEAR(ToItem.Picture);
+        ToItem.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemComments@1140001(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
+    VAR
+      CommentLine@1140000 : Record 97;
+    BEGIN
+      IF NOT CopyComments THEN
+        EXIT;
+
+      CommentLine.SETRANGE("Table Name",CommentLine."Table Name"::Item);
+      CommentLine.SETRANGE("No.",FromItemNo);
+      IF CommentLine.FINDSET THEN BEGIN
+        InitDialog(Text013);
+        REPEAT
+          CommentLine."No." := ToItemNo;
+          CommentLine.INSERT;
+          CommentLine."No." := ToItemNo;
+          UpdateDialog;
+        UNTIL CommentLine.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemUnisOfMeasure@1140006(FromItem@1140001 : Record 27;VAR ToItem@1140000 : Record 27);
+    VAR
+      ItemUnitOfMeasure@1140002 : Record 5404;
+    BEGIN
+      IF CopyUnitOfMeasure THEN BEGIN
+        ItemUnitOfMeasure.SETRANGE("Item No.",FromItem."No.");
+        IF ItemUnitOfMeasure.FINDSET THEN BEGIN
+          InitDialog(Text014);
+          REPEAT
+            ItemUnitOfMeasure."Item No." := ToItem."No.";
+            ItemUnitOfMeasure.INSERT;
+            ItemUnitOfMeasure."Item No." := FromItem."No.";
+            UpdateDialog;
+          UNTIL ItemUnitOfMeasure.NEXT = 0;
+          EndDialog;
+        END;
+      END ELSE
+        IF CopyGenItemInfo THEN BEGIN
+          ToItem."Base Unit of Measure" := '';
+          ToItem."Sales Unit of Measure" := '';
+          ToItem."Purch. Unit of Measure" := '';
+          ToItem.MODIFY;
+        END;
+    END;
+
+    LOCAL PROCEDURE CopyItemVariants@1140009(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
+    VAR
+      ItemVariant@1140002 : Record 5401;
+    BEGIN
+      IF NOT CopyVariants THEN
+        EXIT;
+
+      ItemVariant.SETRANGE("Item No.",FromItemNo);
+      IF ItemVariant.FINDSET THEN BEGIN
+        InitDialog(Text015);
+        REPEAT
+          ItemVariant."Item No." := ToItemNo;
+          ItemVariant.INSERT;
+          ItemVariant."Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL ItemVariant.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemTranslations@1140010(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
+    BEGIN
+      IF NOT CopyTranslations THEN
+        EXIT;
+
+      ItemTranslation.SETRANGE("Item No.",FromItemNo);
+      IF NOT CopyVariants THEN
+        ItemTranslation.SETRANGE("Variant Code",'');
+      IF ItemTranslation.FINDSET THEN BEGIN
+        InitDialog(Text016);
+        REPEAT
+          ItemTranslation."Item No." := ToItemNo;
+          ItemTranslation.INSERT;
+          ItemTranslation."Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL ItemTranslation.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyExtendedTexts@1140012(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
+    VAR
+      ExtendedTextHeader@1140002 : Record 279;
+      ExtendedTextLine@1140003 : Record 280;
+    BEGIN
+      IF NOT CopyExtTxt THEN
+        EXIT;
+
+      ExtendedTextHeader.SETRANGE("Table Name",ExtendedTextHeader."Table Name"::Item);
+      ExtendedTextHeader.SETRANGE("No.",FromItemNo);
+      IF ExtendedTextHeader.FINDSET THEN BEGIN
+        InitDialog(Text017);
+        REPEAT
+          ExtendedTextLine.SETRANGE("Table Name",ExtendedTextHeader."Table Name");
+          ExtendedTextLine.SETRANGE("No.",ExtendedTextHeader."No.");
+          ExtendedTextLine.SETRANGE("Language Code",ExtendedTextHeader."Language Code");
+          ExtendedTextLine.SETRANGE("Text No.",ExtendedTextHeader."Text No.");
+          IF ExtendedTextLine.FINDSET THEN
+            REPEAT
+              ExtendedTextLine."No." := ToItemNo;
+              ExtendedTextLine.INSERT;
+              ExtendedTextLine."No." := FromItemNo;
+            UNTIL ExtendedTextLine.NEXT = 0;
+
+          ExtendedTextHeader."No." := ToItemNo;
+          ExtendedTextHeader.INSERT;
+          ExtendedTextHeader."No." := FromItemNo;
+          UpdateDialog;
+        UNTIL ExtendedTextHeader.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyBOMComponents@1140014(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
+    VAR
+      BOMComponent@1140002 : Record 90;
+    BEGIN
+      IF NOT CopyBOM THEN
+        EXIT;
+
+      BOMComponent.SETRANGE("Parent Item No.",FromItemNo);
+      IF BOMComponent.FINDSET THEN BEGIN
+        InitDialog(Text018);
+        REPEAT
+          BOMComponent."Parent Item No." := ToItemNo;
+          BOMComponent.INSERT;
+          BOMComponent."Parent Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL BOMComponent.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemVendors@1140015(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
+    VAR
+      ItemVendor@1140000 : Record 99;
+    BEGIN
+      IF NOT CopyItemVendor THEN
+        EXIT;
+
+      ItemVendor.SETRANGE("Item No.",FromItemNo);
+      IF ItemVendor.FINDSET THEN BEGIN
+        InitDialog(Text021);
+        REPEAT
+          ItemVendor."Item No." := ToItemNo;
+          ItemVendor.INSERT;
+          ItemVendor."Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL ItemVendor.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemDimensions@1140016(FromItem@1140001 : Record 27;VAR ToItem@1140000 : Record 27);
+    VAR
+      DefaultDim@1140002 : Record 352;
+    BEGIN
+      IF CopyDimensions THEN BEGIN
+        DefaultDim.SETRANGE("Table ID",DATABASE::Item);
+        DefaultDim.SETRANGE("No.",FromItem."No.");
+        IF DefaultDim.FINDSET THEN BEGIN
+          InitDialog(Text027);
+          REPEAT
+            DefaultDim."No." := ToItem."No.";
+            DefaultDim.INSERT;
+            DefaultDim."No." := ToItem."No.";
+            UpdateDialog;
+          UNTIL DefaultDim.NEXT = 0;
+          EndDialog;
+        END;
+        ToItem."Global Dimension 1 Code" := FromItem."Global Dimension 1 Code";
+        ToItem."Global Dimension 2 Code" := FromItem."Global Dimension 2 Code";
+        ToItem.MODIFY;
+      END ELSE
+        IF CopyGenItemInfo THEN BEGIN
+          ToItem."Global Dimension 1 Code" := '';
+          ToItem."Global Dimension 2 Code" := '';
+          ToItem.MODIFY;
+        END;
+    END;
+
+    LOCAL PROCEDURE CopyTroubleshootingSetup@1140018(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
+    VAR
+      TroubleshootingSetup@1140000 : Record 5945;
+    BEGIN
+      IF NOT CopyTroubleshooting THEN
+        EXIT;
+
+      TroubleshootingSetup.SETRANGE(Type,TroubleshootingSetup.Type::Item);
+      TroubleshootingSetup.SETRANGE("No.",FromItemNo);
+      IF TroubleshootingSetup.FINDSET THEN BEGIN
+        InitDialog(Text028);
+        REPEAT
+          TroubleshootingSetup."No." := ToItemNo;
+          TroubleshootingSetup.INSERT;
+          TroubleshootingSetup."No." := FromItemNo;
+          UpdateDialog;
+        UNTIL TroubleshootingSetup.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemResourceSkills@1140019(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
+    VAR
+      ResourceSkill@1140000 : Record 5956;
+    BEGIN
+      IF NOT CopyResourceSkills THEN
+        EXIT;
+
+      ResourceSkill.SETRANGE(Type,ResourceSkill.Type::Item);
+      ResourceSkill.SETRANGE("No.",FromItemNo);
+      IF ResourceSkill.FINDSET THEN BEGIN
+        InitDialog(Text026);
+        REPEAT
+          ResourceSkill."No." := ToItemNo;
+          ResourceSkill.INSERT;
+          ResourceSkill."No." := FromItemNo;
+          UpdateDialog;
+        UNTIL ResourceSkill.NEXT = 0;
+        EndDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemSalesPrices@1140022(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
+    VAR
+      SalesPrice@1140002 : Record 7002;
+    BEGIN
+      IF NOT CopySalesPrices THEN
+        EXIT;
+
+      SalesPrice.SETRANGE("Item No.",FromItemNo);
+      IF SalesPrice.FINDSET THEN BEGIN
+        InitDialog(Text029);
+        REPEAT
+          SalesPrice."Item No." := ToItemNo;
+          SalesPrice.INSERT;
+          SalesPrice."Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL SalesPrice.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopySalesLineDiscounts@1140024(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
+    VAR
+      SalesLineDiscount@1140002 : Record 7004;
+    BEGIN
+      IF NOT CopySalesLineDisc THEN
+        EXIT;
+
+      SalesLineDiscount.SETRANGE(Type,SalesLineDiscount.Type::Item);
+      SalesLineDiscount.SETRANGE(Code,FromItemNo);
+      IF SalesLineDiscount.FINDSET THEN BEGIN
+        InitDialog(Text030);
+        REPEAT
+          SalesLineDiscount.Code := ToItemNo;
+          SalesLineDiscount.INSERT;
+          SalesLineDiscount.Code := FromItemNo;
+          UpdateDialog;
+        UNTIL SalesLineDiscount.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyPurchasePrices@1140028(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
+    VAR
+      PurchasePrice@1140000 : Record 7012;
+    BEGIN
+      IF NOT CopyPurchPrices THEN
+        EXIT;
+
+      PurchasePrice.SETRANGE("Item No.",FromItemNo);
+      IF PurchasePrice.FINDSET THEN BEGIN
+        InitDialog(Text031);
+        REPEAT
+          PurchasePrice."Item No." := ToItemNo;
+          PurchasePrice.INSERT;
+          PurchasePrice."Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL PurchasePrice.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyPurchaseLineDiscounts@1140030(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
+    VAR
+      PurchLineDiscount@1140000 : Record 7014;
+    BEGIN
+      IF NOT CopyPurchLineDisc THEN
+        EXIT;
+
+      PurchLineDiscount.SETRANGE("Item No.",FromItemNo);
+      IF PurchLineDiscount.FINDSET THEN BEGIN
+        InitDialog(Text032);
+        REPEAT
+          PurchLineDiscount."Item No." := ToItemNo;
+          PurchLineDiscount.INSERT;
+          PurchLineDiscount."Item No." := FromItemNo;
+          UpdateDialog;
+        UNTIL PurchLineDiscount.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyItemAttributes@1140000(FromItemNo@1140001 : Code[20];ToItemNo@1140002 : Code[20]);
+    VAR
+      ItemAttributeValueMapping@1140000 : Record 7505;
+      NewItemAttributeValueMapping@1140003 : Record 7505;
+    BEGIN
+      IF NOT CopyAttributes THEN
+        EXIT;
+
+      ItemAttributeValueMapping.SETRANGE("Table ID",DATABASE::Item);
+      ItemAttributeValueMapping.SETRANGE("No.",FromItemNo);
+      IF ItemAttributeValueMapping.FINDSET THEN
+        REPEAT
+          NewItemAttributeValueMapping := ItemAttributeValueMapping;
+          NewItemAttributeValueMapping."No." := ToItemNo;
+          NewItemAttributeValueMapping.INSERT;
+        UNTIL ItemAttributeValueMapping.NEXT = 0;
     END;
 
     BEGIN
-    {
-      Fashion: - Übernahme zugeordnete GG und Farben bei Variantenübernahme
-               - zu übernehmende Varianten auswählbar
-               - Preise nur von übernommenen Varianten übernehmen
-               - Korrektur Kopieren zug. Farben
-               - Auswahl von Artikelvarianten an 2013 angepasst
-
-      BEDAV TK 13.05.16 Ticket 571
-      BEDAV USC 08.06.16 - Fashion Documents (Externe Dokumente) mit kopieren (Ticket 701)
-                         - Farbbild bei den Colours Assigned mit erzeugen
-      BEDAV DAN 18.11.16 - #772 Überarbeitung kopieren von Fashion Documents
-      beterna TK 03.05.18 - #1129 OnAfterCopyItem_FN ergänzt und das Kennzeichen "To Correct" zurückgesetzt
-    }
     END.
   }
   RDLDATA

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -81,14 +81,15 @@
       GenJnlLineExtDocNo := ExtDocNo;
     END;
 
-    LOCAL PROCEDURE IsWarehouseShipment@29() : Boolean;
+    LOCAL PROCEDURE IsWarehouseShipment@29(ServiceLine@1001 : Record 5902) : Boolean;
     VAR
       WarehouseShipmentLine@1000 : Record 7321;
     BEGIN
       WITH WarehouseShipmentLine DO BEGIN
         SETRANGE("Source Type",DATABASE::"Service Line");
         SETRANGE("Source Subtype",1);
-        SETRANGE("Source No.",ServiceHeader."No.");
+        SETRANGE("Source No.",ServiceLine."Document No.");
+        SETRANGE("Source Line No.",ServiceLine."Line No.");
         EXIT(NOT ISEMPTY);
       END;
     END;
@@ -238,7 +239,7 @@
           GetLocation(ServiceLine."Location Code",Location);
           IF ((ServiceLine."Document Type" IN [ServiceLine."Document Type"::Invoice,ServiceLine."Document Type"::"Credit Memo"]) AND
               Location."Directed Put-away and Pick") OR
-             (Location."Bin Mandatory" AND NOT IsWarehouseShipment)
+             (Location."Bin Mandatory" AND NOT IsWarehouseShipment(ServiceLine))
           THEN BEGIN
             CreateWhseJnlLine(ItemJnlLine,ServiceLine,TempWhseJnlLine,Location);
             PostWhseJnlLine := TRUE;

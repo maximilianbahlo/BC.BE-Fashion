@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -77,6 +77,7 @@
         ResReg.MODIFY;
 
         Res.GET("Resource No.");
+        Res.CheckResourcePrivacyBlocked(TRUE);
         Res.TESTFIELD(Blocked,FALSE);
 
         IF (GenPostingSetup."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group") OR
@@ -96,7 +97,6 @@
           ResLedgEntry.Quantity := -ResLedgEntry.Quantity;
           ResLedgEntry."Total Cost" := -ResLedgEntry."Total Cost";
           ResLedgEntry."Total Price" := -ResLedgEntry."Total Price";
-          ResLedgEntry."Total Price Gross" := -ResLedgEntry."Total Price Gross";  // Fashion USC 03.02.14
         END;
         ResLedgEntry."Direct Unit Cost" := ROUND(ResLedgEntry."Direct Unit Cost",GLSetup."Unit-Amount Rounding Precision");
         ResLedgEntry."User ID" := USERID;
@@ -131,7 +131,7 @@
       TimeSheetDetail@1000 : Record 952;
       TimeSheetMgt@1004 : Codeunit 950;
     BEGIN
-      WITH ResJnlLine2 DO BEGIN
+      WITH ResJnlLine2 DO
         IF "Time Sheet No." <> '' THEN BEGIN
           TimeSheetDetail.GET("Time Sheet No.","Time Sheet Line No.","Time Sheet Date");
           TimeSheetDetail."Posted Quantity" += QtyToPost;
@@ -148,7 +148,6 @@
             TimeSheetLine.MODIFY;
           END;
         END;
-      END;
     END;
 
     LOCAL PROCEDURE IsChargable@6(ResJournalLine@1000 : Record 207;Chargeable@1002 : Boolean) : Boolean;
@@ -168,10 +167,6 @@
     END;
 
     BEGIN
-    {
-      BE-Fashion
-      Fashion USC 03.02.14 - "Total Price Gross"
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -56,10 +56,12 @@
 
         FINDSET;
         REPEAT
-          CALCFIELDS("Reserved Quantity");
-          IF "Remaining Quantity" - ("Reserved Quantity" - CalcReservedToSource("Entry No.")) > 0 THEN
-            IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN
-              InsertEntrySummaryFEFO("Lot No.","Serial No.","Expiration Date");
+          IF NOT IsItemTrackingBlocked("Item No.","Variant Code","Lot No.","Serial No.") THEN BEGIN
+            CALCFIELDS("Reserved Quantity");
+            IF "Remaining Quantity" - ("Reserved Quantity" - CalcReservedToSource("Entry No.")) > 0 THEN
+              IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN
+                InsertEntrySummaryFEFO("Lot No.","Serial No.","Expiration Date");
+          END;
         UNTIL NEXT = 0;
       END;
     END;
@@ -86,16 +88,18 @@
 
         IF FINDSET THEN
           REPEAT
-            IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN BEGIN
-              ExpirationDate :=
-                ItemTrackingMgt.WhseExistingExpirationDate(
-                  "Item No.","Variant Code",Location,"Lot No.","Serial No.",EntriesExist);
+            IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN
+              IF CalcAvailQtyOnWarehouse(WhseEntry) <> 0 THEN
+                IF NOT IsItemTrackingBlocked("Item No.","Variant Code","Lot No.","Serial No.") THEN BEGIN
+                  ExpirationDate :=
+                    ItemTrackingMgt.WhseExistingExpirationDate(
+                      "Item No.","Variant Code",Location,"Lot No.","Serial No.",EntriesExist);
 
-              IF NOT EntriesExist THEN
-                ExpirationDate := 0D;
+                  IF NOT EntriesExist THEN
+                    ExpirationDate := 0D;
 
-              InsertEntrySummaryFEFO("Lot No.","Serial No.",ExpirationDate);
-            END;
+                  InsertEntrySummaryFEFO("Lot No.","Serial No.",ExpirationDate);
+                END;
           UNTIL NEXT = 0;
       END;
     END;
@@ -213,6 +217,34 @@
           ("Source Batch Name" = '') AND ("Source Prod. Order Line" = 0) AND
           ("Reservation Status" = "Reservation Status"::Reservation));
       END;
+    END;
+
+    LOCAL PROCEDURE CalcAvailQtyOnWarehouse@36(VAR WhseEntry@1000 : Record 7312) : Decimal;
+    VAR
+      WarehouseEntry@1001 : Record 7312;
+    BEGIN
+      WITH WarehouseEntry DO BEGIN
+        COPYFILTERS(WhseEntry);
+        SETRANGE("Lot No.",WhseEntry."Lot No.");
+        SETRANGE("Serial No.",WhseEntry."Serial No.");
+        CALCSUMS(Quantity);
+        EXIT(Quantity);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsItemTrackingBlocked@23(ItemNo@1002 : Code[20];VariantCode@1003 : Code[10];LotNo@1004 : Code[20];SerialNo@1005 : Code[20]) : Boolean;
+    VAR
+      LotNoInformation@1000 : Record 6505;
+      SerialNoInformation@1001 : Record 6504;
+    BEGIN
+      IF LotNoInformation.GET(ItemNo,VariantCode,LotNo) THEN
+        IF LotNoInformation.Blocked THEN
+          EXIT(TRUE);
+      IF SerialNoInformation.GET(ItemNo,VariantCode,SerialNo) THEN
+        IF SerialNoInformation.Blocked THEN
+          EXIT(TRUE);
+
+      EXIT(FALSE);
     END;
 
     BEGIN

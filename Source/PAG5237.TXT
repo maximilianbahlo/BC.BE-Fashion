@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -13,7 +13,6 @@
                ENU=Employee Ledger Entries];
     InsertAllowed=No;
     DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table5222;
     PageType=List;
     ActionList=ACTIONS
@@ -150,25 +149,29 @@
                 ToolTipML=[DEU=Zeigt das Buchungsdatum des Mitarbeiterpostens an.;
                            ENU=Specifies the employee entry's posting date.];
                 ApplicationArea=#BasicHR;
-                SourceExpr="Posting Date" }
+                SourceExpr="Posting Date";
+                Editable=FALSE }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegart an, zu der der Mitarbeiterposten gehört.;
                            ENU=Specifies the document type that the employee entry belongs to.];
                 ApplicationArea=#BasicHR;
-                SourceExpr="Document Type" }
+                SourceExpr="Document Type";
+                Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die Belegnummer des Mitarbeiterpostens an.;
                            ENU=Specifies the employee entry's document number.];
                 ApplicationArea=#BasicHR;
-                SourceExpr="Document No." }
+                SourceExpr="Document No.";
+                Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Mitarbeiters an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the number of the employee that the entry is linked to.];
                 ApplicationArea=#BasicHR;
-                SourceExpr="Employee No." }
+                SourceExpr="Employee No.";
+                Editable=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die in die Zahlungsdatei exportierte Meldung an, wenn Sie die Funktion "Zahlungen in Datei exportieren" im Fenster "Zahlungsausgangs Buch.-Blatt" verwenden.;
@@ -180,7 +183,8 @@
                 ToolTipML=[DEU=Gibt eine Beschreibung des Mitarbeiterpostens an.;
                            ENU=Specifies a description of the employee entry.];
                 ApplicationArea=#BasicHR;
-                SourceExpr=Description }
+                SourceExpr=Description;
+                Editable=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlungsmethode an, die zum Leisten der Zahlung verwendet wurde, durch die der Posten erstellt wurde.;
@@ -246,13 +250,57 @@
                 ToolTipML=[DEU=Gibt an, ob der im Posten enthaltene Betrag vollständig bezahlt wurde oder noch ein Restbetrag zum Ausgleich aussteht.;
                            ENU=Specifies whether the amount on the entry has been fully paid or there is still a remaining amount that must be applied to.];
                 ApplicationArea=#BasicHR;
-                SourceExpr=Open }
+                SourceExpr=Open;
+                Editable=FALSE }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den auszugleichenden Betrag an.;
+                           ENU=Specifies the amount to apply.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Amount to Apply";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Posten an, die ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" auswählen.;
+                           ENU=Specifies the ID of entries that will be applied to when you choose the Apply Entries action.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Applies-to ID";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten ausgeglichen wird, wenn Sie die Funktion "Posten ausgleichen" auswählen.;
+                           ENU=Specifies whether the entry will be applied to when you choose the Apply Entries action.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Applying Entry";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Posten durch den Export einer Zahlungs-Buch.-Blattzeile erstellt wurde.;
+                           ENU=Specifies that the entry was created as a result of exporting a payment journal line.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Exported to Payment File";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gläubiger an, der den Mitarbeiterbeleg gesendet hat.;
+                           ENU=Specifies the creditor who sent the employee document.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Creditor No.";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zahlung für den Mitarbeiter an.;
+                           ENU=Specifies the payment of the employee document.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Payment Reference";
+                Visible=FALSE }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postennummer an, die dem Posten zugeordnet ist.;
                            ENU=Specifies the entry number that is assigned to the entry.];
                 ApplicationArea=#BasicHR;
-                SourceExpr="Entry No." }
+                SourceExpr="Entry No.";
+                Editable=FALSE }
 
   }
   CODE

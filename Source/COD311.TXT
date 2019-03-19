@@ -4,7 +4,7 @@
   {
     Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,FN8.02;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -114,19 +114,9 @@
 
     [External]
     PROCEDURE ItemJnlLineShowWarning@15(ItemJnlLine@1000 : Record 83) : Boolean;
-    VAR
-      ItemJnlBatch_LT@5079200 : Record 233;
-      SalesLine_LT@5079202 : Record 37;
-      FashionSetup_LT@5079201 : Record 5079200;
     BEGIN
       IF NOT ShowWarningForThisItem(ItemJnlLine."Item No.") THEN
         EXIT(FALSE);
-
-      // Fashion...
-      IF ItemJnlBatch_LT.GET(ItemJnlLine."Journal Template Name",ItemJnlLine."Journal Batch Name") AND
-         NOT ItemJnlBatch_LT."Stockout Warning" THEN
-        EXIT(FALSE);
-      // ...Fashion
 
       CASE ItemJnlLine."Entry Type" OF
         ItemJnlLine."Entry Type"::Purchase,ItemJnlLine."Entry Type"::"Positive Adjmt.":
@@ -134,30 +124,6 @@
         ItemJnlLine."Entry Type"::Sale,ItemJnlLine."Entry Type"::"Negative Adjmt.",ItemJnlLine."Entry Type"::Transfer:
           ItemNetChange := -ItemJnlLine.Quantity;
       END;
-
-      // Fashion...
-      IF ItemNetChange > 0 THEN
-        EXIT;
-
-      SalesLine_LT.INIT;
-      SalesLine_LT.Type := SalesLine_LT.Type::Item;
-      SalesLine_LT."No." := ItemJnlLine."Item No.";
-      SalesLine_LT."Location Code" := ItemJnlLine."Location Code";
-      SalesLine_LT."Shipment Date" := ItemJnlLine."Posting Date";
-      SalesLine_LT.Quantity := -ItemNetChange;
-      SalesLine_LT."Variant Code" := ItemJnlLine."Variant Code";
-
-      FashionSetup_LT.GET;
-      FashionSetup_LT.TESTFIELD("Current Sales Season");  // BEDAV USC 22.09.15 Ticket 539
-      SalesLine_LT."Order Type (variable)" := FashionSetup_LT."Sales Reorder Order Type";
-
-      SalesLine_LT.Colour := ItemJnlLine.Colour;
-      SalesLine_LT."Size Run" := ItemJnlLine."Size Run";
-      SalesLine_LT.Size := ItemJnlLine.Size;
-      SalesLine_LT."Order Season" := FashionSetup_LT."Current Sales Season";
-      CheckSalesLineAvailability_FN(SalesLine_LT,SalesLine_LT,TRUE);
-
-      { instead of:
       EXIT(
         ShowWarning(
           ItemJnlLine."Item No.",
@@ -169,8 +135,6 @@
           0,
           0D,
           0D));
-      }
-      // ...Fashion
     END;
 
     [External]
@@ -220,11 +184,6 @@
 
       IF SalesLine."Document Type" = SalesLine."Document Type"::Order THEN
         UseOrderPromise := TRUE;
-
-      // Fashion...
-      CheckSalesLineAvailability_FN(SalesLine,OldSalesLine,FALSE);
-
-      { instead of:
       EXIT(
         ShowWarning(
           SalesLine."No.",
@@ -236,8 +195,6 @@
           OldItemNetChange,
           SalesLine."Shipment Date",
           OldSalesLine."Shipment Date"));
-      }
-      // ...Fashion
     END;
 
     LOCAL PROCEDURE ShowWarning@13(ItemNoArg@1000 : Code[20];ItemVariantCodeArg@1001 : Code[10];ItemLocationCodeArg@1002 : Code[10];UnitOfMeasureCodeArg@1004 : Code[10];QtyPerUnitOfMeasureArg@1005 : Decimal;NewItemNetChangeArg@1006 : Decimal;OldItemNetChangeArg@1007 : Decimal;ShipmentDateArg@1008 : Date;OldShipmentDateArg@1009 : Date) : Boolean;
@@ -659,85 +616,7 @@
         DATABASE::Item);
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
     BEGIN
-    END;
-
-    PROCEDURE CheckSalesLineAvailability_FN@5079200(SalesLine_PT@5079202 : Record 37;OldSalesLine_PT@5079201 : Record 37;SetSalesHeader_P@5079200 : Boolean);
-    VAR
-      FashionSetup_LT@5079211 : Record 5079200;
-      SalesHeader_LT@5079210 : Record 36;
-      MatrixBufferTemp_LTT@5079209 : TEMPORARY Record 5079202;
-      MatrixMgt_LC@5079208 : Codeunit 5079202;
-      SlsLineMatrix_LP@5079207 : Page 5079313;
-      RecRef_LTR@5079206 : RecordRef;
-      FieldRef_LFR@5079205 : FieldRef;
-      Index_L@5079204 : Integer;
-      FieldNo_L@5079203 : Integer;
-      OrderType_LT@5407620 : Record 5079204;
-    BEGIN
-      // Fashion...
-      // TK 30.06.2015 Ticket 464
-      IF NOT (OrderType_LT.GET(OrderType_LT.Type::Sale,SalesLine_PT."Order Type (variable)")
-             AND OrderType_LT."Check Availability")
-             OR (SalesLine_PT."Variant Code" = '')
-      THEN
-        EXIT;
-      // Ende
-
-      MatrixMgt_LC.SetNoWindows(TRUE);
-      MatrixMgt_LC.SetAttributeFilters(SalesLine_PT.Colour,SalesLine_PT."Size Run",SalesLine_PT.Size);
-
-      IF SetSalesHeader_P THEN BEGIN
-        SalesHeader_LT.INIT;
-        SalesHeader_LT."Location Code" := SalesLine_PT."Location Code";
-        SalesHeader_LT."Shipment Date" := SalesLine_PT."Shipment Date";
-        MatrixMgt_LC.SetSalesHeader(SalesHeader_LT);
-      END;
-
-      MatrixMgt_LC.CreateMatrixFromSalesLine(SalesLine_PT,MatrixBufferTemp_LTT,FALSE,TRUE);
-
-      SlsLineMatrix_LP.SetMatrixBuffer(MatrixBufferTemp_LTT);
-
-      MatrixBufferTemp_LTT.RESET;
-      MatrixBufferTemp_LTT.SETRANGE("Line Type",MatrixBufferTemp_LTT."Line Type"::Size);
-      IF MatrixBufferTemp_LTT.FINDFIRST THEN BEGIN
-        RecRef_LTR.GETTABLE(MatrixBufferTemp_LTT);
-        FOR Index_L := MatrixBufferTemp_LTT.FIELDNO("Field 1") TO MatrixBufferTemp_LTT.FIELDNO("Field 20") DO BEGIN
-          IF FORMAT(RecRef_LTR.FIELD(Index_L)) = SalesLine_PT.Size THEN BEGIN
-            FieldNo_L := Index_L;
-            Index_L := MatrixBufferTemp_LTT.FIELDNO("Field 20");
-          END;
-        END;
-
-        MatrixBufferTemp_LTT.RESET;
-        MatrixBufferTemp_LTT.SETRANGE("Line Type",MatrixBufferTemp_LTT."Line Type"::Quantity);
-        MatrixBufferTemp_LTT.SETRANGE("Delivery Date",OldSalesLine_PT."Shipment Date");
-        IF MatrixBufferTemp_LTT.FINDFIRST THEN BEGIN
-          RecRef_LTR.GETTABLE(MatrixBufferTemp_LTT);
-          FieldRef_LFR := RecRef_LTR.FIELD(FieldNo_L);
-          FieldRef_LFR.VALUE(FORMAT(SalesLine_PT.Quantity));
-
-          IF OldSalesLine_PT."Shipment Date" <> SalesLine_PT."Shipment Date" THEN BEGIN
-            FieldRef_LFR := RecRef_LTR.FIELD(MatrixBufferTemp_LTT.FIELDNO("Delivery Date"));
-            FieldRef_LFR.VALUE(SalesLine_PT."Shipment Date");
-          END;
-
-          RecRef_LTR.MODIFY;
-
-          MatrixBufferTemp_LTT.GET(MatrixBufferTemp_LTT."Entry No.");
-          SlsLineMatrix_LP.CheckAvailability(FieldNo_L,MatrixBufferTemp_LTT,SalesLine_PT,TRUE,MatrixBufferTemp_LTT);
-        END;
-      END;
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV TK 30.06.2015 Ticket 464
-      BEDAV USC 22.09.15 Ticket 539 - Testfield eingebaut
-    }
     END.
   }
 }

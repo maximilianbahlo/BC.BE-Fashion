@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -115,6 +115,7 @@
       ConfigQuestionArea@1003 : Record 8611;
       Field@1002 : Record 2000000041;
       ConfigQuestionnaireMgt@1000 : Codeunit 8610;
+      ConfigPackageMgt@1005 : Codeunit 8611;
       Fields@1001 : Page 6218;
     BEGIN
       ConfigQuestionArea.GET("Questionnaire Code","Question Area Code");
@@ -122,8 +123,7 @@
       IF ConfigQuestionArea."Table ID" = 0 THEN
         EXIT;
 
-      Field.SETRANGE(TableNo,ConfigQuestionArea."Table ID");
-      Field.SETRANGE(Class,Field.Class::Normal);
+      ConfigPackageMgt.SetFieldFilter(Field,ConfigQuestionArea."Table ID",0);
       Fields.SETTABLEVIEW(Field);
       Fields.LOOKUPMODE := TRUE;
       Fields.EDITABLE := FALSE;

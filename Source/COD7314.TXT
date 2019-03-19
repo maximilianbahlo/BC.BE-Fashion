@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       ReservEntry@1008 : Record 337;
       ReservEntry2@1007 : Record 337;
       ReservQtyonInvt@1006 : Decimal;
+      PickQty@1012 : Decimal;
     BEGIN
       // Returns the reserved quantity against ILE for the demand line
       IF SourceType = DATABASE::"Prod. Order Component" THEN BEGIN
@@ -49,11 +50,13 @@
             UNTIL ReservEntry2.NEXT = 0;
         UNTIL ReservEntry.NEXT = 0;
 
-      IF HandleResPickAndShipQty THEN
-        ReservQtyonInvt -=
-          CalcLineReservQtyOnPicksShips(ReservEntry."Source Type",ReservEntry."Source Subtype",
-            ReservEntry."Source ID",ReservEntry."Source Ref. No.",ReservEntry."Source Prod. Order Line",
-            -ReservQtyonInvt,WarehouseActivityLine);
+      IF HandleResPickAndShipQty THEN BEGIN
+        PickQty := CalcRegisteredAndOutstandingPickQty(ReservEntry,WarehouseActivityLine);
+        IF ReservQtyonInvt > PickQty THEN
+          ReservQtyonInvt -= PickQty
+        ELSE
+          ReservQtyonInvt := 0;
+      END;
 
       EXIT(ReservQtyonInvt);
     END;
@@ -64,6 +67,8 @@
       ReservEntry@1000 : Record 337;
       TempReservEntryBuffer@1001 : TEMPORARY Record 7360;
       ResPickShipQty@1007 : Decimal;
+      QtyPicked@1008 : Decimal;
+      QtyToPick@1006 : Decimal;
     BEGIN
       // Returns the reserved part of the sum of outstanding quantity on pick lines and
       // quantity on shipment lines picked but not yet shipped for a given item
@@ -74,64 +79,35 @@
       ReservEntry.SETRANGE("Location Code",LocationCode);
       ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       ReservEntry.SETRANGE(Positive,FALSE);
-      IF ReservEntry.FINDSET THEN BEGIN
+      IF NOT ReservEntry.FINDSET THEN
+        EXIT(0);
+
+      WITH TempReservEntryBuffer DO BEGIN
         REPEAT
-          TempReservEntryBuffer.TRANSFERFIELDS(ReservEntry);
-          IF TempReservEntryBuffer.FIND THEN BEGIN
-            TempReservEntryBuffer."Quantity (Base)" += ReservEntry."Quantity (Base)";
-            TempReservEntryBuffer.MODIFY
+          TRANSFERFIELDS(ReservEntry);
+          IF FIND THEN BEGIN
+            "Quantity (Base)" += ReservEntry."Quantity (Base)";
+            MODIFY;
           END ELSE
-            TempReservEntryBuffer.INSERT;
+            INSERT;
         UNTIL ReservEntry.NEXT = 0;
 
-        IF TempReservEntryBuffer.FINDSET THEN
+        IF FINDSET THEN
           REPEAT
-            ResPickShipQty +=
-              CalcLineReservQtyOnPicksShips(TempReservEntryBuffer."Source Type",
-                TempReservEntryBuffer."Source Subtype",TempReservEntryBuffer."Source ID",TempReservEntryBuffer."Source Ref. No.",
-                TempReservEntryBuffer."Source Prod. Order Line",TempReservEntryBuffer."Quantity (Base)",WarehouseActivityLine);
-          UNTIL TempReservEntryBuffer.NEXT = 0;
+            QtyPicked :=
+              CalcQtyRegisteredPick(
+                LocationCode,"Source Type","Source Subtype","Source ID","Source Ref. No.","Source Prod. Order Line");
+            QtyToPick :=
+              CalcQtyOutstandingPick(
+                "Source Type","Source Subtype","Source ID","Source Ref. No.","Source Prod. Order Line",WarehouseActivityLine);
+            IF -"Quantity (Base)" > QtyPicked + QtyToPick THEN
+              ResPickShipQty += (QtyPicked + QtyToPick)
+            ELSE
+              ResPickShipQty += -"Quantity (Base)";
+          UNTIL NEXT = 0;
+
+        EXIT(ResPickShipQty);
       END;
-
-      EXIT(ResPickShipQty);
-    END;
-
-    [External]
-    PROCEDURE CalcLineReservQtyOnPicksShips@47(SourceType@1006 : Integer;SourceSubType@1003 : Option;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;SourceProdOrderLine@1000 : Integer;ReservedQtyBase@1009 : Decimal;VAR WarehouseActivityLine@1010 : Record 5767) : Decimal;
-    VAR
-      WhseActivityLine@1004 : Record 5767;
-      PickedNotYetShippedQty@1007 : Decimal;
-      OutstandingQtyOnPickLines@1008 : Decimal;
-    BEGIN
-      // Returns the reserved part of the sum of outstanding quantity on pick lines and
-      // quantity on shipment lines picked but not yet shipped for a given demand line
-      IF SourceType = DATABASE::"Prod. Order Component" THEN
-        PickedNotYetShippedQty := CalcQtyPickedOnProdOrderComponentLine(SourceSubType,SourceID,SourceProdOrderLine,SourceRefNo)
-      ELSE
-        PickedNotYetShippedQty := CalcQtyPickedOnWhseShipmentLine(SourceType,SourceSubType,SourceID,SourceRefNo);
-
-      IF SourceType = DATABASE::"Prod. Order Component" THEN
-        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,-1,TRUE)
-      ELSE
-        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
-
-      WhseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
-      WhseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
-      OutstandingQtyOnPickLines := WhseActivityLine."Qty. Outstanding (Base)";
-
-      // For not yet committed warehouse activity lines
-      IF SourceType = DATABASE::"Prod. Order Component" THEN
-        WarehouseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,-1,TRUE)
-      ELSE
-        WarehouseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
-      WarehouseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
-      WarehouseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
-      OutstandingQtyOnPickLines += WarehouseActivityLine."Qty. Outstanding (Base)";
-
-      IF -ReservedQtyBase > (PickedNotYetShippedQty + OutstandingQtyOnPickLines) THEN
-        EXIT(PickedNotYetShippedQty + OutstandingQtyOnPickLines);
-
-      EXIT(-ReservedQtyBase);
     END;
 
     [External]
@@ -158,7 +134,9 @@
           QtyReceivedNotAvail := CalcQtyRcvdNotAvailable(Location.Code,"No.",VariantCode);
 
         QtyAssgndtoPick := CalcQtyAssgndtoPick(Location,"No.",VariantCode,'');
-        QtyShipped := CalcQtyShipped(Location,"No.",VariantCode);
+
+        IF Location.RequireShipment(Location.Code) THEN
+          QtyShipped := CalcQtyShipped(Location,"No.",VariantCode);
         QtyReservedOnPickShip := CalcReservQtyOnPicksShips(Location.Code,"No.",VariantCode,WarehouseActivityLine);
         QtyOnDedicatedBins := CalcQtyOnDedicatedBins(Location.Code,"No.",VariantCode,'','');
 
@@ -356,6 +334,47 @@
         CALCSUMS("Qty. Picked (Base)","Qty. Shipped (Base)");
         EXIT("Qty. Picked (Base)" - "Qty. Shipped (Base)");
       END;
+    END;
+
+    PROCEDURE CalcRegisteredAndOutstandingPickQty@12(ReservationEntry@1001 : Record 337;VAR WarehouseActivityLine@1000 : Record 5767) : Decimal;
+    BEGIN
+      WITH ReservationEntry DO
+        EXIT(
+          CalcQtyRegisteredPick(
+            "Location Code","Source Type","Source Subtype","Source ID","Source Ref. No.","Source Prod. Order Line") +
+          CalcQtyOutstandingPick(
+            "Source Type","Source Subtype","Source ID","Source Ref. No.","Source Prod. Order Line",WarehouseActivityLine));
+    END;
+
+    LOCAL PROCEDURE CalcQtyRegisteredPick@11(LocationCode@1005 : Code[10];SourceType@1004 : Integer;SourceSubType@1003 : Option;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;SourceProdOrderLine@1000 : Integer) : Decimal;
+    VAR
+      Location@1006 : Record 14;
+    BEGIN
+      IF SourceType = DATABASE::"Prod. Order Component" THEN
+        EXIT(CalcQtyPickedOnProdOrderComponentLine(SourceSubType,SourceID,SourceProdOrderLine,SourceRefNo));
+
+      IF Location.RequireShipment(LocationCode) THEN
+        EXIT(CalcQtyPickedOnWhseShipmentLine(SourceType,SourceSubType,SourceID,SourceRefNo));
+
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalcQtyOutstandingPick@10(SourceType@1005 : Integer;SourceSubType@1004 : Option;SourceID@1003 : Code[20];SourceRefNo@1002 : Integer;SourceProdOrderLine@1001 : Integer;VAR WarehouseActivityLine@1000 : Record 5767) : Decimal;
+    VAR
+      WhseActivityLine@1006 : Record 5767;
+    BEGIN
+      IF SourceType = DATABASE::"Prod. Order Component" THEN
+        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,-1,TRUE)
+      ELSE
+        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
+      WhseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
+      WhseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
+
+      // For not yet committed warehouse activity lines
+      WarehouseActivityLine.COPYFILTERS(WhseActivityLine);
+      WarehouseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
+
+      EXIT(WhseActivityLine."Qty. Outstanding (Base)" + WarehouseActivityLine."Qty. Outstanding (Base)");
     END;
 
     BEGIN

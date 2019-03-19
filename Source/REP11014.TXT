@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -212,9 +212,9 @@
 
       { 1140000;2;Field     ;
                   Name=Format Type;
-                  CaptionML=[DEU=Export Format Type;
+                  CaptionML=[DEU=Exportformattyp;
                              ENU=Export Format Type];
-                  ToolTipML=[DEU=Specifies the export file format type.;
+                  ToolTipML=[DEU=Gibt den Formattyp der Exportdatei an.;
                              ENU=Specifies the export file format type.];
                   OptionCaptionML=[DEU=ASCII,XML;
                                    ENU=ASCII,XML];
@@ -223,9 +223,9 @@
 
       { 1140001;2;Field     ;
                   Name=Test Submission;
-                  CaptionML=[DEU=Test Submission;
+                  CaptionML=[DEU=Testübermittlung;
                              ENU=Test Submission];
-                  ToolTipML=[DEU=Specifies if the exported XML will be used for test submission.;
+                  ToolTipML=[DEU=Gibt an, ob die exportierte XML-Datei zur Testübermittlung verwendet wird.;
                              ENU=Specifies if the exported XML will be used for test submission.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=TestSubmission }

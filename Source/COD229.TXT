@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN11.02;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -50,10 +50,9 @@
     VAR
       ReportSelections@1001 : Record 77;
     BEGIN
-      //BEterna TK 30.05.18 #1144
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type");
       PurchHeader.SETRANGE("No.",PurchHeader."No.");
-      //Ende
+      CalcPurchDisc(PurchHeader);
+
       ReportSelections.PrintWithGUIYesNoVendor(
         GetPurchDocTypeUsage(PurchHeader),PurchHeader,TRUE,PurchHeader.FIELDNO("Buy-from Vendor No."));
     END;
@@ -458,49 +457,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE "###FASHION###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE EmailPurchOrder_FN@5079201(PurchaseHeader_PT@5079200 : Record 38);
-    BEGIN
-      DoPrintPurchHeader_FN(PurchaseHeader_PT,TRUE);  // Fashion
-    END;
-
-    LOCAL PROCEDURE DoPrintPurchHeader_FN@5079202(PurchHeader_PT@1000 : Record 38;SendAsEmail_P@5079200 : Boolean);
-    VAR
-      ReportSelection_LT@1001 : Record 77;
-      DocName_L@5079203 : Text[10];
-      QuoteTxt_L@5079202 : TextConst 'DEU=Angebot;ENU=Quote';
-      OrderTxt_L@5079201 : TextConst 'DEU=Auftrag;ENU=Order';
-    BEGIN
-      // Fashion...
-      PurchHeader_PT.SETRANGE("No.",PurchHeader_PT."No.");
-      CalcPurchDisc(PurchHeader_PT);
-      IF SendAsEmail_P THEN BEGIN
-        CASE PurchHeader_PT."Document Type" OF
-          PurchHeader_PT."Document Type"::Quote:
-            DocName_L := QuoteTxt_L;
-          PurchHeader_PT."Document Type"::"Blanket Order":
-            DocName_L := '';
-          PurchHeader_PT."Document Type"::Order:
-            DocName_L := OrderTxt_L;
-          PurchHeader_PT."Document Type"::"Return Order":
-            DocName_L := '';
-        END;
-        ReportSelection_LT.SendEmailToVendor(
-          GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."No.",DocName_L,TRUE,PurchHeader_PT."Buy-from Vendor No.")
-      END ELSE
-        ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT.FIELDNO("Buy-from Vendor No."));
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-      - Erweiterungen für E-Mail-Versand von Einkaufsbelegen auf Basis der Sales-Funktionen
-      - BEterna TK 30.05.18 #1144
-    }
     END.
   }
 }

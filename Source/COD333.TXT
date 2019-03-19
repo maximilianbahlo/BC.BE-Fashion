@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN6.02;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -446,12 +446,7 @@
         PurchOrderLine."Line No." := NextLineNo;
         PurchOrderLine.VALIDATE(Type,Type);
         PurchOrderLine.VALIDATE("No.","No.");
-
-        // Fashion...
-        // statt: PurchOrderLine."Variant Code" := "Variant Code";
-        PurchOrderLine.VALIDATE("Variant Code","Variant Code");
-        // ...Fashion
-
+        PurchOrderLine."Variant Code" := "Variant Code";
         PurchOrderLine.VALIDATE("Location Code","Location Code");
         PurchOrderLine.VALIDATE("Unit of Measure Code","Unit of Measure Code");
         PurchOrderLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
@@ -617,6 +612,8 @@
             PurchOrderHeader."Ship-to Post Code" := SalesHeader."Ship-to Post Code";
             PurchOrderHeader."Ship-to City" := SalesHeader."Ship-to City";
             PurchOrderHeader."Ship-to Contact" := SalesHeader."Ship-to Contact";
+            PurchOrderHeader."Ship-to County" := SalesHeader."Ship-to County";
+            PurchOrderHeader."Ship-to Country/Region Code" := SalesHeader."Ship-to Country/Region Code";
           END;
         IF SpecialOrder THEN
           IF Vendor.GET(PurchOrderHeader."Buy-from Vendor No.") THEN

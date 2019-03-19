@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN11.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -260,6 +260,10 @@
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
     { 29  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   OnValidate=BEGIN
+                                                                ValidateSalesPerson;
+                                                              END;
+
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
@@ -332,6 +336,28 @@
     { 140 ;   ;Image               ;Media         ;ExtendedDatatype=Person;
                                                    CaptionML=[DEU=Abbildung;
                                                               ENU=Image] }
+    { 150 ;   ;Privacy Blocked     ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "Privacy Blocked" THEN
+                                                                  IF Minor THEN
+                                                                    IF NOT "Parental Consent Received" THEN
+                                                                      ERROR(ParentalConsentReceivedErr,"No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Datenschutzsperre;
+                                                              ENU=Privacy Blocked] }
+    { 151 ;   ;Minor               ;Boolean       ;OnValidate=BEGIN
+                                                                IF Minor THEN
+                                                                  VALIDATE("Privacy Blocked",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Minderjährig;
+                                                              ENU=Minor] }
+    { 152 ;   ;Parental Consent Received;Boolean  ;OnValidate=BEGIN
+                                                                VALIDATE("Privacy Blocked",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Zustimmung eines Erziehungsberechtigten erhalten;
+                                                              ENU=Parental Consent Received] }
     { 5050;   ;Type                ;Option        ;OnValidate=BEGIN
                                                                 IF (CurrFieldNo <> 0) AND ("No." <> '') THEN BEGIN
                                                                   TypeChange;
@@ -724,61 +750,6 @@
     { 8050;   ;Xrm Id              ;GUID          ;CaptionML=[DEU=Xrm-ID;
                                                               ENU=Xrm Id];
                                                    Editable=No }
-    { 5079200;;Turnover            ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Contact),
-                                                                                                                       Source No.=FIELD(No.),
-                                                                                                                       Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Umsatz;
-                                                              ENU=Turnover];
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079203;;Salesperson         ;Boolean       ;CaptionML=[DEU=Angestellter;
-                                                              ENU=Salesperson];
-                                                   Description=FN CRM }
-    { 5079204;;Customer No.        ;Code20        ;TableRelation=Customer;
-                                                   CaptionML=[DEU=Debitorennr.;
-                                                              ENU=Customer No.];
-                                                   Description=FN CRM }
-    { 5079205;;Turnover as Customer;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Customer),
-                                                                                                                      Source No.=FIELD(Customer No.),
-                                                                                                                      Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Umsatz als Debitor;
-                                                              ENU=Turnover as Customer];
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079207;;Regular Branch      ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Stammfiliale;
-                                                              ENU=Regular Branch];
-                                                   Description=FN CRM }
-    { 5079208;;Buys                ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
-                                                                                                        Positive=CONST(No),
-                                                                                                        Source Type=CONST(Contact),
-                                                                                                        Source No.=FIELD(No.),
-                                                                                                        Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Käufe;
-                                                              ENU=Buys];
-                                                   DecimalPlaces=0:3;
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079209;;Returns             ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
-                                                                                                        Positive=CONST(Yes),
-                                                                                                        Source Type=CONST(Contact),
-                                                                                                        Source No.=FIELD(No.),
-                                                                                                        Posting Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Retouren;
-                                                              ENU=Returns];
-                                                   DecimalPlaces=0:3;
-                                                   Description=FN CRM;
-                                                   Editable=No }
-    { 5079210;;Retail Actions      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Segment Line" WHERE (Contact No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Aktionen;
-                                                              ENU=Retail Actions];
-                                                   Description=FN CRM;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -794,10 +765,6 @@
     {    ;City                                     }
     {    ;Post Code                                }
     {    ;Phone No.                                }
-    {    ;Name,First Name,City,Post Code,Address  ;MaintainSIFTIndex=No }
-    {    ;Country/Region Code                     ;MaintainSIFTIndex=No }
-    {    ;First Name                              ;MaintainSIFTIndex=No }
-    {    ;Customer No.                            ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -817,6 +784,7 @@
       RelatedRecordIsCreatedMsg@1009 : TextConst '@@@=The Customer record has been created.;DEU=Der %1-Datensatz wurde erstellt.;ENU=The %1 record has been created.';
       Text010@1010 : TextConst 'DEU=%1 %2 ist nicht mit einer anderen Tabelle verknüpft.;ENU=The %2 record of the %1 is not linked with any other table.';
       RMSetup@1012 : Record 5079;
+      Salesperson@1927 : Record 13;
       DuplMgt@1015 : Codeunit 5060;
       NoSeriesMgt@1016 : Codeunit 396;
       UpdateCustVendBank@1017 : Codeunit 5055;
@@ -829,10 +797,14 @@
       Text021@1023 : TextConst 'DEU=Sie müssen formelle und informelle Anredeformeln in der Sprache %1 für den Kontakt %2 einrichten.;ENU=You have to set up formal and informal salutation formulas in %1  language for the %2 contact.';
       Text022@1034 : TextConst 'DEU=Die Erstellung des Debitors wurde abgebrochen.;ENU=The creation of the customer has been aborted.';
       Text033@1008 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
-      FashionNoMessage_G@5079200 : Boolean;
       SelectContactErr@1004 : TextConst 'DEU=Sie müssen einen vorhandenen Kontakt auswählen.;ENU=You must select an existing contact.';
       AlreadyExistErr@1024 : TextConst '@@@="%1=Contact table caption;%2=Contact number;%3=Contact Business Relation table caption;%4=Contact Business Relation Link to Table value;%5=Contact Business Relation number";DEU=%1 %2 hat bereits eine %3 mit %4 %5.;ENU=%1 %2 already has a %3 with %4 %5.';
       HideValidationDialog@1025 : Boolean;
+      PrivacyBlockedPostErr@1013 : TextConst '@@@="%1=contact no.";DEU=Sie können diese Belegart nicht buchen, weil der Kontakt %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot post this type of document because contact %1 is blocked due to privacy.';
+      PrivacyBlockedCreateErr@1011 : TextConst '@@@="%1=contact no.";DEU=Sie können diese Belegart nicht erstellen, weil der Kontakt %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot create this type of document because contact %1 is blocked due to privacy.';
+      PrivacyBlockedGenericErr@1014 : TextConst '@@@="%1=contact no.";DEU=Sie können den Kontakt %1 nicht verwenden, weil er als aus Datenschutzgründen gesperrt markiert ist.;ENU=You cannot use contact %1 because they are marked as blocked due to privacy.';
+      ParentalConsentReceivedErr@1026 : TextConst '@@@="%1=contact no.";DEU="""Datenschutzsperre"" kann erst gelöscht werden, wenn ""Zustimmung eines Erziehungsberechtigten erhalten"" für den minderjährigen Kontakt %1 auf ""true"" festgelegt ist.";ENU=Privacy Blocked cannot be cleared until Parental Consent Received is set to true for minor contact %1.';
+      ProfileForMinorErr@1027 : TextConst 'DEU=Sie können keine Profile von Kontakten verwenden, die als "Minderjährig" markiert sind.;ENU=You cannot use profiles for contacts marked as Minor.';
 
     [External]
     PROCEDURE OnModify@4(xRec@1005 : Record 5050);
@@ -1072,11 +1044,11 @@
       CustTemplate@1003 : Record 5105;
       DefaultDim@1005 : Record 352;
       DefaultDim2@1004 : Record 352;
-      Contact2_LT@5079200 : Record 5050;
       ContBusRel@1008 : Record 5054;
       OfficeMgt@1002 : Codeunit 1630;
     BEGIN
       CheckForExistingRelationships(ContBusRel."Link to Table"::Customer);
+      CheckIfPrivacyBlockedGeneric;
       RMSetup.GET;
       RMSetup.TESTFIELD("Bus. Rel. Code for Customers");
 
@@ -1099,11 +1071,7 @@
       UpdateCustVendBank.UpdateCustomer(Rec,ContBusRel);
 
       Cust.GET(ContBusRel."No.");
-      // Fashion...
-      // statt:
-      // IF Type = Type::Company THEN BEGIN
-      IF (Type=Type::Company) AND (Cust.Name = '') THEN BEGIN
-      // ...Fashion
+      IF Type = Type::Company THEN BEGIN
         Cust.VALIDATE(Name,"Company Name");
         Cust.VALIDATE("Country/Region Code","Country/Region Code");
       END;
@@ -1156,16 +1124,8 @@
       IF OfficeMgt.IsAvailable THEN
         PAGE.RUN(PAGE::"Customer Card",Cust)
       ELSE
-      // Fashion...
-      BEGIN
-        Contact2_LT.GET("No.");
-        Contact2_LT."Customer No." := Cust."No.";
-        Contact2_LT.MODIFY;
-        // ...Fashion
-        IF NOT FashionNoMessage_G  THEN  // Fashion
         IF NOT HideValidationDialog THEN
           MESSAGE(RelatedRecordIsCreatedMsg,Cust.TABLECAPTION);
-      END; //Fashion
     END;
 
     [External]
@@ -1177,6 +1137,7 @@
       OfficeMgt@1002 : Codeunit 1630;
     BEGIN
       CheckForExistingRelationships(ContBusRel."Link to Table"::Vendor);
+      CheckIfPrivacyBlockedGeneric;
       TESTFIELD("Company No.");
       RMSetup.GET;
       RMSetup.TESTFIELD("Bus. Rel. Code for Vendors");
@@ -1239,6 +1200,8 @@
       ContBusRel."No." := BankAcc."No.";
       ContBusRel.INSERT(TRUE);
 
+      CheckIfPrivacyBlockedGeneric;
+
       UpdateCustVendBank.UpdateBankAccount(ContComp,ContBusRel);
 
       IF NOT HideValidationDialog THEN
@@ -1252,6 +1215,7 @@
       ContBusRel@1000 : Record 5054;
     BEGIN
       CheckForExistingRelationships(ContBusRel."Link to Table"::Customer);
+      CheckIfPrivacyBlockedGeneric;
       RMSetup.GET;
       RMSetup.TESTFIELD("Bus. Rel. Code for Customers");
       CreateLink(
@@ -1273,6 +1237,7 @@
       ContBusRel@1001 : Record 5054;
     BEGIN
       CheckForExistingRelationships(ContBusRel."Link to Table"::Vendor);
+      CheckIfPrivacyBlockedGeneric;
       TESTFIELD("Company No.");
       RMSetup.GET;
       RMSetup.TESTFIELD("Bus. Rel. Code for Vendors");
@@ -1287,6 +1252,7 @@
     VAR
       ContBusRel@1001 : Record 5054;
     BEGIN
+      CheckIfPrivacyBlockedGeneric;
       TESTFIELD("Company No.");
       RMSetup.GET;
       RMSetup.TESTFIELD("Bus. Rel. Code for Bank Accs.");
@@ -1313,6 +1279,7 @@
     VAR
       TempSegmentLine@1000 : TEMPORARY Record 5077;
     BEGIN
+      CheckIfPrivacyBlockedGeneric;
       TempSegmentLine.CreateInteractionFromContact(Rec);
     END;
 
@@ -1802,15 +1769,6 @@
       END;
     END;
 
-    PROCEDURE "###FASHION###"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE SetNoMessage_FN@5079200(NoMessage_P@1117300000 : Boolean);
-    BEGIN
-      FashionNoMessage_G := NoMessage_P; // Fashion
-    END;
-
     LOCAL PROCEDURE GetCompNo@19(ContactText@1000 : Text) : Text;
     VAR
       Contact@1001 : Record 5050;
@@ -1972,6 +1930,7 @@
     VAR
       SalesHeader@1001 : Record 36;
     BEGIN
+      CheckIfPrivacyBlockedGeneric;
       SalesHeader.INIT;
       SalesHeader.VALIDATE("Document Type",SalesHeader."Document Type"::Quote);
       SalesHeader.INSERT(TRUE);
@@ -1990,6 +1949,35 @@
       ContBusRel.SETRANGE("Contact No.","No.");
       ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Customer);
       EXIT(ContBusRel.FINDFIRST);
+    END;
+
+    PROCEDURE CheckIfMinorForProfiles@52();
+    BEGIN
+      IF Minor THEN
+        ERROR(ProfileForMinorErr);
+    END;
+
+    PROCEDURE CheckIfPrivacyBlocked@48(IsPosting@1000 : Boolean);
+    BEGIN
+      IF "Privacy Blocked" THEN BEGIN
+        IF IsPosting THEN
+          ERROR(PrivacyBlockedPostErr,"No.");
+        ERROR(PrivacyBlockedCreateErr,"No.");
+      END;
+    END;
+
+    PROCEDURE CheckIfPrivacyBlockedGeneric@50();
+    BEGIN
+      IF "Privacy Blocked" THEN
+        ERROR(PrivacyBlockedGenericErr,"No.");
+    END;
+
+    LOCAL PROCEDURE ValidateSalesPerson@433();
+    BEGIN
+      IF "Salesperson Code" <> '' THEN
+        IF Salesperson.GET("Salesperson Code") THEN
+          IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
+            ERROR(Salesperson.GetPrivacyBlockedGenericText(Salesperson,TRUE))
     END;
 
     [Integration(TRUE)]
@@ -2156,12 +2144,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Name,First Name,City,Post Code,Address  => Contact Selection
-                     Country/Region Code  => Contact Selection
-                     First Name  => Contact Selection
-                     Customer No.  => Contact Selection
-    }
     END.
   }
 }

@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP10.00,CH,FA;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -87,17 +87,6 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
-                               END;
-                                }
-      { 5157807 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 PmtTools@5157893 : Codeunit 5157892;
-                               BEGIN
-                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
                                END;
                                 }
       { 41      ;1   ;ActionGroup;
@@ -332,17 +321,6 @@
                                  ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
-      { 5483221 ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Anlagen;
-                                 ENU=&Fixed Assets];
-                      Image=FixedAssets }
-      { 5483220 ;2   ;Action    ;
-                      Name=CreateFAfromTemplate;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -385,9 +363,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
-
-    { 5157806;2;Field     ;
-                SourceExpr=CodedLine }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, der dem Posten in der Buch.-Blattzeile entspricht.;
@@ -441,12 +416,6 @@
                              ShowShortcutDimCode(ShortcutDimCode);
                            END;
                             }
-
-    { 5157808;2;Field     ;
-                CaptionML=[DEU=Belegeingangsdatum;
-                           ENU=Document Entrance Date];
-                SourceExpr="Invoice Entrance Date";
-                Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
@@ -745,22 +714,11 @@
                 SourceExpr="Inv. Discount (LCY)";
                 Visible=FALSE }
 
-    { 5157801;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                SourceExpr="Mandate ID";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
@@ -974,34 +932,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields added
-                      - New MenuItem on Button Line (Single Payment)
-      CH   20.05.10   OPplus Payment CH
-                      - New Field added
-      FA   01.01.17   Fixed Asset
-                      - PageAction added
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields added
-                      - New MenuItem on Button Line (Single Payment)
-      CH   20.05.10   OPplus Payment CH
-                      - New Field added
-      FA   01.01.17   Fixed Asset
-                      - PageAction added
-      -----------------------------------------------------
-    }
     END.
   }
 }

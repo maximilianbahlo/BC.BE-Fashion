@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -320,6 +320,7 @@
         EXIT;
       IF NOT FindReservEntry(AssemblyHeader,OldReservEntry) THEN
         EXIT(TransferQty);
+      AssemblyHeader.CALCFIELDS("Assemble to Order");
 
       ItemJnlLine.TestItemFields(AssemblyHeader."Item No.",AssemblyHeader."Variant Code",AssemblyHeader."Location Code");
 
@@ -333,6 +334,16 @@
           THEN BEGIN
             OldReservEntry2.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive);
             OldReservEntry2.TESTFIELD("Source Type",DATABASE::"Item Ledger Entry");
+          END;
+
+          IF AssemblyHeader."Assemble to Order" AND
+             (OldReservEntry.Binding = OldReservEntry.Binding::"Order-to-Order")
+          THEN BEGIN
+            OldReservEntry2.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive);
+            IF ABS(OldReservEntry2."Qty. to Handle (Base)") < ABS(OldReservEntry."Qty. to Handle (Base)") THEN BEGIN
+              OldReservEntry."Qty. to Handle (Base)" := ABS(OldReservEntry2."Qty. to Handle (Base)");
+              OldReservEntry."Qty. to Invoice (Base)" := ABS(OldReservEntry2."Qty. to Invoice (Base)");
+            END;
           END;
 
           TransferQty := CreateReservEntry.TransferReservEntry(DATABASE::"Item Journal Line",

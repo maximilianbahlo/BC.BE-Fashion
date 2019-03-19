@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -266,27 +266,19 @@
     END;
 
     [Internal]
-    PROCEDURE ConvertValueFromBase64@9(base64Value@1001 : Text) stringValue : Text;
+    PROCEDURE ConvertValueFromBase64@9(base64Value@1001 : Text) : Text;
     VAR
-      Convert@1002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      TypeHelper@1000 : Codeunit 10;
     BEGIN
-      IF base64Value = '' THEN
-        EXIT('');
-
-      stringValue := Encoding.UTF8.GetString(Convert.FromBase64String(base64Value));
-      EXIT(stringValue);
+      EXIT(TypeHelper.ConvertValueFromBase64(base64Value));
     END;
 
     [Internal]
-    PROCEDURE ConvertValueToBase64@4(stringValue@1001 : Text) base64Value : Text;
+    PROCEDURE ConvertValueToBase64@4(stringValue@1001 : Text) : Text;
     VAR
-      Convert@1002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      TypeHelper@1000 : Codeunit 10;
     BEGIN
-      IF stringValue = '' THEN
-        EXIT('');
-
-      base64Value := Convert.ToBase64String(Encoding.UTF8.GetBytes(stringValue));
-      EXIT(base64Value);
+      EXIT(TypeHelper.ConvertValueToBase64(stringValue));
     END;
 
     BEGIN

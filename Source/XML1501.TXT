@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -368,8 +368,9 @@
                                                   Occurrence=Optional;
                                                   Import::OnAfterAssignField=VAR
                                                                                Field@1000 : Record 2000000041;
+                                                                               TypeHelper@1001 : Codeunit 10;
                                                                              BEGIN
-                                                                               IF NOT Field.GET("Workflow Step Argument"."Table No.","Workflow Step Argument"."Field No.") THEN
+                                                                               IF NOT TypeHelper.GetField("Workflow Step Argument"."Table No.","Workflow Step Argument"."Field No.",Field) THEN
                                                                                  "Workflow Step Argument"."Field No." := 0;
                                                                              END;
 

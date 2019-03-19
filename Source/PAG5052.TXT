@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.02;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -682,10 +682,8 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=City }
+                SourceExpr="Post Code";
+                Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
@@ -752,6 +750,30 @@
                            ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Search Name";
+                Visible=FALSE }
+
+    { 95  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Privacy Blocked";
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 96  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Person noch nicht die gesetzlich definierte Volljährigkeit erreicht hat. Daten von Minderjährigen werden gesperrt, bis ein Elternteil oder Vormund des Minderjährigen eine Einverständniserklärung bereitstellt. Entsperren Sie die Daten, indem Sie das Kontrollkästchen "Zustimmung eines Erziehungsberechtigten erhalten" aktivieren.;
+                           ENU=Specifies that the person's age is below the definition of adulthood as recognized by law. Data for minors is blocked until a parent or guardian of the minor provides parental consent. You unblock the data by selecting the Parental Consent Received check box.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Minor;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 97  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Erziehungsberechtigter des Minderjährigen seine Zustimmung zur Nutzung dieses Diensts durch den Minderjährigen bereitgestellt hat. Wenn dieses Kontrollkästchen aktiviert ist, können Daten für den Minderjährigen verarbeitet werden.;
+                           ENU=Specifies that a parent or guardian of the minor has provided their consent to allow the minor to use this service. When this check box is selected, data for the minor can be processed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Parental Consent Received";
+                Importance=Additional;
                 Visible=FALSE }
 
     { 1900000007;0;Container;

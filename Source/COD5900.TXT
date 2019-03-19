@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -608,10 +608,28 @@
     PROCEDURE CopyCommentLines@22(FromDocumentType@1000 : Integer;ToDocumentType@1001 : Integer;FromNo@1002 : Code[20];ToNo@1003 : Code[20]);
     VAR
       ServCommentLine@1005 : Record 5906;
+      ServiceHeader@1004 : Record 5900;
+      TableSubType@1006 : Integer;
+    BEGIN
+      CASE ToDocumentType OF
+        ServCommentLine."Table Name"::"Service Shipment Header":
+          TableSubType := ServiceHeader."Document Type"::Order;
+        ServCommentLine."Table Name"::"Service Cr.Memo Header":
+          TableSubType := ServiceHeader."Document Type"::"Credit Memo"
+      END;
+
+      CopyCommentLinesWithSubType(FromDocumentType,ToDocumentType,FromNo,ToNo,TableSubType);
+    END;
+
+    [External]
+    PROCEDURE CopyCommentLinesWithSubType@25(FromDocumentType@1000 : Integer;ToDocumentType@1001 : Integer;FromNo@1002 : Code[20];ToNo@1003 : Code[20];FromTableSubType@1007 : Integer);
+    VAR
+      ServCommentLine@1005 : Record 5906;
       ServCommentLine2@1004 : Record 5906;
     BEGIN
       ServCommentLine.RESET;
       ServCommentLine.SETRANGE("Table Name",FromDocumentType);
+      ServCommentLine.SETRANGE("Table Subtype",FromTableSubType);
       ServCommentLine.SETRANGE("No.",FromNo);
       IF ServCommentLine.FIND('-') THEN
         REPEAT

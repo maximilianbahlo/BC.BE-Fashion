@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -16,13 +16,12 @@
   CODE
   {
     VAR
-      NotAllowedToPostOutsideFiscalYearErr@1000 : TextConst 'DEU=Sie können die Buchung nicht durchführen, wenn mindestens ein Datum außerhalb des aktuellen Geschäftsjahres liegt.;ENU=You cannot post when one or more dates is outside the current fiscal year.';
       WarnUnpostedDocumentsTxt@1006 : TextConst 'DEU=Wegen nicht gebuchter Belege warnen.;ENU=Warn about unposted documents.';
       WarnUnpostedDocumentsDescriptionTxt@1005 : TextConst 'DEU=Warnung anzeigen, wenn Sie einen nicht gebuchten Beleg buchen.;ENU=Show warning when you close a document that you have not posted.';
       ConfirmAfterPostingDocumentsTxt@1004 : TextConst 'DEU=Nach dem Buchen von Belegen bestätigen.;ENU=Confirm after posting documents.';
       ConfirmAfterPostingDocumentsDescriptionTxt@1003 : TextConst 'DEU=Warnung anzeigen, wenn Sie einen Beleg buchen, in dem Sie wählen können, ob der gebuchte Beleg angezeigt werden soll.;ENU=Show warning when you post a document where you can choose to view the posted document.';
-      ConfirmPostingOutsideFiscalYearTxt@1002 : TextConst 'DEU=Buchung außerhalb des Geschäftsjahres bestätigen.;ENU=Confirm posting outside the fiscal year.';
-      ConfirmPostingOutsideFiscalYearDescriptionTxt@1001 : TextConst 'DEU=Warnung anzeigen, wenn Sie Posten buchen, bei denen das Buchungsdatum in einem anderen Geschäftsjahr liegt.;ENU=Show warning when you post entries where the posting date is in another fiscal year.';
+      ConfirmPostingAfterCurrentFiscalYearTxt@1002 : TextConst 'DEU=Confirm posting after the current fiscal year.;ENU=Confirm posting after the current fiscal year.';
+      ConfirmPostingAfterCurrentFiscalYearDescriptionTxt@1001 : TextConst 'DEU=Show warning when you post entries where the posting date is after the current fiscal year.;ENU=Show warning when you post entries where the posting date is after the current fiscal year.';
       MarkBookingAsInvoicedWarningTxt@1007 : TextConst 'DEU=Bestätigen Sie die Kennzeichnungsbuchung als fakturiert.;ENU=Confirm marking booking as invoiced.';
       MarkBookingAsInvoicedWarningDescriptionTxt@1008 : TextConst 'DEU=Zeigt eine Warnung, wenn Sie einen Buchungstermin als fakturiert kennzeichnen.;ENU=Show warning when you mark a Booking appointment as invoiced.';
       OfficeUpdateNotificationTxt@1009 : TextConst 'DEU=Benachrichtigt Benutzer bei Outlook-Add-In-Update.;ENU=Notify user of Outlook add-in update.';
@@ -37,21 +36,6 @@
         EXIT(CONFIRM(ConfirmQst));
 
       EXIT(TRUE);
-    END;
-
-    [External]
-    PROCEDURE ConfirmPostingOutsideFiscalYear@9(ConfirmQst@1003 : Text;PostingDate@1001 : Date;InstructionType@1000 : Code[50]) : Boolean;
-    VAR
-      AccountingPeriod@1002 : Record 50;
-    BEGIN
-      IF GUIALLOWED AND NOT IsEnabled(InstructionType) THEN BEGIN
-        FindNextFYStartingDate(AccountingPeriod);
-        IF PostingDate >= AccountingPeriod."Starting Date" THEN BEGIN
-          IF CONFIRM(ConfirmQst,FALSE) THEN
-            EXIT(TRUE);
-          ERROR(NotAllowedToPostOutsideFiscalYearErr);
-        END;
-      END;
     END;
 
     [External]
@@ -79,6 +63,17 @@
     END;
 
     [External]
+    PROCEDURE IsMyNotificationEnabled@91(NotificationID@1001 : GUID) : Boolean;
+    VAR
+      MyNotifications@1000 : Record 1518;
+    BEGIN
+      IF NOT MyNotifications.GET(USERID,NotificationID) THEN
+        EXIT(FALSE);
+
+      EXIT(MyNotifications.Enabled);
+    END;
+
+    [External]
     PROCEDURE ShowPostedConfirmationMessageCode@6() : Code[50];
     BEGIN
       EXIT(UPPERCASE('ShowPostedConfirmationMessage'));
@@ -97,9 +92,9 @@
     END;
 
     [External]
-    PROCEDURE PostingOutsideFiscalYearNotAllowedCode@5() : Code[50];
+    PROCEDURE PostingAfterCurrentFiscalYearNotAllowedCode@5() : Code[50];
     BEGIN
-      EXIT(UPPERCASE('PostingOutsideFiscalYearNotAllowed'));
+      EXIT(UPPERCASE('PostingAfterCurrentFiscalYearNotAllowed'));
     END;
 
     [External]
@@ -112,20 +107,6 @@
     PROCEDURE AutomaticLineItemsDialogCode@7() : Code[50];
     BEGIN
       EXIT(UPPERCASE('AutomaticallyCreateLineItemsFromOutlook'));
-    END;
-
-    LOCAL PROCEDURE FindNextFYStartingDate@11(VAR AccountingPeriod@1000 : Record 50);
-    BEGIN
-      AccountingPeriod.SETRANGE(Closed,FALSE);
-      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
-      AccountingPeriod.FINDSET;
-      // Try to get starting period of next opened fiscal year
-      IF AccountingPeriod.NEXT = 0 THEN BEGIN
-        // If not exists then get the day after the last period of opened fiscal year
-        AccountingPeriod.SETRANGE("New Fiscal Year");
-        AccountingPeriod.FINDLAST;
-        AccountingPeriod."Starting Date" := CALCDATE('<CM+1D>',AccountingPeriod."Starting Date");
-      END;
     END;
 
     [External]
@@ -153,7 +134,7 @@
     END;
 
     [External]
-    PROCEDURE GetPostingOutsideFiscalYeartNotificationId@14() : GUID;
+    PROCEDURE GetPostingAfterCurrentFiscalYeartNotificationId@14() : GUID;
     BEGIN
       EXIT('F76D6004-5EC5-4DEA-B14D-71B2AEB53ACF');
     END;
@@ -177,10 +158,10 @@
         ConfirmAfterPostingDocumentsTxt,
         ConfirmAfterPostingDocumentsDescriptionTxt,
         IsEnabled(ShowPostedConfirmationMessageCode));
-      MyNotifications.InsertDefault(GetPostingOutsideFiscalYeartNotificationId,
-        ConfirmPostingOutsideFiscalYearTxt,
-        ConfirmPostingOutsideFiscalYearDescriptionTxt,
-        IsEnabled(PostingOutsideFiscalYearNotAllowedCode));
+      MyNotifications.InsertDefault(GetPostingAfterCurrentFiscalYeartNotificationId,
+        ConfirmPostingAfterCurrentFiscalYearTxt,
+        ConfirmPostingAfterCurrentFiscalYearDescriptionTxt,
+        IsEnabled(PostingAfterCurrentFiscalYearNotAllowedCode));
       MyNotifications.InsertDefault(GetMarkBookingAsInvoicedWarningNotificationId,
         MarkBookingAsInvoicedWarningTxt,
         MarkBookingAsInvoicedWarningDescriptionTxt,
@@ -214,11 +195,11 @@
             EnableMessageForCurrentUser(AutomaticLineItemsDialogCode)
           ELSE
             DisableMessageForCurrentUser(AutomaticLineItemsDialogCode);
-        GetPostingOutsideFiscalYeartNotificationId:
+        GetPostingAfterCurrentFiscalYeartNotificationId:
           IF NewEnabledState THEN
-            EnableMessageForCurrentUser(PostingOutsideFiscalYearNotAllowedCode)
+            EnableMessageForCurrentUser(PostingAfterCurrentFiscalYearNotAllowedCode)
           ELSE
-            DisableMessageForCurrentUser(PostingOutsideFiscalYearNotAllowedCode);
+            DisableMessageForCurrentUser(PostingAfterCurrentFiscalYearNotAllowedCode);
       END;
     END;
 

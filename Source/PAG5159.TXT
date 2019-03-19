@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN7.04;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -155,10 +155,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Sell-to Contact" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Deleted manually";
-                Editable=FALSE }
-
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the entry's posting date.];
@@ -298,9 +294,6 @@
                 ApplicationArea=#Advanced;
                 SourceExpr="Payment Terms Code" }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die zugehörige Verkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the related sales invoice must be paid.];
@@ -324,9 +317,6 @@
                            ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Payment Method Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
@@ -397,9 +387,6 @@
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Advanced;
                 SourceExpr="Shipment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 82  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;

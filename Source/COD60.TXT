@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
             SalesLine.COPY(Rec);
 
             TempSalesHeader.GET("Document Type","Document No.");
-            UpdateHeader := FALSE;
+            UpdateHeader := TRUE;
             CalculateInvoiceDiscount(TempSalesHeader,TempSalesLine);
 
             IF GET(SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.") THEN;
@@ -43,7 +43,7 @@
       SalesCalcDiscountByType@1004 : Codeunit 56;
     BEGIN
       SalesSetup.GET;
-      IF NOT UpdateHeader THEN
+      IF UpdateHeader THEN
         SalesHeader.FIND; // To ensure we have the latest - otherwise update fails.
       OnBeforeCalcSalesDiscount(SalesHeader);
 
@@ -79,7 +79,7 @@
           TempVATAmountLine.GetTotalLineAmount(
             SalesHeader."Prices Including VAT",SalesHeader."Currency Code");
 
-        IF NOT UpdateHeader THEN
+        IF UpdateHeader THEN
           SalesHeader.MODIFY;
 
         IF SalesHeader."Posting Date" = 0D THEN
@@ -92,7 +92,7 @@
 
         IF CustInvDisc."Service Charge" <> 0 THEN BEGIN
           Currency.Initialize(SalesHeader."Currency Code");
-          IF UpdateHeader THEN
+          IF NOT UpdateHeader THEN
             SalesLine2.SetSalesHeader(SalesHeader);
           IF NOT TempServiceChargeLine.ISEMPTY THEN BEGIN
             TempServiceChargeLine.FINDLAST;
@@ -112,7 +112,7 @@
             SalesLine2.SETRANGE("Document No.","Document No.");
             SalesLine2.FINDLAST;
             SalesLine2.INIT;
-            IF UpdateHeader THEN
+            IF NOT UpdateHeader THEN
               SalesLine2.SetSalesHeader(SalesHeader);
             SalesLine2."Line No." := SalesLine2."Line No." + 10000;
             SalesLine2."System-Created Entry" := TRUE;
@@ -153,7 +153,7 @@
 
           SalesHeader."Invoice Discount Calculation" := SalesHeader."Invoice Discount Calculation"::"%";
           SalesHeader."Invoice Discount Value" := CustInvDisc."Discount %";
-          IF NOT UpdateHeader THEN
+          IF UpdateHeader THEN
             SalesHeader.MODIFY;
 
           TempVATAmountLine.SetInvoiceDiscountPercent(
@@ -187,7 +187,7 @@
       FilterSalesLine.COPY(TempSalesLine);
       SalesLine := TempSalesLine;
 
-      UpdateHeader := TRUE;
+      UpdateHeader := FALSE;
       CalculateInvoiceDiscount(TempSalesHeader,TempSalesLine);
 
       TempSalesLine.COPY(FilterSalesLine);
@@ -199,7 +199,7 @@
       SalesLine.COPY(SalesLineToUpdate);
 
       TempSalesHeader.GET(SalesLineToUpdate."Document Type",SalesLineToUpdate."Document No.");
-      UpdateHeader := TRUE;
+      UpdateHeader := FALSE;
       CalculateInvoiceDiscount(TempSalesHeader,SalesLineToUpdate);
 
       SalesLineToUpdate.COPY(SalesLine);
@@ -216,6 +216,7 @@
       WITH TempSalesHeader DO BEGIN
         SalesLine."Document Type" := "Document Type";
         SalesLine."Document No." := "No.";
+        UpdateHeader := TRUE;
         CalculateInvoiceDiscount(TempSalesHeader,TempSalesLine);
       END;
     END;

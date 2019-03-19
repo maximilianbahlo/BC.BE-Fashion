@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -2928,6 +2928,7 @@
       Res@1000 : Record 156;
     BEGIN
       Res.GET("No.");
+      Res.CheckResourcePrivacyBlocked(FALSE);
       Res.TESTFIELD(Blocked,FALSE);
       Res.TESTFIELD("Gen. Prod. Posting Group");
       Description := Res.Name;

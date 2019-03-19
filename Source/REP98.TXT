@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,OPP11.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -74,9 +74,7 @@
                                NextTransactionNo := GLEntry2."Transaction No." + 1;
                                SETRANGE("Entry No.",0,LastEntryNo);
                                SETRANGE("Posting Date",EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date");
-                               // gbedv GLOE ------------------------------------------------ BEGIN
-                               SETRANGE(Open,FALSE);
-                               // gbedv GLOE ------------------------------------------------ END
+
                                InitRegisters;
                              END;
 
@@ -561,15 +559,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 29.12.16   Gen. Ledger Open Entries
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

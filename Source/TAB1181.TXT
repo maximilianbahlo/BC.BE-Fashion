@@ -1,0 +1,57 @@
+﻿OBJECT Table 1181 Data Privacy Records
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.18;
+    Time=12:00:00;
+    Version List=NAVW111.00.00.21836;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenschutz-Datensätze;
+               ENU=Data Privacy Records];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Table No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 3   ;   ;Table Name          ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.TableName WHERE (TableNo=FIELD(Table No.),
+                                                                                             No.=FIELD(Field No.)));
+                                                   CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+    { 4   ;   ;Field No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.] }
+    { 5   ;   ;Field Name          ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table No.),
+                                                                                             No.=FIELD(Field No.)));
+                                                   CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name] }
+    { 6   ;   ;Field DataType      ;Text20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Felddatentyp;
+                                                              ENU=Field DataType] }
+    { 7   ;   ;Field Value         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldwert;
+                                                              ENU=Field Value] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -71,12 +71,15 @@
                                         STRSUBSTNO(
                                           Text002,
                                           Res.TABLECAPTION,"Resource No."))
-                                    ELSE
+                                    ELSE BEGIN
+                                      IF Res."Privacy Blocked" THEN
+                                        AddError(STRSUBSTNO(Text003,Res.FIELDCAPTION("Privacy Blocked"),FALSE,Res.TABLECAPTION,"Resource No."));
                                       IF Res.Blocked THEN
                                         AddError(
                                           STRSUBSTNO(
                                             Text003,
                                             Res.FIELDCAPTION(Blocked),FALSE,Res.TABLECAPTION,"Resource No."));
+                                    END;
 
                                   IF "Gen. Prod. Posting Group" = '' THEN
                                     AddError(STRSUBSTNO(Text001,FIELDCAPTION("Gen. Prod. Posting Group")))
@@ -156,7 +159,7 @@
                SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 40  ;2   ;Column  ;ResJnlLineTableCaption;
-               SourceExpr="Res. Journal Line".TABLECAPTION + ': ' + ResJnlLineFilter }
+               SourceExpr=TABLECAPTION + ': ' + ResJnlLineFilter }
 
     { 44  ;2   ;Column  ;ResJnlLineFilter    ;
                SourceExpr=ResJnlLineFilter }

@@ -2,22 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.19846;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zusammenf. Meldung - Formular;
                ENU=VAT-Vies Declaration Tax - DE];
-    OnPreReport=VAR
-                  RBMgt@1140000 : Codeunit 419;
-                BEGIN
+    OnPreReport=BEGIN
                   Year := DATE2DMY("VAT Entry".GETRANGEMAX("Posting Date"),3);
 
                   "VAT Entry".SETRANGE(Type,"VAT Entry".Type::Sale);
 
-                  XMLFile := RBMgt.ServerTempFileName('xml');
                   QuarterValue := ReportingPeriodText(RepPeriod);
                 END;
 
@@ -34,8 +31,6 @@
                                CompanyInfo.TESTFIELD("VAT Registration No.");
 
                                TempVATEntry.SETCURRENTKEY(Type,"Country/Region Code","VAT Registration No.");
-                               IF XMLFile <> '' THEN
-                                 CreateXMLDocument;
                              END;
 
                OnAfterGetRecord=VAR
@@ -408,7 +403,7 @@
     { 1140188;1;Column  ;cp____18_a_Par___1__S__5_UStG_Caption;
                SourceExpr=cp____18_a_Par___1__S__5_UStG_CaptionLbl }
 
-    { 1140016;1;Column  ;I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthly_base__This_announcement_is_binding_for_me_until_the_time_of_revokement__but_for_the_duration_of_12_months_in_minimum_Caption;
+    { 1140016;1;Column  ;I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__Caption;
                SourceExpr=I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthLbl }
 
     { 1140018;1;Column  ;Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaption;
@@ -521,12 +516,6 @@
       Cust@11140003 : Record 18;
       TempVATEntry@1140021 : TEMPORARY Record 254;
       FormatAddr@1140004 : Codeunit 365;
-      XMLOut@1140023 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
-      XMLCurrNode@1140024 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-      ProcessingInstruction@1140025 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlProcessingInstruction";
-      Attribute@1140026 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttribute";
-      NewChildNode@1140027 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-      XmlNamespaceManager@1140029 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
       CompanyAddr@1140005 : ARRAY [8] OF Text[50];
       SalesToCust@1140008 : Decimal;
       ErrorText@1140009 : Text[250];
@@ -535,7 +524,6 @@
       DateSignature@1140013 : Date;
       CorrectedNotification@1140014 : Boolean;
       UseAmtsInAddCurr@1140015 : Boolean;
-      XMLFile@1140028 : Text[1024];
       SheetNumber@1140038 : Integer;
       QuarterValue@1140041 : Text[30];
       Text11000@1140042 : TextConst 'DEU="""%1"" darf nicht kleiner sein als ""%2"" für Services.";ENU=%1 must not be less than %2 for Services.';
@@ -605,185 +593,6 @@
       cp____18_a_Par___1__S__5_UStG_CaptionLbl@1149847 : TextConst 'DEU=(vgl. ? 18 a Par. (1) S. 5 UStG);ENU=(cp. ? 18 a Par. (1) S. 5 UStG)';
       I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthLbl@1148688 : TextConst 'DEU=Ich verwende die Bestimmungen unter ? 18a Abs. 1 Satz 2 nicht. Zukünftig werde ich die EU-Verkaufsliste monatlich einreichen. Diese Ankündigung ist für mich bindend bis auf Widerruf, jedoch mindestens für einen Zeitraum von 12 Monaten.;ENU=I don''t  make use of the regularization included in ? 18a Abs. 1 Rate 2. In future I will submit the EU Sales List on a monthly base. This announcement is binding for me until the time of revokement, but for the duration of 12 months in minimum.';
       Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaptionLbl@1143338 : TextConst 'DEU=Widerruf meiner Ankündigung gemäß ? 18a Abs. 1 UStG;ENU=Revokement of my announcement according to ? 18a Abs. 1 UStG';
-
-    PROCEDURE CreateXMLDocument@1140000();
-    BEGIN
-      XMLOut := XMLOut.XmlDocument;
-
-      XMLCurrNode := XMLOut.CreateElement('xml-data','http://www.lucom.com/ffw/xml-data-1.0.xsd');
-      XMLOut.AppendChild(XMLCurrNode);
-
-      XmlNamespaceManager := XmlNamespaceManager.XmlNamespaceManager(XMLOut.NameTable);
-      XmlNamespaceManager.AddNamespace('defns','http://www.lucom.com/ffw/xml-data-1.0.xsd');
-
-      ProcessingInstruction := XMLOut.CreateProcessingInstruction('xml','version="1.0" encoding="utf-8"');
-      XMLOut.InsertBefore(ProcessingInstruction,XMLOut.ChildNodes.Item(0));
-
-      CreateNode('form');
-      XMLOut.ChildNodes.Item(1).AppendChild(NewChildNode);
-      NewChildNode.InnerText('catalog://Unternehmen/ust/ZM_Formular_online');
-
-      CreateNode('instance');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      XMLCurrNode := XMLCurrNode.LastChild;
-      CreateNode('datarow');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      XMLCurrNode := XMLCurrNode.LastChild;
-      CreateNode('element');
-      CreateAttribute('id','ID_USER');
-      NewChildNode.InnerText := '.anonymous';
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','knri2');
-      NewChildNode.InnerText := COPYSTR(CompanyInfo."VAT Registration No.",3,STRLEN(CompanyInfo."VAT Registration No."));
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','jahr');
-      NewChildNode.InnerText := FORMAT(Year);
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','berichtigung');
-      IF CorrectedNotification THEN
-        NewChildNode.InnerText := 'true'
-      ELSE
-        NewChildNode.InnerText := 'false';
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','anzeige');
-      IF ChangeToMonthlyReporting THEN
-        NewChildNode.InnerText := 'true'
-      ELSE
-        NewChildNode.InnerText := 'false';
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','widerruf');
-      IF RevokeMonthlyReporting THEN
-        NewChildNode.InnerText := 'true'
-      ELSE
-        NewChildNode.InnerText := 'false';
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Uname');
-      NewChildNode.InnerText := CompanyInfo.Name;
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Ustrasse');
-      NewChildNode.InnerText := CompanyInfo.Address;
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Uhausnr');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Uplz');
-      NewChildNode.InnerText := CompanyInfo."Post Code";
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Uort');
-      NewChildNode.InnerText := CompanyInfo.City;
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','knri1');
-      NewChildNode.InnerText := COPYSTR(CompanyInfo."VAT Registration No.",1,2);
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Uart');
-      NewChildNode.InnerText := CompanyInfo."Industrial Classification";
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Utelefon');
-      NewChildNode.InnerText := CompanyInfo."Phone No.";
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Uemail');
-      NewChildNode.InnerText := CompanyInfo."E-Mail";
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hname');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hart');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hstrasse');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hhausnr');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hplz');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hort');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Htelefon');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','Hemail');
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','quartal');
-      NewChildNode.InnerText := ReportingPeriodText(RepPeriod);
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','zlnr');
-      NewChildNode.InnerText := CompanyInfo."Participant No.";
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','ffw_version');
-      NewChildNode.InnerText := 'ZM_Formular_online V1.0';
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      XMLCurrNode := XMLOut.SelectSingleNode('/defns:xml-data/defns:instance',XmlNamespaceManager);
-
-      CreateNode('dataset');
-      CreateAttribute('id','tbl_ZM_tabelle');
-      XMLCurrNode.AppendChild(NewChildNode);
-    END;
-
-    PROCEDURE NODE_ELEMENT@1140005() : Integer;
-    BEGIN
-      EXIT(1);
-    END;
-
-    PROCEDURE CreateNode@1140006(Name@1140000 : Text[30]);
-    BEGIN
-      NewChildNode := XMLOut.CreateElement(Name,'http://www.lucom.com/ffw/xml-data-1.0.xsd');
-    END;
-
-    PROCEDURE CreateAttribute@1140007(Id@1140000 : Text[30];Value@1140001 : Text[30]);
-    BEGIN
-      Attribute := XMLOut.CreateAttribute(Id);
-      Attribute.Value := Value;
-      NewChildNode.Attributes.SetNamedItem(Attribute);
-    END;
 
     PROCEDURE ReportingPeriodText@1140008(ReportingPeriod@1140000 : Integer) : Text[30];
     BEGIN
@@ -1178,8 +987,8 @@
         <Field Name="cp____18_a_Par___1__S__5_UStG_Caption">
           <DataField>cp____18_a_Par___1__S__5_UStG_Caption</DataField>
         </Field>
-        <Field Name="I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthly_base__This_announcement_is_binding_for_me_until_the_time_of_revokement__but_for_the_duration_of_12_months_in_minimum_Caption">
-          <DataField>I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthly_base__This_announcement_is_binding_for_me_until_the_time_of_revokement__but_for_the_duration_of_12_months_in_minimum_Caption</DataField>
+        <Field Name="I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__Caption">
+          <DataField>I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__Caption</DataField>
         </Field>
         <Field Name="Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaption">
           <DataField>Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaption</DataField>
@@ -4949,7 +4758,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Last(Fields!I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthly_base__This_announcement_is_binding_for_me_until_the_time_of_revokement__but_for_the_duration_of_12_months_in_minimum_Caption.Value, "table2")</Value>
+                                      <Value>=Last(Fields!I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__Caption.Value, "table2")</Value>
                                       <Style>
                                         <FontSize>9pt</FontSize>
                                       </Style>

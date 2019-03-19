@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -210,7 +210,7 @@
     LOCAL PROCEDURE GetJobPlanningLineNeededQty@22(JobPlanningLine@1000 : Record 1003) : Decimal;
     BEGIN
       WITH JobPlanningLine DO BEGIN
-        IF Planned OR ("No." = '') OR (Type <> Type::Item) THEN
+        IF Planned OR ("No." = '') OR (Type <> Type::Item) OR IsServiceItem THEN
           EXIT(0);
 
         CALCFIELDS("Reserved Qty. (Base)");

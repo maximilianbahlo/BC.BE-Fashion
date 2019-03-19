@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -439,7 +439,7 @@
       HasGLSetup@1020 : Boolean;
 
     [External]
-    PROCEDURE Caption@5() : Text[100];
+    PROCEDURE Caption@5() : Text;
     VAR
       ReqWkshName@1000 : Record 245;
       ReqLine@1001 : Record 246;

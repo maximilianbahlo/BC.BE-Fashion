@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       Text009@1009 : TextConst 'DEU=In der Tabelle %1 in %2 befinden sich keine Daten.\\Sie müssen die Tabelle in %3 manuell einrichten.;ENU=There is no data in the %1 table in %2.\\You must set up the table in %3 manually.';
       TempFieldRec@1004 : TEMPORARY Record 2000000041;
       ConfigProgressBar@1024 : Codeunit 8615;
+      ConfigPackageMgt@1008 : Codeunit 8611;
       HideDialog@1035 : Boolean;
       Text023@1005 : TextConst 'DEU=Tabellen werden verarbeitet...;ENU=Processing tables';
 
@@ -632,7 +633,6 @@
       TableInfo@1000 : Record 2000000028;
       ConfigLine@1001 : Record 8622;
       Field@1011 : Record 2000000041;
-      ConfigPackageMgt@1003 : Codeunit 8611;
       NextLineNo@1002 : Integer;
       NextVertNo@1005 : Integer;
       Include@1009 : Boolean;
@@ -711,8 +711,7 @@
     VAR
       Field@1000 : Record 2000000041;
     BEGIN
-      Field.SETRANGE(TableNo,TableID);
-      Field.SETRANGE(Class,Field.Class::Normal);
+      ConfigPackageMgt.SetFieldFilter(Field,TableID,0);
       IF Field.FINDSET THEN
         REPEAT
           IF IsDimSetIDField(Field.TableNo,Field."No.") THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -500,7 +500,7 @@
       GLSetupRead@1005 : Boolean;
 
     [External]
-    PROCEDURE Caption@5() : Text[100];
+    PROCEDURE Caption@5() : Text;
     VAR
       ReqWkshName@1000 : Record 245;
       ReqLine@1001 : Record 246;
@@ -744,6 +744,26 @@
         VALIDATE("Bin Code",GetToBin);
     END;
 
+    LOCAL PROCEDURE FindFirstRtngLine@16(VAR PlanningRoutingLine@1000 : Record 99000830;ReqLine@1001 : Record 246) : Boolean;
+    BEGIN
+      PlanningRoutingLine.RESET;
+      PlanningRoutingLine.SETRANGE("Worksheet Template Name",ReqLine."Worksheet Template Name");
+      PlanningRoutingLine.SETRANGE("Worksheet Batch Name",ReqLine."Journal Batch Name");
+      PlanningRoutingLine.SETRANGE("Worksheet Line No.",ReqLine."Line No.");
+      PlanningRoutingLine.SETFILTER("No.",'<>%1','');
+      PlanningRoutingLine.SETRANGE("Previous Operation No.",'');
+      IF "Routing Link Code" <> '' THEN BEGIN
+        PlanningRoutingLine.SETRANGE("Routing Link Code","Routing Link Code");
+        PlanningRoutingLine.SETRANGE("Previous Operation No.");
+        IF PlanningRoutingLine.COUNT = 0 THEN BEGIN
+          PlanningRoutingLine.SETRANGE("Routing Link Code");
+          PlanningRoutingLine.SETRANGE("Previous Operation No.",'');
+        END;
+      END;
+
+      EXIT(PlanningRoutingLine.FINDFIRST);
+    END;
+
     LOCAL PROCEDURE FilterLinesWithItemToPlan@70(VAR Item@1000 : Record 27);
     BEGIN
       RESET;
@@ -802,12 +822,17 @@
     END;
 
     LOCAL PROCEDURE GetRefOrderTypeBin@28() BinCode : Code[20];
+    VAR
+      PlanningRoutingLine@1000 : Record 99000830;
+      WMSManagement@1001 : Codeunit 7302;
     BEGIN
       CASE ReqLine."Ref. Order Type" OF
         ReqLine."Ref. Order Type"::"Prod. Order":
           BEGIN
             IF "Location Code" = ReqLine."Location Code" THEN
-              BinCode := GetLastOperationFromBin;
+              IF FindFirstRtngLine(PlanningRoutingLine,ReqLine) THEN
+                BinCode := WMSManagement.GetProdCenterBinCode(
+                    PlanningRoutingLine.Type,PlanningRoutingLine."No.","Location Code",TRUE,"Flushing Method");
             IF BinCode <> '' THEN
               EXIT(BinCode);
             BinCode := GetFlushingMethodBin;
@@ -815,19 +840,6 @@
         ReqLine."Ref. Order Type"::Assembly:
           BinCode := Location."To-Assembly Bin Code";
       END;
-    END;
-
-    LOCAL PROCEDURE GetLastOperationFromBin@13() : Code[20];
-    VAR
-      WMSManagement@1002 : Codeunit 7302;
-    BEGIN
-      EXIT(
-        WMSManagement.GetLastOperationFromBinCode(
-          ReqLine."Routing No.",
-          ReqLine."Routing Version Code",
-          "Location Code",
-          TRUE,
-          "Flushing Method"));
     END;
 
     LOCAL PROCEDURE GetFlushingMethodBin@23() : Code[20];

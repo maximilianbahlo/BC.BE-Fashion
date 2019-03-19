@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN11.00,IC;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -212,9 +212,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC: Felder Debitor/Kreditor eingeblendet
-    }
     END.
   }
 }

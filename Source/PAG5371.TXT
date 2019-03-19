@@ -65,8 +65,8 @@
                            ENU=Specifies the number of failed Dynamics 365 for Sales synchronization jobs in the job queue.];
                 ApplicationArea=#Suite;
                 SourceExpr="Failed Synch. Jobs";
-                Image=Checklist;
-                DrillDownPageID=CRM Synch. Job Queue }
+                DrillDownPageID=CRM Synch. Job Queue;
+                Image=Checklist }
 
   }
   CODE

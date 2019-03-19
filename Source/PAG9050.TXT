@@ -170,8 +170,8 @@
                            ENU=Specifies the number of pending tasks that are assigned to you.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pending Tasks";
-                Image=Checklist;
-                DrillDownPageID=User Task List }
+                DrillDownPageID=User Task List;
+                Image=Checklist }
 
   }
   CODE

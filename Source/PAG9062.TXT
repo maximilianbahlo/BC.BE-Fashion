@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  UserSecurityStatus@1000 : Record 9062;
+                 DataSensitivity@1003 : Record 2000000159;
                  PermissionManager@1001 : Codeunit 9002;
                  RoleCenterNotificationMgt@1002 : Codeunit 1430;
                BEGIN
@@ -28,6 +29,10 @@
                    INIT;
                    INSERT;
                  END;
+
+                 DataSensitivity.SETRANGE("Company Name",COMPANYNAME);
+                 DataSensitivity.SETRANGE("Data Sensitivity",DataSensitivity."Data Sensitivity"::Unclassified);
+                 UnclassifiedFields := DataSensitivity.COUNT;
 
                  RoleCenterNotificationMgt.ShowNotifications;
 
@@ -106,6 +111,28 @@
                             END;
                              }
 
+    { 9   ;1   ;Group     ;
+                CaptionML=[DEU=Datenschutz;
+                           ENU=Data Privacy];
+                GroupType=CueGroup }
+
+    { 7   ;2   ;Field     ;
+                Name=UnclassifiedFields;
+                CaptionML=[DEU=Felder ohne Datensensitivitätsangabe;
+                           ENU=Fields Missing Data Sensitivity];
+                ToolTipML=[DEU=Gibt die Anzahl der Felder mit der Datensensitivitätseinstellung "Nicht klassifiziert" an.;
+                           ENU=Specifies the number fields with Data Sensitivity set to unclassified.];
+                ApplicationArea=#All;
+                SourceExpr=UnclassifiedFields;
+                OnDrillDown=VAR
+                              DataSensitivity@1000 : Record 2000000159;
+                            BEGIN
+                              DataSensitivity.SETRANGE("Company Name",COMPANYNAME);
+                              DataSensitivity.SETRANGE("Data Sensitivity",DataSensitivity."Data Sensitivity"::Unclassified);
+                              PAGE.RUN(PAGE::"Data Classification Worksheet",DataSensitivity);
+                            END;
+                             }
+
   }
   CODE
   {
@@ -113,6 +140,7 @@
       PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       SoftwareAsAService@1000 : Boolean;
       NumberOfPlans@1001 : Integer;
+      UnclassifiedFields@1003 : Integer;
 
     LOCAL PROCEDURE GetNumberOfPlans@9() : Integer;
     VAR

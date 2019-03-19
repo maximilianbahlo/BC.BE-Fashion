@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -327,6 +327,8 @@
     { 140 ;   ;Image               ;Media         ;ExtendedDatatype=Person;
                                                    CaptionML=[DEU=Abbildung;
                                                               ENU=Image] }
+    { 150 ;   ;Privacy Blocked     ;Boolean       ;CaptionML=[DEU=Datenschutzsperre;
+                                                              ENU=Privacy Blocked] }
     { 1100;   ;Cost Center Code    ;Code20        ;TableRelation="Cost Center";
                                                    CaptionML=[DEU=Kostenstellencode;
                                                               ENU=Cost Center Code] }
@@ -368,6 +370,8 @@
       EmployeeSalespersonUpdate@1014 : Codeunit 5201;
       DimMgt@1015 : Codeunit 408;
       Text000@1016 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
+      BlockedEmplForJnrlErr@1001 : TextConst '@@@="%1 = employee no.";DEU=Sie können diesen Beleg nicht erstellen, weil die Ressource %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot create this document because employee %1 is blocked due to privacy.';
+      BlockedEmplForJnrlPostingErr@1017 : TextConst '@@@="%1 = employee no.";DEU=Sie können diesen Beleg nicht buchen, weil der Mitarbeiter %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot post this document because employee %1 is blocked due to privacy.';
 
     [External]
     PROCEDURE AssistEdit@2() : Boolean;
@@ -432,6 +436,16 @@
 
       IF "Bank Account No." <> '' THEN
         EXIT("Bank Account No.");
+    END;
+
+    [External]
+    PROCEDURE CheckBlockedEmployeeOnJnls@8(IsPosting@1000 : Boolean);
+    BEGIN
+      IF "Privacy Blocked" THEN BEGIN
+        IF IsPosting THEN
+          ERROR(BlockedEmplForJnrlPostingErr,"No.");
+        ERROR(BlockedEmplForJnrlErr,"No.")
+      END;
     END;
 
     BEGIN

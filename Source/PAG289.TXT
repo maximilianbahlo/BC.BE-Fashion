@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -451,11 +451,23 @@
                 SourceExpr="Direct Unit Cost (LCY)";
                 Visible=FALSE }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis für die in der Buch.-Blattzeile ausgewählte Art und Nummer an. Der Einstandspreis ist in der Projektwährung angegeben, die aus dem Feld "Währungscode" auf der Projektkarte übernommen wird.;
+                           ENU=Specifies the unit cost for the selected type and number on the journal line. The unit cost is in the job currency, derived from the Currency Code field on the job card.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Unit Cost" }
+
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
                            ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Unit Cost (LCY)" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag für die Buch.-Blattzeile an. Der Einstandsbetrag wird auf Grundlage der Projektwährung berechnet, die aus dem Feld "Währungscode" auf der Projektkarte übernommen wird.;
+                           ENU=Specifies the total cost for the journal line. The total cost is calculated based on the job currency, which comes from the Currency Code field on the job card.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Total Cost" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsbetrag für diese Buch.-Blattzeile an. Der Betrag ist in der Landeswährung angegeben.;

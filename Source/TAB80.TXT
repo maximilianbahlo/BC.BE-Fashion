@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -232,15 +232,6 @@
                                                    CaptionML=[DEU=Kreditor-Bestätigung Berichtsbezeichnung;
                                                               ENU=Vendor Receipt Report Caption];
                                                    Editable=No }
-    { 5157802;;Application Method  ;Option        ;CaptionML=[DEU=Ausgleichsmethode;
-                                                              ENU=Application Method];
-                                                   OptionCaptionML=[DEU=Standard,Erweitert;
-                                                                    ENU=Standard,Extended];
-                                                   OptionString=Standard,Extended;
-                                                   Description=EA }
-    { 5157803;;No Batch Incrementing;Boolean      ;CaptionML=[DEU=Buchblatt nicht hochzählen;
-                                                              ENU=No Batch Incrementing];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -272,16 +263,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

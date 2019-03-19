@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
   {
     VAR
       ODataWizardTxt@1000 : TextConst 'DEU=Berichtdaten einrichten;ENU=Set Up Reporting Data';
+      TypeHelper@1064 : Codeunit 10;
       WorksheetWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
       WorkbookWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
       ODataProtocolVersion@1001 : 'V3,V4';
@@ -304,6 +305,7 @@
 
           // Add to the list if the field is in the dataset.
           FieldTable.SETRANGE(TableNo,KeyValuePair.Key);
+          FieldTable.SETFILTER(ObsoleteState,'<>%1',FieldTable.ObsoleteState::Removed);
           FieldTable.SETRANGE("Field Caption",Column);
           IF FieldTable.FINDFIRST THEN BEGIN
             TenantWebServiceColumns.SETRANGE(TenantWebServiceID,TenantWebService.RECORDID);
@@ -478,7 +480,6 @@
       TempBlob@1008 : TEMPORARY Record 99008535;
       MediaResources@1017 : Record 2000000182;
       FileManagement@1007 : Codeunit 419;
-      TypeHelper@1003 : Codeunit 10;
       OfficeAppInfo@1014 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.OfficeAppInfo";
       WorkbookSettingsManager@1022 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.Excel.WorkbookSettingsManager";
       SettingsObject@1025 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.DynamicsExtensionSettings";
@@ -641,7 +642,6 @@
     PROCEDURE CreateDataEntityExportInfo@18(VAR TenantWebService@1013 : Record 2000000168;VAR DataEntityExportInfoParam@1002 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.Excel.Export.DataEntityExportInfo";VAR TenantWebServiceColumns@1024 : Record 6711);
     VAR
       TenantWebServiceOData@1014 : Record 6710;
-      TypeHelper@1004 : Codeunit 10;
       ConnectionInfo@1010 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.Excel.Export.ConnectionInfo";
       OfficeAppInfo@1009 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.OfficeAppInfo";
       DataEntityInfo@1008 : DotNet "'Microsoft.Dynamics.Platform.Integration.Office, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Platform.Integration.Office.DataEntityInfo";
@@ -945,7 +945,7 @@
       VarKeyRef := RecRef.KEYINDEX(1);
       FOR i := 1 TO VarKeyRef.FIELDCOUNT DO BEGIN
         VarFieldRef := VarKeyRef.FIELDINDEX(i);
-        KeysText := ConvertNavFieldNameToOdataName(VarFieldRef.CAPTION);
+        KeysText := ConvertNavFieldNameToOdataName(VarFieldRef.NAME);
 
         IF NOT ColumnDictionary.ContainsKey(VarFieldRef.NUMBER) THEN
           ColumnDictionary.Add(VarFieldRef.NUMBER,KeysText);

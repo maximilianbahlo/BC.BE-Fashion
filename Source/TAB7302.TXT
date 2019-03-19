@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN11.01,WHS;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -26,10 +26,6 @@
                    Text005,
                    FIELDCAPTION("Max. Qty."),"Max. Qty.",
                    FIELDCAPTION("Min. Qty."),"Min. Qty.");
-
-               // Fashion WHS...
-               "Registering Date" := WORKDATE;
-               //...Fashion WHS
              END;
 
     OnModify=BEGIN
@@ -54,13 +50,7 @@
 
     OnDelete=VAR
                BinContent@1000 : Record 7302;
-               "-----FN WHS-----"@5232650 : Integer;
-               WHSGoodDataMgt_LC@5232651 : Codeunit 5232650;
              BEGIN
-               // Fashion WHS...
-               WHSGoodDataMgt_LC.DeleteTriggerBin(Rec,FALSE);
-               // ...Fashion WHS
-
                BinContent := Rec;
                BinContent.CALCFIELDS(
                  "Quantity (Base)","Pick Quantity (Base)","Negative Adjmt. Qty. (Base)",
@@ -72,12 +62,6 @@
                   (BinContent."Put-away Quantity (Base)" <> 0) OR (BinContent."Positive Adjmt. Qty. (Base)" <> 0)
                THEN
                  ERROR(Text001,TABLECAPTION);
-             END;
-
-    OnRename=BEGIN
-               // Fashion WHS...
-               ERROR(Text5232650_G);
-               // ...Fashion WHS
              END;
 
     CaptionML=[DEU=Lagerplatzinhalt;
@@ -99,16 +83,9 @@
                                                               ENU=Location Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Zone Code           ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
-                                                   OnValidate=VAR
-                                                                Zone_LT@5232650 : Record 7300;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 IF (CurrFieldNo <> 0) AND ("Zone Code" <> xRec."Zone Code") THEN
                                                                   CheckManualChange(FIELDCAPTION("Zone Code"));
-
-                                                                // Fashion WHS...
-                                                                IF Zone_LT.GET("Location Code","Zone Code") THEN
-                                                                  Fixed := Zone_LT.Fixed;
-                                                                // ...Fashion WHS
                                                               END;
 
                                                    CaptionML=[DEU=Zonencode;
@@ -127,7 +104,7 @@
                                                                   "Warehouse Class Code" := Bin."Warehouse Class Code";
                                                                   "Bin Ranking" := Bin."Bin Ranking";
                                                                   "Block Movement" := Bin."Block Movement";
-                                                                  VALIDATE("Zone Code",Bin."Zone Code");
+                                                                  "Zone Code" := Bin."Zone Code";
                                                                 END;
                                                               END;
 
@@ -138,24 +115,12 @@
                                                    OnValidate=BEGIN
                                                                 IF (CurrFieldNo <> 0) AND ("Item No." <> xRec."Item No.") THEN BEGIN
                                                                   CheckManualChange(FIELDCAPTION("Item No."));
-
-                                                                  // Fashion WHS...
-                                                                  VALIDATE("Variant Code",'');
-                                                                  // statt:
-                                                                  // !!"Variant Code" := '';
-                                                                  // ...Fashion WHS
-
+                                                                  "Variant Code" := '';
                                                                 END;
 
                                                                 IF ("Item No." <> xRec."Item No.") AND ("Item No." <> '') THEN BEGIN
                                                                   GetItem("Item No.");
                                                                   VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
-
-                                                                  // Fashion WHS...
-                                                                  "Item Description" := Item.Description;
-                                                                  "Item No. 2" := Item."No. 2";
-                                                                  VALIDATE("Item Category Code",Item."Item Category Code");
-                                                                  // ...Fashion WHS
                                                                 END;
                                                               END;
 
@@ -202,7 +167,6 @@
                                                    CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
                                                    DecimalPlaces=0:5;
-                                                   Description=Warehouse Entry, Menge --> Lagersbestand;
                                                    Editable=No }
     { 29  ;   ;Pick Qty.           ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Location Code=FIELD(Location Code),
@@ -217,7 +181,6 @@
                                                    CaptionML=[DEU=Menge für Kommissionierung;
                                                               ENU=Pick Qty.];
                                                    DecimalPlaces=0:5;
-                                                   Description=Whse. Activityzeile mit ActionType = Take;
                                                    Editable=No }
     { 30  ;   ;Neg. Adjmt. Qty.    ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Journal Line"."Qty. (Absolute)" WHERE (Location Code=FIELD(Location Code),
@@ -230,7 +193,6 @@
                                                    CaptionML=[DEU=Neg. Ausgleichsmenge;
                                                               ENU=Neg. Adjmt. Qty.];
                                                    DecimalPlaces=0:5;
-                                                   Description=Warehouse Journal Line mit Filter VON Stellplatz --> was abgeht;
                                                    Editable=No }
     { 31  ;   ;Put-away Qty.       ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Location Code=FIELD(Location Code),
@@ -244,7 +206,6 @@
                                                    CaptionML=[DEU=Menge für Einlagerung;
                                                               ENU=Put-away Qty.];
                                                    DecimalPlaces=0:5;
-                                                   Description=Whse. Activityzeile mit ActionType = Place;
                                                    Editable=No }
     { 32  ;   ;Pos. Adjmt. Qty.    ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Journal Line"."Qty. (Absolute)" WHERE (Location Code=FIELD(Location Code),
@@ -257,7 +218,6 @@
                                                    CaptionML=[DEU=Pos. Ausgleichsmenge;
                                                               ENU=Pos. Adjmt. Qty.];
                                                    DecimalPlaces=0:5;
-                                                   Description=Warehouse Journal Line mit Filter AN Stellplatz --> was zugeht;
                                                    Editable=No }
     { 37  ;   ;Fixed               ;Boolean       ;CaptionML=[DEU=Fest;
                                                               ENU=Fixed] }
@@ -350,7 +310,6 @@
                                                    CaptionML=[DEU=Menge für Kommissionierung Stücklistenkomponenten;
                                                               ENU=ATO Components Pick Qty.];
                                                    DecimalPlaces=0:5;
-                                                   Description=Whse. Activityzeile mit ActionType = Take (Produktion);
                                                    Editable=No }
     { 56  ;   ;ATO Components Pick Qty (Base);Decimal;
                                                    FieldClass=FlowField;
@@ -369,15 +328,9 @@
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
     { 5402;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 IF (CurrFieldNo <> 0) AND ("Variant Code" <> xRec."Variant Code") THEN
                                                                   CheckManualChange(FIELDCAPTION("Variant Code"));
-
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO("Variant Code"));
-                                                                //...Fashion WHS
                                                               END;
 
                                                    CaptionML=[DEU=Variantencode;
@@ -413,93 +366,6 @@
                                                    TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Einheitenfilter;
                                                               ENU=Unit of Measure Filter] }
-    { 5232650;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO("Size Run"));
-                                                                //...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengang;
-                                                              ENU=Size Run];
-                                                   Description=FN WHS }
-    { 5232651;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO(Size));
-                                                                //...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN WHS }
-    { 5232652;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
-                                                   OnValidate=VAR
-                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec,FIELDNO(Colour));
-                                                                //...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbe;
-                                                              ENU=Colour];
-                                                   Description=FN WHS BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5232653;;Colour Description  ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
-                                                                                                                     Colour Code=FIELD(Colour)));
-                                                   CaptionML=[DEU=Farbbeschreibung;
-                                                              ENU=Colour Description];
-                                                   Description=FN WHS, BEDAV USC 22.09.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5232654;;Item Category Code  ;Code20        ;TableRelation="Item Category";
-                                                   CaptionML=[DEU=Artikelkategorie Code;
-                                                              ENU=Item Category Code];
-                                                   Description=FN WHS, beterna USC 28.02.18 Code10 => Code20 }
-    { 5232655;;Item Description    ;Text50        ;CaptionML=[DEU=Artikel Beschreibung;
-                                                              ENU=Item Description];
-                                                   Description=FN WHS }
-    { 5232656;;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikel Nr. 2;
-                                                              ENU=Item No. 2];
-                                                   Description=FN WHS }
-    { 5232657;;Zone Description    ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Zone.Description WHERE (Location Code=FIELD(Location Code),
-                                                                                              Code=FIELD(Zone Code)));
-                                                   CaptionML=[DEU=Zone Beschreibung;
-                                                              ENU=Zone Description];
-                                                   Description=FN WHS, BEDAV USC 22.09.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5232658;;Bin Description     ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Bin.Description WHERE (Location Code=FIELD(Location Code),
-                                                                                             Code=FIELD(Bin Code)));
-                                                   CaptionML=[DEU=Stellplatz Beschreibung;
-                                                              ENU=Bin Description];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232659;;First EAN           ;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(EAN.Code WHERE (Item No.=FIELD(Item No.),
-                                                                                      Variant Code=FIELD(Variant Code)));
-                                                   CaptionML=[DEU=Erste EAN;
-                                                              ENU=First EAN];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232670;;Last Phys. Inv. Date;Date          ;CaptionML=[DEU=Letztes Inventurdatum;
-                                                              ENU=Last Phys. Inv. Date];
-                                                   Description=FN WHS }
-    { 5232671;;Last Phys. Inv. User;Code50        ;TableRelation="Warehouse Employee"."User ID";
-                                                   CaptionML=[DEU=Letzte Inventur durch;
-                                                              ENU=Last Phys. Inv. User];
-                                                   Description=FN WHS }
-    { 5232672;;Last Phys. Inv. Time;Time          ;CaptionML=[DEU=Letztes Inventurzeit;
-                                                              ENU=Last Phys. Inv. Time];
-                                                   Description=FN WHS }
-    { 5232680;;Registering Date    ;Date          ;CaptionML=[DEU=Registriert am;
-                                                              ENU=Registering Date];
-                                                   Description=FN WHS }
   }
   KEYS
   {
@@ -535,7 +401,6 @@
       Text010@1014 : TextConst 'DEU=Für den Lagerortcode %1, Artikelnr. %2 und Variantencode %3 ist bereits ein Standardlagerplatzinhalt vorhanden.;ENU=There is already a default bin content for location code %1, item no. %2 and variant code %3.';
       WMSManagement@1015 : Codeunit 7302;
       StockProposal@1016 : Boolean;
-      Text5232650_G@5232650 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renamining is not allowed.';
 
     [External]
     PROCEDURE SetUpNewLine@8();
@@ -552,10 +417,6 @@
 
     LOCAL PROCEDURE CheckManualChange@6(CaptionField@1000 : Text[80]);
     BEGIN
-      // Fashion WHS...
-      EXIT;   //--> Rename nicht erlaubt
-      //...Fashion WHS
-
       xRec.CALCFIELDS(
         "Quantity (Base)","Positive Adjmt. Qty. (Base)","Put-away Quantity (Base)",
         "Negative Adjmt. Qty. (Base)","Pick Quantity (Base)");
@@ -936,10 +797,8 @@
     BEGIN
       IF USERID <> '' THEN BEGIN
         WhseEmployee.SETRANGE("User ID",USERID);
-        IF WMSMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text009,USERID);
-        END;  // Fashion BEDAV CLI 06.04.16
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text009,USERID);
         IF CurrentLocationCode <> '' THEN BEGIN
           IF NOT Location.GET(CurrentLocationCode) THEN BEGIN
             CurrentLocationCode := '';
@@ -1112,68 +971,6 @@
         SETRANGE("Unit of Measure Filter");
     END;
 
-    LOCAL PROCEDURE "###FASHION###"@5079202();
-    BEGIN
-    END;
-
-    LOCAL PROCEDURE "----WHS-----"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE ShowBinContentsForZone_FN@5079201(LocationCode@1002 : Code[10];ItemNo@1003 : Code[20];VariantCode@1004 : Code[10]);
-    VAR
-      Zone_LT@5079200 : Record 7300;
-      BinContent@1000 : Record 7302;
-      BinContentLookup@1001 : Page 7305;
-      ZoneFilter_L@5079201 : Text;
-    BEGIN
-      // Fashion WHS BEDAV FL 14.03.16...
-      ZoneFilter_L := '';
-      Zone_LT.RESET;
-      Zone_LT.SETRANGE("Location Code",LocationCode);
-      Zone_LT.SETRANGE("Picking Zone",TRUE);
-      IF Zone_LT.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          ZoneFilter_L := ZoneFilter_L + Zone_LT.Code + '|'
-
-        UNTIL Zone_LT.NEXT = 0;
-      IF STRLEN(ZoneFilter_L) > 0 THEN
-        ZoneFilter_L := COPYSTR(ZoneFilter_L,1,STRLEN(ZoneFilter_L)-1);
-
-
-
-      BinContent.RESET;
-      BinContent.SETCURRENTKEY("Location Code","Item No.","Variant Code");
-      BinContent.SETRANGE("Item No.",ItemNo);
-      BinContent.SETRANGE("Variant Code",VariantCode);
-      BinContent.SETFILTER("Zone Code",ZoneFilter_L);
-      BinContentLookup.SETTABLEVIEW(BinContent);
-      BinContentLookup.Initialize(LocationCode);
-      BinContentLookup.RUNMODAL;
-      CLEAR(BinContentLookup);
-      // ...Fashion WHS BEDAV FL 14.03.16
-    END;
-
-    PROCEDURE SetInventoryDataOnBinContent_FN@1117300006(LocationCode_P@1117300000 : Code[10];BinCode_P@1117300001 : Code[20];ItemNo_P@1117300006 : Code[20];VariantCode_P@1117300007 : Code[10];InventoryDate_P@1117300002 : Date;InventoryTime_P@1117300003 : Time;InventoryUser_P@1117300004 : Text[30]);
-    VAR
-      BinContent_LT@1117300005 : Record 7302;
-    BEGIN
-      // Fashion BEDAV FL 05.04.16...
-      BinContent_LT.RESET;
-      BinContent_LT.SETRANGE("Location Code",LocationCode_P);
-      BinContent_LT.SETRANGE("Bin Code",BinCode_P);
-      BinContent_LT.SETRANGE("Item No.",ItemNo_P);
-      BinContent_LT.SETRANGE("Variant Code",VariantCode_P);
-      IF BinContent_LT.FINDSET(TRUE,FALSE) THEN
-        REPEAT
-          BinContent_LT.VALIDATE("Last Phys. Inv. Date",InventoryDate_P);
-          BinContent_LT.VALIDATE("Last Phys. Inv. Time",InventoryTime_P);
-          BinContent_LT.VALIDATE("Last Phys. Inv. User",InventoryUser_P);
-          BinContent_LT.MODIFY;
-        UNTIL BinContent_LT.NEXT = 0;
-      // ...Fashion BEDAV FL 05.04.16
-    END;
-
     LOCAL PROCEDURE CalcTotalQtyBase@25() : Decimal;
     VAR
       WarehouseEntry@1001 : Record 7312;
@@ -1235,20 +1032,11 @@
       WarehouseActivityLine.SETRANGE("ATO Component",TRUE);
       WarehouseActivityLine.SETFILTER("Lot No.",GETFILTER("Lot No. Filter"));
       WarehouseActivityLine.SETFILTER("Serial No.",GETFILTER("Serial No. Filter"));
-      WarehouseActivityLine.CALCSUMS("Qty. (Base)");
-      EXIT(WarehouseActivityLine."Qty. (Base)");
+      WarehouseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
+      EXIT(WarehouseActivityLine."Qty. Outstanding (Base)");
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-      WHS BEDAV FL 14.03.16 ShowBinContentsForZone
-      BEDAV FL 05.04.16 Fkt. SetInventoryDataOnBinContent
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-      beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Code
-    }
     END.
   }
 }

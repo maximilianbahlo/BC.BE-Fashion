@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN10.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -97,9 +97,7 @@
                                   FormatDocumentFields(Header);
 
                                   IF NOT CurrReport.PREVIEW AND ArchiveDocument THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,FALSE
-                                      ,FALSE  // Fashion
-                                      );
+                                    ArchiveManagement.StoreSalesDocument(Header,FALSE);
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;
@@ -495,7 +493,7 @@
                                       VATAmountLine.MODIFY;
                                     END;
 
-                                  FormatDocument.SetSalesLine(Line,FormattedQuantity,FormattedUnitPrice,FormattedVATPct);
+                                  FormatDocument.SetSalesLine(Line,FormattedQuantity,FormattedUnitPrice,FormattedVATPct,FormattedLineAmount);
 
                                   IF FirstLineHasBeenOutput THEN
                                     CLEAR(CompanyInfo.Picture);
@@ -540,7 +538,7 @@
                SourceExpr=LineDiscountPctText }
 
     { 56  ;2   ;Column  ;LineAmount_Line     ;
-               SourceExpr="Line Amount";
+               SourceExpr=FormattedLineAmount;
                AutoFormatType=1;
                AutoFormatExpr="Currency Code" }
 
@@ -1005,6 +1003,7 @@
       FormattedVATPct@1041 : Text;
       FormattedUnitPrice@1036 : Text;
       FormattedQuantity@1034 : Text;
+      FormattedLineAmount@1104 : Text;
       MoreLines@1031 : Boolean;
       ShowWorkDescription@1006 : Boolean;
       ShowShippingAddr@1035 : Boolean;
@@ -5352,7 +5351,6 @@
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!LineAmount_LineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>

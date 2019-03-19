@@ -181,13 +181,13 @@
                            ENU=Specifies the number of pending tasks that are assigned to you.];
                 ApplicationArea=#All;
                 SourceExpr=PendingTasks;
-                Image=Checklist;
                 OnDrillDown=BEGIN
                               SelectedUserTaskFilterTile := PendingUserTasksFilterTxt;
                               TotalUserTasks := CalculatePendingUserTasks;
                               CurrPage.UserTasksCtrl.PAGE.SetFilterForPendingTasks;
                             END;
-                             }
+
+                Image=Checklist }
 
     { 39  ;4   ;Field     ;
                 Name=<Due Today>;
@@ -197,13 +197,13 @@
                            ENU=Specifies the number of pending tasks that are assigned to you and are due today or are overdue.];
                 ApplicationArea=#All;
                 SourceExpr=UserTasksDueToday;
-                Image=Checklist;
                 OnDrillDown=BEGIN
                               SelectedUserTaskFilterTile := UserTasksDueTodayFilterTxt;
                               TotalUserTasks := CalculateUserTasksDueToday;
                               CurrPage.UserTasksCtrl.PAGE.SetFilterForTasksDueToday;
                             END;
-                             }
+
+                Image=Checklist }
 
     { 38  ;4   ;Field     ;
                 Name=<Due This Week>;
@@ -213,13 +213,13 @@
                            ENU=Specifies the number of pending tasks that are assigned to you and are due this week.];
                 ApplicationArea=#All;
                 SourceExpr=UserTasksDueThisWeek;
-                Image=Checklist;
                 OnDrillDown=BEGIN
                               SelectedUserTaskFilterTile := UserTasksDueThisWeekFilterTxt;
                               TotalUserTasks := CalculateUserTasksDueThisWeek;
                               CurrPage.UserTasksCtrl.PAGE.SetFilterForTasksDueThisWeek;
                             END;
-                             }
+
+                Image=Checklist }
 
     { 37  ;3   ;Field     ;
                 Name=<SelectedUserTaskFilterTile>;
@@ -282,13 +282,13 @@
                 ApplicationArea=#All;
                 DecimalPlaces=0:0;
                 SourceExpr=OverDuePurchInvoiceAmt;
-                Image=Cash;
                 OnDrillDown=BEGIN
                               SelectedPurchFilterTile := OverduePurchInvoiceAmtFilterTxt;
                               TotalPurch := OverDuePurchInvoiceAmt;
                               CurrPage.PurchaseDocumentsCtrl.PAGE.SetFilterForOverduePurInvoiceAmount;
                             END;
-                             }
+
+                Image=Cash }
 
     { 5   ;4   ;Field     ;
                 Name=<PurchDocsDueToday>;
@@ -299,13 +299,13 @@
                 ApplicationArea=#All;
                 DecimalPlaces=0:0;
                 SourceExpr=PurchDocsDueToday;
-                Image=Document;
                 OnDrillDown=BEGIN
                               SelectedPurchFilterTile := PurchDocsDueTodayFilterTxt;
                               TotalPurch := PurchDocsDueToday;
                               CurrPage.PurchaseDocumentsCtrl.PAGE.SetFilterForPurchDocsDueToday;
                             END;
-                             }
+
+                Image=Document }
 
     { 4   ;4   ;Field     ;
                 CaptionML=[DEU=Nächste Woche fällige Einkaufsrechnungen;
@@ -315,13 +315,13 @@
                 ApplicationArea=#All;
                 DecimalPlaces=0:0;
                 SourceExpr=PurchInvoicesDueNextWeek;
-                Image=Document;
                 OnDrillDown=BEGIN
                               SelectedPurchFilterTile := PurchInvoicesDueNextWeekFilterTxt;
                               TotalPurch := PurchInvoicesDueNextWeek;
                               CurrPage.PurchaseDocumentsCtrl.PAGE.SetFilterForPurchInvoicesDueNextWeek;
                             END;
-                             }
+
+                Image=Document }
 
     { 8   ;3   ;Field     ;
                 CaptionML=[DEU=Anzeigen;
@@ -371,13 +371,13 @@
                 ApplicationArea=#All;
                 DecimalPlaces=0:0;
                 SourceExpr=OverDueSalesInvoiceAmt;
-                Image=Cash;
                 OnDrillDown=BEGIN
                               SelectedSalesFilterTile := OverdueSalesInvoiceAmtFilterTxt;
                               TotalSales := OverDueSalesInvoiceAmt;
                               CurrPage.SalesDocumentsCtrl.PAGE.SetFilterForOverdueSalesInvoiceAmount;
                             END;
 
+                Image=Cash;
                 ShowCaption=No }
 
     { 22  ;4   ;Field     ;
@@ -389,13 +389,13 @@
                 ApplicationArea=#All;
                 DecimalPlaces=0:0;
                 SourceExpr=SalesDocsDueToday;
-                Image=Document;
                 OnDrillDown=BEGIN
                               SelectedSalesFilterTile := SalesDocsDueTodayFilterTxt;
                               TotalSales := SalesDocsDueToday;
                               CurrPage.SalesDocumentsCtrl.PAGE.SetFilterForSalesDocsDueToday;
                             END;
-                             }
+
+                Image=Document }
 
     { 23  ;4   ;Field     ;
                 Name=<SalesDocsDueNextWeek>;
@@ -406,13 +406,13 @@
                 ApplicationArea=#All;
                 DecimalPlaces=0:0;
                 SourceExpr=SalesDocsDueNextWeek;
-                Image=Document;
                 OnDrillDown=BEGIN
                               SelectedSalesFilterTile := SalesDocsDueNextWeekFilterTxt;
                               TotalSales := SalesDocsDueNextWeek;
                               CurrPage.SalesDocumentsCtrl.PAGE.SetFilterForSalesDocsDueNextWeek;
                             END;
-                             }
+
+                Image=Document }
 
     { 17  ;3   ;Field     ;
                 Name=<SelectedSalesFilterTile>;

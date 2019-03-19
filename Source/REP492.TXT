@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -292,6 +292,8 @@
         ((DocType = DocType::"Posted Credit Memo") <>
          (PurchHeader."Document Type" = PurchHeader."Document Type"::"Credit Memo")) AND
         (PurchHeader."Buy-from Vendor No." IN [FromPurchHeader."Buy-from Vendor No.",'']);
+
+      OnBeforeValidateIncludeHeader(IncludeHeader);
       ValidateIncludeHeader;
     END;
 
@@ -415,6 +417,11 @@
           END;
       END;
       ValidateDocNo;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateIncludeHeader@1016(VAR DoIncludeHeader@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

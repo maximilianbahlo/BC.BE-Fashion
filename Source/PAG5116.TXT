@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -303,6 +303,13 @@
                            ENU=Specifies the date of the next task assigned to the salesperson.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Next Task Date" }
+
+    { 195 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im täglichen Betrieb beschränkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor Änderungen zu schützen, wenn sie datenschutzrechtlich überprüft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Privacy Blocked";
+                Importance=Additional }
 
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Fakturierung;

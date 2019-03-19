@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       FileMgt@1003 : Codeunit 419;
       ConfigProgressBar@1004 : Codeunit 8615;
       ConfigValidateMgt@1021 : Codeunit 8617;
+      TypeHelper@1027 : Codeunit 10;
       CannotCreateXmlSchemaErr@1016 : TextConst 'DEU=Fehler beim Erstellen des XML-Schemas.;ENU=Could not create XML Schema.';
       CreatingExcelMsg@1011 : TextConst 'DEU=Excel-Arbeitsblatt wird erstellt...;ENU=Creating Excel worksheet';
       WrkbkReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
@@ -48,6 +49,7 @@
       ExcelFileExtensionTok@1010 : TextConst 'DEU=.xlsx;ENU=.xlsx';
       InvalidDataInSheetMsg@1020 : TextConst '@@@="%1=excel sheet name";DEU=Die Daten im Arbeitsblatt "%1" konnten aufgrund eines unbekannten Formats nicht importiert werden.;ENU=Data in sheet ''%1'' could not be imported, because the sheet has an unexpected format.';
       ImportFromExcelTxt@1022 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
+      FileOnServer@1024 : Boolean;
 
     [Internal]
     PROCEDURE ExportExcelFromConfig@19(VAR ConfigLine@1006 : Record 8622) : Text;
@@ -196,7 +198,11 @@
         FileName :=
           STRSUBSTNO(ExcelFileNameTok,FORMAT(CURRENTDATETIME,0,'<Day,2>_<Month,2>_<Year4>_<Hours24>_<Minutes,2>_<Seconds,2>'));
 
-      FileName := FileMgt.BLOBExport(TempBlob,FileName,NOT HideDialog);
+      IF NOT FileOnServer THEN
+        FileName := FileMgt.BLOBExport(TempBlob,FileName,NOT HideDialog)
+      ELSE
+        FileMgt.BLOBExportToServerFile(TempBlob,FileName);
+
       EXIT(FileName <> '');
     END;
 
@@ -649,7 +655,9 @@
       IF ConfigPackageField.FINDSET THEN BEGIN
         ColumnID := 1;
         REPEAT
-          IF Field.GET(ConfigPackageField."Table ID",ConfigPackageField."Field ID") OR ConfigPackageField.Dimension THEN BEGIN
+          IF TypeHelper.GetField(ConfigPackageField."Table ID",ConfigPackageField."Field ID",Field) OR
+             ConfigPackageField.Dimension
+          THEN BEGIN
             IF ConfigPackageField.Dimension THEN
               TableColumnName := ConfigPackageField."Field Caption" + ' ' + STRSUBSTNO('(%1)',Dimension.TABLECAPTION)
             ELSE
@@ -992,6 +1000,11 @@
       TempXMLBuffer."Entry No." := ColumnIndex; // column index in table definition
       TempXMLBuffer."Parent Entry No." := TempXMLBuffer.COUNT; // column index in dataset
       TempXMLBuffer.INSERT;
+    END;
+
+    PROCEDURE SetFileOnServer@29(NewFileOnServer@1000 : Boolean);
+    BEGIN
+      FileOnServer := NewFileOnServer;
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -384,8 +384,9 @@
       TESTFIELD("Item No.");
       TESTFIELD("Qty. (Base)");
       WhseWorksheetLine.InitLineWithItem(
-        WhseWorksheetLine."Whse. Document Type"::"Internal Movement","No.",
-        "Line No.","Location Code","Item No.","Qty. (Base)","Qty. (Base)","Qty. per Unit of Measure");
+        WhseWorksheetLine."Whse. Document Type"::"Internal Movement","No.","Line No.",
+        "Location Code","Item No.","Variant Code",
+        "Qty. (Base)","Qty. (Base)","Qty. per Unit of Measure");
 
       WhseItemTrackingLinesForm.SetSource(WhseWorksheetLine,DATABASE::"Internal Movement Line");
       WhseItemTrackingLinesForm.RUNMODAL;
@@ -404,8 +405,9 @@
       ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",WhseSNRequired,WhseLNRequired,FALSE);
       IF WhseSNRequired OR WhseLNRequired THEN BEGIN
         WhseWorksheetLine.InitLineWithItem(
-          WhseWorksheetLine."Whse. Document Type"::"Internal Movement",
-          "No.","Line No.","Location Code","Item No.","Qty. (Base)","Qty. (Base)","Qty. per Unit of Measure");
+          WhseWorksheetLine."Whse. Document Type"::"Internal Movement","No.","Line No.",
+          "Location Code","Item No.","Variant Code",
+          "Qty. (Base)","Qty. (Base)","Qty. per Unit of Measure");
         EXIT(
           ItemTrackingMgt.UpdateQuantities(
             WhseWorksheetLine,TotalWhseItemTrackingLine,SourceQuantityArray,UndefinedQtyArray,DATABASE::"Internal Movement Line"));
@@ -525,8 +527,9 @@
       TESTFIELD("Item No.");
       TESTFIELD("Qty. (Base)");
       WhseWorksheetLine.InitLineWithItem(
-        WhseWorksheetLine."Whse. Document Type"::"Internal Movement",
-        "No.","Line No.","Location Code","Item No.","Qty. (Base)","Qty. (Base)","Qty. per Unit of Measure");
+        WhseWorksheetLine."Whse. Document Type"::"Internal Movement","No.","Line No.",
+        "Location Code","Item No.","Variant Code",
+        "Qty. (Base)","Qty. (Base)","Qty. per Unit of Measure");
       WhseItemTrackingLinesForm.SetSource(WhseWorksheetLine,DATABASE::"Internal Movement Line");
       WhseItemTrackingLinesForm.InsertItemTrackingLine(WhseWorksheetLine,SerialNo,LotNo,ExpirationDate,QtyToEmpty);
     END;

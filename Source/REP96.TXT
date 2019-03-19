@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -112,19 +112,20 @@
                        END;
                      FromSource::"G/L Budget Entry":
                        WITH FromGLBudgetEntry DO BEGIN
-                         SETCURRENTKEY("Budget Name","G/L Account No.",Description,Date);
                          SETRANGE("Budget Name",FromGLBudgetName);
                          IF FromGLAccountNo <> '' THEN
                            SETFILTER("G/L Account No.",FromGLAccountNo);
                          IF FromDate <> '' THEN
                            SETFILTER(Date,FromDate);
-                         IF FIND('-') THEN BEGIN
+                         IF FINDLAST THEN
+                           SETFILTER("Entry No.",'<=%1',"Entry No.");
+                         SETCURRENTKEY("Budget Name","G/L Account No.",Description,Date);
+                         IF FINDSET THEN
                            REPEAT
                              ProcessRecord(
                                "G/L Account No.","Business Unit Code",Date,Description,
                                "Dimension Set ID",Amount);
                            UNTIL NEXT = 0;
-                         END;
                        END;
                    END;
                    InsertGLBudgetEntry;

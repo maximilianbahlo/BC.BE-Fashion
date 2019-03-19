@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -220,6 +220,8 @@
         REPEAT
           InitializeSalesOrderLine(CRMSalesorderdetail,SalesHeader,SalesLine);
           SalesLine.INSERT;
+          IF SalesLine."Qty. to Assemble to Order" <> 0 THEN
+            SalesLine.VALIDATE("Qty. to Assemble to Order");
         UNTIL CRMSalesorderdetail.NEXT = 0;
       END ELSE BEGIN
         SalesLine.VALIDATE("Document Type",SalesHeader."Document Type");

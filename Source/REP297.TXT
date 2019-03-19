@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,6 @@
                OnPreDataItem=VAR
                                SalesBatchPostMgt@1001 : Codeunit 1371;
                              BEGIN
-                               // Fashion...
-                               IF AllocDocNo_G <> '' THEN
-                                 "Sales Header".SETRANGE("Sales Header"."Allocation Document No.",AllocDocNo_G);
-                               // ...Fashion
-
                                SalesBatchPostMgt.RunBatch("Sales Header",ReplacePostingDate,PostingDateReq,ReplaceDocumentDate,CalcInvDisc,FALSE,TRUE);
 
                                CurrReport.BREAK;
@@ -120,12 +115,6 @@
       ReplacePostingDate@1014 : Boolean;
       ReplaceDocumentDate@1015 : Boolean;
       CalcInvDisc@1016 : Boolean;
-      AllocDocNo_G@5079200 : Code[20];
-
-    PROCEDURE OnlyOneAllocDoc_FN@5079200(AllocationHeader_PT@5079200 : Record 5079231);
-    BEGIN
-      AllocDocNo_G := AllocationHeader_PT."Company Name";   // Fashion
-    END;
 
     BEGIN
     END.

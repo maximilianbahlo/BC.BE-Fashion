@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -118,9 +118,11 @@
                                                    CaptionML=[DEU=Nicht verwendete Menge;
                                                               ENU=Unused Quantity];
                                                    DecimalPlaces=0:5 }
-    { 40  ;   ;Lead Time Calculation;DateFormula  ;CaptionML=[DEU=Beschaffungszeit;
+    { 40  ;   ;Lead Time Calculation;DateFormula  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschaffungszeit;
                                                               ENU=Lead Time Calculation] }
-    { 41  ;   ;Lead-Time Offset    ;DateFormula   ;CaptionML=[DEU=Vorlaufzeitverschiebung;
+    { 41  ;   ;Lead-Time Offset    ;DateFormula   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorlaufzeitverschiebung;
                                                               ENU=Lead-Time Offset] }
     { 42  ;   ;Rolled-up Lead-Time Offset;Integer ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mehrstufige Vorlaufzeitverschiebung;
@@ -128,7 +130,8 @@
     { 43  ;   ;Needed by Date      ;Date          ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Benötigt am;
                                                               ENU=Needed by Date] }
-    { 45  ;   ;Safety Lead Time    ;DateFormula   ;CaptionML=[DEU=Sicherh.-Zuschl. Beschaff.-Zt.;
+    { 45  ;   ;Safety Lead Time    ;DateFormula   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sicherh.-Zuschl. Beschaff.-Zt.;
                                                               ENU=Safety Lead Time] }
     { 50  ;   ;Unit Cost           ;Decimal       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einstandspreis;

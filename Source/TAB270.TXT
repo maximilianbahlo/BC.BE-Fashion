@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP11.00,11,CH,FR,NL,UK;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -480,178 +480,6 @@
     { 1260;   ;Positive Pay Export Code;Code20    ;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Export-Positive Pay));
                                                    CaptionML=[DEU=Positive Pay-Exportcode;
                                                               ENU=Positive Pay Export Code] }
-    { 5157892;;Total Payment Amount;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Payment Proposal Head"."Total Amount" WHERE (Gen. Journal Template=FIELD(Journal Template Filter),
-                                                                                                                 Gen. Journal Batch=FIELD(Journal Batch Filter),
-                                                                                                                 Bal. Account No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Zahlungssumme;
-                                                              ENU=Total Payment Amount];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157893;;Journal Template Filter;Code10     ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Buch.-Blattvorlage Filter;
-                                                              ENU=Gen. Journal Template Filter];
-                                                   Description=PMT }
-    { 5157894;;Journal Batch Filter;Code10        ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Buch.-Blattname Filter;
-                                                              ENU=Journal Batch Filter];
-                                                   Description=PMT }
-    { 5157895;;OPp AZV Cust. No.   ;Code10        ;CaptionML=[DEU=Kundennummer;
-                                                              ENU=Customer No.];
-                                                   Description=AZV }
-    { 5157896;;Account To Charge   ;Code20        ;TableRelation="Bank Account";
-                                                   CaptionML=[DEU=Abw. Gebührenkonto;
-                                                              ENU=Charge To Acc. No.];
-                                                   Description=PMT }
-    { 5157897;;Payment File Path   ;Text250       ;CaptionML=[DEU=Ausgabepfad Zahlungsdatei;
-                                                              ENU=Pmt. File Path];
-                                                   Description=PMT }
-    { 5157898;;Payment File Prefix ;Code10        ;CaptionML=[DEU=Präfix Name Zahlungsdatei;
-                                                              ENU=Pmt. File Prefix];
-                                                   Description=PMT }
-    { 5157899;;MT103 Address       ;Code30        ;CaptionML=[DEU=MT103 Empfänger;
-                                                              ENU=MT103 Address];
-                                                   Description=PMT }
-    { 5157900;;MT101 Address       ;Code30        ;CaptionML=[DEU=MT101 Empfänger;
-                                                              ENU=MT101 Address];
-                                                   Description=PMT }
-    { 5157901;;SepaCCT             ;Boolean       ;CaptionML=[DEU=SEPA: CCT Format erstellen;
-                                                              ENU=SEPA: create CCT format];
-                                                   Description=PMT }
-    { 5157902;;PIP Amount          ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("PIP Entry"."Bank Amount" WHERE (Bank Account No.=FIELD(No.),
-                                                                                                    Open=CONST(Yes)));
-                                                   CaptionML=[DEU=Zahlbetrag im Transit;
-                                                              ENU=Payment in Process Amount];
-                                                   Description=PMT;
-                                                   Editable=No;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5157903;;PIP Amount (LCY)    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("PIP Entry"."Amount (LCY)" WHERE (Bank Account No.=FIELD(No.),
-                                                                                                     Open=CONST(Yes)));
-                                                   CaptionML=[DEU=Zahlbetrag (MW) im Transit;
-                                                              ENU=Payment in Process Amount (LCY)];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157904;;Alt. Creditor Identifier;Code38    ;CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
-                                                              ENU=Alt. Creditor Identifier];
-                                                   Description=PMT }
-    { 5157905;;Clearing Sender ID  ;Code50        ;CaptionML=[DEU=Clearing Absender ID;
-                                                              ENU=Clearing Sender ID];
-                                                   Description=PMT }
-    { 5157906;;Report ID for Check ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
-                                                   CaptionML=[DEU=Scheck Report ID;
-                                                              ENU=Check Report ID];
-                                                   Description=PMT }
-    { 5157907;;Split Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Betrag für Aufteilung (MW);
-                                                              ENU=Split Amount (LCY)];
-                                                   Description=PMT;
-                                                   Editable=Yes }
-    { 5157908;;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
-                                                              ENU=Priority];
-                                                   MinValue=1;
-                                                   Description=PMT }
-    { 5157910;;Supplemental Branch Code;Code10    ;CaptionML=[DEU=Zusätzliche Filialnr.;
-                                                              ENU=Supplemental Branch Code];
-                                                   Description=PMT }
-    { 5157911;;Payment Provider Code Output;Code20;TableRelation="Payment Provider" WHERE (Type=FILTER(SEPA));
-                                                   CaptionML=[DEU=Zahlungsprovider Code Ausgang;
-                                                              ENU=Payment Provider Code Output];
-                                                   Description=PMT }
-    { 5157920;;FR Agency Code      ;Code5         ;CaptionML=[DEU=Code Guichet;
-                                                              ENU=Agency Code;
-                                                              FRA=Code agence];
-                                                   Numeric=Yes;
-                                                   Description=PMT FR }
-    { 5157921;;FR RIB Key          ;Integer       ;CaptionML=[DEU=Clé RIB;
-                                                              ENU=RIB Key;
-                                                              FRA=Clé RIB];
-                                                   Description=PMT FR }
-    { 5157922;;FR RIB Checked      ;Boolean       ;CaptionML=[DEU=Vérification RIB;
-                                                              ENU=RIB Checked;
-                                                              FRA=Vérification RIB];
-                                                   Description=PMT FR;
-                                                   Editable=No }
-    { 5157923;;FR National Issuer No.;Code6       ;CaptionML=[DEU=Nò. émetteur national;
-                                                              ENU=National Issuer No.;
-                                                              FRA=Nò. émetteur national];
-                                                   Numeric=Yes;
-                                                   Description=PMT FR }
-    { 5157930;;BACS ONI / SUN      ;Code6         ;CaptionML=[DEU=BACS ONI / SUN;
-                                                              ENU=BACS ONI / SUN];
-                                                   Description=PMT UK }
-    { 5157931;;UK Region           ;Option        ;CaptionML=[DEU=UK Region;
-                                                              ENU=UK Region];
-                                                   OptionCaptionML=[DEU=,England & Wales,Scotland,Northern Ireland;
-                                                                    ENU=,England & Wales,Scotland,Northern Ireland];
-                                                   OptionString=,England & Wales,Scotland,Northern Ireland;
-                                                   Description=PMT UK }
-    { 5157940;;ESR ID              ;Code35        ;CaptionML=[DEU=ESR-Teilnehmernummer;
-                                                              ENU=ESR ID;
-                                                              DES=ESR-Teilnehmernummer];
-                                                   Description=PMT CH }
-    { 5157941;;ESR Ref27           ;Boolean       ;CaptionML=[DEU=27-stellige ESR-Referenznr.;
-                                                              ENU=ESR Ref. No. 27 digits;
-                                                              DES=27-stellige ESR-Referenznr.];
-                                                   Description=PMT CH }
-    { 5157942;;DTA Use IBAN        ;Boolean       ;CaptionML=[DEU=IBAN verwenden;
-                                                              ENU=Use IBAN;
-                                                              DES=IBAN verwenden];
-                                                   Description=PMT CH }
-    { 5157943;;DTA Structured Instruction;Boolean ;CaptionML=[DEU=Strukturierte Weisung;
-                                                              ENU=Structured Instruction;
-                                                              DES=Strukturierte Weisung];
-                                                   Description=PMT CH }
-    { 5157944;;DTA Exchg. Rate     ;Boolean       ;CaptionML=[DEU=Wechselkurs;
-                                                              ENU=Exchange Rate;
-                                                              DES=Wechselkurs];
-                                                   Description=PMT CH }
-    { 5157945;;ESR-Nr 5 zu 9 (Test);Boolean       ;CaptionML=[DEU=ESR-Nr 5 zu 9 (Test);
-                                                              ENU=ESR-No. 5 to 9 (Test);
-                                                              DES=ESR-Nr 5 zu 9 (Test)];
-                                                   Description=PMT CH }
-    { 5157946;;DebDirCustNo        ;Code10        ;CaptionML=[DEU=Kdnr. Debit Direct;
-                                                              ENU=Debit Direct Cust. No.;
-                                                              DES=Kdnr. Debit Direct];
-                                                   Description=PMT CH }
-    { 5157947;;CH-FileType         ;Option        ;CaptionML=[DEU=Schweiz Dateityp;
-                                                              ENU=CH-FileType];
-                                                   OptionCaptionML=[DEU=DTA,EZAG;
-                                                                    ENU=DTA,EZAG;
-                                                                    ESP=DTA,EZAG];
-                                                   OptionString=DTA,EZAG;
-                                                   Description=PMT CH / EZAG }
-    { 5157949;;LSVReference        ;Option        ;CaptionML=[DEU=LSV Referenznr.;
-                                                              ENU=LSV Reference No.];
-                                                   OptionCaptionML=[DEU=ESR,IPI;
-                                                                    ENU=ESR,IPI;
-                                                                    DES=ESR,IPI];
-                                                   OptionString=ESR,IPI;
-                                                   Description=PMT CH }
-    { 5157950;;SEPA-GRPG           ;Option        ;CaptionML=[DEU=SEPA-Gruppierung;
-                                                              ENU=SEPA Grouping];
-                                                   OptionCaptionML=[DEU=MIXD,SNGL,GRPD;
-                                                                    ENU=MIXD,SNGL,GRPD];
-                                                   OptionString=MIXD,SNGL,GRPD;
-                                                   Description=PMT NL }
-    { 5157951;;Name Code           ;Option        ;CaptionML=[DEU=Name Code;
-                                                              ENU=Name Code];
-                                                   OptionCaptionML=[DEU=1,2;
-                                                                    ENU=1,2];
-                                                   OptionString=1,2;
-                                                   Description=PMT NL }
-    { 5157960;;EDI Sender ID       ;Code35        ;CaptionML=[DEU=EDI-Absenderkennung;
-                                                              ENU=EDI Sender ID];
-                                                   Description=PMT AT }
-    { 5157961;;EDI Recipient ID    ;Code35        ;CaptionML=[DEU=EDI-Bankrechnerkennung;
-                                                              ENU=EDI Recipient ID];
-                                                   Description=PMT AT }
-    { 5157962;;EDI Sender Name     ;Text35        ;CaptionML=[DEU=EDI-Absendername;
-                                                              ENU=EDI Sender Name];
-                                                   Description=PMT AT }
-    { 5157963;;EDI Account ID      ;Code30        ;CaptionML=[DEU=EDI-Kontonummer;
-                                                              ENU=EDI Account No.];
-                                                   Description=PMT AT }
   }
   KEYS
   {
@@ -660,7 +488,6 @@
     {    ;Bank Acc. Posting Group                  }
     {    ;Currency Code                            }
     {    ;Country/Region Code                      }
-    {    ;Priority                                 }
   }
   FIELDGROUPS
   {
@@ -695,8 +522,6 @@
       AutoLogonNotPossibleErr@1024 : TextConst 'DEU=Die automatische Anmeldung ist für dieses Bankkonto nicht möglich.;ENU=Automatic logon is not possible for this bank account.';
       CancelTxt@1017 : TextConst 'DEU=Abbrechen;ENU=Cancel';
       OnlineFeedStatementStatus@1022 : 'Not Linked,Linked,Linked and Auto. Bank Statement Enabled';
-      Text5157892@5157803 : TextConst 'DEU=Sie haben das Feld %1 geändert. Möchten Sie auch die Bankkontonummer ändern?;ENU=You changed the field %1. Do you want to change the bank account information too?';
-      OPPLicenseInfo@5157809 : Codeunit 5158000;
 
     [External]
     PROCEDURE AssistEdit@2(OldBankAcc@1000 : Record 270) : Boolean;
@@ -1168,23 +993,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - Lookup Bank Branch No.
-                      - New Fields added
-      AZV  13.01.10   OPplus DTAZV
-      AT   01.11.09   OPplus Payment AT
-      NL   01.02.10   OPplus Payment NL
-      CH   08.08.09   OPplus Payment CH
-      UK   30.05.10   OPplus Payment UK
-      FR   11.05.11   OPplus Payment FR
-      -----------------------------------------------------
-    }
     END.
   }
 }

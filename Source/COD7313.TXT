@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.07.18;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,FN11.02;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -334,19 +334,6 @@
         WhseActivLine."Lot No." := "Lot No.";
         WhseActivLine."Warranty Date" := "Warranty Date";
         WhseActivLine."Expiration Date" := "Expiration Date";
-
-        //beterna MTH 31.05.18...
-        WhseActivLine."Item No. 2" := "Item No. 2";
-        WhseActivLine.Colour := Colour;
-        WhseActivLine."Size Run" := "Size Run";
-        WhseActivLine.Size := Size;
-        WhseActivLine."EAN-Code" := "EAN-Code";
-        WhseActivLine."Create from user" := USERID;
-        WhseActivLine."Create Date" := WORKDATE;
-        WhseActivLine."Create Time" := TIME;
-        WhseActivLine."Process Type" := WhseActivLine."Process Type"::Stacking;
-        //...beterna MTH 31.05.18
-
         WhseActivLine.INSERT;
         OnAfterWhseActivLineInsert(WhseActivLine);
       END;
@@ -851,11 +838,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      beterna MTH 31.05.18 Füllen Fashion-Felder
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -21,26 +21,27 @@
       ConfigValidateMgt@1021 : Codeunit 8617;
       ConfigMgt@1014 : Codeunit 8616;
       ConfigPckgCompressionMgt@1016 : Codeunit 8619;
+      TypeHelper@1024 : Codeunit 10;
       XMLDOMMgt@1012 : Codeunit 6224;
       ErrorTypeEnum@1027 : 'General,TableRelation';
       Advanced@1001 : Boolean;
       CalledFromCode@1002 : Boolean;
       PackageAllreadyContainsDataQst@1006 : TextConst '@@@=%1 - Package name;DEU=Paket %1 enthält bereits Daten, die vom Import überschrieben werden. Möchten Sie fortfahren?;ENU=Package %1 already contains data that will be overwritten by the import. Do you want to continue?';
-      TableContainsRecordsQst@1013 : TextConst 'DEU=Tabelle %1 in Paket %2 enthält %3 Datensätze, die vom Import überschrieben werden. Möchten Sie fortfahren?;ENU=Table %1 in package %2 contains %3 records that will be overwritten by the import. Do you want to continue?';
-      MissingInExcelFileErr@1011 : TextConst 'DEU=%1 fehlt in der Excel-Tabelle.;ENU=%1 is missing in the Excel file.';
-      Text014@1020 : TextConst 'DEU=Paket wird exportiert...;ENU=Exporting package';
-      Text017@1017 : TextConst 'DEU=Paket wird importiert...;ENU=Importing package';
+      TableContainsRecordsQst@1013 : TextConst '@@@="%1=The ID of the table being imported. %2=The Config Package Code. %3=The number of records in the config package.";DEU=Tabelle %1 im Paket %2 enthält %3 Datensätze, die durch den Import überschrieben werden. Möchten Sie fortfahren?;ENU=Table %1 in the package %2 contains %3 records that will be overwritten by the import. Do you want to continue?';
+      MissingInExcelFileErr@1011 : TextConst '@@@="%1=The Package Code field caption.";DEU=%1 fehlt in der Excel-Tabelle.;ENU=%1 is missing in the Excel file.';
+      ExportPackageTxt@1020 : TextConst 'DEU=Paket wird exportiert...;ENU=Exporting package';
+      ImportPackageTxt@1017 : TextConst 'DEU=Paket wird importiert...;ENU=Importing package';
       PackageFileNameTxt@1010 : TextConst '@@@={Locked};DEU=Package%1.rapidstart;ENU=Package%1.rapidstart';
-      Text027@1009 : TextConst 'DEU=Herunterladen;ENU=Download';
-      Text028@1008 : TextConst 'DEU=Datei importieren;ENU=Import File';
+      DownloadTxt@1009 : TextConst 'DEU=Herunterladen;ENU=Download';
+      ImportFileTxt@1008 : TextConst 'DEU=Datei importieren;ENU=Import File';
       FileDialogFilterTxt@1007 : TextConst '@@@="Only translate ''RapidStart Files'' {Split=r""[\|\(]\*\.[^ |)]*[|) ]?""}";DEU=RapidStart-Datei (*.rapidstart)|*.rapidstart|Alle Dateien (*.*)|*.*;ENU=RapidStart file (*.rapidstart)|*.rapidstart|All Files (*.*)|*.*';
       ExcelMode@1028 : Boolean;
       HideDialog@1005 : Boolean;
-      Text031@1025 : TextConst '@@@={Locked};DEU=DataList;ENU=DataList';
+      DataListTxt@1025 : TextConst '@@@={Locked};DEU=DataList;ENU=DataList';
       TableDoesNotExistErr@1015 : TextConst 'DEU=Fehler beim Importieren der Tabelle %1: Tabelle ist nicht in der Datenbank vorhanden.;ENU=An error occurred while importing the %1 table. The table does not exist in the database.';
       WrongFileTypeErr@1018 : TextConst 'DEU=Die angegebene Datei konnte nicht importiert werden, da es sich um keine gültige RapidStart-Paketdatei handelt.;ENU=The specified file could not be imported because it is not a valid RapidStart package file.';
       ExportFromWksht@1019 : Boolean;
-      RecordProgressTxt@1022 : TextConst 'DEU=%1 Datensätze importieren;ENU=Import %1 records';
+      RecordProgressTxt@1022 : TextConst '@@@="%1=The name of the table being imported.";DEU=%1 Datensätze importieren;ENU=Import %1 records';
       AddPrefixMode@1033 : Boolean;
       WorkingFolder@1023 : Text;
 
@@ -144,7 +145,7 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE ApplyPackageFilter@7(ConfigPackageTable@1001 : Record 8613;VAR RecRef@1000 : RecordRef);
+    PROCEDURE ApplyPackageFilter@7(ConfigPackageTable@1001 : Record 8613;VAR RecRef@1000 : RecordRef);
     VAR
       ConfigPackageFilter@1002 : Record 8626;
       FieldRef@1003 : FieldRef;
@@ -210,7 +211,7 @@
           IF ConfigPackageField.FINDSET THEN
             REPEAT
               FieldRef := RecRef.FIELD(ConfigPackageField."Field ID");
-              IF Field.GET(RecRef.NUMBER,FieldRef.NUMBER) THEN BEGIN
+              IF TypeHelper.GetField(RecRef.NUMBER,FieldRef.NUMBER,Field) THEN BEGIN
                 FieldNode :=
                   PackageXML.CreateElement(GetFieldElementName(ConfigValidateMgt.CheckName(FieldRef.NAME)));
                 FieldNode.InnerText := FormatFieldValue(FieldRef,ConfigPackage);
@@ -300,7 +301,7 @@
         CompressedFileName := FileManagement.ServerTempFileName('');
         ConfigPckgCompressionMgt.ServersideCompress(XMLDataFile,CompressedFileName);
 
-        FileManagement.DownloadHandler(CompressedFileName,Text027,'',FileFilter,ToFile);
+        FileManagement.DownloadHandler(CompressedFileName,DownloadTxt,'',FileFilter,ToFile);
       END;
 
       EXIT(TRUE);
@@ -344,7 +345,7 @@
       END;
 
       IF NOT HideDialog THEN
-        ConfigProgressBar.Init(ConfigPackageTable.COUNT,1,Text014);
+        ConfigProgressBar.Init(ConfigPackageTable.COUNT,1,ExportPackageTxt);
       ConfigPackageTable.SETAUTOCALCFIELDS("Table Name");
       IF ConfigPackageTable.FINDSET THEN
         REPEAT
@@ -464,7 +465,7 @@
 
       TableNodes := DocumentElement.ChildNodes;
       IF NOT HideDialog THEN
-        ConfigProgressBar.Init(TableNodes.Count,1,Text017);
+        ConfigProgressBar.Init(TableNodes.Count,1,ImportPackageTxt);
       FOR NodeCount := 0 TO (TableNodes.Count - 1) DO BEGIN
         TableNode := TableNodes.Item(NodeCount);
         IF EVALUATE(TableID,FORMAT(TableNode.FirstChild.InnerText)) THEN BEGIN
@@ -868,7 +869,7 @@
 
     LOCAL PROCEDURE GetPackageTag@8() : Text;
     BEGIN
-      EXIT(Text031);
+      EXIT(DataListTxt);
     END;
 
     [External]
@@ -1010,7 +1011,7 @@
 
     LOCAL PROCEDURE UploadXMLPackage@23(ServerFileName@1000 : Text) : Boolean;
     BEGIN
-      EXIT(UPLOAD(Text028,'',GetFileDialogFilter,'',ServerFileName));
+      EXIT(UPLOAD(ImportFileTxt,'',GetFileDialogFilter,'',ServerFileName));
     END;
 
     [External]

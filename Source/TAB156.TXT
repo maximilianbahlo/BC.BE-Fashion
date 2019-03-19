@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.03.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,FN11.01,EDI;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -293,7 +293,18 @@
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
                                                    Editable=No }
-    { 38  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+    { 38  ;   ;Blocked             ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT Blocked AND "Privacy Blocked" THEN
+                                                                  IF GUIALLOWED THEN
+                                                                    IF CONFIRM(ConfirmBlockedPrivacyBlockedQst) THEN
+                                                                      "Privacy Blocked" := FALSE
+                                                                    ELSE
+                                                                      ERROR('')
+                                                                  ELSE
+                                                                    ERROR(CanNotChangeBlockedDueToPrivacyBlockedErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
     { 39  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
@@ -433,6 +444,15 @@
                                                               ENU=IC Partner Purch. G/L Acc. No.] }
     { 140 ;   ;Image               ;Media         ;CaptionML=[DEU=Abbildung;
                                                               ENU=Image] }
+    { 150 ;   ;Privacy Blocked     ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Privacy Blocked" THEN
+                                                                  Blocked := TRUE
+                                                                ELSE
+                                                                  Blocked := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Datenschutzsperre;
+                                                              ENU=Privacy Blocked] }
     { 900 ;   ;Qty. on Assembly Order;Decimal     ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Assembly Line"."Remaining Quantity (Base)" WHERE (Document Type=CONST(Order),
                                                                                                                       Type=CONST(Resource),
@@ -496,33 +516,6 @@
                                                    CaptionML=[DEU=Im Gebiet des Debitors;
                                                               ENU=In Customer Zone];
                                                    Editable=No }
-    { 5079200;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
-                                                   OnValidate=BEGIN
-                                                                VALIDATE("Price/Profit Calculation");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
-                                                              ENU=VAT Bus. Posting Gr. (Price)];
-                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5079201;;Unit Price Gross    ;Decimal       ;OnValidate=VAR
-                                                                GLSetup_LT@1117300000 : Record 98;
-                                                                VATPostingSetup_LT@1117300001 : Record 325;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                GLSetup_LT.GET;
-                                                                VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
-                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup_LT."Unit-Amount Rounding Precision");
-                                                                VALIDATE("Price/Profit Calculation");
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=VK-Preis Brutto;
-                                                              ENU=Unit Price Gross];
-                                                   Description=FN }
-    { 5079202;;EDI Charge Sign Code;Code10        ;TableRelation="EDI Charge Sign ";
-                                                   CaptionML=[DEU=EDI Zu-/Abschlagskennzeichencode;
-                                                              ENU=EDI Charge Sign Code];
-                                                   Description=BEDAV BL FN 09.05.2016 }
   }
   KEYS
   {
@@ -568,6 +561,10 @@
       BaseUnitOfMeasureQtyMustBeOneErr@1026 : TextConst '@@@="%1 Name of Unit of measure (e.g. BOX, PCS, KG...), %2 Qty. of %1 per base unit of measure ";DEU=Die Menge pro Basiseinheit muss 1 sein. %1 wird mit %2 pro Einheit eingerichtet.;ENU=The quantity per base unit of measure must be 1. %1 is set up with %2 per unit of measure.';
       CannotDeleteResourceErr@1027 : TextConst '@@@="%1 = Resource No.";DEU=Sie können die Ressource %1 nicht löschen, weil Sie in mindestens einer Projektplanzeile verwendet wird.;ENU=You cannot delete resource %1 because it is used in one or more job planning lines.';
       SalesDocumentExistsErr@1028 : TextConst '@@@="%1 = Resource No.";DEU=Sie können die Ressource %1 nicht löschen, da noch mindestens ein ausstehender %2 für diese Ressource vorhanden ist.;ENU=You cannot delete resource %1 because there are one or more outstanding %2 that include this resource.';
+      PrivacyBlockedPostErr@1000 : TextConst '@@@="%1=resource no.";DEU=Sie können diese Zeile nicht buchen, weil die Ressource %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot post this line because resource %1 is blocked due to privacy.';
+      PrivacyBlockedErr@1021 : TextConst '@@@="%1=resource no.";DEU=Sie können diese Zeile nicht erstellen, weil die Ressource %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot create this line because resource %1 is blocked due to privacy.';
+      ConfirmBlockedPrivacyBlockedQst@1030 : TextConst 'DEU=Wenn Sie das Feld "Gesperrt" ändern, wird das Feld "Datenschutzsperre" in "Nein" geändert. Möchten Sie fortfahren?;ENU=If you change the Blocked field, the Privacy Blocked field is changed to No. Do you want to continue?';
+      CanNotChangeBlockedDueToPrivacyBlockedErr@1029 : TextConst 'DEU=Das Feld "Gesperrt" kann nicht geändert werden, weil der Benutzer aus Datenschutzgründen gesperrt ist.;ENU=The Blocked field cannot be changed because the user is blocked for privacy reasons.';
 
     [External]
     PROCEDURE AssistEdit@2(OldRes@1000 : Record 156) : Boolean;
@@ -679,12 +676,17 @@
         ERROR(CannotDeleteResourceErr,"No.");
     END;
 
+    [External]
+    PROCEDURE CheckResourcePrivacyBlocked@6(IsPosting@1000 : Boolean);
     BEGIN
-    {
-      Fashion EDI
-      BEDAV BL 09.05.2016 : neues Feld "EDI Charge Sign Code" - Steuerung Zu/Abschlagskennzeichen in EDI INVOIC
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    }
+      IF "Privacy Blocked" THEN BEGIN
+        IF IsPosting THEN
+          ERROR(PrivacyBlockedPostErr,"No.");
+        ERROR(PrivacyBlockedErr,"No.");
+      END;
+    END;
+
+    BEGIN
     END.
   }
 }

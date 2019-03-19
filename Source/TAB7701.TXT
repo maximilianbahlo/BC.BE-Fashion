@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
                                                                 IF "Table No." <> 0 THEN BEGIN
                                                                   Field.RESET;
                                                                   Field.SETRANGE(TableNo,"Table No.");
+                                                                  Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
                                                                   Field.FINDFIRST;
                                                                 END ELSE
                                                                   VALIDATE("Field No.",0);
@@ -55,6 +56,7 @@
                                                    OnLookup=BEGIN
                                                               IF "Field Type" IN ["Field Type"::Input,"Field Type"::Output] THEN BEGIN
                                                                 Field.RESET;
+                                                                Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
                                                                 IF PAGE.RUNMODAL(PAGE::Fields,Field) = ACTION::LookupOK THEN BEGIN
                                                                   "Table No." := Field.TableNo;
                                                                   VALIDATE("Field No.",Field."No.");
@@ -64,9 +66,12 @@
 
                                                    CaptionML=[DEU=Tabellennr.;
                                                               ENU=Table No.] }
-    { 14  ;   ;Field No.           ;Integer       ;OnValidate=BEGIN
+    { 14  ;   ;Field No.           ;Integer       ;OnValidate=VAR
+                                                                TypeHelper@1000 : Codeunit 10;
+                                                              BEGIN
                                                                 IF "Field No." <> 0 THEN BEGIN
                                                                   Field.GET("Table No.","Field No.");
+                                                                  TypeHelper.TestFieldIsNotObsolete(Field);
                                                                   VALIDATE(Text,Field."Field Caption");
                                                                   VALIDATE("Field Length",Field.Len);
                                                                 END ELSE BEGIN
@@ -78,6 +83,7 @@
                                                    OnLookup=BEGIN
                                                               Field.RESET;
                                                               Field.SETRANGE(TableNo,"Table No.");
+                                                              Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
                                                               Field.TableNo := "Table No.";
                                                               Field."No." := "Field No.";
                                                               IF PAGE.RUNMODAL(PAGE::Fields,Field) = ACTION::LookupOK THEN

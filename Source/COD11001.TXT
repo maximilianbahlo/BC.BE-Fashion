@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.20783;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
             XMLDOMManagement.LoadXMLDocumentFromInStream(XMLInStream,XMLSubDoc);
 
             Certificate.GET(USERID);
+            Certificate.CALCFIELDS("PFX File","Elster Certificate","Client Certificate","PFX File Password","Client Certificate Password");
             CertificateType := Certificate."Certificate Type";
             Certificate.TESTFIELD("PFX File");
             Certificate.TESTFIELD("Elster Certificate");

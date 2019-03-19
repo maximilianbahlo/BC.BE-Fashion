@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,OPP11.00,11;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -155,14 +155,6 @@
                                                    CaptionML=[DEU=In Posten verwendet;
                                                               ENU=Used in Ledger Entries];
                                                    Editable=No }
-    { 5157882;;Income Date VAT Post. Grp.;Code20  ;TableRelation="VAT Product Posting Group";
-                                                   CaptionML=[DEU=MwSt. Prod. Grp. Folgemonat;
-                                                              ENU=Income Date VAT Post. Grp.];
-                                                   Description=TAX }
-    { 5157883;;Shift Posting Type Sales/Purch;Boolean;
-                                                   CaptionML=[DEU=Buchungsart Einkauf/Verkauf drehen;
-                                                              ENU=Shift Posting Type Sales/Purch];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -304,7 +296,7 @@
     PROCEDURE SetAccountsVisibility@8(VAR UnrealizedVATVisible@1000 : Boolean;VAR AdjustForPmtDiscVisible@1001 : Boolean);
     BEGIN
       GLSetup.GET;
-      UnrealizedVATVisible := GLSetup."Unrealized VAT";
+      UnrealizedVATVisible := GLSetup."Unrealized VAT" OR GLSetup."Prepayment Unrealized VAT";
       AdjustForPmtDiscVisible := GLSetup."Adjust for Payment Disc.";
     END;
 
@@ -373,16 +365,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

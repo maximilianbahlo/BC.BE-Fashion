@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -180,6 +180,7 @@
       Cust@1010 : Record 18;
       ServItem@1021 : Record 5940;
       RepairStatus@1022 : Record 5927;
+      Salesperson@1913 : Record 13;
       ContrServOrdersTest@1005 : Report 5988;
       ServOrderCreated@1011 : Integer;
       RecordNo@1012 : Integer;
@@ -212,7 +213,7 @@
         ServHeader.VALIDATE("Ship-to Code","Service Contract Header"."Ship-to Code");
         ServHeader."Service Order Type" := "Service Contract Header"."Service Order Type";
         ServHeader.VALIDATE("Currency Code","Service Contract Header"."Currency Code");
-        ServHeader."Salesperson Code" := "Service Contract Header"."Salesperson Code";
+        SetSalespersonCode("Service Contract Header"."Salesperson Code",ServHeader."Salesperson Code");
         ServHeader."Max. Labor Unit Price" := "Service Contract Header"."Max. Labor Unit Price";
         ServHeader."Your Reference" := "Service Contract Header"."Your Reference";
         ServHeader."Service Zone Code" := "Service Contract Header"."Service Zone Code";
@@ -288,6 +289,16 @@
             MESSAGE(Text005,"Contract No.","Customer No.","Ship-to Code");
             CurrReport.SKIP;
           END;
+    END;
+
+    LOCAL PROCEDURE SetSalespersonCode@218(SalesPersonCodeToCheck@1000 : Code[20];VAR SalesPersonCodeToAssign@1001 : Code[20]);
+    BEGIN
+      IF SalesPersonCodeToCheck <> '' THEN
+        IF Salesperson.GET(SalesPersonCodeToCheck) THEN
+          IF Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) THEN
+            SalesPersonCodeToAssign := ''
+          ELSE
+            SalesPersonCodeToAssign := SalesPersonCodeToCheck;
     END;
 
     BEGIN

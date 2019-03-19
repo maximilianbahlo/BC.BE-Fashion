@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Field Data Classification;
+    CaptionML=[DEU=Felddatenklassifizierung;
                ENU=Field Data Classification];
     InsertAllowed=No;
     DeleteAllowed=No;

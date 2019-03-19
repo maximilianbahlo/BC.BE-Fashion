@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -177,6 +177,9 @@
     { 66  ;1   ;Column  ;OpeningBalCaption   ;
                SourceExpr=OpeningBalCaptionLbl }
 
+    { 19  ;1   ;Column  ;ExternalDocNoCaption;
+               SourceExpr=ExternalDocNoCaptionLbl }
+
     { 8503;1   ;DataItem;                    ;
                DataItemTable=Table21;
                DataItemTableView=SORTING(Customer No.,Posting Date);
@@ -221,6 +224,9 @@
     { 37  ;2   ;Column  ;DocNo_CustLedgEntry ;
                IncludeCaption=Yes;
                SourceExpr="Document No." }
+
+    { 17  ;2   ;Column  ;ExtDocNo_CustLedgEntry;
+               SourceExpr="External Document No." }
 
     { 38  ;2   ;Column  ;Desc_CustLedgEntry  ;
                IncludeCaption=Yes;
@@ -399,6 +405,7 @@
       BeforePeriodCaptionLbl@2604 : TextConst 'DEU=Gesamt (MW) vor Periode;ENU=Total (LCY) Before Period';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
       OpeningBalCaptionLbl@1557 : TextConst 'DEU=Regulierung Anfangssaldo gesamt;ENU=Total Adj. of Opening Balance';
+      ExternalDocNoCaptionLbl@1018 : TextConst 'DEU=Externe Belegnr.;ENU=External Doc. No.';
 
     PROCEDURE InitializeRequest@1(ShowAmountInLCY@1002 : Boolean;SetPrintOnlyOnePerPage@1000 : Boolean;SetExcludeBalanceOnly@1001 : Boolean);
     BEGIN
@@ -540,6 +547,9 @@
         <Field Name="OpeningBalCaption">
           <DataField>OpeningBalCaption</DataField>
         </Field>
+        <Field Name="ExternalDocNoCaption">
+          <DataField>ExternalDocNoCaption</DataField>
+        </Field>
         <Field Name="PostDate_CustLedgEntry">
           <DataField>PostDate_CustLedgEntry</DataField>
         </Field>
@@ -548,6 +558,9 @@
         </Field>
         <Field Name="DocNo_CustLedgEntry">
           <DataField>DocNo_CustLedgEntry</DataField>
+        </Field>
+        <Field Name="ExtDocNo_CustLedgEntry">
+          <DataField>ExtDocNo_CustLedgEntry</DataField>
         </Field>
         <Field Name="Desc_CustLedgEntry">
           <DataField>Desc_CustLedgEntry</DataField>
@@ -649,7 +662,7 @@
                   <Width>1.84384cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.95456cm</Width>
+                  <Width>2.25456cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.21373cm</Width>
@@ -658,13 +671,13 @@
                   <Width>1.06261cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.00916cm</Width>
+                  <Width>1.90916cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.13263cm</Width>
+                  <Width>2.03263cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.09397cm</Width>
+                  <Width>1.99397cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.59964cm</Width>
@@ -747,10 +760,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!DocNo_CustLedgEntryCaption.Value</Value>
+                                  <Value>=Parameters!DocNo_CustLedgEntryCaption.Value + "/" + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExternalDocNoCaption.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
-                                    <FontSize>8pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -2407,7 +2421,8 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!DocNo_CustLedgEntry.Value</Value>
+                                  <Value>=Fields!DocNo_CustLedgEntry.Value + IIf(Fields!ExtDocNo_CustLedgEntry.Value &lt;&gt; ""," /","") + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExtDocNo_CustLedgEntry.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -2720,7 +2735,8 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!DocNo_CustLedgEntry.Value</Value>
+                                  <Value>=Fields!DocNo_CustLedgEntry.Value + IIf(Fields!ExtDocNo_CustLedgEntry.Value &lt;&gt; ""," /","") + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExtDocNo_CustLedgEntry.Value + "&lt;/i&gt;"</Value>
+                                  <MarkupType>HTML</MarkupType>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3025,7 +3041,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!DocNo_CustLedgEntry.Value</Value>
+                                  <Value>=Fields!DocNo_CustLedgEntry.Value + IIf(Fields!ExtDocNo_CustLedgEntry.Value &lt;&gt; ""," /","") + "&lt;br&gt;" + "&lt;i&gt;" + Fields!ExtDocNo_CustLedgEntry.Value + "&lt;/i&gt;"</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>

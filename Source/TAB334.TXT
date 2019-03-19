@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -166,7 +166,8 @@
       IF "Comparison Period Formula LCID" = 0 THEN
         "Comparison Period Formula LCID" := GLOBALLANGUAGE;
 
-      OldLanguageID := GLOBALLANGUAGE("Comparison Period Formula LCID");
+      OldLanguageID := GLOBALLANGUAGE;
+      GLOBALLANGUAGE("Comparison Period Formula LCID");
       FormulaParsed := TryParsePeriodFormula(FormulaExpression,Steps,Type,RangeFromType,RangeToType,RangeFromInt,RangeToInt);
       GLOBALLANGUAGE(OldLanguageID);
 

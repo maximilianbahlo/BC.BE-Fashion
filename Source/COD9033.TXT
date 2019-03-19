@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -31,7 +31,6 @@
       UserAdministratorRoleTemplateIdTxt@1013 : TextConst '@@@={Locked};DEU=fe930be7-5e62-47db-91af-98c3a49a38b1;ENU=fe930be7-5e62-47db-91af-98c3a49a38b1';
       ExternalAccountantLicenseSkuIdTxt@1014 : TextConst '@@@={Locked};DEU=9a1e33ed-9697-43f3-b84c-1b0959dbb1d4;ENU=9a1e33ed-9697-43f3-b84c-1b0959dbb1d4';
       TenantTxt@1016 : TextConst '@@@={Locked};DEU="TENANT ID:  %1.  ";ENU="TENANT ID:  %1.  "';
-      UserTxt@1017 : TextConst '@@@={Locked};DEU="USER ID:  %1.  ";ENU="USER ID:  %1.  "';
       CountryTxt@1018 : TextConst '@@@={Locked};DEU="Country:  %1.  ";ENU="Country:  %1.  "';
       InviteExternalAccountantTelemetryCategoryTxt@1019 : TextConst '@@@={Locked};DEU=AL Dynamics 365 Invite External Accountant;ENU=AL Dynamics 365 Invite External Accountant';
       InviteExternalAccountantTelemetryStartTxt@1020 : TextConst '@@@={Locked};DEU=Invite External Accountant process started.;ENU=Invite External Accountant process started.';
@@ -480,7 +479,7 @@
     BEGIN
       Graph := Graph.GraphQuery;
       EXIT(STRSUBSTNO(TenantTxt,Graph.GetTenantDetail.ObjectId) +
-        STRSUBSTNO(CountryTxt,Graph.GetTenantDetail.CountryLetterCode) + STRSUBSTNO(UserTxt,USERID));
+        STRSUBSTNO(CountryTxt,Graph.GetTenantDetail.CountryLetterCode));
     END;
 
     [Integration]

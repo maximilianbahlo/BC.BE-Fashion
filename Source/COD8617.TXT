@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       Text002@1009 : TextConst 'DEU=%1 ist kein unterstützter Datentyp.;ENU=%1 is not a supported data type.';
       Text003@1008 : TextConst 'DEU=%1 ist kein gültiger %2.;ENU=%1 is not a valid %2.';
       Text004@1011 : TextConst 'DEU=%1 ist keine gültige Option.\Gültige Optionen sind %2.;ENU=%1 is not a valid option.\Valid options are %2.';
+      TypeHelper@1000 : Codeunit 10;
 
     [External]
     PROCEDURE ValidateFieldValue@16(VAR RecRef@1015 : RecordRef;VAR FieldRef@1000 : FieldRef;Value@1001 : Text;SkipValidation@1003 : Boolean;LanguageID@1006 : Integer);
@@ -35,6 +36,7 @@
         GLOBALLANGUAGE(LanguageID);
 
       Field.GET(RecRef.NUMBER,FieldRef.NUMBER);
+      TypeHelper.TestFieldIsNotObsolete(Field);
 
       IF Field.Class <> Field.Class::Normal THEN
         EXIT;
@@ -98,6 +100,8 @@
       KeyRef2@1007 : KeyRef;
     BEGIN
       Field.GET(TableNo,FieldNo);
+      TypeHelper.TestFieldIsNotObsolete(Field);
+
       IF Field.RelationTableNo = 0 THEN
         EXIT(FALSE);
 
@@ -258,6 +262,7 @@
     BEGIN
       RecordRef := FieldRef.RECORD;
       Field.GET(RecordRef.NUMBER,FieldRef.NUMBER);
+      TypeHelper.TestFieldIsNotObsolete(Field);
 
       IF STRLEN(Value) > Field.Len THEN
         EXIT(STRSUBSTNO(Text001,FieldRef.RECORD.CAPTION,FieldRef.CAPTION,Field.Len,Value));
@@ -277,6 +282,7 @@
       Code := Value;
       RecordRef := FieldRef.RECORD;
       Field.GET(RecordRef.NUMBER,FieldRef.NUMBER);
+      TypeHelper.TestFieldIsNotObsolete(Field);
 
       IF STRLEN(Value) > Field.Len THEN
         EXIT(STRSUBSTNO(Text001,FieldRef.RECORD.CAPTION,FieldRef.CAPTION,Field.Len,Value));

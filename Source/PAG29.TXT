@@ -2,13 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,OPP10.00,MP,INS;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
-    Permissions=TableData 25=rm;
     CaptionML=[DEU=Kreditorenposten;
                ENU=Vendor Ledger Entries];
     InsertAllowed=No;
@@ -27,9 +26,6 @@
                    IF FINDFIRST THEN;
 
                  ShowAmounts;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -106,62 +102,6 @@
                                   Vendor No.=FIELD(Vendor No.);
                       Image=View;
                       Scope=Repeater }
-      { 5157802 ;2   ;Separator  }
-      { 5157810 ;2   ;Action    ;
-                      Name=<Action5157806>;
-                      CaptionML=[DEU=Ratenzahlung;
-                                 ENU=Installment];
-                      RunObject=Page 5483211;
-                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
-                                  WHERE(Source Table=CONST(25));
-                      RunPageLink=Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Entry Entry No.=FIELD(Entry No.);
-                      Enabled=[OPplusINSEnabled ];
-                      Image=Allocate }
-      { 5157809 ;2   ;Action    ;
-                      Name=ToggleShowInstEntries;
-                      CaptionML=[DEU=Alle Ratenzahlungsposten ein-/ausblenden;
-                                 ENU=Show/Don't Show All Installment Entries];
-                      Enabled=[OPplusINSEnabled ];
-                      Image=AddWatch }
-      { 5157805 ;2   ;Action    ;
-                      Name=ReverseInstallment;
-                      CaptionML=[DEU=Ratenzahlung stornieren;
-                                 ENU=Reverse Installment];
-                      Enabled=[OPplusINSEnabled ];
-                      Image=ShowMatrix }
-      { 5157803 ;2   ;Action    ;
-                      Name=ShowBankDoc;
-                      CaptionML=[DEU=Bankbeleg &zeigen;
-                                 ENU=Bank Statement];
-                      Image=BankAccountStatement }
-      { 5157804 ;2   ;Action    ;
-                      Name=SinglePmtBankAccount;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      Image=BankAccount }
-      { 5157808 ;2   ;Action    ;
-                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
-                                 ENU=Reminder/Fin. Charge Entries];
-                      RunObject=Page 444;
-                      RunPageView=SORTING(Customer Entry No.);
-                      RunPageLink=Customer Entry No.=FIELD(Entry No.);
-                      Image=Reminder }
-      { 5157812 ;2   ;Action    ;
-                      Name=MPDiscEntry;
-                      CaptionML=[DEU=Mehrstufiges Skonto;
-                                 ENU=Multiple Pmt. Discount];
-                      Enabled=OPplusMPEnabled;
-                      Image=Discount;
-                      OnAction=VAR
-                                 MPDiscTools@5157802 : Codeunit 5483209;
-                               BEGIN
-                                 // gbedv MP -------------------------------------------------- BEGIN
-                                 MPDiscTools.GetMPDiscEntryFromVendEntry(Rec);
-                                 // gbedv MP -------------------------------------------------- END
-                               END;
-                                }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;ActionGroup;
@@ -567,14 +507,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="On Hold" }
 
-    { 5157807;2;Field     ;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157806;2;Field     ;
-                SourceExpr="Mandate ID";
-                Visible=FALSE }
-
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
@@ -604,21 +536,24 @@
                            ENU=Specifies if the entry has been part of a reverse transaction.];
                 ApplicationArea=#Advanced;
                 SourceExpr=Reversed;
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=FALSE }
 
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, der den ursprünglichen Posten in der Stornotransaktion ersetzt hat.;
                            ENU=Specifies the number of the correcting entry that replaced the original entry in the reverse transaction.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Reversed by Entry No.";
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=FALSE }
 
     { 76  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
                            ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Reversed Entry No.";
-                Visible=FALSE }
+                Visible=FALSE;
+                Editable=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
@@ -639,10 +574,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Dimension Set ID";
                 Visible=FALSE }
-
-    { 5157811;2;Field     ;
-                SourceExpr="Installment Entry";
-                Enabled=[OPplusINSEnabled ] }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -674,10 +605,6 @@
       HasIncomingDocument@1002 : Boolean;
       AmountVisible@1005 : Boolean;
       DebitCreditVisible@1004 : Boolean;
-      "+++OPplus+++"@5157805 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      OPplusMPEnabled@5157802 : Boolean INDATASET;
-      OPplusINSEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE ShowAmounts@8();
     VAR
@@ -688,51 +615,7 @@
       DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157813();
-    VAR
-      InstallmentSetup@5157802 : Record 5483207;
-    BEGIN
-      // gbedv MP -------------------------------------------------- BEGIN
-      OPplusMPEnabled := FALSE;
-      IF OPPLicenseInfo.IsMP THEN
-        OPplusMPEnabled := TRUE;
-      // gbedv MP -------------------------------------------------- END
-      // gbedv INS ------------------------------------------------- BEGIN
-      OPplusINSEnabled := FALSE;
-      IF OPPLicenseInfo.IsINS THEN
-        OPplusINSEnabled := TRUE;
-      IF OPplusINSEnabled THEN BEGIN
-        InstallmentSetup.GET;
-        IF InstallmentSetup."Only Show Installment Entries" THEN
-          SETRANGE("Installment Show Control",FALSE);
-      END;
-      // gbedv INS ------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Menuitem
-
-      EXT  01.11.08   Extended Application (Extension)
-                      - Reminders for vendors
-
-      PMT  01.11.08   OPplus Payment
-                      - New Menuitem
-                      - New Field added
-      INS  24.11.16   OPplus Installments
-      MP   24.11.16   Multiple Payment Discount
-      -----------------------------------------------------
-    }
     END.
   }
 }

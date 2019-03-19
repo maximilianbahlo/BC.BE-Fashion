@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -1295,7 +1295,7 @@
     BEGIN
       CRMIntegrationManagement.SetCRMNAVConnectionUrl(GETURL(CLIENTTYPE::Web));
       CRMIntegrationManagement.SetCRMNAVODataUrlCredentials(
-        GETURL(CLIENTTYPE::OData,COMPANYNAME),'','');
+        CRMIntegrationManagement.GetItemAvailabilityWebServiceURL,'','');
     END;
 
     PROCEDURE RecreateAutoCreateSalesOrdersJobQueueEntry@42(EnqueueJobQueEntry@1001 : Boolean);

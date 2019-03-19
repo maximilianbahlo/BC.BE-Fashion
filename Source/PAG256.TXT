@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -260,6 +260,7 @@
                       OnAction=VAR
                                  GenJnlLine@1001 : Record 81;
                                BEGIN
+                                 CheckIfPrivacyBlocked;
                                  GenJnlLine.COPYFILTERS(Rec);
                                  IF GenJnlLine.FINDFIRST THEN
                                    GenJnlLine.ExportPaymentFile;

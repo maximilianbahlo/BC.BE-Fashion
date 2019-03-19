@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN9.02;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -180,6 +180,8 @@
           EXIT(PAGE::"Text-to-Account Mapping Wksh.");
         DATABASE::"Cash Flow Setup":
           EXIT(PAGE::"Cash Flow Setup");
+        DATABASE::"Production Order":
+          EXIT(GetProductionOrderPageID(RecordRef));
       END;
       EXIT(0);
     END;
@@ -193,10 +195,7 @@
         SalesHeader."Document Type"::Quote:
           EXIT(PAGE::"Sales Quote");
         SalesHeader."Document Type"::Order:
-          // Fashion BEDAV USC 21.04.16 ..
-          // statt: EXIT(PAGE::"Sales Order");
-          EXIT(PAGE::"Fashion Sales Order");
-          // ...Fashion BEDAV USC 21.04.16
+          EXIT(PAGE::"Sales Order");
         SalesHeader."Document Type"::Invoice:
           EXIT(PAGE::"Sales Invoice");
         SalesHeader."Document Type"::"Credit Memo":
@@ -217,15 +216,9 @@
         PurchaseHeader."Document Type"::Quote:
           EXIT(PAGE::"Purchase Quote");
         PurchaseHeader."Document Type"::Order:
-          // Fashion BEDAV USC 21.04.16 ..
-          // statt: EXIT(PAGE::"Purchase Order");
-          EXIT(PAGE::"Fashion Purchase Order");
-          // ...Fashion BEDAV USC 21.04.16
+          EXIT(PAGE::"Purchase Order");
         PurchaseHeader."Document Type"::Invoice:
-          // Fashion BEDAV USC 21.04.16 ..
-          // statt: EXIT(PAGE::"Purchase Invoice");
-          EXIT(PAGE::"Fashion Purchase Invoice");
-          // ...Fashion BEDAV USC 21.04.16
+          EXIT(PAGE::"Purchase Invoice");
         PurchaseHeader."Document Type"::"Credit Memo":
           EXIT(PAGE::"Purchase Credit Memo");
         PurchaseHeader."Document Type"::"Blanket Order":
@@ -359,6 +352,25 @@
       END;
     END;
 
+    LOCAL PROCEDURE GetProductionOrderPageID@22(RecordRef@1001 : RecordRef) : Integer;
+    VAR
+      ProductionOrder@1000 : Record 5405;
+    BEGIN
+      RecordRef.SETTABLE(ProductionOrder);
+      CASE ProductionOrder.Status OF
+        ProductionOrder.Status::Simulated:
+          EXIT(PAGE::"Simulated Production Order");
+        ProductionOrder.Status::Planned:
+          EXIT(PAGE::"Planned Production Order");
+        ProductionOrder.Status::"Firm Planned":
+          EXIT(PAGE::"Firm Planned Prod. Order");
+        ProductionOrder.Status::Released:
+          EXIT(PAGE::"Released Production Order");
+        ProductionOrder.Status::Finished:
+          EXIT(PAGE::"Finished Production Order");
+      END;
+    END;
+
     [Internal]
     PROCEDURE GetRTCUrl@6(VAR RecRef@1000 : RecordRef;PageID@1001 : Integer) : Text;
     BEGIN
@@ -390,11 +402,18 @@
       EXIT(PageMetadata.GET(PageID) AND (PageMetadata.SourceTable = TableID));
     END;
 
+    [Internal]
+    PROCEDURE GetPageCaption@16(PageID@1000 : Integer) : Text;
+    VAR
+      PageMetadata@1002 : Record 2000000138;
     BEGIN
-    {
-      Fashion
-      BEDAV USC 21.04.16 Fashion Pages aufrufen
-    }
+      IF NOT PageMetadata.GET(PageID) THEN
+        EXIT('');
+
+      EXIT(PageMetadata.Caption);
+    END;
+
+    BEGIN
     END.
   }
 }

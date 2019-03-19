@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -73,21 +73,12 @@
       IF NOT HideDialog THEN
         CLEARALL;
       CheckServContractQuote(FromServContractHeader);
-
-      IF NOT HideDialog THEN BEGIN
-        FromServContractLine.RESET;
-        FromServContractLine.SETRANGE("Contract Type",FromServContractHeader."Contract Type");
-        FromServContractLine.SETRANGE("Contract No.",FromServContractHeader."Contract No.");
-        FromServContractLine.SETRANGE("Next Planned Service Date",0D);
-        IF FromServContractLine.FINDFIRST THEN
-          IF NOT
-             CONFIRM(
-               Text022,
-               TRUE,
-               FromServContractLine.FIELDCAPTION("Next Planned Service Date"))
-          THEN
-            EXIT;
-      END;
+      IF NOT HideDialog THEN
+        IF NOT CONFIRM(Text011,TRUE) THEN
+          EXIT;
+      IF NOT HideDialog THEN
+        IF NOT CheckServContractNextPlannedServiceDate(FromServContractHeader) THEN
+          EXIT;
 
       Window.OPEN(
         Text012 +
@@ -711,12 +702,6 @@
         UNTIL FromServContractLine.NEXT = 0;
 
       ServContractMgt.CopyCheckSCDimToTempSCDim(FromServContractHeader);
-      IF NOT HideDialog THEN
-        IF NOT CONFIRM(Text011,TRUE) THEN
-          EXIT;
-
-      IF NOT HideDialog THEN
-        CheckServContractNextPlannedServiceDate(FromServContractHeader);
     END;
 
     [External]
@@ -804,7 +789,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckServContractNextPlannedServiceDate@28(ServContractHeader@1001 : Record 5965);
+    LOCAL PROCEDURE CheckServContractNextPlannedServiceDate@28(ServContractHeader@1001 : Record 5965) : Boolean;
     VAR
       ServContractLine@1000 : Record 5964;
     BEGIN
@@ -819,7 +804,8 @@
              TRUE,
              ServContractLine.FIELDCAPTION("Next Planned Service Date"))
         THEN
-          EXIT;
+          EXIT(FALSE);
+      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE CheckServContractNonZeroAmounts@38(ServContractHeader@1000 : Record 5965);

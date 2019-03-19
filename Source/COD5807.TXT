@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -414,7 +414,7 @@
           "Applies-to Doc. Type"::"Credit Memo":
             BEGIN
               SalesLine.GET("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-              DecimalArray[1] := SalesLine.Amount;
+              DecimalArray[1] := SalesLine.Quantity;
               DecimalArray[2] := SalesLine."Gross Weight";
               DecimalArray[3] := SalesLine."Unit Volume";
             END;

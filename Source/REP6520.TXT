@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -381,6 +381,7 @@
     VAR
       Item@1000000002 : Record 27;
       TempTrackEntry@1002 : TEMPORARY Record 6520;
+      TypeHelper@1008 : Codeunit 10;
       RecRef@1007 : RecordRef;
       FldRef@1006 : FieldRef;
       NoOfRecords@1000 : Integer;
@@ -422,6 +423,7 @@
         Field.Type::Option,
         Field.Type::Integer,
         Field.Type::BigInteger);
+      Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
       IF PAGE.RUNMODAL(PAGE::"Table Field List",Field,Field."No.") = ACTION::LookupOK THEN
         IF FldNo[FieldNumber] <> Field."No." THEN BEGIN
           FldNo[FieldNumber] := Field."No.";
@@ -433,11 +435,10 @@
     VAR
       Field@1002 : Record 2000000041;
     BEGIN
-      IF FieldNumber <> 0 THEN BEGIN
-        Field.GET(DATABASE::"Item Tracing Buffer",FieldNumber);
-        FieldCaption[ArrayNo] := Field."Field Caption";
-      END ELSE
-        FieldCaption[ArrayNo] := '';
+      FieldCaption[ArrayNo] := '';
+      IF FieldNumber <> 0 THEN
+        IF TypeHelper.GetField(DATABASE::"Item Tracing Buffer",FieldNumber,Field) THEN
+          FieldCaption[ArrayNo] := Field."Field Caption";
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN10.00,INV,KONSI;
+    Version List=NAVDACH11.00.00.21836;
   }
   PROPERTIES
   {
@@ -70,12 +70,6 @@
       SourceCodeSetup@1140000 : Record 242;
       InventorySetup@1140001 : Record 313;
       PhysInvtCountMgt@1140002 : Codeunit 7380;
-      PstPhysInvOrderLine_LT@5079200 : Record 5005355;
-      PhysInventoryManagement_LT@5079201 : Record 5407531;
-      PurchaseLine_LTT@5079204 : TEMPORARY Record 39;
-      PhysInventoryMgt_LC@5079202 : Codeunit 5407530;
-      ConsignmentMgt_LC@5079203 : Codeunit 5407705;
-      LineNo_L@5079205 : Integer;
     BEGIN
       WITH PhysInvtOrderHeader DO BEGIN
         TESTFIELD(Status,Status::Finished);
@@ -102,7 +96,7 @@
 
         IF ModifyHeader THEN BEGIN
           MODIFY;
-          // COMMIT;  // Fashion BEDAV CLI 12.10.15
+          COMMIT;
         END;
 
         CheckDim;
@@ -124,11 +118,8 @@
               PhysInvtOrderLine.TESTFIELD("Qty. Exp. Calculated",TRUE);
               PhysInvtOrderLine.TestQtyExpected;
 
-              // Fashion...
-              // statt: PhysInvtOrderLine.TESTFIELD("In Recording Lines",TRUE);
-              IF PhysInvtOrderLine."In Recording Lines" THEN
-              // ...Fashion
-                PhysInvtOrderLine.TestQtyRecorded;
+              PhysInvtOrderLine.TESTFIELD("In Recording Lines",TRUE);
+              PhysInvtOrderLine.TestQtyRecorded;
 
               IF GetSamePhysInvtOrderLine(
                    PhysInvtOrderLine."Item No.",PhysInvtOrderLine."Variant Code",
@@ -200,88 +191,16 @@
         LineCount := 0;
         PhysInvtOrderLine.RESET;
         PhysInvtOrderLine.SETRANGE("Document No.","No.");
-        IF PhysInvtOrderLine.FIND('-') THEN
+        PhysInvtOrderLine.SETRANGE("Entry Type",PhysInvtOrderLine."Entry Type"::"Negative Adjmt.");
+        IF PhysInvtOrderLine.FINDSET THEN
           REPEAT
-            LineCount := LineCount + 1;
-            Window.UPDATE(3,LineCount);
-
-            PostedPhysInvtOrderLine.INIT;
-            PostedPhysInvtOrderLine.TRANSFERFIELDS(PhysInvtOrderLine);
-            PostedPhysInvtOrderLine."Document No." := PostedPhysInvtOrderHeader."No.";
-            PostedPhysInvtOrderLine.INSERT;
-
-            IF NOT PhysInvtOrderLine.EmptyLine THEN BEGIN
-              IF (PhysInvtOrderLine."Location Code" = '') OR
-                 ((PhysInvtOrderLine."Pos. Qty. (Base)" = 0) AND (PhysInvtOrderLine."Neg. Qty. (Base)" = 0))
-              THEN BEGIN
-                WhsePosting := FALSE
-              END ELSE BEGIN
-                Location.GET(PhysInvtOrderLine."Location Code");
-                Location.TESTFIELD("Directed Put-away and Pick",FALSE);
-                WhsePosting := Location."Bin Mandatory";
-              END;
-
-              IF (PhysInvtOrderLine."Pos. Qty. (Base)" <> 0) OR
-                 (PhysInvtOrderLine."Neg. Qty. (Base)" = 0)
-              THEN BEGIN
-                OriginalQuantityBase := PhysInvtOrderLine."Pos. Qty. (Base)";
-
-                // Fashion BEDAV CZ 12.02.16 ...
-                IF (NOT (PostedPhysInvtOrderLine."Retail Consigment Type" IN [PostedPhysInvtOrderLine."Retail Consigment Type"::"Consignment (Inventory)",PostedPhysInvtOrderLine."Retail Consigment Type"::"Consignment (No Inventory)"])) OR
-                   (OriginalQuantityBase = 0)
-                THEN
-                  PostItemJnlLine(
-                    TRUE,  // Positive
-                    PhysInvtOrderLine."Pos. Qty. (Base)")
-                ELSE
-                  ConsignmentMgt_LC.CreateTempPurchLine(PhysInvtOrderHeader,PostedPhysInvtOrderLine,PurchaseLine_LTT,LineNo_L,TRUE);
-
-                {statt:
-                PostItemJnlLine(
-                  TRUE,// Positive
-                  PhysInvtOrderLine."Pos. Qty. (Base)");
-                }
-                // ...Fashion BEDAV CZ 12.02.16
-
-                InsertEntryRelation;
-                IF WhsePosting THEN
-                  PostWhseJnlLine(
-                    ItemJnlLine,
-                    OriginalQuantityBase,OriginalQuantityBase,
-                    TRUE); // Positive
-              END;
-
-              IF PhysInvtOrderLine."Neg. Qty. (Base)" <> 0 THEN BEGIN
-                OriginalQuantityBase := PhysInvtOrderLine."Neg. Qty. (Base)";
-                PostItemJnlLine(
-                  FALSE,// Negative
-                  PhysInvtOrderLine."Neg. Qty. (Base)");
-                InsertEntryRelation;
-                IF WhsePosting THEN
-                  PostWhseJnlLine(
-                    ItemJnlLine,
-                    OriginalQuantityBase,OriginalQuantityBase,
-                    FALSE); // Negative
-              END;
-            END;
+            PostPhysInventoryOrderLine;
           UNTIL PhysInvtOrderLine.NEXT = 0;
-
-        // Fashion...
-        // KONSI BEDAV CZ 12.02.16 ...
-        PurchaseLine_LTT.RESET;
-        IF NOT PurchaseLine_LTT.ISEMPTY THEN
-          ConsignmentMgt_LC.CreatePurchRcptFromPhysInventory(PhysInvtOrderHeader,PurchaseLine_LTT);
-        // ... KONSI BEDAV CZ 12.02.16
-
-        PstPhysInvOrderLine_LT.RESET;
-        PstPhysInvOrderLine_LT.SETRANGE("Document No.",PostedPhysInvtOrderHeader."No.");
-        PstPhysInvOrderLine_LT.CALCSUMS("Cost Amount");
-        IF PstPhysInvOrderLine_LT."Cost Amount" < 0 THEN
-          PostedPhysInvtOrderHeader."Difference Value" := ABS(PstPhysInvOrderLine_LT."Cost Amount")
-        ELSE
-          PostedPhysInvtOrderHeader."Difference Value" := 0;
-        PostedPhysInvtOrderHeader.MODIFY;
-        // ...Fashion
+        PhysInvtOrderLine.SETFILTER("Entry Type",'<>%1',PhysInvtOrderLine."Entry Type"::"Negative Adjmt.");
+        IF PhysInvtOrderLine.FINDSET THEN
+          REPEAT
+            PostPhysInventoryOrderLine;
+          UNTIL PhysInvtOrderLine.NEXT = 0;
 
         // Insert posted expected phys. invt. tracking Lines
         ExpectPhysInvtTrackLine.RESET;
@@ -356,19 +275,6 @@
         PhysInvtOrderLine.SETRANGE("Document No.","No.");
         PhysInvtOrderLine.DELETEALL;
         DELETE;
-
-        // Fashion...
-        IF PhysInvtOrderHeader."Created by Phys. Inv. Mgt." THEN BEGIN
-          PhysInventoryManagement_LT.RESET;
-          PhysInventoryManagement_LT.SETRANGE("Document No.",PostedPhysInvtOrderHeader."Pre-Assigned No.");
-          IF PhysInventoryManagement_LT.FINDSET THEN BEGIN
-            PhysInventoryManagement_LT."Phys. Inventory Posted" := TRUE;
-            PhysInventoryManagement_LT."Posted Document No." := PostedPhysInvtOrderHeader."No.";  // BEDAV SF 22.04.15
-            PhysInventoryManagement_LT.MODIFY;
-            PhysInventoryMgt_LC.ArchivePhysInventoryDate(PhysInventoryManagement_LT);
-          END;
-        END;
-        // ...Fashion
       END;
     END;
 
@@ -426,17 +332,8 @@
       ELSE
         ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Negative Adjmt.";
 
-      // Fashion...
-      // statt:
-      // ItemJnlLine."Item No." := PhysInvtOrderLine."Item No.";
-      // ItemJnlLine."Variant Code":= PhysInvtOrderLine."Variant Code";
-      ItemJnlLine.VALIDATE("Item No.",PhysInvtOrderLine."Item No.");
-      ItemJnlLine.VALIDATE("Variant Code",PhysInvtOrderLine."Variant Code");
-
-      ItemJnlLine."Gross Sales Price (LCY)" := PhysInvtOrderLine."Gross Sales Price (LCY)";
-      ItemJnlLine."Valuation Price" := ItemJnlLine."Gross Sales Price (LCY)";
-      // ...Fashion
-
+      ItemJnlLine."Item No." := PhysInvtOrderLine."Item No.";
+      ItemJnlLine."Variant Code" := PhysInvtOrderLine."Variant Code";
       ItemJnlLine.Description := PhysInvtOrderLine.Description;
       ItemJnlLine."Item Category Code" := PhysInvtOrderLine."Item Category Code";
       ItemJnlLine."Product Group Code" := PhysInvtOrderLine."Product Group Code";
@@ -478,20 +375,13 @@
       ItemJnlLine."Phys Invt Counting Period Code" := PhysInvtOrderLine."Phys Invt Counting Period Code";
       ItemJnlLine."Phys Invt Counting Period Type" := PhysInvtOrderLine."Phys Invt Counting Period Type";
 
-      ItemJnlLine."Retail Consigment Type" := PhysInvtOrderLine."Retail Consigment Type";  // Fashion BEDAV CZ 12.02.16
-
       ItemTrkgMgtPhysInvtLine.TransferResEntryToItemJnlLine(
         PhysInvtOrderLine,
         ItemJnlLine,
         Qty,
         Positive);
 
-      // Fashion BEDAV TK 18.04.2016 Ticket 574
       ItemJnlPostLine.RunWithCheck(ItemJnlLine);
-      // ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(TRUE);
-      // ItemJnlPostLine.RunWithCheck(ItemJnlLine);
-      // ItemJnlPostLine.DontPostFashWhsePostingInC22_FN(FALSE);
-      // ...Fashion Ticket 574
     END;
 
     LOCAL PROCEDURE InsertEntryRelation@1140005();
@@ -568,15 +458,58 @@
       END;
     END;
 
+    LOCAL PROCEDURE PostPhysInventoryOrderLine@1140007();
     BEGIN
-    {
-      Fashion INV,KONSI
+      LineCount := LineCount + 1;
+      Window.UPDATE(3,LineCount);
 
-      BEDAV SF 22.04.15 auf geb. Inventurterminverwaltung auch den geb. Inv.Auftrag schreiben
-      BEDAV CLI 12.10.15 Ticket #553 -> Commit auskommentiert
-      BEDAV CZ 12.02.16 Konsignation
-      BEDAV TK 18.04.2016 Ticket 574
-    }
+      PostedPhysInvtOrderLine.INIT;
+      PostedPhysInvtOrderLine.TRANSFERFIELDS(PhysInvtOrderLine);
+      PostedPhysInvtOrderLine."Document No." := PostedPhysInvtOrderHeader."No.";
+      PostedPhysInvtOrderLine.INSERT;
+
+      IF NOT PhysInvtOrderLine.EmptyLine THEN BEGIN
+        IF (PhysInvtOrderLine."Location Code" = '') OR
+           ((PhysInvtOrderLine."Pos. Qty. (Base)" = 0) AND (PhysInvtOrderLine."Neg. Qty. (Base)" = 0))
+        THEN BEGIN
+          WhsePosting := FALSE
+        END ELSE BEGIN
+          Location.GET(PhysInvtOrderLine."Location Code");
+          Location.TESTFIELD("Directed Put-away and Pick",FALSE);
+          WhsePosting := Location."Bin Mandatory";
+        END;
+
+        IF (PhysInvtOrderLine."Pos. Qty. (Base)" <> 0) OR
+           (PhysInvtOrderLine."Neg. Qty. (Base)" = 0)
+        THEN BEGIN
+          OriginalQuantityBase := PhysInvtOrderLine."Pos. Qty. (Base)";
+          PostItemJnlLine(
+            TRUE,// Positive
+            PhysInvtOrderLine."Pos. Qty. (Base)");
+          InsertEntryRelation;
+          IF WhsePosting THEN
+            PostWhseJnlLine(
+              ItemJnlLine,
+              OriginalQuantityBase,OriginalQuantityBase,
+              TRUE); // Positive
+        END;
+
+        IF PhysInvtOrderLine."Neg. Qty. (Base)" <> 0 THEN BEGIN
+          OriginalQuantityBase := PhysInvtOrderLine."Neg. Qty. (Base)";
+          PostItemJnlLine(
+            FALSE,// Negative
+            PhysInvtOrderLine."Neg. Qty. (Base)");
+          InsertEntryRelation;
+          IF WhsePosting THEN
+            PostWhseJnlLine(
+              ItemJnlLine,
+              OriginalQuantityBase,OriginalQuantityBase,
+              FALSE); // Negative
+        END;
+      END;
+    END;
+
+    BEGIN
     END.
   }
 }

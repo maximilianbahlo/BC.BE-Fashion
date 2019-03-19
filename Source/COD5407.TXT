@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.21836;
   }
   PROPERTIES
   {
@@ -352,7 +352,6 @@
     VAR
       FromProdOrderCommentLine@1001 : Record 5414;
       ToProdOrderCommentLine@1000 : Record 5414;
-      RecordLinkManagement@1003 : Codeunit 447;
     BEGIN
       WITH FromProdOrderCommentLine DO BEGIN
         SETRANGE(Status,FromProdOrder.Status);
@@ -368,7 +367,7 @@
           DELETEALL;
         END;
       END;
-      RecordLinkManagement.CopyLinks(FromProdOrder,ToProdOrder);
+      TransferLinks(FromProdOrder,ToProdOrder);
     END;
 
     LOCAL PROCEDURE TransProdOrderRtngCmtLn@16(FromProdOrder@1002 : Record 5405);
@@ -794,6 +793,30 @@
             ProdOrderRtngLine."Work Center No.",0,FALSE,0));
         ItemJnlLine.VALIDATE("Output Quantity",OutputQty);
       END;
+    END;
+
+    LOCAL PROCEDURE TransferLinks@24(FromProdOrder@1000 : Record 5405;ToProdOrder@1001 : Record 5405);
+    VAR
+      RecordLink@1002 : Record 2000000068;
+      PageManagement@1003 : Codeunit 700;
+    BEGIN
+      ToProdOrder.COPYLINKS(FromProdOrder);
+      RecordLink.SETRANGE("Record ID",FromProdOrder.RECORDID);
+      RecordLink.DELETEALL;
+
+      RecordLink.SETRANGE("Record ID",ToProdOrder.RECORDID);
+      IF RecordLink.FINDSET(TRUE) THEN
+        REPEAT
+          RecordLink.VALIDATE(
+            URL1,GETURL(DEFAULTCLIENTTYPE,COMPANYNAME,OBJECTTYPE::Page,PageManagement.GetPageID(ToProdOrder),ToProdOrder));
+          RecordLink.VALIDATE(
+            Description,
+            STRSUBSTNO(
+              '%1 - %2 - %3',
+              PageManagement.GetPageCaption(PageManagement.GetPageID(ToProdOrder)),
+              ToProdOrder."No.",ToProdOrder.Description));
+          RecordLink.MODIFY(TRUE);
+        UNTIL RecordLink.NEXT = 0;
     END;
 
     [Integration]
