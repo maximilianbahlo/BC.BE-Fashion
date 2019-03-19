@@ -1,0 +1,25 @@
+﻿OBJECT Codeunit 5407845 T_32_ItemLedgerEntry_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE-terna TK 20.04.2018 als Platzhalter angelegt
+    }
+    END.
+  }
+}
+

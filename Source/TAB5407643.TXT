@@ -1,0 +1,91 @@
+﻿OBJECT Table 5407643 BI Test Tool Parameter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               BITestToolParameter_LT@5079202 : Record 5407643;
+               RequestID_L@5079200 : Integer;
+             BEGIN
+               BITestToolParameter_LT.RESET;
+               IF NOT BITestToolParameter_LT.FINDLAST THEN
+                 "Request ID" := 1
+               ELSE
+                 "Request ID" := BITestToolParameter_LT."Request ID" + 1;
+             END;
+
+    OnDelete=VAR
+               BITestToolResults_LT@5079202 : Record 5407644;
+             BEGIN
+               BITestToolResults_LT.RESET;
+               BITestToolResults_LT.SETRANGE("Request ID","Request ID");
+               BITestToolResults_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=BI Test Tool Parameter;
+               ENU=BI Test Tool Parameter];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Request ID          ;Integer       ;AutoIncrement=No;
+                                                   CaptionML=[DEU=Aufruf ID;
+                                                              ENU=Request ID] }
+    { 2   ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Verkauf,Einkauf,Bestand,Auftrag,Bestellung;
+                                                                    ENU=Sales,Purchase,Inventory,Sales Order,Purchase Order];
+                                                   OptionString=Sales,Purchase,Inventory,Sales Order,Purchase Order }
+    { 3   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 4   ;   ;End Date            ;Date          ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 5   ;   ;Show Errors Only    ;Boolean       ;CaptionML=[DEU=nur Fehler anzeigen;
+                                                              ENU=Show Errors Only] }
+    { 6   ;   ;Show Ratio          ;Boolean       ;CaptionML=[DEU=Anteil in % anzeigen;
+                                                              ENU=Show Ratio in %] }
+    { 7   ;   ;Processed           ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Processed] }
+    { 10  ;   ;Item Filter         ;Text250       ;CaptionML=[DEU=Artikel Filter;
+                                                              ENU=Item Filter] }
+    { 11  ;   ;Brand Filter        ;Text250       ;CaptionML=[DEU=Marke Filter;
+                                                              ENU=Brand Filter] }
+    { 12  ;   ;Location Filter     ;Text250       ;CaptionML=[DEU=Lagerort Filter;
+                                                              ENU=Location Filter] }
+    { 13  ;   ;Season Filter       ;Text250       ;CaptionML=[DEU=Saison Filter;
+                                                              ENU=Season Filter] }
+    { 14  ;   ;Item Category Filter;Text250       ;CaptionML=[DEU=Warengruppen Filter;
+                                                              ENU=Item Category Filter] }
+    { 15  ;   ;Main Waregroup Filter;Text250      ;CaptionML=[DEU=Hauptwarengruppe Filter;
+                                                              ENU=Main Waregroup Filter] }
+    { 16  ;   ;Division Filter     ;Text250       ;CaptionML=[DEU=Warenart Filter;
+                                                              ENU=Division Filter] }
+    { 17  ;   ;Vendor Filter       ;Text250       ;CaptionML=[DEU=Kreditor Filter;
+                                                              ENU=Vendor Filter] }
+    { 18  ;   ;Customer Filter     ;Text250       ;CaptionML=[DEU=Debitor Filter;
+                                                              ENU=Customer Filter] }
+    { 19  ;   ;Agent Filter        ;Text250       ;CaptionML=[DEU=Vertreter Filter;
+                                                              ENU=Agent Filter] }
+  }
+  KEYS
+  {
+    {    ;Request ID                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV CLI 27.01.16 Feld hinzugefügt:     7    Processed     Boolean
+    }
+    END.
+  }
+}
+

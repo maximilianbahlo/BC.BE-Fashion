@@ -1,0 +1,244 @@
+﻿OBJECT Page 51003 RTC Client Config
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.05.12;
+    Time=12:00:00;
+    Version List=NAV RTC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RTC-Client Konfiguration;
+               ENU=RTC Client Config];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table823;
+    DataCaptionExpr=Name + ': ' + Value;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnInit=BEGIN
+             SpnEnabled := TRUE;
+             NameIsImportant := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 ClientConfigPath := DotNetFunctions.GetClientConfigPath;
+                 GetConfigValues;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       GetMaxNoOfXMLRecordsToSend;
+                       GetServicePrincipalNameReq;
+                       NameIsImportant := (Name IN ['MaxNoOfXMLRecordsToSend','ServicePrincipalNameRequired']);
+                       IF Name <> xRec.Name THEN
+                         SpnEnabled := TRUE;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300016;1;Group  ;
+                CaptionML=[DEU=Achtung!;
+                           ENU=Warning!];
+                GroupType=Group }
+
+    { 1117300015;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1117300014;3;Group  ;
+                GroupType=Group }
+
+    { 1117300006;4;Field  ;
+                SourceExpr=Text002;
+                Style=Standard;
+                StyleExpr=TRUE }
+
+    { 1117300013;4;Field  ;
+                SourceExpr=STRSUBSTNO(Text003,DotNetFunctions.ComputerNameClient);
+                Style=Standard;
+                StyleExpr=TRUE }
+
+    { 1117300011;1;Group  ;
+                CaptionML=[DEU=Konfiguration;
+                           ENU=Configuration];
+                GroupType=Group }
+
+    { 1117300010;2;Field  ;
+                CaptionML=[DEU=Konfigurationsdatei-Pfad;
+                           ENU=Config File Path];
+                SourceExpr=ClientConfigPath;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               IF ClientConfigPath <> '' THEN
+                                 DotNetFunctions.RunClient(ClientConfigPath,'','',TRUE,FALSE);
+                             END;
+                              }
+
+    { 1117300009;1;Group  ;
+                CaptionML=[DEU=Eingabe;
+                           ENU=Input];
+                GroupType=Group }
+
+    { 1117300019;2;Group  ;
+                GroupType=Group }
+
+    { 1117300005;3;Field  ;
+                CaptionML=[DEU=MaxNoOfXMLRecordsToSend;
+                           ENU=MaxNoOfXMLRecordsToSend];
+                SourceExpr=MaxNoOfXMLRecordsToSend;
+                OnValidate=VAR
+                             NewValue@1117300001 : Integer;
+                             OldValue@1117300000 : Integer;
+                           BEGIN
+                             NewValue := MaxNoOfXMLRecordsToSend;
+                             GetMaxNoOfXMLRecordsToSend;
+                             OldValue := MaxNoOfXMLRecordsToSend;
+                             IF NewValue <> OldValue THEN
+                               IF CONFIRM(Text001,FALSE,KeyName,OldValue,NewValue) THEN BEGIN
+                                 DotNetFunctions.SetClientConfigKeyValue(KeyName,FORMAT(NewValue,0,9));
+                                 GetConfigValues;
+                               END;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300008;3;Field  ;
+                CaptionML=[DEU=ServicePrincipalNameRequired;
+                           ENU=ServicePrincipalNameRequired];
+                OptionCaptionML=[DEU=,Ja,Nein;
+                                 ENU=,Yes,No];
+                SourceExpr=ServicePrincipalNameRequired;
+                Enabled=SpnEnabled;
+                OnValidate=VAR
+                             NewValue@1117300001 : Boolean;
+                             OldValue@1117300000 : Boolean;
+                           BEGIN
+                             NewValue := ServicePrincipalNameRequired = ServicePrincipalNameRequired::Yes;
+                             GetServicePrincipalNameReq;
+                             OldValue := ServicePrincipalNameRequired = ServicePrincipalNameRequired::Yes;
+                             IF NewValue <> OldValue THEN
+                               IF CONFIRM(Text001,FALSE,KeyName,OldValue,NewValue) THEN BEGIN
+                                 IF NewValue THEN
+                                   DotNetFunctions.SetClientConfigKeyValue(KeyName,'True')
+                                 ELSE
+                                   DotNetFunctions.SetClientConfigKeyValue(KeyName,'False');
+                                 SpnEnabled := FALSE;
+                                 GetConfigValues;
+                               END;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300012;1;Group  ;
+                GroupType=Group }
+
+    { 1117300017;2;Group  ;
+                CaptionML=[DEU=Hinweis;
+                           ENU=Comment];
+                GroupType=FixedLayout }
+
+    { 1117300022;3;Group  ;
+                GroupType=Group }
+
+    { 1117300007;4;Field  ;
+                SourceExpr=Text004;
+                Editable=FALSE }
+
+    { 1117300018;4;Field  ;
+                SourceExpr=Text005;
+                Editable=FALSE }
+
+    { 1117300020;4;Field  ;
+                SourceExpr='' }
+
+    { 1117300003;1;Group  ;
+                CaptionML=[DEU=Werte-Liste;
+                           ENU=Config Values];
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Name;
+                Style=Standard;
+                StyleExpr=NameIsImportant }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Value }
+
+    { 1117300004;1;Field  ;
+                CaptionML=[DEU=Anzahl;
+                           ENU=Count];
+                SourceExpr=ConfigValueCount;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      DotNetFunctions@1117300000 : Codeunit 5232533;
+      TempNameValueBuffer@1117300004 : TEMPORARY Record 823;
+      ClientConfigPath@1117300005 : Text[1024];
+      MaxNoOfXMLRecordsToSend@1117300002 : Integer;
+      ServicePrincipalNameRequired@1117300003 : ' ,Yes,No';
+      ConfigValueCount@1117300001 : Integer;
+      Text001@1117300006 : TextConst 'DEU=Wollen Sie %1 von %2 in %3 ändern?;ENU=Do You want to change %1 from %2 to %3?';
+      KeyName@1117300007 : Text[250];
+      Text002@1117300008 : TextConst 'DEU=Bitte beachten Sie, dass Änderungen an den konfigurierten Werten die Programm-Funktionstüchtigkeit beeinträchtigen können.';
+      Text003@1117300009 : TextConst 'DEU=Änderungen beziehen sich auf Client %1 und werden erst nach Neustart des Programms wirksam.';
+      Text004@1117300010 : TextConst 'DEU="""MaxNoOfXMLRecordsToSend"" = Maximale Anzahl an Datensätzen, die mit XML-Ports verarbeitet werden können.";ENU="""MaxNoOfXMLRecordsToSend"" = max. number of records to be transfered by means of xml ports."';
+      Text005@1117300011 : TextConst 'DEU=Wenn "ServicePrincipalNameRequired" auf "True" gestellt wird, können Dotnet-Programmausführungswarnungen verhindert werden.;ENU=Setting "ServicePrincipalNameRequired" to "True" can prevent Dotnet program execution warnings.';
+      SpnEnabled@1117300012 : Boolean INDATASET;
+      NameIsImportant@1117300013 : Boolean INDATASET;
+
+    PROCEDURE GetConfigValues@1117300011();
+    BEGIN
+      ConfigValueCount := DotNetFunctions.GetClientConfigKeyValues(Rec);
+      IF FINDFIRST THEN
+        TempNameValueBuffer.COPY(Rec,TRUE);
+    END;
+
+    PROCEDURE GetMaxNoOfXMLRecordsToSend@1117300003();
+    BEGIN
+      MaxNoOfXMLRecordsToSend := 0;
+      KeyName := 'MaxNoOfXMLRecordsToSend';
+
+      TempNameValueBuffer.RESET;
+      TempNameValueBuffer.SETFILTER(Name,'@'+KeyName);
+      IF TempNameValueBuffer.FINDFIRST THEN
+        IF NOT EVALUATE(MaxNoOfXMLRecordsToSend,TempNameValueBuffer.Value) THEN
+          MaxNoOfXMLRecordsToSend := 0;
+      IF MaxNoOfXMLRecordsToSend = 0 THEN
+        MaxNoOfXMLRecordsToSend := 500;
+    END;
+
+    PROCEDURE GetServicePrincipalNameReq@1117300004();
+    VAR
+      BoolValue@1117300000 : Boolean;
+    BEGIN
+      ServicePrincipalNameRequired := ServicePrincipalNameRequired::" ";
+      KeyName := 'ServicePrincipalNameRequired';
+
+      TempNameValueBuffer.RESET;
+      TempNameValueBuffer.SETFILTER(Name,'@'+KeyName);
+      IF TempNameValueBuffer.FINDFIRST THEN
+        IF NOT EVALUATE(BoolValue,TempNameValueBuffer.Value) THEN
+          ServicePrincipalNameRequired := ServicePrincipalNameRequired::No
+        ELSE
+          IF BoolValue THEN
+            ServicePrincipalNameRequired := ServicePrincipalNameRequired::Yes
+          ELSE
+            ServicePrincipalNameRequired := ServicePrincipalNameRequired::No;
+    END;
+
+    BEGIN
+    {
+      //MESSAGE(GetClientConfigKeyValue('ServicePrincipalNameRequired'));
+      //MESSAGE(GetClientConfigKeyValue('MaxNoOfXMLRecordsToSend'));
+    }
+    END.
+  }
+}
+

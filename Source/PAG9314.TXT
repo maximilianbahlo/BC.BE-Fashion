@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN9.02,MDE,WHS;
   }
   PROPERTIES
   {
@@ -98,6 +98,9 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Whse. Replenishment from Zone" }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen über die Art des Ziels (Debitor oder Kreditor) an, das mit dieser Lageraktivität verknüpft ist.;
                            ENU=Specifies information about the type of destination, such as customer or vendor, associated with the warehouse activity.];
@@ -143,6 +146,40 @@
                 SourceExpr="Assignment Date";
                 Visible=FALSE }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Process Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Whse. Replenishment No." }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Created Date";
+                Visible=false }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Created Time";
+                Visible=false }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Created by user";
+                Visible=false }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Transport Medium" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Transport Medium Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Whse. Status";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="No. of Whse. Activity Requests" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Qty. of Whse. Activity Req." }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -161,6 +198,10 @@
   {
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+      Fashion MDE - Felder 5232654f
+    }
     END.
   }
 }

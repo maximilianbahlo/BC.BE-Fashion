@@ -1,0 +1,58 @@
+﻿OBJECT Table 5157898 Payment Proposal Error
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.11.12;
+    Time=12:00:00;
+    Version List=OPP7.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlagsfehler;
+               ENU=Payment Proposal Error];
+    LookupPageID=Page5157901;
+    DrillDownPageID=Page5157901;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Journal Template Name;Code10       ;CaptionML=[DEU=Buch.-Blatt Vorlagenname;
+                                                              ENU=Journal Template Name];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Journal Line No.    ;Integer       ;CaptionML=[DEU=Buch.-Blatt Zeilennr.;
+                                                              ENU=Journal Line No.] }
+    { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 5   ;   ;Error Description   ;Text250       ;CaptionML=[DEU=Fehlerbeschreibung;
+                                                              ENU=Error Description] }
+    { 6   ;   ;Warning Message     ;Boolean       ;CaptionML=[DEU=Warnhinweis;
+                                                              ENU=Warning Message] }
+  }
+  KEYS
+  {
+    {    ;Journal Template Name,Journal Batch Name,Journal Line No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

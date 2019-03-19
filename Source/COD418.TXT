@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.01;
   }
   PROPERTIES
   {
@@ -76,6 +76,10 @@
       Text001@1002 : TextConst 'DEU=Sie sind im Begriff einen vorhandenen Benutzer umzubenennen. Dadurch werden auch alle zugehörigen Datensätze aktualisiert. Möchten Sie den Benutzer wirklich umbenennen?;ENU=You are renaming an existing user. This will also update all related records. Are you sure that you want to rename the user?';
       Text002@1001 : TextConst 'DEU=Das Konto %1 ist bereits vorhanden.;ENU=The account %1 already exists.';
       Text003@1003 : TextConst 'DEU=Sie besitzen keine Berechtigungen für diese Aktion.;ENU=You do not have permissions for this action.';
+      CompanyInformation_GT@5079202 : Record 79;
+      UserSetup_GT@5079203 : Record 91;
+      HasGotSalesUserSetup_G@5079201 : Boolean;
+      SalesUserRespCenter_G@5079200 : Code[10];
 
     [External]
     PROCEDURE ValidateUserID@6(UserName@1000 : Code[50]);
@@ -312,6 +316,34 @@
             RecRef.CLOSE;
           UNTIL Company.NEXT = 0;
         UNTIL Field.NEXT = 0;
+    END;
+
+    PROCEDURE GetSalesFilter_FN@5079200() : Code[10];
+    BEGIN
+      EXIT(GetSalesFilter2_FN(USERID));  // Fashion
+    END;
+
+    PROCEDURE GetSalesFilter2_FN@5079201(UserCode_P@5079200 : Code[50]) : Code[10];
+    VAR
+      FashionSetup_LT@5079201 : Record 5079200;
+      UserLocation_L@5079202 : Code[10];
+    BEGIN
+      // Fashion
+      IF NOT HasGotSalesUserSetup_G THEN BEGIN
+        CompanyInformation_GT.GET;
+        SalesUserRespCenter_G := CompanyInformation_GT."Responsibility Center";
+        FashionSetup_LT.GET;
+        IF FashionSetup_LT."Central Warehouse Whole Sale" <> '' THEN
+          UserLocation_L := FashionSetup_LT."Central Warehouse Whole Sale"
+        ELSE
+          UserLocation_L := CompanyInformation_GT."Location Code";
+        IF (UserCode_P <> '') THEN
+          IF UserSetup_GT.GET(UserCode_P) THEN
+            IF UserSetup_GT."Sales Resp. Ctr. Filter" <> '' THEN
+              SalesUserRespCenter_G := UserSetup_GT."Sales Resp. Ctr. Filter";
+        HasGotSalesUserSetup_G := TRUE;
+      END;
+      EXIT(SalesUserRespCenter_G);
     END;
 
     [Integration]

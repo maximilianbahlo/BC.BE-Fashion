@@ -1,0 +1,324 @@
+﻿OBJECT Page 5053730 POS Button Designer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.08.17;
+    Time=09:10:08;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tastendesigner;
+               ENU=Button overview;
+               ESP=Keyguide;
+               FRA=Keyguide;
+               ITA=Keyguide;
+               DES=Tastendesigner;
+               DEA=Tastendesigner];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053607;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 Button_LT@1117300001 : Record 5053606;
+                 ButtonStatus_LT@1117300002 : Record 5053607;
+                 Text002_L@1117300007 : TextConst 'DEU="Bitte Vorlangennamen eingeben: ";ENU="Please input template name: ";ESP=Por favor, introduzca Vorlangennamen:;FRA=S''il vous plaît entrer Vorlangennamen:;ITA=Si prega di inserire Vorlangennamen:;DES="Bitte Vorlangennamen eingeben: ";DEA="Bitte Vorlangennamen eingeben: "';
+                 Language_LT@1117300004 : Record 8;
+                 ButtonMgt_LC@1117300003 : Codeunit 5053284;
+                 Line1_L@1117300000 : Text;
+                 Line2_L@1117300005 : Text;
+               BEGIN
+                 // TC100006
+
+                 IF ButtonStatus_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+                   TRANSFERFIELDS(ButtonStatus_LT);
+                   INSERT;
+                 UNTIL ButtonStatus_LT.NEXT = 0;
+
+                 RESET;
+
+                 IF Button_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+                   SETRANGE("Button No.", Button_LT."No.");
+                   MODIFYALL("Repl Reserve Integer1", Button_LT."Function No.");
+                   MODIFYALL("Repl Reserve Code1", Button_LT.Shortcut);
+                 UNTIL Button_LT.NEXT = 0;
+
+                 RESET;
+
+                 Language_LT.SETRANGE("Windows Language ID", GLOBALLANGUAGE);
+                 Language_LT.FINDFIRST;
+
+                 IF LayoutTemplate_GT.FINDSET(TRUE, FALSE) THEN REPEAT
+                   Button_LT.RESET;
+                   IF Button_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+                     ButtonMgt_LC.GetButtonTranslation(LayoutTemplate_GT.Code, Button_LT."No.", Language_LT.Code, Line1_L, Line2_L);
+                     SETRANGE("POS Template", LayoutTemplate_GT.Code);
+                     SETRANGE("Button No.", Button_LT."No.");
+                     MODIFYALL("Repl Reserve Text1", Line1_L);
+                     MODIFYALL("Repl Reserve Text2", Line2_L);
+                   UNTIL Button_LT.NEXT = 0;
+                 UNTIL LayoutTemplate_GT.NEXT = 0;
+
+                 RESET;
+
+                 LayoutTemplate_GT.SETRANGE("Default Template", TRUE);
+                 IF LayoutTemplate_GT.FINDFIRST THEN
+                   SETRANGE("POS Template", LayoutTemplate_GT.Code);
+               END;
+
+    OnModifyRecord=VAR
+                     Button_LT@1117300000 : Record 5053606;
+                     ButtonStatus_LT@1117300001 : Record 5053607;
+                   BEGIN
+                     // TC100006
+
+                     IF "POS Template" = LayoutTemplate_GT.Code THEN BEGIN
+                       ERROR(Text001_G);
+                     END;
+
+                     IF ButtonStatus_LT.GET("POS Template", "POS Mode", "POS Receipt Type", "POS Receipt Mode", "POS Action Type", "POS Line Type", "Button No.") THEN BEGIN
+                       ButtonStatus_LT.Level := Level;
+                       ButtonStatus_LT.Background := Background;
+                       ButtonStatus_LT.Foreground := Foreground;
+                       ButtonStatus_LT.Position := Position;
+                       ButtonStatus_LT.Active := Active;
+                       ButtonStatus_LT.MODIFY;
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300019;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300020;1 ;Action    ;
+                      CaptionML=[DEU=Standardvorlage kopieren nach;
+                                 ENU=Copy standard template;
+                                 ESP=plantilla por defecto copia a;
+                                 FRA=copie Modèle par défaut;
+                                 ITA=Modello predefinito copia;
+                                 DES=Standardvorlage kopieren nach;
+                                 DEA=Standardvorlage kopieren nach];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Template_L@1117300000 : Code[10];
+                                 POSButtonTranslation_LT@1117300002 : Record 5053291;
+                                 POSButtonTranslation2_LT@1117300003 : Record 5053291;
+                                 POSLayoutTemplate_LT@1117300004 : Record 5053600;
+                                 PosButtonStatus_LT@1117300005 : Record 5053607;
+                                 PosButtonStatus2_LT@1117300007 : Record 5053607;
+                                 Dialog_L@1117300006 : DotNet "'Microsoft.VisualBasic, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.Microsoft.VisualBasic.Interaction" RUNONCLIENT;
+                                 PosButton_LT@1117300008 : Record 5053606;
+                                 POSStyle_LT@1117300009 : Record 5053705;
+                                 POSStyle2_LT@1117300010 : Record 5053705;
+                               BEGIN
+
+                                 POSLayoutTemplate_LT.SETRANGE(Code,LayoutTemplate_GT.Code);
+                                 IF POSLayoutTemplate_LT.FINDFIRST THEN BEGIN
+
+                                   PosButtonStatus_LT.SETRANGE("POS Template",POSLayoutTemplate_LT.Code);
+                                   IF NOT PosButtonStatus_LT.FINDSET THEN
+                                     EXIT;
+
+                                   Template_L := Dialog_L.InputBox(Text003_G, '.', '', 100, 100);
+                                   IF Template_L = '' THEN
+                                     EXIT;
+
+                                   POSLayoutTemplate_LT.INIT;
+                                   POSLayoutTemplate_LT.Code := Template_L;
+                                   POSLayoutTemplate_LT.Description := Template_L;
+                                   POSLayoutTemplate_LT.INSERT;
+
+                                   REPEAT
+                                     PosButtonStatus2_LT.INIT;
+                                     PosButtonStatus2_LT.TRANSFERFIELDS(PosButtonStatus_LT);
+                                     PosButtonStatus2_LT."POS Template" := Template_L;
+                                     PosButtonStatus2_LT.INSERT();
+                                     INIT;
+                                     TRANSFERFIELDS(PosButtonStatus2_LT);
+                                     INSERT;
+                                   UNTIL PosButtonStatus_LT.NEXT() = 0;
+
+                                   POSButtonTranslation_LT.SETRANGE("POS Template",LayoutTemplate_GT.Code);
+                                   IF POSButtonTranslation_LT.FINDSET THEN
+                                     REPEAT
+                                       POSButtonTranslation2_LT.INIT;
+                                       POSButtonTranslation2_LT.TRANSFERFIELDS(POSButtonTranslation_LT);
+                                       POSButtonTranslation2_LT."POS Template" := Template_L;
+                                       POSButtonTranslation2_LT.INSERT();
+                                     UNTIL POSButtonTranslation_LT.NEXT = 0;
+
+                                   IF POSStyle_LT.GET(LayoutTemplate_GT.Code) THEN BEGIN
+                                     POSStyle_LT.CALCFIELDS("Style Data");
+                                     POSStyle2_LT.INIT;
+                                     POSStyle2_LT.TRANSFERFIELDS(POSStyle_LT);
+                                     POSStyle2_LT.Code := Template_L;
+                                     POSStyle2_LT.INSERT;
+                                   END;
+                                   SETRANGE("POS Template",Template_L);
+                                 END;
+                               END;
+                                }
+      { 1117300018;1 ;Action    ;
+                      CaptionML=[DEU=aktuelle Vorlage löschen;
+                                 ENU=Delete template;
+                                 ESP=Eliminar plantilla actual;
+                                 FRA=Supprimer le modèle en cours;
+                                 ITA=Cancella il modello corrente;
+                                 DES=aktuelle Vorlage löschen;
+                                 DEA=aktuelle Vorlage löschen];
+                      Image=Delete;
+                      OnAction=VAR
+                                 POSLayoutTemplate_LT@1117300002 : Record 5053600;
+                               BEGIN
+                                 IF GETFILTER("POS Template") = LayoutTemplate_GT.Code THEN
+                                   ERROR(Text002_G);
+                                 IF CONFIRM(STRSUBSTNO(Text004_G,GETFILTER("POS Template")), FALSE) THEN BEGIN
+                                   POSLayoutTemplate_LT.GET(GETFILTER("POS Template"));
+                                   RESET;
+                                   SETRANGE("POS Template",POSLayoutTemplate_LT.Code);
+                                   POSLayoutTemplate_LT.DELETE(TRUE);
+                                 END;
+                                 DELETEALL;
+                                 SETRANGE("POS Template",LayoutTemplate_GT.Code);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="POS Template";
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="POS Mode";
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Receipt Type";
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="POS Receipt Mode";
+                Editable=FALSE }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="POS Action Type";
+                Editable=FALSE }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="POS Line Type";
+                Editable=FALSE }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Button No.";
+                Editable=FALSE }
+
+    { 1117300011;2;Field  ;
+                CaptionML=[DEU=Funktionsnr.;
+                           ENU=Function No.;
+                           ESP=Nº función;
+                           FRA=Nº fonction;
+                           ITA=Num. funzione;
+                           DES=Funktionsnr.;
+                           DEA=Funktionsnr.];
+                SourceExpr="Repl Reserve Integer1";
+                Editable=FALSE }
+
+    { 1117300021;2;Field  ;
+                CaptionML=[DEU=Tastenzeile 1;
+                           ENU=Button Line 1;
+                           ESP=línea Key 1;
+                           FRA=Touche de ligne 1;
+                           ITA=Linea Key 1;
+                           DES=Tastenzeile 1;
+                           DEA=Tastenzeile 1];
+                SourceExpr="Repl Reserve Text1";
+                Editable=FALSE }
+
+    { 1117300022;2;Field  ;
+                CaptionML=[DEU=Tastenzeile 2;
+                           ENU=Button Line 2;
+                           ESP=línea clave 2;
+                           FRA=Touche de ligne 2;
+                           ITA=Linea Key 2;
+                           DES=Tastenzeile 2;
+                           DEA=Tastenzeile 2];
+                SourceExpr="Repl Reserve Text2";
+                Editable=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Level }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Position }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Bundle Type" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Bundle Position" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Background }
+
+    { 1117300017;2;Field  ;
+                SourceExpr=Foreground }
+
+    { 1117300023;2;Field  ;
+                CaptionML=[DEU=Tastenkürzel;
+                           ENU=Shortcut;
+                           ESP=Atajo;
+                           FRA=Raccourci;
+                           ITA=Scorciatoia;
+                           DES=Tastenkürzel;
+                           DEA=Tastenkürzel];
+                SourceExpr="Repl Reserve Code1";
+                Editable=FALSE }
+
+    { 1117300010;2;Field  ;
+                CaptionML=[DEU=Aktiv;
+                           ENU=Active;
+                           ESP=Activo;
+                           FRA=Activé;
+                           ITA=Attivo;
+                           DES=Aktiv;
+                           DEA=Aktiv];
+                SourceExpr=Active }
+
+    { 1117300006;1;Part   ;
+                SubPageLink=Button No.=FIELD(Button No.),
+                            POS Template=FIELD(POS Template);
+                PagePartID=Page5053731;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      LayoutTemplate_GT@1117300008 : Record 5053600;
+      Text001_G@1117300000 : TextConst 'DEU=Die Standardvorlage darf nicht geändert werden!;ENU=The default template can not be changed!;ESP=La plantilla por defecto no se puede cambiar!;FRA=Le modèle par défaut ne peut pas être changé!;ITA=Il modello predefinito non può essere modificato!;DES=Die Standardvorlage darf nicht geändert werden!;DEA=Die Standardvorlage darf nicht geändert werden!';
+      Text002_G@1117300002 : TextConst 'DEU=Die Standardvorlage darf nicht gelöscht werden!;ENU=The standard template can not be deleted.;ESP=plantilla por defecto no se puede eliminar!;FRA=Modèle par défaut ne peut pas être supprimé!;ITA=Modello predefinito non può essere eliminato!;DES=Die Standardvorlage darf nicht gelöscht werden!;DEA=Die Standardvorlage darf nicht gelöscht werden!';
+      Text003_G@1117300003 : TextConst 'DEU="Bitte Vorlangennamen eingeben: ";ENU="Please input template name: ";ESP=Por favor, introduzca Vorlangennamen:;FRA=S''il vous plaît entrer Vorlangennamen:;ITA=Si prega di inserire Vorlangennamen:;DES="Bitte Vorlangennamen eingeben: ";DEA="Bitte Vorlangennamen eingeben: "';
+      Text004_G@1117300001 : TextConst 'DEU=Wollen Sie die Vorlage %1 wirklich löschen?;ENU=Do you want to delete template %1?;ESP=¿De verdad quiere eliminar la plantilla %1?;FRA=Voulez-vous vraiment supprimer le modèle %1?;ITA=Vuoi davvero eliminare il modello %1?;DES=Wollen Sie die Vorlage %1 wirklich löschen?;DEA=Wollen Sie die Vorlage %1 wirklich löschen?';
+
+    BEGIN
+    {
+
+      TC100006
+    }
+    END.
+  }
+}
+

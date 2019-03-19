@@ -4,7 +4,7 @@
   {
     Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
+    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348,FN7.00;
   }
   PROPERTIES
   {
@@ -119,6 +119,18 @@
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Description=FN;
+                      Promoted=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -369,6 +381,10 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
+    { 5079206;2;Field     ;
+                SourceExpr="EAN-Code";
+                Visible=FALSE }
+
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a nonstock item.];
@@ -398,6 +414,15 @@
                            ENU=Specifies the code explaining why the item was returned.];
                 ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Return Reason Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
@@ -1070,6 +1095,19 @@
       CurrPage.UPDATE;
     END;
 
+    PROCEDURE "####Fashion####"@5079210();
+    BEGIN
+    END;
+
+    PROCEDURE FindLastRecord_FN@5079212();
+    BEGIN
+      // Fashion...
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+      // ...Fashion
+    END;
+
     LOCAL PROCEDURE UpdateEditableOnRow@23();
     BEGIN
       UnitofMeasureCodeIsChangeable := CanEditUnitOfMeasureCode;
@@ -1101,6 +1139,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

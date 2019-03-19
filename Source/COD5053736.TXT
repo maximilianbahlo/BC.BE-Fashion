@@ -1,0 +1,220 @@
+﻿OBJECT Codeunit 5053736 Tax Free Xml Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=14:26:00;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Xml_GD@1117300016 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XDocument" RUNONCLIENT;
+
+    PROCEDURE AddXmlElement@1117300004(Element_P@1117300001 : Text;Value_P@1117300000 : Text);
+    BEGIN
+
+      AddXmlElement2('.//' + Element_P, Value_P);
+    END;
+
+    PROCEDURE AddXmlElement2@1117300003(Expression_P@1117300003 : Text;Value_P@1117300002 : Text);
+    VAR
+      Element_LD@1117300001 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_LD@1117300000 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+      New_LD@1117300004 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        New_LD := New_LD.Parse(Value_P);
+        Element_LD := Path_LD.XPathSelectElement(Xml_GD.Root, Expression_P);
+        IF NOT ISNULL(Element_LD) THEN BEGIN
+          Element_LD.Add(New_LD);
+        END ELSE BEGIN
+          Xml_GD.Root.Add(New_LD);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckXmlTag@1117300008(Element_P@1117300000 : Text) : Boolean;
+    VAR
+      Element_LD@1117300002 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_PD@1117300001 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        Element_LD := Path_PD.XPathSelectElement(Xml_GD.Root, './/' + Element_P);
+        EXIT(NOT ISNULL(Element_LD));
+      END;
+    END;
+
+    PROCEDURE CleanupXml@1117300001();
+    VAR
+      XmlHelper_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.XML.XmlHelper" RUNONCLIENT;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        //Xml_GD.Descendants().Where(e => e.IsEmpty || String.IsNullOrWhiteSpace(e.Value)).Remove();
+        Xml_GD := XmlHelper_LD.RemoveEmptyNodes(Xml_GD);
+      END;
+    END;
+
+    PROCEDURE GetXml@1117300000() : Text;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        EXIT(Xml_GD.ToString());
+      END;
+    END;
+
+    PROCEDURE GetXml2@1117300011() : Text;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        EXIT('<?xml version="1.0" encoding="utf-8"?>' + Xml_GD.ToString());
+      END;
+    END;
+
+    PROCEDURE GetXmlElement@1117300013(Element_P@1117300000 : Text) : Text;
+    BEGIN
+
+      EXIT(GetXmlElement2('.//' + Element_P));
+    END;
+
+    PROCEDURE GetXmlElement2@1117300016(Expression_P@1117300000 : Text) : Text;
+    VAR
+      Element_LD@1117300002 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_PD@1117300001 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        Element_LD := Path_PD.XPathSelectElement(Xml_GD.Root, Expression_P);
+        IF NOT ISNULL(Element_LD) THEN
+          EXIT(Element_LD.ToString());
+      END;
+    END;
+
+    PROCEDURE GetXmlValue@1117300015(Element_P@1117300000 : Text) : Text;
+    VAR
+      Element_LD@1117300002 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_PD@1117300001 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+    BEGIN
+
+      EXIT(GetXmlValue2('.//' + Element_P));
+    END;
+
+    PROCEDURE GetXmlValue2@1117300006(Expression_P@1117300000 : Text) : Text;
+    VAR
+      Element_LD@1117300002 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_PD@1117300001 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        Element_LD := Path_PD.XPathSelectElement(Xml_GD.Root, Expression_P);
+        IF NOT ISNULL(Element_LD) THEN
+          EXIT(Element_LD.Value);
+      END;
+    END;
+
+    PROCEDURE RemoveDeclaration@1117300002(Value_P@1117300000 : Text) : Text;
+    VAR
+      String_LD@1117300001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      Declaration_L@1117300002 : Text;
+    BEGIN
+
+      String_LD := Value_P;
+      WHILE String_LD.Contains('<?xml') DO BEGIN
+        String_LD := String_LD.Remove(String_LD.IndexOf('<?xml'), String_LD.IndexOf('?>') - String_LD.IndexOf('<?xml') + 2);
+      END;
+
+      EXIT(String_LD.ToString());
+    END;
+
+    PROCEDURE RemoveEmptyNodes@1117300012(Value_P@1117300000 : Text) : Text;
+    VAR
+      XmlHelper_LD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.XML.XmlHelper" RUNONCLIENT;
+    BEGIN
+
+      EXIT(XmlHelper_LD.RemoveEmptyNodes(Value_P));
+    END;
+
+    PROCEDURE RemoveNamespace@1117300009(Value_P@1117300000 : Text) : Text;
+    VAR
+      String_LD@1117300002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      Pattern_LD@1117300004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      Declaration_L@1117300001 : Text;
+    BEGIN
+
+      String_LD := Value_P;
+      WHILE String_LD.Contains('xmlns="') DO BEGIN
+        Pattern_LD := String_LD;
+        Pattern_LD := Pattern_LD.Substring(Pattern_LD.IndexOf('xmlns="'));
+        Pattern_LD := Pattern_LD.Substring(0, Pattern_LD.IndexOf('/"') + 2);
+        String_LD := String_LD.Replace(Pattern_LD.ToString(), '');
+      END;
+
+      EXIT(String_LD.ToString());
+    END;
+
+    PROCEDURE ReplacePlaceHolder@1117300010(Value_P@1117300000 : Text) : Text;
+    VAR
+      String_LD@1117300001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+    BEGIN
+
+      String_LD := Value_P;
+      String_LD := String_LD.Replace('&lt;', '<');
+      String_LD := String_LD.Replace('&gt;', '>');
+
+      EXIT(String_LD.ToString());
+    END;
+
+    PROCEDURE SetXml@1117300005(Value_P@1117300000 : Text);
+    BEGIN
+
+      Xml_GD := Xml_GD.Parse(Value_P);
+    END;
+
+    PROCEDURE SetXmlValue@1117300014(Element_P@1117300000 : Text;Value_P@1117300001 : Text);
+    VAR
+      Element_LD@1117300003 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_LD@1117300002 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+    BEGIN
+
+      SetXmlValue2('.//' + Element_P, Value_P);
+    END;
+
+    PROCEDURE SetXmlValue2@1117300007(Expression_P@1117300000 : Text;Value_P@1117300001 : Text);
+    VAR
+      Element_LD@1117300003 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XElement" RUNONCLIENT;
+      Path_LD@1117300002 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XPath.Extensions" RUNONCLIENT;
+    BEGIN
+
+      IF NOT ISNULL(Xml_GD) THEN BEGIN
+        Element_LD := Path_LD.XPathSelectElement(Xml_GD.Root, Expression_P);
+        IF NOT ISNULL(Element_LD) THEN
+          Element_LD.Value := Value_P;
+      END;
+    END;
+
+    EVENT Xml_GD@1117300016::Changed@86(sender@1117300001 : Variant;e@1117300000 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XObjectChangeEventArgs");
+    BEGIN
+    END;
+
+    EVENT Xml_GD@1117300016::Changing@87(sender@1117300001 : Variant;e@1117300000 : DotNet "'System.Xml.Linq, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.Linq.XObjectChangeEventArgs");
+    BEGIN
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

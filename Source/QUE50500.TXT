@@ -1,0 +1,44 @@
+﻿OBJECT Query 50500 PSR used Objects by User
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.02.15;
+    Time=18:42:55;
+    Version List=PSR.023;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 71500;   ;DataItem;                    ;
+               DataItemTable=Table50507 }
+
+    { 71501;1  ;Filter  ;                    ;
+               DataSource=Recording No. }
+
+    { 71502;1  ;Filter  ;                    ;
+               DataSource=Working User }
+
+    { 71503;1  ;Column  ;                    ;
+               DataSource=Object Type }
+
+    { 71504;1  ;Column  ;                    ;
+               DataSource=Object ID }
+
+    { 71505;1  ;Column  ;                    ;
+               DataSource=Object Name }
+
+    { 71506;1  ;Column  ;                    ;
+               MethodType=Totals;
+               Method=Count }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

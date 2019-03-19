@@ -1,0 +1,83 @@
+﻿OBJECT Query 5407673 Whse. Shpt. Line Item Variant
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table7321 }
+
+    { 5079201;1;Filter  ;No_Filter           ;
+               DataSource=No. }
+
+    { 5079202;1;Filter  ;Item_No_Filter      ;
+               DataSource=Item No. }
+
+    { 5079203;1;Filter  ;Variant_Code_Filter ;
+               DataSource=Variant Code }
+
+    { 5079204;1;Filter  ;Location_Code_Filter;
+               DataSource=Location Code }
+
+    { 5079205;1;Column  ;                    ;
+               DataSource=No. }
+
+    { 5079206;1;Column  ;                    ;
+               DataSource=Item No. }
+
+    { 5079207;1;Column  ;                    ;
+               DataSource=Variant Code }
+
+    { 5079208;1;Column  ;                    ;
+               DataSource=Location Code }
+
+    { 5079211;1;Column  ;                    ;
+               DataSource=Colour }
+
+    { 5079209;1;Column  ;                    ;
+               DataSource=Size Run }
+
+    { 5079210;1;Column  ;                    ;
+               DataSource=Size }
+
+    { 5079213;1;Column  ;                    ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079215;1;Column  ;                    ;
+               DataSource=Qty. Outstanding;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079214;1;Column  ;                    ;
+               DataSource=Qty. Packed TMP;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079216;1;Column  ;                    ;
+               DataSource=Total Volumen;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079217;1;Column  ;                    ;
+               DataSource=Total Gross Weight;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

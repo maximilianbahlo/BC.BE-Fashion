@@ -1,0 +1,26 @@
+﻿OBJECT Codeunit 5407682 2 Step Multipicking - NAS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            WhseReplenishmentMgt_LC@5079200 : Codeunit 5407679;
+          BEGIN
+            CLEAR(WhseReplenishmentMgt_LC);
+            WhseReplenishmentMgt_LC."2StepMultipickingCreateWhseActDocuments"(FALSE,'','','','');
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

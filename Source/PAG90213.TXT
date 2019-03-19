@@ -1,0 +1,74 @@
+﻿OBJECT Page 90213 SQL Migration Field List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.04.15;
+    Time=12:00:00;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Migration Feld Übersicht;
+               ENU=Migration Field List];
+    SourceTable=Table2000000041;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                SourceExpr=TableNo;
+                Visible=FALSE }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="No." }
+
+    { 1000000019;2;Field  ;
+                SourceExpr="Field Caption" }
+
+    { 1000000009;2;Field  ;
+                SourceExpr=Type }
+
+    { 1000000011;2;Field  ;
+                SourceExpr=Len }
+
+    { 1000000013;2;Field  ;
+                SourceExpr=Class }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=TableName;
+                Visible=FALSE }
+
+    { 1000000007;2;Field  ;
+                SourceExpr=FieldName }
+
+    { 1000000015;2;Field  ;
+                SourceExpr=Enabled }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="Type Name" }
+
+    { 1000000021;2;Field  ;
+                SourceExpr=RelationTableNo }
+
+    { 1000000023;2;Field  ;
+                SourceExpr=RelationFieldNo }
+
+    { 1000000025;2;Field  ;
+                SourceExpr=SQLDataType }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

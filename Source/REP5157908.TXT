@@ -1,0 +1,185 @@
+﻿OBJECT Report 5157908 Insert Payment Proposal Date
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlagstage eintragen;
+               ENU=Insert Payment Proposal Date];
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   MESSAGE(Text003,InsertWeeks);
+                 END;
+
+  }
+  DATASET
+  {
+    { 5444;    ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 ORDER(Ascending);
+               OnPreDataItem=BEGIN
+                               IF InsertWeeks = 0 THEN
+                                 ERROR(Text001);
+
+                               SETRANGE(Number,1,InsertWeeks);
+
+                               StartDate := CALCDATE('<-CW>',WORKDATE);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF InsertType = InsertType::Customer THEN BEGIN
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"DD Date";
+                                    TargetCalender.Description := Text002;
+                                  END ELSE BEGIN
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"CT Date";
+                                    TargetCalender.Description := Text004;
+                                  END;
+
+                                  IF Rhythm = Rhythm::Weekly THEN
+                                    StartDate := CALCDATE('<+7D>',StartDate)
+                                  ELSE IF Rhythm = Rhythm::"14Days" THEN
+                                    StartDate := CALCDATE('<+14D>',StartDate)
+                                  ELSE IF Rhythm = Rhythm::Monthly THEN
+                                    StartDate := CALCDATE('<+1M>',StartDate);
+                                  StartDate := CALCDATE('<-CW>',StartDate);
+
+                                  IF Monday THEN BEGIN
+                                    Expression2 := '<+0D>';
+                                    TargetCalender.Date := CALCDATE(Expression2,StartDate);
+                                    IF TargetCalender.INSERT THEN;
+                                  END;
+                                  IF Tuesday THEN BEGIN
+                                    Expression2 := '<+1D>';
+                                    TargetCalender.Date := CALCDATE(Expression2,StartDate);
+                                    IF TargetCalender.INSERT THEN;
+                                  END;
+                                  IF Wednesday THEN BEGIN
+                                    Expression2 := '<+2D>';
+                                    TargetCalender.Date := CALCDATE(Expression2,StartDate);
+                                    IF TargetCalender.INSERT THEN;
+                                  END;
+                                  IF Thursday THEN BEGIN
+                                    Expression2 := '<+3D>';
+                                    TargetCalender.Date := CALCDATE(Expression2,StartDate);
+                                    IF TargetCalender.INSERT THEN;
+                                  END;
+                                  IF Friday THEN BEGIN
+                                    Expression2 := '<+4D>';
+                                    TargetCalender.Date := CALCDATE(Expression2,StartDate);
+                                    IF TargetCalender.INSERT THEN;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 5157803; ;Container ;
+                  ContainerType=ContentArea }
+
+      { 5157802;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5157811;2;Field     ;
+                  CaptionML=[DEU=Art;
+                             ENU=Type];
+                  OptionCaptionML=[DEU=Debitor,Kreditor;
+                                   ENU=Customer,Vendor];
+                  SourceExpr=InsertType }
+
+      { 5157804;2;Field     ;
+                  CaptionML=[DEU=Anzahl Perioden;
+                             ENU=Number of Periods];
+                  SourceExpr=InsertWeeks }
+
+      { 5157810;2;Field     ;
+                  CaptionML=[DEU=Zahlrhythmus;
+                             ENU=Rhythm of Direct Debit];
+                  OptionCaptionML=[DEU=Wöchentlich,14-tägig,Monatlich;
+                                   ENU=Weekly,All 14 Days,Per Month];
+                  SourceExpr=Rhythm }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Montag;
+                             ENU=Monday];
+                  SourceExpr=Monday }
+
+      { 5157806;2;Field     ;
+                  CaptionML=[DEU=Dienstag;
+                             ENU=Tuesday];
+                  SourceExpr=Tuesday }
+
+      { 5157807;2;Field     ;
+                  CaptionML=[DEU=Mittwoch;
+                             ENU=Wednesday];
+                  SourceExpr=Wednesday }
+
+      { 5157808;2;Field     ;
+                  CaptionML=[DEU=Donnerstag;
+                             ENU=Thursday];
+                  SourceExpr=Thursday }
+
+      { 5157809;2;Field     ;
+                  CaptionML=[DEU=Freitag;
+                             ENU=Friday];
+                  SourceExpr=Friday }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      InsertWeeks@5157811 : Integer;
+      TargetCalender@5157814 : Record 5157916;
+      Text001@5157813 : TextConst 'DEU=Sie müssen Anzahl Perioden eintragen.;ENU=You have to insert a number of periods.';
+      Expression2@5157812 : Text[30];
+      Monday@5157802 : Boolean;
+      Tuesday@5157803 : Boolean;
+      Wednesday@5157804 : Boolean;
+      Thursday@5157805 : Boolean;
+      Friday@5157806 : Boolean;
+      Text002@5157807 : TextConst 'DEU=Lastschrift;ENU=Direct Debit';
+      StartDate@5157808 : Date;
+      Rhythm@5157809 : 'Weekly,14Days,Monthly';
+      Text003@5157810 : TextConst 'DEU=Es wurden %1 Perioden eingefügt.;ENU=%1 periods were inserted.';
+      InsertType@5157815 : 'Customer,Vendor';
+      Text004@5157816 : TextConst 'DEU=Überweisung;ENU=Credit Transfer';
+
+    PROCEDURE SetType@5157804(TypeParameter@5157802 : 'Customer,Vendor');
+    BEGIN
+      InsertType := TypeParameter;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  27.11.13   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

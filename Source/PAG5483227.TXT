@@ -1,0 +1,137 @@
+﻿OBJECT Page 5483227 FA Depr. Book FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,FA;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=AfA Buch;
+               ENU=Depreciation Book];
+    SourceTable=Table5612;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 DetailedInfo := FALSE;
+                 IF FASetup.GET THEN
+                   IF FASetup."Default Depr. Book" <> '' THEN
+                     IF DeprBook.GET(FASetup."Default Depr. Book") THEN BEGIN
+                       DetailedInfo := TRUE;
+                       SETRANGE("Depreciation Book Code",FASetup."Default Depr. Book");
+                     END;
+                 FADeprInfo := NOT DetailedInfo;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcBookValue;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5483243;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5483223;1;Group     ;
+                CaptionML=[DEU=Anlage;
+                           ENU=Fixed Asset];
+                Visible=DetailedInfo;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 5483248;2;Field     ;
+                SourceExpr="FA No.";
+                Visible=DetailedInfo }
+
+    { 5483220;2;Field     ;
+                SourceExpr="Depreciation Book Code";
+                Visible=DetailedInfo }
+
+    { 5483221;2;Field     ;
+                SourceExpr="Depreciation Method";
+                Visible=DetailedInfo }
+
+    { 5483240;1;Group     ;
+                CaptionML=[DEU=AfA Buch;
+                           ENU=Depreciation Book];
+                Visible=DetailedInfo;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 5483237;2;Field     ;
+                SourceExpr="Acquisition Date";
+                Visible=DetailedInfo }
+
+    { 5483241;2;Field     ;
+                SourceExpr="Acquisition Cost";
+                Visible=DetailedInfo }
+
+    { 5483222;2;Field     ;
+                SourceExpr="Depreciation Starting Date";
+                Visible=DetailedInfo }
+
+    { 5483250;2;Field     ;
+                SourceExpr="Last Depreciation Date";
+                Visible=DetailedInfo }
+
+    { 5483239;2;Field     ;
+                SourceExpr=Depreciation;
+                Visible=DetailedInfo }
+
+    { 5483249;2;Field     ;
+                SourceExpr="Disposal Date";
+                Visible=DetailedInfo }
+
+    { 5483251;2;Field     ;
+                SourceExpr="Scrapped at Date";
+                Visible=DetailedInfo }
+
+    { 5483238;2;Field     ;
+                SourceExpr="Proceeds on Disposal";
+                Visible=DetailedInfo }
+
+    { 5483242;2;Field     ;
+                SourceExpr="Book Value";
+                Visible=DetailedInfo }
+
+    { 5483224;1;Group     ;
+                CaptionML=[DEU=AfA Buch;
+                           ENU=Depreciation Book];
+                Visible=FADeprInfo;
+                GroupType=Repeater }
+
+    { 5483225;2;Field     ;
+                Name=Depreciation BookCode_2;
+                SourceExpr="Depreciation Book Code";
+                Visible=FADeprInfo }
+
+    { 5483226;2;Field     ;
+                Name=BookValue2;
+                SourceExpr="Book Value";
+                Visible=FADeprInfo }
+
+  }
+  CODE
+  {
+    VAR
+      FASetup@5483220 : Record 5603;
+      DeprBook@5483222 : Record 5611;
+      DetailedInfo@5483221 : Boolean;
+      FADeprInfo@5483223 : Boolean;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Fixed Asset
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

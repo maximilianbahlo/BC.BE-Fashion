@@ -1,0 +1,152 @@
+﻿OBJECT Page 5053551 Data Transfer XML Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=XML-Datentransfer Karte;
+               ENU=Data Transfer XML Card;
+               ESP=tarjeta de transferencia de datos XML;
+               FRA=XML carte de transfert de données;
+               ITA=carta di trasferimento di dati XML;
+               DES=XML-Datentransfer Karte;
+               DEA=XML-Datentransfer Karte];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053550;
+    PageType=Card;
+    OnAfterGetRecord=BEGIN
+                       LoadXmlDocument;
+                       GetXmlDocumentRecordType(FirstRecordType_G,SecondRecordType_G);
+                       CurrPage.XmlContentSubPage.PAGE.Initialize(Rec);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300002;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300007;1 ;Action    ;
+                      CaptionML=[DEU=Zurücksetzen;
+                                 ENU=Reset;
+                                 ESP=regreso;
+                                 FRA=retour;
+                                 ITA=ritorno;
+                                 DES=Zurücksetzen;
+                                 DEA=Zurücksetzen];
+                      Promoted=Yes;
+                      Image=Restore;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF CONFIRM(Text001_G) THEN BEGIN
+                                   ResetData;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300018;1;Group  ;
+                CaptionML=[DEU=Eigenschaften;
+                           ENU=Properties;
+                           ESP=características;
+                           FRA=traits;
+                           ITA=lineamenti;
+                           DES=Eigenschaften;
+                           DEA=Eigenschaften];
+                GroupType=Group }
+
+    { 1117300008;2;Group  ;
+                GroupType=Group }
+
+    { 1117300010;3;Field  ;
+                SourceExpr=ExportToSQL;
+                Editable=FALSE }
+
+    { 1117300004;3;Field  ;
+                SourceExpr=Exported;
+                Editable=FALSE }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=SQLarchived;
+                Editable=FALSE }
+
+    { 1117300014;3;Field  ;
+                SourceExpr=Imported;
+                Editable=FALSE }
+
+    { 1117300006;2;Group  ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 1117300011;3;Group  ;
+                CaptionML=[DEU=Satzart;
+                           ENU=Record Type;
+                           ESP=Tipo línea;
+                           FRA=Type ligne;
+                           ITA=Tipo riga;
+                           DES=Satzart;
+                           DEA=Satzart];
+                GroupType=Group }
+
+    { 1117300012;4;Field  ;
+                Name=FirstRecordType;
+                SourceExpr=FirstRecordType_G;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 1117300013;4;Field  ;
+                Name=SecondRecordType;
+                SourceExpr=SecondRecordType_G;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 1117300005;3;Group  ;
+                CaptionML=[DEU=Fehlermeldung;
+                           ENU=Error Message;
+                           ESP=mensaje de error;
+                           FRA=message d'erreur;
+                           ITA=messaggio di errore;
+                           DES=Fehlermeldung;
+                           DEA=Fehlermeldung];
+                GroupType=Group }
+
+    { 1117300009;4;Field  ;
+                SourceExpr="Error Message";
+                Editable=FALSE;
+                MultiLine=Yes;
+                ColumnSpan=2;
+                ShowCaption=No }
+
+    { 1117300001;1;Part   ;
+                Name=XmlContentSubPage;
+                CaptionML=[DEU=Inhalt;
+                           ENU=Daten;
+                           ESP=contenido;
+                           FRA=content;
+                           ITA=contenuto;
+                           DES=Inhalt;
+                           DEA=Inhalt];
+                PagePartID=Page5053552;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300001 : TextConst 'DEU=Sollen die Daten wirklich zurückgesetzt werden?;ENU=Do you really want to reset the data?;ESP=Si los datos son realmente reset?;FRA=Si les données sont vraiment remis à zéro?;ITA=Se i dati sono davvero reset?;DES=Sollen die Daten wirklich zurückgesetzt werden?;DEA=Sollen die Daten wirklich zurückgesetzt werden?';
+      FirstRecordType_G@1117300000 : Text;
+      SecondRecordType_G@1117300002 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

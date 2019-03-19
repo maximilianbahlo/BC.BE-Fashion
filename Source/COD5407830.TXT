@@ -1,0 +1,93 @@
+﻿OBJECT Codeunit 5407830 T_39_PurchaseLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,MBS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,39,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079202(VAR Rec@5079200 : Record 39;RunTrigger@5079201 : Boolean);
+    VAR
+      CommissionMgt_LC@5079202 : Codeunit 5079326;
+    BEGIN
+      // beterna MTH 12.03.18...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
+      END;
+      // ...beterna MTH 12.03.18
+    END;
+
+    [EventSubscriber(Table,39,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifyEvent_FN@5079204(VAR Rec@60600 : Record 39;VAR xRec@60601 : Record 39;RunTrigger@60602 : Boolean);
+    VAR
+      ProductionMgt_LC@5079200 : Codeunit 5407730;
+    BEGIN
+      // beterna MTH 05.07.18...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        CLEAR(ProductionMgt_LC);
+        ProductionMgt_LC.CreateOrUpdateProductionCompLine(Rec,xRec,RunTrigger);
+      END;
+      // ...beterna MTH 05.07.18
+    END;
+
+    [EventSubscriber(Table,39,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079201(VAR Rec@5079200 : Record 39;RunTrigger@5079201 : Boolean);
+    VAR
+      CommissionMgt_LC@5079202 : Codeunit 5079326;
+      ProductionMgt_LC@5079203 : Codeunit 5407730;
+    BEGIN
+      // beterna MTH 12.03.18...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        CLEAR(CommissionMgt_LC);
+        CommissionMgt_LC.DeletePurchaseDocCommissionLines(Rec);
+
+        // beterna MTH 05.07.18...
+        CLEAR(ProductionMgt_LC);
+        ProductionMgt_LC.DeleteProductionCompLine(Rec,RunTrigger);
+        // ...beterna MTH 05.07.18
+      END;
+      // ...beterna MTH 12.03.18
+    END;
+
+    [EventSubscriber(Table,39,OnBeforeUpdateDirectUnitCost)]
+    LOCAL PROCEDURE OnBeforeUpdateDirectUnitCost_FN@5079200(VAR PurchLine@5079200 : Record 39;xPurchLine@5079201 : Record 39;CalledByFieldNo@5079202 : Integer;CurrFieldNo@5079203 : Integer);
+    VAR
+      PurchaseLineFunctions_LC@5079204 : Codeunit 5079403;
+    BEGIN
+      // beterna USC 01.02.18
+      PurchaseLineFunctions_LC.BeforeUpdateDirectUnitCost_FN(PurchLine);
+    END;
+
+    [EventSubscriber(Table,39,OnAfterUpdateDirectUnitCost)]
+    LOCAL PROCEDURE OnAfterUpdateDirectUnitCost_FN@5079203(VAR PurchLine@60600 : Record 39;xPurchLine@60601 : Record 39;CalledByFieldNo@60602 : Integer;CurrFieldNo@60603 : Integer);
+    VAR
+      PurchaseLineFunctions_LC@60605 : Codeunit 5079403;
+    BEGIN
+      //beterna MTH 15.05.18 #1134
+      PurchaseLineFunctions_LC.AfterUpdateDirectUnitCost_FN(PurchLine,xPurchLine,CalledByFieldNo,CurrFieldNo);
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.18 Objekt angelegt
+      beterna USC 01.02.18 Auslagerung aus T39
+      beterna MTH 12.03.18 Provisionsfunktionen
+      beterna MTH 15.05.18 #1134
+      beterna MTH 05.07.18 MBS
+    }
+    END.
+  }
+}
+

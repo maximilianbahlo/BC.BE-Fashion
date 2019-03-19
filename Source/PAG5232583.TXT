@@ -1,0 +1,132 @@
+﻿OBJECT Page 5232583 Item Picture Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,FDOC;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikelbild;
+               ENU=Item Picture];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table27;
+    PageType=CardPart;
+    OnOpenPage=VAR
+                 UserSetup_LT@5079200 : Record 91;
+               BEGIN
+                 IF UserSetup_LT.GET(USERID) AND UserSetup_LT."Hide Fashion Documents" THEN
+                   UserHideAttachment_G := TRUE;
+               END;
+
+    OnAfterGetRecord=VAR
+                       FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                       RecRef_LTR@5079201 : RecordRef;
+                     BEGIN
+                       //BEDAV DAN 08.11.16..
+                       IF NOT UserHideAttachment_G THEN BEGIN
+                         // beterna DAN 27.07.17..
+                         //Rücksetzen der EntryNo_G, wenn neuer Datensatz (z.B. bei Artikelliste)
+                         IF CurrItem_G <> "No." THEN BEGIN
+                           EntryNo_G := 0;
+                           CurrItem_G := "No.";
+                         END;
+                         //EntryNo_G wird beim Blättern gesetzt, in dem Fall darf nicht das Standardbild neu geholt werden
+                         IF EntryNo_G = 0 THEN BEGIN
+                         // ..beterna DAN 27.07.17
+                           CLEAR(TempBlob_GTT);
+                           RecRef_LTR.GETTABLE(Rec);
+                           FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT,RecRef_LTR);
+                           "Preview Picture" := TempBlob_GTT.Blob;
+                         // beterna DAN 27.07.17..
+                           ScrollingEnabled_G := FashionDocumentMgt_LC.GetNoOfScrollDocuments(RecRef_LTR) > 1;
+                         END;
+                         // ..beterna DAN 27.07.17
+                       END;
+                       //..BEDAV DAN 08.11.16
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079204 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079202 ;1   ;Action    ;
+                      Name=Prev;
+                      CaptionML=[DEU=Vorheriges;
+                                 ENU=Last];
+                      Enabled=ScrollingEnabled_G;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 // beterna DAN 27.07.17 erstellt
+                                 GetNextPicture(TRUE);
+                               END;
+                                }
+      { 5079203 ;1   ;Action    ;
+                      Name=Next;
+                      CaptionML=[DEU=Nächstes;
+                                 ENU=Next];
+                      Enabled=ScrollingEnabled_G;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 // beterna DAN 27.07.17 erstellt
+                                 GetNextPicture(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079201;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079200;1;Field     ;
+                Name=Picture;
+                SourceExpr="Preview Picture";
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      TempBlob_GTT@1117300001 : TEMPORARY Record 99008535;
+      UserHideAttachment_G@5079200 : Boolean;
+      ScrollingEnabled_G@5079201 : Boolean;
+      EntryNo_G@5079202 : Integer;
+      CurrItem_G@5079203 : Code[20];
+
+    PROCEDURE SetItemFilter@50000(ItemNo_P@50000 : Code[20]);
+    BEGIN
+      SETRANGE("No.",ItemNo_P);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetNextPicture@5079200(PrevPicture_P@5079200 : Boolean);
+    VAR
+      FashionDocumentMgt_LC@5079202 : Codeunit 5232724;
+      RecRef_LTR@5079201 : RecordRef;
+    BEGIN
+      // beterna DAN 27.07.17 Funktion holt das vorherige oder nächste Bild für den Artikel
+      CLEAR(TempBlob_GTT);
+      RecRef_LTR.GETTABLE(Rec);
+      FashionDocumentMgt_LC.GetNextPicture(TempBlob_GTT,RecRef_LTR,EntryNo_G,PrevPicture_P);
+      "Preview Picture" := TempBlob_GTT.Blob;
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 25.01.2013 Item Picture Card und Model Picture Part zusammengeführt
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+      BEDAV DAN 08.11.16 Bildanzeige vereinheitlicht, Verwendung neues Feld "Preview Picture"
+      beterna FD 21.06.17  - ShowCaption von "Preview Picture" auf No gesetzt
+      beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung
+    }
+    END.
+  }
+}
+

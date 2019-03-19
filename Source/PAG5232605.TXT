@@ -1,0 +1,320 @@
+﻿OBJECT Page 5232605 Controlling Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Controlling Rollencenter;
+               ENU=Controlling Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1119402034;1 ;Action    ;
+                      CaptionML=[DEU=Kontoauszug;
+                                 ENU=Statement];
+                      RunObject=Report 116 }
+      { 1119402035;1 ;Separator  }
+      { 1119402036;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Auftragsübersicht;
+                                 ENU=Customer - Order Summary];
+                      RunObject=Report 107 }
+      { 1119402037;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Top 10 Liste;
+                                 ENU=Customer - Top 10 List];
+                      RunObject=Report 111 }
+      { 1119402038;1 ;Action    ;
+                      CaptionML=[DEU=Debitor/Artikel Statistik;
+                                 ENU=Customer/Item Sales];
+                      RunObject=Report 113 }
+      { 1119402039;1 ;Separator  }
+      { 1119402040;1 ;Action    ;
+                      CaptionML=[DEU=Verkäufer - Verkäuferstatistik;
+                                 ENU=Salesperson - Sales Statistics];
+                      RunObject=Report 114 }
+      { 1119402041;1 ;Action    ;
+                      CaptionML=[DEU=VK-Preisliste;
+                                 ENU=Price List];
+                      RunObject=Report 715 }
+      { 1119402042;1 ;Separator  }
+      { 1119402043;1 ;Action    ;
+                      CaptionML=[DEU=Lager - Verkaufsrückstände;
+                                 ENU=Inventory - Sales Back Orders];
+                      RunObject=Report 718 }
+      { 1119402044;1 ;Separator  }
+      { 1119402045;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=G/L Trial Balance];
+                      RunObject=Report 6 }
+      { 1119402046;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz nach Periode;
+                                 ENU=Trial Balance by Period];
+                      RunObject=Report 38 }
+      { 1119402047;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz abschließen;
+                                 ENU=Closing Trial Balance];
+                      RunObject=Report 10 }
+      { 1119402048;1 ;Action    ;
+                      CaptionML=[DEU=Sachkonto - Summen Saldenliste;
+                                 ENU=G/L Total-Balance];
+                      RunObject=Report 11002 }
+      { 1119402049;1 ;Separator  }
+      { 1119402050;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Saldenrückblick;
+                                 ENU=Aged Accounts Receivable];
+                      RunObject=Report 120 }
+      { 1119402051;1 ;Action    ;
+                      CaptionML=[DEU=Kreditor - Saldenrückblick;
+                                 ENU=Aged Accounts Payable];
+                      RunObject=Report 322 }
+      { 1119402052;1 ;Action    ;
+                      CaptionML=[DEU=Deb.- & Kred.-Konten abstimmen;
+                                 ENU=Reconcile Cust. and Vend. Accs];
+                      RunObject=Report 33 }
+      { 1119402053;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Summen Saldenliste;
+                                 ENU=Customer Total-Balance];
+                      RunObject=Report 11003 }
+      { 1119402054;1 ;Action    ;
+                      CaptionML=[DEU=Kreditor - Summen Saldenliste;
+                                 ENU=Vendor Total-Balance];
+                      RunObject=Report 11004 }
+      { 1119402055;1 ;Separator  }
+      { 1119402056;1 ;Action    ;
+                      CaptionML=[DEU=USt-IdNr. prüfen;
+                                 ENU=VAT Registration No. Check];
+                      RunObject=Report 32 }
+      { 1119402057;1 ;Action    ;
+                      CaptionML=[DEU=MwSt.-Ausnahmefälle;
+                                 ENU=VAT Exceptions];
+                      RunObject=Report 31 }
+      { 1119402058;1 ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung;
+                                 ENU=VAT Statement];
+                      RunObject=Report 11005 }
+      { 1119402059;1 ;Action    ;
+                      CaptionML=[DEU=UVA Kontennachweis;
+                                 ENU=Sales VAT Adv. Not. Acc. Proof];
+                      RunObject=Report 11009 }
+      { 1119402060;1 ;Action    ;
+                      CaptionML=[DEU=Zusammenf. Meldung - Formular;
+                                 ENU=VAT - VIES Declaration Tax Auth];
+                      RunObject=Report 11007 }
+      { 1119402061;1 ;Action    ;
+                      CaptionML=[DEU=Zusammenfassende Meldung Disk;
+                                 ENU=VAT - VIES Declaration Disk];
+                      RunObject=Report 88 }
+      { 1119402062;1 ;Action    ;
+                      CaptionML=[DEU=EU-Verkaufsübersicht;
+                                 ENU=EC Sales List];
+                      RunObject=Report 130 }
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 1119402003;1 ;Action    ;
+                      CaptionML=[DEU=Filialen;
+                                 ENU=Stores];
+                      RunObject=Page 15 }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Benutzerverwaltung;
+                                 ENU=User Management];
+                      Image=Setup }
+      { 1119402005;2 ;Action    ;
+                      CaptionML=[DEU=Profile;
+                                 ENU=Profiles];
+                      RunObject=Page 9171 }
+      { 1119402006;2 ;Action    ;
+                      CaptionML=[DEU=Benutzeranpassung;
+                                 ENU=User Personalization];
+                      RunObject=Page 9173 }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402004;1 ;Separator ;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      IsHeader=Yes }
+      { 1119402007;1 ;Action    ;
+                      CaptionML=[DEU=&Debitor;
+                                 ENU=Customer];
+                      RunObject=Page 21 }
+      { 1119402008;1 ;Action    ;
+                      CaptionML=[DEU=Ve&rkaufsauftrag;
+                                 ENU=Sales Order];
+                      RunObject=Page 42;
+                      Image=Document }
+      { 1119402009;1 ;Action    ;
+                      CaptionML=[DEU=Verk&aufsgutschrift;
+                                 ENU=Sales Credit Memo];
+                      RunObject=Page 44;
+                      Image=CreditMemo }
+      { 1119402010;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufs&mahnung;
+                                 ENU=Sales Reminder];
+                      RunObject=Page 434 }
+      { 1119402011;1 ;Separator  }
+      { 1119402012;1 ;Action    ;
+                      CaptionML=[DEU=&Kreditor;
+                                 ENU=Vendor];
+                      RunObject=Page 26 }
+      { 1119402013;1 ;Action    ;
+                      CaptionML=[DEU=Bestellu&ng;
+                                 ENU=Purchase Order];
+                      RunObject=Page 50;
+                      Image=Document }
+      { 1119402014;1 ;Separator ;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks];
+                      IsHeader=Yes }
+      { 1119402015;1 ;Action    ;
+                      CaptionML=[DEU=Zahlungseingangs Buch.-Bla&tt;
+                                 ENU=Cash Receipt Journal];
+                      RunObject=Page 255;
+                      Image=CashReceiptJournal }
+      { 1119402016;1 ;Action    ;
+                      CaptionML=[DEU=Zahlungsausgang&s Buch.-Blatt;
+                                 ENU=Vendor Payment Journal];
+                      RunObject=Page 256 }
+      { 1119402017;1 ;Action    ;
+                      CaptionML=[DEU=VK-Preis&vorschlag;
+                                 ENU=Sales Price Worksheet];
+                      RunObject=Page 7023 }
+      { 1119402018;1 ;Action    ;
+                      CaptionML=[DEU=VK-&Preise;
+                                 ENU=Sales Prices];
+                      RunObject=Page 7002;
+                      Image=SalesPrices }
+      { 1119402019;1 ;Action    ;
+                      CaptionML=[DEU=VK-&Zeilenrabatte;
+                                 ENU=Sales Line Discounts];
+                      RunObject=Page 7004;
+                      Image=SalesLineDisc }
+      { 1119402020;1 ;Separator  }
+      { 1119402021;1 ;Action    ;
+                      CaptionML=[DEU=&Bankkontoabstimmung;
+                                 ENU=Bank Account Reconciliation];
+                      RunObject=Page 379 }
+      { 1119402022;1 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Wechselkurse regulieren;
+                                 ENU=Adjust Exchange Rates];
+                      RunObject=Report 595;
+                      Image=AdjustExchangeRates }
+      { 1119402023;1 ;Action    ;
+                      CaptionML=[DEU=Artikelpreise &justieren;
+                                 ENU=Adjust Item Costs/Prices];
+                      RunObject=Report 794;
+                      Image=AdjustItemCost }
+      { 1119402024;1 ;Action    ;
+                      CaptionML=[DEU=&Lagerreg. fakt. Einst. Preise;
+                                 ENU=Adjust Cost - Item Entries];
+                      RunObject=Report 795;
+                      Image=AdjustEntries }
+      { 1119402025;1 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Lagerregulierung b&uchen;
+                                 ENU=Post Inventory Cost to G/L];
+                      RunObject=Report 1002 }
+      { 1119402026;1 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=MwSt. abrechnen und bu&chen;
+                                 ENU=Calc. and Post VAT Settlement];
+                      RunObject=Report 20 }
+      { 1119402027;1 ;Action    ;
+                      CaptionML=[DEU=GDPdU Export;
+                                 ENU=GDPdU Export];
+                      RunObject=Report 11015 }
+      { 1119402028;1 ;Separator ;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration];
+                      IsHeader=Yes }
+      { 1119402029;1 ;Action    ;
+                      CaptionML=[DEU=&Finanzbuchhaltung Einrichtung;
+                                 ENU=General Ledger Setup];
+                      RunObject=Page 118 }
+      { 1119402030;1 ;Action    ;
+                      CaptionML=[DEU=Deb&itoren && Verkauf Einr.;
+                                 ENU=Sales && Receivables Setup];
+                      RunObject=Page 459 }
+      { 1119402031;1 ;Action    ;
+                      CaptionML=[DEU=Elektronische Umsatzsteuererkl│rung Einr.;
+                                 ENU=Electronic VAT Decl. Setup];
+                      RunObject=Page 11019 }
+      { 1119402032;1 ;Separator ;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      IsHeader=Yes }
+      { 1119402033;1 ;Action    ;
+                      CaptionML=[DEU=Navi&gate;
+                                 ENU=Navigate];
+                      RunObject=Page 344;
+                      Image=Navigate }
+      { 5079207 ;1   ;ActionGroup;
+                      Name=Control Lines;
+                      CaptionML=[DEU=Kontrollzeilen;
+                                 ENU=Control Lines] }
+      { 5079206 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen WWS;
+                                 ENU=Control Lines WWS];
+                      RunObject=Page 5232706 }
+      { 5079205 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen EDI;
+                                 ENU=Control Lines EDI];
+                      RunObject=Page 5232707 }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen POS;
+                                 ENU=Control Lines POS];
+                      RunObject=Page 5232708 }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen IC;
+                                 ENU=Control Lines IC];
+                      RunObject=Page 5232709 }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen NAS;
+                                 ENU=Control Lines NAS];
+                      RunObject=Page 5232705 }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen FICO;
+                                 ENU=Control Lines FICO];
+                      RunObject=Page 5079437 }
+      { 5079200 ;2   ;Action    ;
+                      Name=<Page Control Line Company Setup>;
+                      CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+                                 ENU=Controll Line Company Setup];
+                      RunObject=Page 5232704;
+                      Image=SetupList }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 1905493408;2;Part   ;
+                PagePartID=Page5232612;
+                PartType=Page }
+
+    { 1901420308;2;Part   ;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

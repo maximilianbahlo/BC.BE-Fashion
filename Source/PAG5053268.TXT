@@ -1,0 +1,589 @@
+﻿OBJECT Page 5053268 POS Setup Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.17;
+    Time=17:04:18;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kasseneinrichtung Karte;
+               ENU=POS Setup Card;
+               ESP=mapa de dispositivos de pago;
+               FRA=Carte du dispositif Commander;
+               ITA=Mappa dispositivo Checkout;
+               DES=Kasseneinrichtung Karte;
+               DEA=Kasseneinrichtung Karte];
+    SourceTable=Table5053260;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300046;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300058;1 ;ActionGroup;
+                      CaptionML=[DEU=Initialisierung;
+                                 ENU=Initialization;
+                                 ESP=inicialización;
+                                 FRA=initialisation;
+                                 ITA=inizializzazione;
+                                 DES=Initialisierung;
+                                 DEA=Initialisierung] }
+      { 1117300047;2 ;Action    ;
+                      CaptionML=[DEU=Daten Standardvorlage initialisieren;
+                                 ENU=Initial Standard Template data;
+                                 ESP=inicializar los datos de plantillas estándar;
+                                 FRA=initialiser les données de modèle standard;
+                                 ITA=inizializzare i dati modello standard;
+                                 DES=Daten Standardvorlage initialisieren;
+                                 DEA=Daten Standardvorlage initialisieren];
+                      Image=ServiceZone;
+                      OnAction=VAR
+                                 POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+                               BEGIN
+                                 POSSetupMgmt_LC.InitStandardTemplate();
+                               END;
+                                }
+      { 1117300049;2 ;Action    ;
+                      Name=<Action1117300049>;
+                      CaptionML=[DEU=CRONUS Kasse initialisieren;
+                                 ENU=Init CRONUS POS;
+                                 ESP=Inicializar CRONUS Pedido;
+                                 FRA=Initialiser CRONUS Commander;
+                                 ITA=Inizializzare CRONUS Checkout;
+                                 DES=CRONUS Kasse initialisieren;
+                                 DEA=CRONUS Kasse initialisieren];
+                      Image=ServiceZones;
+                      OnAction=VAR
+                                 POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+                               BEGIN
+                                 POSSetupMgmt_LC.InitCRONUSPOS();
+                               END;
+                                }
+      { 1117300082;2 ;Action    ;
+                      CaptionML=[DEU=Rolle und Rechte initalisieren;
+                                 ENU=Initalise Role and Rights;
+                                 ESP=Papel y los derechos inicializado;
+                                 FRA=Rôle et droits initialisées;
+                                 ITA=Ruolo e diritti inizializzato;
+                                 DES=Rolle und Rechte initalisieren;
+                                 DEA=Rolle und Rechte initalisieren];
+                      RunObject=Codeunit 5053325;
+                      Image=ServiceTasks }
+      { 1117300060;2 ;Action    ;
+                      CaptionML=[DEU=POS offline initialisieren;
+                                 ENU=Init POS offline;
+                                 ESP=Inicializar el punto de venta en línea;
+                                 FRA=Initialiser POS déconnecté;
+                                 ITA=Inizializzare POS collegato;
+                                 DES=POS offline initialisieren;
+                                 DEA=POS offline initialisieren];
+                      Image=ServiceOrderSetup;
+                      OnAction=VAR
+                                 POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+                               BEGIN
+                                 POSSetupMgmt_LC.InitOfflinePOSSetup();
+                               END;
+                                }
+      { 1117300011;2 ;Action    ;
+                      CaptionML=[DEU=POS Rollencenter einfügen;
+                                 ESP=Inserte POS line Central;
+                                 FRA=Insérez POS roll Centre;
+                                 ITA=Inserire POS rotolo Centro;
+                                 DES=POS Rollencenter einfügen;
+                                 DEA=POS Rollencenter einfügen];
+                      OnAction=VAR
+                                 POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+                               BEGIN
+                                 POSSetupMgmt_LC.InsertPOSRollCenter();
+                               END;
+                                }
+      { 1117300059;2 ;Separator  }
+      { 1117300050;1 ;ActionGroup;
+                      CaptionML=[DEU=Transfer;
+                                 ENU=Transfer;
+                                 ESP=Transfer;
+                                 FRA=Transfer;
+                                 ITA=Transfer;
+                                 DES=Transfer;
+                                 DEA=Transfer] }
+      { 1117300062;2 ;Action    ;
+                      CaptionML=[DEU=Abverkäufe einlesen;
+                                 ENU=Sales import;
+                                 ESP=leer las ventas de separación;
+                                 FRA=lire braderies;
+                                 ITA=Leggere saldi;
+                                 DES=Abverkäufe einlesen;
+                                 DEA=Abverkäufe einlesen];
+                      Image=Insert;
+                      OnAction=VAR
+                                 POSTransferMgmt_LC@1117300000 : Codeunit 5053263;
+                               BEGIN
+                                 POSTransferMgmt_LC.ImportSalesReport();
+                               END;
+                                }
+      { 1117300074;1 ;ActionGroup;
+                      Name=<Action1117300074>;
+                      CaptionML=[DEU=Setup;
+                                 ENU=Setup;
+                                 ESP=Setup;
+                                 FRA=Setup;
+                                 ITA=Setup;
+                                 DES=Setup;
+                                 DEA=Setup] }
+      { 1117300075;2 ;Action    ;
+                      CaptionML=[DEU=Kassenstamm kopieren;
+                                 ENU=Copy Cash Register Setup;
+                                 ESP=Copia tribu de efectivo;
+                                 FRA=Copie tribu en espèces;
+                                 ITA=Copia tribù contanti;
+                                 DES=Kassenstamm kopieren;
+                                 DEA=Kassenstamm kopieren];
+                      Image=Copy;
+                      OnAction=VAR
+                                 POSBaseDataMgmt_LC@1117300000 : Codeunit 5053262;
+                                 Text001_L@1117300001 : TextConst 'DEU=Bitte prüfen Sie  auf dem neuen Kassenstamm \1. Kostenstelle \2. Bontexte \3. Buchblätter;ENU=Please check on the new Cash Register \1. Costcenter \2. Receipttexts \3. Journals;ESP=Por favor verifique en la nueva raíz de caja \ primero;FRA=S''il vous plaît vérifier la nouvelle caisse Root \ première;ITA=Si prega di verificare sul nuovo denaro Root \ primo;DES=Bitte prüfen Sie  auf dem neuen Kassenstamm \1. Kostenstelle \2. Bontexte \3. Buchblätter;DEA=Bitte prüfen Sie  auf dem neuen Kassenstamm \1. Kostenstelle \2. Bontexte \3. Buchblätter';
+                               BEGIN
+                                 MESSAGE(Text001_L);
+
+                                 POSBaseDataMgmt_LC.CopyCashRegisterSetup();
+                               END;
+                                }
+      { 1117300065;1 ;Separator  }
+      { 1117300078;1 ;Action    ;
+                      CaptionML=[DEU=Lizenz-Upload...;
+                                 ENU=Upload Licenses...;
+                                 ESP=Licencia subir ...;
+                                 FRA=L'ajout de licence ...;
+                                 ITA=Licenza caricando ...;
+                                 DES=Lizenz-Upload...;
+                                 DEA=Lizenz-Upload...];
+                      Image=MoveUp;
+                      OnAction=VAR
+                                 LicenseManagement_LC@1117300000 : Codeunit 5053405;
+                               BEGIN
+
+                                 LicenseManagement_LC.UploadLicenseFile();
+                               END;
+                                }
+      { 1117300025;1 ;Action    ;
+                      CaptionML=[DEU=XML-Lizenz-Upload...;
+                                 ENU=Upload XML-Licenses...;
+                                 ESP=XML licencia de carga ...;
+                                 FRA=L'ajout de licence XML ...;
+                                 ITA=licenza upload XML ...;
+                                 DES=XML-Lizenz-Upload...;
+                                 DEA=XML-Lizenz-Upload...];
+                      Image=MoveUp;
+                      OnAction=VAR
+                                 LicenseManagement_LC@1117300000 : Codeunit 5053405;
+                               BEGIN
+                                 LicenseManagement_LC.UploadLicenseXMLFile('');
+                               END;
+                                }
+      { 1117300086;1 ;Action    ;
+                      CaptionML=[DEU=Kassen ID generieren;
+                                 ENU=Create cash register ID;
+                                 ESP=Identificación generar dinero en efectivo;
+                                 FRA=générer de la trésorerie ID;
+                                 ITA=generare ID di cassa;
+                                 DES=Kassen ID generieren;
+                                 DEA=Kassen ID generieren];
+                      Visible=false;
+                      OnAction=VAR
+                                 POSMgmt_LC@1117300000 : Codeunit 5053250;
+                               BEGIN
+                                 POSMgmt_LC.FillCashRegisterID();
+                               END;
+                                }
+      { 1117300087;1 ;Action    ;
+                      CaptionML=[DEU=Kassen ID korrigieren;
+                                 ENU=Correction Cash Register ID;
+                                 ESP=Identificación correcta de efectivo;
+                                 FRA=ID correct de trésorerie;
+                                 ITA=ID corretto contanti;
+                                 DES=Kassen ID korrigieren;
+                                 DEA=Kassen ID korrigieren];
+                      Visible=False;
+                      OnAction=VAR
+                                 POSMgmt_LC@1117300000 : Codeunit 5053250;
+                               BEGIN
+                                 POSMgmt_LC.CorrCashRegisterID();
+                               END;
+                                }
+      { 1117300077;1 ;Separator  }
+      { 1117300048;1 ;Action    ;
+                      CaptionML=[DEU=Über...;
+                                 ENU=About...;
+                                 ESP=Acerca de ...;
+                                 FRA=A propos de ...;
+                                 ITA=A proposito di ...;
+                                 DES=Über...;
+                                 DEA=Über...];
+                      Image=Info;
+                      OnAction=BEGIN
+
+                                 MESSAGE(Text001_G);
+                               END;
+                                }
+      { 1117300051;1 ;Separator  }
+      { 1117300088;1 ;Action    ;
+                      Name=Activate Change Log;
+                      CaptionML=[DEU=Änderungsprotokoll aktivieren;
+                                 ENU=Activate Change Log;
+                                 ESP=Habilitar el registro de cambios;
+                                 FRA=Activer le journal de changement;
+                                 ITA=Abilita registro delle modifiche;
+                                 DES=Änderungsprotokoll aktivieren;
+                                 DEA=Änderungsprotokoll aktivieren];
+                      OnAction=VAR
+                                 "ÄnderungsProt_LC"@1117300000 : Codeunit 5053327;
+                               BEGIN
+                                 ÄnderungsProt_LC.LogActivate();
+                               END;
+                                }
+      { 1117300089;1 ;Action    ;
+                      Name=Deactivate Change Log;
+                      CaptionML=[DEU=Änderungsprotokoll deaktivieren;
+                                 ENU=Deactivate Change Log;
+                                 ESP=Desactivar registro de cambios;
+                                 FRA=Désactiver journal de changement;
+                                 ITA=Disabilita registro delle modifiche;
+                                 DES=Änderungsprotokoll deaktivieren;
+                                 DEA=Änderungsprotokoll deaktivieren];
+                      OnAction=VAR
+                                 "ÄnderungsProt_LC"@1117300000 : Codeunit 5053327;
+                               BEGIN
+                                 ÄnderungsProt_LC.LogDeactivate();
+                               END;
+                                }
+      { 1117300012;1 ;ActionGroup;
+                      CaptionML=[DEU=Temp;
+                                 ESP=temp;
+                                 FRA=Temp;
+                                 ITA=Temp;
+                                 DES=Temp;
+                                 DEA=Temp];
+                      ActionContainerType=NewDocumentItems;
+                      Visible=FALSE }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Kassiereranmeldungen;
+                                 ESP=aplicaciones de cajero;
+                                 FRA=applications caissier;
+                                 ITA=applicazioni cassiere;
+                                 DES=Kassiereranmeldungen;
+                                 DEA=Kassiereranmeldungen];
+                      RunObject=Page 5053601 }
+      { 1117300015;2 ;Action    ;
+                      CaptionML=[DEU=Kassiererinfo;
+                                 ESP=Información cajero;
+                                 FRA=caissier Infos;
+                                 ITA=Info cassiere;
+                                 DES=Kassiererinfo;
+                                 DEA=Kassiererinfo];
+                      RunObject=Page 5053602 }
+      { 1117300017;1 ;ActionGroup;
+                      CaptionML=[DEU=Service;
+                                 ESP=Service;
+                                 FRA=Service;
+                                 ITA=Service;
+                                 DES=Service;
+                                 DEA=Service] }
+      { 1117300018;2 ;Action    ;
+                      Name=Unlock POS;
+                      CaptionML=[DEU=Kasse entsperren;
+                                 ENU=Delete active sessions;
+                                 ESP=Eliminar las sesiones activas;
+                                 FRA=Supprimer les sessions actives;
+                                 ITA=Elimina le sessioni attive;
+                                 DES=Aktive Sessions löschen;
+                                 DEA=Aktive Sessions löschen];
+                      Image=Reject;
+                      OnAction=VAR
+                                 ActiveSession_LT@1117300005 : Record 2000000110;
+                                 PasswordDialog_LP@1117300001 : Page 5053530;
+                                 PosManagement_LC@1117300000 : Codeunit 5053250;
+                                 Text001_L@1117300004 : TextConst 'DEU=Für das Entsperren der Kasse ist die Eingabe eines Passwortes erforderlich. Möchten Sie fortfahren?;ENU=To delete all active sessions a password is required. Do you want to continue?;ESP=Para desbloquear la caja de la entrada de una contraseña que se requiere. ¿Quieres continuar?;FRA=Pour déverrouiller la caisse à l''entrée d''un mot de passe est nécessaire. Voulez-vous continuer?;ITA=Per sbloccare la cassa l''ingresso di una password è necessaria. Vuoi continuare?;DES=Für das Entsperren der Kasse ist die Eingabe eines Passwortes erforderlich. Möchten Sie fortfahren?;DEA=Für das Entsperren der Kasse ist die Eingabe eines Passwortes erforderlich. Möchten Sie fortfahren?';
+                                 Text002_L@1117300003 : TextConst 'DEU=Kasse entsperrt.;ENU=POS unlocked.;ESP=La salida fue desbloqueado.;FRA=Commander a été déverrouillé.;ITA=Checkout è stato sbloccato.;DES=Kasse entsperrt.;DEA=Kasse entsperrt.';
+                                 Text003_L@1117300002 : TextConst 'DEU=Das Passwort ist ungültig.;ENU=The password is invalid.;ESP=La contraseña no es válida.;FRA=Le mot de passe est invalide.;ITA=La password non è valida.;DES=Das Passwort ist ungültig.;DEA=Das Passwort ist ungültig.';
+                               BEGIN
+
+                                 IF PosManagement_LC.LockSession(FALSE) THEN
+                                   MESSAGE(Text002_L);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Default Sales Account" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Default Tender Account (G/L)";
+                Importance=Promoted }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Default Expense Account" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Default Difference Account" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Balance Account";
+                Visible=false }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Last No. Readin Archiv" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Total Inventory Tag" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="POS Complaint Item Barcode Len" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Def. Bus. Post. Group" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Def. VAT Bus. Post. Grp." }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Customer or Contact" }
+
+    { 62000;2  ;Field     ;
+                SourceExpr="Standard Customer" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Selection Period" }
+
+    { 5079200;2;Field     ;
+                CaptionML=[DEU=Anfangszeit Frequenzbericht;
+                           ENU=Starttime frequency report;
+                           ESP=Comience informe de tiempo-frecuencia;
+                           FRA=Heure de début rapport de fréquence;
+                           ITA=Inizia rapporto frequenza temporale;
+                           DES=Anfangszeit Frequenzbericht;
+                           DEA=Anfangszeit Frequenzbericht];
+                SourceExpr="Starttime Frequency Report" }
+
+    { 5079201;2;Field     ;
+                CaptionML=[DEU=Endzeit Frequenzbericht;
+                           ENU=Endtime frequency report;
+                           ESP=Informe de frecuencia Tiempo Final;
+                           FRA=Temps Rapport de fréquence Fin;
+                           ITA=Ora fine frequenza Rapporto;
+                           DES=Endzeit Frequenzbericht;
+                           DEA=Endzeit Frequenzbericht];
+                SourceExpr="Endtime Frequency Report" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Employee Discountamount" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Default Salesperson Grp." }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="POS Module" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="No. Series POS Closing" }
+
+    { 1117300022;1;Group  ;
+                Name=Nummerierung;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering;
+                           ESP=numeración;
+                           FRA=numérotage;
+                           ITA=numerazione;
+                           DES=Nummerierung;
+                           DEA=Nummerierung];
+                GroupType=Group }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="No. Series Voucher";
+                Importance=Promoted }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="No. Series Omnichannel" }
+
+    { 1117300030;1;Group  ;
+                Name=Kasse;
+                CaptionML=[DEU=Kasse;
+                           ENU=POS;
+                           ESP=TPV;
+                           FRA=Caisse;
+                           ITA=POS;
+                           DES=Kasse;
+                           DEA=Kasse];
+                GroupType=Group }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="INI Path";
+                Importance=Promoted;
+                OnAssistEdit=VAR
+                               POSManagement_LC@1117300000 : Codeunit 5053250;
+                             BEGIN
+
+                               "INI Path" := POSManagement_LC.GetFolder("INI Path");
+                             END;
+                              }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Electronic Register";
+                OnAssistEdit=VAR
+                               POSManagement_LC@1117300000 : Codeunit 5053250;
+                             BEGIN
+
+                               "Electronic Register" := POSManagement_LC.GetFolder("Electronic Register");
+                             END;
+                              }
+
+    { 72300;2  ;Field     ;
+                SourceExpr="Transfer Files Directory Path";
+                OnAssistEdit=VAR
+                               POSManagement_LC@1117300000 : Codeunit 5053250;
+                             BEGIN
+                               "Transfer Files Directory Path" := POSManagement_LC.GetFolder("Transfer Files Directory Path");
+                             END;
+                              }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Printer Device Name";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Drawer Device Name";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="POS Whse Receipt online";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Show Item Picture" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Single Coloured Button" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Show POS Toolbar" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Manage Base Data" }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Log File" }
+
+    { 1117300066;1;Group  ;
+                Name=Setup;
+                CaptionML=[DEU=Einrichtung;
+                           ENU=Setup;
+                           ESP=facilidad;
+                           FRA=facilité;
+                           ITA=facilità;
+                           DES=Einrichtung;
+                           DEA=Einrichtung];
+                GroupType=Group }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Location for Cash Register" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="From Cash Register Location" }
+
+    { 1117300071;2;Field  ;
+                SourceExpr="To Cash Register Location" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="From Cash Register" }
+
+    { 1117300073;2;Field  ;
+                SourceExpr="To Cash Register" }
+
+    { 1117300081;2;Field  ;
+                SourceExpr="POS Role POSADMIN" }
+
+    { 72303;1  ;Group     ;
+                CaptionML=[DEU=Fibu Kassenprüfung;
+                           ENU=POS General Journal Check;
+                           ESP=auditoría de la contabilidad financiera;
+                           FRA=vérification de la comptabilité financière;
+                           ITA=revisione contabile finanziaria;
+                           DES=Fibu Kassenprüfung;
+                           DEA=Fibu Kassenprüfung];
+                GroupType=Group }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Block Today's Posting (GL)" }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="POS Check Nos." }
+
+    { 72301;2  ;Field     ;
+                SourceExpr="POS Check active" }
+
+    { 1117300041;1;Group  ;
+                Name=OpenItemBalanceJournal;
+                CaptionML=[DEU=OP-Ausgleich Buchblatt;
+                           ENU=Open Item Balance Journal];
+                GroupType=Group }
+
+    { 1117300040;2;Group  ;
+                GroupType=Group }
+
+    { 1117300039;3;Field  ;
+                SourceExpr="Create OP Journal" }
+
+    { 1117300036;3;Field  ;
+                SourceExpr="Post OP Journal" }
+
+    { 1117300032;2;Group  ;
+                GroupType=Group }
+
+    { 1117300031;3;Field  ;
+                SourceExpr="OP Gen. Journal Template" }
+
+    { 1117300029;3;Field  ;
+                SourceExpr="OP Gen. Journal Batch" }
+
+    { 1117300028;3;Field  ;
+                SourceExpr="OP G/L Account" }
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@72300 : TextConst 'DEU=BEDAV Point of Sale 8.00\für\Microsoft Dynamics Nav 2015;ENU=BEDAV Point of Sale 8.00\for\Microsoft Dynamics Nav 2015;ESP=BEDAV Punto de Venta 08:00 \ para \ Microsoft Dynamics NAV 2015;FRA=BEDAV Point de vente 8:00 \ pour \ Microsoft Dynamics Nav 2015;ITA=BEDAV Point of Sale 08:00 \ per \ Microsoft Dynamics Nav 2015;DES=BEDAV Point of Sale 8.00\für\Microsoft Dynamics Nav 2015;DEA=BEDAV Point of Sale 8.00\für\Microsoft Dynamics Nav 2015';
+
+    BEGIN
+    {
+
+      TC100006
+      TC100068
+    }
+    END.
+  }
+}
+

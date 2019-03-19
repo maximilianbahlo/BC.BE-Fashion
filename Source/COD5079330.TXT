@@ -1,0 +1,1618 @@
+﻿OBJECT Codeunit 5079330 Create Inventory Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,NOS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ItemsWithInventoryOnly_G@5079201 : Boolean;
+      CurrSizeLineNo_G@5079200 : Integer;
+
+    PROCEDURE StartCreateMatrix@5079220(VAR InventoryMatrixFilter_PT@5079207 : Record 5079315;VAR InventoryMatrix_PT@5079206 : Record 5079315;ShowInventory_P@5079205 : Boolean;ShowSale_P@5079204 : Boolean;ShowPurchase_P@5079203 : Boolean;ShowSalesOrder_P@5079202 : Boolean;ShowPurchaseOrder_P@5079201 : Boolean;ShowKeepInStockQty_P@5079200 : Boolean;ShowWhsShipment_P@5079223 : Boolean);
+    VAR
+      Item_LT@5079218 : Record 27;
+      ColourAssigned_LT@5079217 : Record 5079216;
+      SizeRunsAssigned_LT@5079216 : Record 5079206;
+      Location_LT@5079215 : Record 14;
+      NextLineNo_P@5079214 : Integer;
+      Sizes_L@5079213 : ARRAY [40] OF Code[10];
+      Window_L@5079212 : Dialog;
+      Index_L@5079211 : Integer;
+      Count_L@5079210 : Integer;
+      FirstItem_L@5079209 : Boolean;
+      DateBuffer_L@5079208 : Date;
+      Text003_L@5079221 : TextConst 'DEU=Bitte angeben, welche Werte berechnet werden sollen.;ENU=Choose values to show.';
+      Text005_L@5079220 : TextConst 'DEU=Erstelle Bestandsmatrix               \;ENU=Create Inventory Matrix               \';
+      Text006_L@5079219 : TextConst 'DEU=Artikel:;ENU=Items:';
+    BEGIN
+      //FN ROP 12.06.18...Sizes_L[20] --> Sizes_L[40]
+      Location_LT.RESET;
+      Location_LT.SETFILTER(Code,InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+
+      IF (NOT ShowInventory_P) AND (NOT ShowSale_P) AND (NOT ShowPurchase_P) AND (NOT ShowSalesOrder_P) AND (NOT ShowPurchaseOrder_P)
+         AND (NOT ShowKeepInStockQty_P)
+      THEN
+        ERROR(Text003_L);
+
+      InventoryMatrix_PT.DELETEALL;
+
+      FirstItem_L := TRUE;
+      Item_LT.RESET;
+      Item_LT.SETFILTER("No.",InventoryMatrixFilter_PT.GETFILTER("Item No. Filter"));
+
+      Item_LT.SETFILTER(Division,InventoryMatrixFilter_PT.GETFILTER("Division Filter"));
+      Item_LT.SETFILTER("Main Waregroup",InventoryMatrixFilter_PT.GETFILTER("Main Waregroup Filter"));
+      Item_LT.SETFILTER("Item Category Code",InventoryMatrixFilter_PT.GETFILTER("Item Category Filter"));
+      Item_LT.SETFILTER(Brand,InventoryMatrixFilter_PT.GETFILTER("Brand Filter"));
+      Item_LT.SETFILTER("Vendor No.",InventoryMatrixFilter_PT.GETFILTER("Vendor Filter"));
+      Item_LT.SETFILTER(Season,InventoryMatrixFilter_PT.GETFILTER("Season Filter"));
+
+      IF Item_LT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text005_L +
+                      Text006_L + ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@\');
+
+        Count_L := Item_LT.COUNT;
+
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+
+          IF CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_LT."No.",'','','') THEN BEGIN
+            IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+              CreateMatrixForStandardItem(Item_LT,
+                                          NextLineNo_P,
+                                          InventoryMatrixFilter_PT,
+                                          InventoryMatrix_PT,
+                                          ShowInventory_P,
+                                          ShowSale_P,
+                                          ShowPurchase_P,
+                                          ShowSalesOrder_P,
+                                          ShowPurchaseOrder_P,
+                                          ShowKeepInStockQty_P);
+            END ELSE BEGIN
+              SizeRunsAssigned_LT.RESET;
+              SizeRunsAssigned_LT.SETFILTER("Size Run",InventoryMatrixFilter_PT.GETFILTER("Size Run Filter"));
+              SizeRunsAssigned_LT.SETRANGE("Item No.",Item_LT."No.");
+              IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+                FirstItem_L := FALSE;
+                REPEAT
+                  IF CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_LT."No.",'',
+                                             SizeRunsAssigned_LT."Size Run",'')
+                  THEN BEGIN
+                    ColourAssigned_LT.RESET;
+                    ColourAssigned_LT.SETRANGE("Item No.",Item_LT."No.");
+                    ColourAssigned_LT.SETFILTER("Colour Code",InventoryMatrixFilter_PT.GETFILTER("Colour Filter"));
+                    IF ColourAssigned_LT.FIND('-') THEN BEGIN
+                      CLEAR(Sizes_L);
+                      CreateSizeLine(Item_LT,SizeRunsAssigned_LT,InventoryMatrix_PT,NextLineNo_P,Sizes_L);
+                      CurrSizeLineNo_G := InventoryMatrix_PT."Line No.";  // BEDAV USC USC 28.03.14
+                      REPEAT
+                        IF CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_LT."No.",
+                                                   ColourAssigned_LT."Colour Code",
+                                                   SizeRunsAssigned_LT."Size Run",'')
+                        THEN BEGIN
+                          Location_LT.FIND('-');
+                          // Zahlen für Gesamtunternehmen (lagerortunabhängig)...
+                          IF (InventoryMatrixFilter_PT.GETFILTER("Location Filter") = '') AND
+                             CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_LT."No.",
+                                                     ColourAssigned_LT."Colour Code",
+                                                     SizeRunsAssigned_LT."Size Run",
+                                                     '')
+                          THEN BEGIN
+                            IF ShowPurchase_P THEN
+                              CreatePurchaseLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                 '',InventoryMatrix_PT,
+                                                 InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase"),NextLineNo_P,Sizes_L);
+
+                            IF ShowSale_P THEN
+                              CreateSalesLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                              '',InventoryMatrix_PT,
+                                              InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales"),NextLineNo_P,Sizes_L);
+
+                            IF ShowInventory_P THEN BEGIN
+                              CLEAR(DateBuffer_L);
+                              IF InventoryMatrixFilter_PT.GETFILTER("Date Filter Inventory") <> '' THEN
+                                DateBuffer_L := InventoryMatrixFilter_PT.GETRANGEMAX("Date Filter Inventory");
+                              CreateInventoryLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                  '',InventoryMatrix_PT,
+                                                  DateBuffer_L,NextLineNo_P,Sizes_L,'',InventoryMatrixFilter_PT);
+                            END;
+
+                            IF ShowPurchaseOrder_P THEN
+                              CreatePurchaseOrderLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                      '',InventoryMatrix_PT,
+                                                      InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase Order"),
+                                                      NextLineNo_P,Sizes_L);
+
+                            IF ShowSalesOrder_P THEN
+                              CreateSalesOrderLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                   '',InventoryMatrix_PT,
+                                                   InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales Order"),NextLineNo_P,Sizes_L);
+
+                            //BEDAV SF 22.02.16...
+                            IF ShowWhsShipment_P THEN
+                               CreateWhsShipLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                 '',InventoryMatrix_PT,
+                                                 InventoryMatrixFilter_PT.GETFILTER("Date Filter Whs. Shipment"),NextLineNo_P,Sizes_L);
+                            //...BEDAV SF 22.02.16
+
+                            CreateEmptyLine(Item_LT."No.",SizeRunsAssigned_LT."Size Run",InventoryMatrix_PT,NextLineNo_P);
+                          END;
+                          //...Zahlen für Gesamtunternehmen
+                          REPEAT
+                            // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
+                            // D.h. inaktive Transitlager werden übersprungen
+                            IF CheckLocation(Location_LT) THEN BEGIN
+                              IF CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_LT."No.",
+                                                         ColourAssigned_LT."Colour Code",
+                                                         SizeRunsAssigned_LT."Size Run",
+                                                         Location_LT.Code)
+                              THEN BEGIN
+                                IF ShowPurchase_P THEN
+                                  CreatePurchaseLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                     Location_LT.Code,InventoryMatrix_PT,
+                                                     InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase"),NextLineNo_P,Sizes_L);
+
+                                IF ShowSale_P THEN
+                                  CreateSalesLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                  Location_LT.Code,InventoryMatrix_PT,
+                                                  InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales"),NextLineNo_P,Sizes_L);
+
+                                IF ShowInventory_P THEN BEGIN
+                                  CLEAR(DateBuffer_L);
+                                  IF InventoryMatrixFilter_PT.GETFILTER("Date Filter Inventory") <> '' THEN
+                                    DateBuffer_L := InventoryMatrixFilter_PT.GETRANGEMAX("Date Filter Inventory");
+
+                                  CreateInventoryLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                      Location_LT.Code,InventoryMatrix_PT,
+                                                      // BEDAV FN BSF 09.07.2015 ...
+                                                      //statt:
+                                                      //DateBuffer_L,NextLineNo_P,Sizes_L,'');
+                                                      DateBuffer_L,NextLineNo_P,Sizes_L,Location_LT."Attached to Company",InventoryMatrixFilter_PT);
+                                                      // ... BEDAV FN BSF 09.07.2015
+                                END;
+
+                                IF ShowKeepInStockQty_P THEN
+                                  CreateKeepInStockQtyLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                           Location_LT.Code,InventoryMatrix_PT,NextLineNo_P,Sizes_L);
+
+                                IF ShowPurchaseOrder_P THEN
+                                  CreatePurchaseOrderLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                        Location_LT.Code,InventoryMatrix_PT,
+                                                        InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase Order"),
+                                                        NextLineNo_P,Sizes_L);
+
+                                IF ShowSalesOrder_P THEN
+                                  CreateSalesOrderLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                       Location_LT.Code,InventoryMatrix_PT,
+                                                     InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales Order"),NextLineNo_P,Sizes_L);
+
+                                //BEDAV SF 22.02.16...
+                                IF ShowWhsShipment_P THEN
+                                   CreateWhsShipLine(Item_LT."No.",ColourAssigned_LT."Colour Code",SizeRunsAssigned_LT."Size Run",
+                                                     Location_LT.Code,InventoryMatrix_PT,
+                                                     InventoryMatrixFilter_PT.GETFILTER("Date Filter Whs. Shipment"),NextLineNo_P,Sizes_L); //BEDAV bf SF 16.02.16 "Date Filter Sales"
+                                //...BEDAV SF 22.02.16
+                              END;
+                            END;
+                          UNTIL Location_LT.NEXT = 0;
+                          CreateEmptyLine(Item_LT."No.",SizeRunsAssigned_LT."Size Run",InventoryMatrix_PT,NextLineNo_P); //HB AxS 05.03.14
+                        END;
+                      UNTIL ColourAssigned_LT.NEXT = 0;
+                    END;
+                  END;
+                UNTIL SizeRunsAssigned_LT.NEXT = 0;
+              END;
+            END;
+          END;
+        UNTIL Item_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CreateSizeLine@5079219(Item_PT@5079204 : Record 27;SizeRunsAssigned_PT@5079203 : Record 5079206;VAR InventoryMatrix_PT@5079202 : Record 5079315;VAR NextLineNo_P@5079201 : Integer;VAR Sizes_P@5079200 : ARRAY [40] OF Code[10]);
+    VAR
+      SizesAssigned_LT@5079209 : Record 5079208;
+      ItemVariant_LT@5079208 : Record 5401;
+      RecRef_L@5079207 : RecordRef;
+      FieldRef_L@5079206 : FieldRef;
+      Count_L@5079205 : Integer;
+      Text001_L@5079211 : TextConst 'DEU=Größengang;ENU=Size Run';
+      Text002_L@5079210 : TextConst 'DEU=Variante(n);ENU=Variant(s)';
+      Field1FieldNo_L@5079212 : Integer;
+    BEGIN
+      //FN ROP 12.06.18...Sizes_P[20]--> Sizes_P[40]
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+      InventoryMatrix_PT."Item No." := Item_PT."No.";
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::Size;
+      IF Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::Default THEN BEGIN
+        InventoryMatrix_PT."Size Run" := '';
+        InventoryMatrix_PT.Text := Text002_L;
+
+        RecRef_L.GETTABLE(InventoryMatrix_PT);
+
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.");
+        ItemVariant_LT.SETRANGE("Item No.",Item_PT."No.");
+        IF ItemVariant_LT.FIND('-') THEN BEGIN
+          REPEAT
+            Count_L := Count_L + 1;
+            //FN ROP 12.06.18...
+            FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") - 1 + Count_L);
+            //statt:FieldRef_L := RecRef_L.FIELD(29 + Count_L);
+            // ...FN ROP 12.06.18
+
+            FieldRef_L.VALUE(ItemVariant_LT.Code);
+            Sizes_P[Count_L] := ItemVariant_LT.Code;
+          UNTIL ItemVariant_LT.NEXT = 0
+        END;
+        RecRef_L.MODIFY;
+      END ELSE BEGIN
+        InventoryMatrix_PT."Size Run" := SizeRunsAssigned_PT."Size Run";
+        InventoryMatrix_PT.Text := Text001_L + ' ' + SizeRunsAssigned_PT."Size Run";
+        InventoryMatrix_PT."Item Description" := Item_PT.Description;
+        InventoryMatrix_PT.MODIFY;
+
+        SizesAssigned_LT.RESET;
+        SizesAssigned_LT.SETCURRENTKEY("Size Run",Sequence);
+        SizesAssigned_LT.SETRANGE("Size Run",SizeRunsAssigned_PT."Size Run");
+        IF SizesAssigned_LT.FIND('-') THEN BEGIN
+          RecRef_L.GETTABLE(InventoryMatrix_PT);
+          REPEAT
+            Count_L := Count_L + 1;
+            //FN ROP 12.06.18...
+            FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") - 1 + Count_L);
+            //statt:FieldRef_L := RecRef_L.FIELD(29 + Count_L);
+            // ...FN ROP 12.06.18
+
+            FieldRef_L.VALUE(SizesAssigned_LT.Size);
+            Sizes_P[Count_L] := SizesAssigned_LT.Size;
+          //FN ROP 12.06.18...
+          UNTIL (SizesAssigned_LT.NEXT = 0) OR (Count_L = 40);
+          //statt:UNTIL (SizesAssigned_LT.NEXT = 0) OR (Count_L = 20);
+          // ...FN ROP 12.06.18
+          RecRef_L.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateInventoryLine@5079218(ItemNo_P@5079208 : Code[20];Colour_P@5079207 : Code[35];SizeRun_P@5079206 : Code[10];LocationCode_P@5079205 : Code[10];VAR InventoryMatrix_PT@5079204 : Record 5079315;Datefilter_P@5079203 : Date;VAR NextLineNo_P@5079202 : Integer;Sizes_P@5079201 : ARRAY [40] OF Code[10];Company_P@5079200 : Text[30];VAR InventoryMatrixFilter_PT@5079219 : Record 5079315);
+    VAR
+      Item_LT@5079211 : Record 27;
+      ColoursAssigned_LT@5079210 : Record 5079216;
+      ItemVariant_LT@5079209 : Record 5401;
+      Location_LT@5079217 : Record 14;
+      ValueEntry_LT@5079216 : Record 5802;
+      RecRef_L@5079214 : RecordRef;
+      FieldRef_L@5079213 : FieldRef;
+      i_L@5079215 : Integer;
+      QtyBuffer_L@5079212 : Decimal;
+      Company_LT@5079218 : Record 2000000006;
+      CheckCompanyFilter_LT@5079223 : Record 2000000006;
+      CheckCompanyInLocationFilter_L@5079220 : Boolean;
+      OldFieldValue_L@5079222 : Decimal;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+      // FN ROP 12.06.18 Sizes_P[20] --> Sizes_P[40]
+
+      // BEDAV FN BSF 09.07.2015 ...
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::Inventory;
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := LocationCode_P;
+      IF Location_LT.GET(LocationCode_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+
+      // set Company Filter by Location
+      CheckCompanyInLocationFilter_L := FALSE;
+      IF Company_P = '' THEN BEGIN
+        IF LocationCode_P = '' THEN BEGIN
+          IF InventoryMatrixFilter_PT.GETFILTER("Location Filter") <> '' THEN BEGIN
+            Location_LT.RESET;
+            Location_LT.SETCURRENTKEY("Attached to Company");
+            Location_LT.SETFILTER(Code,InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+            Location_LT.SETRANGE("Attached to Company",'');
+            // if one location is not attached - all companies must be checked
+            CheckCompanyInLocationFilter_L := Location_LT.ISEMPTY;
+          END;
+          // else all Companies
+        END ELSE BEGIN
+          IF Location_LT."Attached to Company" <> '' THEN
+            Company_LT.SETFILTER(Name,Location_LT."Attached to Company")
+          // else all Companies
+        END;
+      END ELSE
+        Company_LT.SETRANGE(Name,Company_P);
+
+      // calculate Values per Company
+      IF Company_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF CalculateThisCompany(Company_LT.Name,
+                                  InventoryMatrixFilter_PT,
+                                  CheckCompanyInLocationFilter_L) THEN BEGIN
+            ValueEntry_LT.RESET;
+            ValueEntry_LT.CHANGECOMPANY(Company_LT.Name);
+            ValueEntry_LT.SETCURRENTKEY("Item No.","Variant Code",Colour,"Size Run",Size,"Item Ledger Entry Type","Location Code");
+            ValueEntry_LT.SETRANGE("Item No.",ItemNo_P);
+
+            IF LocationCode_P = '' THEN BEGIN           // wg. Zahlen für Gesamtunternehmen
+              ValueEntry_LT.SETFILTER("Location Code",InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+            END ELSE
+              ValueEntry_LT.SETRANGE("Location Code",LocationCode_P);
+
+            ValueEntry_LT.SETFILTER(Colour,Colour_P);
+            ValueEntry_LT.SETFILTER("Size Run",SizeRun_P);
+
+            IF Datefilter_P <> 0D THEN
+              ValueEntry_LT.SETFILTER("Posting Date",'..%1',Datefilter_P);
+
+            FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+              IF Sizes_P[i_L] <> '' THEN BEGIN
+                IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+                  ValueEntry_LT.SETRANGE("Variant Code",Sizes_P[i_L])
+                ELSE
+                  ValueEntry_LT.SETRANGE(Size,Sizes_P[i_L]);
+                IF NOT ValueEntry_LT.ISEMPTY THEN BEGIN
+                  ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+
+                  FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+                  IF ValueEntry_LT."Item Ledger Entry Quantity" <> 0 THEN BEGIN
+                    IF FORMAT(FieldRef_L.VALUE) = '' THEN
+                      OldFieldValue_L := 0
+                    ELSE
+                      EVALUATE(OldFieldValue_L,FORMAT(FieldRef_L.VALUE));
+                    FieldRef_L.VALUE(FORMAT(OldFieldValue_L + ValueEntry_LT."Item Ledger Entry Quantity"));
+                    QtyBuffer_L := QtyBuffer_L + ValueEntry_LT."Item Ledger Entry Quantity";
+                  END;
+                END;
+              END;
+            END;
+
+            IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.");
+              ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+              IF ItemVariant_LT.ISEMPTY THEN BEGIN
+                ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+                FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+                IF ValueEntry_LT."Item Ledger Entry Quantity" <> 0 THEN BEGIN
+                  IF FORMAT(FieldRef_L.VALUE) = '' THEN
+                    OldFieldValue_L := 0
+                  ELSE
+                    EVALUATE(OldFieldValue_L,FORMAT(FieldRef_L.VALUE));
+                  FieldRef_L.VALUE(FORMAT(OldFieldValue_L + ValueEntry_LT."Item Ledger Entry Quantity"));
+                  QtyBuffer_L := QtyBuffer_L + ValueEntry_LT."Item Ledger Entry Quantity";
+                END;
+              END;
+            END;
+          END;
+        UNTIL Company_LT.NEXT=0;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+      // ... BEDAV FN BSF 09.07.2015
+    END;
+
+    PROCEDURE CreateSalesLine@5079217(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[35];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5079315;Datefilter_P@1140001 : Text[30];VAR NextLineNo_P@1140000 : Integer;Sizes_P@1140013 : ARRAY [40] OF Code[10]);
+    VAR
+      Location_LT@50000 : Record 14;
+      ValueEntry_LT@1140012 : Record 5802;
+      i_L@1140010 : Integer;
+      RecRef_L@1140009 : RecordRef;
+      FieldRef_L@1140008 : FieldRef;
+      QtyBuffer_L@1140007 : Decimal;
+      Item_LT@1140011 : Record 27;
+      ColoursAssigned_LT@1140014 : Record 5079216;
+      ItemVariant_LT@1119402000 : Record 5401;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+      // FN ROP 12.06.18...Sizes_P[20]--> Sizes_P[40]
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Item No.","Variant Code",Colour,"Size Run",Size,"Item Ledger Entry Type","Location Code");
+      ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Sale);
+      ValueEntry_LT.SETRANGE("Item No.",ItemNo_P);
+      IF Location_P <> '' THEN  // Zahlen für Gesamtunternehmen
+        ValueEntry_LT.SETRANGE("Location Code",Location_P);
+
+      ValueEntry_LT.SETFILTER(Colour,Colour_P);
+      ValueEntry_LT.SETFILTER("Size Run",SizeRun_P);
+
+      ValueEntry_LT.SETFILTER("Posting Date",Datefilter_P);
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::Sale;
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      // BEDAV USC 01.11.13 ...
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      // ..BEDAV USC 01.11.13
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;  // BEDAV USC USC 28.03.14
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+            ValueEntry_LT.SETRANGE("Variant Code",Sizes_P[i_L])
+          ELSE
+            ValueEntry_LT.SETRANGE(Size,Sizes_P[i_L]);
+
+          ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+          IF ValueEntry_LT."Item Ledger Entry Quantity" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(ValueEntry_LT."Item Ledger Entry Quantity" *-1));
+            QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity" *-1);
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.");
+        ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+          IF ValueEntry_LT."Item Ledger Entry Quantity" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(ValueEntry_LT."Item Ledger Entry Quantity" *-1));
+            QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity" *-1);
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+    END;
+
+    PROCEDURE CreatePurchaseLine@5079216(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[35];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5079315;Datefilter_P@1140001 : Text[30];VAR NextLineNo_P@1140000 : Integer;Sizes_P@1140013 : ARRAY [40] OF Code[10]);
+    VAR
+      Location_LT@50000 : Record 14;
+      ValueEntry_LT@1140012 : Record 5802;
+      i_L@1140010 : Integer;
+      RecRef_L@1140009 : RecordRef;
+      FieldRef_L@1140008 : FieldRef;
+      QtyBuffer_L@1140007 : Decimal;
+      Item_LT@1140011 : Record 27;
+      ColoursAssigned_LT@1140014 : Record 5079216;
+      ItemVariant_LT@1119402000 : Record 5401;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+      // FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Item No.","Variant Code",Colour,"Size Run",Size,"Item Ledger Entry Type","Location Code");
+      ValueEntry_LT.SETRANGE("Item Ledger Entry Type",ValueEntry_LT."Item Ledger Entry Type"::Purchase);
+      ValueEntry_LT.SETRANGE("Item No.",ItemNo_P);
+      IF Location_P <> '' THEN  // Zahlen für Gesamtunternehmen
+        ValueEntry_LT.SETRANGE("Location Code",Location_P);
+
+      ValueEntry_LT.SETFILTER(Colour,Colour_P);
+      ValueEntry_LT.SETFILTER("Size Run",SizeRun_P);
+
+      ValueEntry_LT.SETFILTER("Posting Date",Datefilter_P);
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::Purchase;
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      // BEDAV USC 01.11.13 ...
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      // ..BEDAV USC 01.11.13
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;  // BEDAV USC USC 28.03.14
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+            ValueEntry_LT.SETRANGE("Variant Code",Sizes_P[i_L])
+          ELSE
+            ValueEntry_LT.SETRANGE(Size,Sizes_P[i_L]);
+
+          ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+          IF ValueEntry_LT."Item Ledger Entry Quantity" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(ValueEntry_LT."Item Ledger Entry Quantity"));
+            QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity");
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.");
+        ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          ValueEntry_LT.CALCSUMS("Item Ledger Entry Quantity");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+          IF ValueEntry_LT."Item Ledger Entry Quantity" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(ValueEntry_LT."Item Ledger Entry Quantity"));
+            QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity");
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+    END;
+
+    PROCEDURE CreateSalesOrderLine@5079215(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[35];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5079315;Datefilter_P@1140001 : Text[30];VAR NextLineNo_P@1140000 : Integer;Sizes_P@1140013 : ARRAY [40] OF Code[10]);
+    VAR
+      Location_LT@50000 : Record 14;
+      SalesLine_LT@1140012 : Record 37;
+      ItemVariant_LT@1140011 : Record 5401;
+      i_L@1140010 : Integer;
+      RecRef_L@1140009 : RecordRef;
+      FieldRef_L@1140008 : FieldRef;
+      QtyBuffer_L@1140007 : Decimal;
+      Item_LT@1140014 : Record 27;
+      ColoursAssigned_LT@1140015 : Record 5079216;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+      // FN ROP 12.06.18 ... Sizes_P[20]--> Sizes_P[40]
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("No.","Variant Code","Location Code","Shipment Date",Type);
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETRANGE("No.",ItemNo_P);
+      IF Location_P <> '' THEN  // wg. Zahlen für Gesamtunternehmen
+        SalesLine_LT.SETRANGE("Location Code",Location_P);
+      SalesLine_LT.SETFILTER("Shipment Date",Datefilter_P);
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::"Sales Order";
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      // BEDAV USC 01.11.13 ...
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      // ..BEDAV USC 01.11.13
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;  // BEDAV USC USC 28.03.14
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+          ItemVariant_LT.RESET;
+
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+            ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+            ItemVariant_LT.SETRANGE(Code,Sizes_P[i_L]);
+          END ELSE BEGIN
+            ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+            ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+            ItemVariant_LT.SETRANGE("Size Run",SizeRun_P);
+            ItemVariant_LT.SETRANGE(Size,Sizes_P[i_L]);
+            ItemVariant_LT.SETRANGE(Colour,Colour_P);
+          END;
+          IF ItemVariant_LT.FINDFIRST THEN BEGIN
+            SalesLine_LT.SETRANGE("Variant Code",ItemVariant_LT.Code);
+
+            SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+            FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+            IF SalesLine_LT."Outstanding Qty. (Base)" <> 0 THEN BEGIN
+              FieldRef_L.VALUE(FORMAT(SalesLine_LT."Outstanding Qty. (Base)"));
+              QtyBuffer_L := QtyBuffer_L + (SalesLine_LT."Outstanding Qty. (Base)");
+            END;
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          SalesLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+          IF SalesLine_LT."Outstanding Qty. (Base)" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(SalesLine_LT."Outstanding Qty. (Base)"));
+            QtyBuffer_L := QtyBuffer_L + (SalesLine_LT."Outstanding Qty. (Base)");
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+    END;
+
+    PROCEDURE CreatePurchaseOrderLine@5079214(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[35];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5079315;Datefilter_P@1140001 : Text[30];VAR NextLineNo_P@1140000 : Integer;Sizes_P@1140013 : ARRAY [40] OF Code[10]);
+    VAR
+      Location_LT@50000 : Record 14;
+      PurchaseLine_LT@1140012 : Record 39;
+      i_L@1140010 : Integer;
+      RecRef_L@1140009 : RecordRef;
+      FieldRef_L@1140008 : FieldRef;
+      QtyBuffer_L@1140007 : Decimal;
+      Item_LT@1140011 : Record 27;
+      ColoursAssigned_LT@1140014 : Record 5079216;
+      ItemVariant_LT@1119402000 : Record 5401;
+    BEGIN
+      // BEDAV USC 03.11.15 ColourCode_P Code 10=>Code35
+      // FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.","Size Run",Size,
+                                    Colour,"Lot Code","Location Code","Expected Receipt Date");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type"::Order);
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETRANGE("No.",ItemNo_P);
+      IF Location_P <> '' THEN  // wg. Zahlen für Gesamtunternehmen
+        PurchaseLine_LT.SETRANGE("Location Code",Location_P);
+
+      PurchaseLine_LT.SETFILTER(Colour,Colour_P);
+      PurchaseLine_LT.SETFILTER("Size Run",SizeRun_P);
+
+      PurchaseLine_LT.SETFILTER("Expected Receipt Date",Datefilter_P);
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::"Purch. Order";
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      // BEDAV USC 01.11.13 ...
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      // ..BEDAV USC 01.11.13
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;  // BEDAV USC USC 28.03.14
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            PurchaseLine_LT.SETCURRENTKEY("No.","Variant Code","Document Type",Type,"Location Code","Expected Receipt Date");
+            PurchaseLine_LT.SETRANGE("Variant Code",Sizes_P[i_L]);
+          END ELSE
+            PurchaseLine_LT.SETRANGE(Size,Sizes_P[i_L]);
+
+          PurchaseLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+          IF PurchaseLine_LT."Outstanding Qty. (Base)" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(PurchaseLine_LT."Outstanding Qty. (Base)"));
+            QtyBuffer_L := QtyBuffer_L + (PurchaseLine_LT."Outstanding Qty. (Base)");
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          PurchaseLine_LT.CALCSUMS("Outstanding Qty. (Base)");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+          IF PurchaseLine_LT."Outstanding Qty. (Base)" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(PurchaseLine_LT."Outstanding Qty. (Base)"));
+            QtyBuffer_L := QtyBuffer_L + (PurchaseLine_LT."Outstanding Qty. (Base)");
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+    END;
+
+    PROCEDURE CreateWhsShipLine@63002(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[10];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5079315;Datefilter_P@1140001 : Text[30];VAR NextLineNo_P@1140000 : Integer;Sizes_P@1140013 : ARRAY [40] OF Code[10]);
+    VAR
+      Location_LT@50000 : Record 14;
+      WarehouseShipmentLine_LT@63000 : Record 7321;
+      i_L@1140010 : Integer;
+      RecRef_L@1140009 : RecordRef;
+      FieldRef_L@1140008 : FieldRef;
+      QtyBuffer_L@1140007 : Decimal;
+      Item_LT@1140011 : Record 27;
+      ColoursAssigned_LT@1140014 : Record 5079216;
+      ItemVariant_LT@1119402000 : Record 5401;
+    BEGIN
+      //BEDAV SF 22.02.16
+      //FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
+
+      WarehouseShipmentLine_LT.RESET;
+      WarehouseShipmentLine_LT.SETCURRENTKEY("Item No.","Location Code","Size Run",Size,Colour,"Header Status","Shipment Date");
+      WarehouseShipmentLine_LT.SETRANGE("Item No.",ItemNo_P);
+
+      IF Location_P <> '' THEN  // Zahlen für Gesamtunternehmen
+        WarehouseShipmentLine_LT.SETRANGE("Location Code",Location_P);
+
+      WarehouseShipmentLine_LT.SETFILTER(Colour,Colour_P);
+      WarehouseShipmentLine_LT.SETFILTER("Size Run",SizeRun_P);
+
+      WarehouseShipmentLine_LT.SETFILTER("Shipment Date",Datefilter_P);
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::"Whs.Shipment";
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+            WarehouseShipmentLine_LT.SETRANGE("Variant Code",Sizes_P[i_L])
+          ELSE
+            WarehouseShipmentLine_LT.SETRANGE(Size,Sizes_P[i_L]);
+
+          WarehouseShipmentLine_LT.CALCSUMS("Qty. Outstanding (Base)");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+          IF WarehouseShipmentLine_LT."Qty. Outstanding (Base)" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(WarehouseShipmentLine_LT."Qty. Outstanding (Base)"));
+            QtyBuffer_L := QtyBuffer_L + (WarehouseShipmentLine_LT."Qty. Outstanding (Base)");
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.");
+        ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          WarehouseShipmentLine_LT.CALCSUMS("Qty. Outstanding (Base)");
+          FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+          IF WarehouseShipmentLine_LT."Qty. Outstanding (Base)" <> 0 THEN BEGIN
+            FieldRef_L.VALUE(FORMAT(WarehouseShipmentLine_LT."Qty. Outstanding (Base)"));
+            QtyBuffer_L := QtyBuffer_L + (WarehouseShipmentLine_LT."Qty. Outstanding (Base)");
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+    END;
+
+    PROCEDURE CreateEmptyLine@5079213(ItemNo_P@1140002 : Code[20];SizeRun_P@1140004 : Code[10];VAR InventoryMatrix_PT@1140000 : Record 5079315;VAR NextLineNo_P@1140001 : Integer);
+    VAR
+      Text001_L@1140003 : TextConst 'DEU=------------------------;ENU=------------------------';
+    BEGIN
+      NextLineNo_P := NextLineNo_P + 10000;
+
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::" ";
+      InventoryMatrix_PT.Text := Text001_L;
+      // BEDAV USC USC 28.03.14...
+      IF SizeRun_P <> '' THEN
+        InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;
+      // ..BEDAV USC USC 28.03.14
+      InventoryMatrix_PT.INSERT;
+    END;
+
+    PROCEDURE CreateKeepInStockQtyLine@5079212(ItemNo_P@1140006 : Code[20];Colour_P@1140005 : Code[35];SizeRun_P@1140004 : Code[10];Location_P@1140003 : Code[10];VAR InventoryMatrix_PT@1140002 : Record 5079315;VAR NextLineNo_P@1140001 : Integer;Sizes_P@1140000 : ARRAY [40] OF Code[10]);
+    VAR
+      Location_LT@50000 : Record 14;
+      KeepInStockQty_LT@1140007 : Record 5079395;
+      ItemVariant_LT@1140009 : Record 5401;
+      i_L@1140008 : Integer;
+      RecRef_L@1140010 : RecordRef;
+      FieldRef_L@1140011 : FieldRef;
+      QtyBuffer_L@1140012 : Decimal;
+      Item_LT@1140013 : Record 27;
+      ColoursAssigned_LT@1140014 : Record 5079216;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+      // FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
+
+      NextLineNo_P := NextLineNo_P + 10000;
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.INIT;
+      InventoryMatrix_PT."Line No." := NextLineNo_P;
+      InventoryMatrix_PT.INSERT;
+
+      InventoryMatrix_PT."Item No." := ItemNo_P;
+      InventoryMatrix_PT.Colour := Colour_P;
+
+      Item_LT.GET(InventoryMatrix_PT."Item No.");
+      InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+      IF ColoursAssigned_LT.GET(InventoryMatrix_PT."Item No.",InventoryMatrix_PT.Colour) THEN
+        InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+      InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities";
+      InventoryMatrix_PT."Size Run" := SizeRun_P;
+      InventoryMatrix_PT."Location Code" := Location_P;
+      // BEDAV USC 01.11.13 ...
+      IF Location_LT.GET(Location_P) THEN
+        InventoryMatrix_PT."Location Name" := Location_LT.Name;
+      // ..BEDAV USC 01.11.13
+      InventoryMatrix_PT."Item Description" := Item_LT.Description;
+      InventoryMatrix_PT.Text := COPYSTR(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description",1,50);  // beterna USC 14.02.18 COPYSTR eingefügt
+      InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;  // BEDAV USC USC 28.03.14
+      InventoryMatrix_PT.MODIFY;
+
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+
+      FOR i_L := 1 TO ARRAYLEN(Sizes_P) DO BEGIN
+        IF Sizes_P[i_L] <> '' THEN BEGIN
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            ItemVariant_LT.RESET;
+            ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+            ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+            ItemVariant_LT.SETRANGE(Code,Sizes_P[i_L]);
+          END ELSE BEGIN
+            ItemVariant_LT.RESET;
+            ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+            ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+            ItemVariant_LT.SETRANGE("Size Run",SizeRun_P);
+            ItemVariant_LT.SETRANGE(Size,Sizes_P[i_L]);
+            ItemVariant_LT.SETRANGE(Colour,Colour_P);
+          END;
+          IF ItemVariant_LT.FINDFIRST THEN BEGIN
+            IF KeepInStockQty_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,Location_P,0D) AND
+              (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
+            THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + i_L - 1);
+              FieldRef_L.VALUE(FORMAT(KeepInStockQty_LT."Keep in Stock Quantity"));
+              QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
+            END;
+          END;
+        END;
+      END;
+
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+        IF ItemVariant_LT.ISEMPTY THEN BEGIN
+          IF KeepInStockQty_LT.GET(ItemVariant_LT."Item No.",'',Location_P,0D) AND
+            (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
+          THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+            FieldRef_L.VALUE(FORMAT(KeepInStockQty_LT."Keep in Stock Quantity"));
+            QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
+          END;
+        END;
+      END;
+
+      FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Total Quantity"));
+      FieldRef_L.VALUE(QtyBuffer_L);
+      RecRef_L.MODIFY;
+
+      InventoryMatrix_PT.GET(InventoryMatrix_PT."Line No.");
+      InventoryMatrix_PT."Start Date Keep in Stock Qty." := KeepInStockQty_LT."Starting Date";
+      InventoryMatrix_PT.MODIFY;
+    END;
+
+    PROCEDURE WriteKeepInStockQty@5079211(VAR InventoryMatrix_PT@1140000 : Record 5079315;SetConfirm_P@1140014 : Boolean);
+    VAR
+      RecRef_L@1140001 : RecordRef;
+      FieldRef_L@1140002 : FieldRef;
+      Sizes_L@1140003 : ARRAY [20] OF Code[10];
+      Text001_L@1140004 : TextConst 'DEU=Sollen die Sollmengen gespeichert werden?;ENU=Would you like to save the keep in stock quantities?';
+      KeepinStockQuantities_LT@1140005 : Record 5079395;
+      i_L@1140007 : Integer;
+      Count_L@1140006 : Integer;
+      DecimalBuffer_L@1140008 : Decimal;
+      ItemVariant_LT@1140009 : Record 5401;
+      Window_L@1140010 : Dialog;
+      Index_L@1140011 : Integer;
+      CountDialog_L@1140012 : Integer;
+      Text002_L@1140013 : TextConst 'DEU=Speichere Sollmengen @1@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Save keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
+      Item_LT@1119402001 : Record 27;
+      InventoryMatrix_LTT@50000 : TEMPORARY Record 5079315;
+    BEGIN
+      IF SetConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L) THEN
+          EXIT;
+      END;
+      // BEDAV TK 06.05.13..
+      InventoryMatrix_LTT.RESET;
+      InventoryMatrix_LTT.DELETEALL;
+      InventoryMatrix_PT.RESET;
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        REPEAT
+          InventoryMatrix_LTT.INIT;
+          InventoryMatrix_LTT := InventoryMatrix_PT;
+          InventoryMatrix_LTT.INSERT;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+      END;
+      // ..BEDAV TK 06.05.13
+
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.SETRANGE("Line Type",InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities");
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        Window_L.OPEN(Text002_L);
+        CountDialog_L := InventoryMatrix_PT.COUNT;
+        REPEAT
+          Index_L := Index_L + 1;
+          Count_L := 0;
+          Window_L.UPDATE(1,ROUND(Index_L / CountDialog_L * 10000,1));
+
+          // BEDAV TK 06.05.13..
+          //GetSizes(InventoryMatrix_PT,InventoryMatrix_PT."Item No.",InventoryMatrix_PT."Size Run",Sizes_L); statt dessen
+          InventoryMatrix_LTT.GET(InventoryMatrix_PT."Line No.");
+          GetSizes(InventoryMatrix_LTT,InventoryMatrix_LTT."Item No.",InventoryMatrix_LTT."Size Run",Sizes_L);
+          // ..BEDAV TK 06.05.13
+          RecRef_L.GETTABLE(InventoryMatrix_PT);
+
+          FOR i_L :=  InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 1") TO
+                      //FN ROP 12.06.18...
+                      InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 40") DO
+                      //statt:InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 20") DO
+                      // ...FN ROP 12.06.18
+          BEGIN
+            Count_L := Count_L + 1;
+            Item_LT.GET(InventoryMatrix_PT."Item No.");
+            IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+              ItemVariant_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+              ItemVariant_LT.SETRANGE(Code,Sizes_L[Count_L]);
+            END ELSE BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+              ItemVariant_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+              ItemVariant_LT.SETRANGE("Size Run",InventoryMatrix_PT."Size Run");
+              ItemVariant_LT.SETRANGE(Size,Sizes_L[Count_L]);
+              ItemVariant_LT.SETRANGE(Colour,InventoryMatrix_PT.Colour);
+            END;
+            IF ItemVariant_LT.FINDFIRST THEN BEGIN
+              DecimalBuffer_L := 0;
+              FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + Count_L - 1);
+
+              IF (EVALUATE(DecimalBuffer_L,FORMAT(FieldRef_L.VALUE)) AND (DecimalBuffer_L <> 0))
+                 // OR (InventoryMatrix_PT."Start Date Keep in Stock Qty." <> 0D)  BEDAV USC 04.02.13
+              THEN BEGIN
+                IF NOT KeepinStockQuantities_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,InventoryMatrix_PT."Location Code",0D)
+                THEN BEGIN
+                  KeepinStockQuantities_LT.INIT;
+                  KeepinStockQuantities_LT."Item No." := ItemVariant_LT."Item No.";
+                  KeepinStockQuantities_LT."Variant Code" := ItemVariant_LT.Code;
+                  KeepinStockQuantities_LT."Location Code" := InventoryMatrix_PT."Location Code";
+                  KeepinStockQuantities_LT.INSERT(TRUE);
+                END;
+
+                // KeepinStockQuantities_LT."Start Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";  BEDAV USC 04.02.13
+                KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+                KeepinStockQuantities_LT.MODIFY;
+              END ELSE BEGIN
+                IF KeepinStockQuantities_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code,InventoryMatrix_PT."Location Code",0D) THEN
+                  KeepinStockQuantities_LT.DELETE(TRUE);
+              END;
+            END;
+          END;
+
+          IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+            CLEAR(ItemVariant_LT);
+            ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+            ItemVariant_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+            IF ItemVariant_LT.ISEMPTY THEN BEGIN
+              DecimalBuffer_L := 0;
+              FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1"));
+
+              IF EVALUATE(DecimalBuffer_L,FORMAT(FieldRef_L.VALUE)) AND (DecimalBuffer_L <> 0) OR
+                 (InventoryMatrix_PT."Start Date Keep in Stock Qty." <> 0D)
+              THEN BEGIN
+                IF NOT KeepinStockQuantities_LT.GET('',InventoryMatrix_PT."Item No.",InventoryMatrix_PT."Location Code")
+                THEN BEGIN
+                  KeepinStockQuantities_LT.INIT;
+                  KeepinStockQuantities_LT."Item No." := InventoryMatrix_PT."Item No.";
+                  KeepinStockQuantities_LT."Variant Code" := '';
+                  KeepinStockQuantities_LT."Location Code" := InventoryMatrix_PT."Location Code";
+                  KeepinStockQuantities_LT.INSERT(TRUE);
+                END;
+
+                KeepinStockQuantities_LT."Starting Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";
+                KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+                KeepinStockQuantities_LT.MODIFY;
+              END ELSE BEGIN
+                IF KeepinStockQuantities_LT.GET(InventoryMatrix_PT."Item No.",'',InventoryMatrix_PT."Location Code",0D) THEN
+                  KeepinStockQuantities_LT.DELETE(TRUE);
+              END;
+            END;
+          END;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE GetSizes@5079210(VAR InventoryMatrix_PT@1140000 : Record 5079315;ItemNo_P@1140003 : Code[20];SizeRun_P@1140002 : Code[10];VAR Sizes_P@1140001 : ARRAY [40] OF Code[10]);
+    VAR
+      RecRef_L@1140005 : RecordRef;
+      FieldRef_L@1140004 : FieldRef;
+      i_L@1140006 : Integer;
+      Count_L@1140007 : Integer;
+      LineNoBuffer_L@1140008 : Integer;
+    BEGIN
+      //FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
+
+      LineNoBuffer_L := InventoryMatrix_PT."Line No.";
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.SETRANGE("Line Type",InventoryMatrix_PT."Line Type"::Size);
+      InventoryMatrix_PT.SETRANGE("Item No.",ItemNo_P);
+      InventoryMatrix_PT.SETRANGE("Size Run",SizeRun_P);
+      InventoryMatrix_PT.FINDFIRST;
+      RecRef_L.GETTABLE(InventoryMatrix_PT);
+      FOR i_L :=  InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 1") TO
+                  //FN ROP 12.06.18...
+                  InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 40") DO
+                  //statt:InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 20") DO
+                  // ...FN ROP 12.06.18
+      BEGIN
+        Count_L := Count_L + 1;
+        FieldRef_L := RecRef_L.FIELD(InventoryMatrix_PT.FIELDNO("Field 1") + Count_L - 1);
+        Sizes_P[Count_L] := FORMAT(FieldRef_L.VALUE);
+      END;
+
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.GET(LineNoBuffer_L);
+    END;
+
+    PROCEDURE FieldKeepInStockQtyIsEditable@5079209(VAR InventoryMatrixRec_PT@1140000 : Record 5079315;VAR InventoryMatrix_PT@1140004 : Record 5079315;FieldNo_P@1140001 : Integer) : Boolean;
+    VAR
+      Sizes_L@1140002 : ARRAY [40] OF Code[10];
+      ItemVariant_LT@1140003 : Record 5401;
+      Item_LT@1119402001 : Record 27;
+    BEGIN
+      GetSizes(InventoryMatrix_PT,InventoryMatrixRec_PT."Item No.",InventoryMatrixRec_PT."Size Run",Sizes_L);
+      Item_LT.GET(InventoryMatrixRec_PT."Item No.");
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.",Code);
+        ItemVariant_LT.SETRANGE("Item No.",InventoryMatrixRec_PT."Item No.");
+        IF ItemVariant_LT.ISEMPTY THEN
+          EXIT(TRUE);
+
+        //FN ROP 12.06.18...
+        ItemVariant_LT.SETRANGE(Code,Sizes_L[FieldNo_P - (InventoryMatrix_PT.FIELDNO("Field 1") - 1)]);
+        //statt:ItemVariant_LT.SETRANGE(Code,Sizes_L[FieldNo_P - 29]);
+        // ...FN ROP 12.06.18
+
+      END ELSE BEGIN
+        ItemVariant_LT.RESET;
+        ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+        ItemVariant_LT.SETRANGE("Item No.",InventoryMatrixRec_PT."Item No.");
+        ItemVariant_LT.SETRANGE("Size Run",InventoryMatrixRec_PT."Size Run");
+
+        //FN ROP 12.06.18...
+        ItemVariant_LT.SETRANGE(Size,Sizes_L[FieldNo_P - (InventoryMatrix_PT.FIELDNO("Field 1") - 1)]);
+        //statt:ItemVariant_LT.SETRANGE(Size,Sizes_L[FieldNo_P - 29]);
+        // ...FN ROP 12.06.18
+
+        ItemVariant_LT.SETRANGE(Colour,InventoryMatrixRec_PT.Colour);
+      END;
+
+      IF ItemVariant_LT.FINDFIRST THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE CopyKeepInStockQty@5079208(VAR InventoryMatrixRec_PT@1140003 : Record 5079315;VAR InventoryMatrix_PT@1140002 : Record 5079315;VAR Item_PT@1140001 : Record 27;IgnoreColours_P@1140000 : Boolean;DeleteExistingQuantities_P@1140022 : Boolean;LocationFilter_P@1140032 : Code[50]);
+    VAR
+      KeepInStockQty_LT@1140004 : Record 5079395;
+      InventoryMatrix_LTT@1140009 : TEMPORARY Record 5079315;
+      Item_LT@1140010 : Record 27;
+      ItemVariant_LT@1140011 : Record 5401;
+      UseLine_L@1140012 : Boolean;
+      Text001_L@1140013 : TextConst 'DEU=Artikel filtern auf Nr. oder Warengruppe.;ENU=Filter item of no. or item category is necessary.';
+      CountItemVariants_L@1140014 : Integer;
+      Text002_L@1140015 : TextConst 'DEU=Sollmengen wurden auf %1 Artikelvarianten kopiert.;ENU=Keep in Stock Quantities copied to %1 item variants.';
+      Dialog_L@1140016 : Dialog;
+      CountTotal_L@1140017 : Integer;
+      IndexTotal_L@1140019 : Integer;
+      CountItem_L@1140018 : Integer;
+      IndexItem_L@1140020 : Integer;
+      Text003_L@1140021 : TextConst 'DEU=Wollen Sie die Sollmengen von Artikel %1 auf die Artikelauswahl %2 kopieren?;ENU=Would you like to copy the keep in stock quantities from item %1 to itemselection %2?';
+      Text004_L@1119402000 : TextConst 'DEU=Kopiere von Artikel #1######## Farbe #2###### Größe #3###### Lagerort #4######\;ENU=Copy from item #1######## Colour #2###### Size #3###### Location #4######\';
+      Text005_L@1119402001 : TextConst 'DEU=Auf Artikel kopieren @5@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\;ENU=Copy to Item @5@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\';
+      Text006_L@1119402002 : TextConst 'DEU=Gesamt               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Total               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Item2_LT@1119402004 : Record 27;
+      Text100_L@1119402005 : TextConst 'DEU=Nicht möglich für Standard Artikel!;ENU=Not allowed for Default Items!';
+    BEGIN
+      IF NOT CONFIRM(STRSUBSTNO(Text003_L,InventoryMatrixRec_PT."Item No.",Item_PT.GETFILTERS)) THEN
+        EXIT;
+
+      Item2_LT.GET(InventoryMatrixRec_PT."Item No.");
+      IF Item2_LT."Ident Numbers Type" <> Item2_LT."Ident Numbers Type"::Default THEN
+        ERROR(Text100_L);
+
+      IF (Item_PT.GETFILTER("No.") = '') AND (Item_PT.GETFILTER("Item Category Code") = '') THEN
+        ERROR(Text001_L);
+
+      IF DeleteExistingQuantities_P THEN
+        DeleteKeepInStockQtyFromCopy(Item_PT,InventoryMatrixRec_PT."Item No.");
+
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.SETRANGE("Item No.",InventoryMatrixRec_PT."Item No.");
+      InventoryMatrix_PT.SETRANGE("Line Type",InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities");
+
+      IF LocationFilter_P <> '' THEN
+        InventoryMatrix_PT.SETFILTER("Location Code",'%1',LocationFilter_P);
+
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        Dialog_L.OPEN(Text004_L+
+                      Text005_L+
+                      Text006_L);
+        CountTotal_L := InventoryMatrix_PT.COUNT;
+        REPEAT
+          // bei "Farbfilter ignorieren" prüfen ob, Artikel Länge Lagerort schon verarbeitet
+          IF IgnoreColours_P THEN BEGIN
+            InventoryMatrix_LTT.RESET;
+            InventoryMatrix_LTT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+            InventoryMatrix_LTT.SETRANGE("Size Run",InventoryMatrix_PT."Size Run");
+            InventoryMatrix_LTT.SETRANGE("Location Code",InventoryMatrix_PT."Location Code");
+            IF NOT InventoryMatrix_LTT.FINDFIRST THEN BEGIN
+              InventoryMatrix_LTT.INIT;
+              InventoryMatrix_LTT.TRANSFERFIELDS(InventoryMatrix_PT);
+              InventoryMatrix_LTT.INSERT;
+              UseLine_L := TRUE;
+            END ELSE BEGIN
+              UseLine_L := FALSE;
+            END;
+          END ELSE BEGIN
+            UseLine_L := TRUE;
+          END;
+
+          Dialog_L.UPDATE(1,InventoryMatrix_PT."Item No.");
+          Dialog_L.UPDATE(2,InventoryMatrix_PT.Colour);
+          Dialog_L.UPDATE(3,InventoryMatrix_PT."Size Run");
+          Dialog_L.UPDATE(4,InventoryMatrix_PT."Location Code");
+          IndexTotal_L := IndexTotal_L + 1;
+          Dialog_L.UPDATE(6,ROUND(IndexTotal_L / CountTotal_L * 10000,1));
+
+          IF UseLine_L THEN BEGIN
+
+            KeepInStockQty_LT.RESET;
+            KeepInStockQty_LT.SETCURRENTKEY("Item No.",Colour,"Location Code");
+            KeepInStockQty_LT.SETRANGE("Location Code",InventoryMatrix_PT."Location Code");
+            KeepInStockQty_LT.SETRANGE("Item No.",InventoryMatrix_PT."Item No.");
+            KeepInStockQty_LT.SETRANGE("Size Run",InventoryMatrix_PT."Size Run");
+            KeepInStockQty_LT.SETRANGE(Colour,InventoryMatrix_PT.Colour);
+            IF KeepInStockQty_LT.FIND('-') THEN BEGIN
+              REPEAT
+                Item_LT.RESET;
+                Item_LT.COPYFILTERS(Item_PT);
+                CountItem_L := Item_LT.COUNT;
+                IndexItem_L := 0;
+                IF Item_LT.FIND('-') THEN BEGIN
+                  REPEAT
+                    IF Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::Default THEN
+                      ERROR(Text100_L);
+
+                    IndexItem_L := IndexItem_L + 1;
+                    Dialog_L.UPDATE(5,ROUND(IndexItem_L / CountItem_L * 10000,1));
+                    IF Item_LT."No." <> InventoryMatrix_PT."Item No." THEN BEGIN
+
+                      ItemVariant_LT.RESET;
+                      ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+                      ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
+                      ItemVariant_LT.SETRANGE("Size Run",KeepInStockQty_LT."Size Run");
+                      ItemVariant_LT.SETRANGE(Size,KeepInStockQty_LT.Size);
+
+                      IF NOT IgnoreColours_P THEN
+                        ItemVariant_LT.SETRANGE(Colour,KeepInStockQty_LT.Colour);
+
+                      IF ItemVariant_LT.FIND('-') THEN BEGIN
+                        REPEAT
+                          CreateKeepInStockQtyFromCopy(KeepInStockQty_LT,ItemVariant_LT);
+                          CountItemVariants_L := CountItemVariants_L + 1;
+                        UNTIL ItemVariant_LT.NEXT = 0;
+                      END;
+                    END;
+                  UNTIL Item_LT.NEXT = 0;
+                END;
+              UNTIL KeepInStockQty_LT.NEXT = 0;
+            END;
+          END;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+        Dialog_L.CLOSE;
+      END;
+      MESSAGE(Text002_L,CountItemVariants_L);
+    END;
+
+    PROCEDURE CreateKeepInStockQtyFromCopy@5079207(SourceKeepInStockQty_PT@1140000 : Record 5079395;NewItemVariant_PT@1140001 : Record 5401);
+    VAR
+      KeepInStockQty_LT@1140002 : Record 5079395;
+    BEGIN
+      IF NOT KeepInStockQty_LT.GET(NewItemVariant_PT."Item No.",NewItemVariant_PT.Code,SourceKeepInStockQty_PT."Location Code",0D) THEN
+      BEGIN
+        KeepInStockQty_LT.INIT;
+        KeepInStockQty_LT."Variant Code" := NewItemVariant_PT.Code;
+        KeepInStockQty_LT."Item No." := NewItemVariant_PT."Item No.";
+        KeepInStockQty_LT."Location Code" := SourceKeepInStockQty_PT."Location Code";
+        KeepInStockQty_LT.INSERT(TRUE);
+      END;
+
+      KeepInStockQty_LT."Keep in Stock Quantity" := SourceKeepInStockQty_PT."Keep in Stock Quantity";
+      KeepInStockQty_LT.MODIFY;
+    END;
+
+    PROCEDURE DeleteKeepInStockQtyFromCopy@5079206(VAR Item_PT@1140000 : Record 27;SourceItemNo_P@1140002 : Code[20]);
+    VAR
+      KeepInStockQuantities_LT@1140001 : Record 5079395;
+      Dialog_L@1140003 : Dialog;
+      Index_L@1140004 : Integer;
+      Count_L@1140005 : Integer;
+      Text001_L@1140006 : TextConst 'DEU=Lösche Sollmengen für Artikel @1@@@@@@@@@@@@@@@@;ENU=Delete keep in stock quantities for items @1@@@@@@@@@@@';
+    BEGIN
+      IF Item_PT.FIND('-') THEN BEGIN
+        Dialog_L.OPEN(Text001_L);
+        Count_L := Item_PT.COUNT;
+        REPEAT
+          IF Item_PT."No." <> SourceItemNo_P THEN BEGIN
+            Index_L := Index_L + 1;
+            Dialog_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            KeepInStockQuantities_LT.RESET;
+            KeepInStockQuantities_LT.SETRANGE("Item No.",Item_PT."No.");
+            KeepInStockQuantities_LT.DELETEALL(TRUE);
+          END;
+        UNTIL Item_PT.NEXT = 0;
+        Dialog_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE SetItemsWithInventoryOnly@5079205(ItemsWithInventoryOnly_P@1140000 : Boolean);
+    BEGIN
+      ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
+    END;
+
+    PROCEDURE CheckIfItemHasInventory@5079204(VAR InventoryMatrixFilter_PT@1140000 : Record 5079315;ItemNo_P@1140001 : Code[20];Colour_P@1140003 : Code[35];SizeRun_P@1140004 : Code[10];LocationCode_P@1140005 : Code[10]) : Boolean;
+    VAR
+      ItemLedgerEntry_LT@1140002 : Record 32;
+      CheckCompanyInLocationFilter_L@5079201 : Boolean;
+      Location_LT@5079202 : Record 14;
+      Company_LT@5079203 : Record 2000000006;
+    BEGIN
+      // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+      IF NOT ItemsWithInventoryOnly_G THEN
+        EXIT(TRUE);
+
+      // BEDAV FN BSF 09.07.2015 ...
+      CheckCompanyInLocationFilter_L := FALSE;
+      IF LocationCode_P = '' THEN BEGIN
+        IF InventoryMatrixFilter_PT.GETFILTER("Location Filter") <> '' THEN BEGIN
+          Location_LT.RESET;
+          Location_LT.SETCURRENTKEY("Attached to Company");
+          Location_LT.SETFILTER(Code,InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+          Location_LT.SETRANGE("Attached to Company",'');
+          CheckCompanyInLocationFilter_L := Location_LT.ISEMPTY;
+        END;
+        // else all Companies
+      END ELSE BEGIN
+        IF Location_LT."Attached to Company" <> '' THEN
+          Company_LT.SETFILTER(Name,Location_LT."Attached to Company")
+      END;
+
+      IF Company_LT.FINDSET THEN REPEAT
+
+        IF CalculateThisCompany(Company_LT.Name,
+                                InventoryMatrixFilter_PT,
+                                CheckCompanyInLocationFilter_L) THEN BEGIN
+          IF CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT,ItemNo_P,Colour_P,SizeRun_P,LocationCode_P,Company_LT.Name) THEN
+            EXIT(TRUE);
+        END;
+
+      UNTIL Company_LT.NEXT=0;
+      EXIT(FALSE);
+
+
+      {
+      ItemLedgerEntry_LT.RESET;
+      ItemLedgerEntry_LT.SETCURRENTKEY("Item No.",Open);
+      ItemLedgerEntry_LT.SETRANGE("Item No.",ItemNo_P);
+      ItemLedgerEntry_LT.SETRANGE(Open,TRUE);
+      ItemLedgerEntry_LT.SETFILTER("Location Code",InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+
+      IF Colour_P <> '' THEN
+        ItemLedgerEntry_LT.SETRANGE(Colour,Colour_P);
+      IF SizeRun_P <> '' THEN
+        ItemLedgerEntry_LT.SETRANGE("Size Run",SizeRun_P);
+      IF LocationCode_P <> '' THEN
+        ItemLedgerEntry_LT.SETRANGE("Location Code",LocationCode_P);
+
+      EXIT(NOT ItemLedgerEntry_LT.ISEMPTY);
+      }
+      // ... BEDAV FN BSF 09.07.2015
+    END;
+
+    PROCEDURE CheckLocation@5079203(Loc_PT@1119402000 : Record 14) LocaActiv_R : Boolean;
+    VAR
+      TransferRoute_LT@1119402001 : Record 5742;
+    BEGIN
+      LocaActiv_R := FALSE;
+      // Prüfung aktive Transitlager:
+      IF Loc_PT."Use As In-Transit" THEN BEGIN
+        TransferRoute_LT.RESET;
+        TransferRoute_LT.SETFILTER(TransferRoute_LT."Transfer-from Code",'<>%1','');
+        TransferRoute_LT.SETFILTER(TransferRoute_LT."Transfer-to Code",'<>%1','');
+        TransferRoute_LT.SETRANGE(TransferRoute_LT."In-Transit Code",Loc_PT.Code);
+        IF NOT TransferRoute_LT.ISEMPTY THEN
+          LocaActiv_R := TRUE;
+      END ELSE BEGIN
+        // Zentrallager und aktive Läden anzeigen
+        LocaActiv_R := Loc_PT."Main Warehouse" OR Loc_PT.Active;
+      END;
+    END;
+
+    PROCEDURE "----Standard----"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE CreateMatrixForStandardItem@5079201(VAR Item_PT@1119402001 : Record 27;VAR NextLineNo_P@1119402015 : Integer;VAR InventoryMatrixFilter_PT@1119402009 : Record 5079315;VAR InventoryMatrix_PT@1119402008 : Record 5079315;ShowInventory_P@1119402007 : Boolean;ShowSale_P@1119402006 : Boolean;ShowPurchase_P@1119402005 : Boolean;ShowSalesOrder_P@1119402004 : Boolean;ShowPurchaseOrder_P@1119402003 : Boolean;ShowKeepInStockQty_P@1119402002 : Boolean);
+    VAR
+      Location_LT@1119402010 : Record 14;
+      Sizes_L@1119402013 : ARRAY [20] OF Code[10];
+      DateBuffer_L@1119402011 : Date;
+      SizeRunsAssigned_LT@1119402014 : Record 5079206;
+    BEGIN
+      Location_LT.RESET;
+      Location_LT.SETFILTER(Code,InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+      CLEAR(Sizes_L);
+      CreateSizeLine(Item_PT,SizeRunsAssigned_LT,InventoryMatrix_PT,NextLineNo_P,Sizes_L);
+      Location_LT.FIND('-');
+      IF CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_PT."No.",'','','') THEN BEGIN
+        IF ShowPurchase_P THEN
+          CreatePurchaseLine(Item_PT."No.",'','','',InventoryMatrix_PT,
+                             InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase"),NextLineNo_P,Sizes_L);
+
+        IF ShowSale_P THEN
+          CreateSalesLine(Item_PT."No.",'','','',InventoryMatrix_PT,
+                          InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales"),NextLineNo_P,Sizes_L);
+
+        IF ShowInventory_P THEN BEGIN
+          CLEAR(DateBuffer_L);
+          IF InventoryMatrixFilter_PT.GETFILTER("Date Filter Inventory") <> '' THEN
+            DateBuffer_L := InventoryMatrixFilter_PT.GETRANGEMAX("Date Filter Inventory");
+
+          // BEDAV FN BSF 09.07.2015 ...
+          { statt:
+          CreateInventoryLine(Item_PT."No.",'','','',InventoryMatrix_PT,DateBuffer_L,NextLineNo_P,Sizes_L,'');
+          }
+          CreateInventoryLine(Item_PT."No.",'','','',InventoryMatrix_PT,DateBuffer_L,NextLineNo_P,Sizes_L,'',InventoryMatrixFilter_PT);
+          // ... BEDAV FN BSF 09.07.2015
+        END;
+
+        IF ShowPurchaseOrder_P THEN
+          CreatePurchaseOrderLine(Item_PT."No.",'','','',InventoryMatrix_PT,
+                                  InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase Order"),
+                                  NextLineNo_P,Sizes_L);
+
+        IF ShowSalesOrder_P THEN
+          CreateSalesOrderLine(Item_PT."No.",'','','',InventoryMatrix_PT,
+                               InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales Order"),NextLineNo_P,Sizes_L);
+      END;
+      CreateEmptyLine(Item_PT."No.",'',InventoryMatrix_PT,NextLineNo_P);
+
+      REPEAT
+        // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
+        // D.h. inaktive Transitlager werden übersprungen
+        IF CheckLocation(Location_LT) THEN BEGIN
+          IF CheckIfItemHasInventory(InventoryMatrixFilter_PT,Item_PT."No.",'','',Location_LT.Code) THEN BEGIN
+
+             IF ShowPurchase_P THEN
+              CreatePurchaseLine(Item_PT."No.",'','',Location_LT.Code,InventoryMatrix_PT,
+                                 InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase"),NextLineNo_P,Sizes_L);
+
+            IF ShowSale_P THEN
+              CreateSalesLine(Item_PT."No.",'','',Location_LT.Code,InventoryMatrix_PT,
+                              InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales"),NextLineNo_P,Sizes_L);
+
+            IF ShowInventory_P THEN BEGIN
+              CLEAR(DateBuffer_L);
+              IF InventoryMatrixFilter_PT.GETFILTER("Date Filter Inventory") <> '' THEN
+                DateBuffer_L := InventoryMatrixFilter_PT.GETRANGEMAX("Date Filter Inventory");
+
+              CreateInventoryLine(Item_PT."No.",'','',Location_LT.Code,InventoryMatrix_PT,
+                                  // BEDAV FN BSF 09.07.2015 ...
+                                  { statt:
+                                  DateBuffer_L,NextLineNo_P,Sizes_L,'');
+                                  }
+                                  DateBuffer_L,NextLineNo_P,Sizes_L,Location_LT."Attached to Company",InventoryMatrixFilter_PT);
+                                  // ... BEDAV FN BSF 09.07.2015
+            END;
+
+            IF ShowKeepInStockQty_P THEN
+              CreateKeepInStockQtyLine(Item_PT."No.",'','',Location_LT.Code,InventoryMatrix_PT,NextLineNo_P,Sizes_L);
+
+            IF ShowPurchaseOrder_P THEN
+              CreatePurchaseOrderLine(Item_PT."No.",'','',Location_LT.Code,InventoryMatrix_PT,
+                                    InventoryMatrixFilter_PT.GETFILTER("Date Filter Purchase Order"),
+                                    NextLineNo_P,Sizes_L);
+
+            IF ShowSalesOrder_P THEN
+              CreateSalesOrderLine(Item_PT."No.",'','',Location_LT.Code,InventoryMatrix_PT,
+                                 InventoryMatrixFilter_PT.GETFILTER("Date Filter Sales Order"),NextLineNo_P,Sizes_L);
+
+          END;
+        END;
+      UNTIL Location_LT.NEXT = 0;
+    END;
+
+    PROCEDURE CheckIfCompanyItemHasInventory@62300(VAR InventoryMatrixFilter_PT@1140000 : Record 5079315;ItemNo_P@1140001 : Code[20];Colour_P@1140003 : Code[35];SizeRun_P@1140004 : Code[10];LocationCode_P@1140005 : Code[10];Company_P@62300 : Text) : Boolean;
+    VAR
+      ItemLedgerEntry_LT@1140002 : Record 32;
+    BEGIN
+      // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35
+
+      // BEDAV FN BSF 09.07.2015 ...
+      IF NOT ItemsWithInventoryOnly_G THEN
+        EXIT(TRUE);
+
+      IF Company_P <> '' THEN
+        ItemLedgerEntry_LT.CHANGECOMPANY(Company_P);
+
+      ItemLedgerEntry_LT.RESET;
+      ItemLedgerEntry_LT.SETCURRENTKEY("Item No.",Open);
+      ItemLedgerEntry_LT.SETRANGE("Item No.",ItemNo_P);
+      ItemLedgerEntry_LT.SETRANGE(Open,TRUE);
+      ItemLedgerEntry_LT.SETFILTER("Location Code",InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+
+      IF Colour_P <> '' THEN
+        ItemLedgerEntry_LT.SETRANGE(Colour,Colour_P);
+      IF SizeRun_P <> '' THEN
+        ItemLedgerEntry_LT.SETRANGE("Size Run",SizeRun_P);
+      IF LocationCode_P <> '' THEN
+        ItemLedgerEntry_LT.SETRANGE("Location Code",LocationCode_P);
+
+      EXIT(NOT ItemLedgerEntry_LT.ISEMPTY);
+      // ... BEDAV EB BSF 09.07.2015
+    END;
+
+    LOCAL PROCEDURE CalculateThisCompany@5079221(ThisCompanyName_P@5079202 : Text;VAR InventoryMatrixFilter_PT@5079203 : Record 5079315;CheckCompanyInLocationFilter_P@5079200 : Boolean) CalculateThisCompany_L : Boolean;
+    VAR
+      Location_LT@5079201 : Record 14;
+      CheckCompanyFilter_LT@5079204 : Record 2000000006;
+    BEGIN
+      // BEDAV FN BSF 09.07.2015 ...
+      IF CheckCompanyInLocationFilter_P THEN BEGIN
+        Location_LT.RESET;
+        Location_LT.SETCURRENTKEY("Attached to Company");
+        Location_LT.SETFILTER(Code,InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+        Location_LT.SETRANGE("Attached to Company",ThisCompanyName_P);
+        CalculateThisCompany_L := NOT Location_LT.ISEMPTY;         // is this company attached to one location in the location filter?
+      END ELSE
+        CalculateThisCompany_L := TRUE;
+      IF CalculateThisCompany_L AND (InventoryMatrixFilter_PT.GETFILTER("Company Filter") <> '') THEN BEGIN
+        // set company filter by user
+        CheckCompanyFilter_LT.RESET;
+        CheckCompanyFilter_LT.SETFILTER(Name,InventoryMatrixFilter_PT.GETFILTER("Company Filter"));
+        CheckCompanyFilter_LT.Name := ThisCompanyName_P;
+        CalculateThisCompany_L := CheckCompanyFilter_LT.FIND('='); // is this company in the company filter which was set by the user?
+      END;
+      // ... BEDAV EB BSF 09.07.2015
+    END;
+
+    BEGIN
+    {
+      Fashion NOS Sollmengen auf geänderten Primärschlüssel geändert, keine Kommentare eingefügt, da sonst nicht lesbar -->entsprechende Fkt. vergleichen
+
+      BEDAV   FN  BSF 09.07.2015 - mandantenübergreifende Berechnung der Bestände
+      BEDAV   USC 03.11.15 Anpassung an neues Farbdatenmodell
+      BEDAV   SF  22.02.16 StartCreateMatrix erw. um Parmater Warenausgang  (ShowWhsShipment_P), new fkt. CreateWhsShipLine
+      beterna USC 14.02.18 bei Zuweisungen zu Inventorymatrix.Text COPYSTR eingefügt, um Länge von 50 nicht zu überschreiten
+      beterna ROP 12.06.18 #1141 Anp. CreateInventoryLine, StartCreateMatrix, CreateSizeLine, FieldKeepInStockQtyIsEditable, WriteKeepInStockQty,GetSizes,CreateSalesLine,CreatePurchaseLine,CreateSalesOrderLine,CreatePurchaseOrderLine,CreateWhsShipLine,
+    }
+    END.
+  }
+}
+

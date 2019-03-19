@@ -1,0 +1,440 @@
+﻿OBJECT Codeunit 5157920 OPplus Clearing FR
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,FR;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text1001@5157833 : TextConst 'DEU=Die Datei %1 wurde erzeugt.;ENU=The File %1 has been created.';
+      CompanyInfo@5157826 : Record 79;
+      BankAccount@5157811 : Record 270;
+      PmtHead@5157810 : Record 5157896;
+      PmtSetup@5157805 : Record 5157892;
+      FRSetup@5157825 : Record 5157920;
+      PaymentType@5157828 : Record 5157893;
+      Clearing@5157827 : Codeunit 5157893;
+      PmtTools@5157824 : Codeunit 5157892;
+      OPPLicInfo@5157813 : Codeunit 5158000;
+      Global_Option_Capitalize@5157807 : Boolean;
+      Global_Option_LineFeed@5157806 : Boolean;
+      CRLF@5157804 : Text[2];
+      eteRecLen@5157808 : Integer;
+      Issuer@5157829 : Text[6];
+      OrdName@5157802 : Text[30];
+      OrdBankName@5157803 : Text[30];
+      OrdBankBra@5157809 : Text[30];
+      OrdBankSub@5157815 : Text[30];
+      OrdBankAcc@5157816 : Text[30];
+      CVName@5157817 : Text[30];
+      CVBankName@5157818 : Text[30];
+      CVBankBra@5157819 : Text[30];
+      CVBankSub@5157820 : Text[30];
+      CVBankAcc@5157823 : Text[30];
+      lcrLine@5157812 : Integer;
+
+    PROCEDURE Create_Pmt_FR@5157820(VAR PmtProposal@5157802 : Record 5157895;VAR FileCreated@5157804 : Boolean) : Boolean;
+    VAR
+      Success@5157803 : Boolean;
+    BEGIN
+      IF (PaymentType.PaymentTotalTypeCode(FRSetup.GetEtebacPre,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") +
+          PaymentType.PaymentTotalTypeCode(FRSetup.GetEtebacVir,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") +
+          PaymentType.PaymentTotalTypeCode(FRSetup.GetLCR,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") +
+          PaymentType.PaymentTotalTypeCode(FRSetup.GetACCE,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name") +
+          PaymentType.PaymentTotalTypeCode(FRSetup.GetBOR,PmtProposal."Journal Template Name",PmtProposal."Journal Batch Name")) = 0
+      THEN
+        EXIT(TRUE);
+      Success := etebacFile(PmtProposal,FRSetup.GetEtebacPre);
+      IF Success THEN
+        Success := etebacFile(PmtProposal,FRSetup.GetLCR);
+      IF Success THEN
+        Success := etebacFile(PmtProposal,FRSetup.GetACCE);
+      IF Success THEN
+        Success := etebacFile(PmtProposal,FRSetup.GetBOR);
+      IF Success THEN
+        Success := etebacFile(PmtProposal,FRSetup.GetEtebacVir);
+      IF Success THEN
+        FileCreated := TRUE;
+      EXIT(Success);
+    END;
+
+    LOCAL PROCEDURE Set_Global_Options@5157813();
+    BEGIN
+      CompanyInfo.GET;
+      CompanyInfo.TESTFIELD(Name);
+      PmtSetup.GET;
+      FRSetup.GET;
+      IF FRSetup."Update Version" = '' THEN
+        FRSetup.Demand4Update();
+      IF BankAccount."No." <> PmtHead."Bal. Account No." THEN
+        BankAccount.GET(PmtHead."Bal. Account No.");
+      eteRecLen := 160;
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+
+      Global_Option_LineFeed := FRSetup."Etebac Linefeed";
+    END;
+
+    LOCAL PROCEDURE StreamToFile@5157812(Stream@5157803 : OutStream;TextPara@5157802 : Text[1024]);
+    BEGIN
+      IF Global_Option_Capitalize THEN
+        TextPara := UPPERCASE(TextPara);
+      IF Global_Option_LineFeed THEN
+        TextPara += CRLF;
+      Stream.WRITETEXT(TextPara);
+    END;
+
+    PROCEDURE etebacFile@5157806(PmtProposal@5157819 : Record 5157895;PmtTypePara@5157821 : Code[10]) : Boolean;
+    VAR
+      PmtLine@5157804 : Record 5157897;
+      DirDeb@5157822 : Boolean;
+      DocDate@5157805 : Date;
+      DueDate@5157806 : Date;
+      ExecDate@5157808 : Date;
+      Amount@5157809 : Decimal;
+      Total@5157810 : Decimal;
+      Outfile@5157811 : File;
+      StreamVar@5157812 : OutStream;
+      FileName@5157815 : Text[1024];
+      ServerFileName@5157816 : Text[1024];
+      MessageFileName@5157817 : Text[250];
+      SomeTextVar31@5157803 : Text[31];
+      SomeTextVar10@5157802 : Text[10];
+      OPplusLicInfo@5157807 : Codeunit 5158000;
+    BEGIN
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+      PmtHead.SETFILTER("Payment Type Code",'%1',PmtTypePara);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF PmtHead.ISEMPTY THEN
+        EXIT(TRUE)
+      ELSE
+        PmtHead.FINDSET;
+
+      // line-iterating types only
+      IF PmtTypePara IN [FRSetup.GetLCR,FRSetup.GetACCE,FRSetup.GetBOR] THEN BEGIN
+        PmtLine.RESET;
+        PmtLine.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+        PmtLine.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+        PmtLine.SETFILTER("Applies-to Doc. No.",'<>%1','');
+        PmtLine.SETFILTER("Posting Applied Amount",'<>%1',0);
+      END;
+
+      Set_Global_Options();
+      DirDeb := PmtTypePara = FRSetup.GetEtebacPre;
+
+      BankAccount.GET(PmtProposal."Bal. Account No.");
+      PaymentType.GET(PmtHead."Payment Type Code");
+      Global_Option_LineFeed := TRUE;
+      FileName := PmtTools.GetFileName(BankAccount,PaymentType,PmtHead."Gen. Journal Batch",'');
+      MessageFileName := OPplusLicInfo.ExtractFilename(FileName);
+      Clearing.CreateFileName(FileName,ServerFileName,Outfile,PaymentType);
+
+      Outfile.CREATE(ServerFileName);
+      Outfile.CREATEOUTSTREAM(StreamVar);
+
+      // Header --------------------------------------------------------- //
+      Issuer := PmtHead."National Issuer No.";
+      OrdName := _etebacTxt(CompanyInfo.Name,24);
+      OrdBankName := _etebacTxt(PmtHead."Orderer Bank Name",24);
+      OrdBankBra := PADSTR('0',5 - STRLEN(PmtHead."Orderer Bank Branch No."),'0') + PmtHead."Orderer Bank Branch No.";
+      OrdBankSub := PADSTR('0',5 - STRLEN(PmtHead."Orderer Bank Agency Code"),'0') + PmtHead."Orderer Bank Agency Code";
+      OrdBankAcc := PADSTR('0',11 - STRLEN(PmtHead."Orderer Bank Account No."),'0') + PmtHead."Orderer Bank Account No.";
+      ExecDate := PmtProposal."Execution Date";
+      IF (ExecDate = 0D) OR (ExecDate <= TODAY) THEN
+        ExecDate := CALCDATE('<+1D>',TODAY);
+
+      IF PmtTypePara IN [FRSetup.GetLCR,FRSetup.GetBOR,FRSetup.GetACCE] THEN
+        StreamToFile(StreamVar,lcrHeader(ExecDate))
+      ELSE
+        StreamToFile(StreamVar,etebacHeader(DirDeb,ExecDate));
+
+      REPEAT
+        // Body -------------------------------------------------------- //
+        IF PmtHead."Bank Account Owner" <> '' THEN
+          CVName := _etebacTxt(PmtHead."Bank Account Owner",24)
+        ELSE
+          CVName := _etebacTxt(PmtHead.Name,24);
+        CVBankName := _etebacTxt(PmtHead."Bank Name",24);
+        CVBankBra := PADSTR('0',5 - STRLEN(PmtHead."Bank Branch No."),'0') + PmtHead."Bank Branch No.";
+        CVBankSub := PADSTR('0',5 - STRLEN(PmtHead."Bank Agency Code"),'0') + PmtHead."Bank Agency Code";
+        CVBankAcc := PADSTR('0',11 - STRLEN(PmtHead."Bank Account No."),'0') + PmtHead."Bank Account No.";
+
+        IF PmtTypePara IN [FRSetup.GetLCR,FRSetup.GetBOR,FRSetup.GetACCE] THEN BEGIN
+          // per line
+          PmtLine.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+          IF PmtLine.FINDSET THEN BEGIN
+            REPEAT
+              Amount := ABS(PmtLine."Posting Applied Amount");
+              Total += Amount;
+              SomeTextVar10 := _etebacTxt(DELCHR(PmtLine."Applies-to Doc. No."),10);
+              DocDate := PmtLine."Document Date";
+              DueDate := PmtLine."Due Date";
+              StreamToFile(StreamVar,lcrBody1(Amount,DocDate,DueDate,SomeTextVar10,PmtTypePara));
+            UNTIL PmtLine.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          PmtHead.CALCFIELDS("Payment Amount");
+          Amount := ABS(PmtHead."Payment Amount");
+          Total += Amount;
+            SomeTextVar31 := _etebacTxt(PmtHead."Reason Row 1",31);
+          StreamToFile(StreamVar,etebacBody(DirDeb,Amount,SomeTextVar31));
+        END;
+      UNTIL PmtHead.NEXT = 0;
+
+      // Total ----------------------------------------------------------- //
+      IF PmtTypePara IN [FRSetup.GetLCR,FRSetup.GetBOR,FRSetup.GetACCE] THEN
+        StreamToFile(StreamVar,lcrTotal(Total))
+      ELSE
+      StreamToFile(StreamVar,etebacTotal(DirDeb,Total));
+      Outfile.CLOSE;
+      CLEAR(StreamVar);
+      CLEAR(Outfile);
+      Clearing.WritePmtFile(FileName,ServerFileName);
+
+      PmtHead.MODIFYALL("Payment Done",TRUE,FALSE);
+      IF GUIALLOWED THEN
+        MESSAGE(Text1001,MessageFileName);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE lcrFile@5157802();
+    BEGIN
+    END;
+
+    PROCEDURE etebacHeader@5157807(DirDeb@5157803 : Boolean;ExecDate@5157804 : Date) OutStr : Text[160];
+    VAR
+      RecType@5157801 : Code[2];
+      OpCode@5157802 : Code[2];
+    BEGIN
+      RecType := '03';
+      IF DirDeb THEN
+        OpCode := '08'
+      ELSE
+        OpCode := '02';
+      OutStr := RecType + OpCode + PADSTR('',8) + Issuer + PADSTR('',7);
+      OutStr += FORMAT(ExecDate,0,'<Day,2><Month,2>') + COPYSTR(FORMAT(ExecDate,0,'<Year,2>'),2,1);
+      OutStr += OrdName + PADSTR('',26) + 'E' + PADSTR('',5);  // "E": Euro
+      OutStr += OrdBankSub + OrdBankAcc + PADSTR('',47) + OrdBankBra;
+      EXIT(PADSTR(OutStr,160));
+    END;
+
+    PROCEDURE lcrHeader@5157803(DatePara@5157804 : Date) OutStr : Text[160];
+    VAR
+      RecType@5157803 : Code[2];
+      OpCode@5157802 : Code[2];
+    BEGIN
+      RecType := '03';
+      OpCode := '60';
+      lcrLine := 1;
+      OutStr := RecType + OpCode + PmtTools.FillZeroBeforeText(FORMAT(lcrLine),8) + PADSTR('',12);
+
+      OutStr += FORMAT(DatePara,0,'<Day,2><Month,2><Year,2>');
+      OutStr += OrdName + OrdBankName;
+      // OutStr += '20E';
+      OutStr += PADSTR(PmtHead."Instruction 1",2) + 'E';
+      OutStr += OrdBankBra + OrdBankSub + OrdBankAcc + PADSTR('',16);
+      OutStr += FORMAT(TODAY,0,'<Day,2><Month,2><Year,2>') + PADSTR('',10);
+      OutStr += PADSTR(DELCHR(FRSetup.SIREN),15);
+      OutStr += PADSTR(DELCHR(PmtHead."Gen. Journal Batch"),11);
+      EXIT(PADSTR(OutStr,160));
+    END;
+
+    PROCEDURE etebacBody@5157808(DirDeb@5157803 : Boolean;Amt@5157804 : Decimal;TextPara@5157805 : Text[31]) OutStr : Text[160];
+    VAR
+      RecType@5157801 : Code[2];
+      OpCode@5157802 : Code[2];
+    BEGIN
+      RecType := '06';
+      IF DirDeb THEN
+        OpCode := '08'
+      ELSE
+        OpCode := '02';
+      OutStr := RecType + OpCode + PADSTR('',8) + Issuer + PADSTR('',12);
+      IF NOT DirDeb THEN
+        OutStr += CVName + _etebacTxt(PmtHead.City,24) + PADSTR('',8)
+      ELSE
+        OutStr += CVName + CVBankName + PADSTR('',8);
+      OutStr += CVBankBra + CVBankAcc + _etebacAmt(Amt) + TextPara + CVBankSub;
+
+      EXIT(PADSTR(OutStr,160));
+    END;
+
+    PROCEDURE lcrBody1@5157805(Amt@5157804 : Decimal;DateDoc@5157807 : Date;DateDue@5157805 : Date;TextPara@5157806 : Text[10];PmtType@5157808 : Code[10]) OutStr : Text[160];
+    VAR
+      RecType@5157803 : Code[2];
+      OpCode@5157802 : Code[2];
+    BEGIN
+      RecType := '06';
+      OpCode := '60';
+      lcrLine += 1;
+      OutStr := RecType + OpCode + PmtTools.FillZeroBeforeText(FORMAT(lcrLine),8) + PADSTR('',6);
+      OutStr += '00' + PADSTR(PmtHead."Account No.",10) + CVName + CVBankName;
+      CASE PmtType OF
+        FRSetup.GetLCR : OutStr += '0  ' + CVBankBra + CVBankSub + CVBankAcc + _lcrAmt(Amt);
+        FRSetup.GetACCE : OutStr += '1  ' + CVBankBra + CVBankSub + CVBankAcc + _lcrAmt(Amt);
+        FRSetup.GetBOR : OutStr += '2  ' + CVBankBra + CVBankSub + CVBankAcc + _lcrAmt(Amt);
+      END;
+      OutStr += PADSTR('',4) + FORMAT(DateDue,0,'<Day,2><Month,2><Year,2>') + FORMAT(DateDoc,0,'<Day,2><Month,2><Year,2>');
+      OutStr += PADSTR('',20);
+      OutStr += TextPara;
+      EXIT(OutStr);
+    END;
+
+    PROCEDURE lcrBody2@5157809() OutStr : Text[160];
+    VAR
+      RecType@5157803 : Code[2];
+      OpCode@5157802 : Code[2];
+    BEGIN
+      // fakultativ
+      RecType := '07';
+      OpCode := '60';
+      lcrLine += 1;
+      OutStr := RecType + OpCode + PmtTools.FillZeroBeforeText(FORMAT(lcrLine),8) + PADSTR('',18);
+      // Tireur
+      OutStr += CVName + PADSTR('',48) + PADSTR('0',16) + PADSTR('',16);
+      // Siren du tireur
+      OutStr += PADSTR('???',15);
+      EXIT(PADSTR(OutStr,160));
+    END;
+
+    PROCEDURE etebacTotal@5157825(DirDeb@5157803 : Boolean;Amt@5157804 : Decimal) OutStr : Text[160];
+    VAR
+      RecType@5157801 : Code[2];
+      OpCode@5157802 : Code[2];
+    BEGIN
+      RecType := '08';
+      IF DirDeb THEN
+        OpCode := '08'
+      ELSE
+        OpCode := '02';
+      OutStr := RecType + OpCode + PADSTR('',8) + Issuer + PADSTR('',84) + _etebacAmt(Amt);
+      EXIT(PADSTR(OutStr,160));
+    END;
+
+    PROCEDURE lcrTotal@5157810(Amt@5157802 : Decimal) OutStr : Text[160];
+    VAR
+      RecType@5157804 : Code[2];
+      OpCode@5157803 : Code[2];
+    BEGIN
+      RecType := '08';
+      OpCode := '60';
+      lcrLine += 1;
+      OutStr := RecType + OpCode + PmtTools.FillZeroBeforeText(FORMAT(lcrLine),8);
+      OutStr += PADSTR('',90) + _lcrAmt(Amt);
+      EXIT(PADSTR(OutStr,160));
+    END;
+
+    LOCAL PROCEDURE _etebacAmt@5157814(Amount@5157802 : Decimal) : Text[50];
+    VAR
+      Out@5157803 : Text[50];
+    BEGIN
+      Out := CONVERTSTR(FORMAT(Amount,16,'<Precision,2:2><Integer><Decimal><Comma,,>'),' ','0');
+      Out := '0' + COPYSTR(Out,1,13) + COPYSTR(Out,15,2);
+      EXIT(Out);
+    END;
+
+    PROCEDURE _etebacTxt@5157804(TextPara@5157802 : Text[255];MaxLen@5157803 : Integer) OutStr : Text[255];
+    VAR
+      i@5157805 : Integer;
+      Len@5157804 : Integer;
+      Dummy@5157806 : Text[1];
+    BEGIN
+      // Invalid characters are replaced by Blank
+      // Special variant for uppercase: uppercase (<Umlaut>) but does not work reliably
+      OutStr := '';
+      TextPara := CONVERTSTR(TextPara,
+        'äåáàâéèêíìîöóòôüúùû╡╖╢ÅÉ╘╥╓▐╫απΓΘδΩ',
+        'AAAAAEEEIIIOOOOUUUUAAAAEEEIIIOOOUUU');
+      TextPara := UPPERCASE(TextPara);
+      Len := STRLEN(TextPara);
+
+      FOR i := 1 TO Len DO BEGIN
+        Dummy := COPYSTR(TextPara,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ *().?/+-',Dummy) > 0 THEN
+          OutStr := OutStr + Dummy
+        ELSE IF Dummy = 'Ä' THEN
+          OutStr := OutStr + 'AE'
+        ELSE IF Dummy = 'Ö' THEN
+          OutStr := OutStr + 'OE'
+        ELSE IF Dummy = 'Ü' THEN
+          OutStr := OutStr + 'UE'
+        ELSE IF Dummy = 'ß' THEN
+          OutStr := OutStr + 'ss'
+        ELSE
+          OutStr := OutStr + ' ';
+      END;
+      EXIT(UPPERCASE(PADSTR(TextPara,MaxLen)));
+    END;
+
+    PROCEDURE _lcrAmt@5157811(Amount@5157802 : Decimal) : Text[50];
+    VAR
+      Out@5157803 : Text[50];
+    BEGIN
+      Out := FORMAT(Amount * 100,0,'<integer>');
+      Out := PmtTools.FillZeroBeforeText(Out,12);
+      EXIT(Out);
+    END;
+
+    PROCEDURE CreateRolePmtFR@5157830();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-FR;ENU=OPP-FR;FRA=OPP-FR';
+      Text002@5157803 : TextConst 'DEU=OPP-FR, SETUP;ENU=OPP-FR, SETUP;FRA=OPP-FR, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-FR, BEARB;ENU=OPP-FR, USE;FRA=OPP-FR, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus FR ZV lesen;ENU=OPplus FR payment read';
+      Text005@5157806 : TextConst 'DEU=OPplus FR ZV einrichten;ENU=OPplus FR payment setup';
+      Text006@5157805 : TextConst 'DEU=OPplus FR ZV bearbeiten;ENU=OPplus FR payment use';
+      UserRole@5157808 : Record 2000000004;
+      TextALL@5157810 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5157809 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text001,0,5157920,5157920,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,2,5157925,5157927,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,3,5157920,5157922,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5157920,5157921,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157925,5157927,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text002,0,5157920,5157920,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text003,0,5157920,5157920,1,0,0,0);
+
+      UserRole."Role ID" := TextALL;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(TextALL,0,5157920,5157920,1,0,0,0);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FR   11.05.11   OPplus Payment FR
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

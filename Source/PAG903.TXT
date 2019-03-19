@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN7.05;
   }
   PROPERTIES
   {
@@ -107,6 +107,24 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Assembly;
                 SourceExpr="No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -221,6 +239,9 @@
   {
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

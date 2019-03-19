@@ -1,0 +1,1508 @@
+﻿OBJECT Page 5157848 Association Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verbandsstatisik;
+               ENU=Association Statistics];
+    LinksAllowed=No;
+    SourceTable=Table5157814;
+    OnAfterGetRecord=BEGIN
+                       ClearGlobals;
+                       IF Type = Type::Customer THEN
+                         CalcCustomerValues
+                       ELSE
+                         CalcVendorValues;
+                       AssocCreditLimitLCY := "Association Credit Limit (LCY)";
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157969;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157968;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Visible=IsCustomerVisible;
+                Enabled=IsCustomerVisible }
+
+    { 5157967;2;Field     ;
+                CaptionML=[DEU=Saldo (MW);
+                           ENU=Balance (LCY)];
+                SourceExpr=CustBalLCY;
+                OnDrillDown=VAR
+                              CustLedgEntry@5157803 : Record 21;
+                              CustomerLedgerEntries@5157802 : Page 25;
+                            BEGIN
+                              CustLedgEntry.SETCURRENTKEY("Association No.");
+                              CustLedgEntry.SETRANGE("Association No.","No.");
+                              CustomerLedgerEntries.SETTABLEVIEW(CustLedgEntry);
+                              CustomerLedgerEntries.RUNMODAL;
+                              CLEAR(CustomerLedgerEntries);
+                            END;
+                             }
+
+    { 5157966;2;Group     ;
+                Name=Sales;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                Visible=IsCustomerVisible;
+                Enabled=IsCustomerVisible;
+                GroupType=Group }
+
+    { 5157965;3;Field     ;
+                CaptionML=[DEU=Auftragsbestand (MW);
+                           ENU=Outstanding Orders (LCY)];
+                SourceExpr=CustOutstandingOrdersLCY;
+                OnDrillDown=VAR
+                              SalesLine@5157802 : Record 37;
+                              AssocCust@5157805 : Record 18;
+                              CustFilter@5157803 : Text;
+                              SalesLines@5157804 : Page 516;
+                            BEGIN
+                              AssocCust.SETCURRENTKEY("Association No.");
+                              AssocCust.SETRANGE("Association No.","No.");
+                              CustFilter := '';
+                              IF AssocCust.FINDSET THEN BEGIN
+                                REPEAT
+                                  CustFilter := CustFilter + AssocCust."No." + '|';
+                                UNTIL AssocCust.NEXT = 0;
+                              END;
+                              CustFilter := DELCHR(CustFilter,'>','|');
+                              SalesLine.SETCURRENTKEY("Document Type","Bill-to Customer No.","Currency Code");
+                              SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+                              SalesLine.SETFILTER("Bill-to Customer No.",CustFilter);
+
+                              SalesLines.SETTABLEVIEW(SalesLine);
+                              SalesLines.RUNMODAL;
+                              CLEAR(SalesLines);
+                            END;
+                             }
+
+    { 5157964;3;Field     ;
+                CaptionML=[DEU=Nicht fakt. Lieferungen (MW);
+                           ENU=Shipped Not Invoiced (LCY)];
+                SourceExpr=CustShippedNotInvoicedLCY;
+                OnDrillDown=VAR
+                              SalesLine@5157805 : Record 37;
+                              AssocCust@5157804 : Record 18;
+                              CustFilter@5157803 : Text;
+                              SalesLines@5157802 : Page 516;
+                            BEGIN
+                              AssocCust.SETCURRENTKEY("Association No.");
+                              AssocCust.SETRANGE("Association No.","No.");
+                              CustFilter := '';
+                              IF AssocCust.FINDSET THEN BEGIN
+                                REPEAT
+                                  CustFilter := CustFilter + AssocCust."No." + '|';
+                                UNTIL AssocCust.NEXT = 0;
+                              END;
+                              CustFilter := DELCHR(CustFilter,'>','|');
+                              SalesLine.SETCURRENTKEY("Document Type","Bill-to Customer No.","Currency Code");
+                              SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+                              SalesLine.SETFILTER("Bill-to Customer No.",CustFilter);
+
+                              SalesLines.SETTABLEVIEW(SalesLine);
+                              SalesLines.RUNMODAL;
+                              CLEAR(SalesLines);
+                            END;
+                             }
+
+    { 5157963;3;Field     ;
+                CaptionML=[DEU=Ausstehende Rechnungen (MW);
+                           ENU=Outstanding Invoices (LCY)];
+                SourceExpr=CustOutstandingInvoicesLCY;
+                OnDrillDown=VAR
+                              SalesLine@5157805 : Record 37;
+                              AssocCust@5157804 : Record 18;
+                              CustFilter@5157803 : Text;
+                              SalesLines@5157802 : Page 516;
+                            BEGIN
+                              AssocCust.SETCURRENTKEY("Association No.");
+                              AssocCust.SETRANGE("Association No.","No.");
+                              CustFilter := '';
+                              IF AssocCust.FINDSET THEN BEGIN
+                                REPEAT
+                                  CustFilter := CustFilter + AssocCust."No." + '|';
+                                UNTIL AssocCust.NEXT = 0;
+                              END;
+                              CustFilter := DELCHR(CustFilter,'>','|');
+                              SalesLine.SETCURRENTKEY("Document Type","Bill-to Customer No.","Currency Code");
+                              SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Invoice);
+                              SalesLine.SETFILTER("Bill-to Customer No.",CustFilter);
+
+                              SalesLines.SETTABLEVIEW(SalesLine);
+                              SalesLines.RUNMODAL;
+                              CLEAR(SalesLines);
+                            END;
+                             }
+
+    { 5157962;2;Group     ;
+                Name=Service;
+                CaptionML=[DEU=Service;
+                           ENU=Service];
+                Visible=IsCustomerVisible;
+                Enabled=IsCustomerVisible;
+                GroupType=Group }
+
+    { 5157961;3;Field     ;
+                CaptionML=[DEU=Serviceauftragsbestand (MW);
+                           ENU=Serv. Outstanding Orders (LCY)];
+                SourceExpr=CustServOutstandingOrdersLCY;
+                OnDrillDown=VAR
+                              ServiceLine@5157805 : Record 5902;
+                              AssocCust@5157804 : Record 18;
+                              CustFilter@5157803 : Text;
+                              ServiceLineList@5157802 : Page 5904;
+                            BEGIN
+                              AssocCust.SETCURRENTKEY("Association No.");
+                              AssocCust.SETRANGE("Association No.","No.");
+                              CustFilter := '';
+                              IF AssocCust.FINDSET THEN BEGIN
+                                REPEAT
+                                  CustFilter := CustFilter + AssocCust."No." + '|';
+                                UNTIL AssocCust.NEXT = 0;
+                              END;
+                              CustFilter := DELCHR(CustFilter,'>','|');
+                              ServiceLine.SETCURRENTKEY("Document Type","Bill-to Customer No.","Currency Code");
+                              ServiceLine.SETRANGE("Document Type",ServiceLine."Document Type"::Order);
+                              ServiceLine.SETFILTER("Bill-to Customer No.",CustFilter);
+
+                              ServiceLineList.SETTABLEVIEW(ServiceLine);
+                              ServiceLineList.RUNMODAL;
+                              CLEAR(ServiceLineList);
+                            END;
+                             }
+
+    { 5157960;3;Field     ;
+                CaptionML=[DEU=Service Lief. nicht fakt. Betrag (MW);
+                           ENU=Serv. Shipped Not Invoiced (LCY)];
+                SourceExpr=CustServShippedNotInvoicedLCY;
+                OnDrillDown=VAR
+                              ServiceLine@5157805 : Record 5902;
+                              AssocCust@5157804 : Record 18;
+                              CustFilter@5157803 : Text;
+                              ServiceLineList@5157802 : Page 5904;
+                            BEGIN
+                              AssocCust.SETCURRENTKEY("Association No.");
+                              AssocCust.SETRANGE("Association No.","No.");
+                              CustFilter := '';
+                              IF AssocCust.FINDSET THEN BEGIN
+                                REPEAT
+                                  CustFilter := CustFilter + AssocCust."No." + '|';
+                                UNTIL AssocCust.NEXT = 0;
+                              END;
+                              CustFilter := DELCHR(CustFilter,'>','|');
+                              ServiceLine.SETCURRENTKEY("Document Type","Bill-to Customer No.","Currency Code");
+                              ServiceLine.SETRANGE("Document Type",ServiceLine."Document Type"::Order);
+                              ServiceLine.SETFILTER("Bill-to Customer No.",CustFilter);
+
+                              ServiceLineList.SETTABLEVIEW(ServiceLine);
+                              ServiceLineList.RUNMODAL;
+                              CLEAR(ServiceLineList);
+                            END;
+                             }
+
+    { 5157959;3;Field     ;
+                CaptionML=[DEU=Ausstehende Servicerechnungen (MW);
+                           ENU=Serv. Outstanding Invoices (LCY)];
+                SourceExpr=CustServOutstandingInvoicesLCY;
+                OnDrillDown=VAR
+                              ServiceLine@5157805 : Record 5902;
+                              AssocCust@5157804 : Record 18;
+                              CustFilter@5157803 : Text;
+                              ServiceLineList@5157802 : Page 5904;
+                            BEGIN
+                              AssocCust.SETCURRENTKEY("Association No.");
+                              AssocCust.SETRANGE("Association No.","No.");
+                              CustFilter := '';
+                              IF AssocCust.FINDSET THEN BEGIN
+                                REPEAT
+                                  CustFilter := CustFilter + AssocCust."No." + '|';
+                                UNTIL AssocCust.NEXT = 0;
+                              END;
+                              CustFilter := DELCHR(CustFilter,'>','|');
+                              ServiceLine.SETCURRENTKEY("Document Type","Bill-to Customer No.","Currency Code");
+                              ServiceLine.SETRANGE("Document Type",ServiceLine."Document Type"::Invoice);
+                              ServiceLine.SETFILTER("Bill-to Customer No.",CustFilter);
+
+                              ServiceLineList.SETTABLEVIEW(ServiceLine);
+                              ServiceLineList.RUNMODAL;
+                              CLEAR(ServiceLineList);
+                            END;
+                             }
+
+    { 5157958;3;Field     ;
+                CaptionML=[DEU=Gesamt (MW);
+                           ENU=Total (LCY)];
+                SourceExpr=CustTotalAmtLCY;
+                AutoFormatType=1;
+                Importance=Promoted;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5157957;3;Field     ;
+                CaptionML=[DEU=Kreditlimit Debitoren (MW);
+                           ENU=Credit Limit Customer (LCY)];
+                SourceExpr=CustCreditLimitLCY }
+
+    { 5157956;3;Field     ;
+                Name=AssocCreditLimitLCY;
+                CaptionML=[DEU=Kreditlimit Verband (MW);
+                           ENU=Credit Limit Assoc. (LCY)];
+                SourceExpr=AssocCreditLimitLCY }
+
+    { 5157955;3;Field     ;
+                CaptionML=[DEU=Fällige Beträge (MW);
+                           ENU=Overdue Balance (LCY)];
+                SourceExpr=CustOverdueBalance;
+                CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(CurrentDate)));
+                OnDrillDown=VAR
+                              CustLedgEntry@5157803 : Record 21;
+                              CustomerLedgerEntries@5157802 : Page 25;
+                            BEGIN
+                              CustLedgEntry.SETCURRENTKEY("Association No.");
+                              CustLedgEntry.SETRANGE("Association No.","No.");
+                              CustLedgEntry.SETFILTER("Due Date",'<%1',CurrentDate);
+                              CustLedgEntry.SETFILTER("Remaining Amount",'<>0');
+                              CustomerLedgerEntries.SETTABLEVIEW(CustLedgEntry);
+                              CustomerLedgerEntries.RUNMODAL;
+                              CLEAR(CustomerLedgerEntries);
+                            END;
+                             }
+
+    { 5157954;3;Field     ;
+                CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
+                           ENU=Invoiced Prepayment Amount (LCY)];
+                SourceExpr=CustInvoicedPrePmtAmountLCY }
+
+    { 5157953;1;Group     ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                Visible=IsCustomerVisible;
+                Enabled=IsCustomerVisible }
+
+    { 5157952;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157951;3;Group     ;
+                CaptionML=[DEU=Diese Periode;
+                           ENU=This Period] }
+
+    { 5157950;4;Field     ;
+                SourceExpr=CustDateName[1] }
+
+    { 5157949;4;Field     ;
+                CaptionML=[DEU=Verkauf (MW);
+                           ENU=Sales (LCY)];
+                SourceExpr=CustSalesLCY[1];
+                AutoFormatType=1 }
+
+    { 5157948;4;Field     ;
+                CaptionML=[DEU=Urspr.-Einstandsbeträge (MW);
+                           ENU=Original Costs (LCY)];
+                SourceExpr=CustSalesLCY[1] - CustProfit[1];
+                AutoFormatType=1 }
+
+    { 5157947;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich (MW);
+                           ENU=Original Profit (LCY)];
+                SourceExpr=CustProfit[1];
+                AutoFormatType=1 }
+
+    { 5157946;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich %;
+                           ENU=Original Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=ProfitPct[1] }
+
+    { 5157945;4;Field     ;
+                CaptionML=[DEU=Lagerwerte reguliert (MW);
+                           ENU=Adjusted Costs (LCY)];
+                SourceExpr=CustSalesLCY[1] - CustProfit[1] - AdjmtCostLCY[1];
+                AutoFormatType=1 }
+
+    { 5157944;4;Field     ;
+                CaptionML=[DEU=DB reguliert (MW);
+                           ENU=Adjusted Profit (LCY)];
+                SourceExpr=AdjCustProfit[1];
+                AutoFormatType=1 }
+
+    { 5157943;4;Field     ;
+                CaptionML=[DEU=DB reguliert %;
+                           ENU=Adjusted Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=AdjProfitPct[1] }
+
+    { 5157942;4;Field     ;
+                CaptionML=[DEU=Kostenregulierungsbeträge (MW);
+                           ENU=Cost Adjmt. Amounts (LCY)];
+                SourceExpr=-AdjmtCostLCY[1];
+                AutoFormatType=1 }
+
+    { 5157941;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatte (MW);
+                           ENU=Inv. Discounts (LCY)];
+                SourceExpr=CustInvDiscAmountLCY[1];
+                AutoFormatType=1 }
+
+    { 5157940;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=CustInvAmountsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157939;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=CustReminderChargeAmtLCY[1];
+                AutoFormatType=1 }
+
+    { 5157938;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=CustFinChargeAmtLCY[1];
+                AutoFormatType=1 }
+
+    { 5157937;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=CustCrMemoAmountsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157936;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=CustPaymentsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157935;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=CustRefundsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157934;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=CustOtherAmountsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157933;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=CustPaymentDiscLCY[1];
+                AutoFormatType=1 }
+
+    { 5157932;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tol. (LCY)];
+                SourceExpr=CustPaymentDiscTolLCY[1];
+                AutoFormatType=1 }
+
+    { 5157931;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranz (MW);
+                           ENU=Pmt. Tolerances (LCY)];
+                SourceExpr=CustPaymentTolLCY[1];
+                AutoFormatType=1 }
+
+    { 5157930;3;Group     ;
+                CaptionML=[DEU=Dieses Jahr;
+                           ENU=This Year] }
+
+    { 5157929;4;Field     ;
+                SourceExpr=Text001;
+                Visible=FALSE }
+
+    { 5157928;4;Field     ;
+                CaptionML=[DEU=Verkauf (MW);
+                           ENU=Sales (LCY)];
+                SourceExpr=CustSalesLCY[2];
+                AutoFormatType=1 }
+
+    { 5157927;4;Field     ;
+                CaptionML=[DEU=Urspr.-Einstandsbeträge (MW);
+                           ENU=Original Costs (LCY)];
+                SourceExpr=CustSalesLCY[2] - CustProfit[2];
+                AutoFormatType=1 }
+
+    { 5157926;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich (MW);
+                           ENU=Original Profit (LCY)];
+                SourceExpr=CustProfit[2];
+                AutoFormatType=1 }
+
+    { 5157925;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich %;
+                           ENU=Original Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=ProfitPct[2] }
+
+    { 5157924;4;Field     ;
+                CaptionML=[DEU=Lagerwerte reguliert (MW);
+                           ENU=Adjusted Costs (LCY)];
+                SourceExpr=CustSalesLCY[2] - CustProfit[2] - AdjmtCostLCY[2];
+                AutoFormatType=1 }
+
+    { 5157923;4;Field     ;
+                CaptionML=[DEU=DB reguliert (MW);
+                           ENU=Adjusted Profit (LCY)];
+                SourceExpr=AdjCustProfit[2];
+                AutoFormatType=1 }
+
+    { 5157922;4;Field     ;
+                CaptionML=[DEU=DB reguliert %;
+                           ENU=Adjusted Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=AdjProfitPct[2] }
+
+    { 5157921;4;Field     ;
+                CaptionML=[DEU=Regulierung Kosten (MW);
+                           ENU=Adjustment Costs (LCY)];
+                SourceExpr=-AdjmtCostLCY[2];
+                AutoFormatType=1 }
+
+    { 5157920;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatte (MW);
+                           ENU=Inv. Discounts (LCY)];
+                SourceExpr=CustInvDiscAmountLCY[2];
+                AutoFormatType=1 }
+
+    { 5157919;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=CustInvAmountsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157918;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=CustReminderChargeAmtLCY[2];
+                AutoFormatType=1 }
+
+    { 5157917;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=CustFinChargeAmtLCY[2];
+                AutoFormatType=1 }
+
+    { 5157916;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=CustCrMemoAmountsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157915;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=CustPaymentsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157914;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=CustRefundsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157913;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=CustOtherAmountsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157912;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=CustPaymentDiscLCY[2];
+                AutoFormatType=1 }
+
+    { 5157911;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tolerance (LCY)];
+                SourceExpr=CustPaymentDiscTolLCY[2];
+                AutoFormatType=1 }
+
+    { 5157910;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranzen (MW);
+                           ENU=Payment Tolerances (LCY)];
+                SourceExpr=CustPaymentTolLCY[2];
+                AutoFormatType=1 }
+
+    { 5157909;3;Group     ;
+                CaptionML=[DEU=Vorjahr;
+                           ENU=Last Year] }
+
+    { 5157908;4;Field     ;
+                SourceExpr=Text001;
+                Visible=FALSE }
+
+    { 5157907;4;Field     ;
+                CaptionML=[DEU=Verkauf (MW);
+                           ENU=Sales (LCY)];
+                SourceExpr=CustSalesLCY[3];
+                AutoFormatType=1 }
+
+    { 5157906;4;Field     ;
+                CaptionML=[DEU=Urspr.-Einstandsbeträge (MW);
+                           ENU=Original Costs (LCY)];
+                SourceExpr=CustSalesLCY[3] - CustProfit[3];
+                AutoFormatType=1 }
+
+    { 5157905;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich (MW);
+                           ENU=Original Profit (LCY)];
+                SourceExpr=CustProfit[3];
+                AutoFormatType=1 }
+
+    { 5157904;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich %;
+                           ENU=Original Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=ProfitPct[3] }
+
+    { 5157903;4;Field     ;
+                CaptionML=[DEU=Lagerwerte reguliert (MW);
+                           ENU=Adjusted Costs (LCY)];
+                SourceExpr=CustSalesLCY[3] - CustProfit[3] - AdjmtCostLCY[3];
+                AutoFormatType=1 }
+
+    { 5157902;4;Field     ;
+                CaptionML=[DEU=DB reguliert (MW);
+                           ENU=Adjusted Profit (LCY)];
+                SourceExpr=AdjCustProfit[3];
+                AutoFormatType=1 }
+
+    { 5157901;4;Field     ;
+                CaptionML=[DEU=DB reguliert %;
+                           ENU=Adjusted Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=AdjProfitPct[3] }
+
+    { 5157900;4;Field     ;
+                CaptionML=[DEU=Regulierung Kosten (MW);
+                           ENU=Adjustment Costs (LCY)];
+                SourceExpr=-AdjmtCostLCY[3];
+                AutoFormatType=1 }
+
+    { 5157899;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatte (MW);
+                           ENU=Inv. Discounts (LCY)];
+                SourceExpr=CustInvDiscAmountLCY[3];
+                AutoFormatType=1 }
+
+    { 5157898;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=CustInvAmountsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157897;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=CustReminderChargeAmtLCY[3];
+                AutoFormatType=1 }
+
+    { 5157896;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=CustFinChargeAmtLCY[3];
+                AutoFormatType=1 }
+
+    { 5157895;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=CustCrMemoAmountsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157894;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=CustPaymentsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157893;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=CustRefundsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157892;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=CustOtherAmountsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157891;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=CustPaymentDiscLCY[3];
+                AutoFormatType=1 }
+
+    { 5157890;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tolerance (LCY)];
+                SourceExpr=CustPaymentDiscTolLCY[3];
+                AutoFormatType=1 }
+
+    { 5157889;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranzen (MW);
+                           ENU=Payment Tolerances (LCY)];
+                SourceExpr=CustPaymentTolLCY[3];
+                AutoFormatType=1 }
+
+    { 5157888;3;Group     ;
+                CaptionML=[DEU=Bis heute;
+                           ENU=To Date] }
+
+    { 5157887;4;Field     ;
+                SourceExpr=Text001;
+                Visible=FALSE }
+
+    { 5157886;4;Field     ;
+                CaptionML=[DEU=Verkauf (MW);
+                           ENU=Sales (LCY)];
+                SourceExpr=CustSalesLCY[4];
+                AutoFormatType=1 }
+
+    { 5157885;4;Field     ;
+                CaptionML=[DEU=Urspr.-Einstandsbeträge (MW);
+                           ENU=Original Costs (LCY)];
+                SourceExpr=CustSalesLCY[4] - CustProfit[4];
+                AutoFormatType=1 }
+
+    { 5157884;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich (MW);
+                           ENU=Original Profit (LCY)];
+                SourceExpr=CustProfit[4];
+                AutoFormatType=1 }
+
+    { 5157883;4;Field     ;
+                CaptionML=[DEU=DB ursprünglich %;
+                           ENU=Original Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=ProfitPct[4] }
+
+    { 5157882;4;Field     ;
+                CaptionML=[DEU=Lagerwerte reguliert (MW);
+                           ENU=Adjusted Costs (LCY)];
+                SourceExpr=CustSalesLCY[4] - CustProfit[4] - AdjmtCostLCY[4];
+                AutoFormatType=1 }
+
+    { 5157881;4;Field     ;
+                CaptionML=[DEU=DB reguliert (MW);
+                           ENU=Adjusted Profit (LCY)];
+                SourceExpr=AdjCustProfit[4];
+                AutoFormatType=1 }
+
+    { 5157880;4;Field     ;
+                CaptionML=[DEU=DB reguliert %;
+                           ENU=Adjusted Profit %];
+                DecimalPlaces=1:1;
+                SourceExpr=AdjProfitPct[4] }
+
+    { 5157879;4;Field     ;
+                CaptionML=[DEU=Regulierung Kosten (MW);
+                           ENU=Adjustment Costs (LCY)];
+                SourceExpr=-AdjmtCostLCY[4];
+                AutoFormatType=1 }
+
+    { 5157878;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatte (MW);
+                           ENU=Inv. Discounts (LCY)];
+                SourceExpr=CustInvDiscAmountLCY[4];
+                AutoFormatType=1 }
+
+    { 5157877;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=CustInvAmountsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157876;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=CustReminderChargeAmtLCY[4];
+                AutoFormatType=1 }
+
+    { 5157875;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=CustFinChargeAmtLCY[4];
+                AutoFormatType=1 }
+
+    { 5157874;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=CustCrMemoAmountsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157873;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=CustPaymentsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157872;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=CustRefundsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157871;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=CustOtherAmountsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157870;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=CustPaymentDiscLCY[4];
+                AutoFormatType=1 }
+
+    { 5157869;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tolerance (LCY)];
+                SourceExpr=CustPaymentDiscTolLCY[4];
+                AutoFormatType=1 }
+
+    { 5157868;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranzen (MW);
+                           ENU=Payment Tolerances (LCY)];
+                SourceExpr=CustPaymentTolLCY[4];
+                AutoFormatType=1 }
+
+    { 5157867;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Visible=IsVendorVisible;
+                Enabled=IsVendorVisible }
+
+    { 5157866;2;Field     ;
+                CaptionML=[DEU=Saldo (MW);
+                           ENU=Balance (LCY)];
+                SourceExpr=VendBalLCY;
+                OnDrillDown=VAR
+                              VendLedgEntry@5157803 : Record 25;
+                              VendorLedgerEntries@5157802 : Page 29;
+                            BEGIN
+                              VendLedgEntry.SETCURRENTKEY("Association No.");
+                              VendLedgEntry.SETRANGE("Association No.","No.");
+                              VendorLedgerEntries.SETTABLEVIEW(VendLedgEntry);
+                              VendorLedgerEntries.RUNMODAL;
+                              CLEAR(VendorLedgerEntries);
+                            END;
+                             }
+
+    { 5157865;2;Field     ;
+                CaptionML=[DEU=Bestellungsbestand (MW);
+                           ENU=Outstanding Orders (LCY)];
+                SourceExpr=VendOutstandingOrdersLCY;
+                OnDrillDown=VAR
+                              PurchLine@5157805 : Record 39;
+                              AssocVend@5157804 : Record 23;
+                              VendFilter@5157803 : Text;
+                              PurchLines@5157802 : Page 518;
+                            BEGIN
+                              AssocVend.SETCURRENTKEY("Association No.");
+                              AssocVend.SETRANGE("Association No.","No.");
+                              VendFilter := '';
+                              IF AssocVend.FINDSET THEN BEGIN
+                                REPEAT
+                                  VendFilter := VendFilter + AssocVend."No." + '|';
+                                UNTIL AssocVend.NEXT = 0;
+                              END;
+                              VendFilter := DELCHR(VendFilter,'>','|');
+                              PurchLine.SETCURRENTKEY("Document Type","Pay-to Vendor No.","Currency Code");
+                              PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
+                              PurchLine.SETFILTER("Pay-to Vendor No.",VendFilter);
+
+                              PurchLines.SETTABLEVIEW(PurchLine);
+                              PurchLines.RUNMODAL;
+                              CLEAR(PurchLines);
+                            END;
+                             }
+
+    { 5157864;2;Field     ;
+                CaptionML=[DEU=Nicht fakt. Lieferbetrag (MW);
+                           ENU=Amt. Rcd. Not Invd. (LCY)];
+                SourceExpr=VendAmtRcdNotInvoicedLCY;
+                OnDrillDown=VAR
+                              PurchLine@5157805 : Record 39;
+                              AssocVend@5157804 : Record 23;
+                              VendFilter@5157803 : Text;
+                              PurchLines@5157802 : Page 518;
+                            BEGIN
+                              AssocVend.SETCURRENTKEY("Association No.");
+                              AssocVend.SETRANGE("Association No.","No.");
+                              VendFilter := '';
+                              IF AssocVend.FINDSET THEN BEGIN
+                                REPEAT
+                                  VendFilter := VendFilter + AssocVend."No." + '|';
+                                UNTIL AssocVend.NEXT = 0;
+                              END;
+                              VendFilter := DELCHR(VendFilter,'>','|');
+                              PurchLine.SETCURRENTKEY("Document Type","Pay-to Vendor No.","Currency Code");
+                              PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
+                              PurchLine.SETFILTER("Pay-to Vendor No.",VendFilter);
+
+                              PurchLines.SETTABLEVIEW(PurchLine);
+                              PurchLines.RUNMODAL;
+                              CLEAR(PurchLines);
+                            END;
+                             }
+
+    { 5157863;2;Field     ;
+                CaptionML=[DEU=Ausstehende Rechnungen (MW);
+                           ENU=Outstanding Invoices (LCY)];
+                SourceExpr=VendOutstandingInvoicesLCY;
+                OnDrillDown=VAR
+                              PurchLine@5157805 : Record 39;
+                              AssocVend@5157804 : Record 23;
+                              VendFilter@5157803 : Text;
+                              PurchLines@5157802 : Page 518;
+                            BEGIN
+                              AssocVend.SETCURRENTKEY("Association No.");
+                              AssocVend.SETRANGE("Association No.","No.");
+                              VendFilter := '';
+                              IF AssocVend.FINDSET THEN BEGIN
+                                REPEAT
+                                  VendFilter := VendFilter + AssocVend."No." + '|';
+                                UNTIL AssocVend.NEXT = 0;
+                              END;
+                              VendFilter := DELCHR(VendFilter,'>','|');
+                              PurchLine.SETCURRENTKEY("Document Type","Pay-to Vendor No.","Currency Code");
+                              PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Invoice);
+                              PurchLine.SETFILTER("Pay-to Vendor No.",VendFilter);
+
+                              PurchLines.SETTABLEVIEW(PurchLine);
+                              PurchLines.RUNMODAL;
+                              CLEAR(PurchLines);
+                            END;
+                             }
+
+    { 5157862;2;Field     ;
+                CaptionML=[DEU=Gesamt (MW);
+                           ENU=Total (LCY)];
+                SourceExpr=VendTotalAmtLCY;
+                AutoFormatType=1 }
+
+    { 5157861;2;Field     ;
+                CaptionML=[DEU=Fällige Beträge (MW);
+                           ENU=Overdue Balance (LCY)];
+                SourceExpr=VendOverdueBalance;
+                CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(CurrentDate)));
+                OnDrillDown=VAR
+                              VendLedgEntry@5157803 : Record 25;
+                              VendorLedgerEntries@5157802 : Page 29;
+                            BEGIN
+                              VendLedgEntry.SETCURRENTKEY("Association No.");
+                              VendLedgEntry.SETRANGE("Association No.","No.");
+                              VendLedgEntry.SETFILTER("Due Date",'<%1',CurrentDate);
+                              VendLedgEntry.SETFILTER("Remaining Amount",'<>0');
+                              VendorLedgerEntries.SETTABLEVIEW(VendLedgEntry);
+                              VendorLedgerEntries.RUNMODAL;
+                              CLEAR(VendorLedgerEntries);
+                            END;
+                             }
+
+    { 5157860;2;Field     ;
+                CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
+                           ENU=Invoiced Prepayment Amount (LCY)];
+                SourceExpr=VendInvoicedPrePmtAmountLCY }
+
+    { 5157859;1;Group     ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchases];
+                Visible=IsVendorVisible;
+                Enabled=IsVendorVisible }
+
+    { 5157858;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157857;3;Group     ;
+                CaptionML=[DEU=Diese Periode;
+                           ENU=This Period] }
+
+    { 5157856;4;Field     ;
+                SourceExpr=VendDateName[1] }
+
+    { 5157855;4;Field     ;
+                CaptionML=[DEU=Einkauf (MW);
+                           ENU=Purchase (LCY)];
+                SourceExpr=VendPurchLCY[1];
+                AutoFormatType=1 }
+
+    { 5157854;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatt (MW);
+                           ENU=Inv. Discount (LCY)];
+                SourceExpr=VendInvDiscAmountLCY[1];
+                AutoFormatType=1 }
+
+    { 5157853;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=VendInvAmountsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157852;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=VendReminderChargeAmtLCY[1];
+                AutoFormatType=1 }
+
+    { 5157851;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=VendFinChargeAmtLCY[1];
+                AutoFormatType=1 }
+
+    { 5157850;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=VendCrMemoAmountsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157849;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=VendPaymentsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157848;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=VendRefundsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157847;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=VendOtherAmountsLCY[1];
+                AutoFormatType=1 }
+
+    { 5157846;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=VendPaymentDiscLCY[1];
+                AutoFormatType=1 }
+
+    { 5157845;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tol. (LCY)];
+                SourceExpr=VendPaymentDiscTolLCY[1];
+                AutoFormatType=1 }
+
+    { 5157844;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranz (MW);
+                           ENU=Pmt. Tolerances (LCY)];
+                SourceExpr=VendPaymentTolLCY[1];
+                AutoFormatType=1 }
+
+    { 5157843;3;Group     ;
+                CaptionML=[DEU=Dieses Jahr;
+                           ENU=This Year] }
+
+    { 5157842;4;Field     ;
+                SourceExpr=Text001;
+                Visible=FALSE }
+
+    { 5157841;4;Field     ;
+                CaptionML=[DEU=Einkauf (MW);
+                           ENU=Purchase (LCY)];
+                SourceExpr=VendPurchLCY[2];
+                AutoFormatType=1 }
+
+    { 5157840;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatt (MW);
+                           ENU=Inv. Discount (LCY)];
+                SourceExpr=VendInvDiscAmountLCY[2];
+                AutoFormatType=1 }
+
+    { 5157839;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=VendInvAmountsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157838;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=VendReminderChargeAmtLCY[2];
+                AutoFormatType=1 }
+
+    { 5157837;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=VendFinChargeAmtLCY[2];
+                AutoFormatType=1 }
+
+    { 5157836;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=VendCrMemoAmountsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157835;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=VendPaymentsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157834;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=VendRefundsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157833;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=VendOtherAmountsLCY[2];
+                AutoFormatType=1 }
+
+    { 5157832;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=VendPaymentDiscLCY[2];
+                AutoFormatType=1 }
+
+    { 5157831;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tol. (LCY)];
+                SourceExpr=VendPaymentDiscTolLCY[2];
+                AutoFormatType=1 }
+
+    { 5157830;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranz (MW);
+                           ENU=Pmt. Tolerances (LCY)];
+                SourceExpr=VendPaymentTolLCY[2];
+                AutoFormatType=1 }
+
+    { 5157829;3;Group     ;
+                CaptionML=[DEU=Vorjahr;
+                           ENU=Last Year] }
+
+    { 5157828;4;Field     ;
+                SourceExpr=Text001;
+                Visible=FALSE }
+
+    { 5157827;4;Field     ;
+                CaptionML=[DEU=Einkauf (MW);
+                           ENU=Purchase (LCY)];
+                SourceExpr=VendPurchLCY[3];
+                AutoFormatType=1 }
+
+    { 5157826;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatt (MW);
+                           ENU=Inv. Discount (LCY)];
+                SourceExpr=VendInvDiscAmountLCY[3];
+                AutoFormatType=1 }
+
+    { 5157825;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=VendInvAmountsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157824;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=VendReminderChargeAmtLCY[3];
+                AutoFormatType=1 }
+
+    { 5157823;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=VendFinChargeAmtLCY[3];
+                AutoFormatType=1 }
+
+    { 5157822;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=VendCrMemoAmountsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157821;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=VendPaymentsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157820;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=VendRefundsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157819;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=VendOtherAmountsLCY[3];
+                AutoFormatType=1 }
+
+    { 5157818;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=VendPaymentDiscLCY[3];
+                AutoFormatType=1 }
+
+    { 5157817;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tol. (LCY)];
+                SourceExpr=VendPaymentDiscTolLCY[3];
+                AutoFormatType=1 }
+
+    { 5157816;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranz (MW);
+                           ENU=Pmt. Tolerances (LCY)];
+                SourceExpr=VendPaymentTolLCY[3];
+                AutoFormatType=1 }
+
+    { 5157815;3;Group     ;
+                CaptionML=[DEU=Bis heute;
+                           ENU=To Date] }
+
+    { 5157814;4;Field     ;
+                SourceExpr=Text001;
+                Visible=FALSE }
+
+    { 5157813;4;Field     ;
+                CaptionML=[DEU=Einkauf (MW);
+                           ENU=Purchase (LCY)];
+                SourceExpr=VendPurchLCY[4];
+                AutoFormatType=1 }
+
+    { 5157812;4;Field     ;
+                CaptionML=[DEU=Rechnungsrabatt (MW);
+                           ENU=Inv. Discount (LCY)];
+                SourceExpr=VendInvDiscAmountLCY[4];
+                AutoFormatType=1 }
+
+    { 5157811;4;Field     ;
+                CaptionML=[DEU=Fakturierter Betrag (MW);
+                           ENU=Inv. Amounts (LCY)];
+                SourceExpr=VendInvAmountsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157810;4;Field     ;
+                CaptionML=[DEU=Mahnbetrag (MW);
+                           ENU=Reminder Amounts (LCY)];
+                SourceExpr=VendReminderChargeAmtLCY[4];
+                AutoFormatType=1 }
+
+    { 5157809;4;Field     ;
+                CaptionML=[DEU=Zinsrechnungsbetrag (MW);
+                           ENU=Fin. Charges (LCY)];
+                SourceExpr=VendFinChargeAmtLCY[4];
+                AutoFormatType=1 }
+
+    { 5157808;4;Field     ;
+                CaptionML=[DEU=Gutgeschriebener Betrag (MW);
+                           ENU=Cr. Memo Amounts (LCY)];
+                SourceExpr=VendCrMemoAmountsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157807;4;Field     ;
+                CaptionML=[DEU=Bezahlt (MW);
+                           ENU=Payments (LCY)];
+                SourceExpr=VendPaymentsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157806;4;Field     ;
+                CaptionML=[DEU=Erstattungen (MW);
+                           ENU=Refunds (LCY)];
+                SourceExpr=VendRefundsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157805;4;Field     ;
+                CaptionML=[DEU=Weitere Beträge (MW);
+                           ENU=Other Amounts (LCY)];
+                SourceExpr=VendOtherAmountsLCY[4];
+                AutoFormatType=1 }
+
+    { 5157804;4;Field     ;
+                CaptionML=[DEU=Skonto (MW);
+                           ENU=Pmt. Discounts (LCY)];
+                SourceExpr=VendPaymentDiscLCY[4];
+                AutoFormatType=1 }
+
+    { 5157803;4;Field     ;
+                CaptionML=[DEU=Skontotoleranz (MW);
+                           ENU=Pmt. Disc. Tol. (LCY)];
+                SourceExpr=VendPaymentDiscTolLCY[4];
+                AutoFormatType=1 }
+
+    { 5157802;4;Field     ;
+                CaptionML=[DEU=Zahlungstoleranz (MW);
+                           ENU=Pmt. Tolerances (LCY)];
+                SourceExpr=VendPaymentTolLCY[4];
+                AutoFormatType=1 }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@5157844 : TextConst 'DEU=Fällige Beträge (MW) per %1;ENU=Overdue Amounts (LCY) as of %1';
+      "###GlobalValues###"@5157864 : Integer;
+      IsCustomerVisible@5157863 : Boolean INDATASET;
+      IsVendorVisible@5157862 : Boolean INDATASET;
+      DateFilterCalc@5157861 : Codeunit 358;
+      CurrentDate@5157860 : Date;
+      i@5157859 : Integer;
+      "###CustValues###"@5157857 : Integer;
+      CustDateFilter@5157856 : ARRAY [4] OF Text[30];
+      CustDateName@5157855 : ARRAY [4] OF Text[30];
+      CustSalesLCY@5157854 : ARRAY [4] OF Decimal;
+      AdjmtCostLCY@5157853 : ARRAY [4] OF Decimal;
+      CustProfit@5157852 : ARRAY [4] OF Decimal;
+      ProfitPct@5157851 : ARRAY [4] OF Decimal;
+      AdjCustProfit@5157850 : ARRAY [4] OF Decimal;
+      AdjProfitPct@5157849 : ARRAY [4] OF Decimal;
+      CustInvDiscAmountLCY@5157848 : ARRAY [4] OF Decimal;
+      CustPaymentDiscLCY@5157847 : ARRAY [4] OF Decimal;
+      CustPaymentDiscTolLCY@5157846 : ARRAY [4] OF Decimal;
+      CustPaymentTolLCY@5157845 : ARRAY [4] OF Decimal;
+      CustReminderChargeAmtLCY@5157842 : ARRAY [4] OF Decimal;
+      CustFinChargeAmtLCY@5157841 : ARRAY [4] OF Decimal;
+      CustCrMemoAmountsLCY@5157840 : ARRAY [4] OF Decimal;
+      CustPaymentsLCY@5157839 : ARRAY [4] OF Decimal;
+      CustRefundsLCY@5157838 : ARRAY [4] OF Decimal;
+      CustOtherAmountsLCY@5157837 : ARRAY [4] OF Decimal;
+      CustInvAmountsLCY@5157836 : ARRAY [4] OF Decimal;
+      Text001@5157843 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
+      Customer@5157835 : Record 18;
+      CustBalLCY@5157834 : Decimal;
+      CustOutstandingOrdersLCY@5157833 : Decimal;
+      CustShippedNotInvoicedLCY@5157832 : Decimal;
+      CustOutstandingInvoicesLCY@5157831 : Decimal;
+      CustServOutstandingOrdersLCY@5157830 : Decimal;
+      CustServShippedNotInvoicedLCY@5157829 : Decimal;
+      CustServOutstandingInvoicesLCY@5157828 : Decimal;
+      CustTotalAmtLCY@5157827 : Decimal;
+      CustCreditLimitLCY@5157826 : Decimal;
+      CustOverdueBalance@5157825 : Decimal;
+      CustInvoicedPrePmtAmountLCY@5157824 : Decimal;
+      "###VendValues###"@5157823 : Integer;
+      VendDateFilter@5157822 : ARRAY [4] OF Text[30];
+      VendDateName@5157821 : ARRAY [4] OF Text[30];
+      VendPurchLCY@5157820 : ARRAY [4] OF Decimal;
+      VendInvDiscAmountLCY@5157819 : ARRAY [4] OF Decimal;
+      VendPaymentDiscLCY@5157818 : ARRAY [4] OF Decimal;
+      VendPaymentDiscTolLCY@5157817 : ARRAY [4] OF Decimal;
+      VendPaymentTolLCY@5157816 : ARRAY [4] OF Decimal;
+      VendReminderChargeAmtLCY@5157815 : ARRAY [4] OF Decimal;
+      VendFinChargeAmtLCY@5157814 : ARRAY [4] OF Decimal;
+      VendCrMemoAmountsLCY@5157813 : ARRAY [4] OF Decimal;
+      VendPaymentsLCY@5157812 : ARRAY [4] OF Decimal;
+      VendRefundsLCY@5157811 : ARRAY [4] OF Decimal;
+      VendOtherAmountsLCY@5157810 : ARRAY [4] OF Decimal;
+      VendInvAmountsLCY@5157809 : ARRAY [4] OF Decimal;
+      VendBalLCY@5157808 : Decimal;
+      VendOutstandingOrdersLCY@5157807 : Decimal;
+      VendOutstandingInvoicesLCY@5157806 : Decimal;
+      VendTotalAmtLCY@5157805 : Decimal;
+      VendOverdueBalance@5157804 : Decimal;
+      VendInvoicedPrePmtAmountLCY@5157803 : Decimal;
+      VendAmtRcdNotInvoicedLCY@5157802 : Decimal;
+      AssocCreditLimitLCY@5157858 : Decimal;
+
+    LOCAL PROCEDURE CalcCustomerValues@5157808();
+    VAR
+      CostCalcMgt@5157802 : Codeunit 5836;
+    BEGIN
+      IsCustomerVisible := TRUE;
+      IsVendorVisible := FALSE;
+      Customer.SETCURRENTKEY("Association No.");
+      Customer.SETRANGE("Association No.","No.");
+      IF Customer.FINDSET THEN BEGIN
+        REPEAT
+          IF CurrentDate <> WORKDATE THEN BEGIN
+            CurrentDate := WORKDATE;
+            DateFilterCalc.CreateAccountingPeriodFilter(CustDateFilter[1],CustDateName[1],CurrentDate,0);
+            DateFilterCalc.CreateFiscalYearFilter(CustDateFilter[2],CustDateName[2],CurrentDate,0);
+            DateFilterCalc.CreateFiscalYearFilter(CustDateFilter[3],CustDateName[3],CurrentDate,-1);
+          END;
+          Customer.SETRANGE("Date Filter",0D,CurrentDate);
+
+          FOR i := 1 TO 4 DO BEGIN
+            Customer.SETFILTER("Date Filter",CustDateFilter[i]);
+      //      Customer.SETFILTER("Association Filter","No.");
+
+            Customer.CALCFIELDS(
+              "Sales (LCY)","Profit (LCY)","Inv. Discounts (LCY)","Inv. Amounts (LCY)","Pmt. Discounts (LCY)",
+              "Pmt. Disc. Tolerance (LCY)","Pmt. Tolerance (LCY)",
+              "Fin. Charge Memo Amounts (LCY)","Cr. Memo Amounts (LCY)","Payments (LCY)",
+              "Reminder Amounts (LCY)","Refunds (LCY)","Other Amounts (LCY)",
+              "Balance (LCY)","Outstanding Orders (LCY)","Shipped Not Invoiced (LCY)","Outstanding Invoices (LCY)",
+              "Outstanding Serv. Orders (LCY)","Serv Shipped Not Invoiced(LCY)","Outstanding Serv.Invoices(LCY)");
+            CustSalesLCY[i] := CustSalesLCY[i] + Customer."Sales (LCY)";
+            CustProfit[i] := CustProfit[i] + (Customer."Profit (LCY)" + CostCalcMgt.NonInvtblCostAmt(Customer));
+            AdjmtCostLCY[i] := AdjmtCostLCY[i] + (CustSalesLCY[i] - CustProfit[i] + CostCalcMgt.CalcCustActualCostLCY(Customer));
+            AdjCustProfit[i] := AdjCustProfit[i] + ((Customer."Profit (LCY)" + CostCalcMgt.NonInvtblCostAmt(Customer)) + AdjmtCostLCY[i]);
+
+            IF Customer."Sales (LCY)" <> 0 THEN BEGIN
+              ProfitPct[i] := ROUND(100 * CustProfit[i] / CustSalesLCY[i],0.1);
+              AdjProfitPct[i] := ROUND(100 * AdjCustProfit[i] / CustSalesLCY[i],0.1);
+            END ELSE BEGIN
+              ProfitPct[i] := 0;
+              AdjProfitPct[i] := 0;
+            END;
+
+            CustInvAmountsLCY[i] := CustInvAmountsLCY[i] + Customer."Inv. Amounts (LCY)";
+            CustInvDiscAmountLCY[i] := CustInvDiscAmountLCY[i] + Customer."Inv. Discounts (LCY)";
+            CustPaymentDiscLCY[i] := CustPaymentDiscLCY[i] + Customer."Pmt. Discounts (LCY)";
+            CustPaymentDiscTolLCY[i] := CustPaymentDiscTolLCY[i] + Customer."Pmt. Disc. Tolerance (LCY)";
+            CustPaymentTolLCY[i] := CustPaymentTolLCY[i] + Customer."Pmt. Tolerance (LCY)";
+            CustReminderChargeAmtLCY[i] := CustReminderChargeAmtLCY[i] + Customer."Reminder Amounts (LCY)";
+            CustFinChargeAmtLCY[i] := CustFinChargeAmtLCY[i] + Customer."Fin. Charge Memo Amounts (LCY)";
+            CustCrMemoAmountsLCY[i] := CustCrMemoAmountsLCY[i] + Customer."Cr. Memo Amounts (LCY)";
+            CustPaymentsLCY[i] := CustPaymentsLCY[i] + Customer."Payments (LCY)";
+            CustRefundsLCY[i] := CustRefundsLCY[i] + Customer."Refunds (LCY)";
+            CustOtherAmountsLCY[i] := CustOtherAmountsLCY[i] + Customer."Other Amounts (LCY)";
+          END;
+          CustBalLCY := CustBalLCY + Customer."Balance (LCY)";
+          CustOutstandingOrdersLCY := CustOutstandingOrdersLCY + Customer."Outstanding Orders (LCY)";
+          CustShippedNotInvoicedLCY := CustShippedNotInvoicedLCY + Customer."Shipped Not Invoiced (LCY)";
+          CustOutstandingInvoicesLCY := CustOutstandingInvoicesLCY + Customer."Outstanding Invoices (LCY)";
+          CustServOutstandingOrdersLCY := CustServOutstandingOrdersLCY + Customer."Outstanding Serv. Orders (LCY)";
+          CustServShippedNotInvoicedLCY := CustServShippedNotInvoicedLCY + Customer."Serv Shipped Not Invoiced(LCY)";
+          CustServOutstandingInvoicesLCY := CustServOutstandingInvoicesLCY + Customer."Outstanding Serv.Invoices(LCY)";
+          CustTotalAmtLCY := CustTotalAmtLCY + Customer.GetTotalAmountLCY;
+          CustCreditLimitLCY := CustCreditLimitLCY + Customer."Credit Limit (LCY)";
+          CustOverdueBalance := CustOverdueBalance + Customer.CalcOverdueBalance;
+          CustInvoicedPrePmtAmountLCY := CustInvoicedPrePmtAmountLCY + Customer.GetInvoicedPrepmtAmountLCY;
+
+          Customer.SETRANGE("Date Filter",0D,CurrentDate);
+        UNTIL Customer.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcVendorValues@5157809();
+    VAR
+      Vendor@5157802 : Record 23;
+    BEGIN
+      IsCustomerVisible := FALSE;
+      IsVendorVisible := TRUE;
+      Vendor.SETCURRENTKEY("Association No.");
+      Vendor.SETRANGE("Association No.","No.");
+      IF Vendor.FINDSET THEN BEGIN
+        REPEAT
+          IF CurrentDate <> WORKDATE THEN BEGIN
+            CurrentDate := WORKDATE;
+            DateFilterCalc.CreateAccountingPeriodFilter(VendDateFilter[1],VendDateName[1],CurrentDate,0);
+            DateFilterCalc.CreateFiscalYearFilter(VendDateFilter[2],VendDateName[2],CurrentDate,0);
+            DateFilterCalc.CreateFiscalYearFilter(VendDateFilter[3],VendDateName[3],CurrentDate,-1);
+          END;
+
+          Vendor.SETRANGE("Date Filter",0D,CurrentDate);
+
+          FOR i := 1 TO 4 DO BEGIN
+            Vendor.SETFILTER("Date Filter",VendDateFilter[i]);
+            Vendor.CALCFIELDS(
+              "Purchases (LCY)","Inv. Discounts (LCY)","Inv. Amounts (LCY)","Pmt. Discounts (LCY)",
+              "Pmt. Disc. Tolerance (LCY)","Pmt. Tolerance (LCY)",
+              "Fin. Charge Memo Amounts (LCY)","Cr. Memo Amounts (LCY)","Payments (LCY)",
+              "Reminder Amounts (LCY)","Refunds (LCY)","Other Amounts (LCY)",
+              "Balance (LCY)","Outstanding Orders (LCY)","Amt. Rcd. Not Invoiced (LCY)","Outstanding Invoices (LCY)");
+            VendPurchLCY[i] := VendPurchLCY[i] + Vendor."Purchases (LCY)";
+            VendInvDiscAmountLCY[i] := VendInvDiscAmountLCY[i] + Vendor."Inv. Discounts (LCY)";
+            VendInvAmountsLCY[i] := VendInvAmountsLCY[i] + Vendor."Inv. Amounts (LCY)";
+            VendPaymentDiscLCY[i] := VendPaymentDiscLCY[i] + Vendor."Pmt. Discounts (LCY)";
+            VendPaymentDiscTolLCY[i] := VendPaymentDiscTolLCY[i] + Vendor."Pmt. Disc. Tolerance (LCY)";
+            VendPaymentTolLCY[i] := VendPaymentTolLCY[i] + Vendor."Pmt. Tolerance (LCY)";
+            VendReminderChargeAmtLCY[i] := VendReminderChargeAmtLCY[i] + Vendor."Reminder Amounts (LCY)";
+            VendFinChargeAmtLCY[i] := VendFinChargeAmtLCY[i] + Vendor."Fin. Charge Memo Amounts (LCY)";
+            VendCrMemoAmountsLCY[i] := VendCrMemoAmountsLCY[i] + Vendor."Cr. Memo Amounts (LCY)";
+            VendPaymentsLCY[i] := VendPaymentsLCY[i] + Vendor."Payments (LCY)";
+            VendRefundsLCY[i] := VendRefundsLCY[i] + Vendor."Refunds (LCY)";
+            VendOtherAmountsLCY[i] := VendOtherAmountsLCY[i] + Vendor."Other Amounts (LCY)";
+          END;
+          VendBalLCY := VendBalLCY + Vendor."Balance (LCY)";
+          VendOutstandingOrdersLCY := VendOutstandingOrdersLCY + Vendor."Outstanding Orders (LCY)";
+          VendAmtRcdNotInvoicedLCY := VendAmtRcdNotInvoicedLCY + Vendor."Amt. Rcd. Not Invoiced (LCY)";
+          VendOutstandingInvoicesLCY := VendOutstandingInvoicesLCY + Vendor."Outstanding Invoices (LCY)";
+          VendTotalAmtLCY := VendTotalAmtLCY + Vendor.GetTotalAmountLCY;
+          VendOverdueBalance := VendOverdueBalance + Vendor.CalcOverDueBalance;
+          VendInvoicedPrePmtAmountLCY := VendInvoicedPrePmtAmountLCY + Vendor.GetInvoicedPrepmtAmountLCY;
+
+          Vendor.SETRANGE("Date Filter",0D,CurrentDate);
+        UNTIL Vendor.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE ClearGlobals@5157802();
+    BEGIN
+      CLEAR(CustSalesLCY);
+      CLEAR(CustProfit);
+      CLEAR(AdjmtCostLCY);
+      CLEAR(AdjCustProfit);
+      CLEAR(ProfitPct);
+      CLEAR(AdjProfitPct);
+      CLEAR(CustInvAmountsLCY);
+      CLEAR(CustInvDiscAmountLCY);
+      CLEAR(CustPaymentDiscLCY);
+      CLEAR(CustPaymentDiscTolLCY);
+      CLEAR(CustPaymentTolLCY);
+      CLEAR(CustReminderChargeAmtLCY);
+      CLEAR(CustFinChargeAmtLCY);
+      CLEAR(CustCrMemoAmountsLCY);
+      CLEAR(CustPaymentsLCY);
+      CLEAR(CustRefundsLCY);
+      CLEAR(CustOtherAmountsLCY);
+      CustBalLCY := 0;
+      CustOutstandingOrdersLCY := 0;
+      CustShippedNotInvoicedLCY := 0;
+      CustOutstandingInvoicesLCY := 0;
+      CustServOutstandingOrdersLCY := 0;
+      CustServShippedNotInvoicedLCY := 0;
+      CustServOutstandingInvoicesLCY := 0;
+      CustTotalAmtLCY := 0;
+      CustCreditLimitLCY := 0;
+      CustOverdueBalance := 0;
+      CustInvoicedPrePmtAmountLCY := 0;
+
+      CLEAR(VendPurchLCY);
+      CLEAR(VendInvDiscAmountLCY);
+      CLEAR(VendInvAmountsLCY);
+      CLEAR(VendPaymentDiscLCY);
+      CLEAR(VendPaymentDiscTolLCY);
+      CLEAR(VendPaymentTolLCY);
+      CLEAR(VendReminderChargeAmtLCY);
+      CLEAR(VendFinChargeAmtLCY);
+      CLEAR(VendCrMemoAmountsLCY);
+      CLEAR(VendPaymentsLCY);
+      CLEAR(VendRefundsLCY);
+      CLEAR(VendOtherAmountsLCY);
+      VendBalLCY := 0;
+      VendOutstandingOrdersLCY := 0;
+      VendAmtRcdNotInvoicedLCY := 0;
+      VendOutstandingInvoicesLCY := 0;
+      VendTotalAmtLCY := 0;
+      VendOverdueBalance := 0;
+      VendInvoicedPrePmtAmountLCY := 0;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.11.16   Extended Application (Extension)
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

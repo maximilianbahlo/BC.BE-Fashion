@@ -1,0 +1,127 @@
+﻿OBJECT Table 5079322 Printjob Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Document No.,Item No.;
+    OnDelete=VAR
+               PrintjobEntryPrices_LT@5079201 : Record 5079323;
+             BEGIN
+               PrintjobEntryPrices_LT.RESET;
+               PrintjobEntryPrices_LT.SETRANGE("Document No.","Document No.");
+               PrintjobEntryPrices_LT.SETRANGE("Entry No.","Entry No.");
+               IF NOT PrintjobEntryPrices_LT.ISEMPTY THEN
+                 PrintjobEntryPrices_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Druckauftragsposten;
+               ENU=Printjob Entry];
+    LookupPageID=Page5079323;
+    DrillDownPageID=Page5079323;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 4   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung;
+                                                                    ENU=Purchase,Sale,Pos. Adjmt.,Neg. Adjmt.,Transfer];
+                                                   OptionString=Purchase,Sale,Pos. Adjmt.,Neg. Adjmt.,Transfer }
+    { 5   ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 6   ;   ;Source Document No. ;Code20        ;CaptionML=[DEU=Urspr.-Belegnr.;
+                                                              ENU=Source Document No.] }
+    { 8   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 12  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 100 ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 110 ;   ;Colour              ;Code35        ;CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 111 ;   ;Size Run            ;Code10        ;CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 112 ;   ;Size                ;Code10        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 113 ;   ;Size Sequence       ;Integer       ;CaptionML=[DEU=Größenreihenfolge;
+                                                              ENU=Size Sequence];
+                                                   Description=beterna MTH 15.02.17 }
+    { 114 ;   ;Item Category Code  ;Code10        ;CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 115 ;   ;Season              ;Code10        ;CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code] }
+    { 116 ;   ;Material            ;Code10        ;CaptionML=[DEU=Material;
+                                                              ENU=Material] }
+    { 117 ;   ;Pattern             ;Code10        ;CaptionML=[DEU=Muster;
+                                                              ENU=Pattern] }
+    { 125 ;   ;Label Type          ;Code10        ;TableRelation="Label Type";
+                                                   CaptionML=[DEU=Etikettentyp;
+                                                              ENU=Label Type] }
+    { 129 ;   ;Supplier            ;Code20        ;CaptionML=[DEU=Lieferer des Postens;
+                                                              ENU=Supplier] }
+    { 136 ;   ;Ident Numbers Type  ;Option        ;CaptionML=[DEU=Identnummerntyp;
+                                                              ENU=Ident Numbers Type];
+                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
+                                                                    ENU=Default,Single Ident,Group Ident,EAN];
+                                                   OptionString=Default,Single Ident,Group Ident,EAN }
+    { 137 ;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+                                                              ENU=Lot No.] }
+    { 138 ;   ;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code];
+                                                   Description=USC 13.04.11 Code13 => Code20, TableRelation }
+    { 139 ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+                                                              ENU=Serial No.] }
+    { 141 ;   ;Label Price         ;Decimal       ;CaptionML=[DEU=Etikettenpreis;
+                                                              ENU=Label Price] }
+    { 161 ;   ;Printed             ;Integer       ;CaptionML=[DEU=Gedruckt;
+                                                              ENU=Printed] }
+    { 180 ;   ;Source Document Line No.;Integer   ;CaptionML=[DEU=Urspr.-Belegzeilennr.;
+                                                              ENU=Source Document Line No.] }
+    { 181 ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 182 ;   ;Reservation Entry No.;Integer      ;CaptionML=[DEU=Reservierungspostennr.;
+                                                              ENU=Reservation Entry No.] }
+    { 183 ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 184 ;   ;Barcode Picture     ;BLOB          ;CaptionML=[DEU=Barcode Bild;
+                                                              ENU=Barcode Picture];
+                                                   SubType=Bitmap }
+  }
+  KEYS
+  {
+    {    ;Document No.,Entry No.                  ;Clustered=Yes }
+    {    ;Document No.,Item No.,Printed           ;SumIndexFields=Quantity }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      beterna MTH 15.02.17 #1083 Feld 113 "Size Sequence"
+    }
+    END.
+  }
+}
+

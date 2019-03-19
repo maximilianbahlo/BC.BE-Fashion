@@ -1,0 +1,70 @@
+﻿OBJECT Page 99510 User Profile Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.05.12;
+    Time=13:23:40;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table99506;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  "Entry Delay (msec)" := xRec."Entry Delay (msec)";
+                  "Next Activity Delay (msec)" := xRec."Next Activity Delay (msec)"
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300000;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300002;1 ;ActionGroup;
+                      CaptionML=ENU=Lines;
+                      Visible=FALSE }
+      { 1117300001;2 ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=ENU=Card;
+                      Visible=FALSE;
+                      Image=Card;
+                      OnAction=BEGIN
+                                 IF PAGE.RUNMODAL(PAGE::"User Profile Line Card",Rec) = ACTION::LookupOK THEN
+                                   MODIFY;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Job Profile No." }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Number of Repetitions" }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Entry Delay (msec)" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Next Activity Delay (msec)" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

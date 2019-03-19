@@ -1,0 +1,80 @@
+﻿OBJECT Page 5407769 EDI Export List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EDI Export Liste;
+               ENU=EDI Export List];
+    SourceTable=Table5407711;
+    PageType=List;
+    CardPageID=EDI Export;
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 71502;2  ;Field     ;
+                SourceExpr="No." }
+
+    { 71503;2  ;Field     ;
+                SourceExpr=Description }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 72300;2  ;Field     ;
+                SourceExpr="Document Type" }
+
+    { 71506;2  ;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 72301;2  ;Field     ;
+                SourceExpr="OUT INVRPT Document Type" }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="Inventory Location Code" }
+
+    { 72303;2  ;Field     ;
+                SourceExpr="OUT INVRPT Document No." }
+
+    { 72304;2  ;Field     ;
+                SourceExpr="Transfer from Location Code" }
+
+    { 72305;2  ;Field     ;
+                SourceExpr="Transfer To Location Code" }
+
+    { 72306;2  ;Field     ;
+                SourceExpr="OUT INVRPT Type" }
+
+    { 71508;2  ;Field     ;
+                SourceExpr="Posting Date From" }
+
+    { 71509;2  ;Field     ;
+                SourceExpr="Posting Date To" }
+
+    { 71510;2  ;Field     ;
+                SourceExpr="EDI Export Entry Created" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,230 @@
+﻿OBJECT Page 5407779 IN SLSRPT Archive List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN SLSRPT Archiv Übersicht;
+               ENU=IN SLSRPT Archive List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407717;
+    PageType=List;
+    CardPageID=IN SLSRPT Archive;
+    ActionList=ACTIONS
+    {
+      { 71540   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 71539   ;1   ;Action    ;
+                      Name=Open Document;
+                      CaptionML=DEU=Öffne VK-Rechnungs Belege;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesInvoiceHeader_LT@71500 : Record 112;
+                                 Text001_L@71501 : TextConst 'DEU=Es konnten keine Geb. Verkaufsrechnungen gefunden werden.;ENU=No Documents Existing.';
+                               BEGIN
+                                 // BEDAV OL CZ 14.11.14
+                                 SalesInvoiceHeader_LT.RESET;
+
+                                 // BEDAV BL 27.05.2016 ...
+                                 SalesInvoiceHeader_LT.SETRANGE("Source Type",DATABASE::"IN SLSRPT Header");
+                                 SalesInvoiceHeader_LT.SETRANGE("Source No.","No.");
+                                 SalesInvoiceHeader_LT.SETRANGE("Source Subtype",0);
+
+                                 //Statt:
+                                 // SalesInvoiceHeader_LT.SETRANGE("Created from IN SLSRPT",TRUE);
+                                 // SalesInvoiceHeader_LT.SETRANGE("IN SLSRPT No.","No.");
+                                 // ... BEDAV BL 27.05.2016
+
+                                 IF SalesInvoiceHeader_LT.FINDSET THEN BEGIN
+                                   PAGE.RUN(0,SalesInvoiceHeader_LT);
+                                 END ELSE
+                                   MESSAGE(Text001_L);
+                               END;
+                                }
+      { 71538   ;1   ;Action    ;
+                      Name=Open Document 2;
+                      CaptionML=DEU=Öffne VK-Gutschrifts Belege;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesCrMemoHeader_LT@71500 : Record 114;
+                                 Text001_L@71501 : TextConst 'DEU=Es konnten keine Geb. Verkaufsgutschriften gefunden werden.;ENU=No Documents Existing.';
+                               BEGIN
+                                 // BEDAV OL CZ 27.11.14
+                                 SalesCrMemoHeader_LT.RESET;
+
+                                 // BEDAV BL 27.05.2016 ...
+                                 SalesCrMemoHeader_LT.SETRANGE("Source Type",DATABASE::"IN SLSRPT Header");
+                                 SalesCrMemoHeader_LT.SETRANGE("Source No.","No.");
+                                 SalesCrMemoHeader_LT.SETRANGE("Source Subtype",0);
+
+                                 //statt:
+                                 // SalesCrMemoHeader_LT.SETRANGE("Created from IN SLSRPT",TRUE);
+                                 // SalesCrMemoHeader_LT.SETRANGE("IN SLSRPT No.","No.");
+                                 // ... BEDAV BL 27.05.2016
+
+                                 IF SalesCrMemoHeader_LT.FINDSET THEN BEGIN
+                                   PAGE.RUN(0,SalesCrMemoHeader_LT);
+                                 END ELSE
+                                   MESSAGE(Text001_L);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 71536;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71535;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 71534;2  ;Field     ;
+                SourceExpr="No." }
+
+    { 71544;2  ;Field     ;
+                SourceExpr="Version No." }
+
+    { 71533;2  ;Field     ;
+                SourceExpr="Has Error" }
+
+    { 71532;2  ;Field     ;
+                SourceExpr="Error Text" }
+
+    { 71531;2  ;Field     ;
+                SourceExpr="Document created" }
+
+    { 71530;2  ;Field     ;
+                SourceExpr="Document Type";
+                Visible=False }
+
+    { 71529;2  ;Field     ;
+                SourceExpr="Document No." }
+
+    { 71528;2  ;Field     ;
+                SourceExpr="Document Creation Date" }
+
+    { 71527;2  ;Field     ;
+                SourceExpr="Document Creation Time" }
+
+    { 71537;2  ;Field     ;
+                SourceExpr="Manual Archived" }
+
+    { 71541;2  ;Field     ;
+                SourceExpr="Time Archived" }
+
+    { 71542;2  ;Field     ;
+                SourceExpr="Date Archived" }
+
+    { 71543;2  ;Field     ;
+                SourceExpr="Archived By" }
+
+    { 71526;2  ;Field     ;
+                SourceExpr="Import Date" }
+
+    { 71525;2  ;Field     ;
+                SourceExpr="Import Time" }
+
+    { 71524;2  ;Field     ;
+                SourceExpr="File Name" }
+
+    { 71523;2  ;Field     ;
+                SourceExpr="Event No." }
+
+    { 71522;2  ;Field     ;
+                SourceExpr="Document Date (internal)" }
+
+    { 71521;2  ;Field     ;
+                SourceExpr="Sales Period Beginning (int.)" }
+
+    { 71520;2  ;Field     ;
+                SourceExpr="Sales Period End (internal)" }
+
+    { 71519;2  ;Field     ;
+                SourceExpr="Bill-to Customer No." }
+
+    { 71518;2  ;Field     ;
+                SourceExpr="Currency Code (internal)" }
+
+    { 71517;2  ;Field     ;
+                SourceExpr="Record Key" }
+
+    { 71516;2  ;Field     ;
+                SourceExpr="Message Name" }
+
+    { 71515;2  ;Field     ;
+                SourceExpr="Message Version" }
+
+    { 71514;2  ;Field     ;
+                SourceExpr="Message Release" }
+
+    { 71513;2  ;Field     ;
+                SourceExpr="ID Receiver" }
+
+    { 71512;2  ;Field     ;
+                SourceExpr="ID Sender" }
+
+    { 71511;2  ;Field     ;
+                SourceExpr="Record Key 2" }
+
+    { 71510;2  ;Field     ;
+                SourceExpr="Salesreport No." }
+
+    { 71509;2  ;Field     ;
+                SourceExpr="Document Date" }
+
+    { 71508;2  ;Field     ;
+                SourceExpr="Sales Period Beginning" }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="Sales Period End" }
+
+    { 71506;2  ;Field     ;
+                SourceExpr="GLN Sender/Seller" }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="GLN Receiver/Supplier" }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 71503;2  ;Field     ;
+                SourceExpr="Purchasing Department" }
+
+    { 71502;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 71501;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 71500;1  ;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 27.05.2016 : Anpassung an gelöschte Felder in SlsCrMemo & SlsInvoice
+    }
+    END.
+  }
+}
+

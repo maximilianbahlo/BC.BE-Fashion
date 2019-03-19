@@ -1,0 +1,84 @@
+﻿OBJECT Table 5053320 POS-WS Item Inventory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS-WS Lagerbestand;
+               ENU=POS-WS Item Inventory;
+               ESP=Inventario elemento TPV-WS;
+               FRA=Stock articles caisse WS;
+               ITA=Magazzino articoli POS-WS;
+               DES=POS-WS Lagerbestand;
+               DEA=POS-WS Lagerbestand];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Laufende Nummer;
+                                                              ENU=Entry No.;
+                                                              ESP=Nº ser.;
+                                                              FRA=Nº de série;
+                                                              ITA=Num. di serie;
+                                                              DES=laufende Nummer;
+                                                              DEA=laufende Nummer] }
+    { 2   ;   ;Location            ;Code10        ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item.No.;
+                                                   CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnummer;
+                                                              DEA=Artikelnummer] }
+    { 4   ;   ;Item Variant        ;Code10        ;TableRelation="Item Variant".Code;
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Item Variant;
+                                                              ESP=Código variante;
+                                                              FRA=Code variante;
+                                                              ITA=Codice variante;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 6   ;   ;Inventory           ;Decimal       ;CaptionML=[DEU=Lagerbestand;
+                                                              ENU=Inventory;
+                                                              ESP=Inventario;
+                                                              FRA=Stock;
+                                                              ITA=Magazzino;
+                                                              DES=Lagerbestand;
+                                                              DEA=Lagerbestand];
+                                                   DecimalPlaces=0:2 }
+    { 7   ;   ;Sequence            ;Integer        }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Location,Item No.,Item Variant;Clustered=Yes }
+    {    ;Entry No.,Location,Item No.,Sequence     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

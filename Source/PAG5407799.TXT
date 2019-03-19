@@ -1,0 +1,283 @@
+﻿OBJECT Page 5407799 File Transfer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,FT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dateiübertragung;
+               ENU=File Transfer];
+    SourceTable=Table5407798;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 SetEditable();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079236 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079235 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Dateiübertragung;
+                                 ENU=Job &Queue];
+                      Image=CheckList }
+      { 5079234 ;2   ;Action    ;
+                      Name=ResetStatus;
+                      CaptionML=[DEU=Status auf 'Bereit' festlegen;
+                                 ENU=Set Status to Ready];
+                      ToolTipML=[DEU=Ändert den Status des ausgewählten Postens.;
+                                 ENU=Change the status of the selected entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ResetStatus;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.Restart(Rec);
+                               END;
+                                }
+      { 5079233 ;2   ;Action    ;
+                      Name=Suspend;
+                      CaptionML=[DEU=Auf 'Abwarten' setzen;
+                                 ENU=Set On Hold];
+                      ToolTipML=[DEU=Ändert den Status des ausgewählten Postens.;
+                                 ENU=Change the status of the selected entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Pause;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.OnHold(Rec);
+                               END;
+                                }
+      { 5079232 ;2   ;Action    ;
+                      Name=ShowError;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Error];
+                      ToolTipML=[DEU=Zeigt die Fehlermeldung an, durch die der Posten beendet wurde.;
+                                 ENU=Show the error message that has stopped the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Error;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.ShowErrorMessage(Rec);
+                               END;
+                                }
+      { 5079231 ;2   ;Action    ;
+                      Name=StartTransfer;
+                      CaptionML=[DEU=Übertragung starten;
+                                 ENU=Start Transfer];
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProcessFileTransfer_LC@1117300000 : Codeunit 5407724;
+                               BEGIN
+                                 ProcessFileTransfer_LC.RUN(Rec);
+                               END;
+                                }
+      { 5079230 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079229 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Dateiübertragung;
+                                 ENU=Job &Queue];
+                      Image=CheckList }
+      { 5079228 ;2   ;Action    ;
+                      Name=LogEntries;
+                      CaptionML=[DEU=Protokolleinträge;
+                                 ENU=Log Entries];
+                      ToolTipML=[DEU=Zeigt die Aufgabenwarteschlangen-Protokolleinträge an.;
+                                 ENU=View the job queue log entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5407801;
+                      RunPageView=SORTING(Event No.,Event Date)
+                                  ORDER(Descending);
+                      RunPageLink=Source No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Log;
+                      PromotedCategory=Process }
+      { 5079227 ;2   ;Action    ;
+                      Name=ShowOrCreateJobQueueEntry;
+                      CaptionML=[DEU=Aufgabenwarteschlangenposten;
+                                 ENU=Show or create Job Queue Entry];
+                      ToolTipML=[DEU=Zeigt den Datensatz für die ausgewählte Dateiübertragung an.;
+                                 ENU=Show the record for the selected file transfer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ViewDetails;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.ShowOrCreateJobQueueEntryFromFileTransferHeader(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079226;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079225;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079224;2;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Transfer Type";
+                OnValidate=BEGIN
+                             SetEditable();
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079222;2;Field     ;
+                SourceExpr=Status }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Sequence }
+
+    { 5079219;2;Group     ;
+                CaptionML=[DEU=Entfernter Server;
+                           ENU=Remote Server];
+                GroupType=Group }
+
+    { 5079218;3;Field     ;
+                SourceExpr=Server }
+
+    { 5079217;3;Field     ;
+                SourceExpr=Port;
+                Editable=Editable_G }
+
+    { 5079216;3;Field     ;
+                SourceExpr=Username;
+                Editable=Editable_G }
+
+    { 5079215;3;Field     ;
+                SourceExpr=Password;
+                Editable=Editable_G }
+
+    { 5079214;2;Group     ;
+                CaptionML=[DEU=Einstellung;
+                           ENU=Settings];
+                GroupType=Group }
+
+    { 5079213;3;Field     ;
+                SourceExpr="Sleep Time Between Files" }
+
+    { 5079212;3;Field     ;
+                SourceExpr="Max. No. of Filetransfers" }
+
+    { 5079211;3;Field     ;
+                SourceExpr="Deactivate MD5 Check" }
+
+    { 5079210;3;Field     ;
+                SourceExpr="COMMIT Before Transfer" }
+
+    { 5079209;3;Field     ;
+                SourceExpr="COMMIT After Transfer" }
+
+    { 5079208;3;Field     ;
+                ToolTipML=[DEU=Setzen Sie einen Herkunftsnummer zur Nutzung eines Parameters in den Aufgabenwarteschlangenposten;
+                           ENU=Set a Source Table No. for a Job Queue Parameter.];
+                SourceExpr="Source Table No.";
+                Importance=Additional }
+
+    { 5079207;3;Field     ;
+                SourceExpr="Source Table Name";
+                Importance=Additional }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Last Modification User ID";
+                Importance=Additional }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Last Modification Date";
+                Importance=Additional }
+
+    { 5079204;3;Field     ;
+                SourceExpr="Last Modification Time";
+                Importance=Additional }
+
+    { 5079203;1;Part      ;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407800;
+                PartType=Page }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Editable_G@1117300000 : Boolean;
+
+    LOCAL PROCEDURE SetEditable@1117300000();
+    BEGIN
+      IF Rec."Transfer Type" IN [Rec."Transfer Type"::"FTP Transfer", Rec."Transfer Type"::"FTPS Transfer", Rec."Transfer Type"::"SFTP Transfer"] THEN BEGIN
+        Editable_G := TRUE;
+      END ELSE
+        Editable_G := FALSE;
+    END;
+
+    LOCAL PROCEDURE AssistEdit@1117300001(xFileTransferHeader_PT@1117300000 : Record 5407798) : Boolean;
+    VAR
+      FileTransferHeader_LT@1117300001 : Record 5407798;
+      FileTransferHeader2_LT@1117300004 : Record 5407798;
+      FileTransferSetup_LT@1117300002 : Record 5407801;
+      NoSeriesManagement_LC@1117300003 : Codeunit 396;
+      Text001_L@1117300005 : TextConst 'DEU=%1 %2 ist bereits vorhanden.;ENU=%1 %2 already exists.';
+    BEGIN
+      FileTransferHeader_LT.COPY(Rec);
+      FileTransferSetup_LT.GET;
+      FileTransferSetup_LT.TESTFIELD("File Transfer Nos.");
+      IF NoSeriesManagement_LC.SelectSeries(FileTransferSetup_LT."File Transfer Nos.",
+        xFileTransferHeader_PT."No. Series",FileTransferHeader_LT."No. Series") THEN
+      BEGIN
+        NoSeriesManagement_LC.SetSeries(FileTransferHeader_LT."No.");
+        IF FileTransferHeader2_LT.GET(FileTransferHeader_LT."No.") THEN
+          ERROR(Text001_L,FileTransferHeader_LT.TABLECAPTION,FileTransferHeader_LT."No.");
+        Rec := FileTransferHeader_LT;
+        EXIT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,71 @@
+﻿OBJECT Codeunit 5053740 POS Omnichannel Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.09.17;
+    Time=12:28:13;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50002 : TextConst 'DEU=Es sind Omnichannel-Aufträge vorhanden.;ENU=There are Omnichannel orders available.;DES=Es sind Omnichannel-Aufträge vorhanden.;DEA=Es sind Omnichannel-Aufträge vorhanden.';
+      Text002_G@50000 : TextConst 'DEU=Es gibt nichts zu bestätigen.;ENU=There are nothing to confirm.;DES=Es gibt nichts zu bestätigen.;DEA=Es gibt nichts zu bestätigen.';
+      TableInstanceMgt_LC@50001 : Codeunit 5053348;
+
+    PROCEDURE CheckForOmnichannel@50008() : Boolean;
+    VAR
+      CashRegisterSetup_LT@50001 : Record 5053250;
+      OmnichannelHeader_LT@50000 : Record 5053366;
+    BEGIN
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      OmnichannelHeader_LT.SETRANGE("Location Code", CashRegisterSetup_LT.Location);
+      OmnichannelHeader_LT.SETRANGE("All Parts Confirmed from Store", FALSE);
+      IF OmnichannelHeader_LT.FINDFIRST THEN BEGIN
+        MESSAGE(Text001_G);
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE ShowOverview@50000();
+    BEGIN
+
+      COMMIT;
+      PAGE.RUNMODAL(5053413);
+    END;
+
+    PROCEDURE ShowConfirmation@50001();
+    VAR
+      CashRegisterSetup_LT@50001 : Record 5053250;
+      OmnichannelHeader_LT@50000 : Record 5053366;
+    BEGIN
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      OmnichannelHeader_LT.SETRANGE("Location Code", CashRegisterSetup_LT.Location);
+      OmnichannelHeader_LT.SETFILTER(OmnichannelHeader_LT."Type Of Message", '%1|%2', OmnichannelHeader_LT."Type Of Message"::ClickCollect, OmnichannelHeader_LT."Type Of Message"::DelToStoreWithPay);
+      OmnichannelHeader_LT.SETRANGE("All Parts Confirmed from Store", FALSE);
+      IF OmnichannelHeader_LT.FINDFIRST THEN BEGIN
+        COMMIT;
+        PAGE.RUNMODAL(5053416, OmnichannelHeader_LT);
+      END ELSE
+        MESSAGE(Text002_G);
+    END;
+
+    BEGIN
+    {
+
+      // TC100068
+    }
+    END.
+  }
+}
+

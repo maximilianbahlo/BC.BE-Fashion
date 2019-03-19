@@ -1,0 +1,349 @@
+﻿OBJECT Page 5053612 POS Web Designer Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Web Designer Karte;
+               ENU=Web Designer Card;
+               ESP=tarjeta de diseñador de páginas web;
+               FRA=carte Web designer;
+               ITA=Scheda Web designer;
+               DES=Web Designer Karte;
+               DEA=Web Designer Karte];
+    SourceTable=Table5053701;
+    PageType=Card;
+    OnOpenPage=VAR
+                 Color_LT@1117300000 : Record 5053608;
+                 Font_LT@1117300001 : Record 5053609;
+               BEGIN
+
+                 Color_LT.Initialize;
+                 Font_LT.Initialize;
+               END;
+
+    OnAfterGetRecord=BEGIN
+
+                       Image_G := "Background Image".HASVALUE;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300029;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300030;1 ;Action    ;
+                      Name=UploadBackgroundImg;
+                      CaptionML=[DEU=Hintergrundbild laden;
+                                 ENU=Load background image;
+                                 ESP=Cargar imagen de fondo;
+                                 FRA=Charger l'image d'arrière-plan;
+                                 ITA=Carica immagine di sfondo;
+                                 DES=Hintergrundbild laden;
+                                 DEA=Hintergrundbild laden];
+                      Image=Import;
+                      OnAction=BEGIN
+
+                                 UploadImage();
+                               END;
+                                }
+      { 1117300031;1 ;Action    ;
+                      Name=DeleteBackgroundImg;
+                      CaptionML=[DEU=Hintergrundbild entfernen;
+                                 ENU=Delete background image;
+                                 ESP=Quitar imagen de fondo;
+                                 FRA=Supprimer l'image de fond;
+                                 ITA=Rimuovi immagine di sfondo;
+                                 DES=Hintergrundbild entfernen;
+                                 DEA=Hintergrundbild entfernen];
+                      Image=Delete;
+                      OnAction=BEGIN
+
+                                 DeleteImage();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=ALLGEMEIN;
+                           DEA=ALLGEMEIN];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Template }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Background Color" }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Hintergrundbild;
+                           ENU=Background image;
+                           ESP=imagen de fondo;
+                           FRA=Image de fond;
+                           ITA=immagine di sfondo;
+                           DES=Hintergrundbild;
+                           DEA=Hintergrundbild];
+                SourceExpr=Image_G;
+                Editable=false }
+
+    { 1117300013;1;Group  ;
+                CaptionML=[DEU=Schnelleinrichtung;
+                           ENU=Quick setup;
+                           ESP=Configuración rápida;
+                           FRA=installation rapide;
+                           ITA=Quick Setup;
+                           DES=Schnelleinrichtung;
+                           DEA=Schnelleinrichtung];
+                GroupType=Group }
+
+    { 1117300014;2;Field  ;
+                CaptionML=[DEU=Schriftart;
+                           ENU=Font size;
+                           ESP=fuente;
+                           FRA=fonte;
+                           ITA=font;
+                           DES=Schriftart;
+                           DEA=Schriftart];
+                SourceExpr=Font_G;
+                TableRelation="POS Font".Code;
+                OnValidate=BEGIN
+
+                             "Status Frame Font" := Font_G;
+                             "Receipt Frame Font" := Font_G;
+                             "Function Frame Font" := Font_G;
+                             "Input Frame Font" := Font_G;
+                             "Info Frame Font" := Font_G;
+                             "Digit Frame Font" := Font_G;
+                           END;
+                            }
+
+    { 1117300015;2;Field  ;
+                CaptionML=[DEU=Schriftfarbe;
+                           ENU=Font color;
+                           ESP=color de fuente;
+                           FRA=Couleur de la police;
+                           ITA=Colore carattere;
+                           DES=Schriftfarbe;
+                           DEA=Schriftfarbe];
+                SourceExpr=FontColor_G;
+                TableRelation="POS Color".Code;
+                OnValidate=BEGIN
+
+                             "Status Frame Font Color" := FontColor_G;
+                             "Receipt Frame Font Color" := FontColor_G;
+                             "Function Frame Font Color" := FontColor_G;
+                             "Input Frame Font Color" := FontColor_G;
+                             "Info Frame Font Color" := FontColor_G;
+                             "Digit Frame Font Color" := FontColor_G;
+                           END;
+                            }
+
+    { 1117300016;2;Field  ;
+                CaptionML=[DEU=Hintergrundfarbe;
+                           ENU=Background color;
+                           ESP=color de fondo;
+                           FRA=Couleur de fond;
+                           ITA=colore di sfondo;
+                           DES=Hintergrundfarbe;
+                           DEA=Hintergrundfarbe];
+                SourceExpr=BackColor_G;
+                TableRelation="POS Color".Code;
+                OnValidate=BEGIN
+
+                             "Status Frame Back Color" := BackColor_G;
+                             "Receipt Frame Back Color" := BackColor_G;
+                             "Function Frame Back Color" := BackColor_G;
+                             "Input Frame Back Color" := BackColor_G;
+                             "Digit Frame Back Color" := BackColor_G;
+                           END;
+                            }
+
+    { 1117300037;2;Field  ;
+                CaptionML=[DEU=Schriftgröße;
+                           ENU=Font size;
+                           ESP=tamaño de la fuente;
+                           FRA=taille de la police;
+                           ITA=font size;
+                           DES=Schriftgröße;
+                           DEA=Schriftgröße];
+                OptionCaptionML=[DEU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                 ENU=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                 ESP=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                 FRA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                 ITA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                 DES=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%;
+                                 DEA=50%,75%,100%,125%,150%,175%,200%,225%,250%,275%,300%];
+                SourceExpr=FontSize_G;
+                OnValidate=BEGIN
+
+                             "Status Frame Font Size" := FontSize_G;
+                             "Receipt Frame Font Size" := FontSize_G;
+                             "Function Frame Font Size" := FontSize_G;
+                             "Input Frame Font Size" := FontSize_G;
+                             "Info Frame Font Size" := FontSize_G;
+                             "Digit Frame Font Size" := FontSize_G;
+                           END;
+                            }
+
+    { 1117300038;1;Group  ;
+                CaptionML=[DEU=Statusleiste;
+                           ENU=Status frame;
+                           ESP=barra de estado;
+                           FRA=barre d'état;
+                           ITA=barra di stato;
+                           DES=Statusleiste;
+                           DEA=Statusleiste];
+                GroupType=Group }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Status Frame Font" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Status Frame Font Color" }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Status Frame Back Color" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Status Frame Font Size" }
+
+    { 1117300005;1;Group  ;
+                CaptionML=[DEU=Bonrolle;
+                           ENU=Receipt roll;
+                           ESP=Bonrolle;
+                           FRA=Bonrolle;
+                           ITA=Bonrolle;
+                           DES=Bonrolle;
+                           DEA=Bonrolle];
+                GroupType=Group }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt Frame Font" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Receipt Frame Font Color" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Receipt Frame Back Color" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Receipt Frame Font Size" }
+
+    { 1117300009;1;Group  ;
+                CaptionML=[DEU=Funktionstasten;
+                           ENU=Function Frame;
+                           ESP=teclas de función;
+                           FRA=touches de fonction;
+                           ITA=tasti funzione;
+                           DES=Funktionstasten;
+                           DEA=Funktionstasten];
+                GroupType=Group }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Function Frame Font" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Function Frame Font Color" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Function Frame Back Color" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Function Frame Font Size" }
+
+    { 1117300017;1;Group  ;
+                CaptionML=[DEU=Eingabebereich;
+                           ENU=Input Frame;
+                           ESP=Panel de entrada;
+                           FRA=Panneau d'entrée;
+                           ITA=Pannello ingresso;
+                           DES=Eingabebereich;
+                           DEA=Eingabebereich];
+                GroupType=Group }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Input Frame Font" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Input Frame Font Color" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Input Frame Back Color" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Input Frame Font Size" }
+
+    { 1117300021;1;Group  ;
+                CaptionML=[DEU=Infobereich;
+                           ENU=Info Frame;
+                           ESP=área de notificación;
+                           FRA=zone de notification;
+                           ITA=area di notifica;
+                           DES=Infobereich;
+                           DEA=Infobereich];
+                GroupType=Group }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Info Frame Font" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Info Frame Font Color" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Info Frame Font Size" }
+
+    { 1117300024;1;Group  ;
+                CaptionML=[DEU=Ziffernblock;
+                           ENU=Digit Frame;
+                           ESP=teclado numérico;
+                           FRA=pavé numérique;
+                           ITA=tastierino numerico;
+                           DES=Ziffernblock;
+                           DEA=Ziffernblock];
+                GroupType=Group }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Digit Frame Font" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Digit Frame Font Color" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Digit Frame Back Color" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Digit Frame Font Size" }
+
+  }
+  CODE
+  {
+    VAR
+      Font_G@1117300000 : Text[50];
+      FontColor_G@1117300001 : Text[50];
+      BackColor_G@1117300002 : Text[50];
+      Image_G@1117300003 : Boolean;
+      FontSize_G@1117300004 : '1,2,3,4,5,6,7,8,9,10,11';
+
+    BEGIN
+    {
+
+      TC100001
+    }
+    END.
+  }
+}
+

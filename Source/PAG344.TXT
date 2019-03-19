@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,OPP11.00,INS;
   }
   PROPERTIES
   {
@@ -564,6 +564,9 @@
       ItemReferenceVisible@1105 : Boolean INDATASET;
       FilterSelectionChangedTxtVisible@1107 : Boolean INDATASET;
       PageCaptionTxt@1108 : TextConst 'DEU=Ausgewählt: %1;ENU=Selected - %1';
+      "+++OPplus+++"@5157806 : Integer;
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+      INSEntryExist@5157980 : Boolean;
 
     [External]
     PROCEDURE SetDoc@1(PostingDate@1000 : Date;DocNo@1001 : Code[20]);
@@ -860,6 +863,11 @@
         CustLedgEntry.SETCURRENTKEY("Document No.");
         CustLedgEntry.SETFILTER("Document No.",DocNoFilter);
         CustLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
+        // gbedv INS -------------------------------------------------- BEGIN
+        CustLedgEntry.SETRANGE("Installment Entry",TRUE);
+        INSEntryExist := NOT CustLedgEntry.ISEMPTY;
+        CustLedgEntry.SETRANGE("Installment Entry");
+        // gbedv INS -------------------------------------------------- END
         InsertIntoDocEntry(
           DATABASE::"Cust. Ledger Entry",0,CustLedgEntry.TABLECAPTION,CustLedgEntry.COUNT);
       END;
@@ -884,6 +892,11 @@
         VendLedgEntry.SETCURRENTKEY("Document No.");
         VendLedgEntry.SETFILTER("Document No.",DocNoFilter);
         VendLedgEntry.SETFILTER("Posting Date",PostingDateFilter);
+        // gbedv INS -------------------------------------------------- BEGIN
+        VendLedgEntry.SETRANGE("Installment Entry",TRUE);
+        INSEntryExist := NOT VendLedgEntry.ISEMPTY;
+        VendLedgEntry.SETRANGE("Installment Entry");
+        // gbedv INS -------------------------------------------------- END
         InsertIntoDocEntry(
           DATABASE::"Vendor Ledger Entry",0,VendLedgEntry.TABLECAPTION,VendLedgEntry.COUNT);
       END;
@@ -1184,6 +1197,15 @@
               3,'');
           END;
         END ELSE BEGIN
+          // gbedv INS -------------------------------------------------- BEGIN
+          IF OPPLicenseInfo.IsINS THEN BEGIN
+            IF (DocNoFilter <> '') AND NOT INSEntryExist THEN
+              IF PostingDateFilter = '' THEN
+                MESSAGE(Text011)
+              ELSE
+                MESSAGE(Text012);
+          END ELSE
+          // gbedv INS -------------------------------------------------- END
           IF DocNoFilter <> '' THEN
             IF PostingDateFilter = '' THEN
               MESSAGE(Text011)
@@ -1849,6 +1871,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

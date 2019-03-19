@@ -1,0 +1,239 @@
+﻿OBJECT Page 5407572 Webshop Item Selections
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopartikelauswahlen;
+               ENU=Webshop Item Selections];
+    SourceTable=Table5407555;
+    SourceTableView=SORTING(Webshop Channel Code,Source Code 1,Sorting);
+    PageType=List;
+    OnOpenPage=VAR
+                 Item_LT@5079202 : Record 27;
+                 WebshopSetup_LT@5079200 : Record 5407541;
+                 WebshopItemSelectionMgt_LC@5079201 : Codeunit 5407546;
+               BEGIN
+                 IF Item_LT.GET(GETFILTER("Source Code 1")) THEN BEGIN
+                   CLEAR(WebshopItemSelectionMgt_LC);
+                   WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_LT,TRUE);
+                 END;
+
+                 FILTERGROUP(2);
+                 WebshopSetup_LT.GET;
+                 CASE WebshopSetup_LT."Level Item Webshop Release" OF
+                   // Alle darunter liegenden Ebeneden anzeigen!! Aber nicht von da aus Ändern! WebshopSetup_LT."Level Item Webshop Release" :: Item : SETRANGE("Source Type",DATABASE::Item);
+                   WebshopSetup_LT."Level Item Webshop Release" :: Colour : SETFILTER("Source Type",'<>%1',DATABASE::Item);
+                   WebshopSetup_LT."Level Item Webshop Release" :: "Item Variant" : SETFILTER("Source Type",'<>%1',DATABASE::"Colours Assigned");
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       FormatLine;
+                     END;
+
+    OnQueryClosePage=VAR
+                       ItemNoFilter_L@50000 : Code[10];
+                       Item_LT@50001 : Record 27;
+                       ReleaseWebshopMgt_LC@50002 : Codeunit 5407545;
+                     BEGIN
+                       ItemNoFilter_L := GETFILTER("Source Code 1");
+                       IF ItemNoFilter_L <> '' THEN BEGIN
+                         Item_LT.GET(ItemNoFilter_L);
+                         ReleaseWebshopMgt_LC.CheckSingleItem(Item_LT,FALSE);
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 50016   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50025   ;1   ;Action    ;
+                      CaptionML=[DEU=Webshop Artikelkarte;
+                                 ENU=Webshop Item Card];
+                      RunObject=Page 5407558;
+                      RunPageLink=No.=FIELD(Item No.);
+                      Promoted=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process }
+      { 50024   ;1   ;Action    ;
+                      CaptionML=[DEU=Webshop Artikelpreise;
+                                 ENU=Webshop Item Price];
+                      RunObject=Page 7002;
+                      RunPageLink=Item No.=FIELD(Item No.);
+                      Promoted=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process }
+      { 50027   ;1   ;Action    ;
+                      CaptionML=DEU=Verfügbarkeit Variante;
+                      OnAction=VAR
+                                 WebshopMgt_LC@50000 : Codeunit 5407541;
+                                 ItemVariant_LT@50001 : Record 5401;
+                               BEGIN
+                                 IF "Source Type" = DATABASE::"Item Variant" THEN BEGIN
+                                   ItemVariant_LT.GET("Item No.","Variant Code");
+                                   MESSAGE(FORMAT(WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT,'',"Webshop Channel Code",FALSE)));
+                                 END;
+                               END;
+                                }
+      { 50026   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50023   ;1   ;Action    ;
+                      CaptionML=DEU=Starte Freigabe für Webshop;
+                      Promoted=Yes;
+                      Image=Start;
+                      OnAction=VAR
+                                 Item_LT@50001 : Record 27;
+                                 ReleaseWebshopMgt_LC@50000 : Codeunit 5407545;
+                               BEGIN
+                                 CLEAR(ReleaseWebshopMgt_LC);
+                                 Item_LT.GET("Item No.");
+                                 ReleaseWebshopMgt_LC.CheckSingleItem(Item_LT,TRUE);
+                               END;
+                                }
+      { 50022   ;1   ;Action    ;
+                      CaptionML=DEU=Fehlerbericht Variantenfreigabe;
+                      RunObject=Page 5407562;
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Webshop Channel Code=FIELD(Webshop Channel Code),
+                                  Checked=CONST(No),
+                                  Error=CONST(Yes);
+                      Promoted=Yes;
+                      Image=EntriesList }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                IndentationColumnName=Indentation;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Webshop Channel Code";
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Source Type";
+                Visible=false;
+                Editable=false }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Source Code 1";
+                Visible=false;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Source Code 2";
+                Visible=false;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Source Code 3";
+                Visible=false;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Item No.";
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item No. 2";
+                Editable=false }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Description;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50011;2  ;Field     ;
+                SourceExpr=Colour;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Colour Description";
+                Editable=false;
+                Style=Strong;
+                StyleExpr=Emphasize_G }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Size Run";
+                Editable=false }
+
+    { 50010;2  ;Field     ;
+                SourceExpr=Size;
+                Editable=false }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Variant Code";
+                Editable=false }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Webshop Item";
+                Editable=true }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Release as from date";
+                Editable=true }
+
+    { 50015;2  ;Field     ;
+                SourceExpr=Released;
+                Editable=false }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="First Released Date";
+                Editable=false }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Manually Reset Released";
+                Editable=true }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Manually Reset Released by";
+                Editable=false }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Manually Reset Released at";
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      Emphasize_G@50000 : Boolean;
+
+    LOCAL PROCEDURE FormatLine@19039177();
+    BEGIN
+      Emphasize_G := "Source Type" <> DATABASE::"Item Variant";
+    END;
+
+    BEGIN
+    {
+       BE.Commerce
+    }
+    END.
+  }
+}
+

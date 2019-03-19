@@ -1,0 +1,44 @@
+﻿OBJECT Table 5053715 POS Server
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=Yes;
+    CaptionML=[DEU=Server;
+               ENU=Server;
+               ESP=Server;
+               FRA=Server;
+               ITA=Server;
+               DES=Server;
+               DEA=Server];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Server              ;Text100       ;CaptionML=[DEU=Server;
+                                                              ENU=Server;
+                                                              ESP=Server;
+                                                              FRA=Server;
+                                                              ITA=Server;
+                                                              DES=Server;
+                                                              DEA=Server] }
+  }
+  KEYS
+  {
+    {    ;Server                                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

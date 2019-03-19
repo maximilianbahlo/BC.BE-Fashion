@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407835 T_5746_TransReceiptHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5746,OnAfterCopyFromTransferHeader)]
+    LOCAL PROCEDURE OnAfterCopyFromTransferHeader_FN@5079200(VAR TransferReceiptHeader@5079200 : Record 5746;TransferHeader@5079201 : Record 5740);
+    VAR
+      TransferHeaderFunctions_LC@5079202 : Codeunit 5079405;
+    BEGIN
+      TransferHeaderFunctions_LC.CopyFromTransHeaderToTransRecHeader(TransferReceiptHeader,TransferHeader);  // beterna USC 01.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.18 Objekt angelegt
+      beterna USC 01.02.18 Auslagerung aus T5746
+    }
+    END.
+  }
+}
+

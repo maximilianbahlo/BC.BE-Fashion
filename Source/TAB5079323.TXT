@@ -1,0 +1,45 @@
+﻿OBJECT Table 5079323 Printjob Entry Prices
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Druckauftragsposten Preise;
+               ENU=Printjob Entry Prices];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 10  ;   ;Gross Sales Price   ;Decimal       ;CaptionML=[DEU=Brutto-VK-Preis;
+                                                              ENU=Gross Sales Price] }
+    { 11  ;   ;Label Price         ;Decimal       ;CaptionML=[DEU=Etikettenpreis;
+                                                              ENU=Label Price] }
+  }
+  KEYS
+  {
+    {    ;Document No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 06.08.14
+    }
+    END.
+  }
+}
+

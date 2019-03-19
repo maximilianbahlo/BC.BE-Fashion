@@ -1,0 +1,224 @@
+﻿OBJECT Codeunit 5053570 Enterprise StoreManager
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.08.17;
+    Time=08:53:15;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE FillCashReg@1117300005(TableID_P@1117300020 : Integer;RecordRef_Target_L@1117300010 : RecordRef;RecRef_Muster_L@1117300006 : RecordRef;RecRef_Enter_L@1117300005 : RecordRef);
+    VAR
+      FieldRef_L@1117300015 : FieldRef;
+      FieldRef2_L@71500 : FieldRef;
+      Archiv_LT@1117300012 : Record 5053579;
+      ID_L@1117300011 : Integer;
+      Enter_L@1117300009 : Text[1024];
+      Muster_L@1117300008 : Text[1024];
+      Target_L@1117300007 : Text[1024];
+      FieldID_L@1117300004 : Integer;
+      Field_LT@1117300003 : Record 2000000041;
+      Text01_L@1117300002 : Text;
+      Location_L@1117300001 : Code[10];
+      POS_L@1117300000 : Code[10];
+      Text001_L@1117300019 : TextConst 'DEU=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen?;ENU=Do you want transfer this setups to all Cash Register?;ESP=¿Quieres transferir la Einstellugen en todas las tribus de efectivo?;FRA=Voulez-vous transférer la Einstellugen sur toutes les tribus en espèces?;ITA=Vuoi trasferire l''Einstellugen su tutte le tribù di cassa?;DES=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen?;DEA=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen?';
+      Text002_L@1117300018 : TextConst 'DEU=Fertig!;ENU=Finished!;ESP=Hecho!;FRA=Fait!;ITA=Fatto!;DES=Fertig!;DEA=Fertig!';
+      Text003_L@1117300017 : TextConst 'DEU=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören?;ENU=Do you want transfer this setups to all Cash Register, which have Location %1?;ESP=¿Le gustaría transferir los ajustes a todas las cepas de efectivo pertenecientes a la ubicación de almacenamiento %1?;FRA=Voulez-vous transférer les paramètres à toutes les souches de fonds appartenant à l''emplacement de stockage %1?;ITA=Vuoi per trasferire le impostazioni per tutti i ceppi di cassa appartenenti al percorso di archiviazione %1?;DES=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören?;DEA=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören?';
+      True_L@71501 : Boolean;
+    BEGIN
+      IF Archiv_LT.FINDLAST THEN
+        ID_L := Archiv_LT.ID + 1
+      ELSE
+        ID_L := 1;
+
+      IF RecordRef_Target_L.FINDFIRST THEN BEGIN //läuft durch alle Datensätze durch
+        REPEAT
+          Field_LT.SETRANGE(TableNo,TableID_P); //sucht die Felder aus der Tabelle
+          IF Field_LT.FINDFIRST() THEN BEGIN
+            REPEAT   //läuft je Datensatz durch alle Felder
+              CLEAR(FieldID_L);
+              FieldID_L := Field_LT."No.";
+              IF FieldID_L > 2 THEN BEGIN
+                CLEAR(Enter_L);
+                CLEAR(Muster_L);
+                CLEAR(Target_L);
+                True_L := FALSE;
+                IF Field_LT.Type = Field_LT.Type::BLOB THEN BEGIN         // bei BLOB Feldern
+                  FieldRef_L := RecRef_Enter_L.FIELD(FieldID_L);
+                  FieldRef_L.CALCFIELD;
+
+                  FieldRef2_L := RecRef_Muster_L.FIELD(FieldID_L);
+                  FieldRef2_L.CALCFIELD;
+                  IF FieldRef_L.VALUE <> FieldRef2_L.VALUE THEN
+                    True_L := TRUE;
+                END ELSE BEGIN
+                  Enter_L := FORMAT(RecRef_Enter_L.FIELD(FieldID_L));
+                  Muster_L := FORMAT(RecRef_Muster_L.FIELD(FieldID_L));
+                  Target_L := FORMAT(RecordRef_Target_L.FIELD(FieldID_L));
+                END;
+
+                Location_L := FORMAT(RecordRef_Target_L.FIELD(1));
+                POS_L := FORMAT(RecordRef_Target_L.FIELD(2));
+
+                IF (Muster_L <> Enter_L) OR True_L THEN BEGIN       //vergleich ob Änderung erfolgte
+                  InsertArchiv(Location_L,POS_L,TableID_P,FieldID_L,Target_L,Enter_L,ID_L); //Archiv schreiben
+                  FieldRef_L := RecordRef_Target_L.FIELD(FieldID_L);       //festlegen was für ein Feld Fieldref ist
+                  IF Field_LT.Type = Field_LT.Type::BLOB THEN BEGIN
+                    FieldRef2_L := RecRef_Enter_L.FIELD(FieldID_L);
+                    FieldRef2_L.CALCFIELD;
+                    FieldRef_L.VALUE := FieldRef2_L.VALUE;  // Wert übertragen
+                  END ELSE BEGIN
+                    EVALUATE(FieldRef_L,FORMAT(RecRef_Enter_L.FIELD(FieldID_L))); // Wert übertragen
+                  END;
+                  FieldRef_L.VALIDATE();
+                  RecordRef_Target_L.MODIFY();
+                END;
+              END;
+            UNTIL Field_LT.NEXT = 0;
+          END;
+        UNTIL RecordRef_Target_L.NEXT = 0;
+      END;
+
+      MESSAGE(Text002_L);
+    END;
+
+    PROCEDURE InsertArchiv@1117300000(Location_P@1117300000 : Code[20];POS_P@1117300001 : Code[20];TableID_P@1117300002 : Integer;FieldID_P@1117300003 : Integer;OldValue_P@1117300005 : Text[250];NewValue_P@1117300006 : Text[250];ID_P@1117300007 : Integer);
+    VAR
+      Archiv_LT@1117300004 : Record 5053579;
+    BEGIN
+
+      Archiv_LT.RESET;
+      Archiv_LT.INIT;
+      Archiv_LT.Location := Location_P;
+      Archiv_LT.POS := POS_P;
+      Archiv_LT.VALIDATE("Table ID",TableID_P);
+      Archiv_LT.VALIDATE("Field ID",FieldID_P);
+      Archiv_LT."Old Value" := OldValue_P;
+      Archiv_LT."New Value" := NewValue_P;
+      Archiv_LT."User ID" := USERID;
+      Archiv_LT.Date := TODAY;
+      Archiv_LT.Time := TIME;
+      Archiv_LT.ID := ID_P;
+
+      Archiv_LT.INSERT(TRUE);
+    END;
+
+    PROCEDURE ResetLastChange@1117300001(ID_P@71502 : Integer);
+    VAR
+      ArchivEntStoreManager_LT@1117300006 : Record 5053579;
+      ID_L@1117300005 : Integer;
+      RecRef_Target_L@1117300004 : RecordRef;
+      RecRef_Source_L@71500 : RecordRef;
+      FieldRef_Target_L@1117300003 : FieldRef;
+      FieldRef_Source_L@71501 : FieldRef;
+      FieldID_L@1117300001 : Integer;
+      Text002_L@1117300008 : TextConst 'DEU=Fertig!;ENU=Finished!;ESP=Hecho!;FRA=Fait!;ITA=Fatto!;DES=Fertig!;DEA=Fertig!';
+      Text001_L@1117300007 : TextConst 'DEU=Möchten Sie die Änderung wieder zurückrollen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.);ENU=Do you want roll back the change? (Note: Image files can not be reversed in the archive. This must be in the Enterprise Store Manager be changed again.);ESP=¿Quieres hacer retroceder el cambio de nuevo?;FRA=Voulez-vous revenir à nouveau le changement?;ITA=Vuoi ripristinare il cambiamento di nuovo?;DES=Möchten Sie die Änderung wieder zurückrollen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.);DEA=Möchten Sie die Änderung wieder zurückrollen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)';
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      CashRegisterSetupII_LT@1117300002 : Record 5053261;
+      EFTCashRegisterSetup_LT@1117300009 : Record 5053268;
+      Text003_L@71503 : TextConst 'DEU=ID nicht gefunden!;ENU=Don''t find this ID!;ESP=ID no encontrado!;FRA=ID introuvable!;ITA=ID non trovato!;DES=ID nicht gefunden!;DEA=ID nicht gefunden!';
+      ReceiptAdvertisingText_LT@1117300010 : Record 5053266;
+    BEGIN
+      IF NOT CONFIRM(Text001_L,FALSE) THEN
+        EXIT;
+
+      IF ID_P > 0 THEN
+        ID_L := ID_P
+      ELSE IF ArchivEntStoreManager_LT.FINDLAST() THEN
+          ID_L := ArchivEntStoreManager_LT.ID
+        ELSE
+          EXIT;
+
+      ArchivEntStoreManager_LT.SETRANGE(ID, ID_L);
+      IF NOT ArchivEntStoreManager_LT.FINDSET() THEN
+        ERROR(Text003_L);
+
+      CASE ArchivEntStoreManager_LT."Table ID" OF
+        5053250 : BEGIN
+          IF ArchivEntStoreManager_LT.FINDSET() THEN BEGIN
+            REPEAT
+              CLEAR(ArchivEntStoreManager_LT.Reversal);
+              ArchivEntStoreManager_LT.Reversal := TRUE;
+              ArchivEntStoreManager_LT.MODIFY();
+              FieldID_L := ArchivEntStoreManager_LT."Field ID";
+              IF CashRegisterSetup_LT.GET(ArchivEntStoreManager_LT.Location, ArchivEntStoreManager_LT.POS) THEN BEGIN
+                RecRef_Target_L.GETTABLE(CashRegisterSetup_LT);
+                FieldRef_Target_L := RecRef_Target_L.FIELD(FieldID_L);
+                EVALUATE(FieldRef_Target_L,FORMAT(ArchivEntStoreManager_LT."Old Value"));
+                FieldRef_Target_L.VALIDATE();
+                RecRef_Target_L.MODIFY();
+              END;
+            UNTIL ArchivEntStoreManager_LT.NEXT = 0;
+          END;
+        END;
+        5053261 : BEGIN
+          IF ArchivEntStoreManager_LT.FINDSET() THEN BEGIN
+            REPEAT
+              CLEAR(ArchivEntStoreManager_LT.Reversal);
+              ArchivEntStoreManager_LT.Reversal := TRUE;
+              ArchivEntStoreManager_LT.MODIFY();
+              FieldID_L := ArchivEntStoreManager_LT."Field ID";
+              IF CashRegisterSetupII_LT.GET(ArchivEntStoreManager_LT.Location, ArchivEntStoreManager_LT.POS) THEN BEGIN
+                RecRef_Target_L.GETTABLE(CashRegisterSetupII_LT);
+                FieldRef_Target_L := RecRef_Target_L.FIELD(FieldID_L);
+                EVALUATE(FieldRef_Target_L,FORMAT(ArchivEntStoreManager_LT."Old Value"));
+                FieldRef_Target_L.VALIDATE();
+                RecRef_Target_L.MODIFY();
+              END;
+            UNTIL ArchivEntStoreManager_LT.NEXT = 0;
+          END;
+        END;
+        // TC10051+++
+        5053266 : BEGIN
+          IF ArchivEntStoreManager_LT.FINDSET() THEN BEGIN
+            REPEAT
+              CLEAR(ArchivEntStoreManager_LT.Reversal);
+              ArchivEntStoreManager_LT.Reversal := TRUE;
+              ArchivEntStoreManager_LT.MODIFY();
+              FieldID_L := ArchivEntStoreManager_LT."Field ID";
+              IF ArchivEntStoreManager_LT.GET(ArchivEntStoreManager_LT.Location, ArchivEntStoreManager_LT.POS) THEN BEGIN
+                RecRef_Target_L.GETTABLE(ArchivEntStoreManager_LT);
+                FieldRef_Target_L := RecRef_Target_L.FIELD(FieldID_L);
+                EVALUATE(FieldRef_Target_L,FORMAT(ArchivEntStoreManager_LT."Old Value"));
+                FieldRef_Target_L.VALIDATE();
+                RecRef_Target_L.MODIFY();
+              END;
+            UNTIL ArchivEntStoreManager_LT.NEXT = 0;
+          END;
+        END;
+        // TC100051---
+        5053268 : BEGIN
+          IF ArchivEntStoreManager_LT.FINDSET() THEN BEGIN
+            REPEAT
+              CLEAR(ArchivEntStoreManager_LT.Reversal);
+              ArchivEntStoreManager_LT.Reversal := TRUE;
+              ArchivEntStoreManager_LT.MODIFY();
+              FieldID_L := ArchivEntStoreManager_LT."Field ID";
+              IF EFTCashRegisterSetup_LT.GET(ArchivEntStoreManager_LT.Location, ArchivEntStoreManager_LT.POS) THEN BEGIN
+                RecRef_Target_L.GETTABLE(EFTCashRegisterSetup_LT);
+                FieldRef_Target_L := RecRef_Target_L.FIELD(FieldID_L);
+                EVALUATE(FieldRef_Target_L,FORMAT(ArchivEntStoreManager_LT."Old Value"));
+                FieldRef_Target_L.VALIDATE();
+                RecRef_Target_L.MODIFY();
+              END;
+            UNTIL ArchivEntStoreManager_LT.NEXT = 0;
+          END;
+        END;
+      END;
+      MESSAGE(Text002_L);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

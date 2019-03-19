@@ -1,0 +1,59 @@
+﻿OBJECT Table 5407539 Import/Export Path
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.01.18;
+    Time=12:00:00;
+    Version List=FN10.07;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Import-/Exportpfad;
+               ENU=Import/Export Path];
+    LookupPageID=Page5407539;
+    DrillDownPageID=Page5407539;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Productive Path     ;Text250       ;OnValidate=BEGIN
+                                                                IF (COPYSTR("Productive Path",STRLEN("Productive Path"),1) <> '\') AND NOT "File Name" THEN BEGIN
+                                                                  "Productive Path" += '\';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Produktivpfad;
+                                                              ENU=Productive Path] }
+    { 4   ;   ;Test Path           ;Text250       ;OnValidate=BEGIN
+                                                                IF (COPYSTR("Test Path",STRLEN("Test Path"),1) <> '\') AND NOT "File Name" THEN BEGIN
+                                                                  "Test Path" += '\';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Testpfad;
+                                                              ENU=Test Path] }
+    { 5   ;   ;File Name           ;Boolean       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Dateiname] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      # 1077
+    }
+    END.
+  }
+}
+

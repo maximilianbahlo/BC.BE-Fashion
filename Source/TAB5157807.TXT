@@ -1,0 +1,89 @@
+﻿OBJECT Table 5157807 CSV Port Register
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP11.00,11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Journal;
+               ENU=CSV Port Register];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Processed at Date   ;Date          ;CaptionML=[DEU=Ausgeführt am;
+                                                              ENU=Processed at Date] }
+    { 4   ;   ;Direction           ;Option        ;CaptionML=[DEU=Richtung;
+                                                              ENU=Direction];
+                                                   OptionCaptionML=[DEU=Import,Export,Datapool;
+                                                                    ENU=Import,Export,Datapool];
+                                                   OptionString=Import,Export,Datapool }
+    { 5   ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 6   ;   ;Table Caption       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Object.Caption WHERE (Type=CONST(Table),
+                                                                                            ID=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 7   ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename] }
+    { 8   ;   ;Records Total       ;Integer       ;CaptionML=[DEU=Gesamt;
+                                                              ENU=Total] }
+    { 9   ;   ;Records Inserted    ;Integer       ;CaptionML=[DEU=Eingefügt;
+                                                              ENU=Inserted] }
+    { 10  ;   ;Records Modified    ;Integer       ;CaptionML=[DEU=Geändert;
+                                                              ENU=Modified Records] }
+    { 11  ;   ;Records Skipped     ;Integer       ;CaptionML=[DEU=Übersprungen;
+                                                              ENU=Skipped] }
+    { 12  ;   ;Processed at Time   ;Time          ;CaptionML=[DEU=Ausgeführt um;
+                                                              ENU=Processed at Time] }
+    { 13  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@5157802 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer;
+                                                              ENU=User] }
+    { 14  ;   ;Port Code           ;Code20        ;TableRelation="CSV Port";
+                                                   CaptionML=[DEU=CSV Port;
+                                                              ENU=CSV Port] }
+    { 15  ;   ;Port Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CSV Port".Description WHERE (Code=FIELD(Port Code)));
+                                                   CaptionML=[DEU=Port Beschreibung;
+                                                              ENU=Port Description];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,161 @@
+﻿OBJECT Page 5232650 BE.Warehouse Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,WHS,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BE.Logistik Einrichtung;
+               ENU=BE.Warehouse Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5232650;
+    PageType=Card;
+    OnOpenPage=VAR
+                 BEWarehouseSetup_LT@5232650 : Record 5232650;
+               BEGIN
+                 IF NOT BEWarehouseSetup_LT.GET THEN BEGIN
+                   BEWarehouseSetup_LT.INIT;
+                   BEWarehouseSetup_LT.INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079201 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079202 ;1   ;Action    ;
+                      CaptionML=[DEU=MDE Scanfelder Feldlängen und Ausdrücke;
+                                 ENU=MDE Scanfeld Expression];
+                      RunObject=Page 5232654;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5232650;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5232651;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Fashion Whse. Entry Posting" }
+
+    { 5232655;2;Field     ;
+                SourceExpr="Unique Bin Code" }
+
+    { 5232668;2;Field     ;
+                SourceExpr="Registering Date Type in Bin C" }
+
+    { 5232656;2;Field     ;
+                SourceExpr="MDE Whse. J. Template" }
+
+    { 5232657;2;Field     ;
+                SourceExpr="MDE Whse. J. Batch Name" }
+
+    { 5232658;2;Field     ;
+                SourceExpr="Field Length Bin Level 1" }
+
+    { 5232659;2;Field     ;
+                SourceExpr="Field Length Bin Level 2" }
+
+    { 5232660;2;Field     ;
+                SourceExpr="Field Length Bin Level 3" }
+
+    { 5232661;2;Field     ;
+                SourceExpr="Field Length Bin Level 4" }
+
+    { 5232662;2;Field     ;
+                SourceExpr="Field Length Bin Level 5" }
+
+    { 5232663;2;Field     ;
+                SourceExpr="Field Length Bin Level 6" }
+
+    { 5079212;1;Group     ;
+                CaptionML=[DEU=Nr. Serien;
+                           ENU=No. Series];
+                GroupType=Group }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Whse. Repl. Nos." }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Inventory Posting - MDE Nos." }
+
+    { 5079200;1;Group     ;
+                CaptionML=[DEU=MDE Pages;
+                           ENU=MDE Pages];
+                GroupType=Group }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Phone Client Control Size" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Show Message or Error in Page" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Style Expression Empty Text" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Style Expression Entered Text" }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=MDE Nachschub;
+                           ENU=MDE Replenishment];
+                GroupType=Group }
+
+    { 5079214;2;Field     ;
+                SourceExpr="MDE Whs. Re. max. No. of Whse." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Whse. Repl. max. Lines per D." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Whse. Repl. max. Qty. per D." }
+
+    { 5079215;1;Group     ;
+                CaptionML=[DEU=Waage / Versand;
+                           ENU=Weight / Shipment];
+                GroupType=Group }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Max.Permitted Weight Deviation" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Weight Shipment No Weight Che." }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Scan Code Weight" }
+
+    { 5079219;1;Group     ;
+                CaptionML=[DEU=Verkauf / Kommissionierung;
+                           ENU=Sale / Picking];
+                GroupType=Group }
+
+    { 5079205;2;Field     ;
+                SourceExpr="MDE Picking max. No. of Whse." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="MDE Picking scan diff. Values" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="MDE 2 Ste Pick - max. Docs s." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

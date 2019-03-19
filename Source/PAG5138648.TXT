@@ -1,0 +1,45 @@
+﻿OBJECT Page 5138648 Financial Year
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geschäftsjahr;
+               ENU=Financial Year];
+    SourceTable=Table5138636;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Start Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="End Date" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

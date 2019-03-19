@@ -1,0 +1,140 @@
+﻿OBJECT Table 90203 SQL Migration Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.07.17;
+    Time=13:58:25;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=SQL Migration Einrichtung;
+               ENU=SQL Migration Setup];
+    LookupPageID=Page90203;
+    DrillDownPageID=Page90203;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10         }
+    { 100 ;   ;Default Source Company;Text30      ;TableRelation="Source Company"."Company Name";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Vorgabe Quell-Mandant;
+                                                              ENU=Default Source Company] }
+    { 110 ;   ;Source Database Version No;Integer ;BlankZero=Yes }
+    { 120 ;   ;Source invalid Identifier Chr.;Text30 }
+    { 200 ;   ;Default Target Company;Text30      ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Vorgabe Ziel-Mandant;
+                                                              ENU=Default Target Company] }
+    { 210 ;   ;Target Database Version No;Integer ;BlankZero=Yes }
+    { 220 ;   ;Target invalid Identifier Chr.;Text30 }
+    { 300 ;   ;Work Directory      ;Text250       ;OnValidate=BEGIN
+                                                                IF "Work Directory" <> '' THEN
+                                                                  IF FORMAT("Work Directory"[STRLEN("Work Directory")]) <> '\' THEN
+                                                                     "Work Directory" :=  "Work Directory" + '\';
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitspfad;
+                                                              ENU=Work Directory] }
+    { 301 ;   ;Save Script as File ;Boolean       ;CaptionML=[DEU=Script als Datei speichern;
+                                                              ENU=Save Script as File] }
+    { 410 ;   ;Container Object Start No.;Integer ;CaptionML=[DEU=Start Nr. Container Objekte;
+                                                              ENU=Start No. Migration Object];
+                                                   BlankZero=Yes }
+    { 420 ;   ;Container Objekt Version Code;Text20;
+                                                   CaptionML=DEU=Container Objekte Versionscode }
+    { 440 ;   ;Container Object Export Path;Text250;
+                                                   CaptionML=[DEU=Container Standardpfad Objekt Export;
+                                                              ENU=Object Export Path] }
+    { 460 ;   ;Container Import Nos.;Code10       ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Container Import Nr. Serie;
+                                                              ENU=Import Nos.] }
+    { 500 ;   ;Main Switch         ;Boolean       ;CaptionML=[DEU=Hauptschalter;
+                                                              ENU=Main Switch] }
+    { 600 ;   ;Send E-Mail         ;Boolean       ;CaptionML=[DEU=E-Mail senden;
+                                                              ENU=Send E-Mail] }
+    { 610 ;   ;E-Mail Address      ;Text50        ;CaptionML=[DEU=E-Mail Adresse Empfänger 1 (und Absender);
+                                                              ENU=E-Mail Address] }
+    { 620 ;   ;E-Mail Address 2    ;Text50        ;CaptionML=[DEU=E-Mail Adresse Empfänger 2;
+                                                              ENU=E-Mail Address 2] }
+    { 1000;   ;SQL Connection Timeout;Integer     ;CaptionML=[DEU=SQL Connection Timeout (Sekunden);
+                                                              ENU=SQL Connection Timeout Sec];
+                                                   MinValue=15 }
+    { 1004;   ;SQL Source DB       ;Text50        ;OnValidate=BEGIN
+                                                                IF ("SQL Source DB" <> xRec."SQL Source DB" ) AND ("SQL Source DB" <> '') THEN BEGIN
+                                                                  IF (COPYSTR("SQL Source DB",1,1) <> '[') THEN
+                                                                    "SQL Source DB" := '['+ "SQL Source DB";
+                                                                  IF (COPYSTR("SQL Source DB",STRLEN("SQL Source DB"))<> ']') THEN
+                                                                    "SQL Source DB" := "SQL Source DB" + ']';
+                                                                END;
+                                                              END;
+
+                                                   Description=BEDAV LB ROP 28.06.16 }
+    { 1005;   ;SQL Source Server   ;Text50        ;OnValidate=BEGIN
+                                                                IF ("SQL Source Server" <> xRec."SQL Source Server" ) AND ("SQL Source Server" <> '') THEN BEGIN
+                                                                  IF (COPYSTR("SQL Source Server",1,1) <> '[') THEN
+                                                                    "SQL Source Server" := '['+ "SQL Source Server";
+                                                                  IF (COPYSTR("SQL Source Server",STRLEN("SQL Source Server"))<> ']') THEN
+                                                                    "SQL Source Server" := "SQL Source Server" + ']';
+                                                                END;
+                                                              END;
+
+                                                   Description=BEDAV LB ROP 28.06.16 }
+    { 1006;   ;Source Server Database;Text50      ;OnValidate=VAR
+                                                                TableMapping_LT@5079200 : Record 90201;
+                                                                Text001_L@5079201 : TextConst 'DEU=Quelldatenbank in Tabellenmapping aktualisieren?;ENU=Update Source Database in Table Mapping?';
+                                                              BEGIN
+                                                                IF "Source Server Database" <> '' THEN BEGIN
+                                                                  "SQL Source DB" := '[' + "Source Server Database" + ']';
+                                                                  IF "Source Server Database" <> xRec."Source Server Database" THEN BEGIN
+                                                                    TableMapping_LT.RESET;
+                                                                    IF NOT TableMapping_LT.ISEMPTY  THEN BEGIN
+                                                                      IF CONFIRM(Text001_L,TRUE) THEN
+                                                                        TableMapping_LT.MODIFYALL("Source Server Database","Source Server Database");
+                                                                    END;
+                                                                  END;
+                                                                END ELSE
+                                                                  "SQL Source DB" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Quellserver Datenbank;
+                                                              ENU=Source Server Database] }
+    { 1007;   ;Source Server       ;Text50        ;OnValidate=BEGIN
+                                                                IF "Source Server" <> '' THEN
+                                                                  "SQL Source Server" := '[' + "Source Server" + ']'
+                                                                ELSE
+                                                                  "SQL Source Server" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Quellserver;
+                                                              ENU=Source Server] }
+    { 1008;   ;Target Server       ;Text50        ;OnValidate=BEGIN
+                                                                IF "Source Server" <> '' THEN
+                                                                  "SQL Source Server" := '[' + "Source Server" + ']'
+                                                                ELSE
+                                                                  "SQL Source Server" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Zielserver;
+                                                              ENU=Target Server] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV LB ROP 12.08.15 Field 9
+      BEDAV LB ROP 29.09.15 Field 11
+      BEDAV LB ROP 16.08.16 Field 1006
+    }
+    END.
+  }
+}
+

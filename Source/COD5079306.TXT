@@ -1,0 +1,200 @@
+﻿OBJECT Codeunit 5079306 Sales Price Export Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CalculateSalesPrices@5079201(VAR Item_PT@5079206 : Record 27;Level_P@5079205 : 'Item,Item Colour,Item Variant';CustPriceGroup1_P@5079204 : Code[10];CustPriceGroup2_P@5079203 : Code[10];Date_P@5079202 : Date;Currency1_P@5079201 : Code[10];Currency2_P@5079200 : Code[10]);
+    VAR
+      SalesPriceExp_LTT@5079217 : TEMPORARY Record 5079304;
+      ColoursAssigned_LT@5079216 : Record 5079216;
+      ItemVariant_LT@5079215 : Record 5401;
+      CustomerPriceGroup1_LT@5079214 : Record 6;
+      CustomerPriceGroup2_LT@5079213 : Record 6;
+      GeneralLedgerSetup_LT@5079212 : Record 98;
+      SalesLine_LTT@5079211 : TEMPORARY Record 37;
+      DialogMgt_LC@5079220 : Codeunit 5232540;
+      SalesPriceCalcMgt_LC@5079219 : Codeunit 7000;
+      SalesPriceList_LP@5079207 : Page 5079304;
+      Currency1_L@5079210 : Code[10];
+      Currency2_L@5079209 : Code[10];
+      NextEntryNo_L@5079208 : Integer;
+      Text001_L@5079224 : TextConst 'DEU=Bitte Datum angeben.;ENU=Please insert a date.';
+      Text002_L@5079223 : TextConst 'DEU=Bitte mindestens eine Preisgruppe angeben.;ENU=Please insert at least one price group.';
+      Text003_L@5079222 : TextConst 'DEU=Artikel ermitteln;ENU=Get Items';
+      Text004_L@5079221 : TextConst 'DEU=Preise ermitteln;ENU=Calculate Prices';
+    BEGIN
+      IF Date_P = 0D THEN
+        ERROR(Text001_L);
+
+      IF (CustPriceGroup1_P = '') AND (CustPriceGroup2_P = '') THEN
+        ERROR(Text002_L);
+
+      Item_PT.SETRANGE(Ingredient,FALSE);
+      IF Item_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(Item_PT.COUNT,Text003_L);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(1);
+          CASE Level_P OF
+            Level_P::Item :
+              BEGIN
+                NextEntryNo_L := NextEntryNo_L + 1;
+                SalesPriceExp_LTT.INIT;
+                SalesPriceExp_LTT."Entry No." := NextEntryNo_L;
+                SalesPriceExp_LTT."Item No." := Item_PT."No.";
+                SalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
+                SalesPriceExp_LTT."Item Description" := Item_PT.Description;
+                SalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
+                SalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
+                SalesPriceExp_LTT.INSERT;
+              END;
+
+            Level_P::"Item Colour" :
+              BEGIN
+                ColoursAssigned_LT.RESET;
+                ColoursAssigned_LT.SETRANGE("Item No.",Item_PT."No.");
+                IF ColoursAssigned_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+                  REPEAT
+                    NextEntryNo_L := NextEntryNo_L + 1;
+                    SalesPriceExp_LTT.INIT;
+                    SalesPriceExp_LTT."Entry No." := NextEntryNo_L;
+                    SalesPriceExp_LTT."Item No." := Item_PT."No.";
+                    SalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
+                    SalesPriceExp_LTT.Colour := ColoursAssigned_LT."Colour Code";
+                    SalesPriceExp_LTT."Colour Description" := ColoursAssigned_LT."Colour Description";
+                    SalesPriceExp_LTT."Item Description" := Item_PT.Description;
+                    SalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
+                    SalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
+                    SalesPriceExp_LTT.INSERT;
+                  UNTIL ColoursAssigned_LT.NEXT = 0;
+                END;
+              END;
+
+            Level_P::"Item Variant" :
+              BEGIN
+                ItemVariant_LT.RESET;
+                ItemVariant_LT.SETRANGE("Item No.",Item_PT."No.");
+                IF ItemVariant_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+                  REPEAT
+                    NextEntryNo_L := NextEntryNo_L + 1;
+                    SalesPriceExp_LTT.INIT;
+                    SalesPriceExp_LTT."Entry No." := NextEntryNo_L;
+                    SalesPriceExp_LTT."Item No." := Item_PT."No.";
+                    SalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
+                    SalesPriceExp_LTT."Item Description" := Item_PT.Description;
+                    SalesPriceExp_LTT."Variant Code" := ItemVariant_LT.Code;
+                    SalesPriceExp_LTT."Size Run" := ItemVariant_LT."Size Run";
+                    SalesPriceExp_LTT.Size := ItemVariant_LT.Size;
+                    SalesPriceExp_LTT.Colour := ItemVariant_LT.Colour;
+                    IF ColoursAssigned_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Colour) THEN
+                      SalesPriceExp_LTT."Colour Description" := ColoursAssigned_LT."Colour Description";
+                    SalesPriceExp_LTT."Sequence Size" :=ItemVariant_LT."Sequence Size";
+                    SalesPriceExp_LTT."EAN-Code" := GetEAN(ItemVariant_LT);
+                    SalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
+                    SalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
+                    SalesPriceExp_LTT.INSERT;
+                  UNTIL ItemVariant_LT.NEXT = 0;
+                END;
+              END;
+          END;
+        UNTIL Item_PT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      GeneralLedgerSetup_LT.GET;
+      CLEAR(CustomerPriceGroup1_LT);
+      IF CustomerPriceGroup1_LT.GET(CustPriceGroup1_P) THEN BEGIN
+        Currency1_L := Currency1_P;
+        IF Currency1_L = '' THEN
+          Currency1_L := GeneralLedgerSetup_LT."LCY Code";
+      END;
+
+      CLEAR(CustomerPriceGroup2_LT);
+      IF CustomerPriceGroup2_LT.GET(CustPriceGroup2_P) THEN BEGIN
+        Currency2_L := Currency2_P;
+        IF Currency2_L = '' THEN
+          Currency2_L := GeneralLedgerSetup_LT."LCY Code";
+      END;
+
+      SalesPriceExp_LTT.RESET;
+      IF SalesPriceExp_LTT.FINDSET(TRUE,FALSE) THEN BEGIN
+        DialogMgt_LC.OpenDialog(SalesPriceExp_LTT.COUNT,Text004_L);
+        REPEAT
+          DialogMgt_LC.UpdateDialog(5);
+
+          CLEAR(ItemVariant_LT);
+          IF ItemVariant_LT.GET(SalesPriceExp_LTT."Item No.",SalesPriceExp_LTT."Variant Code") THEN;
+
+          // 1. Price Group
+          IF CustPriceGroup1_P <> '' THEN BEGIN
+            CLEAR(SalesLine_LTT);
+            SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,
+                                                  '',
+                                                  SalesPriceExp_LTT."Item No.",
+                                                  ItemVariant_LT,
+                                                  Currency1_P,
+                                                  '', // Season
+                                                  CustomerPriceGroup1_LT.Code,
+                                                  Date_P);
+            SalesPriceExp_LTT."Cust. Price Group 1 Price" := SalesLine_LTT."Unit Price";
+          END;
+
+          // 2. Price Group
+          IF CustPriceGroup2_P <> '' THEN BEGIN
+            CLEAR(SalesLine_LTT);
+            SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,
+                                                  '',
+                                                  SalesPriceExp_LTT."Item No.",
+                                                  ItemVariant_LT,
+                                                  Currency2_P,
+                                                  '', // Season
+                                                  CustomerPriceGroup2_LT.Code,
+                                                  Date_P);
+            SalesPriceExp_LTT."Cust. Price Group 2 Price" := SalesLine_LTT."Unit Price";
+          END;
+
+          SalesPriceExp_LTT."Cust. Price Group 1" := CustomerPriceGroup1_LT.Code;
+          SalesPriceExp_LTT."Cust. Price Group 1 Currency" := Currency1_L;
+          SalesPriceExp_LTT."Cust. Price Group 2" := CustomerPriceGroup2_LT.Code;
+          SalesPriceExp_LTT."Cust. Price Group 2 Currency" := Currency2_L;
+          SalesPriceExp_LTT.MODIFY;
+        UNTIL SalesPriceExp_LTT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      // show Page
+      SalesPriceExp_LTT.RESET;
+      CLEAR(SalesPriceList_LP);
+      SalesPriceList_LP.SetTmpRec(SalesPriceExp_LTT);
+      SalesPriceList_LP.SetColumns(Level_P);
+      SalesPriceList_LP.RUNMODAL;
+    END;
+
+    PROCEDURE GetEAN@5079200(ItemVariant_PT@5079200 : Record 5401) : Code[20];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      CLEAR(EAN_LT);
+      EAN_LT.SETCURRENTKEY("Item No.","Variant Code","Unit of Measure Code");
+      EAN_LT.SETRANGE("Item No.",ItemVariant_PT."Item No.");
+      EAN_LT.SETRANGE("Variant Code",ItemVariant_PT.Code);
+      IF EAN_LT.FINDFIRST THEN
+        EXIT(EAN_LT.Code);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

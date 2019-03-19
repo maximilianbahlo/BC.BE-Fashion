@@ -1,0 +1,133 @@
+﻿OBJECT Table 5407708 Export Schedule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EDIExportSchedule_LT@72300 : Record 5407708;
+               EDISetup_LT@72301 : Record 5079440;
+               NoSeriesManagement_LC@72302 : Codeunit 396;
+             BEGIN
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Exportplanung;
+               ENU=Export Schedule];
+    LookupPageID=Page5407764;
+    DrillDownPageID=Page5407764;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Recurrence          ;Option        ;InitValue=Week;
+                                                   CaptionML=[DEU=Wiederholung;
+                                                              ENU=Recurrence];
+                                                   OptionCaptionML=[DEU=Tag,Woche,Monatserster,Jahr;
+                                                                    ENU=Day,Week,Monthly First,Year];
+                                                   OptionString=Day,Week,Monthly First,Year }
+    { 7   ;   ;Export on Mondays   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Montags exportieren;
+                                                              ENU=Export on Mondays] }
+    { 8   ;   ;Export on Tuesdays  ;Boolean       ;CaptionML=[DEU=Dienstags exportieren;
+                                                              ENU=Export on Tuesdays] }
+    { 9   ;   ;Export on Wednesdays;Boolean       ;CaptionML=[DEU=Mittwochs exportieren;
+                                                              ENU=Export on Wednesdays] }
+    { 10  ;   ;Export on Thursdays ;Boolean       ;CaptionML=[DEU=Donnerstags exportieren;
+                                                              ENU=Export on Thursdays] }
+    { 11  ;   ;Export on Fridays   ;Boolean       ;CaptionML=[DEU=Freitags exportieren;
+                                                              ENU=Export on Fridays] }
+    { 12  ;   ;Export on Saturdays ;Boolean       ;CaptionML=[DEU=Samstags exportieren;
+                                                              ENU=Export on Saturdays] }
+    { 13  ;   ;Export on Sundays   ;Boolean       ;CaptionML=[DEU=Sonntags exportieren;
+                                                              ENU=Export on Sundays] }
+    { 14  ;   ;Earliest Export Date;Date          ;CaptionML=[DEU=Frühestes Exportdatum;
+                                                              ENU=Earliest Export Date] }
+    { 15  ;   ;Last Export Date    ;Date          ;CaptionML=[DEU=Letztes Exportdatum;
+                                                              ENU=Last Export Date] }
+    { 16  ;   ;Use for OUT SLSRPT  ;Boolean       ;CaptionML=[DEU=Vorlage für OUT SLSRPT benutzen;
+                                                              ENU=OUT SLSRPT] }
+    { 17  ;   ;Use for OUT INVRPT  ;Boolean       ;CaptionML=[DEU=Vorlage für OUT INVRPT benutzen;
+                                                              ENU=OUT INVRPT] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Description                              }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DrillDown           ;Code,Description                         }
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.';
+
+    PROCEDURE CalculateNextExport@1117300013(EDIExportSchedule_PT@1117300000 : Record 5407708);
+    VAR
+      EDIExportSchedule_LT@1117300001 : Record 5407708;
+      CurrWeekDay_L@1117300002 : Integer;
+      RecRef_LRR@1117300003 : RecordRef;
+      BoolBuffer_L@1117300004 : Boolean;
+      NoOfDays_L@1117300006 : Integer;
+      i@1117300005 : Integer;
+    BEGIN
+      EDIExportSchedule_LT.RESET;
+      EDIExportSchedule_LT.SETRANGE(Code,EDIExportSchedule_PT.Code);
+      EDIExportSchedule_LT.FINDSET(TRUE,FALSE);
+      CASE EDIExportSchedule_LT.Recurrence OF
+        EDIExportSchedule_LT.Recurrence::Day:
+          EDIExportSchedule_LT."Earliest Export Date" := CALCDATE('<+1D>',WORKDATE);
+        EDIExportSchedule_LT.Recurrence::Week:
+          BEGIN
+            CurrWeekDay_L := DATE2DWY(WORKDATE,1);
+            NoOfDays_L := 0;
+            RecRef_LRR.GETTABLE(EDIExportSchedule_LT);
+            FOR i := CurrWeekDay_L + 1 TO 7 DO BEGIN
+              EVALUATE(BoolBuffer_L,FORMAT(RecRef_LRR.FIELD(EDIExportSchedule_LT.FIELDNO("Export on Mondays") - 1 + i)));
+              NoOfDays_L += 1;
+
+              IF BoolBuffer_L THEN
+                i := 7;
+            END;
+
+            IF NOT BoolBuffer_L THEN BEGIN
+              FOR i := 1 TO CurrWeekDay_L - 1 DO BEGIN
+                EVALUATE(BoolBuffer_L,FORMAT(RecRef_LRR.FIELD(EDIExportSchedule_LT.FIELDNO("Export on Mondays") - 1 + i)));
+                NoOfDays_L += 1;
+
+                IF BoolBuffer_L THEN
+                  i := CurrWeekDay_L;
+              END;
+            END;
+
+            IF NOT BoolBuffer_L THEN
+              EDIExportSchedule_LT."Earliest Export Date" := CALCDATE('<+1W>',WORKDATE) //Falls keine Steuerung auf Tagesebene
+            ELSE
+              EDIExportSchedule_LT."Earliest Export Date" := CALCDATE(STRSUBSTNO('<+%1D>',NoOfDays_L),WORKDATE)
+          END;
+        EDIExportSchedule_LT.Recurrence::"Monthly First":
+          EDIExportSchedule_LT."Earliest Export Date" := CALCDATE('<CM+1D>',WORKDATE);
+        EDIExportSchedule_LT.Recurrence::Year:
+          EDIExportSchedule_LT."Earliest Export Date" := CALCDATE('<+1Y>',WORKDATE);
+      END;
+      EDIExportSchedule_LT."Last Export Date" := WORKDATE;
+      EDIExportSchedule_LT.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

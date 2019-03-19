@@ -1,0 +1,121 @@
+﻿OBJECT Page 5157917 OPplus DTAZV Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,AZV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=DTAZV-Einrichtung;
+               ENU=DTAZV Setup];
+    InsertAllowed=No;
+    SourceTable=Table5157906;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157806 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157810 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AZVClearing.AZVSetup;
+                               END;
+                                }
+      { 5157812 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+      { 5157808 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einrichtung;
+                                 ENU=&Setup] }
+      { 5157845 ;2   ;Action    ;
+                      CaptionML=[DEU=Weisungsschlüssel;
+                                 ENU=Instruction Codes];
+                      RunObject=Page 5157918;
+                      RunPageView=SORTING(Type,Code,Payment Type Code)
+                                  WHERE(Type=CONST(Instruction),
+                                        Payment Type Code=CONST(DTAZV));
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157813;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157809;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Default Charges" }
+
+    { 5157850;2;Field     ;
+                SourceExpr="Default Instruction" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Instruction Code EURPmt" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Orderer Is Not Payer" }
+
+    { 5157807;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157805;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157803;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      AZVClearing@5157802 : Codeunit 5157894;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AZV  13.01.10   OPplus DTAZV
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

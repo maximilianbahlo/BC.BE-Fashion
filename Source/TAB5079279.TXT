@@ -1,0 +1,81 @@
+﻿OBJECT Table 5079279 Price Management Location
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,PREV;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Preisverwaltung Lagerort;
+               ENU=Price Management Location];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Posted Price Management";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Description=BEDAV USC 18.12.14 Code10 => Code20 }
+    { 2   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Colour Code         ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5   ;   ;Location Name       ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Location.Name WHERE (Code=FIELD(Location Code)));
+                                                   CaptionML=[DEU=Lagerortname;
+                                                              ENU=Location Name];
+                                                   Editable=No }
+    { 6   ;   ;Inventory           ;Decimal       ;CaptionML=[DEU=Bestand;
+                                                              ENU=Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 7   ;   ;Transfer Inventory  ;Decimal       ;CaptionML=[DEU=Transitbestand;
+                                                              ENU=Transfer Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 8   ;   ;Current Gross Sales Price;Decimal  ;CaptionML=[DEU=Akt. Brutto-VK;
+                                                              ENU=Current Gross Sales Price] }
+    { 9   ;   ;New Gross Sales Price;Decimal      ;CaptionML=[DEU=Neuer Brutto-VK;
+                                                              ENU=New Gross Sales Price] }
+    { 20  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour Code)));
+                                                   CaptionML=[DEU=Farbbezeichnung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document No.,Location Code,Item No.,Colour Code;
+                                                   Clustered=Yes }
+    {    ;Location Code,Item No.,Colour Code       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@5079200 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+
+    BEGIN
+    {
+      BEDAV USC 12.06.13 Anpassungen für Entwicklungs-DB vorgenommen
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

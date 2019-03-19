@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN7.00;
   }
   PROPERTIES
   {
@@ -130,6 +130,18 @@
                            ENU=Specifies a description of posted sales shipments.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 29  ;2   ;Field     ;
                 Lookup=No;

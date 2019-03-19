@@ -1,0 +1,62 @@
+﻿OBJECT Table 51002 Nav Icon
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.05.12;
+    Time=12:00:00;
+    Version List=NAV Icons;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Symbol (Nav);
+               ENU=Nav Icon];
+    LookupPageID=Page51002;
+    DrillDownPageID=Page51002;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 3   ;   ;Short Name          ;Text100       ;CaptionML=[DEU=Kurzname;
+                                                              ENU=Short Name];
+                                                   Editable=No }
+    { 4   ;   ;Type                ;Text100       ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   Editable=No }
+    { 5   ;   ;Size Text           ;Text30        ;CaptionML=[DEU=Größentext;
+                                                              ENU=Size Text];
+                                                   Editable=No }
+    { 10  ;   ;Icon                ;BLOB          ;CaptionML=[DEU=Symbol;
+                                                              ENU=Icon];
+                                                   SubType=Bitmap }
+    { 11  ;   ;Version             ;Text30        ;CaptionML=[DEU=Version (Dynamics Nav Service);
+                                                              ENU=Version (Dynamics Nav Service)];
+                                                   Editable=No }
+    { 12  ;   ;Comment             ;Text30        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Short Name                               }
+    {    ;Type,Short Name                          }
+    {    ;Type,Size Text,Short Name                }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Name,Size Text                           }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,265 @@
+﻿OBJECT Table 5053448 BOMComponent_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stücklistenkomponente Replikation;
+               ENU=BOM Component Replication;
+               ESP=Réplica componente BOM;
+               FRA=Réplication composant nomenclature;
+               ITA=Replica componente distinta base;
+               DES=Stücklistenkomponente Replikation;
+               DEA=Stücklistenkomponente Replikation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Parent Item No.     ;Code20        ;CaptionML=[DEU=Nr. übergeordneter Artikel;
+                                                              ENU=Parent Item No.;
+                                                              ESP=Nº elemento principal;
+                                                              FRA=Nº nomenclature;
+                                                              ITA=Num. articolo principale;
+                                                              DES=Nr. übergeordneter Artikel;
+                                                              DEA=Nr. übergeordneter Artikel];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.;
+                                                              ESP=Nº línea;
+                                                              FRA=Nº ligne;
+                                                              ITA=Num. riga;
+                                                              DES=Zeilennr.;
+                                                              DEA=Zeilennr.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type;
+                                                              ESP=Tipo;
+                                                              FRA=Type;
+                                                              ITA=Tipo;
+                                                              DES=Art;
+                                                              DEA=Art];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Ressource";
+                                                                    ENU=" ,Item,Resource";
+                                                                    ESP=" ,Elemento, Recurso";
+                                                                    FRA=" ,Article,Ressource";
+                                                                    ITA=" ,Articolo,risorsa";
+                                                                    DES=" ,Artikel,Ressource";
+                                                                    DEA=" ,Artikel,Ressource"];
+                                                   OptionString=[ ,Item,Resource] }
+    { 4   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.;
+                                                              ESP=Nº;
+                                                              FRA=Nº;
+                                                              ITA=Num.;
+                                                              DES=Nr.;
+                                                              DEA=Nr.] }
+    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 7   ;   ;Unit of Measure Code;Code10        ;CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code;
+                                                              ESP=Código Unidad;
+                                                              FRA=Unité Code;
+                                                              ITA=Unit Code;
+                                                              DES=Einheitencode;
+                                                              DEA=Einheitencode] }
+    { 8   ;   ;Quantity per        ;Decimal       ;CaptionML=[DEU=Komponentenmenge;
+                                                              ENU=Quantity per;
+                                                              ESP=Cantidad por;
+                                                              FRA=Quantité par;
+                                                              ITA=Quantità per;
+                                                              DES=Komponentenmenge;
+                                                              DEA=Komponentenmenge];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0 }
+    { 9   ;   ;Position            ;Code10        ;CaptionML=[DEU=Position;
+                                                              ENU=Position;
+                                                              ESP=Position;
+                                                              FRA=Position;
+                                                              ITA=Position;
+                                                              DES=Position;
+                                                              DEA=Position] }
+    { 10  ;   ;Position 2          ;Code10        ;CaptionML=[DEU=Position 2;
+                                                              ENU=Position 2;
+                                                              ESP=Position 2;
+                                                              FRA=Position 2;
+                                                              ITA=Position 2;
+                                                              DES=Position 2;
+                                                              DEA=Position 2] }
+    { 11  ;   ;Position 3          ;Code10        ;CaptionML=[DEU=Position 3;
+                                                              ENU=Position 3;
+                                                              ESP=Position 3;
+                                                              FRA=Position 3;
+                                                              ITA=Position 3;
+                                                              DES=Position 3;
+                                                              DEA=Position 3] }
+    { 12  ;   ;Machine No.         ;Code10        ;CaptionML=[DEU=Maschinennr.;
+                                                              ENU=Machine No.;
+                                                              ESP=Nº máquina;
+                                                              FRA=Nº machine;
+                                                              ITA=Num. macchina;
+                                                              DES=Maschinennr.;
+                                                              DEA=Maschinennr.] }
+    { 13  ;   ;Lead-Time Offset    ;DateFormula   ;CaptionML=[DEU=Vorlaufzeitverschiebung;
+                                                              ENU=Lead-Time Offset;
+                                                              ESP=Diferencia periodo tiempo;
+                                                              FRA=Délai de décalage;
+                                                              ITA=Spostamento tempi di consegna;
+                                                              DES=Vorlaufzeitverschiebung;
+                                                              DEA=Vorlaufzeitverschiebung] }
+    { 20  ;   ;Resource Usage Type ;Option        ;CaptionML=[DEU=Ressourcenverbrauchsart;
+                                                              ENU=Resource Usage Type;
+                                                              ESP=Tipo uso recurso;
+                                                              FRA=Type utilisation des ressources;
+                                                              ITA=Tipo di impiego risorse;
+                                                              DES=Ressourcenverbrauchsart;
+                                                              DEA=Ressourcenverbrauchsart];
+                                                   OptionCaptionML=[DEU=Direkt,Fix;
+                                                                    ENU=Direct,Fixed;
+                                                                    ESP=Directo, Fijo;
+                                                                    FRA=direct,fixe;
+                                                                    ITA=Diretto,fissato;
+                                                                    DES=Direkt,Fix;
+                                                                    DEA=Direkt,Fix];
+                                                   OptionString=Direct,Fixed }
+    { 5402;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              ESP=Código variante;
+                                                              FRA=Code variante;
+                                                              ITA=Codice variante;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 5900;   ;Installed in Line No.;Integer      ;CaptionML=[DEU=Installiert in Zeilennr.;
+                                                              ENU=Installed in Line No.;
+                                                              ESP=Instalado en nº línea;
+                                                              FRA=Installé en ligne nº;
+                                                              ITA=Installato in num. riga;
+                                                              DES=Installiert in Zeilennr.;
+                                                              DEA=Installiert in Zeilennr.] }
+    { 5901;   ;Installed in Item No.;Code20       ;CaptionML=[DEU=Installiert in Artikelnr.;
+                                                              ENU=Installed in Item No.;
+                                                              ESP=Instalado en nº elemento;
+                                                              FRA=Installé sur article nº;
+                                                              ITA=Installato in num. articolo;
+                                                              DES=Installiert in Artikelnr.;
+                                                              DEA=Installiert in Artikelnr.] }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5079200;;Parent Variant Code ;Code10        ;CaptionML=[DEU=Elternvariantencode;
+                                                              ENU=Parent Variant Code;
+                                                              ESP=Código variante principal;
+                                                              FRA=Code variante parent;
+                                                              ITA=Codice variante articolo principale;
+                                                              DES=Elternvariantencode;
+                                                              DEA=Elternvariantencode];
+                                                   Description=FN }
+    { 5079201;;Parent Colour       ;Code10        ;CaptionML=[DEU=Set Farbe;
+                                                              ENU=Parent Colour;
+                                                              ESP=conjunto color;
+                                                              FRA=Définir la couleur;
+                                                              ITA=set di colore;
+                                                              DES=Set Farbe;
+                                                              DEA=Set Farbe];
+                                                   Description=FN }
+    { 5079202;;Parent Size Run     ;Code10        ;CaptionML=[DEU=Set Größengang;
+                                                              ENU=Parent Size Run;
+                                                              ESP=Establecer el tamaño de transición;
+                                                              FRA=transition jeu de taille;
+                                                              ITA=Set di transizione formato;
+                                                              DES=Set Größengang;
+                                                              DEA=Set Größengang];
+                                                   Description=FN }
+    { 5079203;;Parent Size         ;Code10        ;CaptionML=[DEU=Set Größe;
+                                                              ENU=Parent Size;
+                                                              ESP=el tamaño del conjunto;
+                                                              FRA=taille Set;
+                                                              ITA=set dimensioni;
+                                                              DES=Set Größe;
+                                                              DEA=Set Größe];
+                                                   Description=FN }
+    { 5079220;;Comp. Colour        ;Code10        ;CaptionML=[DEU=Komponente Farbe;
+                                                              ENU=Comp. Colour;
+                                                              ESP=color de un componente;
+                                                              FRA=couleur de composant;
+                                                              ITA=colore componente;
+                                                              DES=Komponente Farbe;
+                                                              DEA=Komponente Farbe];
+                                                   Description=FN }
+    { 5079221;;Comp. Size Run      ;Code10        ;CaptionML=[DEU=Komponente Größengang;
+                                                              ENU=Comp. Size Run;
+                                                              ESP=transición tamaño de los componentes;
+                                                              FRA=transition de la taille des composants;
+                                                              ITA=transizione dimensioni dei componenti;
+                                                              DES=Komponente Größengang;
+                                                              DEA=Komponente Größengang];
+                                                   Description=FN }
+    { 5079222;;Comp. Size          ;Code10        ;CaptionML=[DEU=Komponente Größe;
+                                                              ENU=Comp. Size;
+                                                              ESP=tamaño de los componentes;
+                                                              FRA=la taille des composants;
+                                                              ITA=dimensioni dei componenti;
+                                                              DES=Komponente Größe;
+                                                              DEA=Komponente Größe];
+                                                   Description=FN }
+  }
+  KEYS
+  {
+    {    ;Parent Item No.,Parent Variant Code,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

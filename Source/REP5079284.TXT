@@ -1,0 +1,145 @@
+﻿OBJECT Report 5079284 NOS Proposal Fillment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=NOS Vorschlag füllen;
+               ENU=NOS Proposal Fillment];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table5079374;
+               DataItemTableView=SORTING(No.) }
+
+    { 8129;1   ;DataItem;                    ;
+               DataItemTable=Table27;
+               OnPreDataItem=VAR
+                               NOPropLine_LT@5079200 : Record 5079375;
+                             BEGIN
+                               NOPropLine_LT.RESET;
+                               NOPropLine_LT.SETRANGE("Document No.","NOS Proposal Header"."No.");
+                               IF NOPropLine_LT.FIND('+') THEN BEGIN
+                                 LineNo_G := NOPropLine_LT."Line No." + 10000;
+                                 PosNo_G  := NOPropLine_LT."Pos.";
+                               END ELSE BEGIN
+                                 LineNo_G := 0;
+                                 PosNo_G := 0;
+                               END;
+
+                               SETRANGE(NOS,TRUE);
+                               SETRANGE("Replenishment by","Replenishment by"::"Keep on Stock Quantities");
+
+                               DialogMgt_GC.OpenDialog(COUNT,Text5079200_G);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  NOPropLine_LT@5079202 : Record 5079375;
+                                  SizeRunsAssi_LT@5079201 : Record 5079206;
+                                  ColoAssi_LT@5079200 : Record 5079216;
+                                BEGIN
+
+                                  NOPropLine_LT.RESET;
+                                  NOPropLine_LT.SETRANGE("Document No.","NOS Proposal Header"."No.");
+                                  NOPropLine_LT.SETRANGE("Item No.",Item."No.");
+                                  IF NOPropLine_LT.ISEMPTY THEN BEGIN
+                                    SizeRunsAssi_LT.RESET;
+                                    SizeRunsAssi_LT.SETRANGE("Item No.",Item."No.");
+                                    IF SizeRunsAssi_LT.FIND('-') THEN BEGIN
+                                      REPEAT
+                                        ColoAssi_LT.SETRANGE("Item No.",Item."No.");
+                                        ColoAssi_LT.SETRANGE(ColoAssi_LT.NOS,TRUE);
+                                        IF ColoAssi_LT.FIND('-') THEN BEGIN
+                                          REPEAT
+                                            IF (SizeRunsAssi_LT."Size Run" <> NOPropLine_LT."Size Run") THEN BEGIN
+                                              NOPropLine_LT.INIT;
+                                              LineNo_G:=LineNo_G+10000;
+                                              PosNo_G:=PosNo_G+1;
+                                              NOPropLine_LT."Line No." := LineNo_G;
+                                              NOPropLine_LT."Pos." := PosNo_G;
+                                              NOPropLine_LT."Line Type" := NOPropLine_LT."Line Type"::Size;
+                                              NOPropLine_LT."Document No." := "NOS Proposal Header"."No.";
+                                              NOPropLine_LT."Item No." := Item."No.";
+                                              NOPropLine_LT."Price Group" := "NOS Proposal Header"."Price Group";
+                                              NOPropLine_LT.INSERT;
+                                              NOPropLine_LT.VALIDATE("Item No.");
+                                              NOPropLine_LT.VALIDATE("Size Run",SizeRunsAssi_LT."Size Run");
+                                              NOPropLine_LT.MODIFY;
+                                            END;
+
+                                            NOPropLine_LT.INIT;
+                                            LineNo_G:=LineNo_G+10000;
+                                            PosNo_G:=PosNo_G+1;
+                                            NOPropLine_LT."Line No." := LineNo_G;
+                                            NOPropLine_LT."Pos." := PosNo_G;
+                                            NOPropLine_LT."Line Type" := NOPropLine_LT."Line Type"::Quantity;
+                                            NOPropLine_LT."Document No." := "NOS Proposal Header"."No.";
+                                            NOPropLine_LT."Item No." := Item."No.";
+                                            NOPropLine_LT.Colour := ColoAssi_LT."Colour Code";
+                                            NOPropLine_LT."Price Group" := "NOS Proposal Header"."Price Group";
+                                            NOPropLine_LT.INSERT;
+                                            NOPropLine_LT.VALIDATE("Item No.",Item."No.");
+                                            NOPropLine_LT.VALIDATE(Colour,ColoAssi_LT."Colour Code");
+                                            NOPropLine_LT."Size Run" := SizeRunsAssi_LT."Size Run";
+                                            NOPropLine_LT.Description := ColoAssi_LT."Colour Code"+' '+ColoAssi_LT."Colour Description";
+                                            NOPropLine_LT.MODIFY;
+                                          UNTIL ColoAssi_LT.NEXT = 0;
+
+                                          NOPropLine_LT.INIT;
+                                          LineNo_G:=LineNo_G+10000;
+                                          PosNo_G:=PosNo_G+1;
+                                          NOPropLine_LT."Line No." := LineNo_G;
+                                          NOPropLine_LT."Pos." := PosNo_G;
+                                          NOPropLine_LT."Line Type" := NOPropLine_LT."Line Type"::Empty;
+                                          NOPropLine_LT."Document No." := "NOS Proposal Header"."No.";
+                                          NOPropLine_LT.INSERT;
+
+                                          END;
+                                      UNTIL SizeRunsAssi_LT.NEXT = 0;
+                                    END;
+                                  END;
+
+                                  DialogMgt_GC.UpdateDialog(0);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                DialogMgt_GC.CloseDialog;
+                              END;
+
+               ReqFilterFields=No.,Item Category Code,Season }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      LineNo_G@1008 : Integer;
+      PosNo_G@1117300000 : Integer;
+      Text5079200_G@1000000000 : TextConst 'DEU="Hole NOS-Artikel ...                              ";ENU="Get NOS-Item ...                        "';
+      DialogMgt_GC@5079200 : Codeunit 5232540;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

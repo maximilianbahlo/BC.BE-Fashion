@@ -1,0 +1,89 @@
+﻿OBJECT Page 90221 SQL Mig Data Mapping Values
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.04.17;
+    Time=08:45:49;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Daten Mapping Werte;
+               ENU=Data Mapping Values];
+    SourceTable=Table90215;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=ListPart;
+    OnAfterGetRecord=VAR
+                       SQLMigDataMapping_LT@5079200 : Record 90214;
+                     BEGIN
+                       IF NOT SQLMigDataMapping_LT.GET("Data Mapping Code") THEN
+                         CLEAR(SQLMigDataMapping_LT);
+                       IF (SQLMigDataMapping_LT."Relation Length" <> STRLEN("New Value")) AND
+                          (SQLMigDataMapping_LT."Relation Length" > 0) AND
+                          (STRLEN("New Value") > 0) THEN BEGIN
+                         IF STRLEN("New Value") > SQLMigDataMapping_LT."Relation Length" THEN
+                           FieldToLong_G := 'Unfavorable'
+                         ELSE
+                           FieldToLong_G := 'AttentionAccent';
+                       END ELSE
+                         FieldToLong_G := 'Standard';
+
+                       IF "New Value Count" > 1 THEN
+                         NewMoreThanOnce_G := 'Unfavorable'
+                       ELSE
+                         NewMoreThanOnce_G := 'Standard';
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Data Mapping Code";
+                Visible=FALSE }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Old Value" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="New Value";
+                StyleExpr=FieldToLong_G;
+                OnValidate=VAR
+                             SQLMigDataMapping_LT@5079200 : Record 90214;
+                           BEGIN
+                             IF NOT SQLMigDataMapping_LT.GET("Data Mapping Code") THEN
+                               CLEAR(SQLMigDataMapping_LT);
+                             IF UPPERCASE(COPYSTR(SQLMigDataMapping_LT."Relation Type Name",1,4)) = 'CODE' THEN
+                               "New Value" := UPPERCASE("New Value");
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                SourceExpr="New Value Length";
+                Editable=FALSE;
+                StyleExpr=FieldToLong_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="New Value Count";
+                StyleExpr=NewMoreThanOnce_G }
+
+  }
+  CODE
+  {
+    VAR
+      FieldToLong_G@5079200 : Text;
+      NewMoreThanOnce_G@5079201 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

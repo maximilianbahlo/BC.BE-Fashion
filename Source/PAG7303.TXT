@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN9.02,WHS;
   }
   PROPERTIES
   {
@@ -68,6 +68,27 @@
                            ENU=Specifies a description of the bin.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
+
+    { 5232656;2;Field     ;
+                SourceExpr="Zone Description" }
+
+    { 5232655;2;Field     ;
+                SourceExpr="Bin Level 1" }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Bin Level 2" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Bin Level 3" }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Bin Level 4" }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Bin Level 5" }
+
+    { 5232650;2;Field     ;
+                SourceExpr="Bin Level 6" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Lagerplatz keine Artikel enthält.;
@@ -136,6 +157,18 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr=Dedicated }
 
+    { 5232657;2;Field     ;
+                SourceExpr="Last Phys. Inv. Date" }
+
+    { 5232658;2;Field     ;
+                SourceExpr="Last Phys. Inv. User" }
+
+    { 5232659;2;Field     ;
+                SourceExpr="Last Phys. Inv. Time" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. of Whse. Shpt. Doc. ass." }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -154,6 +187,9 @@
   {
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

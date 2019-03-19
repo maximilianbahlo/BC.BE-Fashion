@@ -1,0 +1,237 @@
+﻿OBJECT Page 5407729 Whse. Asiggn Package
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Warenausgang Paketzuordnung;
+               ENU=Whse. Asiggn Package];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2000000026;
+    DataCaptionExpr=DataCaptionExpr_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 // Vorbelegen der Felder mit der Beschreibung...
+                 WhseShipmentMDE_GC.InitAllTextsShownInMDEPage_WhseShptPackageAssigned(InfoText_G,BinText_G,WhseShptNoText_G,PackageText_G,Bin_G);
+
+                 // für von außen übergebene Werte die zugehörigen Texte setzen....
+                 IF PackageNo_G <> '' THEN
+                   PackageText_G := GeneralMDE_GC.InitPackageText(2,PackageNo_G);
+
+                 SuccessText_G := '.';
+
+                 // Vorbelegung der Style Expression um leere / erfasste Felder farbig darzustellen...
+                 WhseShipmentMDE_GC.SetStyleExpressionMDEPage_WhseShptPackageAssigned(InfoText_G,Bin_G,WhseShptNo_G,PackageNo_G,InfoTextStyleExpression_G,BinStyleExpression_G,WhseShptNoStyleExpression_G,PackageStyleExpression_G)
+               END;
+
+    OnClosePage=VAR
+                  WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
+                BEGIN
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5079209 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079220 ;1   ;Action    ;
+                      Name=Whse. Shpt. Statistic;
+                      CaptionML=[DEU=WA Statistik;
+                                 ENU=Whse. Shpt. Statistic];
+                      Promoted=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhsShipInfoMDE_LP@5079200 : Page 5407695;
+                               BEGIN
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 CLEAR(WhsShipInfoMDE_LP);
+                                 WhsShipInfoMDE_LP.SetWhsShipmentNo(WarehouseShipmentHeaders_GTT."No.");
+                                 WhsShipInfoMDE_LP.SetToDisableScanner(TRUE);
+                                 WhsShipInfoMDE_LP.RUNMODAL;
+
+                                 CurrPage.BeMobileControl.Activate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr=STRSUBSTNO(Text002_G,WarehouseShipmentHeaders_GTT.COUNT);
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ProcessInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079201;2;Field     ;
+                SourceExpr=BinText_G;
+                Editable=false;
+                StyleExpr=BinStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079228;2;Field     ;
+                SourceExpr=WhseShptNoText_G;
+                Editable=false;
+                StyleExpr=WhseShptNoStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079213;2;Field     ;
+                SourceExpr=PackageText_G;
+                Editable=false;
+                StyleExpr=PackageStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079215;2;Field     ;
+                SourceExpr=SuccessText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      BEWarehouseSetup_GT@5079212 : Record 5232650;
+      WarehouseShipmentHeaders_GTT@5079210 : TEMPORARY Record 7320;
+      GeneralMDE_GC@5079208 : Codeunit 5407672;
+      WhseShipmentMDE_GC@5079205 : Codeunit 5407678;
+      "----Werte-------"@5079218 : Integer;
+      Input_G@5079200 : Text;
+      Location_G@5079216 : Code[10];
+      Bin_G@5079202 : Code[20];
+      PackageNo_G@5079206 : Code[20];
+      WhseShptNo_G@5079203 : Code[20];
+      NoWhseShptDocInitialFound_G@5079213 : Boolean;
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      WhseShptNoText_G@5079243 : Text;
+      InfoText_G@5079201 : Text;
+      BinText_G@5079211 : Text;
+      PackageText_G@5079207 : Text;
+      SuccessText_G@5079230 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      WhseShptNoStyleExpression_G@5079244 : Text;
+      InfoTextStyleExpression_G@5079227 : Text;
+      BinStyleExpression_G@5079226 : Text;
+      PackageStyleExpression_G@5079204 : Text;
+      DataCaptionExpr_G@5079235 : Text;
+      Text001_G@5079209 : TextConst 'DEU=WA - Paketzuordnung;ENU=Whse. - Package assigned';
+      Text002_G@5079221 : TextConst 'DEU=Anzahl WAs ohne Paket: %1;ENU=Nol. of Whse. Ship: %1';
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      // Verarbeitung der gescannten Werte....
+      CLEAR(WhseShipmentMDE_LC);
+      IF NOT WhseShipmentMDE_LC.WhseShptPackageAssigned_Process(WarehouseShipmentHeaders_GTT,Input_G,Location_G,Bin_G,WhseShptNo_G,PackageNo_G,NoWhseShptDocInitialFound_G,InfoText_G,SuccessText_G) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+        GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+        CLEAR(Input_G);
+      END ELSE BEGIN
+        // Anzeige der gescannten Werte....
+        WhseShipmentMDE_GC.GetShownValues_WhseShptPackageAssigned(Bin_G,WhseShptNo_G,PackageNo_G,BinText_G,WhseShptNoText_G,PackageText_G);
+
+        // Farbige Anzeige der gescannten Werte...
+        WhseShipmentMDE_GC.SetStyleExpressionMDEPage_WhseShptPackageAssigned(InfoText_G,Bin_G,WhseShptNo_G,PackageNo_G,InfoTextStyleExpression_G,BinStyleExpression_G,WhseShptNoStyleExpression_G,PackageStyleExpression_G);
+
+        // Wenn nichts mehr zu kommissionieren ist, dann nächste Page öffnen...
+        CheckIfPickingLineIsEmpty;
+      END;
+
+      CurrPage.BeMobileControl.Activate;
+    END;
+
+    LOCAL PROCEDURE CheckIfPickingLineIsEmpty@5079205();
+    VAR
+      WhseMultiPickingMDE_PT@5079200 : Page 5407730;
+      ErrorText_L@5079201 : Text;
+      Text001_L@5079202 : TextConst 'DEU=Für Stellplatz %1 gibt es keine WA Belege ohne zugeordnetes Paket.;ENU=For Bin %1 no Whse. Shpt. Doc. without assigned package.';
+    BEGIN
+      // Wenn kein Paket mehr einem WA zugeordnet werden muss, dann die nächste Page öffnen...
+      IF NoWhseShptDocInitialFound_G THEN BEGIN
+        GeneralMDE_GC.ShowMessageText(STRSUBSTNO(Text001_L,GeneralMDE_GC.InitBinText(2,Bin_G)));
+        CurrPage.CLOSE;
+      END ELSE BEGIN
+        IF WarehouseShipmentHeaders_GTT.ISEMPTY THEN BEGIN
+          //COMMIT;  --> Prüfen ob notwendig!!!
+
+          // nächste Page öffnen...
+          CLEAR(WhseMultiPickingMDE_PT);
+          WhseMultiPickingMDE_PT.Set2StepPickingBin(Location_G,Bin_G);
+          WhseMultiPickingMDE_PT.RUN;
+
+          // eigene Page schließen....
+          CurrPage.CLOSE;
+        END;
+      END;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(25);
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+
+      ProcessInput();
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

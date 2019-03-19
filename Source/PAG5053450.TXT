@@ -1,0 +1,58 @@
+﻿OBJECT Page 5053450 Voucher manuel Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Manueller Gutscheinverkauf;
+               ENU=Voucher manuel Sale;
+               ESP=ventas de cupones manuales;
+               FRA=Manuel de vente de bons;
+               ITA=le vendite di voucher manuali;
+               DES=Manueller Gutscheinverkauf;
+               DEA=Manueller Gutscheinverkauf];
+    SourceTable=Table5053259;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Voucher No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Amount }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

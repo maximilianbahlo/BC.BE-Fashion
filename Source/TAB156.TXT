@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.02.18;
+    Date=31.03.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.20783,FN11.01,EDI;
   }
   PROPERTIES
   {
@@ -496,6 +496,33 @@
                                                    CaptionML=[DEU=Im Gebiet des Debitors;
                                                               ENU=In Customer Zone];
                                                    Editable=No }
+    { 5079200;;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                VALIDATE("Price/Profit Calculation");   // Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              ENU=VAT Bus. Posting Gr. (Price)];
+                                                   Description=FN, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5079201;;Unit Price Gross    ;Decimal       ;OnValidate=VAR
+                                                                GLSetup_LT@1117300000 : Record 98;
+                                                                VATPostingSetup_LT@1117300001 : Record 325;
+                                                              BEGIN
+                                                                // Fashion..
+                                                                GLSetup_LT.GET;
+                                                                VATPostingSetup_LT.GET("VAT Bus. Posting Gr. (Price)","VAT Prod. Posting Group");
+                                                                "Unit Price" := ROUND("Unit Price Gross" / (1 + VATPostingSetup_LT."VAT %" / 100),GLSetup_LT."Unit-Amount Rounding Precision");
+                                                                VALIDATE("Price/Profit Calculation");
+                                                                // ..Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=VK-Preis Brutto;
+                                                              ENU=Unit Price Gross];
+                                                   Description=FN }
+    { 5079202;;EDI Charge Sign Code;Code10        ;TableRelation="EDI Charge Sign ";
+                                                   CaptionML=[DEU=EDI Zu-/Abschlagskennzeichencode;
+                                                              ENU=EDI Charge Sign Code];
+                                                   Description=BEDAV BL FN 09.05.2016 }
   }
   KEYS
   {
@@ -653,6 +680,11 @@
     END;
 
     BEGIN
+    {
+      Fashion EDI
+      BEDAV BL 09.05.2016 : neues Feld "EDI Charge Sign Code" - Steuerung Zu/Abschlagskennzeichen in EDI INVOIC
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    }
     END.
   }
 }

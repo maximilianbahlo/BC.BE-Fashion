@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.20783,OPP11.00,11,FN7.01;
   }
   PROPERTIES
   {
@@ -190,6 +190,19 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5079200;;Canceled            ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Storniert;
+                                                              ENU=Canceled];
+                                                   Description=FN }
+    { 5079201;;Canceled by         ;Code50        ;CaptionML=[DEU=Storniert von;
+                                                              ENU=Canceled by];
+                                                   Description=FN }
+    { 5079202;;Canceling Date      ;Date          ;CaptionML=[DEU=Stornodatum;
+                                                              ENU=Canceling Date];
+                                                   Description=FN }
+    { 5157840;;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -269,7 +282,101 @@
       EXIT(IssuedReminderLine."VAT Amount");
     END;
 
+    PROCEDURE "###Fashion###"@5079202();
     BEGIN
+    END;
+
+    PROCEDURE CancelReminder_FN@5079201(VAR IssuedReminderHeader_PT@5079200 : Record 297) : Boolean;
+    VAR
+      RemFinChargeEntry_LT@5079203 : Record 300;
+      RemFinChargeEntryCheckLevel_LT@5079202 : Record 300;
+      CustLedgerEntry_LT@5079201 : Record 21;
+    BEGIN
+      // Fashion...
+      IF IssuedReminderHeader_PT."Interest Posted" OR IssuedReminderHeader_PT."Additional Fee Posted" OR
+        IssuedReminderHeader_PT.Canceled
+      THEN
+        EXIT(FALSE);
+
+      RemFinChargeEntry_LT.RESET;
+      RemFinChargeEntry_LT.SETCURRENTKEY(Type,"No.");
+      RemFinChargeEntry_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type::Reminder);
+      RemFinChargeEntry_LT.SETRANGE("No.",IssuedReminderHeader_PT."No.");
+      IF RemFinChargeEntry_LT.FIND('-') THEN BEGIN
+        REPEAT
+          RemFinChargeEntryCheckLevel_LT.RESET;
+          RemFinChargeEntryCheckLevel_LT.SETCURRENTKEY("Customer Entry No.",Type);
+          RemFinChargeEntryCheckLevel_LT.SETRANGE("Customer Entry No.",RemFinChargeEntry_LT."Customer Entry No.");
+          RemFinChargeEntryCheckLevel_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type);
+          RemFinChargeEntryCheckLevel_LT.SETRANGE(Canceled,FALSE);
+          RemFinChargeEntryCheckLevel_LT.FINDLAST;
+          IF RemFinChargeEntryCheckLevel_LT."Entry No." <> RemFinChargeEntry_LT."Entry No." THEN
+            EXIT(FALSE);
+        UNTIL RemFinChargeEntry_LT.NEXT = 0;
+
+        RemFinChargeEntry_LT.RESET;
+        RemFinChargeEntry_LT.SETCURRENTKEY(Type,"No.");
+        RemFinChargeEntry_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type::Reminder);
+        RemFinChargeEntry_LT.SETRANGE("No.",IssuedReminderHeader_PT."No.");
+        RemFinChargeEntry_LT.FIND('-');
+        REPEAT
+          RemFinChargeEntry_LT.Canceled := TRUE;
+          RemFinChargeEntry_LT."Canceled by" := USERID;
+          RemFinChargeEntry_LT."Canceling Date" := WORKDATE;
+          RemFinChargeEntry_LT.MODIFY;
+
+          CustLedgerEntry_LT.GET(RemFinChargeEntry_LT."Customer Entry No.");
+          IF CustLedgerEntry_LT."Last Issued Reminder Level" > 0 THEN BEGIN
+            CustLedgerEntry_LT."Last Issued Reminder Level" := CustLedgerEntry_LT."Last Issued Reminder Level" - 1;
+            CustLedgerEntry_LT.MODIFY;
+          END;
+        UNTIL RemFinChargeEntry_LT.NEXT = 0;
+
+        IssuedReminderHeader_PT.Canceled := TRUE;
+        IssuedReminderHeader_PT."Canceled by" := USERID;
+        IssuedReminderHeader_PT."Canceling Date" := WORKDATE;
+        IssuedReminderHeader_PT.MODIFY;
+        EXIT(TRUE);
+      END ELSE
+        EXIT(FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE CallCancelReminder_FN@5079200(VAR IssuedReminderHeader_PT@5079200 : Record 297);
+    VAR
+      CanceledReminders_L@5079202 : Integer;
+      RemindersToCancel_L@5079201 : Integer;
+      Text001_L@5079204 : TextConst 'DEU=Storniere %1 Mahnung(en). Fortfahren?;ENU=Canceling %1 reminder(s). Continue?';
+      Text002_L@5079203 : TextConst 'DEU=%1 von %2 Mahnungen storniert.;ENU=%1 from %2 reminders canceled.';
+    BEGIN
+      // Fashion...
+      IF IssuedReminderHeader_PT.FIND('-') THEN BEGIN
+        RemindersToCancel_L := IssuedReminderHeader_PT.COUNT;
+        IF NOT CONFIRM(Text001_L,FALSE,RemindersToCancel_L) THEN
+          EXIT;
+        REPEAT
+          IF CancelReminder_FN(IssuedReminderHeader_PT) THEN
+            CanceledReminders_L := CanceledReminders_L + 1;
+        UNTIL IssuedReminderHeader_PT.NEXT = 0;
+
+        COMMIT;
+        MESSAGE(Text002_L,CanceledReminders_L,RemindersToCancel_L);
+      END;
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  24.11.17   Views and Lists
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

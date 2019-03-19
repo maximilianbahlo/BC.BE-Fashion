@@ -1,0 +1,131 @@
+﻿OBJECT Page 5138726 Collection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kollektion;
+               ENU=Collection];
+    SourceTable=Table5138708;
+    PageType=ListPlus;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300011;1 ;ActionGroup;
+                      CaptionML=[DEU=&Kollektion;
+                                 ENU=&Collection] }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=[DEU=Liefertermine;
+                                 ENU=Delivery Date];
+                      RunObject=Page 5138730;
+                      RunPageLink=Collection Code=FIELD(No.);
+                      Image=Calendar }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Modellstatusüberwachung;
+                                 ENU=Status Controlling];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Status;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ModelStatusMatrix_LP@5079200 : Page 5138690;
+                               BEGIN
+                                 ModelStatusMatrix_LP.DefCollection("No.");
+                                 ModelStatusMatrix_LP.RUNMODAL;
+                                 CLEAR(ModelStatusMatrix_LP);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Brand Code" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr=Theme }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Theme Description" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Season }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Program" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Status }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 1117300015;1;Part   ;
+                Name=MainwareGroupSub;
+                CaptionML=[DEU=Vorgabe;
+                           ENU=Inits];
+                SubPageLink=Collection No.=FIELD(No.);
+                PagePartID=Page5138728 }
+
+    { 1117300017;1;Part   ;
+                Name=ItemSub;
+                CaptionML=[DEU=Artikel-Optionen;
+                           ENU=Prototypes];
+                SubPageLink=Collection=FIELD(No.);
+                PagePartID=Page5138729 }
+
+    { 1901902601;1;Group  ;
+                CaptionML=[DEU=Details;
+                           ENU=Details] }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Producer }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Producer Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

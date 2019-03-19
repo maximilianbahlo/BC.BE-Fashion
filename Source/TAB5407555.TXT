@@ -1,0 +1,249 @@
+﻿OBJECT Table 5407555 Webshop Item Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopartikelauswahl;
+               ENU=Webshop Item Selection];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 2   ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 3   ;   ;Source Code 1       ;Code20        ;TableRelation=Item.No.;
+                                                   CaptionML=[DEU=Herkunftscode 1;
+                                                              ENU=Source Code 1];
+                                                   Editable=No }
+    { 4   ;   ;Source Code 2       ;Code20        ;CaptionML=[DEU=Herkunftscode 2;
+                                                              ENU=Source Code 2];
+                                                   Editable=No }
+    { 5   ;   ;Source Code 3       ;Code20        ;CaptionML=[DEU=Herkunftscode 3;
+                                                              ENU=Source Code 3];
+                                                   Editable=No }
+    { 10  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   Editable=No }
+    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 12  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 13  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 14  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 20.10.15 Code10 => Code35 }
+    { 15  ;   ;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 20.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 16  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code];
+                                                   Editable=No }
+    { 20  ;   ;Webshop Item        ;Boolean       ;OnValidate=BEGIN
+                                                                UpdateItemSelectionLines(Rec,FIELDCAPTION("Webshop Item"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Webshop Artikel;
+                                                              ENU=Webshop Item] }
+    { 21  ;   ;Released            ;Boolean       ;CaptionML=[DEU=Freigegeben;
+                                                              ENU=Released] }
+    { 22  ;   ;Release as from date;Date          ;OnValidate=BEGIN
+                                                                UpdateItemSelectionLines(Rec,FIELDCAPTION("Release as from date"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Freigabe ab Datum;
+                                                              ENU=Release as from date] }
+    { 23  ;   ;First Released Date ;Date          ;CaptionML=[DEU=Erstes Freigabedatum;
+                                                              ENU=First Released Date] }
+    { 24  ;   ;Manually Reset Released;Boolean    ;OnValidate=VAR
+                                                                ErrorMessage_L@5079201 : Text;
+                                                              BEGIN
+                                                                IF "Manually Reset Released" THEN BEGIN
+                                                                  "Manually Reset Released at":=WORKDATE;
+                                                                  "Manually Reset Released by" := USERID;
+                                                                  IF Released THEN
+                                                                    Released := FALSE;
+
+                                                                END ELSE BEGIN
+                                                                  "Manually Reset Released at":=0D;
+                                                                  "Manually Reset Released by" := '';
+                                                                END;
+
+                                                                UpdateItemSelectionLines(Rec,FIELDCAPTION("Manually Reset Released"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Manuell Freigabe zurückgesetzt;
+                                                              ENU=Manually Reset Released] }
+    { 25  ;   ;Manually Reset Released by;Code50  ;CaptionML=[DEU=Manuell Freigabe zurückgesetzt von;
+                                                              ENU=Manually Reset Released by] }
+    { 26  ;   ;Manually Reset Released at;Date    ;CaptionML=[DEU=Manuell Freigabe zurückgesetzt am;
+                                                              ENU=Manually Reset Released at] }
+    { 27  ;   ;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
+                                                              BEGIN
+                                                                // Fashion..
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
+                                                                    VALIDATE("Item No.",Item_LT."No.");
+                                                                  END ELSE
+                                                                    ERROR(Text001_L);
+                                                                END;
+                                                                // ..Fashion
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // Fashion..
+                                                              Item_LT.RESET;
+                                                              IF "Item No." <> ''  THEN
+                                                                Item_LT.GET("Item No.");
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Item No. 2",Item_LT."No. 2");
+                                                              END;
+                                                              // ..Fashion
+                                                            END;
+
+                                                   CaptionML=[DEU=Nr. 2;
+                                                              ENU=No. 2] }
+    { 100 ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einzug;
+                                                              ENU=Indentation];
+                                                   MinValue=0 }
+    { 101 ;   ;Sorting             ;Integer       ;CaptionML=[DEU=Sortierung;
+                                                              ENU=Sort] }
+    { 1000;   ;Sent to Webshop     ;Boolean       ;CaptionML=[DEU=an Webshop gesendet;
+                                                              ENU=Sent to Webshop] }
+    { 1001;   ;Changed for Webshop at;DateTime    ;CaptionML=[DEU=geändert für Webshop am;
+                                                              ENU=Changed for Webshop at] }
+    { 1002;   ;Inventory Sent to Webshop;Boolean  ;CaptionML=[DEU=Bestand an Webshop gesendet;
+                                                              ENU=Inventory Sent to Webshop] }
+    { 1003;   ;Last Stock Change at;DateTime      ;CaptionML=[DEU=letze Bestandsänderung am;
+                                                              ENU=Last Stock Change at] }
+    { 1004;   ;Sales Prices Sent to Webshop;Boolean;
+                                                   CaptionML=[DEU=VK-Preise an Webshop gesendet;
+                                                              ENU=Sales Prices Sent to Webshop] }
+    { 1005;   ;Last Sales Price Change at;DateTime;CaptionML=[DEU=letzte VK-Preisänderung am;
+                                                              ENU=Last Sales Price Change at] }
+  }
+  KEYS
+  {
+    {    ;Webshop Channel Code,Source Type,Source Code 1,Source Code 2,Source Code 3;
+                                                   Clustered=Yes }
+    {    ;Webshop Channel Code,Source Code 1,Sorting }
+    {    ;Webshop Item,Sent to Webshop,Changed for Webshop at;
+                                                   MaintainSIFTIndex=No }
+    {    ;Webshop Item,Inventory Sent to Webshop,Last Stock Change at;
+                                                   MaintainSIFTIndex=No }
+    {    ;Webshop Item,Sales Prices Sent to Webshop,Last Sales Price Change at }
+    {    ;Item No.,Variant Code,Webshop Channel Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE UpdateItemSelectionLines@50000(WebshopItemSelection_PT@50000 : Record 5407555;ChangedFieldName_P@50001 : Text[100]);
+    VAR
+      WebshopSetup_LT@50002 : Record 5407541;
+      Text001_L@50003 : TextConst 'DEU=Feld %1 nicht definiert.;ENU=Field %1 not defined.';
+      WebshopItemSelection_LT@50004 : Record 5407555;
+      Modifyall_L@50005 : Boolean;
+    BEGIN
+      WebshopSetup_LT.GET;
+      CLEAR(Modifyall_L);
+      // Prüfung das Änderungsquelle auch mit dem in der Einrichtung übereinstimmt!
+      CASE WebshopItemSelection_PT."Source Type" OF
+        27:
+          BEGIN
+            WebshopSetup_LT.TESTFIELD("Level Item Webshop Release",WebshopSetup_LT."Level Item Webshop Release" :: Item);
+
+            WebshopItemSelection_LT.RESET;
+            WebshopItemSelection_LT.SETRANGE("Webshop Channel Code",WebshopItemSelection_PT."Webshop Channel Code");
+            WebshopItemSelection_LT.SETRANGE("Source Code 1",WebshopItemSelection_PT."Source Code 1");
+            WebshopItemSelection_LT.SETFILTER("Source Type",'%1|%2',5079216,5401);  // Update Farbe und Variante
+
+            Modifyall_L := NOT WebshopItemSelection_LT.ISEMPTY;
+          END;
+
+        5079216:
+          BEGIN
+            WebshopSetup_LT.TESTFIELD("Level Item Webshop Release",WebshopSetup_LT."Level Item Webshop Release" :: Colour);
+
+            WebshopItemSelection_LT.RESET;
+            WebshopItemSelection_LT.SETRANGE("Webshop Channel Code",WebshopItemSelection_PT."Webshop Channel Code");
+            WebshopItemSelection_LT.SETRANGE("Source Code 1",WebshopItemSelection_PT."Source Code 1");
+            WebshopItemSelection_LT.SETFILTER("Source Type",'%1',5401);  // Update auf Variante
+            WebshopItemSelection_LT.SETRANGE(Colour, WebshopItemSelection_PT."Source Code 2");
+
+            Modifyall_L := NOT WebshopItemSelection_LT.ISEMPTY;
+          END;
+
+        5401:
+          BEGIN
+            WebshopSetup_LT.TESTFIELD("Level Item Webshop Release",WebshopSetup_LT."Level Item Webshop Release" :: "Item Variant");
+            // keine Vererbung nach unten!
+            Modifyall_L := FALSE;
+          END;
+      END;
+
+      // Feld Update
+      IF Modifyall_L THEN BEGIN
+        CASE ChangedFieldName_P OF
+          WebshopItemSelection_PT.FIELDCAPTION(WebshopItemSelection_PT."Webshop Item"):
+            BEGIN
+              WebshopItemSelection_LT.MODIFYALL("Webshop Item",WebshopItemSelection_PT."Webshop Item");
+            END;
+
+          WebshopItemSelection_PT.FIELDCAPTION(WebshopItemSelection_PT."Release as from date"):
+            BEGIN
+              WebshopItemSelection_LT.MODIFYALL("Release as from date",WebshopItemSelection_PT."Release as from date");
+            END;
+
+          WebshopItemSelection_PT.FIELDCAPTION(WebshopItemSelection_PT."Manually Reset Released"):
+            BEGIN
+              WebshopItemSelection_LT.MODIFYALL("Manually Reset Released",WebshopItemSelection_PT."Manually Reset Released");
+              WebshopItemSelection_LT.MODIFYALL("Manually Reset Released by",WebshopItemSelection_PT."Manually Reset Released by");
+              WebshopItemSelection_LT.MODIFYALL("Manually Reset Released at",WebshopItemSelection_PT."Manually Reset Released at");
+              //BEDAV SF 18.05.15... auf allen Ebenen setzen, true wird dann durch Freigabe Prozess gesteuert
+              IF WebshopItemSelection_PT."Manually Reset Released" THEN
+                WebshopItemSelection_LT.MODIFYALL(Released,FALSE);
+             //...BEDAV SF 18.05.15
+            END;
+
+          ELSE
+            ERROR(STRSUBSTNO(Text001_L,ChangedFieldName_P));
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 18.05.15 Anp. Freigabe zurücksetzen
+      BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV SF 22.03.16 new key Item No.,Variant Code,Webshop Channel Code
+    }
+    END.
+  }
+}
+

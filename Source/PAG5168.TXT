@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,FN7.02,PROV;
   }
   PROPERTIES
   {
@@ -56,6 +56,19 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
+      { 5079200 ;2   ;Action    ;
+                      Name=DocCommissionLines;
+                      CaptionML=[DEU=Provisionszeilen;
+                                 ENU=Commission Lines];
+                      Description=FN PROV;
+                      RunObject=Page 5232631;
+                      RunPageLink=Type=CONST(Purchase),
+                                  Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.),
+                                  Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                  Version No.=FIELD(Version No.);
+                      RunPageMode=View }
       { 3       ;2   ;Action    ;
                       Name=DeferralSchedule;
                       CaptionML=[DEU=Abgrenzungsplan;
@@ -143,6 +156,15 @@
                            ENU=Specifies a code for the location where you want the items to be placed when they are received.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Location Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Zeile an.;

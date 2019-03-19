@@ -1,0 +1,85 @@
+﻿OBJECT Page 5138725 Collection Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kollektionszeile;
+               ENU=Collection Line];
+    SourceTable=Table5138709;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Collection No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Source Typ" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Source Code" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Source Description" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Unit Cost" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Unit Price" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Gross Sales Price" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Profit %" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Planed Quantity of Sales" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Planed Turnover" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Buy-from Vendor Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

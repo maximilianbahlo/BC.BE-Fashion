@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.05,BC;
   }
   PROPERTIES
   {
@@ -47,6 +47,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Windows Language Name" }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Webshop Description Language" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -65,6 +68,9 @@
   {
 
     BEGIN
+    {
+      Fashion BE.Commerce new field "Webshop Description Language"
+    }
     END.
   }
 }

@@ -1,0 +1,75 @@
+﻿OBJECT Table 5053295 POS Session
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Session;
+               ENU=Session;
+               ESP=Sesión;
+               FRA=Session;
+               HUN=Ülés;
+               ITA=Sessione;
+               NLD=Sessie;
+               DES=Session;
+               DEA=Session];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Hostname            ;Text250       ;CaptionML=[DEU=Computername;
+                                                              ENU=Hostname;
+                                                              ESP=nombre del equipo;
+                                                              FRA=nom de l'ordinateur;
+                                                              ITA=nome del computer;
+                                                              DES=Computername;
+                                                              DEA=Computername] }
+    { 2   ;   ;User Name           ;Code50        ;CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name;
+                                                              ESP=Nombre de usuario;
+                                                              FRA=Nom d'utilisateur;
+                                                              HUN=Felhasználónév;
+                                                              ITA=Nome utente;
+                                                              NLD=Gebruikersnaam;
+                                                              DES=Benutzername;
+                                                              DEA=Benutzername] }
+    { 3   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 4   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 5   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Blockiert;
+                                                              ENU=Blocked;
+                                                              ESP=obstruido;
+                                                              FRA=bloqué;
+                                                              ITA=bloccato;
+                                                              DES=Blockiert;
+                                                              DEA=Blockiert] }
+  }
+  KEYS
+  {
+    {    ;Hostname,User Name                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

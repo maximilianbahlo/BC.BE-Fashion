@@ -1,0 +1,91 @@
+﻿OBJECT XMLport 99503 Im-/Export Client Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.12.12;
+    Time=14:46:40;
+    Version List=BenchMark;
+  }
+  PROPERTIES
+  {
+    Direction=Both;
+    Format=Variable Text;
+    FieldDelimiter=";
+    FieldSeparator=[;];
+  }
+  ELEMENTS
+  {
+    { [{FC51AE53-7F60-4659-910F-4EF61C6A1E8B}];  ;Client_Setup        ;Element ;Text     }
+
+    { [{D7003430-2A9F-4D3D-BE29-1F5AF0E854A0}];1 ;Client              ;Element ;Table   ;
+                                                  SourceTable=Table99509 }
+
+    { [{32CBAD76-FC67-46D5-BA29-BF94BF0F4643}];2 ;Session_No          ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Client::Session No. }
+
+    { [{9E82BF44-6877-4F25-8D50-8A66370443AB}];2 ;User_Profile_No     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Client::User Profile No. }
+
+    { [{CD074E4B-0A92-43CC-854B-95050F013082}];2 ;Random_Profile_No   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Client::Random Profile No. }
+
+    { [{74C71AC0-848A-4B07-A4D9-BBF7D1CA2C5D}];2 ;Test_Profile_No     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Client::Test Profile No. }
+
+    { [{70EB5DA3-F197-4F23-8E2F-DBDDC3283518}];2 ;Duration_in_minutes ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Client::Duration in minutes }
+
+    { [{DF7590D5-1E17-4B6C-8479-19669BB072AD}];2 ;Start_Delay         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Client::Start Delay (sec) }
+
+    { [{0B05BAE6-6813-48E4-8CAB-04FF901A5234}];2 ;Starting_Workdate   ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Client::Starting Workdate }
+
+    { [{CA57F543-2BF1-418E-8F89-DB8FE042121A}];2 ;Ending_Workdate     ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Client::Ending Workdate }
+
+    { [{49A837A2-EB6D-428E-915F-77B491F5A68F}];2 ;Ending_Time         ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=Client::Ending Time }
+
+    { [{D19C86C4-B95F-473B-BEC0-321587DF5BF9}];2 ;Log_Process         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Client::Log Process }
+
+    { [{7593452B-0D0B-408A-B961-4C666A107762}];2 ;Terminate_Client_durinmg_Run;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=Client::Terminate Client during Run }
+
+    { [{99A5833B-616B-445D-BA87-ABB7815FD905}];2 ;Next_Change_of_Workdate;Element;Field ;
+                                                  DataType=Time;
+                                                  SourceField=Client::Next Change Of Workdate }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,1564 @@
+﻿OBJECT Report 5079377 Phys. Inv. List Loc./Item Cat.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventurliste Lagerort/Artikelkategorie;
+               ENU=Phys. Inv. List Loc./Item Cat.];
+  }
+  DATASET
+  {
+    { 6004;    ;DataItem;                    ;
+               DataItemTable=Table14;
+               DataItemTableView=SORTING(Code)
+                                 WHERE(Active=CONST(Yes));
+               PrintOnlyIfDetail=Yes;
+               ReqFilterFields=Code }
+
+    { 6   ;1   ;Column  ;USERID              ;
+               SourceExpr=USERID }
+
+    { 4   ;1   ;Column  ;CurrReport_PAGENO   ;
+               SourceExpr=CurrReport.PAGENO }
+
+    { 2   ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
+               SourceExpr=FORMAT(TODAY,0,4) }
+
+    { 3   ;1   ;Column  ;COMPANYNAME         ;
+               SourceExpr=COMPANYNAME }
+
+    { 1117300014;1;Column;Filter______GETFILTERS____;
+               SourceExpr='(Filter: ' + GETFILTERS+')' }
+
+    { 1117300016;1;Column;Location_Location_Code;
+               SourceExpr=Location.Code }
+
+    { 1117300017;1;Column;Location_Location_Name;
+               SourceExpr=Location.Name }
+
+    { 1117300000;1;Column;List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaption;
+               SourceExpr=List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaptionLbl }
+
+    { 1117300001;1;Column;Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaption;
+               SourceExpr=Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaptionLbl }
+
+    { 1117300002;1;Column;BEDAV_Microsoft_Dynamics_NAV_FashionCaption;
+               SourceExpr=BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl }
+
+    { 1117300003;1;Column;Example_EvaluationCaption;
+               SourceExpr=Example_EvaluationCaptionLbl }
+
+    { 5   ;1   ;Column  ;PageCaption         ;
+               SourceExpr=PageCaptionLbl }
+
+    { 1   ;1   ;Column  ;Inventory_List_Location_Item_Cat_Caption;
+               SourceExpr=Inventory_List_Location_Item_Cat_CaptionLbl }
+
+    { 1117300015;1;Column;Location_Caption   ;
+               SourceExpr=Location_CaptionLbl }
+
+    { 1117300018;1;Column;Qty___Inv__Caption ;
+               SourceExpr=Qty___Inv__CaptionLbl }
+
+    { 1117300019;1;Column;Qty___Calc__Caption;
+               SourceExpr=Qty___Calc__CaptionLbl }
+
+    { 1117300020;1;Column;Purch__Amount__Calc__Caption;
+               SourceExpr=Purch__Amount__Calc__CaptionLbl }
+
+    { 1117300021;1;Column;Item_Cat_Caption   ;
+               SourceExpr=Item_Cat_CaptionLbl }
+
+    { 1117300022;1;Column;Difference_QtyCaption;
+               SourceExpr=Difference_QtyCaptionLbl }
+
+    { 1117300023;1;Column;Difference_Purchase_ValueCaption;
+               SourceExpr=Difference_Purchase_ValueCaptionLbl }
+
+    { 1117300024;1;Column;difference_quantityCaption;
+               SourceExpr=difference_quantityCaptionLbl }
+
+    { 1117300025;1;Column;difference_Purchase_ValueCaption_Control1117300025;
+               SourceExpr=difference_Purchase_ValueCaption_Control1117300025Lbl }
+
+    { 9388;1   ;DataItem;                    ;
+               DataItemTable=Table5722;
+               DataItemTableView=SORTING(Code);
+               PrintOnlyIfDetail=Yes;
+               OnPreDataItem=BEGIN
+                               CurrReport.CREATETOTALS("Item Journal Line"."Qty. (Phys. Inventory)","Item Journal Line"."Qty. (Calculated)");
+                               CurrReport.CREATETOTALS(ExpPurchAmount_G,PosDiff_G,NegDiff_G,PosDiffPurchAmount_G,NegDiffPurchAmount_G);
+                             END;
+                              }
+
+    { 28  ;2   ;Column  ;ExpPurchAmount_G    ;
+               SourceExpr=ExpPurchAmount_G }
+
+    { 18  ;2   ;Column  ;Item_Journal_Line___Qty___Calculated__;
+               SourceExpr="Item Journal Line"."Qty. (Calculated)" }
+
+    { 19  ;2   ;Column  ;Item_Journal_Line___Qty___Phys__Inventory__;
+               SourceExpr="Item Journal Line"."Qty. (Phys. Inventory)" }
+
+    { 1117300008;2;Column;NegDiffPurchAmount_G;
+               SourceExpr=NegDiffPurchAmount_G }
+
+    { 1117300009;2;Column;NegDiff_G          ;
+               DecimalPlaces=0:0;
+               SourceExpr=NegDiff_G }
+
+    { 1117300010;2;Column;PosDiffPurchAmount_G;
+               SourceExpr=PosDiffPurchAmount_G }
+
+    { 1117300011;2;Column;PosDiff_G          ;
+               DecimalPlaces=0:0;
+               SourceExpr=PosDiff_G }
+
+    { 20  ;2   ;Column  ;Total_SumCaption    ;
+               SourceExpr=Total_SumCaptionLbl }
+
+    { 8804;2   ;Column  ;Item_Category_Code  ;
+               SourceExpr=Code }
+
+    { 8280;2   ;DataItem;Item Journal Line   ;
+               DataItemTable=Table83;
+               DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Line No.)
+                                 WHERE(Phys. Inventory=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               CurrReport.CREATETOTALS("Qty. (Phys. Inventory)","Qty. (Calculated)");
+                               CurrReport.CREATETOTALS(ExpPurchAmount_G,PosDiff_G,NegDiff_G,PosDiffPurchAmount_G,NegDiffPurchAmount_G);
+
+                               SETRANGE("Journal Template Name",MBLZ_GT."Journal Template Name");
+                               SETRANGE("Journal Batch Name",MBLZ_GT."Journal Batch Name");
+                               SETRANGE("Location Code",Location.Code);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF "Entry Type"="Entry Type"::"Positive Adjmt." THEN BEGIN
+                                    PosDiff_G := Quantity;
+                                    NegDiff_G := 0;
+                                  END ELSE BEGIN
+                                    NegDiff_G := Quantity;
+                                    PosDiff_G := 0;
+                                  END;
+                                  PosDiffPurchAmount_G := PosDiff_G * "Unit Cost";
+                                  NegDiffPurchAmount_G := NegDiff_G * "Unit Cost";
+
+                                  ExpPurchAmount_G := "Unit Cost" * "Qty. (Calculated)";
+                                END;
+
+               DataItemLink=Item Category Code=FIELD(Code) }
+
+    { 7   ;3   ;Column  ;Item_Category_Code________Item_Category__Description;
+               SourceExpr="Item Category Code"+'  '+"Item Category".Description }
+
+    { 9   ;3   ;Column  ;Item_Journal_Line__Qty___Phys__Inventory__;
+               SourceExpr="Qty. (Phys. Inventory)" }
+
+    { 11  ;3   ;Column  ;Item_Journal_Line__Qty___Calculated__;
+               SourceExpr="Qty. (Calculated)" }
+
+    { 22  ;3   ;Column  ;ExpPurchAmount_G_Control22;
+               SourceExpr=ExpPurchAmount_G }
+
+    { 1117300004;3;Column;PosDiff_G_Control1117300004;
+               DecimalPlaces=0:0;
+               SourceExpr=PosDiff_G }
+
+    { 1117300005;3;Column;PosDiffPurchAmount_G_Control1117300005;
+               SourceExpr=PosDiffPurchAmount_G }
+
+    { 1117300006;3;Column;NegDiff_G_Control1117300006;
+               DecimalPlaces=0:0;
+               SourceExpr=NegDiff_G }
+
+    { 1117300007;3;Column;NegDiffPurchAmount_G_Control1117300007;
+               SourceExpr=NegDiffPurchAmount_G }
+
+    { 6983;3   ;Column  ;Item_Journal_Line_Journal_Template_Name;
+               SourceExpr="Journal Template Name" }
+
+    { 5004;3   ;Column  ;Item_Journal_Line_Journal_Batch_Name;
+               SourceExpr="Journal Batch Name" }
+
+    { 8176;3   ;Column  ;Item_Journal_Line_Line_No_;
+               SourceExpr="Line No." }
+
+    { 4811;3   ;Column  ;Item_Journal_Line_Item_Category_Code;
+               SourceExpr="Item Category Code" }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ExpPurchAmount_G@1014 : Decimal;
+      MBLZ_GT@1016 : Record 83;
+      PosDiff_G@1117300000 : Decimal;
+      NegDiff_G@1117300001 : Decimal;
+      PosDiffPurchAmount_G@1117300002 : Decimal;
+      NegDiffPurchAmount_G@1117300003 : Decimal;
+      List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaptionLbl@1179193390 : TextConst 'DEU=Liste der berechneten und gezählten Inventurbestände summiert nach Filiale und Artikelkategorie;ENU=List of the calculated and counted Inventory Items summed by Location and Item Category';
+      Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaptionLbl@1123085094 : TextConst 'DEU=Inventurliste nach Filiale und Artikelkategorie;ENU=Physical Inventory List sorted by Location and Item Category';
+      BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl@1192193040 : TextConst 'DEU=BEDAV Microsoft Dynamics NAV Fashion;ENU=BEDAV Microsoft Dynamics NAV Fashion';
+      Example_EvaluationCaptionLbl@1110916423 : TextConst 'DEU=Musterauswertung;ENU=Example Evaluation';
+      PageCaptionLbl@6215 : TextConst 'DEU=Seite;ENU=Page';
+      Inventory_List_Location_Item_Cat_CaptionLbl@5139 : TextConst 'DEU=Inventurliste Filiale/Artikel-Kat.;ENU=Inventory List Location/Item Cat.';
+      Location_CaptionLbl@1177455799 : TextConst 'DEU=Filiale:;ENU=Location:';
+      Qty___Inv__CaptionLbl@1183026352 : TextConst 'DEU=Menge (Inv.);ENU=Qty. (Inv.)';
+      Qty___Calc__CaptionLbl@1119063096 : TextConst 'DEU=Menge (Ber.);ENU=Qty. (Calc.)';
+      Purch__Amount__Calc__CaptionLbl@1133070719 : TextConst 'DEU=EK-Betrag (Ber.);ENU=Purch. Amount (Calc.)';
+      Item_Cat_CaptionLbl@1114601478 : TextConst 'DEU=Artikel-Kat.;ENU=Item-Cat.';
+      Difference_QtyCaptionLbl@1183995135 : TextConst 'DEU=+ Differenz Menge;ENU=+ Difference Qty';
+      Difference_Purchase_ValueCaptionLbl@1181692405 : TextConst 'DEU=+ Differenz Betrag (EK);ENU=+ Difference Purchase Value';
+      difference_quantityCaptionLbl@1144534359 : TextConst 'DEU=- Different Menge;ENU=- difference quantity';
+      difference_Purchase_ValueCaption_Control1117300025Lbl@1132346986 : TextConst 'DEU=- Differenz Betrag (EK);ENU=- difference Purchase Value';
+      Total_SumCaptionLbl@3183 : TextConst 'DEU=Endsumme;ENU=Total Sum';
+
+    PROCEDURE SetRec@1(VAR MBLZ_PT@1000 : Record 83);
+    BEGIN
+      MBLZ_GT := MBLZ_PT;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
+        </Field>
+        <Field Name="CurrReport_PAGENO">
+          <DataField>CurrReport_PAGENO</DataField>
+        </Field>
+        <Field Name="FORMAT_TODAY_0_4_">
+          <DataField>FORMAT_TODAY_0_4_</DataField>
+        </Field>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="Filter______GETFILTERS____">
+          <DataField>Filter______GETFILTERS____</DataField>
+        </Field>
+        <Field Name="Location_Location_Code">
+          <DataField>Location_Location_Code</DataField>
+        </Field>
+        <Field Name="Location_Location_Name">
+          <DataField>Location_Location_Name</DataField>
+        </Field>
+        <Field Name="List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaption">
+          <DataField>List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaption</DataField>
+        </Field>
+        <Field Name="Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaption">
+          <DataField>Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaption</DataField>
+        </Field>
+        <Field Name="BEDAV_Microsoft_Dynamics_NAV_FashionCaption">
+          <DataField>BEDAV_Microsoft_Dynamics_NAV_FashionCaption</DataField>
+        </Field>
+        <Field Name="Example_EvaluationCaption">
+          <DataField>Example_EvaluationCaption</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="Inventory_List_Location_Item_Cat_Caption">
+          <DataField>Inventory_List_Location_Item_Cat_Caption</DataField>
+        </Field>
+        <Field Name="Location_Caption">
+          <DataField>Location_Caption</DataField>
+        </Field>
+        <Field Name="Qty___Inv__Caption">
+          <DataField>Qty___Inv__Caption</DataField>
+        </Field>
+        <Field Name="Qty___Calc__Caption">
+          <DataField>Qty___Calc__Caption</DataField>
+        </Field>
+        <Field Name="Purch__Amount__Calc__Caption">
+          <DataField>Purch__Amount__Calc__Caption</DataField>
+        </Field>
+        <Field Name="Item_Cat_Caption">
+          <DataField>Item_Cat_Caption</DataField>
+        </Field>
+        <Field Name="Difference_QtyCaption">
+          <DataField>Difference_QtyCaption</DataField>
+        </Field>
+        <Field Name="Difference_Purchase_ValueCaption">
+          <DataField>Difference_Purchase_ValueCaption</DataField>
+        </Field>
+        <Field Name="difference_quantityCaption">
+          <DataField>difference_quantityCaption</DataField>
+        </Field>
+        <Field Name="difference_Purchase_ValueCaption_Control1117300025">
+          <DataField>difference_Purchase_ValueCaption_Control1117300025</DataField>
+        </Field>
+        <Field Name="ExpPurchAmount_G">
+          <DataField>ExpPurchAmount_G</DataField>
+        </Field>
+        <Field Name="ExpPurchAmount_GFormat">
+          <DataField>ExpPurchAmount_GFormat</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line___Qty___Calculated__">
+          <DataField>Item_Journal_Line___Qty___Calculated__</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line___Qty___Calculated__Format">
+          <DataField>Item_Journal_Line___Qty___Calculated__Format</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line___Qty___Phys__Inventory__">
+          <DataField>Item_Journal_Line___Qty___Phys__Inventory__</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line___Qty___Phys__Inventory__Format">
+          <DataField>Item_Journal_Line___Qty___Phys__Inventory__Format</DataField>
+        </Field>
+        <Field Name="NegDiffPurchAmount_G">
+          <DataField>NegDiffPurchAmount_G</DataField>
+        </Field>
+        <Field Name="NegDiffPurchAmount_GFormat">
+          <DataField>NegDiffPurchAmount_GFormat</DataField>
+        </Field>
+        <Field Name="NegDiff_G">
+          <DataField>NegDiff_G</DataField>
+        </Field>
+        <Field Name="NegDiff_GFormat">
+          <DataField>NegDiff_GFormat</DataField>
+        </Field>
+        <Field Name="PosDiffPurchAmount_G">
+          <DataField>PosDiffPurchAmount_G</DataField>
+        </Field>
+        <Field Name="PosDiffPurchAmount_GFormat">
+          <DataField>PosDiffPurchAmount_GFormat</DataField>
+        </Field>
+        <Field Name="PosDiff_G">
+          <DataField>PosDiff_G</DataField>
+        </Field>
+        <Field Name="PosDiff_GFormat">
+          <DataField>PosDiff_GFormat</DataField>
+        </Field>
+        <Field Name="Total_SumCaption">
+          <DataField>Total_SumCaption</DataField>
+        </Field>
+        <Field Name="Item_Category_Code">
+          <DataField>Item_Category_Code</DataField>
+        </Field>
+        <Field Name="Item_Category_Code________Item_Category__Description">
+          <DataField>Item_Category_Code________Item_Category__Description</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line__Qty___Phys__Inventory__">
+          <DataField>Item_Journal_Line__Qty___Phys__Inventory__</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line__Qty___Phys__Inventory__Format">
+          <DataField>Item_Journal_Line__Qty___Phys__Inventory__Format</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line__Qty___Calculated__">
+          <DataField>Item_Journal_Line__Qty___Calculated__</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line__Qty___Calculated__Format">
+          <DataField>Item_Journal_Line__Qty___Calculated__Format</DataField>
+        </Field>
+        <Field Name="ExpPurchAmount_G_Control22">
+          <DataField>ExpPurchAmount_G_Control22</DataField>
+        </Field>
+        <Field Name="ExpPurchAmount_G_Control22Format">
+          <DataField>ExpPurchAmount_G_Control22Format</DataField>
+        </Field>
+        <Field Name="PosDiff_G_Control1117300004">
+          <DataField>PosDiff_G_Control1117300004</DataField>
+        </Field>
+        <Field Name="PosDiff_G_Control1117300004Format">
+          <DataField>PosDiff_G_Control1117300004Format</DataField>
+        </Field>
+        <Field Name="PosDiffPurchAmount_G_Control1117300005">
+          <DataField>PosDiffPurchAmount_G_Control1117300005</DataField>
+        </Field>
+        <Field Name="PosDiffPurchAmount_G_Control1117300005Format">
+          <DataField>PosDiffPurchAmount_G_Control1117300005Format</DataField>
+        </Field>
+        <Field Name="NegDiff_G_Control1117300006">
+          <DataField>NegDiff_G_Control1117300006</DataField>
+        </Field>
+        <Field Name="NegDiff_G_Control1117300006Format">
+          <DataField>NegDiff_G_Control1117300006Format</DataField>
+        </Field>
+        <Field Name="NegDiffPurchAmount_G_Control1117300007">
+          <DataField>NegDiffPurchAmount_G_Control1117300007</DataField>
+        </Field>
+        <Field Name="NegDiffPurchAmount_G_Control1117300007Format">
+          <DataField>NegDiffPurchAmount_G_Control1117300007Format</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line_Journal_Template_Name">
+          <DataField>Item_Journal_Line_Journal_Template_Name</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line_Journal_Batch_Name">
+          <DataField>Item_Journal_Line_Journal_Batch_Name</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line_Line_No_">
+          <DataField>Item_Journal_Line_Line_No_</DataField>
+        </Field>
+        <Field Name="Item_Journal_Line_Item_Category_Code">
+          <DataField>Item_Journal_Line_Item_Category_Code</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaption.Value)</Value>
+                    <Style>
+                      <FontSize>8pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.115cm</Top>
+            <Left>2.55cm</Left>
+            <Height>0.423cm</Height>
+            <Width>12.75cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaption.Value)</Value>
+                    <Style>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.692cm</Top>
+            <Left>1.05cm</Left>
+            <Height>0.423cm</Height>
+            <Width>12.75cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="BEDAV_Microsoft_Dynamics_NAV_FashionCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!BEDAV_Microsoft_Dynamics_NAV_FashionCaption.Value)</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.423cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>18.3cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Example_EvaluationCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Example_EvaluationCaption.Value)</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.846cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>18.3cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="USERID">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!USERID.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.25cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="CurrReport_PAGENO">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!CurrReport_PAGENO.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Left>17.7cm</Left>
+            <Height>0.423cm</Height>
+            <Width>0.45cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PageCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PageCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Left>16.95cm</Left>
+            <Height>0.423cm</Height>
+            <Width>0.75cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="FORMAT_TODAY_0_4_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!FORMAT_TODAY_0_4_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.961cm</Top>
+            <Left>15cm</Left>
+            <Height>0.423cm</Height>
+            <Width>3.15cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="COMPANYNAME">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!COMPANYNAME.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.961cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>7.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Inventory_List_Location_Item_Cat_Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Inventory_List_Location_Item_Cat_Caption.Value)</Value>
+                    <Style>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.961cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>18.15cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Filter______GETFILTERS____">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Filter______GETFILTERS____.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.807cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>11.85cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Location_Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Location_Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.2cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Location_Location_Code">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Location_Location_Code.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Left>1.2cm</Left>
+            <Height>0.423cm</Height>
+            <Width>0.75cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Location_Location_Name">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Location_Location_Name.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Left>2.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.25cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Qty___Inv__Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Qty___Inv__Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>3.6cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Qty___Calc__Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Qty___Calc__Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>5.55cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Purch__Amount__Calc__Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Purch__Amount__Calc__Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>7.8cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Item_Cat_Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Item_Cat_Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.499cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>3.15cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Difference_QtyCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Difference_QtyCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>10.05cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Difference_Purchase_ValueCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Difference_Purchase_ValueCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>12cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="difference_quantityCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!difference_quantityCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>14.25cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="difference_Purchase_ValueCaption_Control1117300025">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!difference_Purchase_ValueCaption_Control1117300025.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.076cm</Top>
+            <Left>16.2cm</Left>
+            <Height>0.846cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>3.375cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.25cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.875cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox1">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox11">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox12">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox13">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox14">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox15">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox16">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox17">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Total_SumCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!Total_SumCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>1.35cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.225cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Item_Journal_Line___Qty___Phys__Inventory__">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!Item_Journal_Line___Qty___Phys__Inventory__.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!Item_Journal_Line___Qty___Phys__Inventory__Format.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>3.6cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.225cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Item_Journal_Line___Qty___Calculated__">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!Item_Journal_Line___Qty___Calculated__.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!Item_Journal_Line___Qty___Calculated__Format.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>5.55cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.225cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ExpPurchAmount_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!ExpPurchAmount_G.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!ExpPurchAmount_GFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>7.8cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.225cm</PaddingLeft>
+                            <PaddingRight>0.225cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PosDiff_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!PosDiff_G.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!PosDiff_GFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>10.05cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.225cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PosDiffPurchAmount_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!PosDiffPurchAmount_G.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!PosDiffPurchAmount_GFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>12cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.225cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="NegDiff_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!NegDiff_G.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!NegDiff_GFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>14.25cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.225cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="NegDiffPurchAmount_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Sum(Fields!NegDiffPurchAmount_G.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=First(Fields!NegDiffPurchAmount_GFormat.Value)</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0.423cm</Top>
+                          <Left>16.2cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.8cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Table1_Group">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Location_Location_Code.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <Group Name="Table1_Details_Group">
+                        <DataElementName>Detail</DataElementName>
+                      </Group>
+                      <TablixMembers>
+                        <TablixMember />
+                      </TablixMembers>
+                      <DataElementName>Detail_Collection</DataElementName>
+                      <DataElementOutput>Output</DataElementOutput>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                  </TablixMembers>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>Before</KeepWithGroup>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Top>5.922cm</Top>
+            <Height>0.423cm</Height>
+          </Tablix>
+        </ReportItems>
+        <Height>5cm</Height>
+      </Body>
+      <Width>18.3cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21.1cm</PageWidth>
+        <LeftMargin>2.1cm</LeftMargin>
+        <RightMargin>0cm</RightMargin>
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Invalid</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

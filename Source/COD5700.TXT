@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN6.02;
   }
   PROPERTIES
   {
@@ -53,10 +53,20 @@
 
     [External]
     PROCEDURE GetSalesFilter2@6(UserCode@1000 : Code[50]) : Code[10];
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       IF NOT HasGotSalesUserSetup THEN BEGIN
         CompanyInfo.GET;
         SalesUserRespCenter := CompanyInfo."Responsibility Center";
+
+        // Fashion...
+        FashionSetup_LT.GET;
+        IF FashionSetup_LT."Central Warehouse Whole Sale" <>'' THEN
+          UserLocation := FashionSetup_LT."Central Warehouse Whole Sale"
+        ELSE
+        // ...Fashion
+
         UserLocation := CompanyInfo."Location Code";
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Sales Resp. Ctr. Filter" <> '' THEN

@@ -1,0 +1,49 @@
+﻿OBJECT Table 87000 Merge Control Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.08.16;
+    Time=11:13:04;
+    Version List=Merge Control;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Merge Control Einrichtung;
+               ENU=Merge Control Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Path BASE Folder    ;Text250       ;CaptionML=[DEU=Pfad Verzeichnis BASE;
+                                                              ENU=Path BASE Folder] }
+    { 3   ;   ;Path CUSTOM Folder  ;Text250       ;CaptionML=[DEU=Pfad Verzeichnis CUSTOM;
+                                                              ENU=Path CUSTOM Folder] }
+    { 4   ;   ;Path NEW Folder     ;Text250       ;CaptionML=[DEU=Pfad Verzeichnis NEW;
+                                                              ENU=Path NEW Folder] }
+    { 5   ;   ;Path DELTA Folder   ;Text250       ;CaptionML=[DEU=Pfad Verzeichnis DELTA;
+                                                              ENU=Path DELTA Folder] }
+    { 6   ;   ;Path RESULT Folder  ;Text250       ;CaptionML=[DEU=Pfad Verzeichnis RESULT;
+                                                              ENU=Path RESULT Folder] }
+    { 7   ;   ;Path CONFLICTS Folder;Text250      ;CaptionML=[DEU=Pfad Verzeichnis CONFLICTS;
+                                                              ENU=Path CONFLICTS Folder] }
+    { 8   ;   ;Path NOT IMPORTED Folder;Text250   ;CaptionML=[DEU=Pfad Verzeichnis NOT IMPORTED;
+                                                              ENU=Path NOT IMPORTED Folder] }
+    { 9   ;   ;Path IMPORTED Folder;Text250       ;CaptionML=[DEU=Pfad Verzeichnis IMPORTED;
+                                                              ENU=Path IMPORTED Folder] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

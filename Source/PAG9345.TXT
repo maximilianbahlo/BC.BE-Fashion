@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN10.00,MDE;
   }
   PROPERTIES
   {
@@ -128,6 +128,26 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="No. Series" }
 
+    { 1102601004;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Assignment Date";
+                Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Transport Medium" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Transport Medium Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Whse. Status";
+                Editable=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Registering by User" }
+
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
                            ENU=Specifies the date the line is registered.];
@@ -135,12 +155,8 @@
                 SourceExpr="Registering Date";
                 Visible=FALSE }
 
-    { 1102601004;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date when the user was assigned the activity.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Assignment Date";
-                Visible=FALSE }
+    { 5079204;2;Field     ;
+                SourceExpr="No. of Whse. Activity Requests" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -163,6 +179,9 @@
       WMSManagement@1000 : Codeunit 7302;
 
     BEGIN
+    {
+      Fashion MDE Felder 5232654f
+    }
     END.
   }
 }

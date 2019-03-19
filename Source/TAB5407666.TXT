@@ -1,0 +1,123 @@
+﻿OBJECT Table 5407666 Sanction Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,SM;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TestStatusOpen();
+             END;
+
+    OnModify=BEGIN
+               TestStatusOpen();
+             END;
+
+    OnDelete=BEGIN
+               TestStatusOpen();
+             END;
+
+    CaptionML=[DEU=Mängellistenzeile;
+               ENU=Sanction Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Kopfzeile,Aufgabe;
+                                                                    ENU=Headline,Task];
+                                                   OptionString=Headline,Task }
+    { 4   ;   ;Task No.            ;Code10        ;TableRelation="Sanction Task";
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=Task No.] }
+    { 5   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 6   ;   ;Fault               ;Boolean       ;OnValidate=BEGIN
+                                                                TestStatusOpen();
+                                                                IF Type = Type::Headline THEN
+                                                                  Fault := FALSE;
+
+                                                                UpdateAmount();
+                                                              END;
+
+                                                   CaptionML=[DEU=Mangel;
+                                                              ENU=Fault] }
+    { 7   ;   ;Quantity            ;Decimal       ;OnValidate=VAR
+                                                                Text01_L@1117300000 : TextConst 'DEU=Menge darf nicht negativ sein.';
+                                                              BEGIN
+                                                                TestStatusOpen();
+                                                                UpdateAmount();
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0 }
+    { 8   ;   ;Unit Price (LCY)    ;Decimal       ;OnValidate=BEGIN
+                                                                UpdateAmount();
+                                                              END;
+
+                                                   CaptionML=[DEU=Stückpreis (MW);
+                                                              ENU=Unit Price (LCY)];
+                                                   Editable=No }
+    { 9   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+    { 11  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Wert (MW);
+                                                              ENU=Amount (LCY)];
+                                                   Editable=No }
+    { 12  ;   ;Description 2       ;Text80        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      SanctionHeader_GT@5079200 : Record 5407665;
+
+    LOCAL PROCEDURE GetSanctionHeader@5079205();
+    BEGIN
+      TESTFIELD("Document No.");
+      IF "Document No." <> SanctionHeader_GT."No." THEN
+        SanctionHeader_GT.GET("Document No.");
+    END;
+
+    PROCEDURE UpdateAmount@5079201();
+    VAR
+      Text01_L@5079200 : TextConst 'DEU=Menge darf nicht negativ sein.';
+    BEGIN
+      IF Type <> Type::Task THEN
+        EXIT;
+
+      IF Fault THEN
+        "Amount (LCY)" := "Unit Price (LCY)" * Quantity
+      ELSE
+        "Amount (LCY)" := 0;
+    END;
+
+    PROCEDURE TestStatusOpen@5079200();
+    BEGIN
+      TESTFIELD("Document No.");
+      GetSanctionHeader();
+      SanctionHeader_GT.TESTFIELD(Status,SanctionHeader_GT.Status::Open);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

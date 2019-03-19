@@ -1,0 +1,778 @@
+﻿OBJECT Codeunit 5157943 OPplus Payment CH Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.12.17;
+    Time=15:47:20;
+    Version List=OPP11.00,CH;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CHSetup@5157804 : Record 5157940;
+      OPPToolsCH@5157802 : Codeunit 5157941;
+      PmtTools@5157803 : Codeunit 5157892;
+      Text1001@5157806 : TextConst 'DEU=BDD/LSV-Kennungen bestehen aus vier Ziffern und einem Buchstaben.;ENU=A valid BDD/LSV ID consists of four digits and one letter.;DES=BDD/LSV-Kennungen bestehen aus vier Ziffern und einem Buchstaben.';
+      Text1002@5157808 : TextConst 'DEU=%1 nur für CH/LI.;ENU=%1 in CH/LI only.;DES=%1 nur für CH/LI.';
+      Text1003@5157807 : TextConst 'DEU=Eine ESR-Teilnehmernr. besteht entweder aus genau 5 Ziffern oder hat an dritter und vorletzter Stelle einen Bindestrich:  99-99999-9.;ENU=ESR ID is either exactly 5 digits or hyphenated at the 3rd and next-to-last positions, e.g. 99-99999-9.;DES=Eine ESR-Teilnehmernr. besteht entweder aus genau 5 Ziffern oder hat an dritter und vorletzter Stelle einen Bindestrich:  99-99999-9.';
+      Text1004@5157811 : TextConst 'DEU=Die ESR ID muss mindestens 6 Stellen aufweisen.;ENU=The ESR ID must have at least 6 digits.;DES=Die ESR ID muss mindestens 6 Stellen aufweisen.;ITS=Il numero del conto corrente deve includere almeno 6 cifre.;FRS=Le n° de compte postal doit comporter au moins 6 chiffres.';
+      Text1006@5157809 : TextConst 'DEU=Die Prüfziffer für %1 kann nicht berechnet werden. Möglicherweise besteht die Ursprungsnummer nur aus Ziffern.;ENU=The check digit for %1 cannot be calculated. It may be that the source number consists only of digits.;DES=Die Prüfziffer für %1 kann nicht berechnet werden. Möglicherweise besteht die Ursprungsnummer nur aus Ziffern.;ITS=Il numero di controllo per %1 non può essere calcolato. Il numero da verificare non è composto da sole cifre.;FRS=Impossible de calculer le chiffre de contrôle de %1. Le numéro source ne peut contenir que des chiffres.';
+      OPPLicInfo@5157805 : Codeunit 5158000;
+
+    LOCAL PROCEDURE CHValidateCustBank@5157841(VAR REC@5157802 : Record 287);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      REC.VALIDATE("Debit Direct");
+      REC.VALIDATE("ESR ID");
+    END;
+
+    LOCAL PROCEDURE CHValidateVendBank@5157842(VAR REC@5157802 : Record 288);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      REC.VALIDATE("Debit Direct");
+      REC.VALIDATE("ESR ID");
+    END;
+
+    [EventSubscriber(Table,25,OnAfterValidateEvent,"ESR Reference No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendESRRefNo@5157830(VAR Rec@5157802 : Record 25;VAR xRec@5157803 : Record 25;CurrFieldNo@5157804 : Integer);
+    VAR
+      TempStr@5157809 : Text[30];
+      PmtTools@5157808 : Codeunit 5157892;
+      CHTools@5157807 : Codeunit 5157941;
+      TextInvalidESR@5157805 : TextConst 'DEU=Die ESR-Nummer ist wahrscheinlich ungültig.;ENU=The ESR No. is probably not valid.;DES=Die ESR-Nummer ist wahrscheinlich ungültig.';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("ESR Reference No.") THEN
+        EXIT;
+      IF Rec."ESR Reference No." <> '' THEN BEGIN
+        TempStr := PmtTools.Clean_Number(Rec."ESR Reference No.");
+        IF NOT OPPToolsCH.CheckESRReferenceNo(TempStr) THEN
+          ERROR(TextInvalidESR);
+      END;
+    END;
+
+    [EventSubscriber(Table,5157897,OnAfterValidateEvent,"ESR Reference No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePmtLineESRRefNo@5157812(VAR Rec@5157802 : Record 5157897;VAR xRec@5157803 : Record 5157897;CurrFieldNo@5157804 : Integer);
+    VAR
+      TempStr@5157809 : Text[30];
+      PmtTools@5157808 : Codeunit 5157892;
+      CHTools@5157807 : Codeunit 5157941;
+      TextInvalidESR@5157805 : TextConst 'DEU=Die ESR-Nummer ist wahrscheinlich ungültig.;ENU=The ESR No. is probably not valid.;DES=Die ESR-Nummer ist wahrscheinlich ungültig.';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("ESR Reference No.") THEN
+        EXIT;
+      IF Rec."ESR Reference No." <> '' THEN BEGIN
+        TempStr := PmtTools.Clean_Number(Rec."ESR Reference No.");
+        IF NOT OPPToolsCH.CheckESRReferenceNo(TempStr) THEN
+          ERROR(TextInvalidESR);
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"ESR Reference No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePurchHeadESRRefNo@5157831(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157804 : Integer);
+    VAR
+      TempStr@5157807 : Text[30];
+      PmtTools@5157806 : Codeunit 5157892;
+      CHTools@5157805 : Codeunit 5157941;
+      TextInvalidESR@5157808 : TextConst 'DEU=Die ESR-Nummer ist wahrscheinlich ungültig.;ENU=The ESR No. is probably not valid.;DES=Die ESR-Nummer ist wahrscheinlich ungültig.';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("ESR Reference No.") THEN
+        EXIT;
+      IF Rec."ESR Reference No." <> '' THEN BEGIN
+        TempStr := PmtTools.Clean_Number(Rec."ESR Reference No.");
+        IF NOT OPPToolsCH.CheckESRReferenceNo(TempStr) THEN
+          ERROR(TextInvalidESR);
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,CodedLine,Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePurchHeadCodedLine@5157832(VAR Rec@5157802 : Record 38;VAR xRec@5157803 : Record 38;CurrFieldNo@5157804 : Integer);
+    VAR
+      VendBankAcc@5157815 : Record 288;
+      Amt@5157814 : Decimal;
+      TestRef@5157813 : Text[40];
+      ESRId@5157812 : Text[30];
+      Found@5157811 : Boolean;
+      "*** v2 ***"@5157810 : Integer;
+      CHSetup@5157809 : Record 5157940;
+      myPage@5157808 : Page 426;
+      VendorNo@5157807 : Code[20];
+      Choice@5157806 : Integer;
+      Text10000@5157819 : TextConst 'DEU=Die ESR-Nummer ist wahrscheinlich ungültig.;ENU=The ESR No. is probably not valid.;DES=Die ESR-Nummer ist wahrscheinlich ungültig.';
+      Text20000@5157818 : TextConst 'DEU="Kein Bankkonto für %1 mit ESR-Teilnehmernummer %2 gefunden. Anlegen? ";ENU="No Vendor Bank Account found for %1 with ESR-ID. Create one? ";DES="Kein Bankkonto für %1 mit ESR-Teilnehmernummer %2 gefunden. Anlegen? "';
+      Text40000@5157817 : TextConst 'DEU=Kreditor %1 übernehmen?;ENU=Accept Vendor %1?;DES=Kreditor %1 übernehmen?';
+      Text50000@5157816 : TextConst 'DEU=ESR,Bank-ESR,Abbruch;ENU=ESR,Bank ESR,Cancel;DES=ESR,Bank-ESR,Abbruch;ITS=PVR,Banca PVR,Cancellare;FRS=BVR,Banque BVR,Fermer';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO(CodedLine) THEN
+        EXIT;
+      {
+      // Uncomment to enable v2
+      // v2 ---------------------------------------------------------- begin
+      // v2: New version: nothing to merge
+      CLEAR(Amount);
+      CLEAR(ESRId);
+      CLEAR(VendorNo);
+      TestRef := CodingLineToESR(CodedLine,Amount,ESRId);
+
+      IF NOT (STRLEN(TestRef) IN [0,15,16,17,27]) THEN
+        ERROR(Text10000)
+      ELSE IF STRLEN(ESRId) = 0 THEN
+        EXIT;
+
+      "ESR Reference No." := TestRef;
+      CodedAmount := Amount;
+      ESRId := FormatESRId(ESRId);
+
+      VendBankAcc.RESET;
+      VendBankAcc.SETCURRENTKEY("ESR ID");
+      VendBankAcc.SETRANGE("ESR ID",ESRId);
+
+      // No Vendor: Try to get one from VendBankAcc
+      IF "Buy-from Vendor No." = '' THEN BEGIN
+        CLEAR(myForm);
+        myForm.LOOKUPMODE(TRUE);
+        IF VendBankAcc.FIND('-') THEN BEGIN
+          myForm.SETTABLEVIEW(VendBankAcc);
+          myForm.SETRECORD(VendBankAcc);
+          IF myForm.RUNMODAL = ACTION::LookupOK THEN BEGIN
+            myForm.GETRECORD(VendBankAcc);
+            VALIDATE("Buy-from Vendor No.",VendBankAcc."Vendor No.");
+          END;
+        END;
+
+      // No VendBankAcc with ESR
+      END ELSE BEGIN
+        VendorNo := "Pay-to Vendor No.";
+        IF VendorNo = '' THEN
+          VendorNo := "Buy-from Vendor No.";
+        IF VendorNo <> '' THEN BEGIN
+          VendBankAcc.SETRANGE("Vendor No.", VendorNo);
+          IF NOT VendBankAcc.FIND('-') THEN BEGIN
+            Choice := STRMENU(Text50000,3,STRSUBSTNO(Text20000,VendorNo,ESRId));
+            IF Choice = 1 THEN
+              "v2 VendBankAccFromCodingLine"(VendorNo, ESRId, CHSetup.getCH_ESR)
+            ELSE IF Choice = 2 THEN
+              "v2 VendBankAccFromCodingLine"(VendorNo, ESRId, CHSetup.getCH_CHF);
+          END;
+        END;
+      END;
+      }
+      // Delete rest when enabling v2
+      // v2 ---------------------------------------------------------- end
+      CLEAR(Amt);
+      CLEAR(ESRId);
+      CLEAR(Found);
+      IF Rec.CodedLine <> '' THEN BEGIN
+        TestRef := OPPToolsCH.CodingLineToESR(Rec.CodedLine,Amt,ESRId);
+
+        IF OPPToolsCH.CheckESRReferenceNo(TestRef) THEN BEGIN
+          Rec."ESR Reference No." := TestRef;
+          Rec.CodedAmount := Amt;
+          ESRId := OPPToolsCH.FormatESRId(ESRId);
+
+          IF ESRId <> '' THEN BEGIN
+
+            // no vendor up to now: try to get one from vendbankacc
+            IF Rec."Buy-from Vendor No." = '' THEN BEGIN
+              VendBankAcc.RESET;
+              VendBankAcc.SETCURRENTKEY("ESR ID");
+              VendBankAcc.SETRANGE("ESR ID",ESRId);
+              Found := VendBankAcc.FIND('-');
+              IF Found THEN
+                IF CONFIRM(STRSUBSTNO(Text40000,VendBankAcc."Vendor No.")) THEN
+                  Rec.VALIDATE("Buy-from Vendor No.",VendBankAcc."Vendor No.");
+
+            // check pay-to..., buy-from vendbankacc respectively
+            END ELSE IF Rec."Pay-to Vendor No." <> '' THEN BEGIN
+              VendBankAcc.RESET;
+              VendBankAcc.SETRANGE("Vendor No.",Rec."Pay-to Vendor No.");
+              VendBankAcc.SETRANGE("ESR ID",ESRId);
+              Found := VendBankAcc.FIND('-');
+              IF NOT Found THEN
+                IF CONFIRM(STRSUBSTNO(Text20000,Rec."Pay-to Vendor No.",ESRId)) THEN
+                  OPPToolsCH.VendBankAccFromCodingLine(Rec."Pay-to Vendor No.",ESRId);
+
+            END ELSE BEGIN
+              VendBankAcc.RESET;
+              VendBankAcc.SETRANGE("Vendor No.",Rec."Buy-from Vendor No.");
+              VendBankAcc.SETRANGE("ESR ID",ESRId);
+              Found := VendBankAcc.FIND('-');
+              IF NOT Found THEN
+                IF CONFIRM(STRSUBSTNO(Text20000,Rec."Buy-from Vendor No.",ESRId)) THEN
+                  OPPToolsCH.VendBankAccFromCodingLine(Rec."Buy-from Vendor No.",ESRId);
+            END;
+          END;
+          IF Found THEN BEGIN
+            Rec."Payment Bank Code" := VendBankAcc.Code;
+            Rec."Payment Method Code" := VendBankAcc."Payment Method Code";
+            IF VendBankAcc."Invoice No. Startposition OPP" > 0 THEN
+              Rec."Vendor Invoice No." :=
+                COPYSTR(Rec."ESR Reference No.",
+                  VendBankAcc."Invoice No. Startposition OPP",
+                  VendBankAcc."Invoice No. Length OPP");
+          END;
+        END ELSE
+          ERROR(Text10000);
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,CodedLine,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineCodedLine@5157833(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    VAR
+      Text10000@5157819 : TextConst 'DEU=Die ESR-Nummer ist wahrscheinlich ungültig.;ENU=The ESR No. is probably not valid.;DES=Die ESR-Nummer ist wahrscheinlich ungültig.';
+      Text20000@5157818 : TextConst 'DEU="Kein Bankkonto für %1 mit ESR-Teilnehmernummer %2 gefunden. Anlegen? ";ENU="No Vendor Bank Account found for %1 with ESR-ID. Create one? ";DES="Kein Bankkonto für %1 mit ESR-Teilnehmernummer %2 gefunden. Anlegen? "';
+      Text40000@5157817 : TextConst 'DEU=Kreditor %1 übernehmen?;ENU=Accept Vendor %1?;DES=Kreditor %1 übernehmen?';
+      Text50000@5157816 : TextConst 'DEU=ESR,Bank-ESR,Abbruch;ENU=ESR,Bank ESR,Cancel;DES=ESR,Bank-ESR,Abbruch;ITS=PVR,Banca PVR,Cancellare;FRS=BVR,Banque BVR,Fermer';
+      CHTools@5157815 : Codeunit 5157941;
+      VendBankAcc@5157814 : Record 288;
+      Amt@5157813 : Decimal;
+      TestRef@5157812 : Text[40];
+      ESRId@5157811 : Text[30];
+      Found@5157810 : Boolean;
+      AccountNo@5157809 : Code[20];
+      "*** v2 ***"@5157808 : Integer;
+      CHSetup@5157807 : Record 5157940;
+      myPage@5157806 : Page 426;
+      Choice@5157805 : Integer;
+    BEGIN
+      IF CurrFieldNo <> Rec.FIELDNO(CodedLine) THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF "Account Type" <> "Account Type"::Vendor THEN
+          EXIT;
+        IF ("Account Type" <> "Account Type"::Vendor) AND
+           ("Bal. Account Type" <> "Bal. Account Type"::Vendor) THEN
+          EXIT;
+        IF ("Account Type" = "Account Type"::Vendor) THEN
+          AccountNo := "Account No."
+        ELSE
+          AccountNo := "Bal. Account No.";
+        CLEAR(Amt);
+        CLEAR(ESRId);
+        CLEAR(Found);
+        TestRef := OPPToolsCH.CodingLineToESR(CodedLine,Amt,ESRId);
+        IF ("Bal. Account Type" = "Bal. Account Type"::Vendor) THEN BEGIN
+          Amt := -Amt;
+        END;
+        IF OPPToolsCH.CheckESRReferenceNo(TestRef) THEN BEGIN
+          "ESR Reference No." := TestRef;
+          CodedAmount := -Amt;
+          ESRId := OPPToolsCH.FormatESRId(ESRId);
+          VALIDATE(Amount,-Amt);
+          IF ESRId <> '' THEN BEGIN
+
+            // no vendor up to now: try to get one from vendbankacc
+            IF AccountNo = '' THEN BEGIN
+        // Uncomment to enable v2
+        {
+              // v2 ------------------------------------------------------ begin
+              CLEAR(myForm);
+              myForm.LOOKUPMODE(TRUE);
+              VendBankAcc.RESET;
+              VendBankAcc.SETCURRENTKEY("ESR ID");
+              VendBankAcc.SETRANGE("ESR ID",ESRId);
+
+              IF VendBankAcc.FIND('-') THEN BEGIN
+                myForm.SETTABLEVIEW(VendBankAcc);
+                myForm.SETRECORD(VendBankAcc);
+                IF myForm.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                  myForm.GETRECORD(VendBankAcc);
+                  IF ("Account Type" = "Account Type"::Vendor) THEN
+                    VALIDATE("Account No.",VendBankAcc."Vendor No.")
+                  ELSE
+                    VALIDATE("Bal. Account No.",VendBankAcc."Vendor No.");
+                END;
+              END;
+            // No VendBankAcc with this ESR Id:
+            END ELSE BEGIN
+              VendBankAcc.SETRANGE("Vendor No.", AccountNo);
+              IF NOT VendBankAcc.FIND('-') THEN BEGIN
+                Choice := STRMENU(Text50000,3,STRSUBSTNO(Text20000,AccountNo,ESRId));
+                IF Choice = 1 THEN
+                  "v2 VendBankAccFromCodingLine"(AccountNo, ESRId, CHSetup.getCH_ESR)
+                ELSE IF Choice = 2 THEN
+                  "v2 VendBankAccFromCodingLine"(AccountNo, ESRId, CHSetup.getCH_ESR);
+              END;
+            END; // AccountNo = ''
+
+          END; // ESRId <> ''
+        END; // STRLEN(TestRef) IN [0,15,16,17,27]
+        // Uncomment and delete rest to enable v2
+        }
+        // v2 ------------------------------------------------------ end
+              VendBankAcc.RESET;
+              VendBankAcc.SETCURRENTKEY("ESR ID");
+              VendBankAcc.SETRANGE("ESR ID",ESRId);
+
+              Found := VendBankAcc.FIND('-');
+              IF Found THEN BEGIN
+                IF CONFIRM(STRSUBSTNO(Text40000,VendBankAcc."Vendor No.")) THEN BEGIN
+                  IF ("Account Type" = "Account Type"::Vendor) THEN
+                    VALIDATE("Account No.",VendBankAcc."Vendor No.")
+                  ELSE
+                    VALIDATE("Bal. Account No.",VendBankAcc."Vendor No.");
+                END;
+              END;
+
+            // check account no from vendbankacc respectively
+            END ELSE IF AccountNo <> '' THEN BEGIN
+              VendBankAcc.RESET;
+              VendBankAcc.SETRANGE("Vendor No.",AccountNo);
+              VendBankAcc.SETRANGE("ESR ID",ESRId);
+              Found := VendBankAcc.FIND('-');
+              IF NOT Found THEN
+                IF CONFIRM(STRSUBSTNO(Text20000,AccountNo,ESRId)) THEN BEGIN
+                  OPPToolsCH.VendBankAccFromCodingLine(AccountNo,ESRId);
+                END;
+            END;
+          END;
+        END ELSE
+          ERROR(Text10000);
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Bank Branch No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankBankBranchNo@5157834(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateCustBank(Rec);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Currency Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankBankCurrCode@5157835(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateCustBank(Rec);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Bank Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankBankAccNo@5157839(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateCustBank(Rec);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Country/Region Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankCountry@5157845(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateCustBank(Rec);
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"ESR ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankESRID@5157840(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."ESR ID" <> '' THEN BEGIN
+        OPPToolsCH.TestCHDomestic(Rec."Country/Region Code",Rec.FIELDCAPTION("ESR ID"),TRUE);
+        Rec."ESR ID" := OPPToolsCH.CheckESRID(Rec."ESR ID");
+        OPPToolsCH.ValidateESRId(Rec."ESR ID",TRUE);
+        IF (STRLEN(Rec."ESR ID") > 5) AND (STRLEN(Rec."ESR ID") < 11) THEN
+          Rec."ESR ID" := OPPToolsCH.FormatESRId(Rec."ESR ID");
+      END;
+    END;
+
+    [EventSubscriber(Table,287,OnAfterValidateEvent,"Debit Direct",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustBankDebitDirect@5157838(VAR Rec@5157802 : Record 287;VAR xRec@5157803 : Record 287;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."Debit Direct" THEN
+        Rec."Debit Direct" := OPPToolsCH.TestPostFinance(Rec."Country/Region Code",Rec."Bank Branch No.",Rec."Bank Account No.",TRUE);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Bank Branch No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankBankBranchNo@5157850(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateVendBank(Rec);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Currency Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankBankCurrCode@5157848(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateVendBank(Rec);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Bank Account No.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankBankAccNo@5157847(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateVendBank(Rec);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Country/Region Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankCountry@5157846(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      CHValidateVendBank(Rec);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"ESR ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankESRID@5157844(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."ESR ID" <> '' THEN BEGIN
+        OPPToolsCH.TestCHDomestic(Rec."Country/Region Code",Rec.FIELDCAPTION("ESR ID"),TRUE);
+        Rec."ESR ID" := OPPToolsCH.CheckESRID(Rec."ESR ID");
+        OPPToolsCH.ValidateESRId(Rec."ESR ID",TRUE);
+        IF (STRLEN(Rec."ESR ID") > 5) AND (STRLEN(Rec."ESR ID") < 11) THEN
+          Rec."ESR ID" := OPPToolsCH.FormatESRId(Rec."ESR ID");
+      END;
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,"Debit Direct",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankDebitDirect@5157843(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."Debit Direct" THEN
+        Rec."Debit Direct" := OPPToolsCH.TestPostFinance(Rec."Country/Region Code",Rec."Bank Branch No.",Rec."Bank Account No.",TRUE);
+    END;
+
+    [EventSubscriber(Table,288,OnAfterValidateEvent,IBAN,Skip,Skip)]
+    LOCAL PROCEDURE OnValidateVendBankIBAN@5157803(VAR Rec@5157802 : Record 288;VAR xRec@5157803 : Record 288;CurrFieldNo@5157804 : Integer);
+    VAR
+      CHPaymentSetup@5157807 : Record 5157940;
+      UnformattedIBAN@5157805 : Text;
+      TempInt@5157806 : Integer;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF (Rec.IBAN <> '') AND (COPYSTR(Rec.IBAN,1,2) IN ['CH','LI']) THEN BEGIN
+        UnformattedIBAN := DELCHR(Rec.IBAN);
+        IF EVALUATE(TempInt,COPYSTR(UnformattedIBAN,5,5)) THEN BEGIN
+          Rec."QR IBAN / ESR IBAN" := TempInt IN [30000..31999];
+        END ELSE BEGIN
+          Rec."QR IBAN / ESR IBAN" := FALSE;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"ESR ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBankESRID@5157802(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."ESR ID" <> '' THEN BEGIN
+        OPPToolsCH.TestCHDomestic(Rec."Country/Region Code",Rec.FIELDCAPTION("ESR ID"),TRUE);
+        Rec."ESR ID" := OPPToolsCH.CheckESRID(Rec."ESR ID");
+        OPPToolsCH.ValidateESRId(Rec."ESR ID",TRUE);
+        IF (STRLEN(Rec."ESR ID") > 5) AND (STRLEN(Rec."ESR ID") < 11) THEN
+          Rec."ESR ID" := OPPToolsCH.FormatESRId(Rec."ESR ID");
+      END;
+      Rec.VALIDATE("ESR Ref27");
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"ESR Ref27",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBankESRRef27@5157806(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtTools@5157809 : Codeunit 5157892;
+      TempText@5157806 : Text[30];
+      TextInvalid@5157805 : TextConst 'DEU=27-stellige ESR-Referenznummern sind nur bei 9-stelliger ESR-Teilnehmernummer erlaubt.;ENU=ESR Ref. No. with 27 places only allowed with 9-digit ESR-ID.;DES=27-stellige ESR-Referenznummern sind nur bei 9-stelliger ESR-Teilnehmernummer erlaubt.';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."ESR Ref27" THEN BEGIN
+        TempText := PmtTools.Clean_Number(Rec."ESR ID");
+        IF STRLEN(TempText) <> 9 THEN
+          ERROR(TextInvalid);
+      END;
+    END;
+
+    [EventSubscriber(Table,5157900,OnAfterValidateEvent,"ESR ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateSinglePmtBankESRID@5157813(VAR Rec@5157802 : Record 5157900;VAR xRec@5157803 : Record 5157900;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtSetup@5157808 : Record 5157892;
+      BankAccMandate@5157805 : Record 5157913;
+      NoSeriesMgt@5157807 : Codeunit 396;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF Rec."ESR ID" <> '' THEN BEGIN
+        OPPToolsCH.TestCHDomestic(Rec."Country/Region Code",Rec.FIELDCAPTION("ESR ID"),TRUE);
+        Rec."ESR ID" := OPPToolsCH.CheckESRID(Rec."ESR ID");
+        OPPToolsCH.ValidateESRId(Rec."ESR ID",TRUE);
+        IF (STRLEN(Rec."ESR ID") > 5) AND (STRLEN(Rec."ESR ID") < 11) THEN
+          Rec."ESR ID" := OPPToolsCH.FormatESRId(Rec."ESR ID");
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnCreatePmtFiles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreatePmt@5157804(VAR _PmtProposal@5157802 : Record 5157895;VAR FileCreated@5157803 : Boolean;VAR Successful@5157804 : Boolean);
+    VAR
+      CHClearing@5157805 : Codeunit 5157940;
+    BEGIN
+      IF Successful THEN
+        Successful := CHClearing.Create_Pmt_CH(_PmtProposal,FileCreated);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157805();
+    VAR
+      OPPClearingCH@5157802 : Codeunit 5157940;
+    BEGIN
+      OPPClearingCH.CreateRolePmtCH;
+    END;
+
+    [EventSubscriber(Table,5157896,OnGetDefaultCustBankAccount,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtHeadGetDefaultCustBankAccount@5157810(VAR PmtHead@5157802 : Record 5157896;CustBankAccount@5157803 : Record 287);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF CHSetup.IsPmtCH(PmtHead."Payment Type Code") THEN
+        PmtHead."ESR ID" := CustBankAccount."ESR ID"
+      ELSE
+        CLEAR(PmtHead."ESR ID");
+    END;
+
+    [EventSubscriber(Table,5157896,OnGetDefaultVendBankAccount,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtHeadGetDefaultVendBankAccount@5157811(VAR PmtHead@5157802 : Record 5157896;VendBankAccount@5157803 : Record 288);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF CHSetup.IsPmtCH(PmtHead."Payment Type Code") THEN
+        PmtHead."ESR ID" := VendBankAccount."ESR ID"
+      ELSE
+        CLEAR(PmtHead."ESR ID");
+    END;
+
+    [EventSubscriber(Table,5157896,OnCheckValidity,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtHeadCheckValidity@5157807(VAR PmtHead@5157802 : Record 5157896);
+    VAR
+      OPPClearingCH@5157803 : Codeunit 5157940;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF CHSetup.IsPmtCH(PmtHead."Payment Type Code") THEN
+        OPPClearingCH.Check_CH_Pmt(PmtHead);
+    END;
+
+    [EventSubscriber(Table,5157896,OnCreateReasonRow,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtHeadCreateReasonRow@5157808(VAR PmtHead@5157802 : Record 5157896;VAR Rows@5157803 : ARRAY [15,2] OF Text[35]);
+    VAR
+      Text5157946@5157805 : TextConst 'DEU=<s. ESR-Referenznummer>;ENU=<conf. ESR Reference No.>;DES=<s. ESR-Referenznummer>';
+      Text5157947@5157804 : TextConst 'DEU=<s. IPI-Nummer>;ENU=<conf. IPI No.>;DES=<s. IPI-Nummer>';
+      PmtLine@5157806 : Record 5157897;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF PmtHead."Payment Type Code" IN [CHSetup.getCH_ESR,CHSetup.getCH_LSV] THEN BEGIN
+        CLEAR(Rows);
+        Rows[1,1] := Text5157946;
+      END ELSE BEGIN
+        PmtLine.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+        PmtLine.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+        PmtLine.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+        PmtLine.SETFILTER(IPI,'<>%1','');
+        IF NOT PmtLine.ISEMPTY THEN BEGIN
+          CLEAR(Rows);
+          Rows[1,1] := Text5157947;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnUpdateVersion,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdatePmtSetup@5157814(VAR OPplusPaymentSetup@5157802 : Record 5157892);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF (OPplusPaymentSetup."Update Version" IN ['','5.06','7.03','7.03B','7.05','7.05B','8.00','8.00B']) THEN
+        CHSetup.UpdateInstructionCode;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnAfterFillNewPmtLinefromVendEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillNewPmtLine@5157816(VAR PmtLine@5157802 : Record 5157897;VendEntry@5157803 : Record 25);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      PmtLine."ESR Reference No." := VendEntry."ESR Reference No.";
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnAfterFillPmtHeadfromSinglePmt,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillPmtHeadfromSinglePmt@5157817(VAR PaymentHead@5157802 : Record 5157896;SinglePmtBankAcc@5157803 : Record 5157900);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      PaymentHead."ESR ID" := SinglePmtBankAcc."ESR ID";
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnAfterUpdatePmtPurpose,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdatePmtPurpose@5157818(VAR PaymentProposal@5157802 : Record 5157895);
+    VAR
+      ClearingCH@5157803 : Codeunit 5157940;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      ClearingCH.RUN(PaymentProposal);
+    END;
+
+    [EventSubscriber(Page,5157893,OnAfterActionEvent,PrintCHPmtLetter,Skip,Skip)]
+    LOCAL PROCEDURE OnActionPrintPmtLetterFromPmtProposal@5157819(VAR Rec@5157802 : Record 5157895);
+    VAR
+      ClearingCH@5157803 : Codeunit 5157940;
+    BEGIN
+      ClearingCH.PrintPmtLetter(Rec);
+    END;
+
+    [EventSubscriber(Report,5157892,CheckMakeNewPmtPropHeader,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReadVendLedgEntry2@5157822(VAR VendLedgEntry@5157802 : Record 25;VAR PmtHead@5157803 : Record 5157896;VAR MakeNewHeader@5157804 : Boolean);
+    VAR
+      TempStructRef@5157805 : Text[150];
+      PmtHead2@5157807 : Record 5157896;
+      PmtTypeCode@5157806 : Record 5157893;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      IF PmtHead."Payment Type Code" = '' THEN
+          EXIT;
+      PmtTypeCode.GET(PmtHead."Payment Type Code");
+      MakeNewHeader := FALSE;
+      TempStructRef := VendLedgEntry."Customer Reference No." + VendLedgEntry."ESR Reference No." + VendLedgEntry."IPI Reference No.";
+      PmtHead2.COPYFILTERS(PmtHead);
+      IF TempStructRef <> '' THEN BEGIN
+        PmtHead2.SETRANGE("Remittance Inform. Ref. Type",PmtHead2."Remittance Inform. Ref. Type"::Structured);
+        IF PmtHead2.ISEMPTY AND PmtTypeCode."Split Pmt. Hd. per Ref. Type" THEN
+           MakeNewHeader := TRUE;
+      END ELSE BEGIN
+        PmtHead2.SETRANGE("Remittance Inform. Ref. Type",PmtHead2."Remittance Inform. Ref. Type"::Unstructured);
+        IF PmtHead2.ISEMPTY AND PmtTypeCode."Split Pmt. Hd. per Ref. Type" THEN
+           MakeNewHeader := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157892,CheckRemInfRefType,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterReadVendLedgEntry3@5157823(VAR VendLedgEntry@5157802 : Record 25;VAR RemInfRefType@5157803 : ' ,Unstructured,Structured');
+    VAR
+      TempStructRef@5157805 : Text[150];
+      PmtHead2@5157807 : Record 5157896;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      TempStructRef := VendLedgEntry."Customer Reference No." + VendLedgEntry."ESR Reference No." + VendLedgEntry."IPI Reference No.";
+      IF TempStructRef <> '' THEN
+        RemInfRefType := RemInfRefType::Structured
+      ELSE
+        RemInfRefType := RemInfRefType::Unstructured;
+    END;
+
+    [EventSubscriber(Table,5157896,OnGetDefaultVendBankAccount,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetDefaultVendBankAccount@5157821(VAR PmtHead@5157802 : Record 5157896;VendBankAccount@5157803 : Record 288);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      PmtHead."PostFin. Account No. of Bank" := VendBankAccount."PostFin. Account No. of Bank";
+    END;
+
+    [EventSubscriber(Page,5157894,OnBeforeActionEvent,PrintCHPmtLetter,Skip,Skip)]
+    LOCAL PROCEDURE OnActionPrintPmtLetterFromRegPmtProposal@5157820(VAR Rec@5157802 : Record 5157895);
+    VAR
+      ClearingCH@5157803 : Codeunit 5157940;
+    BEGIN
+      ClearingCH.PrintPmtLetter(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostVendorEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostVendorEntryFromPurchHeader@5157824(VAR GenJnlLine@5157802 : Record 81;VAR PurchHeader@5157803 : Record 38;VAR TotalPurchLine@5157804 : Record 39;VAR TotalPurchLineLCY@5157805 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      GenJnlLine."ESR Reference No." := PurchHeader."ESR Reference No.";
+    END;
+
+    [EventSubscriber(Table,25,OnAfterCopyVendLedgerEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyVendEntryFromGenJnl@5157829(VAR VendorLedgerEntry@5157802 : Record 25;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtCH THEN
+        EXIT;
+      VendorLedgerEntry."ESR Reference No." := GenJournalLine."ESR Reference No.";
+      VendorLedgerEntry."IPI Reference No." := GenJournalLine."IPI Reference No.";
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      CH   20.05.10   OPplus Payment CH
+                      - Object created
+          p27.06.11   valid BDD IDs include A..Z instead of X only
+          p19.07.11   adjusted function BuildEsrRefNr27() : digits only
+          p130612     new central validation for esr id and domestic acc. no.s
+                      27digit coding lines
+          p190612     Procedure BuildEsrTeilnrFmt(...) rewritten
+          p170712     Hopefully fixed BuildCode27(...)
+
+          24.08.12    CheckESRID added
+        --------
+       v2 28.02.13    "v2 VendBankAccFromCodingLine" added
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

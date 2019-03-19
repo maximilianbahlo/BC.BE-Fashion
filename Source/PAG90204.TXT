@@ -1,0 +1,59 @@
+﻿OBJECT Page 90204 Target Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.03.17;
+    Time=10:55:58;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zielfelder;
+               ENU=Target Fields];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table90207;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Table No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Column ID" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Name }
+
+    { 5079205;2;Field     ;
+                SourceExpr="System Type ID" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="System Type Name" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Max. Length" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Auto Increment" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Insertion Timestamp" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
