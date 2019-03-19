@@ -1,0 +1,115 @@
+﻿OBJECT Page 5407528 Related Sales Orders FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,Search;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zugehörige Aufträge;
+               ENU=Related Orders];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407522;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    ActionList=ACTIONS
+    {
+      { 5079202 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079205 ;1   ;Action    ;
+                      Name=OpenCard;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallOrderPage;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079212;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079211;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Order No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Sell-to Customer No.";
+                Visible=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Sell-to Name" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Outstanding Quantity" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Outstanding Amount" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Qty. shipped" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="First Delivery Date" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Last Delivery Date" }
+
+  }
+  CODE
+  {
+    VAR
+      CustomerCodeNo_G@5079200 : Code[20];
+
+    PROCEDURE DeleteTempTable@50000();
+    BEGIN
+      RESET;
+      DELETEALL;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE CallTempTableCreationFromCust@5079210(VAR SearchTable_PT@5079200 : Record 5407526);
+    VAR
+      SearchMgt_LC@5079201 : Codeunit 5407520;
+    BEGIN
+      SearchMgt_LC.GetCustOrders(SearchTable_PT,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE CallTempTableCreationFromItem@5079211(VAR SearchTable_PT@5079210 : Record 5407520);
+    VAR
+      SearchMgt_LC@5079211 : Codeunit 5407520;
+    BEGIN
+      SearchMgt_LC.GetOrders(SearchTable_PT,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE CallOrderPage@50004();
+    VAR
+      SalesHeader_LT@5079200 : Record 36;
+    BEGIN
+      IF SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,"Order No.") THEN BEGIN
+        SalesHeader_LT.SETRECFILTER;
+        PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader_LT);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

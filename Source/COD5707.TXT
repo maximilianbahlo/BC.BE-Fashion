@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=15.07.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN11.02;
   }
   PROPERTIES
   {
@@ -19,8 +19,9 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=A&usgang,&Eingang;ENU=&Ship,&Receive';
+      Text000@1000 : TextConst 'DEU=A&usgang,&Eingang,&Ohne Transitlager;ENU=&Ship,&Receive,&Without Transit';
       TransHeader@1001 : Record 5740;
+      Text001_L@5079200 : TextConst 'DEU=Direktumlagerung ohne Transitlager buchen und drucken?;ENU=Post and print direct transfer without transit location?';
 
     LOCAL PROCEDURE Code@2();
     VAR
@@ -28,25 +29,46 @@
       TransferPostShipment@1002 : Codeunit 5704;
       TransferPostReceipt@1003 : Codeunit 5705;
       DefaultNumber@1001 : Integer;
-      Selection@1004 : ' ,Shipment,Receipt';
+      Selection@1004 : ' ,Shipment,Receipt,WithoutTransit';
+      TransfOrderWithoutTransfer_LC@5079200 : Codeunit 5079345;
+      FashionSetup_LT@5079201 : Record 5079200;
     BEGIN
+      // BEDAV USC  02.10.15: Selection Option WithoutTransit ergänzt
+
       WITH TransHeader DO BEGIN
-        TransLine.SETRANGE("Document No.","No.");
-        IF TransLine.FIND('-') THEN
-          REPEAT
-            IF (TransLine."Quantity Shipped" < TransLine.Quantity) AND
-               (DefaultNumber = 0)
-            THEN
-              DefaultNumber := Selection::Shipment;
-            IF (TransLine."Quantity Received" < TransLine.Quantity) AND
-               (DefaultNumber = 0)
-            THEN
-              DefaultNumber := Selection::Receipt;
-          UNTIL (TransLine.NEXT = 0) OR (DefaultNumber > 0);
+        // Fashion...
+        IF "In-Transit Code" = '' THEN
+          DefaultNumber := Selection::WithoutTransit
+        ELSE BEGIN
+          CheckInventoryType_FN;
+        // ...Fashion
+          TransLine.SETRANGE("Document No.","No.");
+          IF TransLine.FIND('-') THEN
+            REPEAT
+              IF (TransLine."Quantity Shipped" < TransLine.Quantity) AND
+                 (DefaultNumber = 0)
+              THEN
+                DefaultNumber := Selection::Shipment;
+              IF (TransLine."Quantity Received" < TransLine.Quantity) AND
+                 (DefaultNumber = 0)
+              THEN
+                DefaultNumber := Selection::Receipt;
+            UNTIL (TransLine.NEXT = 0) OR (DefaultNumber > 0);
+        END; // Fashion
         IF "Direct Transfer" THEN BEGIN
-          TransferPostShipment.RUN(TransHeader);
-          TransferPostReceipt.RUN(TransHeader);
-          PrintReport(TransHeader,Selection::Receipt);
+          // beterna DAN 10.04.18..
+          FashionSetup_LT.GET;
+          IF FashionSetup_LT."Post direct Transfer with FN" THEN BEGIN
+            IF CONFIRM(Text001_L,TRUE) THEN BEGIN
+              TransfOrderWithoutTransfer_LC.RUN(TransHeader);
+              PrintReport(TransHeader,Selection::WithoutTransit);
+            END;
+          END ELSE BEGIN
+          // ..beterna DAN 10.04.18
+            TransferPostShipment.RUN(TransHeader);
+            TransferPostReceipt.RUN(TransHeader);
+            PrintReport(TransHeader,Selection::Receipt);
+          END;    // beterna DAN 10.04.18
         END ELSE BEGIN
           IF DefaultNumber = 0 THEN
             DefaultNumber := Selection::Shipment;
@@ -58,6 +80,10 @@
               TransferPostShipment.RUN(TransHeader);
             Selection::Receipt:
               TransferPostReceipt.RUN(TransHeader);
+            // Fashion...
+            Selection::WithoutTransit:
+              TransfOrderWithoutTransfer_LC.RUN(TransHeader);
+            // ...Fashion
           END;
           PrintReport(TransHeader,Selection);
         END;
@@ -65,11 +91,14 @@
     END;
 
     [External]
-    PROCEDURE PrintReport@1(TransHeaderSource@1001 : Record 5740;Selection@1000 : ' ,Shipment,Receipt');
+    PROCEDURE PrintReport@1(TransHeaderSource@1001 : Record 5740;Selection@1000 : ' ,Shipment,Receipt,WithoutTransit');
     BEGIN
+      // BEDAV USC  02.10.15: Selection Option WithoutTransit ergänzt
+      COMMIT; //BEDAV TK 16.10.2016 Ticket 559
+
       WITH TransHeaderSource DO
         CASE Selection OF
-          Selection::Shipment:
+          Selection::Shipment,Selection::WithoutTransit:  // BEDAV USC 02.10.15 Selection::WithoutTransit ergänzt
             PrintShipment("Last Shipment No.");
           Selection::Receipt:
             PrintReceipt("Last Receipt No.");
@@ -96,7 +125,27 @@
       END;
     END;
 
+    PROCEDURE "###Fashion###"@5079201();
     BEGIN
+    END;
+
+    PROCEDURE CheckInventoryType_FN@5079200();
+    VAR
+      TransitLoca_LT@5079200 : Record 14;
+      ToLoca_LT@5079201 : Record 14;
+    BEGIN
+      // Fashion...
+      TransitLoca_LT.GET(TransHeader."In-Transit Code");
+      ToLoca_LT.GET(TransHeader."Transfer-to Code");
+      TransitLoca_LT.TESTFIELD(Type,ToLoca_LT.Type);
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      FN BEDAV USC 02.10.15 Anpassung an CU 11
+      BEDAV TK 16.10.2016 Ticket 559
+    }
     END.
   }
 }

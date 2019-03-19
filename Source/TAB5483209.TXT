@@ -1,0 +1,137 @@
+﻿OBJECT Table 5483209 Installment Template Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,INS;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF "Entry No." = 0 THEN BEGIN
+                 InstallmentTemplateLines.SETRANGE("Installment Template Type","Installment Template Type");
+                 InstallmentTemplateLines.SETRANGE("Installment Template","Installment Template");
+                 IF InstallmentTemplateLines.FINDLAST THEN
+                   "Entry No." := InstallmentTemplateLines."Entry No." + 1
+                 ELSE
+                   "Entry No." := 1;
+               END;
+             END;
+
+    CaptionML=[DEU=Ratenzahlungsvorlagenzeilen;
+               ENU=Installment Template Lines];
+    LookupPageID=Page5483210;
+    DrillDownPageID=Page5483210;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Installment Template;Code10        ;TableRelation="Installment Template";
+                                                   CaptionML=[DEU=Ratenzahlungsvorlage;
+                                                              ENU=Installment Template] }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Due Date Formula    ;DateFormula   ;OnValidate=BEGIN
+                                                                IF STRPOS(FORMAT("Due Date Formula"),'-') <> 0 THEN
+                                                                  ERROR(FormulaErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Fälligkeitsformel;
+                                                              ENU=Due Date Formula] }
+    { 4   ;   ;Rate of Amount      ;Decimal       ;OnValidate=VAR
+                                                                RateOfAmtSum@5157802 : Decimal;
+                                                              BEGIN
+                                                                InstallmentTemplateLines.SETRANGE("Installment Template Type","Installment Template Type");
+                                                                InstallmentTemplateLines.SETRANGE("Installment Template","Installment Template");
+                                                                IF InstallmentTemplateLines.FINDSET THEN BEGIN
+                                                                  REPEAT
+                                                                  IF (InstallmentTemplateLines."Installment Template" = "Installment Template") AND
+                                                                     (InstallmentTemplateLines."Installment Template Type" = "Installment Template Type") AND
+                                                                     (InstallmentTemplateLines."Entry No." = "Entry No.")
+                                                                  THEN
+                                                                    RateOfAmtSum := RateOfAmtSum +"Rate of Amount"
+                                                                  ELSE
+                                                                    RateOfAmtSum := RateOfAmtSum + InstallmentTemplateLines."Rate of Amount";
+                                                                  UNTIL InstallmentTemplateLines.NEXT = 0;
+                                                                  IF RateOfAmtSum > 100 THEN
+                                                                    ERROR(STRSUBSTNO(RateOfAmtMaxErr,FORMAT(RateOfAmtSum)));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Betragsanteil;
+                                                              ENU=Rate of Amount];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 5   ;   ;Pmt Discount Formula;DateFormula   ;OnValidate=BEGIN
+                                                                ERROR(NoDiscountAvailableErr);
+                                                                IF STRPOS(FORMAT("Pmt Discount Formula"),'-') <> 0 THEN
+                                                                  ERROR(FormulaErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Skontoformel;
+                                                              ENU=Pmt Discount Formula] }
+    { 6   ;   ;Pmt. Discount %     ;Decimal       ;OnValidate=BEGIN
+                                                                ERROR(NoDiscountAvailableErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Skonto %;
+                                                              ENU=Pmt. Discount %];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 7   ;   ;Installment Description;Text30     ;CaptionML=[DEU=Ratenzahlungsbeschreibung;
+                                                              ENU=Installment Description] }
+    { 8   ;   ;Installment Template Type;Option   ;CaptionML=[DEU=Ratenzahlungsvorlagenart;
+                                                              ENU=Installment Template Type];
+                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
+                                                                    ENU=General,Customer,Vendor];
+                                                   OptionString=General,Customer,Vendor }
+    { 9   ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   OnValidate=BEGIN
+                                                                IF "Payment Method Code" <> '' THEN
+                                                                  PaymentMethod.GET("Payment Method Code");
+                                                                IF PaymentMethod."Bal. Account No." <> '' THEN
+                                                                  ERROR(BalAccOnInstError,"Payment Method Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+  }
+  KEYS
+  {
+    {    ;Installment Template,Installment Template Type,Entry No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      InstallmentTemplateLines@5157802 : Record 5483209;
+      RateOfAmtMaxErr@5157803 : TextConst 'DEU=Die Summe aller Betragsanteile darf nicht über 100 Prozent liegen (Aktuell %1 Prozent).;ENU=The sum of all rates of amount may not exceed 100 Percent (Actual %1 Percent).';
+      FormulaErr@5157804 : TextConst 'DEU=Sie dürfen keine "-" Formeln eintragen.;ENU=You can''t enter "-" Formulas.';
+      PercentCodesMsg@5157805 : TextConst 'DEU=%1: Nummer der Rate\%2: Gesamtanzahl Raten\%3: Belegnummer;ENU="%1: Number of Rate\%2: Sum of Rates\%3: Document No. "';
+      NoDiscountAvailableErr@5157806 : TextConst 'DEU=Skonto steht Ihnen in dieser Version nicht zur Verfügung.;ENU=Payment Discount is not available in this version.';
+      BalAccOnInstError@5157807 : TextConst 'DEU=An der Zahlungsform %1 darf kein Gegenkonto eingetragen sein, wenn Ratenzahlung genutzt werden soll.;ENU=Bal. Account No. must be blank in Payment Method %1 if Installment should be used.';
+      PaymentMethod@5157808 : Record 289;
+
+    PROCEDURE ShowPercentCodes@5157802();
+    BEGIN
+      MESSAGE(PercentCodesMsg);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

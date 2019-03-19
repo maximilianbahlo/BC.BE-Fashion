@@ -1,0 +1,75 @@
+﻿OBJECT Table 5053525 POS Dynamic Data Property
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.08.17;
+    Time=17:17:43;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Kassendateneigenschaften;
+               ENU=Dynamics POS Data Property;
+               DES=Dynamische Kassendateneigenschaften;
+               DEA=Dynamische Kassendateneigenschaften];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation="Cash Register Setup".Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Table Name          ;Text100       ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name;
+                                                              DES=Tabellenname;
+                                                              DEA=Tabellenname] }
+    { 4   ;   ;Table Caption       ;Text100       ;CaptionML=[DEU=Tabellenüberschrift;
+                                                              ENU=Table Caption;
+                                                              DES=Tabellenüberschrift;
+                                                              DEA=Tabellenüberschrift] }
+    { 5   ;   ;Insert Allowed      ;Boolean       ;CaptionML=[DEU=Einfügen erlaubt;
+                                                              ENU=Insert allowed;
+                                                              DES=Einfügen erlaubt;
+                                                              DEA=Einfügen erlaubt] }
+    { 6   ;   ;Modify Allowed      ;Boolean       ;CaptionML=[DEU=Bearbeiten erlaubt;
+                                                              ENU=Modify allowed;
+                                                              DES=Bearbeiten erlaubt;
+                                                              DEA=Bearbeiten erlaubt] }
+    { 7   ;   ;Delete Allowed      ;Boolean       ;CaptionML=[DEU=Löschen erlaubt;
+                                                              ENU=Delete allowed;
+                                                              DES=Löschen erlaubt;
+                                                              DEA=Löschen erlaubt] }
+    { 8   ;   ;Multi Select Allowed;Boolean       ;CaptionML=[DEU=Mehrfachauswahl erlaubt;
+                                                              ENU=Multi Select allowed;
+                                                              DES=Mehrfachauswahl erlaubt;
+                                                              DEA=Mehrfachauswahl erlaubt] }
+    { 9   ;   ;Wrap Column Header  ;Boolean       ;CaptionML=[DEU=Überschriften umbrechen;
+                                                              ENU=Wrap Column Header;
+                                                              DES=Überschriften umbrechen;
+                                                              DEA=Überschriften umbrechen] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100038
+    }
+    END.
+  }
+}
+

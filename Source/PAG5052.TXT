@@ -4,7 +4,7 @@
   {
     Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW111.00.00.21836,FN7.02;
   }
   PROPERTIES
   {
@@ -682,8 +682,10 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code";
-                Visible=FALSE }
+                SourceExpr="Post Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=City }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;

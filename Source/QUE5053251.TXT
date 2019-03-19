@@ -1,0 +1,58 @@
+﻿OBJECT Query 5053251 POS Receipt Query New
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table5053252 }
+
+    { 1117300001;1;Column;                   ;
+               DataSource=Location }
+
+    { 1117300002;1;Column;                   ;
+               DataSource=POS }
+
+    { 1117300003;1;Column;                   ;
+               DataSource=Receipt No. }
+
+    { 1117300004;1;Column;                   ;
+               DataSource=Clock Time }
+
+    { 1117300005;1;Column;                   ;
+               DataSource=Salesperson Code }
+
+    { 1117300006;1;Column;                   ;
+               DataSource=Customer No. }
+
+    { 1117300007;1;Column;                   ;
+               DataSource=Customer Name }
+
+    { 1117300008;1;Column;                   ;
+               DataSource=Customer Discount }
+
+    { 1117300009;1;Column;                   ;
+               DataSource=Receipt Closed }
+
+    { 1117300010;1;Column;                   ;
+               DataSource=Reversal }
+
+    { 1117300011;1;Column;                   ;
+               DataSource=Receipt Mode }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

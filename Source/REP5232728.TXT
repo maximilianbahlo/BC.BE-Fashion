@@ -1,0 +1,214 @@
+﻿OBJECT Report 5232728 Ship. Agent Label UPS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPS Versand-Label;
+               ENU=UPS Shipping Label];
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 63000;   ;DataItem;                    ;
+               DataItemTable=Table99008535;
+               DataItemTableView=SORTING(Primary Key)
+                                 WHERE(Primary Key=CONST(1));
+               MaxIteration=1 }
+
+    { 63001;1  ;Column  ;Blob_TempBlob       ;
+               SourceExpr=TempBlob.Blob }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetLabelImage@63000(ImagePath_P@63000 : Text);
+    VAR
+      Text001_L@63001 : TextConst 'DEU=UPS Label-Datei nicht gefunden.\\%1;ENU=UPS Shipment Label File not found.\\%1';
+      ImageFile_L@63002 : File;
+      InStream_L@63004 : InStream;
+      OutStream_L@63003 : OutStream;
+    BEGIN
+      IF EXISTS(ImagePath_P) THEN BEGIN
+        ImageFile_L.OPEN(ImagePath_P);
+        ImageFile_L.CREATEINSTREAM(InStream_L);
+
+
+
+        TempBlob.RESET;
+        TempBlob.DELETEALL;
+        TempBlob.INIT;
+        TempBlob."Primary Key" := 1;
+        TempBlob.Blob.CREATEOUTSTREAM(OutStream_L);
+        COPYSTREAM(OutStream_L,InStream_L);
+        TempBlob.INSERT;
+
+        ImageFile_L.CLOSE;
+      END ELSE
+        ERROR(Text001_L,ImagePath_P);
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>1283ab9b-9786-4976-881a-cf46d0c42c0d</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="Blob_TempBlob">
+          <DataField>Blob_TempBlob</DataField>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSet</rd:DataSetName>
+        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
+        <rd:TableName>Result</rd:TableName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Tablix1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>102mm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>152mm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Image Name="UPS_Label">
+                          <Source>Database</Source>
+                          <Value>=Fields!Blob_TempBlob.Value</Value>
+                          <MIMEType>image/gif</MIMEType>
+                          <Sizing>Fit</Sizing>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                              <Width>0.25pt</Width>
+                            </Border>
+                          </Style>
+                        </Image>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember />
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Height>152mm</Height>
+            <Width>102mm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+        </ReportItems>
+        <Height>5.98425in</Height>
+        <Style />
+      </Body>
+      <Width>4.01575in</Width>
+      <Page>
+        <LeftMargin>2mm</LeftMargin>
+        <TopMargin>0mm</TopMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

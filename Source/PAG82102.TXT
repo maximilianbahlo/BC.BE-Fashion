@@ -1,0 +1,61 @@
+﻿OBJECT Page 82102 Scouring List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.13;
+    Time=14:10:17;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Scouring Übersicht;
+               ENU=Scouring List];
+    SourceTable=Table82100;
+    PageType=List;
+    CardPageID=Scouring;
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079202 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=DEU=Start S&couring;
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ScouringTables.SetDocument(Rec);
+                                 ScouringTables.RUNMODAL;
+                                 CLEAR(ScouringTables);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+    VAR
+      ScouringTables@5079200 : Report 82101;
+
+    BEGIN
+    END.
+  }
+}
+

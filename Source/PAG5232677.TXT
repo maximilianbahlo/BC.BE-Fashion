@@ -1,0 +1,109 @@
+﻿OBJECT Page 5232677 Ass. QualityCheckLine Crit. Su
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilenkriterien;
+               ENU=Line Criteria];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407595;
+    DataCaptionFields=Item No.,Colour,Size Run,Size;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5079229;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Field     ;
+                SourceExpr="Item No."+ ' / ' +Colour+ ' / ' +"Size Run"+ ' / ' + Size;
+                Importance=Promoted;
+                Editable=false }
+
+    { 5079228;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Quality Check Criteria Descr.";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Check o.k.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079225;2;Field     ;
+                SourceExpr=Comment }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Check o.k. (minor defects)";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Post Processing Needed" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Check not o.k.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Checked;
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Check Date";
+                Editable=FALSE }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Check Time";
+                Editable=FALSE }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Checked by User";
+                Editable=FALSE }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Measured By Code";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Measured by Name" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Approved By Code";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Approved By Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

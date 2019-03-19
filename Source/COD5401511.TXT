@@ -1,0 +1,58 @@
+﻿OBJECT Codeunit 5401511 BEM Item Information Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.12.15;
+    Time=14:19:37;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@64200 : TextConst 'DEU=Unbekannter Barcode;ENU=Unknown barcode';
+
+    PROCEDURE ItemInformation@1117300001(BEMGenericInput_PX@1117300004 : XMLport 5401507;VAR ItemInformationExport_PX@1117300001 : XMLport 5401510);
+    VAR
+      Item_LT@1117300002 : Record 27;
+      EAN_LT@1117300003 : Record 5079220;
+      BEMGenericInput_LTT@1117300000 : TEMPORARY Record 5401507;
+    BEGIN
+      BEMGenericInput_PX.IMPORT;
+      BEMGenericInput_PX.GetInput(BEMGenericInput_LTT);
+
+      Item_LT.RESET;
+      Item_LT.SETRANGE("No.",BEMGenericInput_LTT.ItemNo);
+
+      IF Item_LT.ISEMPTY THEN BEGIN
+        IF NOT EAN_LT.GET(BEMGenericInput_LTT.Barcode) THEN
+          ERROR(Text001_G);
+
+        Item_LT.RESET;
+        Item_LT.SETRANGE("No.",EAN_LT."Item No.");
+      END;
+
+      ItemInformationExport_PX.SETTABLEVIEW(Item_LT);
+      ItemInformationExport_PX.SetLocationFilter(BEMGenericInput_LTT.LocationCode);
+    END;
+
+    PROCEDURE VariantInformation@1117300000(BEMGenericInput_PX@1117300003 : XMLport 5401507;VAR ItemVariantExport_PX@1117300000 : XMLport 5401512);
+    VAR
+      BEMGenericInput_LTT@1117300001 : TEMPORARY Record 5401507;
+    BEGIN
+      BEMGenericInput_PX.IMPORT;
+      BEMGenericInput_PX.GetInput(BEMGenericInput_LTT);
+
+      ItemVariantExport_PX.SetItemVariants(BEMGenericInput_LTT);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

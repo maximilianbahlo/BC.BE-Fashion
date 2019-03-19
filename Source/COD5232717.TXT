@@ -1,0 +1,1376 @@
+﻿OBJECT Codeunit 5232717 Ship. Ag. Label UPS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,SAL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@63000 : TextConst 'DEU=Schnittstelle "UPS": Modus %1 unbekannt.;ENU=Interface "UPS": Mode %1 unknown.';
+          BEGIN
+            CASE RunMode_G OF
+              10 : CallWebService('Ship');        // Sendungen angelegen + Paket Etiketten erstellen
+              20 : CallWebService('LBRecovery');  // Etiketten für zuvor angelegte Sendungen abrufen
+              30 : CallWebService('Void');        // Sendungen löschen
+            ELSE
+              ERROR(Text001_L,RunMode_G);
+            END;
+            CLEARALL;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalHeader_GTT@63002 : TEMPORARY Record 5232728;
+      SalLine_GTT@63001 : TEMPORARY Record 5232729;
+      RunMode_G@63000 : Integer;
+
+    PROCEDURE "---RunModes---"@66016();
+    BEGIN
+    END;
+
+    PROCEDURE SetMode_Ship@66014(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 10;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_LBRecovery@66003(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 20;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_Void@66030(VAR SalHeader_PTT@63000 : TEMPORARY Record 5232728;VAR SalLine_PTT@63001 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 30;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    LOCAL PROCEDURE "---MessageTypes---"@66005();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CallWebService@63003(MsgType_P@63000 : Text);
+    VAR
+      SalMgt_LC@63004 : Codeunit 5232715;
+      SalSetup_LT@63002 : Record 5232727;
+      EDIEventJournal_LT@63010 : Record 5079487;
+      XmlBuffer_LTT@63009 : TEMPORARY Record 5232730;
+      HeaderValue_LTT@63008 : TEMPORARY Record 823;
+      RequestText_L@63007 : BigText;
+      ResponseText_L@63006 : BigText;
+      RequestFileName_L@63012 : Text;
+      ResponseFileName_L@63011 : Text;
+      HttpMethod_L@63005 : 'GET,POST';
+      Text002_L@63014 : TextConst 'DEU=Keine Antwort für %1 %2 erhalten.;ENU=Received no response for %1 %2.';
+      Text003_L@63013 : TextConst 'DEU=Die Abfrage der Schnittstelle "%1" für UPS war nicht möglich.\\Status %2;ENU=The request "%1" for UPS was not possible.\\Status %2';
+      RunNextLine_L@63001 : Boolean;
+      Mode_L@63015 : Text;
+      FileNamePart_L@63016 : Text;
+      URL_L@5079200 : Text;
+    BEGIN
+      GetSetup(SalSetup_LT,MsgType_P,URL_L);
+
+      SalHeader_GTT.RESET;
+      SalHeader_GTT.SETRANGE("Interface Type",SalHeader_GTT."Interface Type"::UPS);
+      IF SalHeader_GTT.FINDSET THEN BEGIN
+        SalMgt_LC.EventJnlStart(EDIEventJournal_LT,SalSetup_LT);
+        REPEAT
+
+          GetOwnAuthentication(SalSetup_LT,SalHeader_GTT);
+          IF SalSetup_LT."UPS Test Mode" AND (SalSetup_LT."Mail for Test Mode" <> '') THEN
+            SalHeader_GTT."To Email" := SalMgt_LC.CheckMailAddr(SalSetup_LT."Mail for Test Mode");
+
+          IF NOT SalHeader_GTT."UPS Multipack" THEN BEGIN
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.FINDSET;
+          END;
+
+          RunNextLine_L := TRUE;
+          WHILE RunNextLine_L DO BEGIN
+            Mode_L := 'Confirm';
+            FileNamePart_L := 'REQUEST_' + MsgType_P + '_' + Mode_L;
+
+            IF SalHeader_GTT."Ship. Reference No." <> '' THEN
+              FileNamePart_L := FileNamePart_L + '_' + SalHeader_GTT."Ship. Reference No.";
+            IF SalLine_GTT."Package No." <> '' THEN
+              FileNamePart_L := FileNamePart_L + '_' + SalLine_GTT."Package No.";
+
+            BuildRequestBuffer(SalSetup_LT,MsgType_P,XmlBuffer_LTT,Mode_L);
+
+            RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                                                             SalSetup_LT,
+                                                             FileNamePart_L,
+                                                             RequestText_L,
+                                                             GetFileExt(SalSetup_LT),
+                                                             SalHeader_GTT."Interface Type");
+
+            IF SalMgt_LC.SendHttpRequestDotNet_UPS(URL_L,
+                                                   RequestText_L,
+                                                   ResponseText_L,
+                                                   HttpMethod_L::POST,
+                                                   HeaderValue_LTT,
+                                                   'text/xml; charset=UTF-8', // Content Type
+                                                   FALSE,                     // Show Error
+                                                   FALSE) THEN BEGIN          // Convert CodePage
+              IF ResponseText_L.LENGTH = 0 THEN
+                ERROR(Text002_L,MsgType_P,Mode_L);
+              ResponseFileName_L := SaveResponseToFile(SalSetup_LT,FileNamePart_L,ResponseText_L,MsgType_P,Mode_L);
+
+              Mode_L := 'Accept';
+              FileNamePart_L := 'REQUEST_' + MsgType_P + '_' + Mode_L;
+
+              IF SalHeader_GTT."Ship. Reference No." <> '' THEN
+                FileNamePart_L := FileNamePart_L + '_' + SalHeader_GTT."Ship. Reference No.";
+              IF SalLine_GTT."Package No." <> '' THEN
+                FileNamePart_L := FileNamePart_L + '_' + SalLine_GTT."Package No.";
+
+              BuildRequestBuffer(SalSetup_LT,MsgType_P,XmlBuffer_LTT,Mode_L);
+
+              RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                                                               SalSetup_LT,
+                                                               FileNamePart_L,
+                                                               RequestText_L,
+                                                               GetFileExt(SalSetup_LT),
+                                                               SalHeader_GTT."Interface Type");
+
+              IF SalMgt_LC.SendHttpRequestDotNet_UPS(URL_L,
+                                                     RequestText_L,
+                                                     ResponseText_L,
+                                                     HttpMethod_L::POST,
+                                                     HeaderValue_LTT,
+                                                     'text/xml; charset=UTF-8', // Content Type
+                                                     FALSE,                     // Show Error
+                                                     FALSE) THEN BEGIN          // Convert CodePage
+                IF ResponseText_L.LENGTH = 0 THEN
+                  ERROR(Text002_L,MsgType_P,Mode_L);
+                ResponseFileName_L := SaveResponseToFile(SalSetup_LT,FileNamePart_L,ResponseText_L,MsgType_P,Mode_L);
+
+              END ELSE
+                ERROR(Text003_L,MsgType_P,SalMgt_LC.GetLastHttpStatus);  // Accept
+            END ELSE
+              ERROR(Text003_L,MsgType_P,SalMgt_LC.GetLastHttpStatus);    // Confirm
+
+            RunNextLine_L := NOT SalHeader_GTT."UPS Multipack";
+            IF RunNextLine_L THEN
+              RunNextLine_L := SalLine_GTT.NEXT > 0;
+          END;
+
+        UNTIL SalHeader_GTT.NEXT=0;
+        SalMgt_LC.EventJnlFinish(EDIEventJournal_LT,SalSetup_LT,RequestFileName_L);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckLabelBuffer@63005(MsgType_P@63001 : Text);
+    VAR
+      ShippingAgent_LT@63000 : Record 291;
+      Text001_L@63002 : TextConst 'DEU=Für Nachrichtenart %1 muss %2 angegeben werden.;ENU=For message type %1 %2 must be specified.';
+      CountryRegion_LT@63003 : Record 9;
+    BEGIN
+      ShippingAgent_LT.GET(SalHeader_GTT."Shipping Agent Code");
+      ShippingAgent_LT.TESTFIELD("Interface Type",ShippingAgent_LT."Interface Type"::UPS);
+
+      CASE MsgType_P OF
+        'Ship' :
+          BEGIN
+            SalHeader_GTT.TESTFIELD("Shipment Date");
+
+            SalHeader_GTT.TESTFIELD("To Name");                         // Adressprüfung
+            SalHeader_GTT.TESTFIELD("To Address");
+            SalHeader_GTT.TESTFIELD("To City");
+            //IF NOT CountryRegion_LT.GET(SalHeader_GTT."To Country/Region Code") THEN
+            //  CLEAR(CountryRegion_LT);
+            //IF NOT CountryRegion_LT."UPS no check Post Code" THEN
+              SalHeader_GTT.TESTFIELD("To Post Code");
+            SalHeader_GTT.TESTFIELD("To Country/Region Code");
+
+          END;
+        'LBRecovery' :
+          BEGIN
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
+            IF SalLine_GTT.ISEMPTY THEN
+              ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+          END;
+        'Void' :
+          BEGIN
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
+            IF SalLine_GTT.ISEMPTY THEN
+              ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "---Request---"@66048();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE BuildRequestBuffer@63019(SalSetup_PT@63002 : Record 5232727;MsgType_P@63000 : Text;VAR XmlBuffer_PTT@63003 : TEMPORARY Record 5232730;Mode_P@63004 : Text);
+    VAR
+      Text001_L@63001 : TextConst 'DEU=Unbekannte Nachrichtenart %1 %2.;ENU=Unknown Message Type %1 %2.';
+    BEGIN
+      CheckLabelBuffer(MsgType_P);
+
+      XmlBuffer_PTT.RESET;
+      XmlBuffer_PTT.DELETEALL;
+
+      CASE Mode_P OF
+        'Confirm' :
+          CASE MsgType_P OF
+            'Ship'       : CreateReqest_ShipConfirm(XmlBuffer_PTT,SalSetup_PT);
+            'LBRecovery' : CreateReqest_LBRecoveryConfirm(XmlBuffer_PTT,SalSetup_PT);
+            'Void'       : CreateReqest_VoidConfirm(XmlBuffer_PTT,SalSetup_PT);
+          ELSE
+            ERROR(Text001_L,MsgType_P,Mode_P);
+          END;
+        'Accept' :
+          CASE MsgType_P OF
+            'Ship'       : CreateReqest_ShipAccept(XmlBuffer_PTT,SalSetup_PT);
+            'LBRecovery' : CreateReqest_LBRecoveryAccept(XmlBuffer_PTT,SalSetup_PT);
+            'Void'       : CreateReqest_VoidAccept(XmlBuffer_PTT,SalSetup_PT);
+          ELSE
+            ERROR(Text001_L,MsgType_P,Mode_P);
+          END;
+      ELSE
+        ERROR(Text001_L,MsgType_P,Mode_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateReqest_ShipConfirm@66033(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    VAR
+      SalMgt_LC@63000 : Codeunit 5232715;
+      RefText_L@63002 : Text;
+      AddrLine_L@63003 : ARRAY [3] OF Text[35];
+      AddrTemp_L@63004 : Text;
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:v1="http://www.ups.com/XMLSchema/XOLTWS/UPSS/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:v11="http://www.ups.com/XMLSchema/XOLTWS/Ship/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:v12="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:v13="http://www.ups.com/XMLSchema/XOLTWS/IF/v1.0"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'v1:UPSSecurity');
+      StartNode(Buffer_PTT,'v1:UsernameToken');
+      ValueNode(Buffer_PTT,'v1:Username',SalSetup_PT."UPS User ID");
+      ValueNode(Buffer_PTT,'v1:Password',SalSetup_PT."UPS Password");
+      EndinNode(Buffer_PTT,'v1:UsernameToken');
+      StartNode(Buffer_PTT,'v1:ServiceAccessToken');
+      ValueNode(Buffer_PTT,'v1:AccessLicenseNumber',SalSetup_PT."UPS Access License No.");
+      EndinNode(Buffer_PTT,'v1:ServiceAccessToken');
+      EndinNode(Buffer_PTT,'v1:UPSSecurity');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'v11:ShipConfirmRequest');
+
+      StartNode(Buffer_PTT,'v12:Request');
+      ValueNode(Buffer_PTT,'v12:RequestOption','validate');     // Valid values are validate and nonvalidate
+      IF SalHeader_GTT."UPS Customer Context" <> '' THEN BEGIN  // to synchronize request/response pairs - it is echoed back by the server
+        StartNode(Buffer_PTT,'v12:TransactionReference');
+        ValueNode(Buffer_PTT,'v12:CustomerContext',SalHeader_GTT."UPS Customer Context"); // NAV interne Referenznr. z. B. Warenausgansnr. etc.
+        EndinNode(Buffer_PTT,'v12:TransactionReference');
+      END;
+      EndinNode(Buffer_PTT,'v12:Request');
+
+      StartNode(Buffer_PTT,'v11:Shipment');                     // nur einmal je Anfrage
+      IF GetGoodsDescr(SalSetup_PT) <> '' THEN                  // max. 35 Zeichen, Beschreibung der Ware - nur für internationale Lieferungen (gilt nicht innerhalb der EU)
+        ValueNode(Buffer_PTT,'v11:Description',GetGoodsDescr(SalSetup_PT));
+
+      // ACHTUNG: keine Referenznummern bei Versand innerhalb USA erlaubt, ggf. über Herkunftsland überspringen
+      // geht nur auf Shipment oder Paket - nicht beides
+      IF SalHeader_GTT."Ext. Doc. No." <> '' THEN BEGIN
+        StartNode(Buffer_PTT,'v11:ReferenceNumber');
+        //ValueNode(Buffer_PTT,'v11:Code','');
+        ValueNode(Buffer_PTT,'v11:Value',SalHeader_GTT."Ext. Doc. No.");
+        EndinNode(Buffer_PTT,'v11:ReferenceNumber');
+      END;
+
+      IF (SalHeader_GTT."UPS Multipack" = FALSE) AND
+         ((SalLine_GTT."Reference No." <> '') OR (SalLine_GTT."Reference No. 2" <> '')) THEN BEGIN
+        RefText_L := SalLine_GTT."Reference No.";
+        IF SalLine_GTT."Reference No. 2" <> '' THEN BEGIN
+          IF RefText_L = '' THEN
+            RefText_L := SalLine_GTT."Reference No. 2"
+          ELSE
+            RefText_L := RefText_L + '/' + SalLine_GTT."Reference No. 2";
+        END;
+        StartNode(Buffer_PTT,'v11:ReferenceNumber');
+        //ValueNode(Buffer_PTT,'v11:Code','');
+        ValueNode(Buffer_PTT,'v11:Value',RefText_L);
+        EndinNode(Buffer_PTT,'v11:ReferenceNumber');
+      END ELSE BEGIN
+        IF SalHeader_GTT."Ship. Reference No." <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'v11:ReferenceNumber');
+          //ValueNode(Buffer_PTT,'v11:Code','');
+          ValueNode(Buffer_PTT,'v11:Value',ConvChar(SalHeader_GTT."Ship. Reference No."));
+          EndinNode(Buffer_PTT,'v11:ReferenceNumber');
+        END;
+      END;
+
+      IF SalHeader_GTT."UPS Return Shipment" THEN BEGIN         // Return Service
+        StartNode(Buffer_PTT,'v11:ReturnService');
+        ValueNode(Buffer_PTT,'v11:Code'       ,SalHeader_GTT."UPS Ret. Ship. Code"); // 9 = UPS Print Return Label (PRL)
+        ValueNode(Buffer_PTT,'v11:Description',GetReturnShipDescr(SalHeader_GTT."UPS Ret. Ship. Code"));
+        EndinNode(Buffer_PTT,'v11:ReturnService');
+      END;
+
+      StartNode(Buffer_PTT,'v11:Shipper');
+      IF SalHeader_GTT."From Name 2" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:Name',ConvChar(SalHeader_GTT."From Name" + ' ' + SalHeader_GTT."From Name 2"))
+      ELSE
+        ValueNode(Buffer_PTT,'v11:Name',ConvChar(SalHeader_GTT."From Name"));
+      IF SalHeader_GTT."From Name 2" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:AttentionName',ConvChar(SalHeader_GTT."From Name" + ' ' + SalHeader_GTT."From Name 2"))
+      ELSE
+        ValueNode(Buffer_PTT,'v11:AttentionName',ConvChar(SalHeader_GTT."From Name"));
+      IF SalHeader_GTT."From Phone" <> '' THEN BEGIN
+        StartNode(Buffer_PTT,'v11:Phone');
+        ValueNode(Buffer_PTT,'v11:Number',SalHeader_GTT."From Phone");
+        IF SalHeader_GTT."From Phone Ext." <> '' THEN
+          ValueNode(Buffer_PTT,'v11:Extension',SalHeader_GTT."From Phone Ext.");
+        EndinNode(Buffer_PTT,'v11:Phone');
+      END;
+      ValueNode(Buffer_PTT,'v11:ShipperNumber',SalSetup_PT."UPS Shipper No."); // Shipper╔s six digit account number - UPS Account No.
+      IF SalHeader_GTT."From Fax. No." <> '' THEN
+        ValueNode(Buffer_PTT,'v11:FaxNumber',SalHeader_GTT."From Fax. No.");
+      IF SalHeader_GTT."From Email" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:EMailAddress',SalHeader_GTT."From Email");
+      StartNode(Buffer_PTT,'v11:Address');
+      IF SalHeader_GTT."From Address 2" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:AddressLine',SalHeader_GTT."From Address" + ' ' + SalHeader_GTT."From Address 2")
+      ELSE
+        ValueNode(Buffer_PTT,'v11:AddressLine',SalHeader_GTT."From Address");
+      ValueNode(Buffer_PTT,'v11:City',SalHeader_GTT."From City");
+      IF SalHeader_GTT."From County" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:StateProvinceCode',SalHeader_GTT."From County");
+      ValueNode(Buffer_PTT,'v11:PostalCode' ,SalHeader_GTT."From Post Code");
+      ValueNode(Buffer_PTT,'v11:CountryCode',SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."From Country/Region Code"));
+      EndinNode(Buffer_PTT,'v11:Address');
+      EndinNode(Buffer_PTT,'v11:Shipper');
+
+      StartNode(Buffer_PTT,'v11:ShipTo');
+      IF SalHeader_GTT."To Name 2" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:Name',ConvChar(SalHeader_GTT."To Name" + ' ' + SalHeader_GTT."To Name 2"))
+      ELSE
+        ValueNode(Buffer_PTT,'v11:Name',ConvChar(SalHeader_GTT."To Name"));
+      IF SalHeader_GTT."To Name 2" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:AttentionName',ConvChar(SalHeader_GTT."To Name" + ' ' + SalHeader_GTT."To Name 2"))
+      ELSE
+        ValueNode(Buffer_PTT,'v11:AttentionName',ConvChar(SalHeader_GTT."To Name"));
+      IF SalHeader_GTT."To Phone" <> '' THEN BEGIN
+        StartNode(Buffer_PTT,'v11:Phone');
+        ValueNode(Buffer_PTT,'v11:Number',ConvChar(SalHeader_GTT."To Phone"));
+        IF SalHeader_GTT."To Phone Ext." <> '' THEN
+          ValueNode(Buffer_PTT,'v11:Extension',ConvChar(SalHeader_GTT."To Phone Ext."));
+        EndinNode(Buffer_PTT,'v11:Phone');
+      END;
+      IF SalHeader_GTT."To Fax. No." <> '' THEN
+        ValueNode(Buffer_PTT,'v11:FaxNumber',SalHeader_GTT."To Fax. No.");
+      IF SalHeader_GTT."To Email" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:EMailAddress',ConvChar(SalHeader_GTT."To Email"));
+      StartNode(Buffer_PTT,'v11:Address');
+
+      // max. 3 Adresszeilen sind bei UPS möglich
+      CLEAR(AddrLine_L);
+      AddrTemp_L := SalMgt_LC.XmlEncodeSpecialChars(ConvChar(SalHeader_GTT."To Address"));
+      IF STRLEN(AddrTemp_L) > 35 THEN BEGIN
+        AddrLine_L[1] := COPYSTR(AddrTemp_L,1,35);
+        AddrLine_L[2] := COPYSTR(AddrTemp_L,36);
+      END ELSE
+        AddrLine_L[1] := AddrTemp_L;
+      AddrTemp_L := SalMgt_LC.XmlEncodeSpecialChars(ConvChar(SalHeader_GTT."To Address 2"));
+      IF AddrLine_L[2] = '' THEN BEGIN
+        IF STRLEN(AddrTemp_L) > 35 THEN BEGIN
+          AddrLine_L[2] := COPYSTR(AddrTemp_L,1,35);
+          AddrLine_L[3] := COPYSTR(AddrTemp_L,36);
+        END ELSE
+          AddrLine_L[2] := AddrTemp_L;
+      END ELSE
+        AddrLine_L[3] := COPYSTR(AddrTemp_L,1,35);
+
+      IF AddrLine_L[3] <> '' THEN
+        ValueNode(Buffer_PTT,'v11:AddressLine',AddrLine_L[3]);
+      IF AddrLine_L[2] <> '' THEN
+        ValueNode(Buffer_PTT,'v11:AddressLine',AddrLine_L[2]);
+      ValueNode(Buffer_PTT,'v11:AddressLine',AddrLine_L[1]);
+
+      ValueNode(Buffer_PTT,'v11:City',ConvChar(SalHeader_GTT."To City"));
+      IF SalHeader_GTT."To County" <> '' THEN
+        ValueNode(Buffer_PTT,'v11:StateProvinceCode',ConvChar(SalHeader_GTT."To County"));
+      ValueNode(Buffer_PTT,'v11:PostalCode' ,ConvChar(SalHeader_GTT."To Post Code"));
+      ValueNode(Buffer_PTT,'v11:CountryCode',SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code"));
+      EndinNode(Buffer_PTT,'v11:Address');
+      EndinNode(Buffer_PTT,'v11:ShipTo');
+
+      StartNode(Buffer_PTT,'v11:PaymentInformation');
+      StartNode(Buffer_PTT,'v11:ShipmentCharge');
+      ValueNode(Buffer_PTT,'v11:Type','01');                                        // 01 = Transportation, 02 = Duties and Taxes
+      StartNode(Buffer_PTT,'v11:BillShipper');
+      ValueNode(Buffer_PTT,'v11:AccountNumber',SalSetup_PT."UPS Shipper No.");
+      EndinNode(Buffer_PTT,'v11:BillShipper');
+      EndinNode(Buffer_PTT,'v11:ShipmentCharge');
+      EndinNode(Buffer_PTT,'v11:PaymentInformation');
+
+      IF SalSetup_PT."UPS negotiated Rates" THEN BEGIN                              // ausgehandelte Tarife verwenden
+        StartNode(Buffer_PTT,'v11:ShipmentRatingOptions');
+        EmptyNode(Buffer_PTT,'v11:NegotiatedRatesIndicator');
+        EndinNode(Buffer_PTT,'v11:ShipmentRatingOptions');
+      END;
+
+      StartNode(Buffer_PTT,'v11:Service');
+      ValueNode(Buffer_PTT,'v11:Code'       ,SalHeader_GTT."UPS Service Code");     // z.B. 11 = UPS Standard
+      ValueNode(Buffer_PTT,'v11:Description',GetServiceDescription(SalHeader_GTT."UPS Service Code"));
+      EndinNode(Buffer_PTT,'v11:Service');
+
+      IF (SalHeader_GTT."To Email" <> '') OR SalHeader_GTT."Is COD" THEN BEGIN
+        StartNode(Buffer_PTT,'v11:ShipmentServiceOptions');
+        IF SalHeader_GTT."To Email" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'v11:Notification');                                 // Quantum View Notification
+          // 5 - QV In-transit Notification
+          // 6 - QV Ship Notification
+          // 7 - QV Exception Notification
+          // 8 - QV Delivery Notification
+          // 2 - Return Notification or Label Creation Notification
+          // 012 - Alternate Delivery Location Notification
+          // 013 - UAP Shipper Notification
+          ValueNode(Buffer_PTT,'v11:NotificationCode','6');
+
+          StartNode(Buffer_PTT,'v11:EMail');
+          ValueNode(Buffer_PTT,'v11:EMailAddress',SalHeader_GTT."To Email");
+          ValueNode(Buffer_PTT,'v11:UndeliverableEMailAddress',SalMgt_LC.CheckMailAddr(SalSetup_PT."Mail for undeliverable E-Mail"));
+          ValueNode(Buffer_PTT,'v11:FromName',SalSetup_PT."Mail Notif. from Name");
+          //ValueNode(Buffer_PTT,'v11:Memo','');    // bis 150 Zeichen - Mail Body
+          ValueNode(Buffer_PTT,'v11:Subject','Tracking Number');
+          EndinNode(Buffer_PTT,'v11:EMail');
+
+          EndinNode(Buffer_PTT,'v11:Notification');
+        END;
+
+        IF SalHeader_GTT."Is COD" THEN BEGIN                                      // Nachnahme
+          StartNode(Buffer_PTT,'v11:COD');
+          StartNode(Buffer_PTT,'v11:CODAmount');
+          ValueNode(Buffer_PTT,'v11:CurrencyCode' ,SalHeader_GTT."COD Currency Code");
+          ValueNode(Buffer_PTT,'v11:MonetaryValue',SalMgt_LC.DecUsFormat(SalHeader_GTT."COD Amount"));
+          EndinNode(Buffer_PTT,'v11:CODAmount');
+          EndinNode(Buffer_PTT,'v11:COD');
+        END;
+        EndinNode(Buffer_PTT,'v11:ShipmentServiceOptions');
+      END;
+
+      IF SalHeader_GTT."UPS Multipack" THEN BEGIN
+        SalLine_GTT.RESET;
+        SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+        SalLine_GTT.FINDSET;
+        REPEAT
+          BuildTagPackage(Buffer_PTT,SalSetup_PT);        // max. 200 Pakete je Lieferung - bei Return Shipments max. 20 Pakete erlaubt
+        UNTIL SalLine_GTT.NEXT=0;
+      END ELSE
+        BuildTagPackage(Buffer_PTT,SalSetup_PT);
+
+      EndinNode(Buffer_PTT,'v11:Shipment');
+
+      StartNode(Buffer_PTT,'v11:LabelSpecification');
+      StartNode(Buffer_PTT,'v11:LabelImageFormat');
+      IF SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL THEN BEGIN
+        ValueNode(Buffer_PTT,'v11:Code'       ,'ZPL');
+        ValueNode(Buffer_PTT,'v11:Description','ZPL');
+      END ELSE BEGIN
+        ValueNode(Buffer_PTT,'v11:Code'       ,'GIF');    // GIF, ZPL, EPL, SPL   - UPS kann kein PDF
+        ValueNode(Buffer_PTT,'v11:Description','GIF');
+      END;
+      EndinNode(Buffer_PTT,'v11:LabelImageFormat');
+      IF SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL THEN BEGIN
+        StartNode(Buffer_PTT,'v11:LabelStockSize');
+        ValueNode(Buffer_PTT,'v11:Height','8');           // 6 oder 8 erlaubt
+        ValueNode(Buffer_PTT,'v11:Width' ,'4');           // nur 4 erlabut
+        EndinNode(Buffer_PTT,'v11:LabelStockSize');
+      END;
+      EndinNode(Buffer_PTT,'v11:LabelSpecification');
+
+      EndinNode(Buffer_PTT,'v11:ShipConfirmRequest');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE BuildTagPackage@63012(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    VAR
+      SalMgt_LC@63000 : Codeunit 5232715;
+      Text001_L@63002 : TextConst 'DEU=Eine Mehrpaketsendung muss mindestens zwei Pakete haben.;ENU=A multiple-piece shipment must have at least two packages.';
+      TestInt_L@63003 : Integer;
+      RefText_L@63004 : Text;
+    BEGIN
+      StartNode(Buffer_PTT,'v11:Package');
+      IF SalLine_GTT."UPS Package Descr." <> '' THEN   // Paketbeschreibung max. 35 Zeichen, Required for shipment with return service.
+        ValueNode(Buffer_PTT,'v11:Description',SalLine_GTT."UPS Package Descr.");
+
+      StartNode(Buffer_PTT,'v11:Packaging');
+      ValueNode(Buffer_PTT,'v11:Code',SalLine_GTT."UPS Packaging Code");
+      IF GetPackagingDescr(SalLine_GTT."UPS Packaging Code") <> '' THEN
+        ValueNode(Buffer_PTT,'v11:Description',GetPackagingDescr(SalLine_GTT."UPS Packaging Code"));
+      EndinNode(Buffer_PTT,'v11:Packaging');
+
+      IF (SalLine_GTT."Pack. Length" > 0) AND
+         (SalLine_GTT."Pack. Width"  > 0) AND
+         (SalLine_GTT."Pack. Height" > 0) THEN BEGIN
+        StartNode(Buffer_PTT,'v11:Dimensions');
+        StartNode(Buffer_PTT,'v11:UnitOfMeasurement');
+        ValueNode(Buffer_PTT,'v11:Code'       ,SalLine_GTT."Pack. Dim.  UoM");
+        ValueNode(Buffer_PTT,'v11:Description',GetDimUomDescr(SalLine_GTT."Pack. Dim.  UoM"));
+        EndinNode(Buffer_PTT,'v11:UnitOfMeasurement');
+        ValueNode(Buffer_PTT,'v11:Length',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Length"));
+        ValueNode(Buffer_PTT,'v11:Width' ,SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Width"));
+        ValueNode(Buffer_PTT,'v11:Height',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Height"));
+        EndinNode(Buffer_PTT,'v11:Dimensions');
+      END;
+
+      StartNode(Buffer_PTT,'v11:PackageWeight');
+      StartNode(Buffer_PTT,'v11:UnitOfMeasurement');
+      ValueNode(Buffer_PTT,'v11:Code',SalLine_GTT."Weight UoM");
+      ValueNode(Buffer_PTT,'v11:Description',GetWeightUomDescr(SalLine_GTT."Weight UoM"));
+      EndinNode(Buffer_PTT,'v11:UnitOfMeasurement');
+      ValueNode(Buffer_PTT,'v11:Weight',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Weight"));
+      EndinNode(Buffer_PTT,'v11:PackageWeight');
+
+      IF SalLine_GTT."UPS Large Package Indicator" THEN
+        EmptyNode(Buffer_PTT,'v11:LargePackageIndicator');        // Presence of the indicator mentions that the package is Large Package
+
+      IF SalLine_GTT."UPS Add. Handling Indicator" THEN
+        EmptyNode(Buffer_PTT,'v11:AdditionalHandlingIndicator');  // Additional Handling Required. The presence indicates additional handling is required, the absence indicates no additional handling is required.
+
+      EndinNode(Buffer_PTT,'v11:Package');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_ShipAccept@63029(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    VAR
+      StreamRead_L@63004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      SalMgt_LC@63000 : Codeunit 5232715;
+      PackageHeader_LT@66010 : Record 5079415;
+      Digest_L@63002 : Text;
+      InStream_L@63003 : InStream;
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:v1="http://www.ups.com/XMLSchema/XOLTWS/UPSS/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:v11="http://www.ups.com/XMLSchema/XOLTWS/Ship/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:v12="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'v1:UPSSecurity');
+      StartNode(Buffer_PTT,'v1:UsernameToken');
+      ValueNode(Buffer_PTT,'v1:Username',SalSetup_PT."UPS User ID");
+      ValueNode(Buffer_PTT,'v1:Password',SalSetup_PT."UPS Password");
+      EndinNode(Buffer_PTT,'v1:UsernameToken');
+      StartNode(Buffer_PTT,'v1:ServiceAccessToken');
+      ValueNode(Buffer_PTT,'v1:AccessLicenseNumber',SalSetup_PT."UPS Access License No.");
+      EndinNode(Buffer_PTT,'v1:ServiceAccessToken');
+      EndinNode(Buffer_PTT,'v1:UPSSecurity');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'v11:ShipAcceptRequest');
+
+      StartNode(Buffer_PTT,'v12:Request');
+      ValueNode(Buffer_PTT,'v12:RequestOption','validate');  // Valid values are validate and nonvalidate
+      EndinNode(Buffer_PTT,'v12:Request');
+
+      SalHeader_GTT.CALCFIELDS("UPS Shipment Digest");
+      SalHeader_GTT."UPS Shipment Digest".CREATEINSTREAM(InStream_L);
+      StreamRead_L := StreamRead_L.StreamReader(InStream_L); //,Enc.UTF8);
+      WHILE NOT StreamRead_L.EndOfStream DO
+        Digest_L := Digest_L + StreamRead_L.ReadLine();
+
+      ValueNode(Buffer_PTT,'v11:ShipmentDigest',Digest_L);
+
+      EndinNode(Buffer_PTT,'v11:ShipAcceptRequest');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_LBRecoveryConfirm@66007(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63000 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:auth="http://www.ups.com/schema/xpci/1.0/auth"');
+      SetAttrib(Buffer_PTT,'xmlns:envr="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:xsd="http://www.w3.org/2001/XMLSchema"');
+      SetAttrib(Buffer_PTT,'xmlns:upss="http://www.ups.com/XMLSchema/XOLTWS/UPSS/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:common="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'v1:UPSSecurity');
+      StartNode(Buffer_PTT,'v1:UsernameToken');
+      ValueNode(Buffer_PTT,'v1:Username',SalSetup_PT."UPS User ID");
+      ValueNode(Buffer_PTT,'v1:Password',SalSetup_PT."UPS Password");
+      EndinNode(Buffer_PTT,'v1:UsernameToken');
+      StartNode(Buffer_PTT,'v1:ServiceAccessToken');
+      ValueNode(Buffer_PTT,'v1:AccessLicenseNumber',SalSetup_PT."UPS Access License No.");
+      EndinNode(Buffer_PTT,'v1:ServiceAccessToken');
+      EndinNode(Buffer_PTT,'v1:UPSSecurity');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      REPEAT
+        IF SalLine_GTT."Shipment Number" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'ShipmentNumber');
+          ValueNode(Buffer_PTT,'cis:shipmentNumber',SalLine_GTT."Shipment Number");
+          EndinNode(Buffer_PTT,'ShipmentNumber');
+        END;
+      UNTIL SalLine_GTT.NEXT=0;
+
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_LBRecoveryAccept@63030(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63000 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:auth="http://www.ups.com/schema/xpci/1.0/auth"');
+      SetAttrib(Buffer_PTT,'xmlns:envr="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:xsd="http://www.w3.org/2001/XMLSchema"');
+      SetAttrib(Buffer_PTT,'xmlns:upss="http://www.ups.com/XMLSchema/XOLTWS/UPSS/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:common="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'v1:UPSSecurity');
+      StartNode(Buffer_PTT,'v1:UsernameToken');
+      ValueNode(Buffer_PTT,'v1:Username',SalSetup_PT."UPS User ID");
+      ValueNode(Buffer_PTT,'v1:Password',SalSetup_PT."UPS Password");
+      EndinNode(Buffer_PTT,'v1:UsernameToken');
+      StartNode(Buffer_PTT,'v1:ServiceAccessToken');
+      ValueNode(Buffer_PTT,'v1:AccessLicenseNumber',SalSetup_PT."UPS Access License No.");
+      EndinNode(Buffer_PTT,'v1:ServiceAccessToken');
+      EndinNode(Buffer_PTT,'v1:UPSSecurity');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      REPEAT
+        IF SalLine_GTT."Shipment Number" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'ShipmentNumber');
+          ValueNode(Buffer_PTT,'cis:shipmentNumber',SalLine_GTT."Shipment Number");
+          EndinNode(Buffer_PTT,'ShipmentNumber');
+        END;
+      UNTIL SalLine_GTT.NEXT=0;
+
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_VoidConfirm@66031(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63000 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:auth="http://www.ups.com/schema/xpci/1.0/auth"');
+      SetAttrib(Buffer_PTT,'xmlns:envr="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:xsd="http://www.w3.org/2001/XMLSchema"');
+      SetAttrib(Buffer_PTT,'xmlns:upss="http://www.ups.com/XMLSchema/XOLTWS/UPSS/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:common="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'v1:UPSSecurity');
+      StartNode(Buffer_PTT,'v1:UsernameToken');
+      ValueNode(Buffer_PTT,'v1:Username',SalSetup_PT."UPS User ID");
+      ValueNode(Buffer_PTT,'v1:Password',SalSetup_PT."UPS Password");
+      EndinNode(Buffer_PTT,'v1:UsernameToken');
+      StartNode(Buffer_PTT,'v1:ServiceAccessToken');
+      ValueNode(Buffer_PTT,'v1:AccessLicenseNumber',SalSetup_PT."UPS Access License No.");
+      EndinNode(Buffer_PTT,'v1:ServiceAccessToken');
+      EndinNode(Buffer_PTT,'v1:UPSSecurity');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      REPEAT
+        IF SalLine_GTT."Shipment Number" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'ShipmentNumber');
+          ValueNode(Buffer_PTT,'cis:shipmentNumber',SalLine_GTT."Shipment Number");
+          EndinNode(Buffer_PTT,'ShipmentNumber');
+        END;
+      UNTIL SalLine_GTT.NEXT=0;
+
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_VoidAccept@63031(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63000 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:auth="http://www.ups.com/schema/xpci/1.0/auth"');
+      SetAttrib(Buffer_PTT,'xmlns:envr="http://schemas.xmlsoap.org/soap/envelope/"');
+      SetAttrib(Buffer_PTT,'xmlns:xsd="http://www.w3.org/2001/XMLSchema"');
+      SetAttrib(Buffer_PTT,'xmlns:upss="http://www.ups.com/XMLSchema/XOLTWS/UPSS/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:common="http://www.ups.com/XMLSchema/XOLTWS/Common/v1.0"');
+      SetAttrib(Buffer_PTT,'xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'v1:UPSSecurity');
+      StartNode(Buffer_PTT,'v1:UsernameToken');
+      ValueNode(Buffer_PTT,'v1:Username',SalSetup_PT."UPS User ID");
+      ValueNode(Buffer_PTT,'v1:Password',SalSetup_PT."UPS Password");
+      EndinNode(Buffer_PTT,'v1:UsernameToken');
+      StartNode(Buffer_PTT,'v1:ServiceAccessToken');
+      ValueNode(Buffer_PTT,'v1:AccessLicenseNumber',SalSetup_PT."UPS Access License No.");
+      EndinNode(Buffer_PTT,'v1:ServiceAccessToken');
+      EndinNode(Buffer_PTT,'v1:UPSSecurity');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      REPEAT
+        IF SalLine_GTT."Shipment Number" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'ShipmentNumber');
+          ValueNode(Buffer_PTT,'cis:shipmentNumber',SalLine_GTT."Shipment Number");
+          EndinNode(Buffer_PTT,'ShipmentNumber');
+        END;
+      UNTIL SalLine_GTT.NEXT=0;
+
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE "---Response---"@66049();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SaveResponseToFile@66001(SalSetup_PT@63000 : Record 5232727;FileNamePart_P@66002 : Text;ResponseText_P@66003 : BigText;MsgType_P@63001 : Text;Mode_P@63002 : Text) FileName_R : Text;
+    VAR
+      FileMgt_LC@66001 : Codeunit 419;
+      Text001_L@1117300012 : TextConst 'DEU=Datei bereits vorhanden.\\%1;ENU=File already exists.\\%1';
+      Text002_L@1117300016 : TextConst 'DEU=Drucke Etikett %1\;ENU=Print label %1\';
+      SalMgt_LC@63004 : Codeunit 5232715;
+      TempFileName_L@66005 : Text;
+      ErrorMsg_L@63003 : Text;
+      Window_L@66007 : Dialog;
+      File_L@66008 : File;
+      OutStream_L@66010 : OutStream;
+      LabelFileName_L@66025 : Text;
+      XML_L@66013 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      InStream_L@66000 : InStream;
+      Text004_L@66036 : TextConst 'DEU=Konnte Standarddrucker nicht ändern.\\%1\%2;ENU=Can not change default printer.\\%1\%2';
+      Text006_L@66039 : TextConst 'DEU=Paket %1 (%2 von %3);ENU=Package %1 (%2 von %3)';
+      Text007_L@66043 : TextConst 'DEU=DHL Versandlabel für Paket %1;ENU=DHL label for package %1';
+      DoArchive_L@63005 : Boolean;
+    BEGIN
+      FileName_R := '';
+      SalSetup_PT.TESTFIELD("UPS Archive Response");
+      IF GUIALLOWED THEN
+        Window_L.OPEN(STRSUBSTNO(Text002_L,FORMAT(SalHeader_GTT."Interface Type")) + '#1###############################');
+      FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."UPS Archive Response"),FileNamePart_P,'',TRUE);
+
+      CASE MsgType_P OF
+        'Ship','LBRecovery' : LabelFileName_L := FileName_R;
+      END;
+
+      FileName_R     := FileName_R + '.' + GetFileExt(SalSetup_PT);
+      TempFileName_L := TEMPORARYPATH + FileMgt_LC.GetFileName(FileName_R);
+      File_L.WRITEMODE(TRUE);
+      File_L.TEXTMODE(TRUE);
+      File_L.CREATE(TempFileName_L,TEXTENCODING::UTF8);
+      File_L.CREATEOUTSTREAM(OutStream_L);
+
+      SalMgt_LC.DelFromBigText('ship:',ResponseText_P);
+      SalMgt_LC.DelFromBigText('err:',ResponseText_P);
+      //SalMgt_LC.DelFromBigText('xmlns:ship="http://www.ups.com/XMLSchema/XOLTWS/Ship/v1.0"',ResponseText_P);
+      //SalMgt_LC.DelFromBigText('ns1:' ,ResponseText_P);
+      //SalMgt_LC.DelFromBigText('ns4:' ,ResponseText_P);
+      ResponseText_P.WRITE(OutStream_L);
+
+      CASE MsgType_P OF
+        'Ship' :                                                        // im XML nach Sendungsverfolungsnr. und Label suchen
+          BEGIN
+            File_L.CREATEINSTREAM(InStream_L);
+            XML_L := XML_L.XmlDocument;
+            XML_L.Load(InStream_L);
+            GetRespValues_Ship(XML_L,SalSetup_PT,LabelFileName_L,ErrorMsg_L,Mode_P);
+          END;
+        'LBRecovery' :                                                  // im XML nach Label suchen
+          BEGIN
+            File_L.CREATEINSTREAM(InStream_L);
+            XML_L := XML_L.XmlDocument;
+            XML_L.Load(InStream_L);
+
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.FINDSET(TRUE);
+            REPEAT
+              GetRespValues_LBRecovery(XML_L,SalSetup_PT,LabelFileName_L,Mode_P);
+            UNTIL SalLine_GTT.NEXT=0;
+          END;
+      END;
+
+      File_L.CLOSE;
+
+      DoArchive_L := SalSetup_PT."Archive Reponse Files";
+      IF (ErrorMsg_L = '') AND SalSetup_PT."Archive Reponse only Errors" THEN
+        DoArchive_L := FALSE;
+      IF DoArchive_L THEN BEGIN
+        IF GUIALLOWED THEN BEGIN
+          FileMgt_LC.DownloadToFile(TempFileName_L,FileName_R);
+          ERASE(TempFileName_L);
+        END ELSE
+          RENAME(TempFileName_L,FileName_R);
+      END ELSE
+        ERASE(TempFileName_L);
+
+      IF GUIALLOWED THEN
+        Window_L.CLOSE;
+
+      IF ErrorMsg_L <> '' THEN
+        ERROR(ErrorMsg_L);
+    END;
+
+    LOCAL PROCEDURE GetRespValues_Ship@63014(VAR XML_P@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";SalSetup_PT@63009 : Record 5232727;LabelFileName_P@63005 : Text;VAR ErrorMsg_P@63010 : Text;Mode_P@63006 : Text) : Boolean;
+    VAR
+      SalMgt_LC@63003 : Codeunit 5232715;
+      SalLine_LTT@63013 : TEMPORARY Record 5232729;
+      Node_L@63001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      Node2_L@63015 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63011 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      xPath_L@63002 : Text;
+      Text003_L@63004 : TextConst 'DEU=Node %1 nicht gefunden.;ENU=Node %1 not found.';
+      xPath2_L@63016 : Text;
+      Loop_L@63012 : Integer;
+      OutStream_L@63007 : OutStream;
+      Base64_L@63008 : BigText;
+    BEGIN
+      ErrorMsg_P := '';
+
+      IF Mode_P = 'Confirm' THEN BEGIN
+        xPath_L := '//ShipmentDigest';
+        IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN BEGIN
+          SalHeader_GTT."UPS Shipment Digest".CREATEOUTSTREAM(OutStream_L);
+          OutStream_L.WRITETEXT(Node_L.InnerText);
+          SalHeader_GTT.MODIFY;
+        END ELSE BEGIN
+          ErrorMsg_P := STRSUBSTNO(Text003_L,'ShipmentDigest');
+          xPath_L := '//Description';
+          IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN
+            ErrorMsg_P := Node_L.InnerText;
+        END;
+        EXIT(ErrorMsg_P = '');
+      END;
+
+      IF Mode_P = 'Accept' THEN BEGIN
+        IF SalHeader_GTT."UPS Multipack" THEN BEGIN
+          SalLine_GTT.RESET;
+          SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+          SalLine_GTT.FINDSET;
+        END;
+
+        xPath_L := '//ShipmentIdentificationNumber';
+        IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN
+          SalLine_GTT."Shipment Number" := Node_L.InnerText
+        ELSE
+          ERROR(Text003_L,'ShipmentIdentificationNumber');
+
+        xPath_L := '//TrackingNumber';
+        IF SalHeader_GTT."UPS Multipack" THEN BEGIN
+          SalMgt_LC.FindNodeList(XML_P,xPath_L,NodeList_L);
+          IF NOT ISNULL(NodeList_L) THEN BEGIN
+            FOR Loop_L := 1 TO NodeList_L.Count DO BEGIN
+              Node_L := NodeList_L.Item(Loop_L - 1);
+              IF Loop_L > 1 THEN BEGIN
+                SalLine_LTT.COPY(SalLine_GTT,TRUE);
+                SalLine_LTT.NEXT(Loop_L - 1);
+                SalLine_LTT."Tracking-ID"     := Node_L.InnerText;
+                SalLine_LTT."Shipment Number" := SalLine_GTT."Shipment Number";
+                SalLine_LTT.MODIFY;
+              END ELSE
+                SalLine_GTT."Tracking-ID" := Node_L.InnerText;
+            END;
+          END ELSE
+            MESSAGE(Text003_L,'TrackingNumber');
+        END ELSE BEGIN
+          IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN
+            SalLine_GTT."Tracking-ID" := Node_L.InnerText
+          ELSE
+            MESSAGE(Text003_L,'TrackingNumber');
+        END;
+
+        xPath_L := '//GraphicImage';
+        IF SalHeader_GTT."UPS Multipack" THEN BEGIN
+          SalMgt_LC.FindNodeList(XML_P,xPath_L,NodeList_L);
+          IF NOT ISNULL(NodeList_L) THEN BEGIN
+            FOR Loop_L := 1 TO NodeList_L.Count DO BEGIN
+              Node_L := NodeList_L.Item(Loop_L - 1);
+              IF Loop_L > 1 THEN BEGIN
+                SalLine_LTT.COPY(SalLine_GTT,TRUE);
+                SalLine_LTT.NEXT(Loop_L - 1);
+                IF SalLine_LTT."Tracking-ID" <> '' THEN
+                  SalLine_LTT."Label Path" :=
+                    LabelFileName_P + FORMAT(SalLine_LTT."Line No.") + '_' + SalLine_LTT."Tracking-ID" + '.' + FORMAT(SalSetup_PT."UPS Label File Type")
+                ELSE
+                  SalLine_LTT."Label Path" := LabelFileName_P + FORMAT(SalLine_LTT."Line No.") + '.' + FORMAT(SalSetup_PT."UPS Label File Type");
+                SalLine_LTT.MODIFY;
+
+                CLEAR(Base64_L);
+                Base64_L.ADDTEXT(Node_L.InnerText);
+                SalMgt_LC.Base64ToFile(Base64_L,SalLine_LTT."Label Path",SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+
+                IF SalHeader_GTT."Print Label" THEN BEGIN
+                  IF SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL THEN
+                    SLEEP(2000);   // der Zebradrucker kommt sonst durcheinander
+                  SalMgt_LC.PrintFile(SalSetup_PT,SalLine_LTT."Label Path",
+                                      SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                                      SalSetup_PT."UPS Label File Type",SalSetup_PT."Interface Type"::UPS,FALSE);
+                END;
+              END ELSE BEGIN
+                SalLine_GTT."Label Path" :=
+                  LabelFileName_P + FORMAT(SalLine_GTT."Line No.") + '_' + SalLine_LTT."Tracking-ID" + '.' + FORMAT(SalSetup_PT."UPS Label File Type");
+
+                CLEAR(Base64_L);
+                Base64_L.ADDTEXT(Node_L.InnerText);
+                SalMgt_LC.Base64ToFile(Base64_L,SalLine_GTT."Label Path",SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+
+                IF SalHeader_GTT."Print Label" THEN
+                  SalMgt_LC.PrintFile(SalSetup_PT,SalLine_GTT."Label Path",
+                                      SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                                      SalSetup_PT."UPS Label File Type",SalSetup_PT."Interface Type"::UPS,FALSE);
+
+                xPath2_L := '//NegotiatedRateCharges/TotalCharge/MonetaryValue'; // ausgehandelte Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
+                IF SalMgt_LC.FindNode(XML_P,xPath2_L,Node2_L) THEN BEGIN
+                  IF NOT EVALUATE(SalLine_GTT."Total Charge",SalMgt_LC.StrConvUs2Dec(Node2_L.InnerText)) THEN
+                    SalLine_GTT."Total Charge" := 0;
+                END;
+
+                IF SalLine_GTT."Total Charge" = 0 THEN BEGIN
+                  xPath2_L := '//ShipmentCharges/TotalCharges/MonetaryValue';     // normale Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
+                  IF SalMgt_LC.FindNode(XML_P,xPath2_L,Node2_L) THEN BEGIN
+                    IF NOT EVALUATE(SalLine_GTT."Total Charge",SalMgt_LC.StrConvUs2Dec(Node2_L.InnerText)) THEN
+                      SalLine_GTT."Total Charge" := 0;
+                  END;
+                END;
+              END;
+            END;
+          END ELSE
+            MESSAGE(Text003_L,'GraphicImage');
+        END ELSE BEGIN
+          IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN BEGIN
+            IF SalLine_GTT."Tracking-ID" <> '' THEN
+              SalLine_GTT."Label Path" :=
+                LabelFileName_P + '_' + SalLine_GTT."Tracking-ID" + '.' + FORMAT(SalSetup_PT."UPS Label File Type")
+            ELSE
+              SalLine_GTT."Label Path" := LabelFileName_P + '.' + FORMAT(SalSetup_PT."UPS Label File Type");
+
+            CLEAR(Base64_L);
+            Base64_L.ADDTEXT(Node_L.InnerText);
+            SalMgt_LC.Base64ToFile(Base64_L,SalLine_GTT."Label Path",SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+
+            IF SalHeader_GTT."Print Label" THEN
+              SalMgt_LC.PrintFile(SalSetup_PT,SalLine_GTT."Label Path",
+                                  SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                                  SalSetup_PT."UPS Label File Type",SalSetup_PT."Interface Type"::UPS,FALSE);
+
+            xPath2_L := '//NegotiatedRateCharges/TotalCharge/MonetaryValue'; // ausgehandelte Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
+            IF SalMgt_LC.FindNode(XML_P,xPath2_L,Node2_L) THEN BEGIN
+              IF NOT EVALUATE(SalLine_GTT."Total Charge",SalMgt_LC.StrConvUs2Dec(Node2_L.InnerText)) THEN
+                SalLine_GTT."Total Charge" := 0;
+            END;
+
+            IF SalLine_GTT."Total Charge" = 0 THEN BEGIN
+              xPath2_L := '//ShipmentCharges/TotalCharges/MonetaryValue';    // normale Gesamt-Kosten speichern
+              IF SalMgt_LC.FindNode(XML_P,xPath2_L,Node2_L) THEN BEGIN
+                IF NOT EVALUATE(SalLine_GTT."Total Charge",SalMgt_LC.StrConvUs2Dec(Node2_L.InnerText)) THEN
+                  SalLine_GTT."Total Charge" := 0;
+              END;
+            END;
+          END ELSE
+            ERROR(Text003_L,'GraphicImage');
+        END;
+        SalLine_GTT.MODIFY;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetRespValues_LBRecovery@63023(VAR XML_P@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";SalSetup_PT@63009 : Record 5232727;LabelFileName_P@63005 : Text;Mode_P@63006 : Text);
+    VAR
+      SalMgt_LC@63003 : Codeunit 5232715;
+      Node_L@63001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      xPath_L@63002 : Text;
+      Text003_L@63004 : TextConst 'DEU=Node %1 nicht gefunden.;ENU=Node %1 not found.';
+    BEGIN
+      xPath_L := '//shipmentNumber[text()=''' + SalLine_GTT."Shipment Number" + ''']/following::Labelurl[1]';
+      IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN BEGIN
+        SalLine_GTT."Label Url"  := Node_L.InnerText;
+        SalLine_GTT."Label Path" := LabelFileName_P + FORMAT(SalLine_GTT."Line No.") + '.' + FORMAT(SalSetup_PT."UPS Label File Type");
+        SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
+        IF SalHeader_GTT."Print Label" THEN
+          SalMgt_LC.PrintFile(SalSetup_PT,SalLine_GTT."Label Path",
+                              SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                              SalSetup_PT."UPS Label File Type",SalSetup_PT."Interface Type"::UPS,FALSE);
+      END ELSE
+        MESSAGE(Text003_L,'Labelurl');
+      SalLine_GTT.MODIFY;
+    END;
+
+    PROCEDURE "--Misc---"@66050();
+    BEGIN
+    END;
+
+    PROCEDURE GetSetup@63000(VAR SalSetup_PT@63000 : Record 5232727;MsgType_P@63001 : Text;VAR URL_P@5079200 : Text);
+    VAR
+      ShipAgLabelURL_LT@5079201 : Record 5079266;
+    BEGIN
+      CLEAR(URL_P);
+
+      WITH SalSetup_PT DO BEGIN
+        GET;
+
+        IF "UPS Test Mode" THEN BEGIN
+          TESTFIELD("UPS Test Url");
+          TESTFIELD("UPS Test Access License No.");
+          TESTFIELD("UPS Test User ID");
+          TESTFIELD("UPS Test Password");
+          TESTFIELD("UPS Test Shipper No.");
+
+          "UPS Url"                := "UPS Test Url";
+          "UPS Access License No." := "UPS Test Access License No.";
+          "UPS User ID"            := "UPS Test User ID";
+          "UPS Password"           := "UPS Test Password";
+          "UPS Shipper No."        := "UPS Test Shipper No.";
+
+        END;
+
+        TESTFIELD("UPS Archive Request");
+        TESTFIELD("UPS Archive Response");
+        TESTFIELD("UPS Url");
+        TESTFIELD("UPS User ID");
+        TESTFIELD("UPS Password");
+        TESTFIELD("UPS Access License No.");
+        TESTFIELD("UPS Shipper No.");
+
+        IF MsgType_P <> '' THEN BEGIN
+          ShipAgLabelURL_LT.GET(SalSetup_PT."UPS Url");
+          URL_P := ShipAgLabelURL_LT.URL;
+          IF URL_P[STRLEN(URL_P)] <> '/' THEN
+            URL_P := URL_P + '/';
+          URL_P := URL_P + MsgType_P;
+        END;
+
+      END;
+    END;
+
+    LOCAL PROCEDURE GetOwnAuthentication@63015(VAR SalSetup_PT@63001 : Record 5232727;VAR SalHeader_PTT@63000 : TEMPORARY Record 5232728);
+    VAR
+      SalSetup_LT@63002 : Record 5232727;
+      ShipAgentOwnAuth_LT@63004 : Record 5232721;
+      UseDefaultAuth_L@63003 : Boolean;
+    BEGIN
+
+      UseDefaultAuth_L := SalHeader_GTT."Own Auth. Type" = SalHeader_GTT."Own Auth. Type"::" ";
+
+      IF NOT UseDefaultAuth_L THEN
+        UseDefaultAuth_L := SalHeader_PTT."Own Auth. Code" = '';
+
+      IF NOT UseDefaultAuth_L THEN BEGIN
+        CASE SalHeader_GTT."Own Auth. Type" OF
+          SalHeader_GTT."Own Auth. Type"::Location :
+            IF ShipAgentOwnAuth_LT.GET(ShipAgentOwnAuth_LT."Interface Type"::UPS,
+                                       SalHeader_GTT."Own Auth. Type",
+                                       SalHeader_PTT."Own Auth. Code") THEN BEGIN
+
+              IF SalSetup_PT."UPS Test Mode" THEN BEGIN
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Test Access License No.");
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Test User ID");
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Test Password");
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Test Shipper No.");
+                SalSetup_PT."UPS Access License No." := ShipAgentOwnAuth_LT."UPS Test Access License No.";
+                SalSetup_PT."UPS User ID"            := ShipAgentOwnAuth_LT."UPS Test User ID";
+                SalSetup_PT."UPS Password"           := ShipAgentOwnAuth_LT."UPS Test Password";
+                SalSetup_PT."UPS Shipper No."        := ShipAgentOwnAuth_LT."UPS Test Shipper No.";
+                SalSetup_PT."UPS negotiated Rates"   := ShipAgentOwnAuth_LT."UPS negotiated Rates";
+              END ELSE BEGIN
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Access License No.");
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS User ID");
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Password");
+                ShipAgentOwnAuth_LT.TESTFIELD("UPS Shipper No.");
+                SalSetup_PT."UPS Access License No." := ShipAgentOwnAuth_LT."UPS Access License No.";
+                SalSetup_PT."UPS User ID"            := ShipAgentOwnAuth_LT."UPS User ID";
+                SalSetup_PT."UPS Password"           := ShipAgentOwnAuth_LT."UPS Password";
+                SalSetup_PT."UPS Shipper No."        := ShipAgentOwnAuth_LT."UPS Shipper No.";
+                SalSetup_PT."UPS negotiated Rates"   := ShipAgentOwnAuth_LT."UPS negotiated Rates";
+              END;
+            END ELSE
+              UseDefaultAuth_L := TRUE;
+        ELSE
+          UseDefaultAuth_L := TRUE;
+        END;
+      END;
+
+      IF UseDefaultAuth_L THEN BEGIN
+        SalSetup_LT.GET;
+        IF SalSetup_PT."UPS Test Mode" THEN BEGIN
+          SalSetup_LT.TESTFIELD("UPS Test Access License No.");
+          SalSetup_LT.TESTFIELD("UPS Test User ID");
+          SalSetup_LT.TESTFIELD("UPS Test Password");
+          SalSetup_LT.TESTFIELD("UPS Test Shipper No.");
+          SalSetup_PT."UPS Access License No." := SalSetup_LT."UPS Test Access License No.";
+          SalSetup_PT."UPS User ID"            := SalSetup_LT."UPS Test User ID";
+          SalSetup_PT."UPS Password"           := SalSetup_LT."UPS Test Password";
+          SalSetup_PT."UPS Shipper No."        := SalSetup_LT."UPS Test Shipper No.";
+        END;
+      END;
+
+      SalSetup_PT.TESTFIELD("UPS User ID");
+      SalSetup_PT.TESTFIELD("UPS Password");
+      SalSetup_PT.TESTFIELD("UPS Access License No.");
+      SalSetup_PT.TESTFIELD("UPS Shipper No.");
+    END;
+
+    LOCAL PROCEDURE GetGoodsDescr@63001(SalSetup_PT@63000 : Record 5232727) : Text[35];
+    BEGIN
+      IF SalHeader_GTT."UPS Goods Description" <> '' THEN
+        EXIT(SalHeader_GTT."UPS Goods Description");
+      IF SalSetup_PT."Goods Description" <> '' THEN
+        EXIT(SalSetup_PT."Goods Description");
+    END;
+
+    LOCAL PROCEDURE GetServiceDescription@63004(ServiceCode_P@63000 : Code[2]) : Text[35];
+    BEGIN
+      CASE ServiceCode_P OF
+        '01' : EXIT('Next Day Air');
+        '02' : EXIT('2nd Day Air');
+        '03' : EXIT('Ground');
+        '07' : EXIT('Express');
+        '08' : EXIT('Expedited');
+        '11' : EXIT('UPS Standard');
+        '12' : EXIT('3 Day Select');
+        '13' : EXIT('Next Day Air Saver');
+        '14' : EXIT('UPS Next Day Air Early');
+        '54' : EXIT('Express Plus');
+        '59' : EXIT('2nd Day Air A.M.');
+        '65' : EXIT('UPS Saver');
+        'M2' : EXIT('First Class Mail');
+        'M3' : EXIT('Priority Mail');
+        'M4' : EXIT('Expedited MaiI Innovations');
+        'M5' : EXIT('Priority Mail Innovations');
+        'M6' : EXIT('Economy Mail Innovations');
+        '70' : EXIT('UPS Access Point Economy');
+        '82' : EXIT('UPS Today Standard');
+        '83' : EXIT('UPS Today Dedicated Courier');
+        '84' : EXIT('UPS Today Intercity');
+        '85' : EXIT('UPS Today Express');
+        '86' : EXIT('UPS Today Express Saver');
+        '96' : EXIT('UPS Worldwide Express Freight');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPackagingDescr@63010(PackagingCode_P@63000 : Text[2]) : Text[35];
+    BEGIN
+      CASE PackagingCode_P OF
+        '01' : EXIT('UPS Letter');
+        '02' : EXIT('Customer Supplied Package');
+        '03' : EXIT('Tube');
+        '04' : EXIT('PAK');
+        '21' : EXIT('UPS Express Box');
+        '24' : EXIT('UPS 25KG Box');
+        '25' : EXIT('UPS 10KG Box');
+        '30' : EXIT('Pallet');
+        '2a' : EXIT('Small Express Box');
+        '2b' : EXIT('Medium Express Box');
+        '2c' : EXIT('Large Express Box');
+        '56' : EXIT('Flats');
+        '57' : EXIT('Parcels');
+        '58' : EXIT('BPM');
+        '59' : EXIT('First Class');
+        '60' : EXIT('Priority');
+        '61' : EXIT('Machinables');
+        '62' : EXIT('Irregulars');
+        '63' : EXIT('Parcel Post');
+        '64' : EXIT('BPM Parcel');
+        '65' : EXIT('Media Mail');
+        '66' : EXIT('BPM Flat');
+        '67' : EXIT('Standard Flat');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetWeightUomDescr@63013(WeightUomCode_P@63000 : Text[3]) : Text[35];
+    BEGIN
+      CASE WeightUomCode_P OF
+        'LBS' : EXIT('Pounds');
+        'KGS' : EXIT('Kilograms');
+        'OZS' : EXIT('Ounces');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDimUomDescr@63017(DimUomCode_P@63000 : Text[2]) : Text[35];
+    BEGIN
+      CASE DimUomCode_P OF
+        'IN' : EXIT('Inches');
+        'CM' : EXIT('Centimeters');
+        '00' : EXIT('Metric Units Of Measurement');
+        '01' : EXIT('English Units of Measurement');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetReturnShipDescr@63007(RetShipCode_P@63000 : Text[2]) : Text[35];
+    BEGIN
+      CASE RetShipCode_P OF
+        '2'  : EXIT('UPS Print and Mail (PNM)');
+        '3'  : EXIT('UPS Return Service 1-Attempt (RS1)');
+        '5'  : EXIT('UPS Return Service 3-Attempt (RS3)');
+        '8'  : EXIT('UPS Electronic Return Label (ERL)');
+        '9'  : EXIT('UPS Print Return Label (PRL)');
+        '10' : EXIT('UPS Exchange Print Return Label');
+        '11' : EXIT('UPS Pack & Collect Service 1-Attempt Box 1');
+        '12' : EXIT('UPS Pack & Collect Service 1-Attempt Box 2');
+        '13' : EXIT('UPS Pack & Collect Service 1-Attempt Box 3');
+        '14' : EXIT('UPS Pack & Collect Service 1-Attempt Box 4');
+        '15' : EXIT('UPS Pack & Collect Service 1-Attempt Box 5');
+        '16' : EXIT('UPS Pack & Collect Service 3-Attempt Box 1');
+        '17' : EXIT('UPS Pack & Collect Service 3-Attempt Box 2');
+        '18' : EXIT('UPS Pack & Collect Service 3-Attempt Box 3');
+        '19' : EXIT('UPS Pack & Collect Service 3-Attempt Box 4');
+        '20' : EXIT('UPS Pack & Collect Service 3-Attempt Box 5');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFileExt@66008(SalSetup_PT@66000 : Record 5232727) : Text;
+    BEGIN
+      WITH SalSetup_PT DO BEGIN
+        EXIT('xml');
+        {
+        CASE "UPS File Extension" OF
+         "UPS File Extension"::XML : EXIT('xml');
+         "UPS File Extension"::TXT : EXIT('txt');
+        END;
+        }
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDate@63020(Date_P@63000 : Date) : Text;
+    BEGIN
+      EXIT(FORMAT(Date_P,0,'<Year4>-<Month,2>-<Day,2>'));
+    END;
+
+    LOCAL PROCEDURE CopyLabelBufferToGlobal@63002(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      SalHeader_GTT.RESET;
+      SalHeader_GTT.DELETEALL;
+      SalLine_GTT.RESET;
+      SalLine_GTT.DELETEALL;
+
+      SalHeader_PTT.RESET;
+      IF SalHeader_PTT.FINDSET THEN REPEAT
+        SalHeader_GTT.INIT;
+        SalHeader_GTT := SalHeader_PTT;
+        SalHeader_GTT.INSERT;
+      UNTIL SalHeader_PTT.NEXT=0;
+
+      SalLine_PTT.RESET;
+      IF SalLine_PTT.FINDSET THEN REPEAT
+        SalLine_GTT.INIT;
+        SalLine_GTT := SalLine_PTT;
+        SalLine_GTT.INSERT;
+      UNTIL SalLine_PTT.NEXT=0;
+    END;
+
+    PROCEDURE GetResponseLabelBuffer@63016(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      SalHeader_PTT.RESET;
+      SalHeader_PTT.DELETEALL;
+      SalLine_PTT.RESET;
+      SalLine_PTT.DELETEALL;
+
+      SalHeader_GTT.RESET;
+      IF SalHeader_GTT.FINDSET THEN REPEAT
+        SalHeader_PTT.INIT;
+        SalHeader_PTT := SalHeader_GTT;
+        SalHeader_PTT.INSERT;
+      UNTIL SalHeader_GTT.NEXT=0;
+
+      SalLine_GTT.RESET;
+      IF SalLine_GTT.FINDSET THEN REPEAT
+        SalLine_PTT.INIT;
+        SalLine_PTT := SalLine_GTT;
+        SalLine_PTT.INSERT;
+      UNTIL SalLine_GTT.NEXT=0;
+    END;
+
+    LOCAL PROCEDURE ConvChar@63018(Value_P@63000 : Text) : Text;
+    VAR
+      ShipAgLabelMgt_LC@63003 : Codeunit 5232715;
+      InterfaceType_L@5079200 : ' ,DHL Intraship,DPD,UPS,GLS';
+    BEGIN
+      EXIT(
+        ShipAgLabelMgt_LC.DeleteNonPrintableCharacters(
+          ShipAgLabelMgt_LC.ConvChar(Value_P,InterfaceType_L::UPS)));
+    END;
+
+    LOCAL PROCEDURE "---XML---"@66004();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE StartNode@63006(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Start,NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE EndinNode@63008(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::"End",NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE EmptyNode@63009(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Empty,NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE ValueNode@63011(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text;Value_P@66004 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Value,NodeName_P,Value_P);
+    END;
+
+    LOCAL PROCEDURE InsNode@66026(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;LineType_P@66002 : Integer;NodeName_P@66003 : Text;Value_P@66004 : Text);
+    VAR
+      SalMgt_LC@63000 : Codeunit 5232715;
+    BEGIN
+      Value_P := CONVERTSTR(Value_P,'&','u');    // ... BEDAV BG 07.04.2015 ...
+
+      SalMgt_LC.InsNode(Buffer_PTT,LineType_P,NodeName_P,Value_P);
+    END;
+
+    LOCAL PROCEDURE SetAttrib@66012(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NewAttribute_P@66000 : Text[250]);
+    VAR
+      Text001_L@66002 : TextConst 'DEU=Es können max. %1 Attribute je Knoten gespeichert werden.\\Knoten %2\Attrribut %3;ENU=A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribut %3';
+    BEGIN
+      WITH Buffer_PTT DO BEGIN
+        CASE "Attribute Count" OF
+          0 : "Attribute 1" := NewAttribute_P;
+          1 : "Attribute 2" := NewAttribute_P;
+          2 : "Attribute 3" := NewAttribute_P;
+          3 : "Attribute 4" := NewAttribute_P;
+          4 : "Attribute 5" := NewAttribute_P;
+          5 : "Attribute 6" := NewAttribute_P;
+        ELSE
+          ERROR(Text001_L,"Attribute Count","Node Name",NewAttribute_P);
+        END;
+        "Attribute Count" += 1;
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      SERVICE-URL∩s
+      * /Ship       - Sendung anlegen
+      * /Void       - Sendung löschen
+      * /LBRecovery - Label abrufen (bis zu 30 Tage)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,400 @@
+﻿OBJECT Report 5079392 Price List creates Sales Price
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Errichte VK-Preiszeilen;
+               ENU=Price List creates Sales Price];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 9581;    ;DataItem;PrListHeader        ;
+               DataItemTable=Table5079392;
+               OnAfterGetRecord=BEGIN
+                                  PrListHeader.TESTFIELD(Status,PrListHeader.Status::Open);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                PrListHeader.Status:=PrListHeader.Status::Confirmed;
+                                PrListHeader."Verifying Date":=WORKDATE;
+                                PrListHeader."Verified by User ID":=USERID;
+                                PrListHeader.MODIFY;
+                              END;
+                               }
+
+    { 7409;1   ;DataItem;PrListLine          ;
+               DataItemTable=Table5079393;
+               DataItemTableView=SORTING(Price List Code,Line No.)
+                                 WHERE(Direct Unit Cost=FILTER(<>0));
+               OnAfterGetRecord=BEGIN
+                                  CalcRegul_GT.GET(PrListLine."Calculation Model");
+                                  IF PrListHeader."Price Group" = '' THEN BEGIN
+                                    CalcRegul_GT.TESTFIELD("Price Group DIS FOB");
+                                    CalcRegul_GT.TESTFIELD("Price Group DIS Non EU");
+                                    CalcRegul_GT.TESTFIELD("Price Group DIS EU");
+                                  END;
+                                  IF PrListHeader."Price List Type" = PrListHeader."Price List Type"::Item THEN BEGIN
+                                    ItemVarCode_G := '';
+                                    CreateLines();
+                                  END ELSE BEGIN
+                                    CLEAR(SizeArray_G);
+                                    PrListLine.TESTFIELD(Colour);
+                                    PrListLine.TESTFIELD("Size Run");
+                                    ItemVar_GT.RESET;
+                                    ItemVar_GT.SETRANGE("Item No.",PrListLine."Item No.");
+                                    ItemVar_GT.SETRANGE(Colour,PrListLine.Colour);
+                                    ItemVar_GT.SETRANGE("Size Run",PrListLine."Size Run");
+                                    SizeArray_G[1] := PrListLine."Size 1";
+                                    SizeArray_G[2] := PrListLine."Size 2";
+                                    SizeArray_G[3] := PrListLine."Size 3";
+                                    SizeArray_G[4] := PrListLine."Size 4";
+                                    SizeArray_G[5] := PrListLine."Size 5";
+                                    SizeArray_G[6] := PrListLine."Size 6";
+                                    SizeArray_G[7] := PrListLine."Size 7";
+                                    SizeArray_G[1] := PrListLine."Size 8";
+                                    SizeArray_G[9] := PrListLine."Size 9";
+                                    SizeArray_G[10] := PrListLine."Size 10";
+                                    SizeArray_G[11] := PrListLine."Size 11";
+                                    SizeArray_G[12] := PrListLine."Size 12";
+                                    SizeArray_G[13] := PrListLine."Size 13";
+                                    SizeArray_G[14] := PrListLine."Size 14";
+                                    SizeArray_G[15] := PrListLine."Size 15";
+                                    SizeArray_G[16] := PrListLine."Size 16";
+                                    SizeArray_G[17] := PrListLine."Size 17";
+                                    SizeArray_G[18] := PrListLine."Size 18";
+                                    SizeArray_G[19] := PrListLine."Size 19";
+                                    SizeArray_G[20] := PrListLine."Size 20";
+                                    FOR i_G := 1 TO 20 DO BEGIN
+                                      IF SizeArray_G[i_G] <> '' THEN BEGIN
+                                        ItemVar_GT.SETRANGE(Size,SizeArray_G[i_G]);
+                                        ItemVar_GT.FIND('-');
+                                        ItemVarCode_G := ItemVar_GT.Code;
+                                        CreateLines();
+                                      END;
+                                    END;
+                                  END;
+                                END;
+
+               DataItemLink=Price List Code=FIELD(Price List Code) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      SalesPrice_GT@1117300000 : Record 7002;
+      CalcRegul_GT@1117300001 : Record 5079391;
+      Item_GT@1117300003 : Record 27;
+      VATPostingSetup_GT@1117300004 : Record 325;
+      PurchasePrice_GT@1117300005 : Record 7012;
+      CurrExchRate_GT@1117300006 : Record 330;
+      ItemVar_GT@1117300011 : Record 5401;
+      GrossSalesPr_G@1117300002 : Decimal;
+      Text001_G@1117300007 : TextConst 'DEU=EKmitZoll;ENU=PPDutyIncl';
+      Text002_G@1117300008 : TextConst 'DEU=EKohneZoll;ENU=PPDutyExcl';
+      ItemVarCode_G@1117300009 : Code[10];
+      SizeArray_G@1117300012 : ARRAY [20] OF Code[10];
+      i_G@1117300010 : Integer;
+
+    PROCEDURE CreateLines@1117300000();
+    BEGIN
+      // 0. Ladenverkaufspreis
+      PrListLine.TESTFIELD(PrListLine."Retail rounded Price");
+      GrossSalesPr_G:=PrListLine."Retail rounded Price";
+      IF PrListLine."Recalc. Gross Sales Price" <> 0 THEN
+        GrossSalesPr_G :=  PrListLine."Recalc. Gross Sales Price";
+      Item_GT.GET(PrListLine."Item No.");
+      IF Item_GT."Price Includes VAT" THEN BEGIN
+        Item_GT."Unit Price" :=GrossSalesPr_G;
+        Item_GT.MODIFY;
+      END ELSE BEGIN
+        VATPostingSetup_GT.GET(Item_GT."VAT Bus. Posting Gr. (Price)",Item_GT."VAT Prod. Posting Group");
+        VATPostingSetup_GT.TESTFIELD(VATPostingSetup_GT."VAT Calculation Type",
+        VATPostingSetup_GT."VAT Calculation Type"::"Normal VAT");
+        Item_GT."Unit Price" := ROUND(GrossSalesPr_G / (1 + VATPostingSetup_GT."VAT %" / 100),0.00001);
+        Item_GT.MODIFY;
+      END;
+
+      IF (PrListLine."Vendor No." <> '') AND
+         (PrListLine."Vendor No." <> Item_GT."Vendor No.")
+      THEN BEGIN
+        Item_GT."Vendor No.":=PrListLine."Vendor No.";
+        Item_GT.MODIFY;
+      END;
+
+      // 0.1. EK-Preis
+      IF PrListLine."Direct Unit Cost" <> 0 THEN BEGIN
+        IF NOT PurchasePrice_GT.GET(
+          PrListLine."Item No.",
+          PrListLine."Vendor No.",     // Lieferant
+          PrListHeader."Start Date",   // Startdatum
+          PrListLine."Currency Code",  // währung
+          ItemVarCode_G,               // Variante
+          '',                          // Einheit
+          0)                           // Minimum
+        THEN BEGIN
+          PurchasePrice_GT.INIT;
+          PurchasePrice_GT."Item No.":= PrListLine."Item No.";
+          PurchasePrice_GT."Vendor No." := PrListLine."Vendor No.";
+          PurchasePrice_GT."Starting Date" := PrListHeader."Start Date";
+          PurchasePrice_GT."Currency Code" := PrListLine."Currency Code";
+          PurchasePrice_GT."Variant Code" :=  ItemVarCode_G;
+          PurchasePrice_GT."Unit of Measure Code" := '';
+          PurchasePrice_GT."Minimum Quantity" := 0;
+          PurchasePrice_GT."Direct Unit Cost" := PrListLine."Direct Unit Cost";
+          PurchasePrice_GT."Ending Date"  :=0D;
+          PurchasePrice_GT.INSERT;
+        END;
+      END;
+
+      // 0.2. EK-Preis mit Zoll
+      IF PrListLine."Unit Price incl. Duty" <> 0 THEN BEGIN
+        Item_GT.GET(PrListLine."Item No.");
+        IF NOT PurchasePrice_GT.GET(
+          PrListLine."Item No.",
+          Text001_G,                   // Lieferant
+          PrListHeader."Start Date",   // Startdatum
+          '',                          // währung
+          ItemVarCode_G,               // Variante
+          '',                          // Einheit
+          0)                           // Minimum
+        THEN BEGIN
+          PurchasePrice_GT.INIT;
+          PurchasePrice_GT."Item No.":= PrListLine."Item No.";
+          PurchasePrice_GT."Vendor No." := Text001_G;
+          PurchasePrice_GT."Starting Date" := PrListHeader."Start Date";
+          PurchasePrice_GT."Currency Code" := '';
+          PurchasePrice_GT."Variant Code" := ItemVarCode_G;
+          PurchasePrice_GT."Unit of Measure Code" := '';
+          PurchasePrice_GT."Minimum Quantity" := 0;
+          PurchasePrice_GT."Direct Unit Cost" := PrListLine."Unit Price incl. Duty";
+          PurchasePrice_GT."Ending Date"  :=0D;
+          PurchasePrice_GT.INSERT;
+        END;
+      END;
+
+      // 0.2. EK-Preis ohne Zoll
+      IF PrListLine."Unit Price excl. Duty" <> 0 THEN BEGIN
+        Item_GT.GET(PrListLine."Item No.");
+        IF NOT PurchasePrice_GT.GET(
+          PrListLine."Item No.",
+          Text002_G,                    // Lieferant
+          PrListHeader."Start Date",    // Startdatum
+          '',                           // währung
+          ItemVarCode_G,                // Variante
+          '',                           // Einheit
+          0)                            // Minimum
+        THEN BEGIN
+          PurchasePrice_GT.INIT;
+          PurchasePrice_GT."Item No.":= PrListLine."Item No.";
+          PurchasePrice_GT."Vendor No." := Text002_G;
+          PurchasePrice_GT."Starting Date" := PrListHeader."Start Date";
+          PurchasePrice_GT."Currency Code" := '';
+          PurchasePrice_GT."Variant Code" := ItemVarCode_G;
+          PurchasePrice_GT."Unit of Measure Code" :='';
+          PurchasePrice_GT."Minimum Quantity" := 0;
+          PurchasePrice_GT."Direct Unit Cost" := PrListLine."Unit Price excl. Duty";
+          PurchasePrice_GT."Ending Date"  :=0D;
+          PurchasePrice_GT.INSERT;
+        END;
+      END;
+
+      // 0.3 Einstandspreis auf Artikelkarte
+      IF PrListLine."Direct Unit Cost" <> 0 THEN BEGIN
+        Item_GT.GET(PrListLine."Item No.");
+        IF Item_GT."Last Direct Cost" = 0 THEN BEGIN
+          IF PrListLine."Currency Code" = '' THEN
+            Item_GT.VALIDATE(Item_GT."Last Direct Cost",PrListLine."Direct Unit Cost")
+          ELSE
+            Item_GT.VALIDATE(Item_GT."Last Direct Cost",CurrExchRate_GT.ExchangeAmtFCYToLCY(
+                         WORKDATE,PrListLine."Currency Code",PrListLine."Direct Unit Cost",
+                         1/PrListLine."Exchange Rate (Planned)"));
+          Item_GT.MODIFY;
+        END;
+      END;
+
+      // 1. Normaler Händler-EK
+      IF PrListHeader."Price Group"='' THEN BEGIN
+        IF NOT SalesPrice_GT.GET(
+          PrListLine."Item No.",
+          SalesPrice_GT."Sales Type"::"All Customers",
+          '',                            // "Preisliste Großhandel".Preisgruppe,
+          PrListHeader."Start Date",
+          '',                            // währung
+          ItemVarCode_G,                 // Variante
+          '',                            // Einheit
+          0)                             // Minimum
+        THEN BEGIN
+          SalesPrice_GT.INIT;
+          SalesPrice_GT."Item No.":= PrListLine."Item No.";
+          SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"All Customers";
+          SalesPrice_GT."Sales Code" := '';                                        // Preisgruppe
+          SalesPrice_GT."Starting Date" := PrListHeader."Start Date";
+          SalesPrice_GT."Currency Code" := '';
+          SalesPrice_GT."Variant Code" := ItemVarCode_G;
+          SalesPrice_GT."Unit of Measure Code" := '';
+          SalesPrice_GT."Minimum Quantity" := 0;
+          SalesPrice_GT."Unit Price" := PrListLine."Reseller Unit Price";
+          SalesPrice_GT."Price Includes VAT" := FALSE;
+          SalesPrice_GT."Allow Invoice Disc." := TRUE;
+          SalesPrice_GT."VAT Bus. Posting Gr. (Price)" :='';
+          SalesPrice_GT."Ending Date"  :=0D;
+          SalesPrice_GT."Allow Line Disc.":= TRUE;
+          SalesPrice_GT."Price List Code"  := PrListLine."Price List Code";
+          SalesPrice_GT."Origin Price incl. VAT" :=0;
+          SalesPrice_GT."Suggested Retail Price" := PrListLine."Retail rounded Price";
+          SalesPrice_GT.INSERT;
+        END;
+
+        // 2. DIS-FOB
+        IF NOT SalesPrice_GT.GET(
+          PrListLine."Item No.",
+          SalesPrice_GT."Sales Type"::"Customer Price Group",
+          CalcRegul_GT."Price Group DIS FOB",
+          PrListHeader."Start Date",
+          '',                              // Währung
+          ItemVarCode_G,                   // Variante
+          '',                              // Einheit
+          0)                               // Minimum
+        THEN BEGIN
+          SalesPrice_GT.INIT;
+          SalesPrice_GT."Item No.":= PrListLine."Item No.";
+          SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"Customer Price Group";
+          SalesPrice_GT."Sales Code" := CalcRegul_GT."Price Group DIS FOB";
+          SalesPrice_GT."Starting Date" := PrListHeader."Start Date";
+          SalesPrice_GT."Currency Code" := '';
+          SalesPrice_GT."Variant Code" := ItemVarCode_G;
+          SalesPrice_GT."Unit of Measure Code" := '';
+          SalesPrice_GT."Minimum Quantity" := 0;
+          SalesPrice_GT."Unit Price" := PrListLine."DIS FOB";
+          SalesPrice_GT."Price Includes VAT" := FALSE;
+          SalesPrice_GT."Allow Invoice Disc." := TRUE;
+          SalesPrice_GT."VAT Bus. Posting Gr. (Price)" :='';
+          SalesPrice_GT."Ending Date"  :=0D;
+          SalesPrice_GT."Allow Line Disc.":= TRUE;
+          SalesPrice_GT."Price List Code"  := PrListLine."Price List Code";
+          SalesPrice_GT."Origin Price incl. VAT" :=0;
+          SalesPrice_GT.INSERT;
+        END;
+
+        // 3. DIS  Non-EU
+        IF NOT SalesPrice_GT.GET(
+          PrListLine."Item No.",
+          SalesPrice_GT."Sales Type"::"Customer Price Group",
+          CalcRegul_GT."Price Group DIS Non EU",
+          PrListHeader."Start Date",
+          '',                             // währung
+          ItemVarCode_G,                  // Variante
+          '',                             // Einheit
+          0)                              // Minimum
+        THEN BEGIN
+          SalesPrice_GT.INIT;
+          SalesPrice_GT."Item No.":= PrListLine."Item No.";
+          SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"Customer Price Group";
+          SalesPrice_GT."Sales Code" := CalcRegul_GT."Price Group DIS Non EU";
+          SalesPrice_GT."Starting Date" := PrListHeader."Start Date";
+          SalesPrice_GT."Currency Code" := '';
+          SalesPrice_GT."Variant Code" := ItemVarCode_G;
+          SalesPrice_GT."Unit of Measure Code" := '';
+          SalesPrice_GT."Minimum Quantity" := 0;
+          SalesPrice_GT."Unit Price" := PrListLine."DIS Non EU";
+          SalesPrice_GT."Price Includes VAT" := FALSE;
+          SalesPrice_GT."Allow Invoice Disc." := TRUE;
+          SalesPrice_GT."VAT Bus. Posting Gr. (Price)" :='';
+          SalesPrice_GT."Ending Date"  :=0D;
+          SalesPrice_GT."Allow Line Disc.":= TRUE;
+          SalesPrice_GT."Price List Code"  := PrListLine."Price List Code";
+          SalesPrice_GT."Origin Price incl. VAT" :=0;
+          SalesPrice_GT.INSERT;
+        END;
+
+        // 4. DIS-EU
+        IF NOT SalesPrice_GT.GET(
+          PrListLine."Item No.",
+          SalesPrice_GT."Sales Type"::"Customer Price Group",
+          CalcRegul_GT."Price Group DIS EU",
+          PrListHeader."Start Date",
+          '',                             // währung
+          ItemVarCode_G,                  // Variante
+          '',                             // Einheit
+          0)                              // Minimum
+        THEN BEGIN
+          SalesPrice_GT.INIT;
+          SalesPrice_GT."Item No.":= PrListLine."Item No.";
+          SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"Customer Price Group";
+          SalesPrice_GT."Sales Code" := CalcRegul_GT."Price Group DIS EU";
+          SalesPrice_GT."Starting Date" := PrListHeader."Start Date";
+          SalesPrice_GT."Currency Code" := '';
+          SalesPrice_GT."Variant Code" := ItemVarCode_G;
+          SalesPrice_GT."Unit of Measure Code" := '';
+          SalesPrice_GT."Minimum Quantity" := 0;
+          SalesPrice_GT."Unit Price" := PrListLine."DIS EU";
+          SalesPrice_GT."Price Includes VAT" := FALSE;
+          SalesPrice_GT."Allow Invoice Disc." := TRUE;
+          SalesPrice_GT."VAT Bus. Posting Gr. (Price)" :='';
+          SalesPrice_GT."Ending Date"  :=0D;
+          SalesPrice_GT."Allow Line Disc.":= TRUE;
+          SalesPrice_GT."Price List Code"  := PrListLine."Price List Code";
+          SalesPrice_GT."Origin Price incl. VAT" :=0;
+          SalesPrice_GT.INSERT;
+        END;
+      END ELSE BEGIN
+        // 5. Nur Sonderpreis für eine Preisgruppe (keine DIS-Preise)
+        IF NOT SalesPrice_GT.GET(
+          PrListLine."Item No.",
+          SalesPrice_GT."Sales Type"::"Customer Price Group",
+          PrListHeader."Price Group",
+          PrListHeader."Start Date",
+          '',                              // währung
+          ItemVarCode_G,                   // Variante
+          '',                              // Einheit
+          0)                               // Minimum
+        THEN BEGIN
+          SalesPrice_GT.INIT;
+          SalesPrice_GT."Item No.":= PrListLine."Item No.";
+          SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"Customer Price Group";
+          SalesPrice_GT."Sales Code" := PrListHeader."Price Group";
+          SalesPrice_GT."Starting Date" := PrListHeader."Start Date";
+          SalesPrice_GT."Currency Code" := '';
+          SalesPrice_GT."Variant Code" := ItemVarCode_G;
+          SalesPrice_GT."Unit of Measure Code" :='';
+          SalesPrice_GT."Minimum Quantity" := 0;
+          SalesPrice_GT."Unit Price" := PrListLine."Reseller Unit Price";
+          SalesPrice_GT."Price Includes VAT" := FALSE;
+          SalesPrice_GT."Allow Invoice Disc." := TRUE;
+          SalesPrice_GT."VAT Bus. Posting Gr. (Price)" :='';
+          SalesPrice_GT."Ending Date"  := 0D;
+          SalesPrice_GT."Allow Line Disc.":= TRUE;
+          SalesPrice_GT."Price List Code"  := PrListLine."Price List Code";
+          SalesPrice_GT."Origin Price incl. VAT" :=0;
+          SalesPrice_GT."Suggested Retail Price" := PrListLine."Retail rounded Price";
+          SalesPrice_GT.INSERT;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

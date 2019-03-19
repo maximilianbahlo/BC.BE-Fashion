@@ -4,13 +4,14 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,OPP10.00,INS,FN10.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufsrechnung;
                ENU=Posted Purchase Invoice];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table122;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -21,6 +22,9 @@
                BEGIN
                  SetSecurityFilterOnRespCenter;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
+                 // gbedv INS -------------------------------------------------- BEGIN
+                 INSEnabled := OPPLicenseMgt.IsINS;
+                 // gbedv INS -------------------------------------------------- END
                  IsFoundationEnabled := ApplicationAreaSetup.IsFoundationEnabled;
                END;
 
@@ -91,6 +95,50 @@
                                  ApprovalsMgmt.ShowPostedApprovalEntries(RECORDID);
                                END;
                                 }
+      { 5079200 ;2   ;Separator  }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=&Kommissionsrechnungsposten;
+                                 ENU=&Consignment Invoice Entries];
+                      Description=FN;
+                      RunObject=Page 5079390;
+                      RunPageView=SORTING(Document Type,Document No.,Document Line No.,Line No.);
+                      RunPageLink=Document Type=CONST(Invoice),
+                                  Document No.=FIELD(Pre-Assigned No.) }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      Description=FN;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
+                               BEGIN
+                                 AvailabilityCalcMgt_LC.ShowPurchOrdersFromInvoice("No.");   // Fashion
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Archivierte Bestellungen;
+                                 ENU=A&rchived Purchase Orders];
+                      Description=FN;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
+                               BEGIN
+                                 AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice("No.");   // Fashion
+                               END;
+                                }
+      { 5157804 ;2   ;Separator  }
+      { 5157802 ;2   ;Action    ;
+                      Name=<Action5157804>;
+                      CaptionML=[DEU=Ratenzahlungsplan;
+                                 ENU=Installment Plan];
+                      RunObject=Page 5483211;
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(25));
+                      RunPageLink=Document No.=FIELD(No.);
+                      Enabled=INSEnabled;
+                      Image=Allocate }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 27      ;1   ;Action    ;
@@ -499,6 +547,14 @@
                             END;
                              }
 
+    { 5157803;2;Field     ;
+                SourceExpr="Installment Template Type";
+                Enabled=INSEnabled }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Installment Template";
+                Enabled=INSEnabled }
+
     { 52  ;1   ;Part      ;
                 Name=PurchInvLines;
                 ApplicationArea=#Basic,#Suite;
@@ -545,6 +601,9 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
+    { 5079204;2;Field     ;
+                SourceExpr="Payment Terms Description" }
+
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlungsmodalität für Kreditoren an. Der Code wird aus dem Feld "Zahlungsformcode" des Einkaufskopfs übernommen.;
                            ENU=Specifies the method of payment to vendors. The program has copied the code from the Payment Method Code field on the purchase header.];
@@ -552,6 +611,9 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Payment Method Description" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -597,6 +659,9 @@
                 SourceExpr="Shipment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Shipment Method Description" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlung der Einkaufsrechnung an.;
@@ -787,9 +852,25 @@
       PurchInvHeader@1000 : Record 122;
       HasIncomingDocument@1002 : Boolean;
       IsOfficeAddin@1003 : Boolean;
+      PurchInvHeaderExtended_GT@5079200 : Record 5232547;
       IsFoundationEnabled@1004 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPLicenseMgt@5157802 : Codeunit 5158000;
+      INSEnabled@5157804 : Boolean INDATASET;
 
     BEGIN
+    {
+      Fashion
+
+      beterna USC 05.05.2017 PurchInvHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,67 @@
+﻿OBJECT Page 5053461 Items Assigned SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugeordnete Artikel;
+               ENU=Item Assigned SubPage;
+               ESP=artículos relacionados;
+               FRA=articles connexes;
+               ITA=articoli correlati;
+               DES=Zugeordnete Artikel;
+               DEA=Zugeordnete Artikel];
+    SourceTable=Table5053399;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Campaign;
+                Visible=False }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Variant Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Vendor Colour" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Vendor Colour Desription";
+                Editable=false }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=EAN;
+                Editable=false }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

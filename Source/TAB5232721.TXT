@@ -1,0 +1,78 @@
+﻿OBJECT Table 5232721 Ship. Agent own Authentication
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Labels - eigene Anmeldung;
+               ENU=Ship. Agent own Authentication];
+    LookupPageID=Page5232726;
+    DrillDownPageID=Page5232726;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Interface Type      ;Option        ;CaptionML=[DEU=Schnittstellenart;
+                                                              ENU=Interface Type];
+                                                   OptionCaptionML=[DEU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden";
+                                                                    ENU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden"];
+                                                   OptionString=[ ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden] }
+    { 20  ;   ;Own Auth. Type      ;Option        ;CaptionML=[DEU=Eigene Anmeldung Typ;
+                                                              ENU=Own Auth. Type];
+                                                   OptionCaptionML=[DEU=" ,Lagerort";
+                                                                    ENU=" ,Location"];
+                                                   OptionString=[ ,Location] }
+    { 30  ;   ;Own Auth. Code      ;Code10        ;TableRelation=IF (Own Auth. Type=CONST(Location)) Location.Code;
+                                                   CaptionML=[DEU=Eigene Anmeldung Code;
+                                                              ENU=Own Auth. Code] }
+    { 210 ;   ;UPS Access License No.;Text30      ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=UPS Zugriffsschlüssel;
+                                                              ENU=UPS Access License Number productive];
+                                                   Description=UPS }
+    { 211 ;   ;UPS Test Access License No.;Text30 ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=UPS Test Zugriffsschlüssel;
+                                                              ENU=UPS Test Access License No.];
+                                                   Description=UPS }
+    { 250 ;   ;UPS User ID         ;Text30        ;CaptionML=[DEU=UPS Benutzer-ID;
+                                                              ENU=UPS User ID];
+                                                   Description=UPS }
+    { 251 ;   ;UPS Shipper No.     ;Code6         ;CaptionML=[DEU=UPS Versendernr.;
+                                                              ENU=UPS Shipper Number];
+                                                   Description=UPS }
+    { 260 ;   ;UPS Password        ;Text30        ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=UPS Passwort;
+                                                              ENU=UPS Password];
+                                                   Description=UPS }
+    { 270 ;   ;UPS Test User ID    ;Text30        ;CaptionML=[DEU=UPS Test Benutzer-ID;
+                                                              ENU=UPS Test User ID];
+                                                   Description=UPS }
+    { 271 ;   ;UPS Test Password   ;Text30        ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=UPS Test Passwort;
+                                                              ENU=UPS Test Password];
+                                                   Description=UPS }
+    { 272 ;   ;UPS Test Shipper No.;Code6         ;CaptionML=[DEU=UPS Test Versendernr.;
+                                                              ENU=UPS Test Shipper Number];
+                                                   Description=UPS }
+    { 295 ;   ;UPS negotiated Rates;Boolean       ;CaptionML=[DEU=UPS ausgehandelte Tarife;
+                                                              ENU=UPS negotiated Rates];
+                                                   Description=UPS }
+  }
+  KEYS
+  {
+    {    ;Interface Type,Own Auth. Type,Own Auth. Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

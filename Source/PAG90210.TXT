@@ -1,0 +1,40 @@
+﻿OBJECT Page 90210 SQL Migr. set Field Map. Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.03.17;
+    Time=14:13:42;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table90210;
+    PageType=StandardDialog;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Neue Feldmappingarten;
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                SourceExpr="F. Map. Type Source missing" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="F. Map. Type Target missing" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="F. Map. Type Name not ident." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

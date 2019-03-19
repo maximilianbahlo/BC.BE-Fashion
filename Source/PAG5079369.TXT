@@ -1,0 +1,772 @@
+﻿OBJECT Page 5079369 Create Variants View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Errichte Varianten;
+               ENU=Create Variants];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079203;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CreateTable;
+                 SetFieldsVisible;//FN DP 22.12.15
+               END;
+
+    OnClosePage=BEGIN
+                  UpdateItemVariants; //BEDAV SF 18.03.16
+                  DeleteTable;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       SetFieldsEditable;    //FN ROP 03.07.18
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ShowSize;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300050;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300052;2 ;Action    ;
+                      CaptionML=[DEU=Setze Größengang wie aktuelle Farbe;
+                                 ENU=Set size run as current colour];
+                      Image=ApplyTemplate;
+                      OnAction=BEGIN
+                                 SetSelectionsAsCurrentColour;
+                               END;
+                                }
+      { 1117300053;2 ;Action    ;
+                      CaptionML=[DEU=Varianten aktualisieren;
+                                 ENU=Update Item Variants];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateItemVariants;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Create Variant Size 1";
+                CaptionClass=GetCaptionClassValue(1) }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Create Variant Size 2";
+                CaptionClass=GetCaptionClassValue(2);
+                Visible=FieldVisible2_G;
+                Editable=FieldEditable2_G }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Create Variant Size 3";
+                CaptionClass=GetCaptionClassValue(3);
+                Visible=FieldVisible3_G;
+                Editable=FieldEditable3_G }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Create Variant Size 4";
+                CaptionClass=GetCaptionClassValue(4);
+                Visible=FieldVisible4_G;
+                Editable=FieldEditable4_G }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Create Variant Size 5";
+                CaptionClass=GetCaptionClassValue(5);
+                Visible=FieldVisible5_G;
+                Editable=FieldEditable5_G }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Create Variant Size 6";
+                CaptionClass=GetCaptionClassValue(6);
+                Visible=FieldVisible6_G;
+                Editable=FieldEditable6_G }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Create Variant Size 7";
+                CaptionClass=GetCaptionClassValue(7);
+                Visible=FieldVisible7_G;
+                Editable=FieldEditable7_G }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Create Variant Size 8";
+                CaptionClass=GetCaptionClassValue(8);
+                Visible=FieldVisible8_G;
+                Editable=FieldEditable8_G }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Create Variant Size 9";
+                CaptionClass=GetCaptionClassValue(9);
+                Visible=FieldVisible9_G;
+                Editable=FieldEditable9_G }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Create Variant Size 10";
+                CaptionClass=GetCaptionClassValue(10);
+                Visible=FieldVisible10_G;
+                Editable=FieldEditable10_G }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Create Variant Size 11";
+                CaptionClass=GetCaptionClassValue(11);
+                Visible=FieldVisible11_G;
+                Editable=FieldEditable11_G }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Create Variant Size 12";
+                CaptionClass=GetCaptionClassValue(12);
+                Visible=FieldVisible12_G;
+                Editable=FieldEditable12_G }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Create Variant Size 13";
+                CaptionClass=GetCaptionClassValue(13);
+                Visible=FieldVisible13_G;
+                Editable=FieldEditable13_G }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Create Variant Size 14";
+                CaptionClass=GetCaptionClassValue(14);
+                Visible=FieldVisible14_G;
+                Editable=FieldEditable14_G }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Create Variant Size 15";
+                CaptionClass=GetCaptionClassValue(15);
+                Visible=FieldVisible15_G;
+                Editable=FieldEditable15_G }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Create Variant Size 16";
+                CaptionClass=GetCaptionClassValue(16);
+                Visible=FieldVisible16_G;
+                Editable=FieldEditable16_G }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Create Variant Size 17";
+                CaptionClass=GetCaptionClassValue(17);
+                Visible=FieldVisible17_G;
+                Editable=FieldEditable17_G }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Create Variant Size 18";
+                CaptionClass=GetCaptionClassValue(18);
+                Visible=FieldVisible18_G;
+                Editable=FieldEditable18_G }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Create Variant Size 19";
+                CaptionClass=GetCaptionClassValue(19);
+                Visible=FieldVisible19_G;
+                Editable=FieldEditable19_G }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Create Variant Size 20";
+                CaptionClass=GetCaptionClassValue(20);
+                Visible=FieldVisible20_G;
+                Editable=FieldEditable20_G }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Create Variant Size 21";
+                CaptionClass=GetCaptionClassValue(21);
+                Visible=FieldVisible21_G;
+                Editable=FieldEditable21_G }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Create Variant Size 22";
+                CaptionClass=GetCaptionClassValue(22);
+                Visible=FieldVisible22_G;
+                Editable=FieldEditable22_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Create Variant Size 23";
+                CaptionClass=GetCaptionClassValue(23);
+                Visible=FieldVisible23_G;
+                Editable=FieldEditable23_G }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Create Variant Size 24";
+                CaptionClass=GetCaptionClassValue(24);
+                Visible=FieldVisible24_G;
+                Editable=FieldEditable24_G }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Create Variant Size 25";
+                CaptionClass=GetCaptionClassValue(25);
+                Visible=FieldVisible25_G;
+                Editable=FieldEditable25_G }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Create Variant Size 26";
+                CaptionClass=GetCaptionClassValue(26);
+                Visible=FieldVisible26_G;
+                Editable=FieldEditable26_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Create Variant Size 27";
+                CaptionClass=GetCaptionClassValue(27);
+                Visible=FieldVisible27_G;
+                Editable=FieldEditable27_G }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Create Variant Size 28";
+                CaptionClass=GetCaptionClassValue(28);
+                Visible=FieldVisible28_G;
+                Editable=FieldEditable28_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Create Variant Size 29";
+                CaptionClass=GetCaptionClassValue(29);
+                Visible=FieldVisible29_G;
+                Editable=FieldEditable29_G }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Create Variant Size 30";
+                CaptionClass=GetCaptionClassValue(30);
+                Visible=FieldVisible30_G;
+                Editable=FieldEditable30_G }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Create Variant Size 31";
+                CaptionClass=GetCaptionClassValue(31);
+                Visible=FieldVisible31_G;
+                Editable=FieldEditable31_G }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Create Variant Size 32";
+                CaptionClass=GetCaptionClassValue(32);
+                Visible=FieldVisible32_G;
+                Editable=FieldEditable32_G }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Create Variant Size 33";
+                CaptionClass=GetCaptionClassValue(33);
+                Visible=FieldVisible33_G;
+                Editable=FieldEditable33_G }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Create Variant Size 34";
+                CaptionClass=GetCaptionClassValue(34);
+                Visible=FieldVisible34_G;
+                Editable=FieldEditable34_G }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Create Variant Size 35";
+                CaptionClass=GetCaptionClassValue(35);
+                Visible=FieldVisible35_G;
+                Editable=FieldEditable35_G }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Create Variant Size 36";
+                CaptionClass=GetCaptionClassValue(36);
+                Visible=FieldVisible36_G;
+                Editable=FieldEditable36_G }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Create Variant Size 37";
+                CaptionClass=GetCaptionClassValue(37);
+                Visible=FieldVisible37_G;
+                Editable=FieldEditable37_G }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Create Variant Size 38";
+                CaptionClass=GetCaptionClassValue(38);
+                Visible=FieldVisible38_G;
+                Editable=FieldEditable38_G }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Create Variant Size 39";
+                CaptionClass=GetCaptionClassValue(39);
+                Visible=FieldVisible39_G;
+                Editable=FieldEditable39_G }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Create Variant Size 40";
+                CaptionClass=GetCaptionClassValue(40);
+                Visible=FieldVisible40_G;
+                Editable=FieldEditable40_G }
+
+  }
+  CODE
+  {
+    VAR
+      SizeCaption_G@1117300000 : ARRAY [40] OF Code[30];
+      ItemNo_G@1119402000 : Code[20];
+      FieldVisible_G@5079219 : ARRAY [40] OF Boolean;
+      FieldVisible2_G@5079239 : Boolean;
+      FieldVisible3_G@5079238 : Boolean;
+      FieldVisible4_G@5079237 : Boolean;
+      FieldVisible5_G@5079236 : Boolean;
+      FieldVisible6_G@5079235 : Boolean;
+      FieldVisible7_G@5079234 : Boolean;
+      FieldVisible8_G@5079233 : Boolean;
+      FieldVisible9_G@5079232 : Boolean;
+      FieldVisible10_G@5079231 : Boolean;
+      FieldVisible11_G@5079230 : Boolean;
+      FieldVisible12_G@5079229 : Boolean;
+      FieldVisible13_G@5079228 : Boolean;
+      FieldVisible14_G@5079227 : Boolean;
+      FieldVisible15_G@5079226 : Boolean;
+      FieldVisible16_G@5079225 : Boolean;
+      FieldVisible17_G@5079224 : Boolean;
+      FieldVisible18_G@5079223 : Boolean;
+      FieldVisible19_G@5079222 : Boolean;
+      FieldVisible20_G@5079221 : Boolean;
+      FieldVisible21_G@5079220 : Boolean;
+      FieldVisible22_G@5079218 : Boolean;
+      FieldVisible23_G@5079217 : Boolean;
+      FieldVisible24_G@5079216 : Boolean;
+      FieldVisible25_G@5079215 : Boolean;
+      FieldVisible26_G@5079214 : Boolean;
+      FieldVisible27_G@5079213 : Boolean;
+      FieldVisible28_G@5079212 : Boolean;
+      FieldVisible29_G@5079211 : Boolean;
+      FieldVisible30_G@5079210 : Boolean;
+      FieldVisible31_G@5079209 : Boolean;
+      FieldVisible32_G@5079208 : Boolean;
+      FieldVisible33_G@5079207 : Boolean;
+      FieldVisible34_G@5079206 : Boolean;
+      FieldVisible35_G@5079205 : Boolean;
+      FieldVisible36_G@5079204 : Boolean;
+      FieldVisible37_G@5079203 : Boolean;
+      FieldVisible38_G@5079202 : Boolean;
+      FieldVisible39_G@5079201 : Boolean;
+      FieldVisible40_G@5079200 : Boolean;
+      FieldEditable2_G@5079240 : Boolean;
+      FieldEditable3_G@5079241 : Boolean;
+      FieldEditable4_G@5079243 : Boolean;
+      FieldEditable5_G@5079242 : Boolean;
+      FieldEditable6_G@5079247 : Boolean;
+      FieldEditable7_G@5079246 : Boolean;
+      FieldEditable8_G@5079245 : Boolean;
+      FieldEditable9_G@5079244 : Boolean;
+      FieldEditable10_G@5079248 : Boolean;
+      FieldEditable11_G@5079249 : Boolean;
+      FieldEditable12_G@5079258 : Boolean;
+      FieldEditable13_G@5079257 : Boolean;
+      FieldEditable14_G@5079256 : Boolean;
+      FieldEditable15_G@5079255 : Boolean;
+      FieldEditable16_G@5079254 : Boolean;
+      FieldEditable17_G@5079253 : Boolean;
+      FieldEditable18_G@5079252 : Boolean;
+      FieldEditable19_G@5079251 : Boolean;
+      FieldEditable20_G@5079250 : Boolean;
+      FieldEditable21_G@5079278 : Boolean;
+      FieldEditable22_G@5079277 : Boolean;
+      FieldEditable23_G@5079276 : Boolean;
+      FieldEditable24_G@5079275 : Boolean;
+      FieldEditable25_G@5079274 : Boolean;
+      FieldEditable26_G@5079273 : Boolean;
+      FieldEditable27_G@5079272 : Boolean;
+      FieldEditable28_G@5079271 : Boolean;
+      FieldEditable29_G@5079270 : Boolean;
+      FieldEditable30_G@5079269 : Boolean;
+      FieldEditable31_G@5079268 : Boolean;
+      FieldEditable32_G@5079267 : Boolean;
+      FieldEditable33_G@5079266 : Boolean;
+      FieldEditable34_G@5079265 : Boolean;
+      FieldEditable35_G@5079264 : Boolean;
+      FieldEditable36_G@5079263 : Boolean;
+      FieldEditable37_G@5079262 : Boolean;
+      FieldEditable38_G@5079261 : Boolean;
+      FieldEditable39_G@5079260 : Boolean;
+      FieldEditable40_G@5079259 : Boolean;
+
+    PROCEDURE ShowSize@1117300000();
+    BEGIN
+      CLEAR(SizeCaption_G);
+      SizeCaption_G[1] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '1' + ',' + "Size 1";
+      SizeCaption_G[2] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '2' + ',' + "Size 2";
+      SizeCaption_G[3] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '3' + ',' + "Size 3";
+      SizeCaption_G[4] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '4' + ',' + "Size 4";
+      SizeCaption_G[5] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '5' + ',' + "Size 5";
+      SizeCaption_G[6] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '6' + ',' + "Size 6";
+      SizeCaption_G[7] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '7' + ',' + "Size 7";
+      SizeCaption_G[8] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '8' + ',' + "Size 8";
+      SizeCaption_G[9] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '9' + ',' + "Size 9";
+      SizeCaption_G[10] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '10' + ',' + "Size 10";
+      SizeCaption_G[11] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '11' + ',' + "Size 11";
+      SizeCaption_G[12] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '12' + ',' + "Size 12";
+      SizeCaption_G[13] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '13' + ',' + "Size 13";
+      SizeCaption_G[14] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '14' + ',' + "Size 14";
+      SizeCaption_G[15] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '15' + ',' + "Size 15";
+      SizeCaption_G[16] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '16' + ',' + "Size 16";
+      SizeCaption_G[17] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '17' + ',' + "Size 17";
+      SizeCaption_G[18] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '18' + ',' + "Size 18";
+      SizeCaption_G[19] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '19' + ',' + "Size 19";
+      SizeCaption_G[20] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '20' + ',' + "Size 20";
+
+      //FN ROP 11.06.18...
+      SizeCaption_G[21] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '21' + ',' + "Size 21";
+      SizeCaption_G[22] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '22' + ',' + "Size 22";
+      SizeCaption_G[23] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '23' + ',' + "Size 23";
+      SizeCaption_G[24] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '24' + ',' + "Size 24";
+      SizeCaption_G[25] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '25' + ',' + "Size 25";
+      SizeCaption_G[26] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '26' + ',' + "Size 26";
+      SizeCaption_G[27] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '27' + ',' + "Size 27";
+      SizeCaption_G[28] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '28' + ',' + "Size 28";
+      SizeCaption_G[29] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '29' + ',' + "Size 29";
+      SizeCaption_G[30] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '30' + ',' + "Size 30";
+      SizeCaption_G[31] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '31' + ',' + "Size 31";
+      SizeCaption_G[32] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '32' + ',' + "Size 32";
+      SizeCaption_G[33] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '33' + ',' + "Size 33";
+      SizeCaption_G[34] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '34' + ',' + "Size 34";
+      SizeCaption_G[35] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '35' + ',' + "Size 35";
+      SizeCaption_G[36] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '36' + ',' + "Size 36";
+      SizeCaption_G[37] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '37' + ',' + "Size 37";
+      SizeCaption_G[38] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '38' + ',' + "Size 38";
+      SizeCaption_G[39] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '39' + ',' + "Size 39";
+      SizeCaption_G[40] := '11,' + CONVERTSTR("Size Run",',','.') + ',' + '40' + ',' + "Size 40";
+      // ...FN ROP 11.06.18
+    END;
+
+    PROCEDURE CheckIfVariantExists@1117300001(ItemNo_P@1117300001 : Code[20];SizeRunCode_P@1117300002 : Code[10];SizeCode_P@1117300003 : Code[10];ColourCode_P@1117300004 : Code[35]) : Boolean;
+    VAR
+      ItemVariant_LT@1117300000 : Record 5401;
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_LT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_LT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_LT.SETRANGE(Colour,ColourCode_P);
+      EXIT(ItemVariant_LT.FINDFIRST);
+    END;
+
+    PROCEDURE CreateTable@1117300002();
+    VAR
+      SizeRunsAssigned_LT@1117300001 : Record 5079206;
+      SizesAssigned_LT@1117300002 : Record 5079208;
+      SizeArray_L@1117300003 : ARRAY [40] OF Code[10];
+      Index_L@1117300004 : Integer;
+      ColoursAssigned_LT@1117300005 : Record 5079216;
+      RecRef_LTR@1117300006 : RecordRef;
+      FieldNo_L@1117300007 : Integer;
+      FieldRef_L@1117300008 : FieldRef;
+    BEGIN
+      RESET;
+      SETRANGE("Item No.",ItemNo_G);
+      DELETEALL;
+
+      FILTERGROUP(2);
+      SizeRunsAssigned_LT.RESET;
+      SizeRunsAssigned_LT.SETCURRENTKEY("Item No.");
+      SizeRunsAssigned_LT.SETRANGE("Item No.",ItemNo_G);
+      IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+        REPEAT
+          CLEAR(SizeArray_L);
+          SizesAssigned_LT.RESET;
+          SizesAssigned_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+          SizesAssigned_LT.SETRANGE("Size Run",SizeRunsAssigned_LT."Size Run");
+          IF SizesAssigned_LT.FIND('-') THEN BEGIN
+            Index_L := 1;
+            REPEAT
+              SizeArray_L[Index_L] := SizesAssigned_LT.Size;
+              Index_L := Index_L + 1;
+            UNTIL SizesAssigned_LT.NEXT = 0;
+          END;
+
+          ColoursAssigned_LT.RESET;
+          ColoursAssigned_LT.SETRANGE("Item No.",ItemNo_G);
+          IF ColoursAssigned_LT.FIND('-') THEN BEGIN
+            REPEAT
+              INIT;
+              "Item No." := ItemNo_G;
+              "Size Run" := SizeRunsAssigned_LT."Size Run";
+              Colour := ColoursAssigned_LT."Colour Code";
+              "Colour Description" := ColoursAssigned_LT."Colour Description";
+
+              RecRef_LTR.GETTABLE(Rec);
+              Index_L := 1;
+              //FN ROP 11.06.18...
+              FOR FieldNo_L := FIELDNO("Size 1") TO FIELDNO("Size 40") DO BEGIN
+              //statt:FOR FieldNo_L := FIELDNO("Size 1") TO FIELDNO("Size 20") DO BEGIN
+              // ...FN ROP 11.06.18
+                FieldRef_L := RecRef_LTR.FIELD(FieldNo_L);
+                FieldRef_L.VALUE(SizeArray_L[Index_L]);
+
+                FieldRef_L := RecRef_LTR.FIELD(FieldNo_L + (FIELDNO("Create Variant Size 1") - FIELDNO("Size 1")));
+                FieldRef_L.VALUE(CheckIfVariantExists("Item No.",SizeRunsAssigned_LT."Size Run",
+                  SizeArray_L[Index_L],ColoursAssigned_LT."Colour Code"));
+                Index_L := Index_L + 1;
+              END;
+              RecRef_LTR.INSERT;
+            UNTIL ColoursAssigned_LT.NEXT = 0;
+          END;
+        UNTIL SizeRunsAssigned_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DeleteTable@1117300003();
+    BEGIN
+      RESET;
+      SETRANGE("Item No.","Item No.");
+      DELETEALL;
+    END;
+
+    PROCEDURE UpdateItemVariants@1117300004();
+    VAR
+      CreateVariants_LT@1117300000 : Record 5079203;
+      RecRef_LTR@1117300003 : RecordRef;
+      FieldNo_L@1117300002 : Integer;
+      CreateVariantForSize_L@1117300005 : Boolean;
+      CreateVariants_LC@1117300006 : Codeunit 5079305;
+      ItemVariant_LT@1117300007 : Record 5401;
+      SizeCode_L@1117300008 : Code[10];
+      Text001_L@1117300009 : TextConst 'DEU=Multiple Varianten gefunden.;ENU=Multiple variants found.';
+      CreatedVariants_L@1117300010 : Integer;
+      Text002_L@1117300011 : TextConst 'DEU=%1 Variante(n) errichtet, %2 Variante(n) gelöscht.;ENU=%1 variant(s) created, %2 variant(s) deleted.';
+      DeletedVariants_L@1117300012 : Integer;
+      Text003_L@1117300001 : TextConst 'DEU=Sollen die Artikelvarianten aktualisiert werden?;ENU=Update item variants?';
+    BEGIN
+      IF NOT CONFIRM(Text003_L,FALSE) THEN
+        EXIT;
+
+      CreateVariants_LT.RESET;
+      CreateVariants_LT.SETRANGE("Item No.","Item No.");
+      IF CreateVariants_LT.FIND('-') THEN BEGIN
+        REPEAT
+          RecRef_LTR.GETTABLE(CreateVariants_LT);
+          //FN ROP 11.06.18...
+          FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 40") DO BEGIN
+          //statt:FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 20") DO BEGIN
+          // ...FN ROP 11.06.18
+            EVALUATE(CreateVariantForSize_L,FORMAT(RecRef_LTR.FIELD(FieldNo_L)));
+            SizeCode_L := FORMAT(RecRef_LTR.FIELD(FieldNo_L - (FIELDNO("Create Variant Size 1") - FIELDNO("Size 1"))));
+            IF CreateVariantForSize_L THEN BEGIN
+              IF NOT CheckIfVariantExists(CreateVariants_LT."Item No.",CreateVariants_LT."Size Run",SizeCode_L,
+                 CreateVariants_LT.Colour)
+              THEN BEGIN
+                CreateVariants_LC.CreateNewVariant(CreateVariants_LT."Item No.",CreateVariants_LT.Colour,
+                  CreateVariants_LT."Size Run",SizeCode_L);
+                CreatedVariants_L := CreatedVariants_L + 1;
+              END;
+            END ELSE BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+              ItemVariant_LT.SETRANGE("Item No.",CreateVariants_LT."Item No.");
+              ItemVariant_LT.SETRANGE(Colour,CreateVariants_LT.Colour);
+              ItemVariant_LT.SETRANGE("Size Run",CreateVariants_LT."Size Run");
+              ItemVariant_LT.SETRANGE(Size,SizeCode_L);
+              IF ItemVariant_LT.FINDFIRST THEN BEGIN
+                ItemVariant_LT.DELETE(TRUE);
+                IF ItemVariant_LT.FINDFIRST THEN
+                  ERROR(Text001_L);
+                DeletedVariants_L := DeletedVariants_L + 1;
+              END;
+            END;
+          END;
+        UNTIL CreateVariants_LT.NEXT = 0;
+      END;
+
+      COMMIT;
+      MESSAGE(Text002_L,CreatedVariants_L,DeletedVariants_L);
+    END;
+
+    PROCEDURE SetSelectionsAsCurrentColour@1117300005();
+    VAR
+      CreateVariants_LT@1117300000 : Record 5079203;
+      RecRef_LTR@1117300002 : RecordRef;
+      FieldNo_L@1117300001 : Integer;
+      FieldRef_L@1117300003 : FieldRef;
+      RecRefCurrentColour_LTR@1117300004 : RecordRef;
+      CreateVariantForSize_L@1117300005 : Boolean;
+    BEGIN
+      CreateVariants_LT.RESET;
+      CreateVariants_LT.SETRANGE("Item No.","Item No.");
+      CreateVariants_LT.SETRANGE("Size Run","Size Run");
+      IF CreateVariants_LT.FIND('-') THEN BEGIN
+        REPEAT
+          RecRef_LTR.GETTABLE(CreateVariants_LT);
+          RecRefCurrentColour_LTR.GETTABLE(Rec);
+          //FN ROP 11.06.18...
+          FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 40") DO BEGIN
+          //statt:FOR FieldNo_L := FIELDNO("Create Variant Size 1") TO FIELDNO("Create Variant Size 20") DO BEGIN
+          // ...FN ROP 11.06.18
+            FieldRef_L := RecRef_LTR.FIELD(FieldNo_L);
+            EVALUATE(CreateVariantForSize_L,FORMAT(RecRefCurrentColour_LTR.FIELD(FieldNo_L)));
+            FieldRef_L.VALUE(CreateVariantForSize_L);
+          END;
+          RecRef_LTR.MODIFY;
+        UNTIL CreateVariants_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DefItem@1119402000(ItemNo_P@1119402000 : Code[20]);
+    BEGIN
+      ItemNo_G := ItemNo_P;
+    END;
+
+    PROCEDURE GetCaptionClassValue@1117300006(FieldNo_P@1117300000 : Integer) : Text[30];
+    BEGIN
+      IF SizeCaption_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaption_G[FieldNo_P]);
+    END;
+
+    PROCEDURE SetFieldsVisible@5079200();
+    VAR
+      SizeRunsTotal_LT@5079202 : Record 5079205;
+      MaxSizeRunLength_L@5079200 : Integer;
+      i_L@5079201 : Integer;
+    BEGIN
+      //FN DP 22.12.15
+      MaxSizeRunLength_L := 1;
+
+      //FN ROP 03.07.18...
+      IF FINDSET THEN;
+        REPEAT
+      // ...FN ROP 03.07.18
+        IF SizeRunsTotal_LT.GET("Size Run") THEN BEGIN
+          SizeRunsTotal_LT.CALCFIELDS("No. of Sizes");
+          IF MaxSizeRunLength_L < SizeRunsTotal_LT."No. of Sizes" THEN //FN ROP 03.07.18
+            MaxSizeRunLength_L := SizeRunsTotal_LT."No. of Sizes";
+        END;
+
+        FieldVisible2_G := 1 < MaxSizeRunLength_L;
+        FieldVisible3_G := 2 < MaxSizeRunLength_L;
+        FieldVisible4_G := 3 < MaxSizeRunLength_L;
+        FieldVisible5_G := 4 < MaxSizeRunLength_L;
+        FieldVisible6_G := 5 < MaxSizeRunLength_L;
+        FieldVisible7_G := 6 < MaxSizeRunLength_L;
+        FieldVisible8_G := 7 < MaxSizeRunLength_L;
+        FieldVisible9_G := 8 < MaxSizeRunLength_L;
+        FieldVisible10_G := 9 < MaxSizeRunLength_L;
+        FieldVisible11_G := 10 < MaxSizeRunLength_L;
+        FieldVisible12_G := 11 < MaxSizeRunLength_L;
+        FieldVisible13_G := 12 < MaxSizeRunLength_L;
+        FieldVisible14_G := 13 < MaxSizeRunLength_L;
+        FieldVisible15_G := 14 < MaxSizeRunLength_L;
+        FieldVisible16_G := 15 < MaxSizeRunLength_L;
+        FieldVisible17_G := 16 < MaxSizeRunLength_L;
+        FieldVisible18_G := 17 < MaxSizeRunLength_L;
+        FieldVisible19_G := 18 < MaxSizeRunLength_L;
+        FieldVisible20_G := 19 < MaxSizeRunLength_L;
+
+        //FN ROP 11.06.18...
+        FieldVisible21_G := 20 < MaxSizeRunLength_L;
+        FieldVisible22_G := 21 < MaxSizeRunLength_L;
+        FieldVisible23_G := 22 < MaxSizeRunLength_L;
+        FieldVisible24_G := 23 < MaxSizeRunLength_L;
+        FieldVisible25_G := 24 < MaxSizeRunLength_L;
+        FieldVisible26_G := 25 < MaxSizeRunLength_L;
+        FieldVisible27_G := 26 < MaxSizeRunLength_L;
+        FieldVisible28_G := 27 < MaxSizeRunLength_L;
+        FieldVisible29_G := 28 < MaxSizeRunLength_L;
+        FieldVisible30_G := 29 < MaxSizeRunLength_L;
+        FieldVisible31_G := 30 < MaxSizeRunLength_L;
+        FieldVisible32_G := 31 < MaxSizeRunLength_L;
+        FieldVisible33_G := 32 < MaxSizeRunLength_L;
+        FieldVisible34_G := 33 < MaxSizeRunLength_L;
+        FieldVisible35_G := 34 < MaxSizeRunLength_L;
+        FieldVisible36_G := 35 < MaxSizeRunLength_L;
+        FieldVisible37_G := 36 < MaxSizeRunLength_L;
+        FieldVisible38_G := 37 < MaxSizeRunLength_L;
+        FieldVisible39_G := 38 < MaxSizeRunLength_L;
+        FieldVisible40_G := 39 < MaxSizeRunLength_L;
+        // ...FN ROP 11.06.18
+
+      UNTIL NEXT = 0;   //beterna CB MTH 03.07.18
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@5079202();
+    VAR
+      SizeRunsTotal_LT@5079200 : Record 5079205;
+    BEGIN
+      //FN ROP 03.07.18
+
+      IF SizeRunsTotal_LT.GET(Rec."Size Run") THEN BEGIN
+        SizeRunsTotal_LT.CALCFIELDS("No. of Sizes");
+      END;
+
+      FieldEditable2_G := 1 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable3_G := 2 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable4_G := 3 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable5_G := 4 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable6_G := 5 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable7_G := 6 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable8_G := 7 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable9_G := 8 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable10_G := 9 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable11_G := 10 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable12_G := 11 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable13_G := 12 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable14_G := 13 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable15_G := 14 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable16_G := 15 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable17_G := 16 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable18_G := 17 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable19_G := 18 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable20_G := 19 < SizeRunsTotal_LT."No. of Sizes";
+
+      FieldEditable21_G := 20 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable22_G := 21 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable23_G := 22 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable24_G := 23 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable25_G := 24 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable26_G := 25 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable27_G := 26 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable28_G := 27 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable29_G := 28 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable30_G := 29 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable31_G := 30 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable32_G := 31 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable33_G := 32 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable34_G := 33 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable35_G := 34 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable36_G := 35 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable37_G := 36 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable38_G := 37 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable39_G := 38 < SizeRunsTotal_LT."No. of Sizes";
+      FieldEditable40_G := 39 < SizeRunsTotal_LT."No. of Sizes";
+    END;
+
+    BEGIN
+    {
+      BEDAV   USC 04.11.15 Anpassung an neues Farbdatenmodell
+      BEDAV   DP  22.12.15 SetFieldsVisible
+      BEDAV   SF  18.03.16 NAV Standard nachbilden (speichern über OK)
+      beterna ROP 11.06.18 #1141,Anp. Fkt. CreateTable,UpdateItemVariants,SetSelectionsAsCurrentColour,SetFieldsVisible,ShowSize;Fields "Create Variant Size 21".."Create Variant Size 40"
+      beterna ROP 03.07.18 #1141,Fkt. SetFieldsEditable
+    }
+    END.
+  }
+}
+

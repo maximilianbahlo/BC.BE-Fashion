@@ -1,0 +1,73 @@
+﻿OBJECT Table 5079443 EDI Item Category Conversion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Warengruppenkonvertierung;
+               ENU=EDI Item Category Conversion];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Vendor No. internal ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr. intern;
+                                                              ENU=Vendor No. internal] }
+    { 20  ;   ;Vendor Item Category Code;Code35   ;CaptionML=[DEU=Kred.-Warengruppe;
+                                                              ENU=Vendor Item Category Code];
+                                                   Description=10 -> 35 USC 02.10.13 }
+    { 21  ;   ;BTE Item Category Code;Code10      ;CaptionML=[DEU=BTE-Warengruppe;
+                                                              ENU=BTE Item Category Code] }
+    { 22  ;   ;MODA Item Category Code;Code10     ;CaptionML=[DEU=DTB-Warengruppe;
+                                                              ENU=DTB Item Category Code] }
+    { 30  ;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   OnValidate=BEGIN
+                                                                IF "Item Category Code" <> xRec."Item Category Code" THEN
+                                                                  "Product Group Code" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code];
+                                                   Description=beterna USC 01.03.18 Code10 => Code20 }
+    { 31  ;   ;BTE Item Category Text;Text50      ;CaptionML=[DEU=BTE Warengruppentext;
+                                                              ENU=BTE Item Category Text] }
+    { 32  ;   ;BTE Standard Item Category;Boolean ;CaptionML=[DEU=BTE Standard Warengruppe;
+                                                              ENU=BTE Standard Item Category] }
+    { 33  ;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   CaptionML=[DEU=Produktgruppencode;
+                                                              ENU=Product Group Code] }
+    { 320 ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No. internal)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 321 ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 5407700;;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   Description=FN EDI }
+  }
+  KEYS
+  {
+    {    ;Vendor No. internal,Vendor Item Category Code,BTE Item Category Code,MODA Item Category Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    }
+    END.
+  }
+}
+

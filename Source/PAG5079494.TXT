@@ -1,0 +1,264 @@
+﻿OBJECT Page 5079494 IN DESADV Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079482;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079249 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktion;
+                                 ENU=Fun&ction] }
+      { 5079201 ;2   ;Action    ;
+                      Name=IgnoreLine;
+                      CaptionML=[DEU=Setze ignoriere Zeile (Auswahl);
+                                 ENU=Set ignore Line (Selection)];
+                      Image=Approve;
+                      OnAction=VAR
+                                 INDESADVLine_LT@71502 : Record 5079482;
+                                 INDESADVMgt_LC@5079200 : Codeunit 5079467;
+                               BEGIN
+                                 // beterna BL 10.05.2017 ...
+                                 CurrPage.SETSELECTIONFILTER(INDESADVLine_LT);
+                                 INDESADVMgt_LC.SetIgnoreLine(INDESADVLine_LT,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+
+                                 {statt:
+                                 CurrPage.SETSELECTIONFILTER(INDESADVLine_LT);
+                                 RecRef_LTR.GETTABLE(INDESADVLine_LT);
+                                 EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                                 }
+                                 // ... beterna BL 10.05.2017
+                               END;
+                                }
+      { 5079241 ;2   ;Action    ;
+                      Name=ResetIgnoreLine;
+                      CaptionML=[DEU=Entferne ignoriere Zeile (Auswahl);
+                                 ENU=Reset ignore Line (Selection)];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 INDESADVLine_LT@71001 : Record 5079482;
+                                 INDESADVMgt_LC@5079200 : Codeunit 5079467;
+                               BEGIN
+                                 // beterna BL 10.05.2017
+                                 CurrPage.SETSELECTIONFILTER(INDESADVLine_LT);
+                                 INDESADVMgt_LC.SetIgnoreLine(INDESADVLine_LT,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079206 ;2   ;Action    ;
+                      Name=UpdateEAN;
+                      CaptionML=[DEU=EAN ändern;
+                                 ENU=Change EAN];
+                      Image=Edit;
+                      OnAction=VAR
+                                 INDESADVLine_LT@71000 : Record 5079482;
+                                 INDESADVMgt_LC@5079200 : Codeunit 5079467;
+                               BEGIN
+                                 // beterna BL 10.05.2017
+                                 INDESADVMgt_LC.UpdateEAN(INDESADVLine_LT);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=EANs;
+                                 ENU=EANs];
+                      RunObject=Page 5079221;
+                      RunPageLink=Item No.=FIELD("Item No. (internal)"),
+                                  Variant Code=FIELD("Variant Code (internal)") }
+      { 5079205 ;2   ;Separator  }
+      { 5079202 ;2   ;Action    ;
+                      Name=IN ORDRSP List;
+                      CaptionML=DEU=IN ORDRSP;
+                      RunObject=Page 5079480;
+                      RunPageLink=GLN Vendor (internal)=FIELD(GLN Vendor),
+                                  Vendor Order No. (internal)=FIELD(Vendor Order No.) }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=VK-Preise;
+                                 ENU=Sales Price];
+                      RunObject=Page 7002;
+                      RunPageView=SORTING(Item No.,Sales Type,Sales Code,Starting Date,Currency Code,Variant Code,Unit of Measure Code,Minimum Quantity);
+                      RunPageLink=Item No.=FIELD("Item No. (internal)"),
+                                  Variant Code=FIELD("Variant Code (internal)"),
+                                  Sales Type=CONST(Customer Price Group);
+                      Image=SalesPrices }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079257;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="EAN (internal)" }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Delivery Qty (internal)" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Location Code (internal)" }
+
+    { 5079253;2;Field     ;
+                SourceExpr="Location Name (int.)" }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Purchase Price (int.)" }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Purchase Order No. (int.)" }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Purchase Order Line No. (int.)" }
+
+    { 5079247;2;Field     ;
+                SourceExpr="Whse. Rcpt. No. (int.)" }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Whse. Rcpt. Line No. (int.)" }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Delivery Receipt No. (int.)" }
+
+    { 5079251;2;Field     ;
+                SourceExpr="Vendor No. (int.)" }
+
+    { 5079252;2;Field     ;
+                SourceExpr="Vendor Order No. (int.)" }
+
+    { 5079255;2;Field     ;
+                SourceExpr="VERPAC Line No." }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Record Key" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Position No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Vendor Order No." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Delivery Receipt No." }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Delivery Receipt Date" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Shipping Date" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Customer Order No." }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Order Position No." }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Order Date" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="GLN Customer" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="GLN Vendor" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="GLN Consignee" }
+
+    { 5079224;2;Field     ;
+                SourceExpr=EAN }
+
+    { 5079256;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 5079226;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079227;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Delivery Qty" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Measuring Unit" }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Order Response No." }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Customer Item No." }
+
+    { 5079234;2;Field     ;
+                SourceExpr="GLN Distributive Channel" }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Additional Partner ID Vendor" }
+
+    { 5079236;2;Field     ;
+                SourceExpr="GLN Branch" }
+
+    { 5079237;2;Field     ;
+                SourceExpr="GLN Carrier" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Purchasing Dept. Code" }
+
+    { 5079239;2;Field     ;
+                SourceExpr=EPC }
+
+    { 5079240;2;Field     ;
+                SourceExpr=EK }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 02.02.2017
+      beterna BL 10.05.2017 - Aktionen UpdateEAN,SetIgnoreLine
+    }
+    END.
+  }
+}
+

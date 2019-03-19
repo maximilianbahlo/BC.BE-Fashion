@@ -1,0 +1,1902 @@
+﻿OBJECT Codeunit 5483220 FA Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,FA;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5601=m;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPFASetup@5483220 : Record 5483220;
+      DeprSetup@5483221 : Record 5483220;
+      GLSetup@5483222 : Record 98;
+      OPPLicenseInfo@5483228 : Codeunit 5158000;
+      Silent@5157824 : Boolean;
+      OPPFASetupRead@5483223 : Boolean;
+
+    PROCEDURE SetupFA@5483264();
+    VAR
+      Text10000@5483220 : TextConst 'DEU=Die Einrichtungsdaten wurden erstellt.;ENU=The setup data has been created.';
+      Text10001@5483221 : TextConst 'DEU=ANL-VORL;ENU=FATEMPLATE';
+      Text10002@5483222 : TextConst 'DEU=Anlagen Vorlagen;ENU=FA Template';
+      Text10003@5483223 : TextConst 'DEU=FAT_000000;ENU=FAT_000000';
+      NoSeries@5483224 : Record 308;
+      NoSeriesLine@5483225 : Record 309;
+      FAReclassJournalTemplate@5157802 : Record 5622;
+      FAReclassJournalBatch@5157803 : Record 5623;
+    BEGIN
+      IF NOT OPPFASetup.GET THEN BEGIN
+        WITH OPPFASetup DO BEGIN
+          INIT;
+          "Pmt. Disc. Acquisition Cost" := TRUE;
+          "Round Book Value in Per. Depr." := TRUE;
+          "Depr. until FA Posting Date" := TRUE;
+          "Depr. Acquisition Cost" := TRUE;
+          "Set Error Entry No in Cr. Memo" := TRUE;
+          "Set VAT in Correction Entry" := TRUE;
+          "Insert AccountNo Line in Corr." := TRUE;
+          "Post copies automatically" := TRUE;
+          IF FAReclassJournalTemplate.COUNT = 1 THEN BEGIN
+            FAReclassJournalTemplate.FINDFIRST;
+            "Reclass. Journal Template" := FAReclassJournalTemplate.Name;
+            FAReclassJournalBatch.SETRANGE("Journal Template Name",FAReclassJournalTemplate.Name);
+            IF FAReclassJournalBatch.COUNT = 1 THEN BEGIN
+              FAReclassJournalBatch.FINDFIRST;
+              "Reclass. Journal Batch" := FAReclassJournalBatch.Name;
+            END;
+          END;
+          "Use Section Lining"  := TRUE;
+          "Depr. until FA Post. Disposal" := TRUE;
+          "Clear FA No. when reverse TA" := TRUE;
+          "Use Duplication List" := TRUE;
+          "Check Depr. on Corr. Acq. Cost" := TRUE;
+
+          INSERT(TRUE);
+        END;
+      END;
+
+      IF NOT NoSeries.GET(Text10001) THEN BEGIN
+        NoSeries.Code := Text10001;
+        NoSeries.Description := Text10002;
+        NoSeries."Default Nos." := TRUE;
+        IF NoSeries.INSERT THEN;
+        NoSeriesLine."Series Code" := Text10001;
+        NoSeriesLine."Line No." := 10000;
+        NoSeriesLine."Starting No." := Text10003;
+        NoSeriesLine."Last No. Used" := Text10003;
+        NoSeriesLine.Open := TRUE;
+        IF NoSeriesLine.INSERT THEN;
+      END;
+      IF OPPFASetup."Fixed Asset Template Nos." = '' THEN BEGIN
+        OPPFASetup."Fixed Asset Template Nos." := Text10001;
+        OPPFASetup.MODIFY(TRUE);
+      END;
+
+      IF NOT Silent AND GUIALLOWED THEN
+        MESSAGE(Text10000);
+      Silent := FALSE;
+    END;
+
+    PROCEDURE GetOPPFASetup@5483220();
+    BEGIN
+      IF OPPFASetupRead THEN
+        EXIT;
+      IF NOT OPPFASetupRead THEN
+        OPPFASetup.GET;
+      OPPFASetupRead := TRUE;
+    END;
+
+    PROCEDURE SetSilent@5483221();
+    BEGIN
+      Silent := TRUE;
+    END;
+
+    PROCEDURE CheckFAforQty@5483241(FA@5483221 : Record 5600);
+    VAR
+      FALedgerEntry@5483227 : Record 5601;
+      PostedEntriesErr@5483220 : TextConst 'DEU=Sie dürfen %1 nur ändern, wenn noch keine Posten für %2 %3 gebucht wurden.;ENU=You must not modify %1 when already Entries are posted for %2 %3.';
+    BEGIN
+      FALedgerEntry.SETRANGE("FA No.",FA."No.");
+      IF FALedgerEntry.FINDFIRST THEN
+        ERROR(PostedEntriesErr,FA.FIELDCAPTION("With Quantity"),FA.TABLECAPTION,FA."No.");
+    END;
+
+    PROCEDURE CheckQtyAndAmt@5483222(FA@5483221 : Record 5600;Scrapping@5483231 : Boolean;Correction@5483233 : Boolean;DeprBookCode@5483229 : Code[10];Qty@5483227 : Decimal;Amount@5483228 : Decimal;FAPostingType@5483230 : 'Acquisition Cost,Depreciation,Write-Down,Appreciation,Custom 1,Custom 2,Disposal,Maintenance');
+    VAR
+      WithQtyErr@5483223 : TextConst 'DEU=Bitte geben Sie eine Menge an, wenn Sie für Anlage %1 buchen.;ENU=Please enter a Quantity, when posting Fixed Asset %1.';
+      WithoutQtyErr@5483222 : TextConst 'DEU=Sie dürfen keine Menge eingeben, wenn Sie für Anlage %1 buchen.;ENU=You must not enter a Quantity, when posting Fixed Asset %1.';
+      SameSignErr@5483224 : TextConst 'DEU=muss dasselbe Vorzeichen haben wie %1;ENU=must have the same sign as %1';
+      FADeprBook@5483225 : Record 5612;
+      DisposalQtyErr@5483226 : TextConst 'DEU=Menge Verkauf muss Anlagen Restmenge sein. Teilabgänge müssen über ein Anlagen Umbuchungsbuchblatt gebucht werden.;ENU=Quantity Disposal must be Remaining Quantity. Post Partial Retirement via FA Reclassification Journal Line.';
+      GenJnlLine@5483220 : Record 81;
+      AmountErr@5483232 : TextConst 'DEU=%1 muss 0 bei Verschrottung sein.;ENU=%1 must be 0 when scrapping is marked.';
+      WithoutQtyCorrAcquiErr@5483234 : TextConst 'DEU=Sie dürfen keine Menge angeben, wenn Sie nachtr. Anschaffungen für Anlage %1 buchen.;ENU=You must not enter a Quantity, when posting correction Acquisition Cost for Fixed Asset %1.';
+      WrongSignErr@5157802 : TextConst 'DEU=muss negativ sein.;ENU=must be negative.';
+      WithoutQtyPostingTypeErr@5157803 : TextConst 'DEU=Sie dürfen keine Menge bei %1 %2 angeben.;ENU=You must not enter a Quantity, when %1 %2.';
+    BEGIN
+      IF FA."With Quantity" THEN BEGIN
+        IF FAPostingType = FAPostingType::"Acquisition Cost" THEN BEGIN
+          IF FADeprBook.GET(FA."No.",DeprBookCode) THEN
+            FADeprBook.CALCFIELDS(Quantity);
+          IF FADeprBook.Quantity = 0 THEN BEGIN
+            IF Qty = 0 THEN
+              IF Amount > 0 THEN
+                ERROR(WithQtyErr,FA."No.");
+          END ELSE BEGIN
+            IF Qty <> 0 THEN
+              IF Amount > 0 THEN
+                ERROR(WithoutQtyCorrAcquiErr,FA."No.");
+          END;
+          IF Amount * Qty < 0 THEN
+            GenJnlLine.FIELDERROR(Quantity,STRSUBSTNO(SameSignErr,GenJnlLine.FIELDCAPTION(Amount)));
+        END ELSE IF FAPostingType = FAPostingType::Disposal THEN BEGIN
+          IF Qty = 0 THEN
+            ERROR(WithQtyErr,FA."No.");
+          IF Amount * Qty < 0 THEN
+            GenJnlLine.FIELDERROR(Quantity,STRSUBSTNO(SameSignErr,GenJnlLine.FIELDCAPTION(Amount)));
+          IF (Qty <> 0) AND NOT Correction THEN
+            IF FADeprBook.GET(FA."No.",DeprBookCode) THEN BEGIN
+              FADeprBook.CALCFIELDS(Quantity);
+              IF ABS(FADeprBook.Quantity) <> ABS(Qty) THEN
+                ERROR(DisposalQtyErr);
+              IF Amount = 0 THEN
+                IF (FADeprBook.Quantity + Qty) <> 0 THEN
+                  ERROR(WrongSignErr);
+            END;
+        END ELSE
+          IF Qty <> 0 THEN
+            ERROR(WithoutQtyPostingTypeErr,GenJnlLine.FIELDCAPTION("FA Posting Type"),GenJnlLine."FA Posting Type");
+      END;
+      IF NOT FA."With Quantity" THEN
+        IF Qty <> 0 THEN
+          ERROR(WithoutQtyErr,FA."No.");
+
+      IF FAPostingType = FAPostingType::Disposal THEN
+        IF Scrapping THEN
+          IF Amount <> 0 THEN
+            ERROR(AmountErr,GenJnlLine.FIELDCAPTION(Amount));
+    END;
+
+    PROCEDURE PrepareSalesPurch@5483223(VAR InvPostingBuffer@5483220 : Record 49;FaNo@5483221 : Code[20];QtyToInvoice@5483222 : Decimal);
+    VAR
+      FA@5483223 : Record 5600;
+      FADeprBook@5483224 : Record 5612;
+    BEGIN
+      FA.GET(FaNo);
+      IF FA."With Quantity" THEN BEGIN
+        IF InvPostingBuffer."FA Posting Type" = InvPostingBuffer."FA Posting Type"::"Acquisition Cost" THEN BEGIN
+          IF FADeprBook.GET(FaNo,InvPostingBuffer."Depreciation Book Code") THEN
+            FADeprBook.CALCFIELDS(Quantity);
+            IF FADeprBook.Quantity = 0 THEN
+              InvPostingBuffer.Quantity := QtyToInvoice;
+        END ELSE
+          InvPostingBuffer.Quantity := QtyToInvoice;
+      END;
+    END;
+
+    PROCEDURE PrepareFromWizard@5483250(VAR GenJnlLine@5483221 : Record 81;GenJnlLineWizard@5483220 : Record 81);
+    VAR
+      FA@5483222 : Record 5600;
+    BEGIN
+      FA.GET(GenJnlLineWizard."Account No.");
+      IF FA."With Quantity" THEN BEGIN
+        GenJnlLine.Quantity := GenJnlLineWizard.Quantity;
+        GenJnlLine.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CalcRoundingBookValue@5483225(DeprBookCode@5483222 : Code[10];DeprAmount@5483221 : Decimal;BookValue@5483220 : Decimal) : Decimal;
+    VAR
+      Signfactor@5483225 : Integer;
+      AmountDepr@5483224 : Decimal;
+      AmountBockDec@5483223 : Decimal;
+    BEGIN
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+      IF DeprSetup."Round Book Value in Per. Depr." THEN BEGIN
+        IF DeprAmount < 0 THEN
+          Signfactor := -1
+        ELSE
+          Signfactor := 1;
+
+        AmountDepr := ROUND(ABS(DeprAmount),1,'<');
+        AmountBockDec := ABS(BookValue) - ROUND(ABS(BookValue),1,'<');
+        DeprAmount := (AmountDepr + AmountBockDec) * Signfactor;
+
+        EXIT(ROUND(DeprAmount));
+      END ELSE
+        EXIT(DeprAmount);
+    END;
+
+    PROCEDURE CalcPmtDiscAmt@5483226(DeprBookCode@5483226 : Code[10];GenJnlLine@5483225 : Record 81;FAAmount@5483224 : Decimal;VATAmount@5483223 : Decimal;VAR FAPmtDiscPerc@5483222 : Decimal;VAR FAPmtDiscPossGross@5483221 : Decimal;VAR FAPmtDiscPossNet@5483220 : Decimal);
+    VAR
+      GenJnlLine2@5483227 : Record 81;
+    BEGIN
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+      IF NOT DeprSetup."Pmt. Disc. Acquisition Cost" THEN
+        EXIT;
+
+      IF GenJnlLine."Payment Discount FA Possible %" <> 0 THEN
+        FAPmtDiscPerc := GenJnlLine."Payment Discount FA Possible %"
+      ELSE BEGIN
+        IF GenJnlLine."Line No." <> 0 THEN BEGIN
+          GenJnlLine2.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+          GenJnlLine2.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+          GenJnlLine2.SETRANGE("Account Type",GenJnlLine."Account Type"::Vendor);
+          GenJnlLine2.SETRANGE("Document No.",GenJnlLine."Document No.");
+          GenJnlLine2.SETRANGE("Posting Date",GenJnlLine."Posting Date");
+          IF GenJnlLine2.FINDFIRST THEN
+            IF GenJnlLine2."Payment Discount %" <> 0 THEN
+              FAPmtDiscPerc := GenJnlLine2."Payment Discount %";
+        END;
+      END;
+      FAPmtDiscPossGross := ROUND((FAAmount + VATAmount) * FAPmtDiscPerc /100,GLSetup."Amount Rounding Precision");
+      FAPmtDiscPossNet := ROUND(FAAmount * FAPmtDiscPerc /100,GLSetup."Amount Rounding Precision");
+    END;
+
+    PROCEDURE SetDepriciation@5483227(DeprBookCode@5483223 : Code[10];FANo@5483222 : Code[20];PostingDate@5483225 : Date;VAR DeprUntilFAPostingDate@5483221 : Boolean;VAR DeprAcquisitionCost@5483220 : Boolean);
+    VAR
+      FADeprBook@5483224 : Record 5612;
+    BEGIN
+      IF DeprBookCode = '' THEN
+        EXIT;
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+      IF (NOT DeprSetup."Depr. until FA Posting Date") AND (NOT DeprSetup."Depr. Acquisition Cost") THEN
+        EXIT;
+
+      FADeprBook.GET(FANo,DeprBookCode);
+      FADeprBook.CALCFIELDS("Acquisition Cost",Depreciation,"Custom 1","Custom 2");
+      IF FADeprBook."Acquisition Cost" = 0 THEN
+        EXIT;
+
+      IF FADeprBook.Depreciation + FADeprBook."Custom 1" + FADeprBook."Custom 2" = 0 THEN
+        EXIT;
+
+      DeprUntilFAPostingDate := DeprSetup."Depr. until FA Posting Date";
+      IF PostingDate <> 0D THEN
+        IF GetFiscalYear(DeprBookCode,FADeprBook."Depreciation Starting Date") =
+           GetFiscalYear(DeprBookCode,PostingDate) THEN
+          DeprAcquisitionCost := DeprSetup."Depr. Acquisition Cost";
+    END;
+
+    PROCEDURE SetDepriciationDisposal@5483245(DeprBookCode@5483223 : Code[10];FANo@5483222 : Code[20];VAR DeprUntilFAPostingDate@5483221 : Boolean);
+    VAR
+      FADeprBook@5483224 : Record 5612;
+    BEGIN
+      IF DeprBookCode = '' THEN
+        EXIT;
+
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+      IF (NOT DeprSetup."Depr. until FA Post. Disposal") THEN
+        EXIT;
+
+      FADeprBook.GET(FANo,DeprBookCode);
+      FADeprBook.CALCFIELDS("Acquisition Cost");
+      IF FADeprBook."Acquisition Cost" = 0 THEN
+        EXIT;
+
+      DeprUntilFAPostingDate := DeprSetup."Depr. until FA Post. Disposal";
+    END;
+
+    PROCEDURE SetFAPostingDate@5483228(DeprBookCode@5483223 : Code[10];FANo@5483222 : Code[20];PostingDate@5483221 : Date;VAR FAPostingDate@5483220 : Date);
+    VAR
+      FADeprBook@5483226 : Record 5612;
+      FADateCalculation@5483225 : Codeunit 5617;
+      Date@5483224 : Date;
+    BEGIN
+      // No Function
+      EXIT;
+
+      IF DeprBookCode = '' THEN
+        EXIT;
+
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+      IF (DeprSetup."FA Post. Date Corr. Acq. Cost" = DeprSetup."FA Post. Date Corr. Acq. Cost"::" ")  THEN
+        EXIT;
+
+      FADeprBook.GET(FANo,DeprBookCode);
+      FADeprBook.CALCFIELDS("Acquisition Cost");
+      IF FADeprBook."Acquisition Cost" = 0 THEN
+        EXIT;
+
+      IF DeprSetup."FA Post. Date Corr. Acq. Cost" = DeprSetup."FA Post. Date Corr. Acq. Cost"::"Begin Fiscal Year" THEN
+        Date := FADateCalculation.GetFiscalYear(DeprBookCode,PostingDate)
+      ELSE
+        Date := CALCDATE('<-CY>',PostingDate);
+
+
+      IF FADeprBook."Acquisition Date" > Date THEN
+        FAPostingDate := FADeprBook."Acquisition Date"
+      ELSE
+        FAPostingDate := Date;
+    END;
+
+    PROCEDURE SetFAErrorEntryNoSales@5483229(VAR ToSalesLine@5483223 : Record 37;FromSalesLine@5483222 : Record 37;FromDocumentNo@5483221 : Code[20];FromPostingDate@5483220 : Date);
+    VAR
+      FALedgerEntry@5483224 : Record 5601;
+    BEGIN
+      IF FromSalesLine."Depreciation Book Code" = '' THEN
+        EXIT;
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(FromSalesLine."Depreciation Book Code") THEN
+        DeprSetup := OPPFASetup;
+      IF NOT DeprSetup."Set Error Entry No in Cr. Memo"  THEN
+        EXIT;
+      FALedgerEntry.SETCURRENTKEY("FA No.","Depreciation Book Code","FA Posting Category","FA Posting Type");
+      FALedgerEntry.SETRANGE("FA No.",FromSalesLine."No.");
+      FALedgerEntry.SETRANGE("Depreciation Book Code",FromSalesLine."Depreciation Book Code");
+      FALedgerEntry.SETRANGE("FA Posting Type",FALedgerEntry."FA Posting Type"::"Proceeds on Disposal");
+      FALedgerEntry.SETRANGE("Document Type",FALedgerEntry."Document Type"::Invoice);
+      FALedgerEntry.SETRANGE("Document No.",FromDocumentNo);
+      FALedgerEntry.SETRANGE("Posting Date",FromPostingDate);
+      IF FALedgerEntry.FINDFIRST THEN BEGIN
+        ToSalesLine."FA Error Entry No." := FALedgerEntry."Entry No.";
+        ToSalesLine."Depr. until FA Posting Date" := FALSE;
+      END;
+    END;
+
+    PROCEDURE SetFAErrorEntryNoPurch@5483265(VAR ToPurchLine@5483223 : Record 39;FromPurchLine@5483222 : Record 39;FromDocumentNo@5483221 : Code[20];FromPostingDate@5483220 : Date);
+    VAR
+      FALedgerEntry@5483224 : Record 5601;
+    BEGIN
+      IF FromPurchLine."Depreciation Book Code" = '' THEN
+        EXIT;
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(FromPurchLine."Depreciation Book Code") THEN
+        DeprSetup := OPPFASetup;
+      IF NOT DeprSetup."Set Error Entry No in Cr. Memo"  THEN
+        EXIT;
+      FALedgerEntry.SETCURRENTKEY("FA No.","Depreciation Book Code","FA Posting Category","FA Posting Type");
+      FALedgerEntry.SETRANGE("FA No.",FromPurchLine."No.");
+      FALedgerEntry.SETRANGE("Depreciation Book Code",FromPurchLine."Depreciation Book Code");
+      FALedgerEntry.SETRANGE("FA Posting Type",FALedgerEntry."FA Posting Type"::"Acquisition Cost");
+      FALedgerEntry.SETRANGE("Document Type",FALedgerEntry."Document Type"::Invoice);
+      FALedgerEntry.SETRANGE("Document No.",FromDocumentNo);
+      FALedgerEntry.SETRANGE("Posting Date",FromPostingDate);
+      IF FALedgerEntry.FINDFIRST THEN BEGIN
+        ToPurchLine."FA Error Entry No." := FALedgerEntry."Entry No.";
+        ToPurchLine."Depr. until FA Posting Date" := FALSE;
+        ToPurchLine."Depr. Acquisition Cost" := FALSE;
+      END;
+    END;
+
+    PROCEDURE SetFAVATCorrection@5483230(VAR GenJnlLine@5483221 : Record 81;FALedgEntry@5483220 : Record 5601);
+    BEGIN
+      GetOPPFASetup;
+      GenJnlLine.VALIDATE(Quantity,-FALedgEntry.Quantity);
+      IF NOT DeprSetup.GET(FALedgEntry."Depreciation Book Code") THEN
+        DeprSetup := OPPFASetup;
+      IF NOT DeprSetup."Set VAT in Correction Entry" THEN
+        EXIT;
+      GenJnlLine.VALIDATE(Amount,-(FALedgEntry.Amount+FALedgEntry."VAT Amount"));
+      GenJnlLine.VALIDATE("Gen. Posting Type",FALedgEntry."Gen. Posting Type");
+      GenJnlLine.VALIDATE("Gen. Bus. Posting Group",FALedgEntry."Gen. Bus. Posting Group");
+      GenJnlLine.VALIDATE("Gen. Prod. Posting Group",FALedgEntry."Gen. Prod. Posting Group");
+      GenJnlLine.VALIDATE("VAT Bus. Posting Group",FALedgEntry."VAT Bus. Posting Group");
+      GenJnlLine.VALIDATE("VAT Prod. Posting Group",FALedgEntry."VAT Prod. Posting Group");
+    END;
+
+    PROCEDURE InsertFACustVendLineCorrection@5483231(VAR GenJnlLine@5483221 : Record 81;FALedgEntry@5483220 : Record 5601);
+    VAR
+      GenJnlLineCust@5483223 : Record 81;
+      CLEntry@5483222 : Record 21;
+      VLEntry@5483224 : Record 25;
+    BEGIN
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(FALedgEntry."Depreciation Book Code") THEN
+        DeprSetup := OPPFASetup;
+      IF NOT DeprSetup."Insert AccountNo Line in Corr." THEN
+        EXIT;
+      IF FALedgEntry."FA Posting Type" = FALedgEntry."FA Posting Type"::"Proceeds on Disposal" THEN BEGIN
+        CLEntry.SETCURRENTKEY("Transaction No.");
+        CLEntry.SETRANGE("Transaction No.",FALedgEntry."Transaction No.");
+        IF CLEntry.FINDFIRST THEN BEGIN
+          WITH GenJnlLineCust DO BEGIN
+            GenJnlLineCust := GenJnlLine;
+            "Line No." := GenJnlLine."Line No." + 10000;
+            VALIDATE("Account Type",GenJnlLine."Account Type"::Customer);
+            VALIDATE("Account No.",CLEntry."Customer No.");
+            VALIDATE(Amount,-GenJnlLine.Amount);
+            Quantity := 0;
+            VALIDATE("Gen. Posting Type",0);
+            VALIDATE("Gen. Bus. Posting Group",'');
+            VALIDATE("Gen. Prod. Posting Group",'');
+            VALIDATE("VAT Bus. Posting Group",'');
+            VALIDATE("VAT Prod. Posting Group",'');
+            INSERT(TRUE);
+          END;
+        END;
+      END;
+      IF FALedgEntry."FA Posting Type" = FALedgEntry."FA Posting Type"::"Acquisition Cost" THEN BEGIN
+        VLEntry.SETCURRENTKEY("Transaction No.");
+        VLEntry.SETRANGE("Transaction No.",FALedgEntry."Transaction No.");
+        IF VLEntry.FINDFIRST THEN BEGIN
+          WITH GenJnlLineCust DO BEGIN
+            GenJnlLineCust := GenJnlLine;
+            "Line No." := GenJnlLine."Line No." + 10000;
+            VALIDATE("Account Type",GenJnlLine."Account Type"::Vendor);
+            VALIDATE("Account No.",VLEntry."Vendor No.");
+            VALIDATE(Amount,-GenJnlLine.Amount);
+            Quantity := 0;
+            VALIDATE("Gen. Posting Type",0);
+            VALIDATE("Gen. Bus. Posting Group",'');
+            VALIDATE("Gen. Prod. Posting Group",'');
+            VALIDATE("VAT Bus. Posting Group",'');
+            VALIDATE("VAT Prod. Posting Group",'');
+            INSERT(TRUE);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE PostFADuplicateFromPurchHeader@5483232(PurchHeader@5483220 : Record 38);
+    VAR
+      PurchInvLine@5483222 : Record 123;
+      PurchCrMemoLine@5483221 : Record 125;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GetOPPFASetup;
+      IF NOT OPPFASetup."Post copies automatically" THEN
+        EXIT;
+
+      IF PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice THEN BEGIN
+        IF PurchHeader."Last Posting No." <> '' THEN
+          PurchInvLine.SETRANGE("Document No.",PurchHeader."Last Posting No.")
+        ELSE
+          PurchInvLine.SETRANGE("Document No.",PurchHeader."No.");
+        PurchInvLine.SETRANGE(Type,PurchInvLine.Type::"Fixed Asset");
+        IF PurchInvLine.FINDSET THEN
+          REPEAT
+            GetTemplateAndBatchAndPost(PurchInvLine."Depreciation Book Code",PurchInvLine."Document No.",PurchInvLine."No.");
+          UNTIL PurchInvLine.NEXT = 0;
+      END ELSE IF PurchHeader."Document Type" = PurchHeader."Document Type"::"Credit Memo" THEN BEGIN
+        PurchCrMemoLine.SETRANGE("Document No.",PurchHeader."Last Posting No.");
+        PurchCrMemoLine.SETRANGE(Type,PurchInvLine.Type::"Fixed Asset");
+        IF PurchCrMemoLine.FINDSET THEN
+          REPEAT
+            GetTemplateAndBatchAndPost(PurchCrMemoLine."Depreciation Book Code",PurchCrMemoLine."Document No.",PurchCrMemoLine."No.");
+          UNTIL PurchInvLine.NEXT = 0;
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE PostFADuplicateFromSalesHeader@5483251(SalesHeader@5483220 : Record 36);
+    VAR
+      SalesInvLine@5483222 : Record 113;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GetOPPFASetup;
+      IF NOT OPPFASetup."Post copies automatically" THEN
+        EXIT;
+
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::Invoice THEN BEGIN
+        IF SalesHeader."Last Posting No." <> '' THEN
+          SalesInvLine.SETRANGE("Document No.",SalesHeader."Last Posting No.")
+        ELSE
+          SalesInvLine.SETRANGE("Document No.",SalesHeader."No.");
+        SalesInvLine.SETRANGE(Type,SalesInvLine.Type::"Fixed Asset");
+        IF SalesInvLine.FINDSET THEN
+          REPEAT
+            GetTemplateAndBatchAndPost(SalesInvLine."Depreciation Book Code",SalesInvLine."Document No.",SalesInvLine."No.");
+          UNTIL SalesInvLine.NEXT = 0;
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE PostFADuplicateFromGLRegister@5483244(RegisterNo@5483220 : Integer;GLRegister@5483223 : Boolean);
+    VAR
+      FARegister@5483221 : Record 5617;
+      FALedgerEntry@5483222 : Record 5601;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GetOPPFASetup;
+      IF NOT OPPFASetup."Post copies automatically" THEN
+        EXIT;
+      IF GLRegister THEN
+        FARegister.SETRANGE("G/L Register No.",RegisterNo)
+      ELSE
+        FARegister.SETRANGE("No.",RegisterNo);
+      IF FARegister.FINDFIRST THEN BEGIN
+        FALedgerEntry.SETRANGE("Entry No.",FARegister."From Entry No.",FARegister."To Entry No.");
+        FALedgerEntry.SETFILTER("FA Posting Type",'%1|%2',FALedgerEntry."FA Posting Type"::"Acquisition Cost",
+                                                          FALedgerEntry."FA Posting Type"::"Proceeds on Disposal");
+        IF FALedgerEntry.FINDSET THEN
+          REPEAT
+            GetTemplateAndBatchAndPost(FALedgerEntry."Depreciation Book Code",FALedgerEntry."Document No.",FALedgerEntry."FA No.");
+          UNTIL FALedgerEntry.NEXT = 0;
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE GetTemplateAndBatchAndPost@5483233(DeprBookCode@5483222 : Code[10];DocumentNo@5483221 : Code[20];FANo@5483220 : Code[20]);
+    VAR
+      FAJnlSetup@5483225 : Record 5605;
+      FaJnlLine@5483224 : Record 5621;
+      FADeprBook@5483223 : Record 5612;
+      DeprBook@5483226 : Record 5611;
+      GenJnlLine@5483227 : Record 81;
+      FAInsertGLAccount@5483228 : Codeunit 5601;
+      LineNo@5483229 : Integer;
+    BEGIN
+      FADeprBook.SETRANGE("FA No.",FANo);
+      FADeprBook.SETFILTER("Depreciation Book Code",'<>%1',DeprBookCode);
+      GetOPPFASetup;
+      IF FADeprBook.FINDSET THEN
+        REPEAT
+          IF DeprBook.GET(FADeprBook."Depreciation Book Code") THEN
+            IF NOT FAJnlSetup.GET(FADeprBook."Depreciation Book Code",USERID) THEN
+              FAJnlSetup.GET(FADeprBook."Depreciation Book Code",'');
+            IF (NOT DeprBook."G/L Integration - Acq. Cost") OR
+               (NOT DeprBook."G/L Integration - Disposal")
+            THEN BEGIN
+              FAJnlSetup.TESTFIELD("FA Jnl. Batch Name");
+              FAJnlSetup.TESTFIELD("FA Jnl. Template Name");
+
+              FaJnlLine.SETRANGE("Journal Template Name",FAJnlSetup."FA Jnl. Template Name");
+              FaJnlLine.SETRANGE("Journal Batch Name",FAJnlSetup."FA Jnl. Batch Name");
+              FaJnlLine.SETRANGE("Depreciation Book Code",FADeprBook."Depreciation Book Code");
+              FaJnlLine.SETRANGE("Document No.",DocumentNo);
+              FaJnlLine.SETRANGE("FA No.",FANo);
+              FaJnlLine.SETFILTER("FA Posting Type",'%1|%2',FaJnlLine."FA Posting Type"::"Acquisition Cost",
+                                                            FaJnlLine."FA Posting Type"::Disposal);
+              IF FaJnlLine.FINDFIRST THEN BEGIN
+                FaJnlLine.SETRANGE("FA Posting Type",FaJnlLine."FA Posting Type"::"Acquisition Cost");
+                IF FaJnlLine.FINDFIRST THEN
+                  IF NOT DeprBook."G/L Integration - Acq. Cost" THEN
+                    CODEUNIT.RUN(CODEUNIT::"FA Jnl.-Post Batch",FaJnlLine);
+                FaJnlLine.SETRANGE("FA Posting Type",FaJnlLine."FA Posting Type"::Disposal);
+                IF FaJnlLine.FINDFIRST THEN
+                  IF NOT DeprBook."G/L Integration - Disposal" THEN
+                    CODEUNIT.RUN(CODEUNIT::"FA Jnl.-Post Batch",FaJnlLine);
+              END;
+            END;
+            IF OPPFASetup."Post copies autom. G/L" THEN
+              IF DeprBook."G/L Integration - Acq. Cost" OR
+                 DeprBook."G/L Integration - Disposal"
+              THEN BEGIN
+                FAJnlSetup.TESTFIELD("Gen. Jnl. Batch Name");
+                FAJnlSetup.TESTFIELD("Gen. Jnl. Template Name");
+                GenJnlLine.RESET;
+                GenJnlLine.SETRANGE("Journal Template Name",FAJnlSetup."Gen. Jnl. Template Name");
+                GenJnlLine.SETRANGE("Journal Batch Name",FAJnlSetup."Gen. Jnl. Batch Name");
+                GenJnlLine.SETRANGE("Depreciation Book Code",FADeprBook."Depreciation Book Code");
+                GenJnlLine.SETRANGE("Document No.",DocumentNo);
+                GenJnlLine.SETRANGE("Account No.",FANo);
+                GenJnlLine.SETFILTER("FA Posting Type",'%1|%2',GenJnlLine."FA Posting Type"::"Acquisition Cost",
+                                                               GenJnlLine."FA Posting Type"::Disposal);
+                IF GenJnlLine.FINDFIRST THEN BEGIN
+                  GenJnlLine.SETRANGE("FA Posting Type",GenJnlLine."FA Posting Type"::"Acquisition Cost");
+                  IF GenJnlLine.FINDFIRST THEN
+                    IF DeprBook."G/L Integration - Acq. Cost" THEN BEGIN
+                      LineNo := FAInsertGLAccount.GetBalAcc(GenJnlLine);
+                      IF LineNo <> 0 THEN BEGIN
+                        GenJnlLine.SETRANGE("Depreciation Book Code");
+                        GenJnlLine.SETRANGE("FA Posting Type");
+                        GenJnlLine.SETRANGE("Account No.");
+                        GenJnlLine.SETRANGE("Line No.",GenJnlLine."Line No.",LineNo);
+                        CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLine);
+                      END;
+                    END;
+                  GenJnlLine.SETRANGE("FA Posting Type",GenJnlLine."FA Posting Type"::Disposal);
+                  IF GenJnlLine.FINDFIRST THEN
+                    IF DeprBook."G/L Integration - Disposal" THEN BEGIN
+                      LineNo := FAInsertGLAccount.GetBalAcc(GenJnlLine);
+                      IF LineNo <> 0 THEN BEGIN
+                        GenJnlLine.SETRANGE("Depreciation Book Code");
+                        GenJnlLine.SETRANGE("FA Posting Type");
+                        GenJnlLine.SETRANGE("Account No.");
+                        GenJnlLine.SETRANGE("Line No.",GenJnlLine."Line No.",LineNo);
+                        CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLine);
+                      END;
+                    END;
+                END;
+              END;
+        UNTIL FADeprBook.NEXT = 0;
+    END;
+
+    PROCEDURE SetScrappingFromGJLine@5483234(VAR FALedgEntry@5483221 : Record 5601;GenJnlLine@5483220 : Record 81);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      IF GenJnlLine."FA Posting Type" = GenJnlLine."FA Posting Type"::Disposal THEN
+        FALedgEntry.Scrapped := GenJnlLine.Scrapping;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE SetScrappingFromFAJLine@5483235(VAR FALedgEntry@5483221 : Record 5601;FAJnlLine@5483220 : Record 5621);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      IF FAJnlLine."FA Posting Type" = FAJnlLine."FA Posting Type"::Disposal THEN
+        FALedgEntry.Scrapped := FAJnlLine.Scrapping;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE SetScrappedDate@5483236(VAR FADeprBook@5483222 : Record 5612;FALedgEntry@5483221 : Record 5601;MinDate@5483220 : Date);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      IF FALedgEntry."FA Posting Type" = FALedgEntry."FA Posting Type"::"Proceeds on Disposal" THEN
+        IF FALedgEntry.Scrapped THEN
+          FADeprBook."Scrapped at Date" := MinDate
+        ELSE
+          FADeprBook."Scrapped at Date" := 0D;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE SetScrappingGJLineFromReverse@5483238(VAR GenJnlLine@5483220 : Record 81;FALedgEntry@5483221 : Record 5601);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GenJnlLine.Scrapping := FALedgEntry.Scrapped;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE SetScrappingFAJLineFromReverse@5483237(VAR FAJnlLine@5483220 : Record 5621;FALedgEntry@5483221 : Record 5601);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      FAJnlLine.Scrapping := FALedgEntry.Scrapped;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE TestAndGetScrappingGLAccount@5483246(FALedgEntry@5483220 : Record 5601;FAPostingGr@5483222 : Record 5606;FAPostingType@5483221 : 'Acquisition,Depr,WriteDown,Appr,Custom1,Custom2,Disposal,Maintenance,Gain,Loss,Book Value Gain,Book Value Loss';VAR GLAccNo@5483223 : Code[20]) : Boolean;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GLAccNo := '';
+      IF (FAPostingType = FAPostingType::"Book Value Loss") THEN BEGIN
+        IF FALedgEntry.Scrapped THEN BEGIN
+          FAPostingGr.TESTFIELD("Book Val. Acc. on Scrap (Loss)");
+          GLAccNo := FAPostingGr."Book Val. Acc. on Scrap (Loss)";
+        END ELSE BEGIN
+          FAPostingGr.TESTFIELD("Book Val. Acc. on Disp. (Loss)");
+          GLAccNo := FAPostingGr."Book Val. Acc. on Disp. (Loss)";
+        END;
+      END ELSE IF (FAPostingType = FAPostingType::Loss) THEN BEGIN
+        IF FALedgEntry.Scrapped THEN BEGIN
+          FAPostingGr.TESTFIELD("Losses Acc. on Scrapping");
+          GLAccNo := FAPostingGr."Losses Acc. on Scrapping";
+        END ELSE BEGIN
+          FAPostingGr.TESTFIELD("Losses Acc. on Disposal");
+          GLAccNo := FAPostingGr."Losses Acc. on Disposal";
+        END;
+      END;
+      IF GLAccNo <> '' THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE NewFAFromTemplateGJLine@5483247(VAR GenJnlLine@5483220 : Record 81);
+    VAR
+      CreateFAfromTemplate@5483221 : Page 5483224;
+      AccountTypeErr@5483222 : TextConst 'DEU=%1 oder %2 muss Anlage sein.;ENU=%1 or %2 must be Fixed Asset.';
+    BEGIN
+      IF (GenJnlLine."Account Type" = GenJnlLine."Account Type"::"Fixed Asset") OR
+         (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"Fixed Asset") THEN BEGIN
+        CreateFAfromTemplate.RUNMODAL;
+        IF (GenJnlLine."Account Type" = GenJnlLine."Account Type"::"Fixed Asset") AND
+           (GenJnlLine."Account No." = '') THEN
+          GenJnlLine.VALIDATE("Account No.",CreateFAfromTemplate.GetNewFANo);
+        IF (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"Fixed Asset") AND
+           (GenJnlLine."Bal. Account No." = '') THEN
+          GenJnlLine.VALIDATE("Bal. Account No.",CreateFAfromTemplate.GetNewFANo);
+      END ELSE
+        ERROR(AccountTypeErr,GenJnlLine.FIELDCAPTION("Account Type"),GenJnlLine.FIELDCAPTION("Bal. Account Type"));
+    END;
+
+    PROCEDURE NewFAFromTemplateFALine@5483248(VAR FAJnlLine@5483220 : Record 5621);
+    VAR
+      CreateFAfromTemplate@5483221 : Page 5483224;
+    BEGIN
+      CreateFAfromTemplate.RUNMODAL;
+      IF FAJnlLine."FA No." = '' THEN
+        FAJnlLine.VALIDATE("FA No.",CreateFAfromTemplate.GetNewFANo);
+    END;
+
+    PROCEDURE NewFAFromTemplatePurchLine@5483249(VAR PurchLine@5483220 : Record 39);
+    VAR
+      CreateFAfromTemplate@5483221 : Page 5483224;
+      PurchLine2@5483222 : Record 39;
+      FA@55483223 : Record 5600;
+      FirstFA@5483224 : Code[20];
+      LastFA@5483225 : Code[20];
+      Amt@5483227 : Decimal;
+      LineNo@5483228 : Integer;
+    BEGIN
+      CreateFAfromTemplate.SetPurchase;
+      CreateFAfromTemplate.RUNMODAL;
+      CreateFAfromTemplate.GetFirstFANoAndAmt(FirstFA,Amt);
+      LastFA := CreateFAfromTemplate.GetNewFANo;
+      IF FirstFA = LastFA THEN BEGIN
+        IF (PurchLine.Type = PurchLine.Type::"Fixed Asset") AND (PurchLine."No." = '') THEN
+          PurchLine.VALIDATE("No.",LastFA);
+      END ELSE BEGIN
+        IF (PurchLine."Line No." = 0) OR (PurchLine."No." <> '') THEN BEGIN
+          PurchLine2.SETRANGE("Document No.",PurchLine."Document No.");
+          PurchLine2.SETRANGE("Document Type",PurchLine."Document Type");
+          IF PurchLine2.FINDLAST THEN
+            LineNo := PurchLine2."Line No." + 10000;
+          CLEAR(PurchLine2);
+        END ELSE
+          LineNo := PurchLine."Line No.";
+
+        FA.SETRANGE("No.",FirstFA,LastFA);
+        IF FA.FINDSET THEN BEGIN
+          REPEAT
+            PurchLine2.TRANSFERFIELDS(PurchLine);
+            PurchLine2.VALIDATE("Line No.",LineNo);
+            PurchLine2.VALIDATE("No.",FA."No.");
+            PurchLine2.VALIDATE(Quantity,1);
+            PurchLine2.VALIDATE("Direct Unit Cost",Amt);
+            IF NOT PurchLine2.INSERT THEN
+              PurchLine2.MODIFY;
+            LineNo := LineNo + 10000;
+          UNTIL FA.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE ClearFANoReverseTA@5483252(FALedgEntry@5483220 : Record 5601) : Boolean;
+    VAR
+      FALedgEntry2@5483222 : Record 5601;
+      FALedgEntry3@5483221 : Record 5601;
+    BEGIN
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(FALedgEntry."Depreciation Book Code") THEN
+        DeprSetup := OPPFASetup;
+      IF (NOT DeprSetup."Clear FA No. when reverse TA") THEN
+        EXIT;
+      IF FALedgEntry2.GET(FALedgEntry."Entry No.") THEN BEGIN
+        FALedgEntry2."Canceled from FA No." := FALedgEntry2."FA No.";
+        FALedgEntry2."FA No." := '';
+        FALedgEntry2.MODIFY;
+      END;
+      IF FALedgEntry3.GET(FALedgEntry."Reversed Entry No.") THEN BEGIN
+        FALedgEntry3."Canceled from FA No." := FALedgEntry3."FA No.";
+        FALedgEntry3."FA No." := '';
+        FALedgEntry3.MODIFY;
+      END;
+      CODEUNIT.RUN(CODEUNIT::"FA Check Consistency",FALedgEntry);
+    END;
+
+    PROCEDURE CreateRoleFA@5483253();
+    VAR
+      Text001@5483220 : TextConst 'DEU=OPP-FA;ENU=OPP-FA';
+      Text002@5483221 : TextConst 'DEU=OPP-FA, SETUP;ENU=OPP-FA, SETUP';
+      Text003@5483222 : TextConst 'DEU=OPP-FA, USE;ENU=OPP-FA, USE';
+      Text004@5483223 : TextConst 'DEU=OPplus FA lesen;ENU=OPplus FA read';
+      Text005@5483224 : TextConst 'DEU=OPplus FA einrichten;ENU=OPplus FA setup';
+      Text006@5483225 : TextConst 'DEU=OPplus FA bearbeiten;ENU=OPplus FA use';
+      UserRole@5483226 : Record 2000000004;
+      Text1001@5483227 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5483228 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      OPPLicenseInfo.CreatePermission(Text001,0,5483220,5483224,1,0,0,0);
+      OPPLicenseInfo.CreatePermission(Text001,2,5483221,5483229,1,1,1,1);
+      OPPLicenseInfo.CreatePermission(Text001,3,5483220,5483228,1,1,1,1);
+      OPPLicenseInfo.CreatePermission(Text001,5,5483220,5483222,1,1,1,1);
+      OPPLicenseInfo.CreatePermission(Text001,8,5483221,5483229,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      OPPLicenseInfo.CreatePermission(Text002,0,5483220,5483220,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      OPPLicenseInfo.CreatePermission(Text003,0,5483221,5483224,1,1,1,1);
+      OPPLicenseInfo.CreatePermission(Text003,0,5483220,5483220,1,0,0,0);
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      OPPLicenseInfo.CreatePermission(Text1001,0,5483220,5483220,1,0,0,0);
+    END;
+
+    PROCEDURE SetUseDuplicationList@5483254(DeprBookCode@5483223 : Code[10];VAR UseDuplicationList@5483221 : Boolean);
+    VAR
+      DeprBook@5483224 : Record 5611;
+    BEGIN
+      IF DeprBookCode = '' THEN
+        EXIT;
+      GetOPPFASetup;
+      IF (NOT OPPFASetup."Use Duplication List") THEN
+        EXIT;
+      DeprBook.GET(DeprBookCode);
+      UseDuplicationList := DeprBook."Part of Duplication List";
+    END;
+
+    PROCEDURE ValidateFAFromFAJLine@5483255(VAR FAJnlLine@5483224 : Record 5621);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      FAJnlLine."Depr. until FA Posting Date" := FALSE;
+      FAJnlLine."Depr. Acquisition Cost" := FALSE;
+      FAJnlLine."Use Duplication List" := FALSE;
+      IF FAJnlLine."FA Error Entry No." <> 0 THEN
+        EXIT;
+      IF FAJnlLine."FA Posting Type" = FAJnlLine."FA Posting Type"::"Acquisition Cost" THEN BEGIN
+        SetDepriciation(FAJnlLine."Depreciation Book Code",FAJnlLine."FA No.",FAJnlLine."FA Posting Date",
+                        FAJnlLine."Depr. until FA Posting Date",FAJnlLine."Depr. Acquisition Cost");
+        IF NOT FAJnlLine."FA Reclassification Entry" THEN
+          SetUseDuplicationList(FAJnlLine."Depreciation Book Code",FAJnlLine."Use Duplication List");
+      END;
+      IF FAJnlLine."FA Posting Type" = FAJnlLine."FA Posting Type"::Disposal THEN BEGIN
+        IF NOT FAJnlLine.Correction THEN
+          SetDepriciationDisposal(FAJnlLine."Depreciation Book Code",FAJnlLine."FA No.",
+                                  FAJnlLine."Depr. until FA Posting Date");
+        SetUseDuplicationList(FAJnlLine."Depreciation Book Code",FAJnlLine."Use Duplication List");
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE ValidateFAFromGLJLine@5483256(VAR GenJnlLine@5483220 : Record 81;VAR GLAccount@5483221 : Record 15;FANo@5483222 : Code[20]);
+    VAR
+      FAPostingGroup@5483223 : Record 5606;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GenJnlLine."Depr. until FA Posting Date" := FALSE;
+      GenJnlLine."Depr. Acquisition Cost" := FALSE;
+      GenJnlLine."Use Duplication List" := FALSE;
+      IF GenJnlLine."FA Error Entry No." <> 0 THEN
+        EXIT;
+      IF GenJnlLine."FA Posting Type" = GenJnlLine."FA Posting Type"::"Acquisition Cost" THEN BEGIN
+        SetDepriciation(GenJnlLine."Depreciation Book Code",FANo,GenJnlLine."Posting Date",
+                        GenJnlLine."Depr. until FA Posting Date",GenJnlLine."Depr. Acquisition Cost");
+        IF NOT GenJnlLine."FA Reclassification Entry" THEN
+          SetUseDuplicationList(GenJnlLine."Depreciation Book Code",GenJnlLine."Use Duplication List");
+      END;
+      IF GenJnlLine."FA Posting Type" = GenJnlLine."FA Posting Type"::Disposal THEN BEGIN
+        IF NOT GenJnlLine.Correction THEN
+          SetDepriciationDisposal(GenJnlLine."Depreciation Book Code",FANo,
+                                  GenJnlLine."Depr. until FA Posting Date");
+        SetUseDuplicationList(GenJnlLine."Depreciation Book Code",GenJnlLine."Use Duplication List");
+        IF FAPostingGroup.GET(GenJnlLine."Posting Group") THEN BEGIN
+          FAPostingGroup.CALCFIELDS("FA Posting Group Setup Exists");
+          IF FAPostingGroup."FA Posting Group Setup Exists" THEN BEGIN
+            GLAccount."Gen. Bus. Posting Group" := '';
+            GLAccount."Gen. Prod. Posting Group" := '';
+            GLAccount."VAT Bus. Posting Group" := '';
+            GLAccount."VAT Prod. Posting Group" := '';
+          END;
+        END;
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE ValidateFAFromPurchLine@5483258(VAR PurchaseLine@5483224 : Record 39;PostingDate@5157802 : Date);
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      PurchaseLine."Depr. until FA Posting Date" := FALSE;
+      PurchaseLine."Depr. Acquisition Cost" := FALSE;
+      PurchaseLine."Use Duplication List" := FALSE;
+      IF PurchaseLine."FA Posting Type" = PurchaseLine."FA Posting Type"::"Acquisition Cost" THEN BEGIN
+        SetDepriciation(PurchaseLine."Depreciation Book Code",PurchaseLine."No.",PostingDate,
+                        PurchaseLine."Depr. until FA Posting Date",PurchaseLine."Depr. Acquisition Cost");
+        SetUseDuplicationList(PurchaseLine."Depreciation Book Code",PurchaseLine."Use Duplication List");
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE ValidateFAFromSalesLine@5483224(VAR SalesLine@5483224 : Record 37);
+    VAR
+      GLAccount@5483223 : Record 15;
+      DeprBook@5483220 : Record 5611;
+      FADeprBook@5483221 : Record 5612;
+      FAPostingSetup@5483222 : Record 5483223;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      SalesLine."Depr. until FA Posting Date" := FALSE;
+      SalesLine."Use Duplication List" := FALSE;
+      SetDepriciationDisposal(SalesLine."Depreciation Book Code",SalesLine."No.",
+                              SalesLine."Depr. until FA Posting Date");
+      SetUseDuplicationList(SalesLine."Depreciation Book Code",SalesLine."Use Duplication List");
+      DeprBook.GET(SalesLine."Depreciation Book Code");
+      IF DeprBook."Disposal Calculation Method" = DeprBook."Disposal Calculation Method"::Gross THEN BEGIN
+        FADeprBook.GET(SalesLine."No.",SalesLine."Depreciation Book Code");
+        IF FAPostingSetup.GET(FADeprBook."FA Posting Group",SalesLine."Gen. Bus. Posting Group") THEN BEGIN
+          IF FAPostingSetup."Sales Acc. on Disp. (Loss)" <> '' THEN BEGIN
+            GLAccount.GET(FAPostingSetup."Sales Acc. on Disp. (Loss)");
+            GLAccount.CheckGLAcc;
+            SalesLine.VALIDATE("Gen. Bus. Posting Group",GLAccount."Gen. Bus. Posting Group");
+            SalesLine.VALIDATE("Gen. Prod. Posting Group",GLAccount."Gen. Prod. Posting Group");
+            SalesLine.VALIDATE("VAT Bus. Posting Group",GLAccount."VAT Bus. Posting Group");
+            SalesLine.VALIDATE("VAT Prod. Posting Group",GLAccount."VAT Prod. Posting Group");
+            SalesLine."Tax Group Code" := GLAccount."Tax Group Code";
+          END;
+        END;
+      END;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE ClearUseDuplicationListFromDuplicate@5483259(VAR UseDuplicationList@5483220 : Boolean) : Boolean;
+    BEGIN
+      // gbedv FA ------------------------------------------------- BEGIN
+      GetOPPFASetup;
+      IF (NOT OPPFASetup."Use Duplication List") THEN
+        EXIT;
+      UseDuplicationList := FALSE;
+      // gbedv FA ------------------------------------------------- END
+    END;
+
+    PROCEDURE OnAfterValidatePostingDatePartialRetirement@5483260(VAR FAReclassJournalLine@5483220 : Record 5624;DateType@5483222 : Integer);
+    VAR
+      FADeprBook@5483223 : Record 5612;
+      PostPartialRetirementQst@5157802 : TextConst 'DEU=%1 %2 sollte nicht vor %3 %4  liegen. Wollen Sie den Teilabgang trotzdem buchen?;ENU=%1 %2 should not be earlier than %3 %4. Do you really want to post partial retirement?';
+    BEGIN
+      IF FADeprBook.GET(FAReclassJournalLine."FA No.",FAReclassJournalLine."Depreciation Book Code") THEN BEGIN
+        IF DateType = FAReclassJournalLine.FIELDNO("Posting Date") THEN
+          IF FAReclassJournalLine."Posting Date" <> 0D THEN
+            IF FAReclassJournalLine."Posting Date" > FADeprBook."Last Depreciation Date" THEN
+              IF NOT CONFIRM(STRSUBSTNO(PostPartialRetirementQst,
+                                        FADeprBook.FIELDCAPTION("Last Depreciation Date"),FADeprBook."Last Depreciation Date",
+                                        FAReclassJournalLine.FIELDCAPTION("Posting Date"),FAReclassJournalLine."Posting Date"),FALSE)
+              THEN ERROR('');
+        IF DateType = FAReclassJournalLine.FIELDNO("FA Posting Date") THEN
+          IF FAReclassJournalLine."FA Posting Date" <> 0D THEN
+            IF FAReclassJournalLine."FA Posting Date" > FADeprBook."Last Depreciation Date" THEN
+              IF NOT CONFIRM(STRSUBSTNO(PostPartialRetirementQst,
+                                        FADeprBook.FIELDCAPTION("Last Depreciation Date"),FADeprBook."Last Depreciation Date",
+                                        FAReclassJournalLine.FIELDCAPTION("FA Posting Date"),FAReclassJournalLine."FA Posting Date"),FALSE)
+              THEN ERROR('');
+      END;
+    END;
+
+    PROCEDURE CheckFAJLine@5483257(FA@5483223 : Record 5600;GenJnlLine@5483221 : Record 81;FAJnlLine@5483220 : Record 5621;GenJnlPosting@5483222 : Boolean);
+    BEGIN
+      IF GenJnlPosting THEN BEGIN
+        CheckQtyAndAmt(FA,GenJnlLine.Scrapping,GenJnlLine.Correction OR (GenJnlLine."FA Error Entry No." <> 0),GenJnlLine."Depreciation Book Code",
+                       GenJnlLine.Quantity,GenJnlLine.Amount,GenJnlLine."FA Posting Type"-1);
+        IF GenJnlLine."FA Posting Date" = 0D THEN
+          GenJnlLine."FA Posting Date" := GenJnlLine."Posting Date";
+        IF NOT GenJnlLine.Correction AND (GenJnlLine."FA Error Entry No." = 0) THEN
+          IF GenJnlLine."FA Posting Type" = GenJnlLine."FA Posting Type"::"Acquisition Cost" THEN
+            CheckDepr(GenJnlLine."Depreciation Book Code",FA."No.",GenJnlLine."FA Posting Date",GenJnlLine."Depr. Acquisition Cost");
+      END ELSE BEGIN
+        CheckQtyAndAmt(FA,FAJnlLine.Scrapping,FAJnlLine.Correction OR (FAJnlLine."FA Error Entry No." <> 0),FAJnlLine."Depreciation Book Code",
+                       FAJnlLine.Quantity,FAJnlLine.Amount,FAJnlLine."FA Posting Type");
+        IF FAJnlLine."FA Posting Type" = FAJnlLine."FA Posting Type"::"Acquisition Cost" THEN
+          CheckDepr(FAJnlLine."Depreciation Book Code",FA."No.",FAJnlLine."FA Posting Date",FAJnlLine."Depr. Acquisition Cost");
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckDepr@5483271(DeprBookCode@5483223 : Code[10];FANo@5483222 : Code[20];FAPostingDate@5483221 : Date;DeprAcquisitionCost@5483227 : Boolean);
+    VAR
+      FADeprBook@5483220 : Record 5612;
+      FALedgerEntry@5483226 : Record 5601;
+      LastDeprDateCalcMonth@5483224 : Date;
+      PostCorrAcqCostQst@5483228 : TextConst 'DEU=Für %1 %2 wurde per %3 noch keine periodische AfA gebucht. Wenn Sie die nachtr. Anschaffungkosten per %4 jetzt buchen, kann die periodische AfA per %3 nicht mehr gebucht werden. Wollen Sie fortfahren?;ENU=There is no periodic depreciation for %1 %2 on %3 posted. If you post this correction of acquisition cost on %4, you cannot post periodic depreciation on %3. Would you continue?';
+      PostCorrAcqCostErr@5157802 : TextConst 'DEU=Für %1 %2 wurde per %3 noch keine periodische AfA gebucht. Wenn Sie die nachtr. Anschaffungkosten per %4 jetzt buchen, kann die periodische AfA per %3 nicht mehr gebucht werden.;ENU=There is no periodic depreciation for %1 %2 on %3 posted. If you post this correction of acquisition cost on %4, you cannot post periodic depreciation on %3.';
+      LastDeprDateCalcYear@5483225 : Date;
+      NextDeprDateCalcYear@5483229 : Date;
+      DeprAcquisitionCostErr@5483230 : TextConst 'DEU=Für %1 %2 wurde die AfA bereits bis zum %3 berechnet und gebucht. Wenn Sie die nachtr. Anschaffungkosten per %4 jetzt buchen, würden die gebuchten AfA-Beträge ab %5 auch korrigiert werden.;ENU=There is already periodic depreciation for %1 %2 until %3 posted. If you post this correction of acquisition cost on %4, posted periodic depreciation will correct from %5.';
+    BEGIN
+      IF DeprBookCode = '' THEN
+        EXIT;
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+      IF NOT DeprSetup."Check Depr. on Corr. Acq. Cost" THEN
+        EXIT;
+
+      IF FADeprBook.GET(FANo,DeprBookCode) THEN BEGIN
+        FADeprBook.CALCFIELDS("Acquisition Cost");
+        IF FADeprBook."Acquisition Cost" = 0 THEN
+          EXIT;
+        IF FADeprBook."Depreciation Method" = FADeprBook."Depreciation Method"::Manual THEN
+          EXIT;
+      END;
+
+      // Posting Date is last day of the month
+      LastDeprDateCalcMonth := CALCDATE('<CM>',FAPostingDate);
+      IF LastDeprDateCalcMonth = FAPostingDate THEN BEGIN
+        FALedgerEntry.SETRANGE("FA No.",FANo);
+        FALedgerEntry.SETRANGE("Depreciation Book Code",DeprBookCode);
+        FALedgerEntry.SETRANGE("FA Posting Date",LastDeprDateCalcMonth);
+        FALedgerEntry.SETRANGE("FA Posting Type",FALedgerEntry."FA Posting Type"::Depreciation);
+        IF NOT FALedgerEntry.ISEMPTY THEN
+          EXIT;
+      END;
+      LastDeprDateCalcMonth := CALCDATE('<-CM-1D>',FAPostingDate);
+      LastDeprDateCalcYear := CALCDATE('<-CM-1D>',GetFiscalYear(DeprBookCode,FAPostingDate));
+
+      // New fiscal year without posting Depr. -> ERROR
+      IF LastDeprDateCalcYear > FADeprBook."Depreciation Starting Date" THEN BEGIN
+        FALedgerEntry.SETRANGE("FA No.",FANo);
+        FALedgerEntry.SETRANGE("Depreciation Book Code",DeprBookCode);
+        FALedgerEntry.SETRANGE("FA Posting Date",LastDeprDateCalcYear);
+        FALedgerEntry.SETRANGE("FA Posting Type",FALedgerEntry."FA Posting Type"::Depreciation);
+        IF FALedgerEntry.ISEMPTY THEN
+          ERROR(STRSUBSTNO(PostCorrAcqCostErr,FALedgerEntry.FIELDCAPTION("FA No."),FANo,
+                           LastDeprDateCalcYear,FAPostingDate));
+      END;
+      // New month without posting Depr. -> CONFIRM
+      IF LastDeprDateCalcMonth > FADeprBook."Depreciation Starting Date" THEN BEGIN
+        FALedgerEntry.SETRANGE("FA No.",FANo);
+        FALedgerEntry.SETRANGE("Depreciation Book Code",DeprBookCode);
+        FALedgerEntry.SETRANGE("FA Posting Date",LastDeprDateCalcMonth);
+        FALedgerEntry.SETRANGE("FA Posting Type",FALedgerEntry."FA Posting Type"::Depreciation);
+        IF FALedgerEntry.ISEMPTY THEN
+          // New month without posting Depr. -> CONFIRM
+          IF NOT CONFIRM(STRSUBSTNO(PostCorrAcqCostQst,FALedgerEntry.FIELDCAPTION("FA No."),FANo,
+                                                       LastDeprDateCalcMonth,FAPostingDate),FALSE)
+          THEN
+            ERROR('');
+      END;
+
+      // Depreciation already posted in new fiscal year -> ERROR
+      IF DeprAcquisitionCost THEN BEGIN
+        NextDeprDateCalcYear := CALCDATE('<+1Y>',LastDeprDateCalcYear);
+        IF FADeprBook."Last Depreciation Date" > NextDeprDateCalcYear THEN
+          ERROR(DeprAcquisitionCostErr,FALedgerEntry.FIELDCAPTION("FA No."),FANo,FADeprBook."Last Depreciation Date",FAPostingDate,CALCDATE('<+1D>',NextDeprDateCalcYear));
+      END;
+    END;
+
+    PROCEDURE GetSalesAccNo@5483266(TempFAGLPostBuf@5483221 : TEMPORARY Record 5637;VAR FAPostingGr@5483220 : Record 5606);
+    VAR
+      FALedgerEntry@5483222 : Record 5601;
+      DeprBook@5483223 : Record 5611;
+      FAPostingSetup@5483224 : Record 5483223;
+    BEGIN
+      IF FALedgerEntry.GET(TempFAGLPostBuf."FA Entry No.") THEN BEGIN
+        DeprBook.GET(FALedgerEntry."Depreciation Book Code");
+        IF DeprBook."Disposal Calculation Method" = DeprBook."Disposal Calculation Method"::Gross THEN BEGIN
+          IF FAPostingSetup.GET(FAPostingGr.Code,FALedgerEntry."Gen. Bus. Posting Group") THEN BEGIN
+            IF FAPostingSetup."Sales Acc. on Disp. (Loss)" <> '' THEN BEGIN
+              FAPostingGr."Sales Acc. on Disp. (Gain)" := FAPostingSetup."Sales Acc. on Disp. (Gain)";
+              FAPostingGr."Sales Acc. on Disp. (Loss)" := FAPostingSetup."Sales Acc. on Disp. (Loss)";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFiscalYear@5483270(DeprBookCode@5483220 : Code[10];EndingDate@5483221 : Date) : Date;
+    VAR
+      DeprBook@5483222 : Record 5611;
+      AccountingPeriod@5483223 : Record 50;
+    BEGIN
+      WITH DeprBook DO BEGIN
+        GET(DeprBookCode);
+        IF "New Fiscal Year Starting Date" > 0D THEN BEGIN
+          IF "New Fiscal Year Starting Date" > EndingDate THEN
+            EXIT(0D);
+          EXIT("New Fiscal Year Starting Date");
+        END;
+      END;
+      WITH AccountingPeriod DO BEGIN
+        SETRANGE("New Fiscal Year",TRUE);
+        SETRANGE("Starting Date",0D,EndingDate);
+        IF FINDLAST THEN
+          EXIT("Starting Date");
+        EXIT(0D);
+      END;
+    END;
+
+    PROCEDURE FillAllocationBufferFromFA@5483273(FALedgerEntry@5483222 : Record 5601;VAR TempFAGLPostBuf@5483241 : TEMPORARY Record 5637;FAPostingType@5483240 : 'Acquisition,Depr,WriteDown,Appr,Custom1,Custom2,Disposal,Maintenance,Gain,Loss,Book Value Gain,Book Value Loss';AllocAmount@5483239 : Decimal;TotalAllocAmount@5483228 : Decimal;DeprBookCode@5483238 : Code[10];PostingGrCode@5483237 : Code[10];GlobalDim1Code@5483236 : Code[20];GlobalDim2Code@5483235 : Code[20];GLAccNo@5483254 : Code[20];DimSetID@5483227 : Integer;VAR NextEntryNo@5483244 : Integer;GLEntryNo@5483245 : Integer;VAR NumberOfEntries@5483246 : Integer;AutomaticEntry@5483225 : Boolean;Correction@5483221 : Boolean;OrgGenJnlLine@5483242 : Boolean;NetDisp@5483243 : Boolean) Result : Boolean;
+    VAR
+      OPPFAAlloc@5483220 : Record 5483224;
+      FAGLPostBuf@5483229 : Record 5637;
+      DimMgt@5483234 : Codeunit 408;
+      DepreciationCalc@5483226 : Codeunit 5616;
+      TotalPercent@5483223 : Decimal;
+      NewAmount@5483224 : Decimal;
+      No@5483230 : ARRAY [10] OF Code[20];
+      DimensionSetIDArr@5483232 : ARRAY [10] OF Integer;
+      TableID@5483231 : ARRAY [10] OF Integer;
+      AllocateErr@5157802 : TextConst 'DEU=Sie können nicht mehr als 100 Prozent für %1 %2 und Anlagenbuchungsart %3 verteilen.;ENU=You can not allocate more than 100 percent for %1 %2 and FA Postingtype %3 .';
+    BEGIN
+      GetOPPFASetup;
+      IF NOT DeprSetup.GET(DeprBookCode) THEN
+        DeprSetup := OPPFASetup;
+
+      IF DeprSetup."Do not use FA Allocations" THEN
+        EXIT;
+      OPPFAAlloc.SETRANGE("FA No.",FALedgerEntry."FA No.");
+      OPPFAAlloc.SETRANGE("Allocation Type",FAPostingType);
+      OPPFAAlloc.SETFILTER("Valid from",'<=%1',FALedgerEntry."Posting Date");
+      IF OPPFAAlloc.FINDLAST THEN
+        OPPFAAlloc.SETRANGE("Valid from",OPPFAAlloc."Valid from");
+      IF OPPFAAlloc.FINDSET THEN
+        WITH OPPFAAlloc DO BEGIN
+        IF FINDSET THEN
+          REPEAT
+            IF (OPPFAAlloc."Account No." = '') AND ("Allocation %" > 0) THEN
+              TESTFIELD("Account No.");
+            TotalPercent := TotalPercent + "Allocation %";
+            NewAmount :=
+              DepreciationCalc.CalcRounding(DeprBookCode,AllocAmount * TotalPercent / 100) - TotalAllocAmount;
+            TotalAllocAmount := TotalAllocAmount + NewAmount;
+            IF ABS(TotalAllocAmount) > ABS(AllocAmount) THEN
+              NewAmount := AllocAmount - (TotalAllocAmount - NewAmount);
+            CLEAR(FAGLPostBuf);
+            FAGLPostBuf."Account No." := "Account No.";
+
+            DimensionSetIDArr[2] := "Dimension Set ID";
+            FAGLPostBuf."Dimension Set ID" :=
+              DimMgt.GetCombinedDimensionSetID(
+                DimensionSetIDArr,FAGLPostBuf."Global Dimension 1 Code",FAGLPostBuf."Global Dimension 2 Code");
+
+            FAGLPostBuf.Amount := NewAmount;
+            FAGLPostBuf."Automatic Entry" := AutomaticEntry;
+            FAGLPostBuf.Correction := Correction;
+            FAGLPostBuf."FA Posting Group" := PostingGrCode;
+            FAGLPostBuf."FA Allocation Type" := "Allocation Type";
+            FAGLPostBuf."FA Allocation Line No." := "Line No.";
+            IF NewAmount <> 0 THEN BEGIN
+              CheckFAAllocDim(OPPFAAlloc,FAGLPostBuf."Dimension Set ID");
+              InsertBufferEntry(TempFAGLPostBuf,FAGLPostBuf,OrgGenJnlLine,NetDisp,
+                                NextEntryNo,GLEntryNo,NumberOfEntries);
+              Result := TRUE;
+            END;
+          UNTIL NEXT = 0;
+        IF TotalPercent > 100 THEN
+            ERROR(AllocateErr,FALedgerEntry.FIELDCAPTION("FA No."),FALedgerEntry."FA No.",
+                              OPPFAAlloc."Allocation Type");
+        IF ABS(TotalAllocAmount) < ABS(AllocAmount) THEN BEGIN
+          IF TotalPercent = 100 THEN BEGIN
+            // NAV 2013 R2 and Higher, for older Versions insert Key in Table 5637
+            TempFAGLPostBuf.SETCURRENTKEY(Amount);
+            IF TotalAllocAmount > 0 THEN
+              TempFAGLPostBuf.FINDLAST
+            ELSE
+              TempFAGLPostBuf.FINDFIRST;
+            TempFAGLPostBuf.Amount := TempFAGLPostBuf.Amount + (AllocAmount - TotalAllocAmount);
+            TempFAGLPostBuf.MODIFY;
+            TempFAGLPostBuf.RESET;
+            Result := TRUE;
+          END ELSE BEGIN
+            NewAmount := AllocAmount - TotalAllocAmount;
+            CLEAR(FAGLPostBuf);
+            FAGLPostBuf."Account No." := GLAccNo;
+            FAGLPostBuf.Amount := NewAmount;
+            FAGLPostBuf."Global Dimension 1 Code" := GlobalDim1Code;
+            FAGLPostBuf."Global Dimension 2 Code" := GlobalDim2Code;
+            TableID[1] := DATABASE::"G/L Account";
+            No[1] := GLAccNo;
+            FAGLPostBuf."Dimension Set ID" :=
+              DimMgt.GetDefaultDimID(TableID,No,'',FAGLPostBuf."Global Dimension 1 Code",
+                FAGLPostBuf."Global Dimension 2 Code",DimSetID,0);
+            FAGLPostBuf."Automatic Entry" := AutomaticEntry;
+            FAGLPostBuf.Correction := Correction;
+            IF NewAmount <> 0 THEN;
+              InsertBufferEntry(TempFAGLPostBuf,FAGLPostBuf,OrgGenJnlLine,NetDisp,
+                                NextEntryNo,GLEntryNo,NumberOfEntries);
+            Result := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckFAAllocDim@5157802(VAR OPPFAAllocation@5157803 : Record 5483224;DimSetID@5157802 : Integer);
+    VAR
+      Text000@5483221 : TextConst 'DEU=Die Kombination der im %1 %2, %3, %4 verwendeten Dimensionen ist gesperrt. %5;ENU=The combination of dimensions used in %1 %2, %3, %4 is blocked. %5';
+      Text001@5483220 : TextConst 'DEU=Eine im %1 %2, %3, %4 verwendete Dimension hat einen Fehler hervorgerufen. %5;ENU=A dimension used in %1 %2, %3, %4 has caused an error. %5';
+      DimMgt@5157806 : Codeunit 408;
+      TableID@5157805 : ARRAY [10] OF Integer;
+      No@5157804 : ARRAY [10] OF Code[20];
+    BEGIN
+      IF NOT DimMgt.CheckDimIDComb(DimSetID) THEN
+        ERROR(
+          Text000,
+          OPPFAAllocation.TABLECAPTION,OPPFAAllocation."FA No.",OPPFAAllocation."Allocation Type",OPPFAAllocation."Line No.",
+          DimMgt.GetDimCombErr);
+      TableID[1] := DimMgt.TypeToTableID1(0);
+      No[1] := OPPFAAllocation."Account No.";
+      IF NOT DimMgt.CheckDimValuePosting(TableID,No,DimSetID) THEN
+        ERROR(
+          Text001,
+          OPPFAAllocation.TABLECAPTION,OPPFAAllocation."FA No.",OPPFAAllocation."Allocation Type",OPPFAAllocation."Line No.",
+          DimMgt.GetDimValuePostingErr);
+    END;
+
+    LOCAL PROCEDURE InsertBufferEntry@5157803(VAR TempFAGLPostBuf@5483220 : TEMPORARY Record 5637;FAGLPostBuf@5483223 : Record 5637;OrgGenJnlLine@5483224 : Boolean;NetDisp@5483225 : Boolean;VAR NextEntryNo@5483222 : Integer;GLEntryNo@5483221 : Integer;VAR NumberOfEntries@5483226 : Integer);
+    BEGIN
+      IF TempFAGLPostBuf.FINDLAST THEN
+        NextEntryNo := TempFAGLPostBuf."Entry No." + 1
+      ELSE
+        NextEntryNo := GLEntryNo;
+      TempFAGLPostBuf := FAGLPostBuf;
+      TempFAGLPostBuf."Entry No." := NextEntryNo;
+      TempFAGLPostBuf."Original General Journal Line" := OrgGenJnlLine;
+      TempFAGLPostBuf."Net Disposal" := NetDisp;
+      TempFAGLPostBuf.INSERT;
+      NumberOfEntries := NumberOfEntries + 1;
+    END;
+
+    PROCEDURE ReverseInsertFromFAEntry@5483275(VAR TempReversalEntry@5483220 : TEMPORARY Record 179;VAR TempRevertTransactionNo@5483221 : TEMPORARY Record 2000000026;VAR FALedgEntry@5483222 : Record 5601;Number@5483223 : Integer;RevType@5483224 : 'Transaction,Register';VAR NextLineNo@5483225 : Integer);
+    VAR
+      FALedgerEntry2@5483227 : Record 5601;
+      FA@5483226 : Record 5600;
+    BEGIN
+      // only NAV 2017 CU 04 / NAV 2016 CU 17 / NAV 2015 CU 29 / NAV 2013 R2 CU 40 and higher
+      TempRevertTransactionNo.FINDSET;
+      REPEAT
+        IF RevType = RevType::Transaction THEN
+          FALedgerEntry2.SETRANGE("Transaction No.",TempRevertTransactionNo.Number);
+        IF RevType = RevType::Register THEN
+          FALedgerEntry2.SETFILTER("G/L Entry No.",FORMAT(FALedgEntry.GETFILTER("G/L Entry No.")));
+        IF FALedgerEntry2.FINDSET THEN
+          REPEAT
+            TempReversalEntry.SETRANGE("Entry Type",TempReversalEntry."Entry Type"::"Fixed Asset");
+            TempReversalEntry.SETRANGE("Entry No.",FALedgerEntry2."Entry No.");
+            IF NOT TempReversalEntry.FINDFIRST THEN BEGIN
+              TempReversalEntry.RESET;
+              CLEAR(TempReversalEntry);
+              IF RevType = RevType::Register THEN
+                TempReversalEntry."G/L Register No." := Number;
+                  TempReversalEntry."Reversal Type" := RevType;
+              TempReversalEntry."Entry Type" := TempReversalEntry."Entry Type"::"Fixed Asset";
+              TempReversalEntry."Entry No." := FALedgerEntry2."Entry No.";
+              FA.GET(FALedgerEntry2."FA No.");
+              TempReversalEntry."Account No." := FA."No.";
+              TempReversalEntry."Account Name" := FA.Description;
+              TempReversalEntry."Posting Date" := FALedgerEntry2."Posting Date";
+              TempReversalEntry."FA Posting Category" := FALedgerEntry2."FA Posting Category";
+              TempReversalEntry."FA Posting Type" := FALedgerEntry2."FA Posting Type" + 1;
+              TempReversalEntry."Source Code" := FALedgerEntry2."Source Code";
+              TempReversalEntry."Journal Batch Name" := FALedgerEntry2."Journal Batch Name";
+              TempReversalEntry."Transaction No." := FALedgerEntry2."Transaction No.";
+              TempReversalEntry.Description := FALedgerEntry2.Description;
+              TempReversalEntry."Amount (LCY)" := FALedgerEntry2.Amount;
+              TempReversalEntry."Debit Amount (LCY)" := FALedgerEntry2."Debit Amount";
+              TempReversalEntry."Credit Amount (LCY)" := FALedgerEntry2."Credit Amount";
+              TempReversalEntry."VAT Amount" := FALedgerEntry2."VAT Amount";
+              TempReversalEntry."Document Type" := FALedgerEntry2."Document Type";
+              TempReversalEntry."Document No." := FALedgerEntry2."Document No.";
+              TempReversalEntry."Bal. Account Type" := FALedgerEntry2."Bal. Account Type";
+              TempReversalEntry."Bal. Account No." := FALedgerEntry2."Bal. Account No.";
+              IF FALedgerEntry2."FA Posting Type" <> FALedgerEntry2."FA Posting Type"::"Salvage Value" THEN BEGIN
+                TempReversalEntry."Line No." := NextLineNo;
+                NextLineNo := NextLineNo + 1;
+                TempReversalEntry.INSERT;
+              END;
+              IF FALedgEntry.GETFILTER("Transaction No.") <> '' THEN
+                FALedgEntry.SETFILTER("Transaction No.",FALedgEntry.GETFILTER("Transaction No.")+'|'+FORMAT(TempRevertTransactionNo.Number));
+            END;
+          UNTIL FALedgerEntry2.NEXT = 0;
+      UNTIL TempRevertTransactionNo.NEXT = 0;
+      TempReversalEntry.RESET;
+    END;
+
+    PROCEDURE FillFAQuanity@5483276(FaNo@5483220 : Code[20];Quantity@5483221 : Integer);
+    VAR
+      FixedAsset@5483222 : Record 5600;
+      FALedgerEntry@5483223 : Record 5601;
+      FADeprBook@5483224 : Record 5612;
+    BEGIN
+      FixedAsset.GET(FaNo);
+      FixedAsset.TESTFIELD("With Quantity",FALSE);
+      FixedAsset."With Quantity" := TRUE;
+      FixedAsset.MODIFY;
+
+      FADeprBook.SETRANGE("FA No.",FaNo);
+      FALedgerEntry.SETRANGE("FA No.",FaNo);
+      FALedgerEntry.SETRANGE("FA Posting Type",FALedgerEntry."FA Posting Type"::"Acquisition Cost");
+      FALedgerEntry.SETFILTER(Amount,'>0');
+      IF FADeprBook.FINDSET THEN BEGIN
+        REPEAT
+          FADeprBook.CALCFIELDS(Quantity);
+          FADeprBook.TESTFIELD(Quantity,0);
+          FADeprBook.TESTFIELD("Disposal Date",0D);
+          FALedgerEntry.SETRANGE("Depreciation Book Code",FADeprBook."Depreciation Book Code");
+          IF FALedgerEntry.FINDSET(TRUE) THEN BEGIN
+            FALedgerEntry.Quantity := Quantity;
+            FALedgerEntry.MODIFY;
+          END;
+        UNTIL FADeprBook.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "---ReportFunctions"@5483243();
+    BEGIN
+    END;
+
+    PROCEDURE InsertTempFAClass@5483239(VAR FAClass@5483220 : TEMPORARY Record 5607);
+    VAR
+      FALedgerEntry@5483221 : Record 5601;
+      FAClass2@5483222 : Record 5607;
+    BEGIN
+      FALedgerEntry.SETRANGE("FA Class Code",'');
+      IF FALedgerEntry.FINDFIRST THEN BEGIN
+        FAClass.Code := '';
+        FAClass.Name := '*****';
+        FAClass.INSERT;
+      END;
+      IF FAClass2.FINDSET THEN
+        REPEAT
+          FAClass := FAClass2;
+          FAClass.INSERT;
+        UNTIL FAClass2.NEXT = 0;
+    END;
+
+    PROCEDURE CalcUseFullLifeText@5483240(FANo@5157803 : Code[20];DeprBookCode@5157802 : Code[10]) : Text[30];
+    VAR
+      FADeprBook@5157808 : Record 5612;
+      Years@5157807 : Integer;
+      Months@5157806 : Integer;
+      YearText@5157805 : Text[30];
+      MonthText@5157804 : Text[30];
+    BEGIN
+      FADeprBook.GET(FANo,DeprBookCode);
+
+      IF (FADeprBook."No. of Depreciation Months" <> 0) THEN BEGIN
+
+        Years := (FADeprBook."No. of Depreciation Months" DIV 12);
+        Months := ((FADeprBook."No. of Depreciation Months" DIV 1) - (Years * 12));
+
+        IF STRLEN(FORMAT(Years)) = 1 THEN
+          YearText  := '0' + FORMAT(Years)
+        ELSE
+          YearText := FORMAT(Years);
+
+        IF STRLEN(FORMAT(Months)) = 1 THEN
+          MonthText := '0' + FORMAT(Months)
+        ELSE
+          MonthText := FORMAT(Months);
+
+        EXIT(STRSUBSTNO('%1/%2',YearText,MonthText));
+      END ELSE
+        EXIT(' ');
+    END;
+
+    PROCEDURE SkipRecord@5483242(FA@5483220 : Record 5600;FADeprBook@5483221 : Record 5612;StartingDate@5483222 : Date;EndingDate@5483223 : Date) : Boolean;
+    BEGIN
+      EXIT(
+        FA.Inactive OR
+        (FADeprBook."Acquisition Date" = 0D) OR
+        (FADeprBook."Acquisition Date" > EndingDate) OR
+        (FADeprBook."Disposal Date" <> 0D) AND (FADeprBook."Disposal Date" < StartingDate));
+    END;
+
+    PROCEDURE MakeGroupHeadLine@5483267(FixedAsset@5483220 : Record 5600;GroupTotals@5483226 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';VAR GroupHeadLine@5483225 : ARRAY [2] OF Text);
+    VAR
+      FA@5483224 : Record 5600;
+      FA_PostingGroup@5483223 : Record 5606;
+      FA_Class@5483222 : Record 5607;
+      FA_Subclass@5483221 : Record 5608;
+      GLAccount@5157802 : Record 15;
+    BEGIN
+      GroupHeadLine[1] := '';
+      GroupHeadLine[2] := '';
+      WITH FixedAsset DO
+        CASE GroupTotals OF
+          GroupTotals::"FA Class":
+            BEGIN
+              GroupHeadLine[1] := "FA Class Code";
+              IF FA_Class.GET("FA Class Code") THEN
+                GroupHeadLine[2] := ' (' + FA_Class.Name + ')'
+              ELSE
+                GroupHeadLine[2] := '';
+            END;
+          GroupTotals::"FA Subclass":
+            BEGIN
+              GroupHeadLine[1] := "FA Subclass Code";
+              IF FA_Subclass.GET("FA Subclass Code") THEN
+                GroupHeadLine[2] := ' (' + FA_Subclass.Name + ')'
+              ELSE
+                GroupHeadLine[2] := '';
+            END;
+          GroupTotals::"FA Location":
+            GroupHeadLine[1] := "FA Location Code";
+          GroupTotals::"Main Asset":
+            BEGIN
+              FA."Main Asset/Component" := FA."Main Asset/Component"::"Main Asset";
+              GroupHeadLine[1] :=
+                STRSUBSTNO('%1 %2',FORMAT(FA."Main Asset/Component"),"Component of Main Asset");
+              IF "Component of Main Asset" = '' THEN
+                GroupHeadLine[1] := STRSUBSTNO('%1 %2',GroupHeadLine[1],'*****');
+            END;
+          GroupTotals::"Global Dimension 1":
+            GroupHeadLine[1] := "Global Dimension 1 Code";
+          GroupTotals::"Global Dimension 2":
+            GroupHeadLine[1] := "Global Dimension 2 Code";
+          GroupTotals::"FA Posting Group":
+            BEGIN
+              GroupHeadLine[1] := "FA Posting Group";
+              IF FA_PostingGroup.GET("FA Posting Group") THEN BEGIN
+                IF GLAccount.GET(FA_PostingGroup."Acquisition Cost Account") THEN;
+                GroupHeadLine[2] := ' (' + FORMAT(FA_PostingGroup."Acquisition Cost Account") + ' ' +
+                                           GLAccount.Name + ')';
+              END ELSE
+                GroupHeadLine[2] := '';
+
+            END;
+        END;
+      IF GroupHeadLine[1] = '' THEN
+        GroupHeadLine[1] := '*****';
+    END;
+
+    PROCEDURE SetGroupKey@5483269(VAR FixedAsset@5483220 : Record 5600;GroupTotals@5483221 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group');
+    BEGIN
+      WITH FixedAsset DO
+        CASE GroupTotals OF
+          GroupTotals::"FA Class":
+            SETCURRENTKEY("FA Class Code");
+          GroupTotals::"FA Subclass":
+            SETCURRENTKEY("FA Subclass Code");
+          GroupTotals::"Main Asset":
+            SETCURRENTKEY("Component of Main Asset");
+          GroupTotals::"FA Location":
+            SETCURRENTKEY("FA Location Code");
+          GroupTotals::"Global Dimension 1":
+            SETCURRENTKEY("Global Dimension 1 Code");
+          GroupTotals::"Global Dimension 2":
+            SETCURRENTKEY("Global Dimension 2 Code");
+          GroupTotals::"FA Posting Group":
+            SETCURRENTKEY("FA Posting Group");
+        END;
+    END;
+
+    PROCEDURE MakeGroupCodeName@5483268(GroupTotals@5483222 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';VAR GroupCodeName@5483221 : Text;VAR GroupCode@5483220 : Text);
+    VAR
+      Text004@5483223 : TextConst 'DEU=Gruppensummen: %1;ENU=Group Totals: %1';
+      FixedAsset@5483224 : Record 5600;
+    BEGIN
+      IF GroupTotals <> 0 THEN BEGIN
+        CASE GroupTotals OF
+          GroupTotals::"FA Class":
+            GroupCodeName := FixedAsset.FIELDCAPTION("FA Class Code");
+          GroupTotals::"FA Subclass":
+            GroupCodeName := FixedAsset.FIELDCAPTION("FA Subclass Code");
+          GroupTotals::"FA Location":
+            GroupCodeName := FixedAsset.FIELDCAPTION("FA Location Code");
+          GroupTotals::"Main Asset":
+            GroupCodeName := FixedAsset.FIELDCAPTION("Main Asset/Component");
+          GroupTotals::"Global Dimension 1":
+            GroupCodeName := FixedAsset.FIELDCAPTION("Global Dimension 1 Code");
+          GroupTotals::"Global Dimension 2":
+            GroupCodeName := FixedAsset.FIELDCAPTION("Global Dimension 2 Code");
+          GroupTotals::"FA Posting Group":
+            GroupCodeName := FixedAsset.FIELDCAPTION("FA Posting Group");
+        END;
+        GroupCode := GroupCodeName;
+        IF GroupCodeName <> '' THEN
+          GroupCodeName := STRSUBSTNO(Text004,GroupCodeName);
+      END;
+    END;
+
+    PROCEDURE CalcAgeFullMonth@5483272(FADeprBook@5483220 : Record 5612;DisposalDate@5483224 : Date) : Text;
+    VAR
+      Periods@5483221 : Record 2000000007;
+      AgeFullMonth@5483223 : ARRAY [3] OF Integer;
+      AFM@5483222 : ARRAY [3] OF Text[30];
+    BEGIN
+      Periods.RESET;
+      Periods.SETRANGE(Periods."Period Start",FADeprBook."Depreciation Starting Date",DisposalDate);
+      Periods.SETRANGE(Periods."Period Type",Periods."Period Type"::Month);
+      AgeFullMonth[1] := Periods.COUNT;
+      IF AgeFullMonth[1] <> 0 THEN BEGIN
+        AgeFullMonth[2] := ROUND((AgeFullMonth[1]/12),1,'=');
+        IF AgeFullMonth[2]*12 > AgeFullMonth[1] THEN
+          AgeFullMonth[2] := AgeFullMonth[2]-1;
+        AgeFullMonth[3] := AgeFullMonth[1] - (AgeFullMonth[2]*12);
+
+        IF AgeFullMonth[2] > 9 THEN
+          AFM[1] := FORMAT(AgeFullMonth[2])
+        ELSE
+          AFM[1] := FORMAT('0'+FORMAT(AgeFullMonth[2]));
+        IF AgeFullMonth[3] > 9 THEN
+          AFM[2] := FORMAT(AgeFullMonth[3])
+        ELSE
+          AFM[2] := FORMAT('0'+FORMAT(AgeFullMonth[3]));
+        AFM[3] := FORMAT(AFM[1])+'/'+FORMAT(AFM[2]);
+      END ELSE BEGIN
+        AFM[3] := '00'+'/'+'00';
+      END;
+      EXIT(AFM[3]);
+    END;
+
+    LOCAL PROCEDURE "---PageFunctions"@5483261();
+    BEGIN
+    END;
+
+    PROCEDURE CreateFAFromTemplate@5483262(FAT@5157807 : Record 5483221;VAR FA@5157811 : Record 5600;FACreateNoSeries@5157804 : Boolean;FACreateNo@5157803 : Boolean;FATemplateCode@5157802 : Code[20];VAR FANo@5157806 : Code[20];FAComponentTo@5157810 : Code[20];FANoSeries@5157805 : Code[10];DeprStartingDate@5157809 : Date;FADescription1@5157808 : Text;FADescription2@5483222 : Text;FASerialNo@5483228 : Text);
+    VAR
+      Text001@5483230 : TextConst 'DEU=Bitte wählen Sie eine Anlagenvorlage aus.;ENU=Please select an FA Template.';
+      Text002@5483231 : TextConst 'DEU=Bitte wählen Sie eine Nummernserie aus.;ENU=Please select a No. Series.';
+      Text003@5483232 : TextConst 'DEU=Bitte legen Sie eine Anlagennummer fest.;ENU=Please select an FA Number.';
+      Text004@5483234 : TextConst 'DEU=Anlage %1 existiert bereits.;ENU=Fixed Asset %1 does already exists.';
+      NoSeriesMgt@5483227 : Codeunit 396;
+      FAT2@5483226 : Record 5483221;
+      FATDeprBook@5483225 : Record 5483222;
+      DefaultDim@5483224 : Record 352;
+      DefaultDim2@5483223 : Record 352;
+      FADeprBook@5483221 : Record 5612;
+      MainAssetComponent@5483220 : Record 5640;
+    BEGIN
+      IF FATemplateCode = '' THEN
+        ERROR(Text001);
+      IF FACreateNoSeries AND (FANoSeries = '') THEN
+        ERROR(Text002);
+      IF FACreateNo AND (FANo = '') THEN
+        ERROR(Text003);
+
+      IF FACreateNoSeries THEN
+        FANo := NoSeriesMgt.GetNextNo(FANoSeries,TODAY,TRUE);
+
+      FAT2.GET(FATemplateCode);
+
+      IF FA.GET(FANo) THEN
+        ERROR(Text004,FANo);
+
+      CLEAR(FA);
+      FA.TRANSFERFIELDS(FAT,FALSE);
+      FA."No." := FANo;
+      FA.INSERT(TRUE);
+      FA.VALIDATE(Description,FADescription1);
+      FA.VALIDATE("Description 2",FADescription2);
+      FA.VALIDATE("Serial No.",FASerialNo);
+      FA."Inserted by FAT" := TRUE;
+      FA.MODIFY(TRUE);
+
+      FATDeprBook.RESET;
+      FATDeprBook.SETRANGE("FA Template No.",FATemplateCode);
+      IF FATDeprBook.FINDSET THEN
+        REPEAT
+          CLEAR(FADeprBook);
+          FADeprBook.TRANSFERFIELDS(FATDeprBook,TRUE);
+          FADeprBook."FA No." := FANo;
+          FADeprBook.Description := FA.Description;
+          IF DeprStartingDate <> 0D THEN BEGIN
+            FADeprBook.VALIDATE("Depreciation Starting Date",DeprStartingDate);
+            IF FATDeprBook."No. of Depreciation Years" <> 0 THEN
+              FADeprBook.VALIDATE("No. of Depreciation Years",FATDeprBook."No. of Depreciation Years")
+            ELSE IF FATDeprBook."No. of Depreciation Months" <> 0 THEN
+              FADeprBook.VALIDATE("No. of Depreciation Months",FATDeprBook."No. of Depreciation Months");
+          END;
+          FADeprBook.INSERT;
+        UNTIL FATDeprBook.NEXT = 0;
+
+      DefaultDim.RESET;
+      DefaultDim.SETRANGE("Table ID",DATABASE::"Fixed Asset Template");
+      DefaultDim.SETRANGE("No.",FATemplateCode);
+      IF DefaultDim.FINDSET THEN
+        REPEAT
+          DefaultDim2 := DefaultDim;
+          DefaultDim2."Table ID" := DATABASE::"Fixed Asset";
+          DefaultDim2."No." := FANo;
+          DefaultDim2.INSERT(TRUE);
+        UNTIL DefaultDim.NEXT = 0;
+
+      IF FAComponentTo <> '' THEN BEGIN
+        MainAssetComponent.INIT;
+        MainAssetComponent.VALIDATE("Main Asset No.",FAComponentTo);
+        MainAssetComponent.VALIDATE("FA No.",FANo);
+        MainAssetComponent.INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateFAAndPostRetirement@5483263(VAR FAReclassJnlLine@5157810 : Record 5624;FA@5157811 : Record 5600;FACreateNoSeries@5157809 : Boolean;FACreateNo@5157808 : Boolean;FAAsComponentTo@5157813 : Boolean;OpenJournal@5157814 : Boolean;VAR FANo@5157806 : Code[20];FANoSeries@5157804 : Code[10];RetirementBalAccNo@5157807 : Code[20];NewFALocation@5157818 : Code[10];NewDimCode@5483250 : ARRAY [8] OF Code[20];RemainingQty@5157803 : Decimal;QtyToRetire@5157805 : Decimal;ProceedsOnDisposal@5157817 : Decimal;RetirementType@5157816 : 'Sale,Scrapping';RetirementBalAccType@5157815 : 'G/L Account,Customer';FADescription@5157802 : Text);
+    VAR
+      Text002@5483231 : TextConst 'DEU=Bitte wählen Sie eine Nummernserie aus.;ENU=Please select a No. Series.';
+      Text003@5483232 : TextConst 'DEU=Bitte legen Sie eine Anlagennummer fest.;ENU=Please select an FA Number.';
+      GlAcc@5483230 : Record 15;
+      Customer@5483234 : Record 18;
+      NewFA@5483222 : Record 5600;
+      DeprBook@5483237 : Record 5611;
+      FADeprBook@5157812 : Record 5612;
+      NewFADeprBook@5483221 : Record 5612;
+      FAReclassJournalLine@5483227 : Record 5624;
+      MainAssetComponent@5483220 : Record 5640;
+      GJLine@5483235 : Record 81;
+      GJLine2@5483242 : Record 81;
+      PageGJLine@5483248 : Record 81;
+      FAJLine@5483236 : Record 5621;
+      FAJLine2@5483245 : Record 5621;
+      PageFAJLine@5483249 : Record 5621;
+      FAPostingGr@5483246 : Record 5606;
+      FAPostingSetup@5483247 : Record 5483223;
+      NoSeriesMgt@5483225 : Codeunit 396;
+      FAReclassTransferBatch@5483226 : Codeunit 5643;
+      FAGetJnl@5483238 : Codeunit 5639;
+      GenJnlPostLine@5483243 : Codeunit 12;
+      FAJnlPostLine@5483244 : Codeunit 5632;
+      DimMgt@5483252 : Codeunit 408;
+      TransferToGenJnl@5483239 : Boolean;
+      TemplateName@5483240 : Code[10];
+      BatchName@5483241 : Code[10];
+      LineNo@5483228 : Integer;
+      LastLineNoGJLine@5483229 : Integer;
+      LastLineNoFALine@5483233 : Integer;
+      i@5483251 : Integer;
+    BEGIN
+      // Insert New Fixed Asset
+      IF FACreateNoSeries AND (FANoSeries = '') THEN
+        ERROR(Text002);
+      IF FACreateNo AND (FANo = '') THEN
+        ERROR(Text003);
+      IF NOT FACreateNoSeries AND NOT FACreateNo THEN
+        ERROR(Text003);
+      IF FACreateNoSeries THEN
+        FANo := NoSeriesMgt.GetNextNo(FANoSeries,TODAY,TRUE);
+
+      WITH FAReclassJnlLine DO BEGIN
+        IF "FA Posting Date" = 0D THEN
+          "FA Posting Date" := "Posting Date";
+        IF "Posting Date" = 0D THEN
+          "Posting Date" := "FA Posting Date";
+        IF NOT NewFA.GET(FANo) THEN BEGIN
+          NewFA.TRANSFERFIELDS(FA,FALSE);
+          NewFA."No." := FANo;
+          NewFA."FA Location Code" := NewFALocation;
+          NewFA.INSERT(TRUE);
+          IF FADescription <> NewFA.Description THEN BEGIN
+            NewFA.VALIDATE(Description,FADescription);
+            NewFA.MODIFY(TRUE);
+          END;
+        END;
+        FADeprBook.RESET;
+        FADeprBook.SETRANGE("FA No.",FA."No.");
+        IF FADeprBook.FINDSET THEN
+          REPEAT
+            IF NOT NewFADeprBook.GET(FANo,FADeprBook."Depreciation Book Code") THEN BEGIN
+              CLEAR(NewFADeprBook);
+              NewFADeprBook.TRANSFERFIELDS(FADeprBook,TRUE);
+              NewFADeprBook."FA No." := FANo;
+              NewFADeprBook.INSERT;
+            END;
+          UNTIL FADeprBook.NEXT = 0;
+
+        FOR i := 1 TO ARRAYLEN(NewDimCode) DO
+          IF NewDimCode[i] <> '' THEN
+            DimMgt.SaveDefaultDim(DATABASE::"Fixed Asset",FANo,i,NewDimCode[i]);
+        DimMgt.UpdateDefaultDim(DATABASE::"Fixed Asset",FANo,
+                                NewFA."Global Dimension 1 Code",NewFA."Global Dimension 2 Code");
+        NewFA.MODIFY;
+        IF FAAsComponentTo THEN BEGIN
+          IF NOT MainAssetComponent.GET(FA."No.",FANo) THEN BEGIN
+            MainAssetComponent.INIT;
+            MainAssetComponent.VALIDATE("Main Asset No.",FA."No.");
+            MainAssetComponent.VALIDATE("FA No.",FANo);
+            MainAssetComponent.INSERT(TRUE);
+          END;
+        END;
+
+        OPPFASetup.GET;
+        IF NOT DeprSetup.GET("Depreciation Book Code") THEN
+          DeprSetup := OPPFASetup;
+        DeprSetup.TESTFIELD("Reclass. Journal Template");
+        DeprSetup.TESTFIELD("Reclass. Journal Batch");
+
+        LineNo := 10000;
+        FAReclassJournalLine.SETRANGE("Journal Template Name",DeprSetup."Reclass. Journal Template");
+        FAReclassJournalLine.SETRANGE("Journal Batch Name",DeprSetup."Reclass. Journal Batch");
+        IF FAReclassJournalLine.FINDLAST THEN
+          LineNo := LineNo + FAReclassJournalLine."Line No.";
+
+        FAReclassJournalLine := FAReclassJnlLine;
+        FAReclassJournalLine."Journal Template Name" := DeprSetup."Reclass. Journal Template";
+        FAReclassJournalLine."Journal Batch Name" := DeprSetup."Reclass. Journal Batch";
+        FAReclassJournalLine."Line No." := LineNo;
+        FAReclassJournalLine."New FA No." := FANo;
+        IF QtyToRetire <> 0 THEN BEGIN
+          FAReclassJournalLine."Reclassify Acq. Cost %" := ROUND(100/RemainingQty*QtyToRetire);
+          FAReclassJournalLine.VALIDATE("Reclassify Acq. Cost %");
+        END;
+        FAReclassJournalLine.INSERT;
+
+        FAGetJnl.JnlName("Depreciation Book Code",FA."Budgeted Asset",0,
+                         TransferToGenJnl,TemplateName,BatchName);
+        IF TransferToGenJnl THEN BEGIN
+          GJLine.SETRANGE("Journal Template Name",TemplateName);
+          GJLine.SETRANGE("Journal Batch Name",BatchName);
+          GJLine.SETRANGE("Document No.","Document No.");
+          GJLine.SETFILTER("Account No.",'%1|%2',FAReclassJournalLine."FA No.",FANo);
+          GJLine.SETRANGE("FA Reclassification Entry",TRUE);
+          IF NOT GJLine.ISEMPTY THEN
+            GJLine.DELETEALL(TRUE);
+          GJLine.SETRANGE("Document No.");
+          GJLine.SETRANGE("Account No.");
+          GJLine.SETRANGE("FA Reclassification Entry");
+          IF GJLine.FINDLAST THEN
+            LastLineNoGJLine := GJLine."Line No.";
+        END ELSE BEGIN
+          FAJLine.SETRANGE("Journal Template Name",TemplateName);
+          FAJLine.SETRANGE("Journal Batch Name",BatchName);
+          FAJLine.SETRANGE("Document No.","Document No.");
+          FAJLine.SETFILTER("FA No.",'%1|%2',FAReclassJournalLine."FA No.",FANo);
+          FAJLine.SETRANGE("FA Reclassification Entry",TRUE);
+          IF NOT FAJLine.ISEMPTY THEN
+            FAJLine.DELETEALL(TRUE);
+          FAJLine.SETRANGE("Document No.");
+          FAJLine.SETRANGE("FA No.");
+          FAJLine.SETRANGE("FA Reclassification Entry");
+          IF FAJLine.FINDLAST THEN
+            LastLineNoFALine := FAJLine."Line No.";
+        END;
+        FAReclassJnlLine := FAReclassJournalLine;
+        FAReclassTransferBatch.RUN(FAReclassJournalLine);
+
+        IF TransferToGenJnl THEN BEGIN
+          GJLine.SETRANGE("Journal Template Name",TemplateName);
+          GJLine.SETRANGE("Journal Batch Name",BatchName);
+          GJLine.SETFILTER("Line No.",'>%1',LastLineNoGJLine);
+          GJLine.SETRANGE("Document No.","Document No.");
+          GJLine.SETRANGE("FA Reclassification Entry",TRUE);
+          IF QtyToRetire <> 0 THEN BEGIN
+            GJLine.SETRANGE("FA Posting Type",GJLine."FA Posting Type"::"Acquisition Cost");
+            GJLine.SETRANGE("Account No.",FA."No.");
+            IF GJLine.FINDFIRST THEN BEGIN
+              GJLine.Quantity := -QtyToRetire;
+              GJLine.MODIFY;
+            END;
+            GJLine.SETRANGE("Account No.",NewFA."No.");
+            IF GJLine.FINDFIRST THEN BEGIN
+              GJLine.Quantity := QtyToRetire;
+              GJLine.MODIFY;
+            END;
+            GJLine.SETRANGE("FA Posting Type");
+            GJLine.SETRANGE("Account No.");
+          END;
+          IF GJLine.FINDSET THEN
+            REPEAT
+              GenJnlPostLine.RUN(GJLine);
+              GJLine.DELETE(TRUE);
+            UNTIL GJLine.NEXT = 0;
+        END ELSE BEGIN
+          FAJLine.SETRANGE("Journal Template Name",TemplateName);
+          FAJLine.SETRANGE("Journal Batch Name",BatchName);
+          FAJLine.SETFILTER("Line No.",'>%1',LastLineNoFALine);
+          FAJLine.SETRANGE("Document No.","Document No.");
+          FAJLine.SETRANGE("FA Reclassification Entry",TRUE);
+          IF QtyToRetire <> 0 THEN BEGIN
+            FAJLine.SETRANGE("FA Posting Type",FAJLine."FA Posting Type"::"Acquisition Cost");
+            FAJLine.SETRANGE("FA No.",FA."No.");
+            IF FAJLine.FINDFIRST THEN BEGIN
+              FAJLine.Quantity := -QtyToRetire;
+              FAJLine.MODIFY;
+            END;
+            FAJLine.SETRANGE("FA No.",NewFA."No.");
+            IF FAJLine.FINDFIRST THEN BEGIN
+              FAJLine.Quantity := QtyToRetire;
+              FAJLine.MODIFY;
+            END;
+            FAJLine.SETRANGE("FA Posting Type");
+            FAJLine.SETRANGE("FA No.");
+          END;
+          IF FAJLine.FINDSET THEN
+            REPEAT
+              FAJLine."Use Duplication List" := FALSE;
+              FAJLine.MODIFY;
+              FAJnlPostLine.FAJnlPostLine(FAJLine,FALSE);
+              FAJLine.DELETE(TRUE);
+            UNTIL FAJLine.NEXT = 0;
+        END;
+
+        TemplateName := '';
+        BatchName := '';
+        TransferToGenJnl := FALSE;
+        FAGetJnl.JnlName("Depreciation Book Code",FA."Budgeted Asset",6,
+                         TransferToGenJnl,TemplateName,BatchName);
+        IF TransferToGenJnl THEN BEGIN
+          GJLine2.VALIDATE("Journal Template Name",TemplateName);
+          GJLine2.VALIDATE("Journal Batch Name",BatchName);
+          GJLine2.VALIDATE("Line No.",GJLine."Line No."+10000);
+          GJLine2.VALIDATE("Account Type",GJLine2."Account Type"::"Fixed Asset");
+          GJLine2.VALIDATE("Account No.",NewFA."No.");
+          GJLine2.VALIDATE("Depreciation Book Code","Depreciation Book Code");
+          IF "Posting Date" <> 0D THEN
+            GJLine2.VALIDATE("Posting Date","Posting Date")
+          ELSE
+            GJLine2.VALIDATE("Posting Date","FA Posting Date");
+          GJLine2.VALIDATE("Document No.","Document No.");
+          GJLine2.Description := Description;
+          IF RetirementType <> RetirementType::Scrapping THEN
+            GJLine2.VALIDATE(Amount,-ProceedsOnDisposal)
+          ELSE BEGIN
+            GJLine2.VALIDATE(Amount,0);
+            GJLine2.Scrapping := TRUE;
+          END;
+          GJLine2.VALIDATE(Quantity,-QtyToRetire);
+          GJLine2.VALIDATE("FA Posting Type",GJLine2."FA Posting Type"::Disposal);
+          SetDepriciationDisposal(GJLine2."Depreciation Book Code",GJLine2."Account No.",
+                                  GJLine2."Depr. until FA Posting Date");
+          IF GJLine2.Amount <> 0 THEN
+            IF FAPostingGr.GET(GJLine2."Posting Group") THEN BEGIN
+              FAPostingGr.TESTFIELD("Acq. Cost Acc. on Disposal");
+              GlAcc.GET(FAPostingGr."Acq. Cost Acc. on Disposal");
+              IF RetirementBalAccType = RetirementBalAccType::Customer THEN BEGIN
+                Customer.GET(RetirementBalAccNo);
+                DeprBook.GET("Depreciation Book Code");
+                IF DeprBook."Disposal Calculation Method" = DeprBook."Disposal Calculation Method"::Gross THEN
+                 IF FAPostingSetup.GET(FAPostingGr.Code,Customer."Gen. Bus. Posting Group") THEN
+                   IF FAPostingSetup."Sales Acc. on Disp. (Loss)" <> '' THEN
+                     GlAcc.GET(FAPostingSetup."Sales Acc. on Disp. (Loss)");
+              END;
+              GJLine2."Gen. Posting Type" := GlAcc."Gen. Posting Type"::Sale;
+              GJLine2."Gen. Bus. Posting Group" := GlAcc."Gen. Bus. Posting Group";
+              GJLine2."Gen. Prod. Posting Group" := GlAcc."Gen. Prod. Posting Group";
+              GJLine2."VAT Bus. Posting Group" := GlAcc."VAT Bus. Posting Group";
+              GJLine2."VAT Prod. Posting Group" := GlAcc."VAT Prod. Posting Group";
+              GJLine2."Tax Group Code" := GlAcc."Tax Group Code";
+              GJLine2.VALIDATE("VAT Prod. Posting Group");
+            END;
+          GJLine2.INSERT;
+          IF RetirementType = RetirementType::Sale THEN BEGIN
+            IF RetirementBalAccNo <> '' THEN BEGIN
+              GJLine2.VALIDATE("Line No.",GJLine."Line No."+20000);
+              GJLine2.VALIDATE("Account Type",RetirementBalAccType);
+              GJLine2.VALIDATE("Account No.",RetirementBalAccNo);
+              GJLine2.VALIDATE(Amount,ProceedsOnDisposal);
+              GJLine2.VALIDATE(Quantity,0);
+              GJLine2.INSERT;
+            END;
+          END;
+          IF OpenJournal THEN BEGIN
+            PageGJLine.SETRANGE("Journal Template Name",GJLine2."Journal Template Name");
+            PageGJLine.SETRANGE("Journal Batch Name",GJLine2."Journal Batch Name");
+            IF PageGJLine.FINDFIRST THEN BEGIN
+              COMMIT;
+              PAGE.RUN(PAGE::"Fixed Asset G/L Journal",PageGJLine);
+            END;
+          END;
+        END ELSE BEGIN
+          FAJLine2.VALIDATE("Journal Template Name",TemplateName);
+          FAJLine2.VALIDATE("Journal Batch Name",BatchName);
+          FAJLine2.VALIDATE("Line No.",FAJLine."Line No."+10000);
+          FAJLine2.VALIDATE("FA No.",NewFA."No.");
+          IF "FA Posting Date" <> 0D THEN
+            FAJLine2.VALIDATE("FA Posting Date","FA Posting Date")
+          ELSE
+            FAJLine2.VALIDATE("FA Posting Date","Posting Date");
+          FAJLine2.VALIDATE("Document No.","Document No.");
+          FAJLine2.Description := Description;
+          IF RetirementType <> RetirementType::Scrapping THEN
+            FAJLine2.VALIDATE(Amount,-ProceedsOnDisposal)
+          ELSE BEGIN
+            FAJLine2.VALIDATE(Amount,0);
+            FAJLine2.Scrapping := TRUE;
+          END;
+          FAJLine2.VALIDATE(Quantity,-QtyToRetire);
+          FAJLine2.VALIDATE("FA Posting Type",FAJLine2."FA Posting Type"::Disposal);
+          FAJLine2.VALIDATE("Depreciation Book Code","Depreciation Book Code");
+
+          SetDepriciationDisposal(FAJLine2."Depreciation Book Code",FAJLine2."FA No.",
+                                  FAJLine2."Depr. until FA Posting Date");
+          FAJLine2.INSERT;
+          IF OpenJournal THEN BEGIN
+            PageFAJLine.SETRANGE("Journal Template Name",FAJLine2."Journal Template Name");
+            PageFAJLine.SETRANGE("Journal Batch Name",FAJLine2."Journal Batch Name");
+            IF PageFAJLine.FINDFIRST THEN BEGIN
+              COMMIT;
+              PAGE.RUN(PAGE::"Fixed Asset Journal",PageFAJLine);
+            END;
+          END;
+        END;
+        IF FAReclassJournalLine.GET(FAReclassJournalLine."Journal Template Name",FAReclassJournalLine."Journal Batch Name",LineNo) THEN
+          FAReclassJournalLine.DELETE;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.10.16   Fixed Asset
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

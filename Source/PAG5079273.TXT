@@ -1,0 +1,87 @@
+﻿OBJECT Page 5079273 Redistribution Variant
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Umschichtung Variante;
+               ENU=Redistribution Variant];
+    SourceTable=Table5079273;
+    DataCaptionFields=Document No.,Item No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Va&riante;
+                                 ENU=Varia&nt] }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=&Bedarf;
+                                 ENU=Re&quirement];
+                      RunObject=Page 5079274;
+                      RunPageView=SORTING(Document No.,Item No.,Colour,Size Run,Size,Ranking)
+                                  ORDER(Ascending);
+                      RunPageLink=Document No.=FIELD(Document No.),
+                                  Item No.=FIELD(Item No.),
+                                  Colour=FIELD(Colour),
+                                  Size Run=FIELD(Size Run),
+                                  Size=FIELD(Size) }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Document No." }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Colour }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Size }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr=Inventory }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Sales (Quantity)" }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Redistribution (Quantity)" }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="Item Category Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

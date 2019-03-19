@@ -1,0 +1,71 @@
+﻿OBJECT Query 5407545 Phys.Inventory Item Location
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,INV;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 71507;0  ;DataItem;                    ;
+               DataItemTable=Table5802 }
+
+    { 71508;1  ;Filter  ;LocationCode_Filter ;
+               DataSource=Location Code }
+
+    { 71509;1  ;Filter  ;PostingDate_Filter  ;
+               DataSource=Posting Date }
+
+    { 71518;1  ;Filter  ;ItemNo_Filter       ;
+               DataSource=Item No. }
+
+    { 71514;1  ;Column  ;ItemNo              ;
+               DataSource=Item No. }
+
+    { 71510;1  ;Column  ;VariantCode         ;
+               DataSource=Variant Code }
+
+    { 71511;1  ;Column  ;LocationCode        ;
+               DataSource=Location Code }
+
+    { 71513;1  ;Column  ;Colour              ;
+               DataSource=Colour }
+
+    { 71515;1  ;Column  ;Size                ;
+               DataSource=Size }
+
+    { 71512;1  ;Column  ;ItemLedgerEntryQuantity;
+               DataSource=Item Ledger Entry Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71500;1  ;DataItem;                    ;
+               DataItemTable=Table27;
+               DataItemLink=No.=Value_Entry."Item No.";
+               DataItemLinkType=Exclude Row If No Match }
+
+    { 71502;2  ;Filter  ;ItemNo2_Filter      ;
+               DataSource=No. 2 }
+
+    { 71504;2  ;Filter  ;ItemCategoryCode_Filter;
+               DataSource=Item Category Code }
+
+    { 71501;2  ;Column  ;ItemNo2             ;
+               DataSource=No. 2 }
+
+    { 71505;2  ;Column  ;ItemCategoryCode    ;
+               DataSource=Item Category Code }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

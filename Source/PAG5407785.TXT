@@ -1,0 +1,132 @@
+﻿OBJECT Page 5407785 IN ORDERS Archive Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407723;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Delivery Date (internal)" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Order Quantity (internal)" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Available Quantity" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Not Available Quantity" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Net Price (internal)" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Position No." }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Flag Main-/Sub Item" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr=EAN }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300060;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300062;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Order Quantity" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Unit of Measure" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Net Price" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Suggested Retail Price" }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Form-/Model Code" }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Form-/Model Description" }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Number of Packages" }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Packing Type" }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Stock No." }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="GLN Branch" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 18.04.2016 : Layout
+    }
+    END.
+  }
+}
+

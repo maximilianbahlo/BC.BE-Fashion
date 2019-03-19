@@ -1,0 +1,96 @@
+﻿OBJECT Table 5138694 Admeas. Prod. Development Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Maßtabelle Produktentwicklungstext;
+               ENU=Admeas. Prod. Development Text];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=BEGIN
+                                                                IF GT_Item.GET("Item No.") THEN
+                                                                  Description := GT_Item.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Modellnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=beterna FD 21.06.17 Length 30->80 }
+    { 5   ;   ;Document No.        ;Code20        ;TableRelation="Admeas. Prod. Development".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Description=beterna FD 21.06.17 }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Item No.,Size Run,Line No.               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GT_Item@1117300000 : Record 27;
+
+    PROCEDURE EditTextLines@5079200();
+    VAR
+      CommentLine_LTT@5079203 : TEMPORARY Record 97;
+      AdmeasurementScaleText_LT@5079202 : Record 5138694;
+      DotNetDialogFunctions_LC@5079201 : Codeunit 5232532;
+      LineDistance_L@5079200 : Integer;
+    BEGIN
+      // beterna FD 21.06.17
+      LineDistance_L := 10000;
+
+      CommentLine_LTT.RESET;
+      CommentLine_LTT.DELETEALL;
+
+      AdmeasurementScaleText_LT.RESET;
+      AdmeasurementScaleText_LT.SETRANGE("Document No.",GETFILTER("Document No."));
+      IF AdmeasurementScaleText_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          CommentLine_LTT."Line No." := CommentLine_LTT."Line No." + 1;
+          CommentLine_LTT.Comment := AdmeasurementScaleText_LT.Description;
+          CommentLine_LTT.INSERT;
+        UNTIL AdmeasurementScaleText_LT.NEXT = 0;
+      END;
+
+      IF DotNetDialogFunctions_LC.MultilineTextDialog(FALSE,MAXSTRLEN(AdmeasurementScaleText_LT.Description),CommentLine_LTT) THEN BEGIN
+        IF NOT AdmeasurementScaleText_LT.ISEMPTY THEN
+          AdmeasurementScaleText_LT.DELETEALL;
+        IF CommentLine_LTT.FIND('-') THEN BEGIN
+          REPEAT
+            AdmeasurementScaleText_LT.INIT;
+            AdmeasurementScaleText_LT."Document No." := GETFILTER("Document No.");
+            AdmeasurementScaleText_LT."Line No." := AdmeasurementScaleText_LT."Line No." + LineDistance_L;
+            AdmeasurementScaleText_LT.Description := CommentLine_LTT.Comment;
+            AdmeasurementScaleText_LT.INSERT(TRUE);
+          UNTIL CommentLine_LTT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
+                           - Texteditor
+    }
+    END.
+  }
+}
+

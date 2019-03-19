@@ -1,0 +1,80 @@
+﻿OBJECT Page 5232674 Quality Check Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Qualitätskontrollarten;
+               ENU=Quality Check Types];
+    SourceTable=Table5407593;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079208 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079207 ;1   ;Action    ;
+                      CaptionML=[DEU=Qualitätsprüfungskriterien;
+                                 ENU=Quality Check Criterias];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approvals;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallEvaluationCriteria();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079209;2;Field     ;
+                SourceExpr="No. of Criterias" }
+
+    { 5079206;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE CallEvaluationCriteria@5079200();
+    VAR
+      QualityCheckTypeCriteria_LT@5079200 : Record 5407594;
+    BEGIN
+
+      QualityCheckTypeCriteria_LT.RESET;
+      QualityCheckTypeCriteria_LT.FILTERGROUP(2);
+      QualityCheckTypeCriteria_LT.SETRANGE("Quality Check Type",Code);
+      QualityCheckTypeCriteria_LT.FILTERGROUP(0);
+      PAGE.RUNMODAL(0,QualityCheckTypeCriteria_LT);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,390 @@
+﻿OBJECT Page 5232540 Sales Order Statistic Filter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsauftragsstatistik Filter;
+               ENU=Order Statistic Filter];
+    SourceTable=Table5079411;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+               END;
+
+    OnQueryClosePage=VAR
+                       SalesOrderStatistic_LTT@5079201 : TEMPORARY Record 5079411;
+                       SalesOrderStatistic_LP@5079200 : Page 5232541;
+                       Text001_L@5079203 : TextConst 'DEU=Wollen Sie die Statistik berechnen?\Fortfahren.;ENU=Do you want to calculate the statistics?\Continue.';
+                     BEGIN
+                       IF NOT CONFIRM(Text001_L) THEN
+                         EXIT;
+
+                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN BEGIN
+                         // Temp. Rec erzeugen....
+                         SalesOrderStatistic_LTT.DELETEALL;
+                         SalesOrderStatistic_LTT.CreateLinesWithQuery(Rec,SalesOrderStatistic_LTT);
+
+                         // Temp. Rec anzeigen....
+                         CLEAR(SalesOrderStatistic_LP);
+                         SalesOrderStatistic_LP.CopyTempRec(SalesOrderStatistic_LTT);
+                         SalesOrderStatistic_LP.RUNMODAL;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140022 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1140023 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Berechne &Werte;
+                                 ENU=Calucalate Values];
+                      Promoted=Yes;
+                      Visible=false;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesOrderStatistic_LP@1140000 : Page 5232541;
+                               BEGIN
+                                 CLEAR(SalesOrderStatistic_LP);
+
+                                 IF UsePrecalculation_G THEN
+                                   SalesOrderStatistic_LP.CreateLinesFromPrecalculation(Rec)
+                                 ELSE
+                                   SalesOrderStatistic_LP.CreateLines(Rec);
+
+                                 SalesOrderStatistic_LP.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140013;2;Field     ;
+                CaptionML=[DEU=Belegnr. Filter;
+                           ENU=Document No. Filter];
+                SourceExpr=DocumentNoFilter_G;
+                OnValidate=BEGIN
+                             DocumentNoFilterGOnAfterValida;
+                           END;
+
+                OnLookup=VAR
+                           SalesHeader_LT@1117300000 : Record 36;
+                         BEGIN
+                           SalesHeader_LT.RESET;
+                           SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+                           IF PAGE.RUNMODAL(0,SalesHeader_LT) = ACTION::LookupOK THEN
+                             IF DocumentNoFilter_G = '' THEN
+                               DocumentNoFilter_G := SalesHeader_LT."No."
+                             ELSE
+                               DocumentNoFilter_G := DocumentNoFilter_G + '|' + SalesHeader_LT."No.";
+
+                           SETFILTER("Document No. Filter",DocumentNoFilter_G);
+                         END;
+                          }
+
+    { 1140001;2;Field     ;
+                CaptionML=[DEU=Verk. an Deb.-Nr. Filter;
+                           ENU=Sell-to Customer No. Filter];
+                SourceExpr=CustomerNoFilter_G;
+                OnValidate=BEGIN
+                             CustomerNoFilterGOnAfterValida;
+                           END;
+
+                OnLookup=VAR
+                           CustomerList_LP@1117300000 : Page 22;
+                         BEGIN
+                           CustomerList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (CustomerList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := CustomerList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 1140019;2;Field     ;
+                CaptionML=[DEU=Artikel Filter;
+                           ENU=Item No. Filter];
+                SourceExpr=ItemNoFilter_G;
+                OnValidate=BEGIN
+                             ItemNoFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           ItemList_LP@1117300000 : Page 31;
+                         BEGIN
+                           ItemList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (ItemList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := ItemList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 1140003;2;Field     ;
+                CaptionML=[DEU=Lagerort Filter;
+                           ENU=Location Code Filter];
+                SourceExpr=LocationCodeFilter_G;
+                OnValidate=BEGIN
+                             LocationCodeFilterGOnAfterVali;
+                           END;
+
+                OnLookup=VAR
+                           LocationList_LP@1117300000 : Page 15;
+                         BEGIN
+                           LocationList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (LocationList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE
+                             Text := LocationList_LP.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 1140005;2;Field     ;
+                CaptionML=[DEU=Auftragsart Filter;
+                           ENU=Order Type Filter];
+                SourceExpr=OrderTypeFilter_G;
+                OnValidate=BEGIN
+                             OrderTypeFilterGOnAfterValidat;
+                           END;
+
+                OnLookup=VAR
+                           OrderType_LT@1117300000 : Record 5079204;
+                         BEGIN
+                           OrderType_LT.RESET;
+                           OrderType_LT.SETRANGE(Type,OrderType_LT.Type::Sale);
+                           IF PAGE.RUNMODAL(0,OrderType_LT) = ACTION::LookupOK THEN
+                             IF OrderTypeFilter_G = '' THEN
+                               OrderTypeFilter_G := OrderType_LT.Code
+                             ELSE
+                               OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
+
+                           SETFILTER("Order Type (var.) Filter",OrderTypeFilter_G);
+                         END;
+                          }
+
+    { 1140011;2;Field     ;
+                CaptionML=[DEU=Auftragssaison Filter;
+                           ENU=Order Season Filter];
+                SourceExpr=OrderSeasonFilter_G;
+                OnValidate=BEGIN
+                             OrderSeasonFilterGOnAfterValid;
+                           END;
+
+                OnLookup=VAR
+                           Season_LT@1117300000 : Record 5079230;
+                         BEGIN
+                           Season_LT.RESET;
+                           IF PAGE.RUNMODAL(0,Season_LT) = ACTION::LookupOK THEN
+                             IF OrderSeasonFilter_G = '' THEN
+                               OrderSeasonFilter_G := Season_LT.Code
+                             ELSE
+                               OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
+
+                           SETFILTER("Order Season Filter",OrderSeasonFilter_G);
+                         END;
+                          }
+
+    { 1140009;2;Field     ;
+                CaptionML=[DEU=Vertreter Filter;
+                           ENU=Agent Filter];
+                SourceExpr=AgentFilter_G;
+                OnValidate=BEGIN
+                             AgentFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Agent_LT@1117300000 : Record 5079239;
+                         BEGIN
+                           Agent_LT.RESET;
+                           IF PAGE.RUNMODAL(0,Agent_LT) = ACTION::LookupOK THEN
+                             IF AgentFilter_G = '' THEN
+                               AgentFilter_G := Agent_LT.Code
+                             ELSE
+                               AgentFilter_G := AgentFilter_G + '|' + Agent_LT.Code;
+
+                           SETFILTER("Agent Filter",AgentFilter_G);
+                         END;
+                          }
+
+    { 1140024;2;Field     ;
+                CaptionML=[DEU=Marke Filter;
+                           ENU=Brand Filter];
+                SourceExpr=BrandFilter_G;
+                OnValidate=BEGIN
+                             BrandFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Brand_LT@1117300000 : Record 5079226;
+                         BEGIN
+                           Brand_LT.RESET;
+                           IF PAGE.RUNMODAL(0,Brand_LT) = ACTION::LookupOK THEN
+                             IF BrandFilter_G = '' THEN
+                               BrandFilter_G := Brand_LT.Code
+                             ELSE
+                               BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
+
+                           SETFILTER("Brand Filter",BrandFilter_G);
+                         END;
+                          }
+
+    { 1140007;2;Field     ;
+                CaptionML=[DEU=Warenausgangsdatum Filter;
+                           ENU=Whs. Shipment Date Filter];
+                SourceExpr=WhsShipmentDateFilter_G;
+                OnValidate=BEGIN
+                             WhsShipmentDateFilterGOnAfterV;
+                           END;
+                            }
+
+    { 1140026;2;Field     ;
+                CaptionML=[DEU=Spätestes Warenausgangsdatum Filter;
+                           ENU=LatestWhs. Shipment DateFilter];
+                SourceExpr=LatestWhsShipmentDateFilter_G;
+                OnValidate=BEGIN
+                             LatestWhsShipmentDateFilterGOn;
+                           END;
+                            }
+
+    { 1140028;2;Field     ;
+                CaptionML=[DEU=Stornogrund Filter;
+                           ENU=Cancel Reason Filter];
+                SourceExpr=CancelReasonFilter_G;
+                OnValidate=BEGIN
+                             CancelReasonFilterGOnAfterVali;
+                           END;
+
+                OnLookup=VAR
+                           CancelReason_LT@1117300000 : Record 5079404;
+                         BEGIN
+                           CancelReason_LT.RESET;
+                           IF PAGE.RUNMODAL(0,CancelReason_LT) = ACTION::LookupOK THEN
+                             IF CancelReasonFilter_G = '' THEN
+                               CancelReasonFilter_G := CancelReason_LT.Code
+                             ELSE
+                               CancelReasonFilter_G := CancelReasonFilter_G + '|' + CancelReason_LT.Code;
+
+                           SETFILTER("Order Type (var.) Filter",CancelReasonFilter_G);
+                         END;
+                          }
+
+    { 1140030;2;Field     ;
+                CaptionML=[DEU=Status Filter;
+                           ENU=Status Filter];
+                SourceExpr=StatusFilter_G;
+                OnValidate=BEGIN
+                             StatusFilterGOnAfterValidate;
+                           END;
+                            }
+
+    { 1140032;2;Field     ;
+                CaptionML=[DEU=Verwende Vorrechnung;
+                           ENU=Use Precalculation];
+                SourceExpr=UsePrecalculation_G }
+
+  }
+  CODE
+  {
+    VAR
+      UsePrecalculation_G@1140000 : Boolean;
+      DocumentNoFilter_G@1117300010 : Code[100];
+      CustomerNoFilter_G@1117300009 : Code[50];
+      ItemNoFilter_G@1117300008 : Code[50];
+      LocationCodeFilter_G@1117300005 : Code[50];
+      OrderTypeFilter_G@1117300004 : Code[50];
+      OrderSeasonFilter_G@1117300003 : Code[10];
+      AgentFilter_G@1117300006 : Code[50];
+      BrandFilter_G@1117300002 : Code[50];
+      WhsShipmentDateFilter_G@1117300001 : Text[30];
+      LatestWhsShipmentDateFilter_G@1117300007 : Text[30];
+      CancelReasonFilter_G@1117300011 : Code[20];
+      StatusFilter_G@1117300000 : ' ,Offen,Freigegeben';
+
+    LOCAL PROCEDURE CustomerNoFilterGOnAfterValida@19077702();
+    BEGIN
+      SETFILTER("Sell-to Customer No. Filter",CustomerNoFilter_G);
+    END;
+
+    LOCAL PROCEDURE LocationCodeFilterGOnAfterVali@19072679();
+    BEGIN
+      SETFILTER("Location Code Filter",LocationCodeFilter_G);
+    END;
+
+    LOCAL PROCEDURE OrderTypeFilterGOnAfterValidat@19025606();
+    BEGIN
+      SETFILTER("Order Type (var.) Filter",OrderTypeFilter_G);
+    END;
+
+    LOCAL PROCEDURE WhsShipmentDateFilterGOnAfterV@19067524();
+    BEGIN
+      SETFILTER("Whs. Shipment Date Filter",WhsShipmentDateFilter_G);
+    END;
+
+    LOCAL PROCEDURE AgentFilterGOnAfterValidate@19053245();
+    BEGIN
+      SETFILTER("Agent Filter",AgentFilter_G);
+    END;
+
+    LOCAL PROCEDURE OrderSeasonFilterGOnAfterValid@19022839();
+    BEGIN
+      SETFILTER("Order Season Filter",OrderSeasonFilter_G);
+    END;
+
+    LOCAL PROCEDURE DocumentNoFilterGOnAfterValida@19003741();
+    BEGIN
+      SETFILTER("Document No. Filter",DocumentNoFilter_G);
+    END;
+
+    LOCAL PROCEDURE ItemNoFilterGOnAfterValidate@19007294();
+    BEGIN
+      SETFILTER("Item No. Filter",ItemNoFilter_G);
+    END;
+
+    LOCAL PROCEDURE BrandFilterGOnAfterValidate@19078083();
+    BEGIN
+      SETFILTER("Brand Filter",BrandFilter_G);
+    END;
+
+    LOCAL PROCEDURE LatestWhsShipmentDateFilterGOn@19079013();
+    BEGIN
+      SETFILTER("LatestWhs. Shipment DateFilter",LatestWhsShipmentDateFilter_G);
+    END;
+
+    LOCAL PROCEDURE CancelReasonFilterGOnAfterVali@19061092();
+    BEGIN
+      SETFILTER("Cancel Reason Filter",CancelReasonFilter_G);
+    END;
+
+    LOCAL PROCEDURE StatusFilterGOnAfterValidate@19029871();
+    BEGIN
+      IF FORMAT(StatusFilter_G) <> ' ' THEN
+        SETFILTER("Status Filter",'%1',StatusFilter_G)
+      ELSE
+        SETRANGE("Status Filter");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

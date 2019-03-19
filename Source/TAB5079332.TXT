@@ -1,0 +1,372 @@
+﻿OBJECT Table 5079332 Freight Document Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               FashionSetup_LT@5079200 : Record 5079200;
+               NoSeriesManagement_LC@5079201 : Codeunit 396;
+             BEGIN
+               TESTFIELD(Status,Status::Open);
+               FashionSetup_LT.GET;
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_LT.TESTFIELD("Freight List Nos.");
+                 NoSeriesManagement_LC.InitSeries(FashionSetup_LT."Freight List Nos.",xRec."No. Series",0D,"No.","No. Series");
+               END;
+
+               IF "Shipment Date Filter" <> '' THEN
+                 "Shipment Date Filter" := FORMAT(WORKDATE);
+
+               GetCompanyInformationForSenderInformation(Rec);
+
+               VALIDATE("Created by user",USERID);
+             END;
+
+    OnModify=BEGIN
+               TESTFIELD(Status,Status::Open);
+             END;
+
+    OnDelete=VAR
+               FreightDocumentLine_LT@5079200 : Record 5079333;
+             BEGIN
+               TESTFIELD(Status,Status::Open);
+
+               TESTFIELD("Printed by user",'');
+               FreightDocumentLine_LT.RESET;
+               FreightDocumentLine_LT.SETRANGE("Document No.","No.");
+               IF NOT FreightDocumentLine_LT.ISEMPTY THEN
+                 FreightDocumentLine_LT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Ladelistenkopf;
+               ENU=Freight Document Header];
+    LookupPageID=Page5079334;
+    DrillDownPageID=Page5079334;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=VAR
+                                                                FashionSetup_LT@5079200 : Record 5079200;
+                                                                NoSeriesManagement_LC@5079201 : Codeunit 396;
+                                                              BEGIN
+                                                                FashionSetup_LT.GET;
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  NoSeriesManagement_LC.TestManual(FashionSetup_LT."Freight List Nos.");
+                                                                  "No. Series":='';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   OnValidate=BEGIN
+                                                                ExitsLinesNoChangesPossible;
+                                                                IF xRec."Shipping Agent Code" = "Shipping Agent Code" THEN
+                                                                  EXIT;
+
+                                                                "Shipping Agent Service Code" := '';
+                                                              END;
+
+                                                   AccessByPermission=TableData 5790=R;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code] }
+    { 6   ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   OnValidate=BEGIN
+                                                                ExitsLinesNoChangesPossible;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code] }
+    { 7   ;   ;Shipping Agent Name ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Shipping Agent".Name WHERE (Code=FIELD(Shipping Agent Code)));
+                                                   CaptionML=[DEU=Zusteller Name;
+                                                              ENU=Shipping Agent Name];
+                                                   Editable=No }
+    { 10  ;   ;Total Weight        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Freight Document Line".Weight WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtgewicht;
+                                                              ENU=Total Weight];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 11  ;   ;Total Quantity      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Freight Document Line".Quantity WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Quantity];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 12  ;   ;Shipment Date Filter;Text30        ;OnValidate=VAR
+                                                                Date_LT@73300 : Record 2000000007;
+                                                              BEGIN
+                                                                ExitsLinesNoChangesPossible;
+                                                                IF "Shipment Date Filter" <> '' THEN BEGIN
+                                                                  Date_LT.RESET;
+                                                                  Date_LT.SETRANGE("Period Type",Date_LT."Period Type"::Date);
+                                                                  Date_LT.SETFILTER("Period Start","Shipment Date Filter");
+                                                                  "Shipment Date Filter" := Date_LT.GETFILTER("Period Start");
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Warenausgangsdatumfilter;
+                                                              ENU=Shipment Date Filter] }
+    { 14  ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   OnValidate=VAR
+                                                                Customer_LT@5079200 : Record 18;
+                                                              BEGIN
+                                                                ExitsLinesNoChangesPossible;
+                                                                IF "Customer No." <> '' THEN BEGIN
+                                                                  Customer_LT.GET("Customer No.");
+                                                                  "Shipping Agent Code" := Customer_LT."Shipping Agent Code";
+                                                                  "Shipping Agent Service Code" := Customer_LT."Shipping Agent Service Code";
+                                                                END ELSE BEGIN
+                                                                  "Shipping Agent Code" := '';
+                                                                  "Shipping Agent Service Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Debitornr.;
+                                                              ENU=Customer No.] }
+    { 15  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 20  ;   ;License plate truck ;Text20        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kennzeichen LKW;
+                                                              ENU=License plate truck] }
+    { 21  ;   ;Seal Number         ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Plombennummer;
+                                                              ENU=Seal Number] }
+    { 30  ;   ;Logistic Document are to post;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Logistikbeleg sind zu buchen;
+                                                              ENU=Logistic Document are to post] }
+    { 100 ;   ;Ship-to Name        ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Name;
+                                                              ENU=Ship-to Name] }
+    { 101 ;   ;Ship-to Name 2      ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Name 2;
+                                                              ENU=Ship-to Name 2] }
+    { 102 ;   ;Ship-to Name 3      ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Name 3;
+                                                              ENU=Ship-to Name 3] }
+    { 103 ;   ;Ship-to Address     ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Adresse;
+                                                              ENU=Ship-to Address] }
+    { 104 ;   ;Ship-to Address 2   ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Adresse 2;
+                                                              ENU=Ship-to Address 2] }
+    { 105 ;   ;Ship-to City        ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Ort;
+                                                              ENU=Ship-to City] }
+    { 106 ;   ;Ship-to Contact     ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Kontakt;
+                                                              ENU=Ship-to Contact] }
+    { 107 ;   ;Ship-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an PLZ-Code;
+                                                              ENU=Ship-to Post Code] }
+    { 108 ;   ;Ship-to County      ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County] }
+    { 109 ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 120 ;   ;Status              ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 500 ;   ;Created Date        ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Errichtet Datum;
+                                                              ENU=Created Date];
+                                                   Editable=No }
+    { 501 ;   ;Created Time        ;Time          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Errichtet Zeit;
+                                                              ENU=Created Time];
+                                                   Editable=No }
+    { 502 ;   ;Created by user     ;Text50        ;OnValidate=BEGIN
+                                                                IF "Created by user" <> '' THEN BEGIN
+                                                                  "Created Date" := WORKDATE;
+                                                                  "Created Time" := TIME;
+                                                                END ELSE BEGIN
+                                                                  "Created Date" := 0D;
+                                                                  "Created Time" := 0T;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Errichtet von Benutzer;
+                                                              ENU=Created by user];
+                                                   Editable=No }
+    { 600 ;   ;Printed Date        ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Gedruckt Datum;
+                                                              ENU=Printed Date];
+                                                   Editable=No }
+    { 601 ;   ;Printed Time        ;Time          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Gedruckt Zeit;
+                                                              ENU=Printed Time];
+                                                   Editable=No }
+    { 602 ;   ;Printed by user     ;Text50        ;OnValidate=BEGIN
+                                                                IF "Printed by user" <> '' THEN BEGIN
+                                                                  "Printed Date" := WORKDATE;
+                                                                  "Printed Time" := TIME;
+                                                                END ELSE BEGIN
+                                                                  "Printed Date" := 0D;
+                                                                  "Printed Time" := 0T;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Gedruckt von Benutzer;
+                                                              ENU=Printed by user];
+                                                   Editable=No }
+    { 700 ;   ;Sender Name         ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Name;
+                                                              ENU=Name] }
+    { 701 ;   ;Sender Name 2       ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Name 2;
+                                                              ENU=Name 2] }
+    { 702 ;   ;Sender Address      ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Adresse;
+                                                              ENU=Address] }
+    { 703 ;   ;Sender Address 2    ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Adresse 2;
+                                                              ENU=Address 2] }
+    { 704 ;   ;Sender City         ;Text30        ;TableRelation=IF (Sender Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Sender Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Sender Country/Region Code));
+                                                   OnValidate=VAR
+                                                                PostCode_LT@73300 : Record 225;
+                                                              BEGIN
+                                                                PostCode_LT.ValidateCity("Sender City","Sender Post Code","Sender County","Sender Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Ort;
+                                                              ENU=City] }
+    { 705 ;   ;Sender Phone No.    ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Telefonnr.;
+                                                              ENU=Phone No.] }
+    { 706 ;   ;Sender Phone No. 2  ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Telefonnr. 2;
+                                                              ENU=Phone No. 2] }
+    { 707 ;   ;Sender Telex No.    ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Telexnr.;
+                                                              ENU=Telex No.] }
+    { 708 ;   ;Sender Fax No.      ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Faxnr.;
+                                                              ENU=Fax No.] }
+    { 709 ;   ;Sender Post Code    ;Code20        ;TableRelation=IF (Sender Country/Region Code=CONST()) "Post Code".Code
+                                                                 ELSE IF (Sender Country/Region Code=FILTER(<>'')) "Post Code".Code WHERE (Country/Region Code=FIELD(Sender Country/Region Code));
+                                                   OnValidate=VAR
+                                                                PostCode_LT@73300 : Record 225;
+                                                              BEGIN
+                                                                PostCode_LT.ValidatePostCode("Sender City","Sender Post Code","Sender County","Sender Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender PLZ-Code;
+                                                              ENU=Post Code] }
+    { 710 ;   ;Sender County       ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Bundesregion;
+                                                              ENU=County] }
+    { 711 ;   ;Sender Country/Region Code;Code10  ;TableRelation=Country/Region;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Absender Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 800 ;   ;Posted No. Series   ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Geb. Nummernserie;
+                                                              ENU=Posted No. Series] }
+    { 801 ;   ;Posted No.          ;Code20        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Geb. Nr.;
+                                                              ENU=Posted No.] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE AssistEdit@5079202(OldFreightDocHeader_PT@1000 : Record 5079332) : Boolean;
+    VAR
+      FreightDocumentHeader_LT@5079200 : Record 5079332;
+      FashionSetup_LT@5079201 : Record 5079200;
+      NoSeriesManagement_LC@5079202 : Codeunit 396;
+    BEGIN
+      WITH FreightDocumentHeader_LT DO BEGIN
+        FreightDocumentHeader_LT := Rec;
+        FashionSetup_LT.GET;
+        FashionSetup_LT.TESTFIELD("Freight List Nos.");
+        IF NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Freight List Nos.",OldFreightDocHeader_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          NoSeriesManagement_LC.SetSeries("No.");
+          Rec := FreightDocumentHeader_LT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetCompanyInformationForSenderInformation@5079200(VAR FreightDocumentHeader_PT@5079200 : Record 5079332);
+    VAR
+      CompanyInformation_LT@73300 : Record 79;
+    BEGIN
+      IF NOT CompanyInformation_LT.GET THEN
+        EXIT;
+      FreightDocumentHeader_PT."Sender Name" := CompanyInformation_LT.Name;
+      FreightDocumentHeader_PT."Sender Name 2" := CompanyInformation_LT."Name 2";
+      FreightDocumentHeader_PT."Sender Address" := CompanyInformation_LT.Address;
+      FreightDocumentHeader_PT."Sender Address 2" := CompanyInformation_LT."Address 2";
+      FreightDocumentHeader_PT."Sender City" := CompanyInformation_LT.City;
+      FreightDocumentHeader_PT."Sender Phone No." := CompanyInformation_LT."Phone No.";
+      FreightDocumentHeader_PT."Sender Phone No. 2" := CompanyInformation_LT."Phone No. 2";
+      FreightDocumentHeader_PT."Sender Telex No." := CompanyInformation_LT."Telex No.";
+      FreightDocumentHeader_PT."Sender Fax No." := CompanyInformation_LT."Fax No.";
+      FreightDocumentHeader_PT."Sender Post Code" := CompanyInformation_LT."Post Code";
+      FreightDocumentHeader_PT."Sender County" := CompanyInformation_LT.County;
+      FreightDocumentHeader_PT."Sender Country/Region Code" := CompanyInformation_LT."Country/Region Code";
+    END;
+
+    LOCAL PROCEDURE ExitsLinesNoChangesPossible@5079201();
+    VAR
+      FreightDocumentMgt_LC@5079200 : Codeunit 5407716;
+      Text001_L@5079201 : TextConst 'DEU=Es existieren bereits Zeilen.\Änderung nicht möglich.;ENU=There are exists lines\Changes are not possible.';
+    BEGIN
+      IF FreightDocumentMgt_LC.ExistsFreightDocumentLines(Rec) THEN
+        ERROR(Text001_L);
+    END;
+
+    BEGIN
+    {
+      BLOCK Start Field 1000 for Archive
+    }
+    END.
+  }
+}
+

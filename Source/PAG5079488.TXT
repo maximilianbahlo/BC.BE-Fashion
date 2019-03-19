@@ -1,0 +1,120 @@
+﻿OBJECT Page 5079488 OUT ORDRSP List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT ORDRSP Übersicht;
+               ENU=OUT ORDRSP List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079473;
+    PageType=List;
+    CardPageID=OUT ORDRSP;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1119402002;2 ;Action    ;
+                      CaptionML=[DEU=Selektierte Zeilen &Exportiere in Datei;
+                                 ENU=Selected Lines &Export to file];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OUTORDRSPHeader_LT@1119402002 : Record 5079473;
+                                 OUTORDRSPMgt_LC@1119402000 : Codeunit 5079457;
+                                 Text001_L@1119402001 : TextConst 'DEU=Sollen die selektierten OUT ORDRSP als Datei exportiert werden?;ENU=Should selected OUT ORDRSP be exported to file?';
+                                 EDIMgt_LC@5079200 : Codeunit 5079459;
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE) THEN BEGIN
+                                   CurrPage.SETSELECTIONFILTER(OUTORDRSPHeader_LT);
+                                   OUTORDRSPHeader_LT.FINDSET;
+                                   REPEAT
+                                     OUTORDRSPMgt_LC.AddORDRSPToGlobalTempRec(OUTORDRSPHeader_LT);
+                                   UNTIL OUTORDRSPHeader_LT.NEXT = 0;
+                                   OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(DATABASE::"OUT ORDRSP Header"));
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Creation Date" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Creation Time" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="File created" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="File Creation Date" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="File Creation Time" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

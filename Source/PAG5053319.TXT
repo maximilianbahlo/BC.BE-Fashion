@@ -1,0 +1,385 @@
+﻿OBJECT Page 5053319 POS Average Receipt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Auswertung durchschn. Bon;
+               ENU=Average Receipt Statistic;
+               ESP=Promedio de evaluación.;
+               FRA=avg d'évaluation.;
+               ITA=avg di valutazione.;
+               DES=Auswertung durchschn. Bon;
+               DEA=Auswertung durchschn. Bon];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table15;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 POSTextManagement_LC@1117300000 : Codeunit 5053333;
+                 Location_LT@1117300001 : Record 14;
+               BEGIN
+                 Location_LT.RESET;
+                 IF Location_LT.FINDSET() THEN REPEAT
+                   Rec."No." := Location_LT.Code;
+                   Rec.Name := Location_LT.Name;
+                   Rec.INSERT;
+                 UNTIL Location_LT.NEXT = 0;
+
+                 DateFilter_G := '01' + FORMAT(DATE2DMY(TODAY, 2)) + '..';
+                 POSTextManagement_LC.MakeDateFilter(DateFilter_G);
+                 IF DateFilter_G <> '' THEN
+                   SETFILTER("Date Filter",DateFilter_G)
+                 ELSE
+                   SETRANGE("Date Filter");
+
+                 SetVisible;
+                 CalcSum;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcStatistic;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 72301   ;    ;ActionContainer;
+                      CaptionML=[DEU=t;
+                                 ESP=t;
+                                 FRA=t;
+                                 ITA=t;
+                                 DES=t;
+                                 DEA=t];
+                      ActionContainerType=NewDocumentItems }
+    }
+  }
+  CONTROLS
+  {
+    { 66000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 66005;1  ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter;
+                           ESP=Filter;
+                           FRA=Filter;
+                           ITA=Filter;
+                           DES=Filter;
+                           DEA=Filter];
+                GroupType=Group }
+
+    { 1117300012;2;Group  ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 1117300013;3;Group  ;
+                GroupType=Group }
+
+    { 66006;4  ;Field     ;
+                Name=<DateFilter_G>;
+                CaptionML=[DEU=Datum;
+                           ENU=Date;
+                           ESP=fecha;
+                           FRA=date;
+                           ITA=data;
+                           DES=Datum;
+                           DEA=Datum];
+                SourceExpr=DateFilter_G;
+                OnValidate=VAR
+                             POSTextManagement_LC@1117300000 : Codeunit 5053333;
+                           BEGIN
+                             POSTextManagement_LC.MakeDateFilter(DateFilter_G);
+                             IF DateFilter_G <> '' THEN
+                               SETFILTER("Date Filter",DateFilter_G)
+                             ELSE
+                               SETRANGE("Date Filter");
+
+                             CalcSum;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300014;3;Group  ;
+                GroupType=Group }
+
+    { 1117300011;4;Field  ;
+                Name=<SumCountReceipt_G>;
+                CaptionML=[DEU=Anzahl Bons;
+                           ENU=Count Receipt;
+                           ESP=número Bons;
+                           FRA=numéro Bons;
+                           ITA=numero Bons;
+                           DES=Anzahl Bons;
+                           DEA=Anzahl Bons];
+                SourceExpr=SumCountReceipt_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300010;4;Field  ;
+                Name=<SumQuantity_G>;
+                CaptionML=[DEU=Anzahl Teile;
+                           ENU=Number of Items;
+                           ESP=número de piezas;
+                           FRA=nombre de pièces;
+                           ITA=Numero di pezzi;
+                           DES=Anzahl Teile;
+                           DEA=Anzahl Teile];
+                SourceExpr=SumQuantity_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300009;4;Field  ;
+                Name=<SumQuantityPerReceipt_G>;
+                CaptionML=[DEU=Teile je Bon;
+                           ENU=Number of Items per Receipt;
+                           ESP=Partes por Bon;
+                           FRA=Pièces par Bon;
+                           ITA=Parti per Bon;
+                           DES=Teile je Bon;
+                           DEA=Teile je Bon];
+                SourceExpr=SumQuantityPerReceipt_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300008;4;Field  ;
+                Name=<SumAverageReceiptAmount_G>;
+                CaptionML=[DEU=durchschn. Verkaufssumme;
+                           ENU=Average Receipt;
+                           ESP=avg.;
+                           FRA=moy.;
+                           ITA=avg.;
+                           DES=durchschn. Verkaufssumme;
+                           DEA=durchschn. Verkaufssumme];
+                SourceExpr=SumAverageReceiptAmount_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300007;4;Field  ;
+                Name=<SumTurnover_G>;
+                CaptionML=[DEU=Umsatz;
+                           ENU=Turnover;
+                           ESP=facturación;
+                           FRA=chiffre d'affaires;
+                           ITA=turnover;
+                           DES=Umsatz;
+                           DEA=Umsatz];
+                SourceExpr=SumTurnover_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 66007;1  ;Group     ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Cash Register;
+                           ESP=ubicación de almacenamiento;
+                           FRA=emplacement de stockage;
+                           ITA=posizione di memorizzazione;
+                           DES=Lagerort;
+                           DEA=Lagerort];
+                GroupType=Group }
+
+    { 66001;2  ;Group     ;
+                Name=Group;
+                Editable=false;
+                GroupType=Repeater }
+
+    { 1117300000;3;Field  ;
+                Name=Code;
+                CaptionML=[DEU=Code;
+                           ENU=No.;
+                           ESP=Code;
+                           FRA=Code;
+                           ITA=Code;
+                           DES=Code;
+                           DEA=Code];
+                SourceExpr="No." }
+
+    { 1117300001;3;Field  ;
+                SourceExpr=Name }
+
+    { 1117300002;3;Field  ;
+                Name=<CountReceipt_G>;
+                CaptionML=[DEU=Anzahl Bons;
+                           ENU=Count Receipt;
+                           ESP=número Bons;
+                           FRA=numéro Bons;
+                           ITA=numero Bons;
+                           DES=Anzahl Bons;
+                           DEA=Anzahl Bons];
+                SourceExpr=CountReceipt_G }
+
+    { 1117300003;3;Field  ;
+                Name=<Quantity_G>;
+                CaptionML=[DEU=Anzahl Teile;
+                           ENU=Number of Items;
+                           ESP=número de piezas;
+                           FRA=nombre de pièces;
+                           ITA=Numero di pezzi;
+                           DES=Anzahl Teile;
+                           DEA=Anzahl Teile];
+                SourceExpr=Quantity_G }
+
+    { 1117300004;3;Field  ;
+                Name=<QuantityPerReceipt_G>;
+                CaptionML=[DEU=Teile je Bon;
+                           ENU=Number of Items per Receipt;
+                           ESP=Partes por Bon;
+                           FRA=Pièces par Bon;
+                           ITA=Parti per Bon;
+                           DES=Teile je Bon;
+                           DEA=Teile je Bon];
+                SourceExpr=QuantityPerReceipt_G }
+
+    { 1117300005;3;Field  ;
+                Name=<AverageReceiptAmount_G>;
+                CaptionML=[DEU=durchschn. Verkaufssumme;
+                           ENU=Average Receipt;
+                           ESP=avg.;
+                           FRA=moy.;
+                           ITA=avg.;
+                           DES=durchschn. Verkaufssumme;
+                           DEA=durchschn. Verkaufssumme];
+                SourceExpr=AverageReceiptAmount_G }
+
+    { 1117300006;3;Field  ;
+                Name=<Turnover_G>;
+                CaptionML=[DEU=Umsatz;
+                           ENU=Turnover;
+                           ESP=facturación;
+                           FRA=chiffre d'affaires;
+                           ITA=turnover;
+                           DES=Umsatz;
+                           DEA=Umsatz];
+                SourceExpr=Turnover_G }
+
+    { 66009;2  ;Part      ;
+                CaptionML=[DEU=Bon;
+                           ENU=Receipt;
+                           ESP=recibo;
+                           FRA=réception;
+                           ITA=ricevimento;
+                           DES=Bon;
+                           DEA=Bon];
+                SubPageLink=Location=FIELD(No.),
+                            Date=FIELD(Date Filter),
+                            Receipt Type=FILTER(Standard Receipt),
+                            Reversal=CONST(No);
+                PagePartID=Page5053283;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      DateFilter_G@66001 : Text;
+      CountReceipt_G@1117300000 : Integer;
+      Quantity_G@1117300001 : Decimal;
+      QuantityPerReceipt_G@1117300002 : Decimal;
+      AverageReceiptAmount_G@1117300003 : Decimal;
+      Turnover_G@1117300004 : Decimal;
+      SumCountReceipt_G@1117300009 : Integer;
+      SumQuantity_G@1117300008 : Decimal;
+      SumQuantityPerReceipt_G@1117300007 : Decimal;
+      SumAverageReceiptAmount_G@1117300006 : Decimal;
+      SumTurnover_G@1117300005 : Decimal;
+
+    PROCEDURE CalcStatistic@1117300000();
+    VAR
+      POSReceipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      CLEAR(CountReceipt_G);
+      CLEAR(Quantity_G);
+      CLEAR(QuantityPerReceipt_G);
+      CLEAR(AverageReceiptAmount_G);
+      CLEAR(Turnover_G);
+
+      POSReceipt_LT.RESET;
+      POSReceipt_LT.SETRANGE(Location,"No.");
+      POSReceipt_LT.SETFILTER(Date,DateFilter_G);
+      POSReceipt_LT.SETRANGE("Receipt Type",POSReceipt_LT."Receipt Type"::"Standard Receipt");
+      POSReceipt_LT.SETRANGE(Reversal,FALSE);
+      CountReceipt_G := POSReceipt_LT.COUNT();
+      IF POSReceipt_LT.FINDSET THEN BEGIN
+        REPEAT
+          POSReceipt_LT.CALCFIELDS(POSReceipt_LT."Sale Sum Real. Gr Sal. Price#",POSReceipt_LT."Number of Items#");
+          Quantity_G += POSReceipt_LT."Number of Items#";
+          Turnover_G += POSReceipt_LT."Sale Sum Real. Gr Sal. Price#";
+        UNTIL POSReceipt_LT.NEXT = 0;
+      END;
+
+      IF CountReceipt_G > 0 THEN BEGIN
+        QuantityPerReceipt_G := ROUND(Quantity_G/CountReceipt_G);
+        AverageReceiptAmount_G := ROUND(Turnover_G/CountReceipt_G);
+      END;
+    END;
+
+    PROCEDURE CalcSum@1117300004();
+    VAR
+      POSReceipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      CLEAR(SumCountReceipt_G);
+      CLEAR(SumQuantity_G);
+      CLEAR(SumQuantityPerReceipt_G);
+      CLEAR(SumAverageReceiptAmount_G);
+      CLEAR(SumTurnover_G);
+
+      POSReceipt_LT.RESET;
+      POSReceipt_LT.SETFILTER(Date,DateFilter_G);
+      POSReceipt_LT.SETRANGE("Receipt Type",POSReceipt_LT."Receipt Type"::"Standard Receipt");
+      POSReceipt_LT.SETRANGE(Reversal,FALSE);
+      SumCountReceipt_G := POSReceipt_LT.COUNT();
+      IF POSReceipt_LT.FINDSET THEN BEGIN
+        REPEAT
+          POSReceipt_LT.CALCFIELDS(POSReceipt_LT."Sale Sum Real. Gr Sal. Price#",POSReceipt_LT."Number of Items#");
+          SumQuantity_G += POSReceipt_LT."Number of Items#";
+          SumTurnover_G += POSReceipt_LT."Sale Sum Real. Gr Sal. Price#";
+        UNTIL POSReceipt_LT.NEXT = 0;
+      END;
+
+      IF SumCountReceipt_G > 0 THEN BEGIN
+        SumQuantityPerReceipt_G := ROUND(SumQuantity_G/SumCountReceipt_G);
+        SumAverageReceiptAmount_G := ROUND(SumTurnover_G/SumCountReceipt_G);
+      END;
+    END;
+
+    PROCEDURE SetVisible@1117300001();
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      FilterText_L@1117300001 : Text;
+      Location_LT@1117300002 : Record 14;
+    BEGIN
+      Location_LT.RESET;
+      IF Location_LT.FINDSET THEN BEGIN
+        REPEAT
+          CashRegisterSetup_LT.RESET;
+          CashRegisterSetup_LT.SETRANGE(Location, Location_LT.Code);
+          CashRegisterSetup_LT.SETRANGE("POS active",TRUE);
+          IF NOT CashRegisterSetup_LT.ISEMPTY THEN BEGIN
+            IF FilterText_L = '' THEN
+              FilterText_L :=  Location_LT.Code
+            ELSE
+              FilterText_L += '|'+ Location_LT.Code;
+          END;
+        UNTIL Location_LT.NEXT = 0;
+      END;
+
+      FILTERGROUP(2);
+      SETFILTER("No.",FilterText_L);
+      FILTERGROUP(0);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

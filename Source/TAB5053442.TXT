@@ -1,0 +1,167 @@
+﻿OBJECT Table 5053442 ItemCrossReference_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelreferenz_Repl;
+               ENU=Item Cross Reference_Repl;
+               ESP=Referencia cruzada elemento_Repl;
+               FRA=Référence externe article_Repl;
+               ITA=Rinvio articolo_Repl;
+               DES=Artikelreferenz_Repl;
+               DEA=Artikelreferenz_Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnr.;
+                                                              DEA=Artikelnr.] }
+    { 2   ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              ESP=Código variante;
+                                                              FRA=Code variante;
+                                                              ITA=Codice variante;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 3   ;   ;Unit of Measure     ;Code10        ;CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure;
+                                                              ESP=Unidad de medida;
+                                                              FRA=Unité;
+                                                              ITA=Unità di misura;
+                                                              DES=Einheit;
+                                                              DEA=Einheit] }
+    { 4   ;   ;Cross-Reference Type;Option        ;CaptionML=[DEU=Referenzart;
+                                                              ENU=Cross-Reference Type;
+                                                              ESP=Tipo referencia cruzada;
+                                                              FRA=Type référence externe;
+                                                              ITA=Tipo rinvio;
+                                                              DES=Referenzart;
+                                                              DEA=Referenzart];
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Barcode";
+                                                                    ENU=" ,Customer,Vendor,Bar Code";
+                                                                    ESP=" ,Cliente, Proveedor, Código barras";
+                                                                    FRA=" ,Client,Fournisseur,Code-barres";
+                                                                    ITA=" ,Cliente,fornitore,codice a barre";
+                                                                    DES=" ,Debitor,Kreditor,Barcode";
+                                                                    DEA=" ,Debitor,Kreditor,Barcode"];
+                                                   OptionString=[ ,Customer,Vendor,Bar Code] }
+    { 5   ;   ;Cross-Reference Type No.;Code30    ;CaptionML=[DEU=Referenzartennr.;
+                                                              ENU=Cross-Reference Type No.;
+                                                              ESP=Nº tipo referencia cruzada;
+                                                              FRA=Nº type référence externe;
+                                                              ITA=Num. tipo rinvio;
+                                                              DES=Referenzartennr.;
+                                                              DEA=Referenzartennr.] }
+    { 6   ;   ;Cross-Reference No. ;Code20        ;CaptionML=[DEU=Referenznr.;
+                                                              ENU=Cross-Reference No.;
+                                                              ESP=Nº referencia cruzada;
+                                                              FRA=Nº référence externe;
+                                                              ITA=Num. rinvio;
+                                                              DES=Referenznr.;
+                                                              DEA=Referenznr.];
+                                                   NotBlank=Yes }
+    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 8   ;   ;Discontinue Bar Code;Boolean       ;CaptionML=[DEU=Barcode ungültig;
+                                                              ENU=Discontinue Bar Code;
+                                                              ESP=Parar código barras;
+                                                              FRA=Code-barres obsolète;
+                                                              ITA=Codice a barre non valido;
+                                                              DES=Barcode ungültig;
+                                                              DEA=Barcode ungültig] }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5079200;;Size Run tmp.       ;Code10        ;CaptionML=[DEU=Größengangcode tmp.;
+                                                              ENU=Size Run tmp.;
+                                                              ESP=Tamaño tmp código de acceso.;
+                                                              FRA=le code d'accès Taille tmp.;
+                                                              ITA=Dimensioni codice di accesso tmp.;
+                                                              DES=Größengangcode tmp.;
+                                                              DEA=Größengangcode tmp.];
+                                                   Description=FN }
+    { 5079201;;Size tmp.           ;Code10        ;CaptionML=[DEU=Größe tmp.;
+                                                              ENU=Size tmp.;
+                                                              ESP=tmp tamaño.;
+                                                              FRA=Taille tmp.;
+                                                              ITA=Dimensioni tmp.;
+                                                              DES=Größe tmp.;
+                                                              DEA=Größe tmp.];
+                                                   Description=FN }
+    { 5079202;;Colour tmp.         ;Code10        ;CaptionML=[DEU=Farbcode tmp.;
+                                                              ENU=Colour tmp.;
+                                                              ESP=tmp código de color.;
+                                                              FRA=Code couleur tmp.;
+                                                              ITA=Codice tmp colore.;
+                                                              DES=Farbcode tmp.;
+                                                              DEA=Farbcode tmp.];
+                                                   Description=FN }
+  }
+  KEYS
+  {
+    {    ;Item No.,Variant Code,Unit of Measure,Cross-Reference Type,Cross-Reference Type No.,Cross-Reference No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

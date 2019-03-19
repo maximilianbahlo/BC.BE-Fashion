@@ -1,0 +1,151 @@
+﻿OBJECT Table 5407832 Material Providing Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,MBS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Material Bereitstellungskopf;
+               ENU=Material Providing Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=VAR
+                                                                NoSeriesManagement_LC@5079200 : Codeunit 396;
+                                                              BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  NoSeriesManagement_LC.TestManual(GetNoSeriesCode);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Description=PK }
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=VAR
+                                                                Vendor_LT@5079200 : Record 23;
+                                                              BEGIN
+                                                                TESTFIELD("Providing Registiered",FALSE);
+
+                                                                IF "Vendor No." <> xRec."Vendor No." THEN
+                                                                  ErrorIfLinesExists(FIELDCAPTION("Vendor No."));
+
+                                                                IF "Vendor No." <> '' THEN BEGIN
+                                                                  Vendor_LT.GET("Vendor No.");
+                                                                  "Vendor Name" := Vendor_LT.Name;
+                                                                END ELSE BEGIN
+                                                                  "Vendor Name" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 11  ;   ;Vendor Component Location Code;Code10;
+                                                   TableRelation=Location;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kreditor Komponenten Lagerortcode;
+                                                              ENU=Vendor Component Location Code] }
+    { 16  ;   ;Quantity Model      ;Decimal       ;CaptionML=[DEU=Menge Fertigteile;
+                                                              ENU=Quantity Model];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 17  ;   ;Remaining Qty       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Transfer Line"."Qty. to Ship" WHERE (Source No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Restmenge;
+                                                              ENU=Remaining Quantity];
+                                                   Editable=No }
+    { 21  ;   ;Shipment Date       ;Date          ;OnValidate=BEGIN
+                                                                TESTFIELD("Providing Registiered", FALSE);
+
+                                                                IF "Initial Shipment Date" = 0D THEN
+                                                                  "Initial Shipment Date" := "Shipment Date";
+                                                              END;
+
+                                                   CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 23  ;   ;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
+                                                              ENU=Priority] }
+    { 24  ;   ;Initial Shipment Date;Date         ;CaptionML=[DEU=urspr. Warenausg.-Datum;
+                                                              ENU=Initial Shipment Date] }
+    { 25  ;   ;Start Of Production ;Date          ;CaptionML=[DEU=Produktionsstart;
+                                                              ENU=Start Of Production] }
+    { 26  ;   ;ETA Material        ;Date          ;CaptionML=[DEU=ETA Material;
+                                                              ENU=ETA Material] }
+    { 50  ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Editable=No }
+    { 100 ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 200 ;   ;Providing Registiered;Boolean      ;OnValidate=VAR
+                                                                MaterialResourcingLine_LT@71800 : Record 5407833;
+                                                              BEGIN
+                                                                MaterialResourcingLine_LT.RESET;
+                                                                MaterialResourcingLine_LT.SETRANGE("Document No.", "No.");
+                                                                MaterialResourcingLine_LT.MODIFYALL("Providing Registiered","Providing Registiered");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bereitstellung registriert;
+                                                              ENU=Providing Registiered] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE AssistEdit@2() : Boolean;
+    VAR
+      NoSeriesMgt_LC@5079200 : Codeunit 396;
+    BEGIN
+      IF NoSeriesMgt_LC.SelectSeries(GetNoSeriesCode,xRec."No. Series","No. Series") THEN BEGIN
+        NoSeriesMgt_LC.SetSeries("No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE TestNoSeries@6() : Boolean;
+    VAR
+      ProductionSetup_LT@63000 : Record 5407830;
+    BEGIN
+      ProductionSetup_LT.GET;
+      ProductionSetup_LT.TESTFIELD("Material Providing Nos.");
+    END;
+
+    LOCAL PROCEDURE GetNoSeriesCode@9() : Code[10];
+    VAR
+      ProductionSetup_LT@5079200 : Record 5407830;
+    BEGIN
+      ProductionSetup_LT.GET;
+      EXIT(ProductionSetup_LT."Material Providing Nos.");
+    END;
+
+    LOCAL PROCEDURE ErrorIfLinesExists@71800(ChangedFieldName_P@5079200 : Text[100]);
+    VAR
+      MaterialProvidingLine_LT@71800 : Record 5407833;
+      Text001_L@71802 : TextConst 'DEU=Sie können %1 nicht ändern, da bereits Zeilen existieren.;ENU=You must not change %1. Lines already existing.';
+    BEGIN
+      MaterialProvidingLine_LT.RESET;
+      MaterialProvidingLine_LT.SETRANGE("Document No.","No.");
+      IF NOT MaterialProvidingLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,ChangedFieldName_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

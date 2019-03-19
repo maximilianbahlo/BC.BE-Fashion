@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.04.18;
+    Date=15.07.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00.00.21836;
+    Version List=NAVDACH11.00.00.21836,FN11.02;
   }
   PROPERTIES
   {
@@ -46,10 +46,19 @@
     PROPERTIES
     {
       SaveValues=Yes;
+      OnInit=BEGIN
+               ButtonCtrlEnable_G := TRUE;  // Fashion
+             END;
+
       OnOpenPage=BEGIN
                    Item := TmpItem;
                    CLEAR(InItem);
                    NewNoSeries := '';
+
+                   // Fashion...
+                   ButtonCtrlEnable_G := CopySelectVariants_G;
+                   NumberOfSelectedVariants_G := 0;
+                   // ...Fashion
                  END;
 
     }
@@ -131,6 +140,11 @@
                              ENU=Specifies if the selected data type if also copied to the new item.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CopyPic }
+
+      { 5079200;3;Field     ;
+                  CaptionML=[DEU=Externe Dokumente;
+                             ENU=External Documents];
+                  SourceExpr=CopyFashionDoc_G }
 
       { 41  ;2   ;Group     ;
                   CaptionML=[DEU=Verkauf;
@@ -218,7 +232,8 @@
                   ToolTipML=[DEU=Gibt an, ob der ausgewählte Datentyp auch in den neuen Artikel kopiert wird.;
                              ENU=Specifies if the selected data type if also copied to the new item.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=CopyVariants }
+                  SourceExpr=CopyVariants;
+                  Visible=FALSE }
 
       { 9   ;3   ;Field     ;
                   Name=Translations;
@@ -263,6 +278,91 @@
                              ENU=Specifies if the selected data type if also copied to the new item.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=CopyItemVendor }
+
+      { 5079205;2;Group     ;
+                  CaptionML=[DEU=Artikelvarianten;
+                             ENU=Item Variants] }
+
+      { 5079204;3;Field     ;
+                  CaptionML=[DEU=alle Artikelvarianten;
+                             ENU=all Item Variants];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=CopyVariants;
+                  OnValidate=VAR
+                               ItemVariant_LT@5079200 : Record 5401;
+                             BEGIN
+                               // Fashion..
+                               IF CopyVariants THEN BEGIN
+                                 CopySelectVariants_G := FALSE;
+                                 CopyOnlyColours_G := FALSE;
+                                 ButtonCtrlEnable_G := CopySelectVariants_G;
+
+                                 ItemVariant_LT.RESET;
+                                 ItemVariant_LT.SETRANGE("Item No.",Item."No.");
+                                 NumberOfSelectedVariants_G := ItemVariant_LT.COUNT;
+                               END ELSE
+                                 NumberOfSelectedVariants_G := 0;
+                               // ..Fashion
+                             END;
+                              }
+
+      { 5079203;3;Field     ;
+                  CaptionML=[DEU=keine Varianten - nur Farben;
+                             ENU=no Variants - only Colours];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=CopyOnlyColours_G;
+                  OnValidate=BEGIN
+                               // Fashion..
+                               IF CopyOnlyColours_G THEN BEGIN
+                                 CopyVariants := FALSE;
+                                 CopySelectVariants_G := FALSE;
+                               END;
+                               ButtonCtrlEnable_G := CopySelectVariants_G;
+                               NumberOfSelectedVariants_G := 0;
+                               // ..Fashion
+                             END;
+                              }
+
+      { 5079202;3;Field     ;
+                  CaptionML=[DEU=ausgewählte Artikelvarianten;
+                             ENU=selected Item Variants];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=CopySelectVariants_G;
+                  OnValidate=BEGIN
+                               // Fashion..
+                               IF CopySelectVariants_G THEN BEGIN
+                                 CopyVariants := FALSE;
+                                 CopyOnlyColours_G := FALSE;
+                               END;
+                               ButtonCtrlEnable_G := CopySelectVariants_G;
+                               RequestOptionsPage.UPDATE;
+                               // ..Fashion
+                             END;
+                              }
+
+      { 5079201;3;Field     ;
+                  CaptionML=[DEU=Anzahl ausgewählter Varianten;
+                             ENU=Number of selected Variants];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=NumberOfSelectedVariants_G;
+                  Enabled=ButtonCtrlEnable_G;
+                  Editable=false;
+                  OnLookup=VAR
+                             ItemVariants_LP@5079201 : Page 5401;
+                             ItemVariant_LT@5079200 : Record 5401;
+                           BEGIN
+                             // Fashion..
+                             CLEAR(ItemVariants_LP);
+                             ItemVariants_LP.SetCalledFromItemCopy(TRUE);
+                             ItemVariant_LT.RESET;
+                             ItemVariant_LT.SETRANGE("Item No.",Item."No.");
+                             ItemVariants_LP.SETTABLEVIEW(ItemVariant_LT);
+                             ItemVariants_LP.RUNMODAL;
+                             ItemVariant_LT.SETRANGE(Selected,TRUE);
+                             NumberOfSelectedVariants_G := ItemVariant_LT.COUNT;
+                             // ..Fashion
+                           END;
+                            }
 
       { 1140002;3;Field     ;
                   Name=Attributes;
@@ -336,8 +436,19 @@
       Text031@1150030 : TextConst 'DEU=EK-Preise;ENU=Purchase Prices';
       Text032@1150031 : TextConst 'DEU=EK-Zeilenrabatte;ENU=Purchase Line Disc.';
       NewNoSeries@1150064 : Code[20];
+      CopyFashionDoc_G@5079200 : Boolean;
+      Text5079200_G@5079201 : TextConst 'DEU=Externe Dokumente;ENU=External Documents';
+      CopySelectVariants_G@5079203 : Boolean;
+      CopyOnlyColours_G@5079202 : Boolean;
+      ButtonCtrlEnable_G@5079204 : Boolean INDATASET;
+      NumberOfSelectedVariants_G@5079205 : Integer;
 
     PROCEDURE CopyItem@8(_FromItemNo@1150000 : Code[20];_InItemNo@1150001 : Code[20]);
+    VAR
+      ColoursAssigned_LT@5079204 : Record 5079216;
+      SizeRunsAssigned_LT@5079203 : Record 5079206;
+      ItemVariant_LT@5079202 : Record 5401;
+      FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
     BEGIN
       IF NOT Item.GET(_FromItemNo) THEN
         ERROR(Text007,_FromItemNo);
@@ -360,8 +471,10 @@
       END;
 
       CopyItemPicture(Item,InItem);
+      CopyItemFashionDocs_FN(Item,InItem);  // Fashion USC 12.07.18 Upgrade NAV 2018 CU05
       CopyItemComments(Item."No.",InItem."No.");
       CopyItemUnisOfMeasure(Item,InItem);
+      CopyItemColoursAssigned_FN(Item."No.",InItem."No.");  // Fashion USC 12.07.18 Upgrade NAV 2018 CU05
       CopyItemVariants(Item."No.",InItem."No.");
       CopyItemTranslations(Item."No.",InItem."No.");
       CopyExtendedTexts(Item."No.",InItem."No.");
@@ -375,6 +488,8 @@
       CopyPurchasePrices(Item."No.",InItem."No.");
       CopyPurchaseLineDiscounts(Item."No.",InItem."No.");
       CopyItemAttributes(Item."No.",InItem."No.");
+
+      OnAfterCopyItem_FN(Item,InItem); //beterna TK #1129
     END;
 
     PROCEDURE InitDialog@1(Txt@1150000 : Text[50]);
@@ -414,8 +529,22 @@
     LOCAL PROCEDURE SetTargetItemNo@1140003(NewItemNo@1140000 : Code[20];VAR TargetItemNo@1140002 : Code[20];VAR TargetNoSeries@1140003 : Code[20]);
     VAR
       TmpItemNo@1140001 : Code[20];
+      PDMSetup_LT@5079200 : Record 5138661;
     BEGIN
-      IF NewItemNo = '' THEN
+      // BEDAV TK 13.05.16 Ticket 571...
+      //IF NewItemNo = '' THEN
+      IF NewItemNo = '' THEN BEGIN
+
+        IF Item.Ingredient AND
+           (NewNoSeries = '') AND
+           PDMSetup_LT.GET AND
+           (PDMSetup_LT.Ingredients <> '')
+           THEN BEGIN
+          NoSeriesMgt.TestSeries(PDMSetup_LT.Ingredients,PDMSetup_LT.Ingredients);
+          NewNoSeries := PDMSetup_LT.Ingredients;
+        END;
+      // ...BEDAV TK 13.05.16
+
         IF NewNoSeries <> '' THEN BEGIN
           NoSeriesMgt.SetSeries(TargetItemNo);
           TargetNoSeries := NewNoSeries;
@@ -423,7 +552,10 @@
           ItemSetup.TESTFIELD("Item Nos.");
           NoSeriesMgt.InitSeries(ItemSetup."Item Nos.",Item."No. Series",0D,TargetItemNo,TargetNoSeries);
         END
-      ELSE BEGIN
+      // BEDAV TK 13.05.16 Ticket 571...
+      //ELSE BEGIN
+      END ELSE BEGIN
+      // ...BEDAV TK 13.05.16
         IF InItem.GET(NewItemNo) THEN
           ERROR(Text010,NewItemNo);
         IF ItemSetup."Item Nos." <> '' THEN
@@ -512,20 +644,60 @@
     LOCAL PROCEDURE CopyItemVariants@1140009(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
     VAR
       ItemVariant@1140002 : Record 5401;
+      SizeRunsAssigned_LT@5079200 : Record 5079206;
+      ColoursAssigned_LT@5079201 : Record 5079216;
     BEGIN
-      IF NOT CopyVariants THEN
+      IF NOT CopyVariants
+        AND NOT CopySelectVariants_G  // Fashion
+      THEN
         EXIT;
 
+      // Fashion...
+      SizeRunsAssigned_LT.RESET;
+      SizeRunsAssigned_LT.SETRANGE("Item No.",FromItemNo);
+      IF SizeRunsAssigned_LT.FIND('-') THEN BEGIN
+        REPEAT
+          SizeRunsAssigned_LT."Item No." := ToItemNo;
+          SizeRunsAssigned_LT.INSERT;
+          SizeRunsAssigned_LT."Item No." := FromItemNo;
+        UNTIL SizeRunsAssigned_LT.NEXT = 0;
+      END;
+      // ..Fashion
+
       ItemVariant.SETRANGE("Item No.",FromItemNo);
+      // Fashion..
+      IF CopySelectVariants_G THEN
+        ItemVariant.SETRANGE(Selected,TRUE);
+      // ..Fashion
       IF ItemVariant.FINDSET THEN BEGIN
         InitDialog(Text015);
         REPEAT
+          // Fashion..
+          IF NOT ColoursAssigned_LT.GET(ToItemNo,ItemVariant.Colour) THEN BEGIN
+            ColoursAssigned_LT.GET(FromItemNo,ItemVariant.Colour);
+            ColoursAssigned_LT."Item No." := ToItemNo;
+            ColoursAssigned_LT.INSERT;
+            ColoursAssigned_LT.VALIDATE("RGB Value");  // Fashion BEDAV USC 08.06.16
+            ColoursAssigned_LT.MODIFY;  // Fashion BEDAV USC 08.06.16
+          END;
+          // ..Fashion
           ItemVariant."Item No." := ToItemNo;
           ItemVariant.INSERT;
           ItemVariant."Item No." := FromItemNo;
           UpdateDialog;
         UNTIL ItemVariant.NEXT = 0;
+        // Fashion..
+        IF CopySelectVariants_G THEN BEGIN
+          ItemVariant.SETFILTER("Item No.",'%1|%2',FromItemNo,ToItemNo);
+          ItemVariant.MODIFYALL(Selected,FALSE);
+        END;
+        // ..Fashion
         EndDialog;
+
+        // BEDAV DAN 22.11.16 Farben anlegen, wenn keine Varianten existieren..
+        IF CopyVariants AND NOT CopyOnlyColours_G THEN
+          CopyItemColoursAssigned_FN(FromItemNo,ToItemNo);  // beterna USC 12.07.18
+        //..BEDAV DAN 22.11.16
       END;
     END;
 
@@ -695,6 +867,7 @@
     LOCAL PROCEDURE CopyItemSalesPrices@1140022(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
     VAR
       SalesPrice@1140002 : Record 7002;
+      ItemVariant_LT@5079200 : Record 5401;
     BEGIN
       IF NOT CopySalesPrices THEN
         EXIT;
@@ -703,9 +876,19 @@
       IF SalesPrice.FINDSET THEN BEGIN
         InitDialog(Text029);
         REPEAT
-          SalesPrice."Item No." := ToItemNo;
-          SalesPrice.INSERT;
-          SalesPrice."Item No." := FromItemNo;
+          // Fashion..
+          IF SalesPrice."Variant Code" <> '' THEN BEGIN
+            IF ItemVariant_LT.GET(FromItemNo,SalesPrice."Variant Code") THEN BEGIN
+              SalesPrice."Item No." := ToItemNo;
+              SalesPrice.INSERT;
+              SalesPrice."Item No." := FromItemNo;
+            END;
+          END ELSE BEGIN
+            // ...Fashion
+            SalesPrice."Item No." := ToItemNo;
+            SalesPrice.INSERT;
+            SalesPrice."Item No." := FromItemNo;
+          END;  // Fashion
           UpdateDialog;
         UNTIL SalesPrice.NEXT = 0;
       END;
@@ -714,6 +897,7 @@
     LOCAL PROCEDURE CopySalesLineDiscounts@1140024(FromItemNo@1140001 : Code[20];ToItemNo@1140000 : Code[20]);
     VAR
       SalesLineDiscount@1140002 : Record 7004;
+      ItemVariant_LT@5079200 : Record 5401;
     BEGIN
       IF NOT CopySalesLineDisc THEN
         EXIT;
@@ -723,9 +907,19 @@
       IF SalesLineDiscount.FINDSET THEN BEGIN
         InitDialog(Text030);
         REPEAT
-          SalesLineDiscount.Code := ToItemNo;
-          SalesLineDiscount.INSERT;
-          SalesLineDiscount.Code := FromItemNo;
+          // Fashion...
+          IF SalesLineDiscount."Variant Code" <> '' THEN BEGIN
+            IF ItemVariant_LT.GET(InItem."No.",SalesLineDiscount."Variant Code") THEN BEGIN
+              SalesLineDiscount.Code := ToItemNo;
+              SalesLineDiscount.INSERT;
+              SalesLineDiscount.Code := FromItemNo;
+            END;
+          END ELSE BEGIN
+            // ...Fashion
+            SalesLineDiscount.Code := ToItemNo;
+            SalesLineDiscount.INSERT;
+            SalesLineDiscount.Code := FromItemNo;
+          END;  // Fashion
           UpdateDialog;
         UNTIL SalesLineDiscount.NEXT = 0;
       END;
@@ -734,6 +928,7 @@
     LOCAL PROCEDURE CopyPurchasePrices@1140028(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
     VAR
       PurchasePrice@1140000 : Record 7012;
+      ItemVariant_LT@5079200 : Record 5401;
     BEGIN
       IF NOT CopyPurchPrices THEN
         EXIT;
@@ -742,9 +937,19 @@
       IF PurchasePrice.FINDSET THEN BEGIN
         InitDialog(Text031);
         REPEAT
-          PurchasePrice."Item No." := ToItemNo;
-          PurchasePrice.INSERT;
-          PurchasePrice."Item No." := FromItemNo;
+          // Fashion...
+          IF PurchasePrice."Variant Code" <> '' THEN BEGIN
+            IF ItemVariant_LT.GET(InItem."No.",PurchasePrice."Variant Code") THEN BEGIN
+              PurchasePrice."Item No." := ToItemNo;
+              PurchasePrice.INSERT;
+              PurchasePrice."Item No." := FromItemNo;
+            END;
+          END ELSE BEGIN
+            // ...Fashion
+            PurchasePrice."Item No." := ToItemNo;
+            PurchasePrice.INSERT;
+            PurchasePrice."Item No." := FromItemNo;
+          END;  // Fashion
           UpdateDialog;
         UNTIL PurchasePrice.NEXT = 0;
       END;
@@ -753,6 +958,7 @@
     LOCAL PROCEDURE CopyPurchaseLineDiscounts@1140030(FromItemNo@1140002 : Code[20];ToItemNo@1140001 : Code[20]);
     VAR
       PurchLineDiscount@1140000 : Record 7014;
+      ItemVariant_LT@5079200 : Record 5401;
     BEGIN
       IF NOT CopyPurchLineDisc THEN
         EXIT;
@@ -761,9 +967,19 @@
       IF PurchLineDiscount.FINDSET THEN BEGIN
         InitDialog(Text032);
         REPEAT
-          PurchLineDiscount."Item No." := ToItemNo;
-          PurchLineDiscount.INSERT;
-          PurchLineDiscount."Item No." := FromItemNo;
+          // Fashion...
+          IF PurchLineDiscount."Variant Code" <> '' THEN BEGIN
+            IF ItemVariant_LT.GET(InItem."No.",PurchLineDiscount."Variant Code") THEN BEGIN
+              PurchLineDiscount."Item No." := ToItemNo;
+              PurchLineDiscount.INSERT;
+              PurchLineDiscount."Item No." := FromItemNo;
+            END;
+          END ELSE BEGIN
+            // ...Fashion
+            PurchLineDiscount."Item No." := ToItemNo;
+            PurchLineDiscount.INSERT;
+            PurchLineDiscount."Item No." := FromItemNo;
+          END;  // Fashion
           UpdateDialog;
         UNTIL PurchLineDiscount.NEXT = 0;
       END;
@@ -787,7 +1003,65 @@
         UNTIL ItemAttributeValueMapping.NEXT = 0;
     END;
 
+    LOCAL PROCEDURE "###Fashion###"@5079201();
     BEGIN
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnAfterCopyItem_FN@5079200(VAR FromItem@5079200 : Record 27;VAR InItem@5079201 : Record 27);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CopyItemFashionDocs_FN@5079202(FromItem_PT@1140000 : Record 27;ToItem_PT@1140001 : Record 27);
+    VAR
+      FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+    BEGIN
+      // Fashion BEDAV USC 08.06.16..
+      IF CopyFashionDoc_G THEN BEGIN
+        //BEDAV DAN 18.11.16 komplette Ersetzung durch eigene Funktion für Kopieren externer Dokumente
+        FashionDocumentMgt_LC.CopyFashionDocuments(DATABASE::Item,FromItem_PT."No.",'','','',
+                                                   DATABASE::Item,ToItem_PT."No.",'','','',
+                                                   FALSE,TRUE);
+      END;
+      // ...Fashion BEDAV USC 08.06.16
+    END;
+
+    LOCAL PROCEDURE CopyItemColoursAssigned_FN@5079203(FromItem_P@1140000 : Code[20];ToItem_P@1140001 : Code[20]);
+    VAR
+      ColoursAssigned_LT@5079200 : Record 5079216;
+    BEGIN
+      // Fashion..
+      IF CopyOnlyColours_G THEN BEGIN
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",FromItem_P);
+        IF ColoursAssigned_LT.FIND('-') THEN BEGIN
+          REPEAT
+            ColoursAssigned_LT."Item No." := ToItem_P;
+            ColoursAssigned_LT.INSERT;
+            ColoursAssigned_LT.VALIDATE("RGB Value");  // Fashion BEDAV USC 08.06.16
+            ColoursAssigned_LT.MODIFY;  // Fashion BEDAV USC 08.06.16
+            ColoursAssigned_LT."Item No." := FromItem_P;
+          UNTIL ColoursAssigned_LT.NEXT = 0;
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion: - Übernahme zugeordnete GG und Farben bei Variantenübernahme
+               - zu übernehmende Varianten auswählbar
+               - Preise nur von übernommenen Varianten übernehmen
+               - Korrektur Kopieren zug. Farben
+               - Auswahl von Artikelvarianten an 2013 angepasst
+
+      BEDAV TK 13.05.16 Ticket 571
+      BEDAV USC 08.06.16 - Fashion Documents (Externe Dokumente) mit kopieren (Ticket 701)
+                         - Farbbild bei den Colours Assigned mit erzeugen
+      BEDAV DAN 18.11.16 - #772 Überarbeitung kopieren von Fashion Documents
+      beterna TK 03.05.18 - #1129 OnAfterCopyItem_FN ergänzt und das Kennzeichen "To Correct" zurückgesetzt
+      beterna USC 12.07.18 - Anpassungen im Rahmen des Upgrades auf NAV 2018 CU05 (Auslagerung in Fktn)
+    }
     END.
   }
   RDLDATA

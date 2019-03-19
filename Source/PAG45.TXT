@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN7.02;
   }
   PROPERTIES
   {
@@ -17,6 +17,13 @@
     OnOpenPage=BEGIN
                  CopySellToCustomerFilter;
                END;
+
+    OnAfterGetRecord=BEGIN
+                       // Fashion...
+                       NoStyle_G := SetNoStyle_FN;
+                       ShipDateStyle_G := SetShipDateStyle_FN;
+                       // ...Fashion
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
@@ -72,7 +79,14 @@
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="No." }
+                SourceExpr="No.";
+                StyleExpr=NoStyle_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Block Order" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Attached to Block Order No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
@@ -85,6 +99,16 @@
                            ENU=Specifies the name of the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer Name" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Order Season" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Shipment Date";
+                StyleExpr=ShipDateStyle_G }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
@@ -242,6 +266,15 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Status }
 
+    { 5079200;2;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr="Outstanding Order Quantity" }
+
+    { 5079202;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Net Outstanding Order Amount" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -266,6 +299,9 @@
   }
   CODE
   {
+    VAR
+      NoStyle_G@5079200 : Text INDATASET;
+      ShipDateStyle_G@5079201 : Text INDATASET;
 
     BEGIN
     END.

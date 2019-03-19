@@ -1,0 +1,95 @@
+﻿OBJECT Table 5232546 Purch. Rcpt. Header Extended
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiteter Einkaufslieferkopf;
+               ENU=Purch. Rcpt. Header Extended];
+  }
+  FIELDS
+  {
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 5407711;;Agency Name         ;Text50        ;CaptionML=[DEU=Agenturname;
+                                                              ENU=Agency Name];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407712;;Agency Name 2       ;Text50        ;CaptionML=[DEU=Agenturname 2;
+                                                              ENU=Agency Name 2];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407713;;Agency Address      ;Text50        ;CaptionML=[DEU=Agenturadresse;
+                                                              ENU=Agency Address];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407714;;Agency Address 2    ;Text50        ;CaptionML=[DEU=Agenturadresse 2;
+                                                              ENU=Agency Address 2];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407715;;Agency City         ;Text30        ;TableRelation=IF (Agency Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Agency Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Agency Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Agenturort;
+                                                              ENU=Agency City];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407716;;Agency Post Code    ;Code20        ;TableRelation=IF (Agency Country/Region Code=CONST()) "Post Code"
+                                                                 ELSE IF (Agency Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Agency Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Agentur PLZ-Code;
+                                                              ENU=Agency Post Code];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407717;;Agency County       ;Text30        ;CaptionML=[DEU=Agentur Bundesregion;
+                                                              ENU=Agency County];
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407718;;Agency Country/Region Code;Code10  ;CaptionML=DEU=Agentur Länder-/Regionscode;
+                                                   Description=FN beterna FD 23.05.17 }
+    { 5407720;;Factory Name        ;Text50        ;CaptionML=[DEU=Werkname;
+                                                              ENU=Factory Name];
+                                                   Description=FN beterna FD 23.05.17 }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InsertPurchRcptHeaderExtFromPurchRcptHeader@5079200(PurchRcptHeader_PT@5079200 : Record 120);
+    VAR
+      PurchRcptHeaderExtended_LT@5079201 : Record 5232546;
+      VendorTypeMgt_LC@5079202 : Codeunit 5407718;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)
+      PurchRcptHeaderExtended_LT.INIT;
+      PurchRcptHeaderExtended_LT."No." := PurchRcptHeader_PT."No.";
+      PurchRcptHeaderExtended_LT.INSERT;
+
+      VendorTypeMgt_LC.FromPurchHeaderExt2PurchRcptHeaderExt(PurchRcptHeaderExtended_LT,PurchRcptHeader_PT);  // beterna FD 23.05.17
+      PurchRcptHeaderExtended_LT.MODIFY;                                                                      // beterna FD 23.05.17
+    END;
+
+    PROCEDURE DeletePurchRcptHeaderExtFromPurchRcptHeader@5079201(PurchRcptHeader_PT@5079201 : Record 120);
+    VAR
+      PurchRcptHeaderExtended_LT@5079200 : Record 5232546;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)
+      IF PurchRcptHeaderExtended_LT.GET(PurchRcptHeader_PT."No.") THEN
+        PurchRcptHeaderExtended_LT.DELETE;
+    END;
+
+    BEGIN
+    {
+      beterna USC 27.04.2017 Objekt angelegt (#901)
+      beterna FD 23.05.17  - Felder aus T120 ausgelagert
+    }
+    END.
+  }
+}
+

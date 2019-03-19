@@ -1,0 +1,56 @@
+﻿OBJECT Page 5053555 Data Transfer XML Arc. SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=XML-Datentransferarchiv Details;
+               ENU=Data Transfer XML Archive SubPage;
+               ESP=la transferencia de datos XML Archivo detalles;
+               FRA=données XML transfert Détails d'archives;
+               ITA=il trasferimento di dati XML Archive Dettagli;
+               DES=XML-Datentransferarchiv Details;
+               DEA=XML-Datentransferarchiv Details];
+    SourceTable=Table5053552;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Tag }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Value }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Original Value" }
+
+  }
+  CODE
+  {
+
+    PROCEDURE Initialize@1117300018(VAR DataTransferXmlArchive_P@1117300002 : Record 5053551);
+    BEGIN
+      DataTransferXmlArchive_P.LoadXmlDocument;
+      DataTransferXmlArchive_P.FillXmlLinesByXmlDocument(Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

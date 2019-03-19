@@ -1,0 +1,39 @@
+﻿OBJECT Page 5407821 TEST Division Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TEST FL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=DEU=Abteilung auswählen;
+    SourceTable=Table5079224;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

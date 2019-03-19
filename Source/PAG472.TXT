@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,OPP11.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,9 @@
     CardPageID=VAT Posting Setup Card;
     OnOpenPage=BEGIN
                  SetAccountsVisibility(UnrealizedVATVisible,AdjustForPmtDiscVisible);
+                 // gbedv TAX ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv TAX ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -151,6 +154,16 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reverse Chrg. VAT Acc." }
 
+    { 5157802;2;Field     ;
+                SourceExpr="Income Date VAT Post. Grp.";
+                Visible=OPplusTaxEnabled;
+                Enabled=OPplusTaxEnabled }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Shift Posting Type Sales/Purch";
+                Visible=OPplusTaxEnabled;
+                Enabled=OPplusTaxEnabled }
+
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, in das die Beträge der unrealisierten Erwerbsbesteuerung gebucht werden sollen.;
                            ENU=Specifies the number of the general ledger account to post amounts for unrealized reverse charge VAT to.];
@@ -209,8 +222,33 @@
       CopyVATPostingSetup@1001 : Report 85;
       UnrealizedVATVisible@1000 : Boolean;
       AdjustForPmtDiscVisible@1002 : Boolean;
+      "+++OPplus+++"@5157805 : Integer;
+      OPplusTAXEnabled@5157804 : Boolean INDATASET;
+
+    PROCEDURE "++++OPplus++++"@5157802();
+    BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

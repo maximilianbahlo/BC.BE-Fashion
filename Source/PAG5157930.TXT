@@ -1,0 +1,91 @@
+﻿OBJECT Page 5157930 UK Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,UK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsverkehr Einrichtung UK;
+               ENU=Payment Setup UK];
+    SourceTable=Table5157930;
+    ActionList=ACTIONS
+    {
+      { 5157813 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157812 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetupUK;
+                               END;
+                                }
+      { 5157810 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5157807;2;Field     ;
+                SourceExpr="BACS Limit" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="BACS18 without Header" }
+
+    { 5157806;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157805;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157804;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      UK   30.05.10   OPplus Payment UK
+                      - Object Created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

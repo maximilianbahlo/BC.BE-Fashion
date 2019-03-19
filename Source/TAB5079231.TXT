@@ -1,0 +1,171 @@
+﻿OBJECT Table 5079231 Job Queue Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00,IT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aufgabenwarteschlage Statistik;
+               ENU=Job Queue Statistic];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text50        ;CaptionML=[DEU=Mandant;
+                                                              ENU=Company Name] }
+    { 101 ;   ;Entry Count 1       ;Integer       ;BlankZero=Yes }
+    { 102 ;   ;Entry Count 2       ;Integer       ;BlankZero=Yes }
+    { 103 ;   ;Entry Count 3       ;Integer       ;BlankZero=Yes }
+    { 104 ;   ;Entry Count 4       ;Integer       ;BlankZero=Yes }
+    { 105 ;   ;Entry Count 5       ;Integer       ;BlankZero=Yes }
+    { 106 ;   ;Entry Count 6       ;Integer       ;BlankZero=Yes }
+    { 107 ;   ;Entry Count 7       ;Integer       ;BlankZero=Yes }
+    { 108 ;   ;Entry Count 8       ;Integer       ;BlankZero=Yes }
+    { 109 ;   ;Entry Count 9       ;Integer       ;BlankZero=Yes }
+    { 110 ;   ;Entry Count 10      ;Integer       ;BlankZero=Yes }
+    { 111 ;   ;Entry Count 11      ;Integer       ;BlankZero=Yes }
+    { 112 ;   ;Entry Count 12      ;Integer       ;BlankZero=Yes }
+    { 113 ;   ;Entry Count 13      ;Integer       ;BlankZero=Yes }
+    { 114 ;   ;Entry Count 14      ;Integer       ;BlankZero=Yes }
+    { 115 ;   ;Entry Count 15      ;Integer       ;BlankZero=Yes }
+    { 116 ;   ;Entry Count 16      ;Integer       ;BlankZero=Yes }
+    { 117 ;   ;Entry Count 17      ;Integer       ;BlankZero=Yes }
+    { 118 ;   ;Entry Count 18      ;Integer       ;BlankZero=Yes }
+    { 119 ;   ;Entry Count 19      ;Integer       ;BlankZero=Yes }
+    { 120 ;   ;Entry Count 20      ;Integer       ;BlankZero=Yes }
+    { 201 ;   ;Error Count 1       ;Integer       ;BlankZero=Yes }
+    { 202 ;   ;Error Count 2       ;Integer       ;BlankZero=Yes }
+    { 203 ;   ;Error Count 3       ;Integer       ;BlankZero=Yes }
+    { 204 ;   ;Error Count 4       ;Integer       ;BlankZero=Yes }
+    { 205 ;   ;Error Count 5       ;Integer       ;BlankZero=Yes }
+    { 206 ;   ;Error Count 6       ;Integer       ;BlankZero=Yes }
+    { 207 ;   ;Error Count 7       ;Integer       ;BlankZero=Yes }
+    { 208 ;   ;Error Count 8       ;Integer       ;BlankZero=Yes }
+    { 209 ;   ;Error Count 9       ;Integer       ;BlankZero=Yes }
+    { 210 ;   ;Error Count 10      ;Integer       ;BlankZero=Yes }
+    { 211 ;   ;Error Count 11      ;Integer       ;BlankZero=Yes }
+    { 212 ;   ;Error Count 12      ;Integer       ;BlankZero=Yes }
+    { 213 ;   ;Error Count 13      ;Integer       ;BlankZero=Yes }
+    { 214 ;   ;Error Count 14      ;Integer       ;BlankZero=Yes }
+    { 215 ;   ;Error Count 15      ;Integer       ;BlankZero=Yes }
+    { 216 ;   ;Error Count 16      ;Integer       ;BlankZero=Yes }
+    { 217 ;   ;Error Count 17      ;Integer       ;BlankZero=Yes }
+    { 218 ;   ;Error Count 18      ;Integer       ;BlankZero=Yes }
+    { 219 ;   ;Error Count 19      ;Integer       ;BlankZero=Yes }
+    { 220 ;   ;Error Count 20      ;Integer       ;BlankZero=Yes }
+    { 301 ;   ;Started 1           ;Boolean       ;CaptionML=[DEU=Gestartet;
+                                                              ENU=Started];
+                                                   Editable=No }
+    { 302 ;   ;Started 2           ;Boolean        }
+    { 303 ;   ;Started 3           ;Boolean        }
+    { 304 ;   ;Started 4           ;Boolean        }
+    { 305 ;   ;Started 5           ;Boolean        }
+    { 306 ;   ;Started 6           ;Boolean        }
+    { 307 ;   ;Started 7           ;Boolean        }
+    { 308 ;   ;Started 8           ;Boolean        }
+    { 309 ;   ;Started 9           ;Boolean        }
+    { 310 ;   ;Started 10          ;Boolean        }
+    { 311 ;   ;Started 11          ;Boolean        }
+    { 312 ;   ;Started 12          ;Boolean        }
+    { 313 ;   ;Started 13          ;Boolean        }
+    { 314 ;   ;Started 14          ;Boolean        }
+    { 315 ;   ;Started 15          ;Boolean        }
+    { 316 ;   ;Started 16          ;Boolean        }
+    { 317 ;   ;Started 17          ;Boolean        }
+    { 318 ;   ;Started 18          ;Boolean        }
+    { 319 ;   ;Started 19          ;Boolean        }
+    { 320 ;   ;Started 20          ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Company Name                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE "---JobQueue---"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE ShowJobQueueStatistic@5079202();
+    VAR
+      JobQueueStatistic_LTT@5079202 : TEMPORARY Record 5079231;
+      JobQueueStatisticFieldNo_LTT@5079201 : TEMPORARY Record 5079232;
+      JobQueueStatistic_LP@5079200 : Page 5407553;
+    BEGIN
+      GetJobQueueStatistic(JobQueueStatistic_LTT,JobQueueStatisticFieldNo_LTT);
+      JobQueueStatistic_LP.SetRec(JobQueueStatistic_LTT,JobQueueStatisticFieldNo_LTT);
+      JobQueueStatistic_LP.RUN;
+    END;
+
+    PROCEDURE GetJobQueueStatistic@5079201(VAR JobQueueStatistic_PTT@5079201 : TEMPORARY Record 5079231;VAR JobQueueStatisticFieldNo_PTT@5079200 : TEMPORARY Record 5079232);
+    VAR
+      Company_LT@5079202 : Record 2000000006;
+    BEGIN
+      JobQueueStatistic_PTT.DELETEALL;
+      JobQueueStatisticFieldNo_PTT.DELETEALL;
+      IF Company_LT.FINDSET THEN REPEAT
+        JobQueueStatistic_PTT.INIT;
+        JobQueueStatistic_PTT."Company Name" := Company_LT.Name;
+        JobQueueStatistic_PTT.INSERT;
+        JobQueueStatSetFields(JobQueueStatistic_PTT,JobQueueStatisticFieldNo_PTT);
+      UNTIL Company_LT.NEXT=0;
+    END;
+
+    PROCEDURE JobQueueStatSetFields@5079200(VAR JobQueueStatistic_PTT@5079201 : TEMPORARY Record 5079231;VAR JobQueueStatisticFieldNo_PTT@5079200 : TEMPORARY Record 5079232);
+    VAR
+      JobQueueEntry_LT@5079205 : Record 472;
+      ThisFieldNo_L@5079204 : Integer;
+      FieldRef_L@5079203 : FieldRef;
+      RecRef_L@5079202 : RecordRef;
+    BEGIN
+      //BEDAV CLI 29.08.16 TODO
+      {
+      IF JobQueueStatistic_PTT."Company Name" <> '' THEN
+        JobQueue_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
+      IF JobQueue_LT.FINDSET THEN BEGIN
+        RecRef_L.GETTABLE(JobQueueStatistic_PTT);
+        REPEAT
+          IF NOT JobQueueStatisticFieldNo_PTT.GET(JobQueue_LT.Code) THEN BEGIN
+            ThisFieldNo_L := JobQueueStatisticFieldNo_PTT.COUNT + 1;
+            JobQueueStatisticFieldNo_PTT.INIT;
+            JobQueueStatisticFieldNo_PTT."Queue Code" := JobQueue_LT.Code;
+            JobQueueStatisticFieldNo_PTT."Field No." := ThisFieldNo_L;
+            JobQueueStatisticFieldNo_PTT.INSERT;
+          END ELSE
+            ThisFieldNo_L := JobQueueStatisticFieldNo_PTT."Field No.";
+
+          JobQueueEntry_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
+          IF JobQueue_LT."Job Queue Category Filter" <> '' THEN
+            JobQueueEntry_LT.SETFILTER("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
+
+          JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Ready);
+          FieldRef_L := RecRef_L.FIELD(100 + ThisFieldNo_L);  // Entry Count
+          FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
+
+          JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Error);
+          FieldRef_L := RecRef_L.FIELD(200 + ThisFieldNo_L);  // Error Count
+          FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
+
+          FieldRef_L := RecRef_L.FIELD(300 + ThisFieldNo_L);  // Started
+          FieldRef_L.VALUE(JobQueue_LT.Started);
+
+        UNTIL JobQueue_LT.NEXT=0;
+        RecRef_L.MODIFY;
+      END;
+      }
+    END;
+
+    BEGIN
+    {
+      BEDAV CLI 29.08.16 Fkt. JobQueueStatSetFields --> TODO von Merge
+    }
+    END.
+  }
+}
+

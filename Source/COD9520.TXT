@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00.02;
   }
   PROPERTIES
   {
@@ -57,8 +57,27 @@
     END;
 
     LOCAL PROCEDURE SendViaSMTP@5() : Boolean;
+    VAR
+      "+++OPplus+++"@5157802 : Integer;
+      EmailItem@5157806 : Record 9500;
+      OPPLicInfo@5157803 : Codeunit 5158000;
+      DocumentMailing@5157804 : Codeunit 260;
+      BodyText@5157805 : Text;
     BEGIN
       WITH TempEmailItem DO BEGIN
+        // gbedv OPP ------------------------------------------------- BEGIN
+        // CHG_001794 -
+        IF ("Report Usage" IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),OPPLicInfo.WhatIsMandateReport]) AND ("Report Usage" <> 0) THEN BEGIN
+        // CHG_001794 +
+          BodyText := GetBodyText;
+          CASE "Report Usage" OF
+            OPPLicInfo.WhatIsAdviceReport: DocumentMailing.CalculateAdviceBodyText(BodyText,TempEmailItem,EmailItem);
+            OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1): DocumentMailing.CalculateBalAckBodyText(BodyText,TempEmailItem,EmailItem);
+            OPPLicInfo.WhatIsMandateReport: DocumentMailing.CalculateMandateBodyText(BodyText,TempEmailItem,EmailItem);
+          END;
+          SetBodyText(BodyText);
+        END;
+        // gbedv OPP ------------------------------------------------- END
         SMTPMail.CreateMessage("From Name","From Address","Send to",Subject,GetBodyText,NOT "Plaintext Formatted");
         SMTPMail.AddAttachment("Attachment File Path","Attachment Name");
         IF "Attachment File Path 2" <> '' THEN
@@ -401,6 +420,20 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001794  02.01.2017  gbedv.ast   check if what is report <> 0
+    }
     END.
   }
 }

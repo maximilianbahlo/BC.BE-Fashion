@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00,NAVDACH11.00,FN7.04;
   }
   PROPERTIES
   {
@@ -180,6 +180,12 @@
     { 5005352;;Posted Phys. Inv. Order Nos.;Code20;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Inventurauftrag Nummern;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
+    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
+                                                              ENU=Logo Position on Documents];
+                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
+                                                                    ENU=No Logo,Left,Center,Right];
+                                                   OptionString=No Logo,Left,Center,Right;
+                                                   Description=FN }
   }
   KEYS
   {

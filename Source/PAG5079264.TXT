@@ -1,0 +1,107 @@
+﻿OBJECT Page 5079264 Order Correction Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,KB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Korrekturbelegposten;
+               ENU=Correction Entries];
+    SourceTable=Table5079263;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079219 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079218 ;1   ;Action    ;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+                               BEGIN
+                                 OrderCorrectionMgt_LC.ShowDocumentofCorrEntry(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079217;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079216;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Source Document No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Source Document Line No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079212;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079207;2;Field     ;
+                DecimalPlaces=0:3;
+                SourceExpr=Quantity }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Substitute Item No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Substitute Colour" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Substitute Size Run" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Substitute Size" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+    }
+    END.
+  }
+}
+

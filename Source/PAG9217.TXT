@@ -1,4 +1,4 @@
-﻿OBJECT Page 9217 ResGrp. All. per Serv.  Matrix
+﻿OBJECT Page 9217 ResGrp. All. per Serv. Matrix
 {
   OBJECT-PROPERTIES
   {

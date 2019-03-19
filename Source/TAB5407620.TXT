@@ -1,0 +1,73 @@
+﻿OBJECT Table 5407620 SQLTriggerControl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnModify=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               "New Command" := TRUE;
+             END;
+
+    OnDelete=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnRename=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    CaptionML=[DEU=SQL Trigger Kontrolle;
+               ENU=SQL Trigger Control];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Process             ;Code50        ;CaptionML=[DEU=Prozess;
+                                                              ENU=Process];
+                                                   Description=PK }
+    { 2   ;   ;OnOff               ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 3   ;   ;AutoSwitchOn        ;Boolean       ;CaptionML=[DEU=Automatisch aus;
+                                                              ENU=Automatic off] }
+    { 4   ;   ;Param_Int           ;Integer       ;CaptionML=[DEU=Parameter 1;
+                                                              ENU=Parameter 1] }
+    { 5   ;   ;Param_Text          ;Text250       ;CaptionML=[DEU=Parameter 2;
+                                                              ENU=Parameter 2] }
+    { 7   ;   ;Param_Text2         ;Text250       ;CaptionML=[DEU=Parameter 3;
+                                                              ENU=Parameter 3] }
+    { 8   ;   ;Param_Text3         ;Text250       ;CaptionML=[DEU=Parameter 4;
+                                                              ENU=Parameter 4] }
+    { 9   ;   ;New Command         ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Neuer Befehl;
+                                                              ENU=New Command] }
+  }
+  KEYS
+  {
+    {    ;Process                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+
+    BEGIN
+    {
+      WIP SM ,Schulze Sven 2007
+      BEDAV RK 20.09.2012 : Process Feld von Text zu Code geändert
+      BEDAV RK 04.10.2012 : Feld "New Command" hinzugefügt um NAV 2013 zu einem Update zu zwingen
+    }
+    END.
+  }
+}
+

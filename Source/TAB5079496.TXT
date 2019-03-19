@@ -1,0 +1,208 @@
+﻿OBJECT Table 5079496 IN INVOIC Header Ext. Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=IN INVOIC Kopf Erweiterung Archiv;
+               ENU=IN INVOIC Header Extension Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;TableRelation="IN INVOIC Header Archive".No.;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2501;   ;Record Key 2_2      ;Text6         ;CaptionML=[DEU=Satzschlüssel 2_2;
+                                                              ENU=Record Key 2_2];
+                                                   Description=#INVKO2 }
+    { 2502;   ;Invoicing Party Name 1;Text35      ;CaptionML=[DEU=Rechnungssteller-Name 1;
+                                                              ENU=Invoicing Party Name 1] }
+    { 2503;   ;Invoicing Party Name 2;Text35      ;CaptionML=[DEU=Rechnungssteller-Name 2;
+                                                              ENU=Invoicing Party Name 2] }
+    { 2504;   ;Invoicing Party Name 3;Text35      ;CaptionML=[DEU=Rechnungssteller-Name 3;
+                                                              ENU=Invoicing Party Name 3] }
+    { 2505;   ;Invoicing Party Address;Text35     ;CaptionML=[DEU=Rechnungssteller-Straße;
+                                                              ENU=Invoicing Party Address] }
+    { 2506;   ;Invoicing Party Post Code;Text9    ;CaptionML=[DEU=Rechnungssteller-PLZ;
+                                                              ENU=Invoicing Party Post Code] }
+    { 2507;   ;Invoicing Party City;Text35        ;CaptionML=[DEU=Rechnungssteller-Ort;
+                                                              ENU=Invoicing Party City] }
+    { 2508;   ;Invoicing Party Country Code;Text3 ;CaptionML=[DEU=Rechnungssteller-Land, codiert;
+                                                              ENU=Invoicing Party Country Code] }
+    { 2509;   ;Invoice Recipient Name 1;Text35    ;CaptionML=[DEU=Rechnungsempfänger-Name 1;
+                                                              ENU=Invoice Recipient Name 1] }
+    { 2510;   ;Invoice Recipient Name 2;Text35    ;CaptionML=[DEU=Rechnungsempfänger-Name 2;
+                                                              ENU=Invoice Recipient Name 2] }
+    { 2511;   ;Invoice Recipient Name 3;Text35    ;CaptionML=[DEU=Rechnungsempfänger-Name 3;
+                                                              ENU=Invoice Recipient Name 3] }
+    { 2512;   ;Invoice Recipient Address;Text35   ;CaptionML=[DEU=Rechnungsempfänger-Straße;
+                                                              ENU=Invoice Recipient Address] }
+    { 2513;   ;Invoice Recipient Post Code;Text9  ;CaptionML=[DEU=Rechnungsempfänger-PLZ;
+                                                              ENU=Invoice Recipient Post Code] }
+    { 2514;   ;Invoice Recipient City;Text35      ;CaptionML=[DEU=Rechnungsempfänger-Ort;
+                                                              ENU=Invoice Recipient City] }
+    { 2515;   ;Invoice Recipient Country Code;Text3;
+                                                   CaptionML=[DEU=Rechnungsempfänger-Land, codiert;
+                                                              ENU=Invoice Recipient Country Code] }
+    { 2516;   ;Accounting Period   ;Text17        ;CaptionML=[DEU=Abrechnungszeitraum;
+                                                              ENU=Accounting Period] }
+    { 2517;   ;Regulation Method   ;Text3         ;CaptionML=[DEU=Regulierungsverfahren;
+                                                              ENU=Regulation Method] }
+    { 2518;   ;Performing Party Code;Text17       ;CaptionML=[DEU=Leistender Unternehmer, codiert;
+                                                              ENU=Performing Party Code] }
+    { 2519;   ;Charge Reduction Code;Text17       ;CaptionML=[DEU=Entgeltminderung, codiert;
+                                                              ENU=Charge Reduction Code] }
+    { 2520;   ;Charge Reduction Free Text;Text140 ;CaptionML=[DEU=Entgeltminderung, Freitext;
+                                                              ENU=Charge Reduction Free Text] }
+    { 2521;   ;Sign Intra-Community Shipment;Text17;
+                                                   CaptionML=[DEU=Kennzeichen Innergemeinschaftliche Lieferung, codiert;
+                                                              ENU=Sign Intra-Community Shipment] }
+    { 2522;   ;Sign Inventory Correction;Text17   ;CaptionML=[DEU=Kennzeichen Bestandskorrektur-Mengen oder Warenbewegung;
+                                                              ENU=Sign Inventory Correction] }
+    { 2523;   ;Delivery Receipt Date;Text8        ;CaptionML=[DEU=Lieferscheindatum;
+                                                              ENU=Delivery Receipt Date] }
+    { 2524;   ;Delivery Report No. ;Text35        ;CaptionML=[DEU=Liefermeldungsnummer;
+                                                              ENU=Delivery Report No.] }
+    { 2525;   ;Delivery Report Date;Text8         ;CaptionML=[DEU=Liefermeldungsdatum;
+                                                              ENU=Delivery Report Date] }
+    { 2526;   ;Invoice List No.    ;Text35        ;CaptionML=[DEU=Rechnungslistennummer;
+                                                              ENU=Invoice List No.] }
+    { 2527;   ;Invoice List Date   ;Text8         ;CaptionML=[DEU=Rechnungslistendatum;
+                                                              ENU=Invoice List Date] }
+    { 2528;   ;Contract No.        ;Text35        ;CaptionML=[DEU=Vertragsnummer;
+                                                              ENU=Contract No.] }
+    { 2529;   ;Contract Date       ;Text8         ;CaptionML=[DEU=Vertragsdatum;
+                                                              ENU=Contract Date] }
+    { 2530;   ;Credit Memo Date    ;Text8         ;CaptionML=[DEU=Gutschriftsdatum;
+                                                              ENU=Credit Memo Date] }
+    { 2531;   ;Return Order No.    ;Text35        ;CaptionML=[DEU=Reklamationsnummer;
+                                                              ENU=Return Order No.] }
+    { 2532;   ;Return Order Date   ;Text8         ;CaptionML=[DEU=Reklamationsdatum;
+                                                              ENU=Return Order Date] }
+    { 2533;   ;Referring Document No.;Text35      ;CaptionML=[DEU=Bezugnehmende Dokumentennummer;
+                                                              ENU=Referring Document No.] }
+    { 2534;   ;Referring Document Date;Text8      ;CaptionML=[DEU=Datum des bezugnehmenden Dokuments;
+                                                              ENU=Referring Document Date] }
+    { 2535;   ;Return Shipment No. ;Text35        ;CaptionML=[DEU=Retourennummer;
+                                                              ENU=Return Shipment No.] }
+    { 2536;   ;Return Shipment Date;Text8         ;CaptionML=[DEU=Datum des Retourenbeleges;
+                                                              ENU=Return Shipment Date] }
+    { 2537;   ;Vendor Customer No. ;Text35        ;CaptionML=[DEU=Interne Kundennummer beim Lieferanten;
+                                                              ENU=Vendor Customer No.] }
+    { 2538;   ;Customer Customer No.;Text35       ;CaptionML=[DEU=Interne Kundennummer Käufer;
+                                                              ENU=Customer Customer No.] }
+    { 2539;   ;Vendor Invoice Recipient No.;Text35;CaptionML=[DEU=Interne Rechnungsempfängernummer beim Lieferanten;
+                                                              ENU=Vendor Invoice Recipient No.] }
+    { 2540;   ;Internal Invoice Recipient No.;Text35;
+                                                   CaptionML=[DEU=Interne Rechnungsempfängernummer;
+                                                              ENU=Internal Invoice Recipient No.] }
+    { 2541;   ;Consignee Name 1    ;Text35        ;CaptionML=[DEU=Warenempfänger-Name 1;
+                                                              ENU=Consignee Name 1] }
+    { 2542;   ;Consignee Name 2    ;Text35        ;CaptionML=[DEU=Warenempfänger-Name 2;
+                                                              ENU=Consignee Name 2] }
+    { 2543;   ;Consignee Name 3    ;Text35        ;CaptionML=[DEU=Warenempfänger-Name 3;
+                                                              ENU=Consignee Name 3] }
+    { 2544;   ;Consignee Address   ;Text35        ;CaptionML=[DEU=Warenempfänger-Straße;
+                                                              ENU=Consignee Address] }
+    { 2545;   ;Consignee Post Code ;Text9         ;CaptionML=[DEU=Warenempfänger-PLZ;
+                                                              ENU=Consignee Post Code] }
+    { 2546;   ;Consignee City      ;Text35        ;CaptionML=[DEU=Warenempfänger-Ort;
+                                                              ENU=Consignee City] }
+    { 2547;   ;Consignee Country Code;Text3       ;CaptionML=[DEU=Warenempfänger-Land, codiert;
+                                                              ENU=Consignee Country Code] }
+    { 2548;   ;Ship-to Aux. ID     ;Text35        ;CaptionML=[DEU=Zusatzidentifikation Lieferanschrift;
+                                                              ENU=Ship-to Aux. ID] }
+    { 2549;   ;Vendor System Customer No.;Text35  ;CaptionML=[DEU=Kundennummer im Lieferantensystem;
+                                                              ENU=Vendor System Customer No.] }
+    { 2550;   ;Purchase Department ;Text17        ;CaptionML=[DEU=Einkaufsabteilung;
+                                                              ENU=Purchase Department] }
+    { 2551;   ;Ship-to Contact     ;Text35        ;CaptionML=[DEU=Sachbearbeiter (Lieferanschrift);
+                                                              ENU=Ship-to Contact] }
+    { 2552;   ;GLN End Recipient   ;Text13        ;CaptionML=[DEU=GLN des Endempfängers;
+                                                              ENU=GLN End Recipient] }
+    { 2553;   ;End Recipient Name 1;Text35        ;CaptionML=[DEU=Endempfänger-Name 1;
+                                                              ENU=End Recipient Name 1] }
+    { 2554;   ;End Recipient Name 2;Text35        ;CaptionML=[DEU=Endempfänger-Name 2;
+                                                              ENU=End Recipient Name 2] }
+    { 2555;   ;End Recipient Name 3;Text35        ;CaptionML=[DEU=Endempfänger-Name 3;
+                                                              ENU=End Recipient Name 3] }
+    { 2556;   ;End Recipient Address;Text35       ;CaptionML=[DEU=Endempfänger-Straße;
+                                                              ENU=End Recipient Address] }
+    { 2557;   ;End Recipient Post Code;Text35     ;CaptionML=[DEU=Endempfänger-PLZ;
+                                                              ENU=End Recipient Post Code] }
+    { 2558;   ;End Recipient City  ;Text35        ;CaptionML=[DEU=Endempfänger-Ort;
+                                                              ENU=End Recipient City] }
+    { 2559;   ;End Recipient Country Code;Text3   ;CaptionML=[DEU=Endempfänger-Land, codiert;
+                                                              ENU=End Recipient Country Code] }
+    { 2560;   ;End Recipient Aux. ID;Text35       ;CaptionML=[DEU=Zusatzidentifikation Endempfänger;
+                                                              ENU=End Recipient Aux. ID] }
+    { 2561;   ;Business Letter Details;Text70     ;CaptionML=[DEU=Angaben auf Geschäftsbriefen;
+                                                              ENU=Business Letter Details] }
+    { 2562;   ;Customer Vendor No. ;Text70        ;CaptionML=[DEU=Interne Lieferantennummer beim Kunden;
+                                                              ENU=Customer Vendor No.] }
+    { 2563;   ;GLN Payment Recipient;Text13       ;CaptionML=[DEU=GLN des Zahlungsempfängers;
+                                                              ENU=GLN Payment Recipient] }
+    { 2564;   ;Payment Recipient Name 1;Text35    ;CaptionML=[DEU=Zahlungsempfänger-Name 1;
+                                                              ENU=Payment Recipient Name 1] }
+    { 2565;   ;Payment Recipient Name 2;Text35    ;CaptionML=[DEU=Zahlungsempfänger-Name 2;
+                                                              ENU=Payment Recipient Name 2] }
+    { 2566;   ;Payment Recipient Name 3;Text35    ;CaptionML=[DEU=Zahlungsempfänger-Name 3;
+                                                              ENU=Payment Recipient Name 3] }
+    { 2567;   ;Payment Recipient Address;Text35   ;CaptionML=[DEU=Zahlungsempfänger-Straße;
+                                                              ENU=Payment Recipient Address] }
+    { 2568;   ;Payment Recipient Post Code;Text9  ;CaptionML=[DEU=Zahlungsempfänger-PLZ;
+                                                              ENU=Payment Recipient Post Code] }
+    { 2569;   ;Payment Recipient City;Text35      ;CaptionML=[DEU=Zahlungsempfänger-Ort;
+                                                              ENU=Payment Recipient City] }
+    { 2570;   ;Payment Recipient Country Code;Text3;
+                                                   CaptionML=[DEU=Zahlungsempfänger-Land, codiert;
+                                                              ENU=Payment Recipient Country Code] }
+    { 2571;   ;Payment Recipient Aux. ID;Text35   ;CaptionML=[DEU=Zusatzidentifikation Zahlungsempfänger;
+                                                              ENU=Payment Recipient Aux. ID] }
+    { 2572;   ;VAT ID Payment Recipient;Text14    ;CaptionML=[DEU=(Umsatz)steuer-Identifikationsnummer Zahlungsempfänger;
+                                                              ENU=VAT ID Payment Recipient] }
+    { 2573;   ;GLN Shipment Point  ;Text13        ;CaptionML=[DEU=GLN der Verladestelle;
+                                                              ENU=GLN Shipment Point] }
+    { 2574;   ;Base Amount Document Cond. 1;Text18;CaptionML=[DEU=Basisbetrag Belegkondition zu 1;
+                                                              ENU=Base Amount Document Cond. 1] }
+    { 2575;   ;Base Amount Document Cond. 2;Text18;CaptionML=[DEU=Basisbetrag Belegkondition zu 2;
+                                                              ENU=Base Amount Document Cond. 2] }
+    { 2576;   ;Base Amount Document Cond. 3;Text18;CaptionML=[DEU=Basisbetrag Belegkondition zu 3;
+                                                              ENU=Base Amount Document Cond. 3] }
+    { 2577;   ;Free Text           ;Text250       ;CaptionML=[DEU=Freier Text;
+                                                              ENU=Free Text];
+                                                   Description=eigentlich 350 }
+    { 10001;  ;Time Archived       ;Time          ;CaptionML=[DEU=Archiviert um;
+                                                              ENU=Time Archived] }
+    { 10002;  ;Date Archived       ;Date          ;CaptionML=[DEU=Archiviert am;
+                                                              ENU=Date Archived] }
+    { 10003;  ;Archived By         ;Code50        ;CaptionML=[DEU=Archiviert von;
+                                                              ENU=Archived By];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 10004;  ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV SK 26.03.12 BTEINV V.15, Zusätzl. Kopfsatz,
+                        wegen Größenlimit ausgelagert aus IN INVOIC Header Archive
+    }
+    END.
+  }
+}
+

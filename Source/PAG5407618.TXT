@@ -1,0 +1,222 @@
+﻿OBJECT Page 5407618 BI Test Tool
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BI Test Tool;
+               ENU=BI Test Tool];
+    SourceTable=Table5407643;
+    PageType=Card;
+    OnInit=BEGIN
+             Apostrophe_G := 39;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 5079219 ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 5079220 ;1   ;Action    ;
+                      Name=Start Comparison;
+                      CaptionML=[DEU=Starte Abgleich;
+                                 ENU=Start Comparison];
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BITestToolResults_LT@5079200 : Record 5407644;
+                               BEGIN
+                                 OLAPManagement_GC.StartComparison(Rec,BITestToolResults_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Start Date";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckStartDate("Start Date");
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                SourceExpr="End Date";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckEndDate("Start Date","End Date");
+                           END;
+                            }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Item Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckItemFilter("Item Filter");
+                           END;
+
+                OnLookup=VAR
+                           ItemList_LP@5079200 : Page 31;
+                         BEGIN
+                           ItemList_LP.LOOKUPMODE(TRUE);
+                           IF ItemList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             //Text := ItemList_LP.GetSelectionFilter;
+                             Text := DELCHR(ItemList_LP.GetSelectionFilter,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Location Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckLocationFilter("Location Filter");
+                           END;
+
+                OnLookup=VAR
+                           LocationList_LP@5079200 : Page 15;
+                         BEGIN
+                           LocationList_LP.LOOKUPMODE(TRUE);
+                           IF LocationList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := DELCHR(LocationList_LP.GetSelectionFilter,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Brand Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckBrandFilter("Brand Filter");
+                           END;
+
+                OnLookup=VAR
+                           BrandsList_LP@5079200 : Page 5079226;
+                         BEGIN
+                           BrandsList_LP.LOOKUPMODE(TRUE);
+                           IF BrandsList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := DELCHR(BrandsList_LP.GetSelectionFilter,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Season Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckSeasonFilter("Season Filter");
+                           END;
+
+                OnLookup=VAR
+                           Season_LP@5079200 : Page 5079230;
+                         BEGIN
+                           Season_LP.LOOKUPMODE(TRUE);
+                           IF Season_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := DELCHR(Season_LP.GetSelectionFilter_FN,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Item Category Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckItemCategoryFilter("Item Category Filter");
+                           END;
+
+                OnLookup=VAR
+                           ItemCategories_LP@5079200 : Page 5730;
+                         BEGIN
+                           ItemCategories_LP.LOOKUPMODE(TRUE);
+                           IF ItemCategories_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := DELCHR(ItemCategories_LP.GetSelectionFilter_FN,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Main Waregroup Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckMainWaregroupFilter("Main Waregroup Filter");
+                           END;
+
+                OnLookup=VAR
+                           MainWaregroup_LP@5079200 : Page 5079282;
+                         BEGIN
+                           MainWaregroup_LP.LOOKUPMODE(TRUE);
+                           IF MainWaregroup_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := DELCHR(MainWaregroup_LP.GetSelectionFilter,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Division Filter";
+                OnValidate=BEGIN
+                             CLEAR(OLAPManagement_GC);
+                             OLAPManagement_GC.CheckDivisionFilter("Division Filter");
+                           END;
+
+                OnLookup=VAR
+                           Division_LP@5079200 : Page 5079243;
+                         BEGIN
+                           Division_LP.LOOKUPMODE(TRUE);
+                           IF Division_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Text := DELCHR(Division_LP.GetSelectionFilter,'=',FORMAT(Apostrophe_G));
+                             EXIT(TRUE);
+                           END;
+                         END;
+                          }
+
+    { 5079217;1;Part      ;
+                SubPageLink=Request ID=FIELD(Request ID);
+                PagePartID=Page5407619;
+                PartType=Page }
+
+    { 5079221;1;Part      ;
+                SubPageLink=Rec ID=FIELD(Rec ID),
+                            Request ID=FIELD(Request ID);
+                PagePartID=Page5407617;
+                ProviderID=5079217;
+                PartType=Page }
+
+    { 5079222;1;Part      ;
+                SubPageLink=Rec ID=FIELD(Rec ID),
+                            Request ID=FIELD(Request ID);
+                PagePartID=Page5407616;
+                ProviderID=5079217;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      OLAPManagement_GC@5079200 : Codeunit 5407609;
+      Apostrophe_G@5079212 : Char;
+
+    BEGIN
+    END.
+  }
+}
+

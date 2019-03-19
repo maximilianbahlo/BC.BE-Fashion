@@ -1,0 +1,66 @@
+﻿OBJECT Page 90202 Source Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.03.17;
+    Time=10:56:16;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Quellfelder;
+               ENU=Source Fields];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table90202;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr="SQL Source DB";
+                Visible=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Table No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Column ID";
+                Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Name }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Max. Length" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="System Type ID" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="System Type Name" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Auto Increment" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Insertion Timestamp" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

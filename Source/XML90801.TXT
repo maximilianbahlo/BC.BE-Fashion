@@ -1,0 +1,126 @@
+﻿OBJECT XMLport 90801 EANs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.15;
+    Time=15:27:23;
+    Version List=STK1.00;
+  }
+  PROPERTIES
+  {
+    Direction=Export;
+    Format/Evaluate=XML Format/Evaluate;
+    DefaultNamespace=<urn:microsoft-dynamics-nav/xmlports/EANs>;
+    UseDefaultNamespace=Yes;
+  }
+  ELEMENTS
+  {
+    { [{8B456842-B7B1-4B87-9194-BEB3B72E1A38}];  ;EANs                ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{C34FBB2F-6103-4806-A605-A7D23BA88058}];1 ;EAN                 ;Element ;Table   ;
+                                                  SourceTable=Table5079220;
+                                                  MinOccurs=Zero }
+
+    { [{D61C75C3-AF45-4F31-B414-B45B6D03A7AA}];2 ;Code                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Code }
+
+    { [{E8F1B175-D607-44C1-9F1A-5D556C4256A8}];2 ;Inventory           ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=EAN::Inventory }
+
+    { [{950AF4E5-EBB9-4A5B-8E68-CFA60F842386}];2 ;Size                ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{5B39A643-AFA1-460F-967D-A76413F6864A}];3 ;SizeCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Size }
+
+    { [{75B2B238-6530-4583-A6A6-56BD1A4BA1B8}];2 ;Colour              ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{BD8B9335-D48C-4857-8447-EB5F77CB26A7}];3 ;VendorCode          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Vendor Colour }
+
+    { [{8A1F3244-1C36-418E-B59D-AEA6AA3EF8C5}];3 ;ColourCode          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Colour Code }
+
+    { [{B5E7E220-9C5B-4424-8AD6-05D4FFAF6672}];2 ;Item                ;Element ;Table   ;
+                                                  SourceTable=Table27;
+                                                  LinkFields=Field1=FIELD(Field2);
+                                                  LinkTable=EAN;
+                                                  MaxOccurs=Once }
+
+    { [{C12F1F88-F2A0-4BFC-9D06-0B0C658D03CB}];3 ;ItemNo              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Item No. }
+
+    { [{D4408647-9EF3-4D3E-B9E3-28F776DD93DD}];3 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Item::Description }
+
+    { [{7FF2703F-B020-47D7-9D97-38F6A3F3F8F1}];2 ;UnitOfMeasure       ;Element ;Table   ;
+                                                  SourceTable=Table204;
+                                                  LinkFields=Field1=FIELD(Field4);
+                                                  LinkTable=EAN;
+                                                  MaxOccurs=Once }
+
+    { [{7044D65F-F90F-4E2A-8D28-50CCF0E65D89}];3 ;UnitOfMeasureCode   ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Unit of Measure Code }
+
+    { [{F466106B-0DC8-46BA-8051-E0D3505F9556}];3 ;UnitOfMeasureDesc   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Unit of Measure::Description }
+
+    { [{D28EE596-0C22-497D-A06D-38A774763A39}];3 ;SalesQty            ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=EAN::Sales (Qty.) }
+
+    { [{98317787-E164-4C7B-9BB2-14B57A83DE18}];3 ;PurchasesQty        ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=EAN::Purchases (Qty.) }
+
+    { [{03219EAC-D092-49C1-AB63-60EA4D41BFBA}];2 ;Prices              ;Element ;Table   ;
+                                                  SourceTable=Table98;
+                                                  LinkTable=EAN;
+                                                  MaxOccurs=Once }
+
+    { [{3C83C5EA-A155-426A-A0A4-8ED048D15FE6}];3 ;LCY                 ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Currency Code }
+
+    { [{F4FAEF01-AC77-4370-B270-E49CF1C48B4C}];3 ;LabelPrice          ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=EAN::Label Price (LCY) }
+
+    { [{4CB5D9E4-ECF3-4829-A131-0453C95B43C8}];3 ;GrossSalesPrice     ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=EAN::Gross Sales Price (LCY) }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      UnitOfMeasure_GV@50000 : Record 204;
+
+    BEGIN
+    END.
+  }
+}
+

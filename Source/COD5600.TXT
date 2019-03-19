@@ -4,7 +4,7 @@
   {
     Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836;
+    Version List=NAVW111.00.00.21836,OPP11.00,FA;
   }
   PROPERTIES
   {
@@ -51,6 +51,9 @@
       LastEntryNo@1031 : Integer;
       Text007@1032 : TextConst 'DEU="%1 = %2 ist für %5 (%3 = %4) bereits vorhanden.";ENU="%1 = %2 already exists for %5 (%3 = %4)."';
       GLRegisterNo@1015 : Integer;
+      "+++OPplus+++"@5483220 : Integer;
+      OPplusTriggerMgt@5483221 : Codeunit 5158001;
+      OPplusLicInfo@5483222 : Codeunit 5158000;
 
     [External]
     PROCEDURE InsertFA@14(VAR FALedgEntry3@1000 : Record 5601);
@@ -437,7 +440,12 @@
           FALedgEntry3.Amount := -FALedgEntry3.Amount;
           FALedgEntry3."Debit Amount" := -FALedgEntry3."Debit Amount";
           FALedgEntry3."Credit Amount" := -FALedgEntry3."Credit Amount";
+          // gbedv FA -------------------------------------------------- BEGIN
+          IF OPplusLicInfo.IsFA THEN
+            FALedgEntry3.Quantity := -FALedgEntry3.Quantity
+          ELSE
           FALedgEntry3.Quantity := 0;
+          // gbedv FA -------------------------------------------------- END
           FALedgEntry3."User ID" := USERID;
           FALedgEntry3."Source Code" := SourceCodeSetup.Reversal;
           FALedgEntry3."Transaction No." := TransactionNo;
@@ -450,6 +458,9 @@
           FALedgEntry3.INSERT(TRUE);
           CODEUNIT.RUN(CODEUNIT::"FA Check Consistency",FALedgEntry3);
           InsertRegister(0,NextEntryNo);
+          // gbedv FA -------------------------------------------------- BEGIN
+          OPplusTriggerMgt.ClearFANoReverseTA(FALedgEntry3);
+          // gbedv FA -------------------------------------------------- END
         END;
       END;
       IF FAEntryType = FAEntryType::Maintenance THEN BEGIN
@@ -482,7 +493,12 @@
         MaintenanceLedgEntry3.Amount := -MaintenanceLedgEntry3.Amount;
         MaintenanceLedgEntry3."Debit Amount" := -MaintenanceLedgEntry3."Debit Amount";
         MaintenanceLedgEntry3."Credit Amount" := -MaintenanceLedgEntry3."Credit Amount";
+        // gbedv FA -------------------------------------------------- BEGIN
+        IF OPplusLicInfo.IsFA THEN
+          MaintenanceLedgEntry3.Quantity := -MaintenanceLedgEntry3.Quantity
+        ELSE
         MaintenanceLedgEntry3.Quantity := 0;
+        // gbedv FA -------------------------------------------------- END
         MaintenanceLedgEntry3."User ID" := USERID;
         MaintenanceLedgEntry3."Source Code" := SourceCodeSetup.Reversal;
         MaintenanceLedgEntry3."Transaction No." := TransactionNo;
@@ -614,6 +630,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

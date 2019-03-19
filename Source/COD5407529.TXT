@@ -1,0 +1,722 @@
+﻿OBJECT Codeunit 5407529 Customer Structure Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,KS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CustNoFilter_G@5079202 : Text[100];
+      CustNameFilter_G@5079201 : Text[250];
+      CustSearchNameFilter_G@5079200 : Text[100];
+      ShowCompleteStructure_G@5079204 : Boolean;
+      ShowShipToAdresses_G@5079203 : Boolean;
+      CustEDIPartnerCodeFilter_G@5079205 : Text[100];
+      DivisionNoFilter_G@5079208 : Text[100];
+      BranchNoFilter_G@5079207 : Text[100];
+      PostCodeFilter_G@5079206 : Text[100];
+      CountryRegionCodeFilter_G@5079214 : Text[100];
+      ShowCase0InSingleLine_G@5079213 : Boolean;
+      SearchOption_G@5079212 : 'Teil des Feldinhaltes suchen,Nur ganzes Feld suchen,Am Beginn des Feldes';
+      ParaTallSmall_G@5079211 : Code[10];
+      CityFilter_G@5079210 : Text[100];
+      CompanyFilter_GT@5079209 : Record 2000000006;
+      InsertCounter_G@5079215 : Integer;
+
+    PROCEDURE "###Start Customer###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE TraverseCustomers@71000(VAR CustStructBuffer_PTT@71003 : TEMPORARY Record 5407529);
+    VAR
+      EntryNo_L@71000 : Integer;
+      Customer_LT@71001 : Record 18;
+      Customer2_LT@71004 : Record 18;
+      CustStructBuffer_LT@71002 : TEMPORARY Record 5407529;
+      DialogMgt_LC@71006 : Codeunit 5232540;
+      Text001_L@71007 : TextConst 'DEU=Keine Debitoren zu diesen Filterwerten gefunden.;ENU=No customers found that match the search criteria.';
+      CustomerHeadEstablishBuffer_LTT@71009 : TEMPORARY Record 18;
+    BEGIN
+      //erstellt Kundenbaumstruktur.
+      IF CustStructBuffer_PTT.FINDLAST THEN
+        EntryNo_L := CustStructBuffer_PTT."Entry No."
+      ELSE
+        EntryNo_L := 0;
+
+      IF CompanyFilter_GT.Name <> '' THEN BEGIN
+        Customer_LT.CHANGECOMPANY(CompanyFilter_GT.Name);
+      END;
+
+      Customer_LT.RESET;
+      Customer_LT.SETCURRENTKEY("Head Establishment","Organization Unit No.");
+      ApplyFiltersOnCustomer(Customer_LT);
+      IF Customer_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(Customer_LT.COUNT,Customer_LT.TABLECAPTION);
+        REPEAT
+        DialogMgt_LC.UpdateDialog(0);
+          IF Customer_LT."Head Establishment" <> '' THEN BEGIN
+            // Alle Head Establ. werden in einem Buffer abgelegt.
+            // Falls zug. Head Establ. noch nicht im Buffer, dieses anlegen und Struktur erstellen.
+            IF NOT CustomerHeadEstablishBuffer_LTT.GET(Customer_LT."Head Establishment") THEN BEGIN
+              Customer2_LT.GET(Customer_LT."Head Establishment");
+              CustomerHeadEstablishBuffer_LTT.INIT;
+              CustomerHeadEstablishBuffer_LTT.TRANSFERFIELDS(Customer2_LT);
+              CustomerHeadEstablishBuffer_LTT.INSERT;
+              CreateOneHeadEstablishmentStructure(CustStructBuffer_PTT,Customer2_LT,EntryNo_L);
+            END;
+          END;
+        UNTIL Customer_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END ELSE BEGIN
+        ERROR(Text001_L);
+      END;
+
+      IF CustStructBuffer_PTT.FINDFIRST THEN;
+    END;
+
+    PROCEDURE ApplyFiltersOnCustomer@71021(VAR Customer_PT@71000 : Record 18);
+    BEGIN
+      //filtert Customer_PT mit den globalen Filtern ab.
+
+      IF CustNoFilter_G <> '' THEN
+        Customer_PT.SETFILTER("No.", CustNoFilter_G);
+
+      IF CustNameFilter_G <> '' THEN
+        Customer_PT.SETFILTER(Name, GetFilterString(CustNameFilter_G));
+
+      IF CustSearchNameFilter_G <> '' THEN
+        Customer_PT.SETFILTER("Search Name", GetFilterString(CustSearchNameFilter_G));
+
+      IF CustEDIPartnerCodeFilter_G <> '' THEN
+        Customer_PT.SETFILTER("EDI Partner Code", GetFilterString(CustEDIPartnerCodeFilter_G));
+
+      IF DivisionNoFilter_G <> '' THEN
+        Customer_PT.SETFILTER("Division No.", GetFilterString(DivisionNoFilter_G));
+
+      IF BranchNoFilter_G <> '' THEN
+        Customer_PT.SETFILTER("Branch No.", GetFilterString(BranchNoFilter_G));
+
+      IF PostCodeFilter_G <> '' THEN
+        Customer_PT.SETFILTER("Post Code",GetFilterString(PostCodeFilter_G));
+
+      IF CountryRegionCodeFilter_G <> '' THEN
+        Customer_PT.SETFILTER("Country/Region Code",GetFilterString(CountryRegionCodeFilter_G));
+
+
+      {
+      CASE InactiveFilter_G OF
+        InactiveFilter_G::Active:
+          Customer_PT.SETRANGE(Inactive,FALSE);
+        InactiveFilter_G::Inactive:
+          Customer_PT.SETRANGE(Inactive,TRUE);
+        InactiveFilter_G::All:
+          Customer_PT.SETRANGE(Inactive);
+      END;
+      }
+
+      IF CityFilter_G  <> '' THEN
+        Customer_PT.SETFILTER(City, GetFilterString(CityFilter_G));
+    END;
+
+    PROCEDURE ApplyActivityFilterOnCustomer@71025(VAR Customer_PT@71000 : Record 18);
+    BEGIN
+      // filtert Customer_PT mit Aktivitätsfilter ab.
+      {
+      CASE InactiveFilter_G OF
+        InactiveFilter_G::Active:
+          Customer_PT.SETRANGE(Inactive,FALSE);
+        InactiveFilter_G::Inactive:
+          Customer_PT.SETRANGE(Inactive,TRUE);
+        InactiveFilter_G::All:
+          Customer_PT.SETRANGE(Inactive);
+      END;
+      }
+    END;
+
+    PROCEDURE SetFilters@71015(CustNoFilter_P@71002 : Text[100];CustNameFilter_P@71001 : Text[250];CustSearchNameFilter_P@71000 : Text[100];CustEDIPartnerCodeFilter_P@71005 : Text[100];ShowCompleteStructure_P@71003 : Boolean;ShowShipToAdresses_P@71004 : Boolean;DivisionNoFilter_P@71010 : Text[100];BranchNoFilter_P@71008 : Text[100];PostCodeFilter_P@71007 : Text[100];CountryRegionCodeFilter_P@71006 : Text[100];InactiveFilter_P@71009 : 'All,Active,Inactive';ShowCase0InSingleLine_P@71011 : Boolean;SearchOption_P@71013 : 'Teil des Feldinhaltes suchen,Nur ganzes Feld suchen,Am Beginn des Feldes';ParaTallSmall_P@71012 : Code[10];CityFilter_P@71014 : Text[100];CompanyFilter_PT@71015 : Record 2000000006);
+    BEGIN
+      CustNoFilter_G := CustNoFilter_P;
+      CustNameFilter_G := CustNameFilter_P;
+      CustSearchNameFilter_G := CustSearchNameFilter_P;
+      ShowCompleteStructure_G := ShowCompleteStructure_P;
+      ShowShipToAdresses_G := ShowShipToAdresses_P;
+      CustEDIPartnerCodeFilter_G := CustEDIPartnerCodeFilter_P;
+
+      DivisionNoFilter_G := DivisionNoFilter_P;
+      BranchNoFilter_G := BranchNoFilter_P;
+      PostCodeFilter_G := PostCodeFilter_P;
+      CountryRegionCodeFilter_G := CountryRegionCodeFilter_P;
+      ShowCase0InSingleLine_G := ShowCase0InSingleLine_P;
+
+      SearchOption_G := SearchOption_P;
+      ParaTallSmall_G := ParaTallSmall_P;
+
+      CityFilter_G := CityFilter_P;
+      CompanyFilter_GT := CompanyFilter_PT;
+    END;
+
+    PROCEDURE SetCustomerStructureSorting@5079204(VAR Customer_PT@5079200 : Record 18);
+    BEGIN
+      CASE TRUE OF
+        Customer_PT."Is Head Establishment" :
+          Customer_PT."Customer Structure Sorting" := 10;
+        Customer_PT."Is Organization Unit" :
+          Customer_PT."Customer Structure Sorting" := 20;
+        ELSE
+          Customer_PT."Customer Structure Sorting" := 90;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFilterString@1000000009(FilterString_P@1000000000 : Text[1024]) : Text[1024];
+    BEGIN
+      // Parametergaenzung fuer Filter, Aus Artikelsuche.
+      //Teil des Feldinhaltes suchen,Nur ganzes Feld suchen,Am Beginn des Feldes
+      IF FilterString_P <> '' THEN BEGIN
+        CASE SearchOption_G OF
+          1: EXIT(ParaTallSmall_G + FilterString_P);
+          2: EXIT(ParaTallSmall_G + FilterString_P + '*');
+          0: EXIT(ParaTallSmall_G + '*' + FilterString_P + '*');
+        END;
+      END;
+    END;
+
+    PROCEDURE GetOrganizationUnits@71011(CustomerNo_P@71000 : Code[20];VAR Customer_PT@71001 : Record 18);
+    BEGIN
+      Customer_PT.RESET;
+      Customer_PT.SETCURRENTKEY("Head Establishment","Organization Unit No.");
+      //Customer_PT.SETRANGE("MDM Show",TRUE); wird in IsOrganizationUnitInFilter abgefiltert.
+      Customer_PT.SETRANGE("Is Organization Unit",TRUE);
+      Customer_PT.SETRANGE("Head Establishment",CustomerNo_P);
+    END;
+
+    PROCEDURE GetCustomers@71012(CustomerNo_P@71000 : Code[20];VAR Customer_PT@71001 : Record 18);
+    BEGIN
+      Customer_PT.RESET;
+      Customer_PT.SETCURRENTKEY("Head Establishment","Organization Unit No.");
+      Customer_PT.SETRANGE("Is Customer",TRUE);
+      Customer_PT.SETRANGE("Organization Unit No.",CustomerNo_P);
+    END;
+
+    PROCEDURE GetInsertCounter@71030() : Integer;
+    BEGIN
+      EXIT(InsertCounter_G);
+    END;
+
+    PROCEDURE IsOrganizationUnitInFilter@71005(Customer_PT@71000 : Record 18) : Boolean;
+    VAR
+      Customer_LT@71001 : Record 18;
+    BEGIN
+      GetOrganizationUnits(Customer_PT."Head Establishment",Customer_LT);
+
+      IF CompanyFilter_GT.Name <> '' THEN BEGIN
+        Customer_LT.CHANGECOMPANY(CompanyFilter_GT.Name);
+      END;
+
+      ApplyFiltersOnCustomer(Customer_LT);
+
+
+      IF FORMAT(Customer_LT.GETFILTER("No.")) = '' THEN
+        Customer_LT.SETRANGE("No.",Customer_PT."No.");
+
+      IF Customer_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF Customer_LT."No." = Customer_PT."No." THEN
+            EXIT(TRUE);
+        UNTIL Customer_LT.NEXT = 0;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CreateOneHeadEstablishmentStructure@71002(VAR CustStructBuffer_PTT@71007 : TEMPORARY Record 5407529;Customer_PT@71000 : Record 18;VAR EntryNo_P@71006 : Integer);
+    VAR
+      EntryNo_L@71005 : Integer;
+      Customer2_LT@71004 : Record 18;
+      Customer3_LT@71003 : Record 18;
+      CustStructBuffer_LT@71002 : TEMPORARY Record 5407529;
+      DialogMgt_LC@71001 : Codeunit 5232540;
+    BEGIN
+      //erstellt einen Stammhaus-Knoten mit abgehaengten zugehoerigen Org.Einheiten und Kunden.
+      InsertBufferLine(CustStructBuffer_PTT,EntryNo_P,0,CustStructBuffer_LT."Line Type"::"Head Establishment",Customer_PT);
+      InsertShipToAdressBufferLines(CustStructBuffer_PTT,EntryNo_P,1,Customer_PT."No.");
+
+      // Bei Fall 0 keine weiteren Zeilen - bis auf weiteres auskommentiert
+      //IF ShowCase0InSingleLine_G AND Customer_PT."Is Head Establishment" AND Customer_PT."Is Organization Unit" AND Customer_PT."Is Customer" THEN BEGIN
+      //  EXIT;
+      //END;
+      //
+
+      // Filter Mandantensichtbarkeit
+      IF CompanyFilter_GT.Name <> '' THEN BEGIN
+        Customer3_LT.CHANGECOMPANY(CompanyFilter_GT.Name);
+      END;
+
+      // Organization Units
+      GetOrganizationUnits(Customer_PT."No.",Customer2_LT);
+      IF Customer2_LT.FINDSET THEN BEGIN
+        REPEAT
+          //Customers
+          GetCustomers(Customer2_LT."No.",Customer3_LT);
+          IF NOT ShowCompleteStructure_G THEN BEGIN
+            ApplyFiltersOnCustomer(Customer3_LT);
+          END ELSE BEGIN
+            ApplyActivityFilterOnCustomer(Customer3_LT); //Nur Aktivität soll gefiltert werden
+          END;
+          IF Customer3_LT.FINDSET THEN BEGIN
+              InsertBufferLine(CustStructBuffer_PTT,EntryNo_P,1,CustStructBuffer_LT."Line Type"::"Organization Unit",Customer2_LT);
+              InsertShipToAdressBufferLines(CustStructBuffer_PTT,EntryNo_P,2,Customer2_LT."No.");
+            REPEAT
+                InsertBufferLine(CustStructBuffer_PTT,EntryNo_P,2,CustStructBuffer_LT."Line Type"::Customer,Customer3_LT);
+                InsertShipToAdressBufferLines(CustStructBuffer_PTT,EntryNo_P,3,Customer3_LT."No.");
+            UNTIL Customer3_LT.NEXT = 0;
+          END ELSE BEGIN
+            IF (IsOrganizationUnitInFilter(Customer2_LT)) THEN BEGIN
+              InsertBufferLine(CustStructBuffer_PTT,EntryNo_P,1,CustStructBuffer_LT."Line Type"::"Organization Unit",Customer2_LT);
+              InsertShipToAdressBufferLines(CustStructBuffer_PTT,EntryNo_P,2,Customer2_LT."No.");
+            END;
+          END;
+        UNTIL Customer2_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InsertBufferLine@71001(VAR CustStructBuffer_PTT@71005 : TEMPORARY Record 5407529;VAR EntryNo_P@71000 : Integer;Indent_P@71001 : Integer;LineType_P@71004 : Option;Customer_PT@71002 : Record 18);
+    VAR
+      CustStructBuffer_LTT@71003 : TEMPORARY Record 5407529;
+    BEGIN
+      //traegt Customer Zeile in CustStructBuffer ein.
+
+      CustStructBuffer_PTT.INIT;
+      CustStructBuffer_PTT."Entry No." := EntryNo_P;
+      CustStructBuffer_PTT.INSERT;
+
+      CustStructBuffer_PTT."Indentation Level" := Indent_P;
+      CustStructBuffer_PTT."Line Type" := LineType_P;
+      CustStructBuffer_PTT."Customer No." := Customer_PT."No.";
+      CustStructBuffer_PTT.Name := Customer_PT.Name;
+      CustStructBuffer_PTT."Name 2" := Customer_PT."Name 2";
+      CustStructBuffer_PTT.City := Customer_PT.City;
+
+      CustStructBuffer_PTT."Division No." := Customer_PT."Division No.";
+      //CustStructBuffer_PTT.Inactive := Customer_PT.Inactive;
+      CustStructBuffer_PTT."EDI Partner Code" := Customer_PT."EDI Partner Code";
+      CustStructBuffer_PTT."Branch No." := Customer_PT."Branch No.";
+      CustStructBuffer_PTT."Search Name" := Customer_PT."Search Name";
+      CustStructBuffer_PTT.Address := Customer_PT.Address;
+      CustStructBuffer_PTT."Address 2" := Customer_PT."Address 2";
+      CustStructBuffer_PTT."Bill-to Customer No." := Customer_PT."Bill-to Customer No.";
+
+      CustStructBuffer_PTT."Post Code" := Customer_PT."Post Code";
+      CustStructBuffer_PTT."Country/Region Code" := Customer_PT."Country/Region Code";
+      CustStructBuffer_PTT."Location Code" := Customer_PT."Location Code";
+      CustStructBuffer_PTT."Phone No." := Customer_PT."Phone No.";
+      CustStructBuffer_PTT.Contact := Customer_PT.Contact;
+      CustStructBuffer_PTT."Payment Method Code" := Customer_PT."Payment Method Code";
+      CustStructBuffer_PTT."EDI Partner Code" := Customer_PT."EDI Partner Code";
+      CustStructBuffer_PTT."VAT Registration No." := Customer_PT."VAT Registration No.";
+      CustStructBuffer_PTT."Agent No." := Customer_PT."Agent No.";
+      CustStructBuffer_PTT."VAT Registration No." := Customer_PT."VAT Registration No.";
+      CustStructBuffer_PTT."Responsibility Center" := Customer_PT."Responsibility Center";
+
+      CustStructBuffer_PTT."Address 2" := Customer_PT."Address 2";
+
+      CustStructBuffer_PTT."Customer Price Group" := Customer_PT."Customer Price Group";
+      CustStructBuffer_PTT."Payment Terms Code" :=  Customer_PT."Payment Terms Code";
+      CustStructBuffer_PTT."Salesperson Code" :=  Customer_PT."Salesperson Code";
+      CustStructBuffer_PTT."Currency Code" :=  Customer_PT."Currency Code";
+
+      CustStructBuffer_PTT."Ship-to Adress Code" := Customer_PT."Def. Ship-To-Address";
+
+      CustStructBuffer_PTT.MODIFY;
+      InsertCounter_G := InsertCounter_G + 1;
+
+      EntryNo_P := EntryNo_P + 1;
+    END;
+
+    PROCEDURE InsertShipToAdressBufferLines@71007(VAR CustStructBuffer_PTT@71003 : TEMPORARY Record 5407529;VAR EntryNo_P@71002 : Integer;Indent_P@71004 : Integer;CustomerNo_P@71000 : Code[20]);
+    VAR
+      ShipToAddress_LT@71001 : Record 222;
+    BEGIN
+      //traegt Adresszeile in CustStructBuffer ein.
+
+      IF NOT ShowShipToAdresses_G THEN
+        EXIT;
+
+      ShipToAddress_LT.RESET;
+
+      IF CompanyFilter_GT.Name <> '' THEN BEGIN
+        ShipToAddress_LT.CHANGECOMPANY(CompanyFilter_GT.Name);
+      END;
+
+      ShipToAddress_LT.SETCURRENTKEY("Customer No.",Code);
+      ShipToAddress_LT.SETRANGE("Customer No.", CustomerNo_P);
+
+      IF ShipToAddress_LT.FINDSET THEN BEGIN
+        REPEAT
+
+          CustStructBuffer_PTT.INIT;
+          CustStructBuffer_PTT."Entry No." := EntryNo_P;
+          CustStructBuffer_PTT.INSERT;
+
+          CustStructBuffer_PTT."Indentation Level" := Indent_P;
+          CustStructBuffer_PTT."Line Type" := CustStructBuffer_PTT."Line Type"::"Ship-to Address";
+          CustStructBuffer_PTT."Customer No." := CustomerNo_P;
+          CustStructBuffer_PTT.Name := ShipToAddress_LT.Name;
+          CustStructBuffer_PTT."Name 2" := ShipToAddress_LT."Name 2";
+          CustStructBuffer_PTT.City := ShipToAddress_LT.City;
+          CustStructBuffer_PTT.Address := ShipToAddress_LT.Address;
+          CustStructBuffer_PTT."Address 2" := ShipToAddress_LT."Address 2";
+          CustStructBuffer_PTT."Source Ship-to-Addr. Cust. No." := ShipToAddress_LT."Source Ship-to-Addr. Cust. No.";
+          CustStructBuffer_PTT."Source Ship-to Code" := ShipToAddress_LT."Source Ship-to Code";
+          CustStructBuffer_PTT."Ship-to Adress Code" := ShipToAddress_LT.Code;
+          CustStructBuffer_PTT."Distribution Center" := ShipToAddress_LT."Distribution Center";
+
+          CustStructBuffer_PTT."Country/Region Code" := ShipToAddress_LT."Country/Region Code";
+          CustStructBuffer_PTT."Location Code" := ShipToAddress_LT."Location Code";
+          CustStructBuffer_PTT."Phone No." := ShipToAddress_LT."Phone No.";
+          CustStructBuffer_PTT.Contact := ShipToAddress_LT.Contact;
+          CustStructBuffer_PTT."Post Code" := ShipToAddress_LT."Post Code";
+
+          CustStructBuffer_PTT.MODIFY;
+
+          EntryNo_P := EntryNo_P + 1;
+        UNTIL ShipToAddress_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InsertNewCustomer@5079206(SourceCustomer_PT@5079200 : Record 18;LineType_P@71005 : 'Head Establishment,Organization Unit,Customer,Ship-to Address');
+    VAR
+      Customer_LT@5079201 : Record 18;
+      ShipToAddress_LT@71000 : Record 222;
+      ShipToAddress2_LT@71001 : Record 222;
+      Text001_L@71002 : TextConst 'DEU=Unter der Ebene ''%1'' kann kein weiterer Debitor eingefügt werden. Stattdessen unter %2 ''%3'' einfügen?;ENU=Customer cannot be created beneath level ''%1''. Insert beneath %2 ''%3''?';
+      Customer2_LT@71003 : Record 18;
+      Text002_L@71004 : TextConst 'DEU=In Fall 0 kann kein Debitor eingefügt werden.;ENU=Customer cannot be inserted beneath a Customer with Case 0.';
+    BEGIN
+      //Pruefung Erstellungsebene
+      IF LineType_P = LineType_P::Customer THEN BEGIN
+        IF CONFIRM(Text001_L, FALSE,
+                    SourceCustomer_PT.FIELDCAPTION("Is Customer"),
+                    SourceCustomer_PT.FIELDCAPTION("Organization Unit No."),
+                    SourceCustomer_PT."Organization Unit No.") THEN BEGIN
+          Customer2_LT.GET(SourceCustomer_PT."Organization Unit No.");
+          SourceCustomer_PT := Customer2_LT;
+          LineType_P := LineType_P::"Organization Unit";
+        END ELSE BEGIN
+          EXIT;
+        END;
+      END;
+
+      Customer_LT.INIT;
+      Customer_LT."No." := '';
+      Customer_LT.INSERT(TRUE);
+
+      // Organisationseinheit erstellen
+      IF LineType_P = LineType_P::"Head Establishment" THEN BEGIN
+        Customer_LT."Head Establishment" := SourceCustomer_PT."No.";
+        Customer_LT.VALIDATE("Is Organization Unit",TRUE);
+      END;
+
+      // Kunde erstellen
+      IF LineType_P = LineType_P::"Organization Unit" THEN BEGIN
+        Customer_LT."Organization Unit No." := SourceCustomer_PT."No.";
+        Customer_LT."Is Customer" := TRUE;
+        Customer_LT."Head Establishment" := SourceCustomer_PT."Head Establishment";
+      END;
+
+      Customer_LT."Bill-to Customer No." := SourceCustomer_PT."Bill-to Customer No.";
+
+      //Zentrallager aus Ursprungsdebitor übernehmen
+      ShipToAddress_LT.RESET;
+      ShipToAddress_LT.SETRANGE("Customer No.",SourceCustomer_PT."No.");
+      ShipToAddress_LT.SETRANGE("Distribution Center",TRUE);
+      IF ShipToAddress_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          ShipToAddress2_LT.INIT;
+          ShipToAddress2_LT := ShipToAddress_LT;
+          ShipToAddress2_LT."Customer No." := Customer_LT."No.";
+          ShipToAddress2_LT.Code := '';
+          ShipToAddress2_LT."Source Ship-to-Addr. Cust. No." := ShipToAddress_LT."Customer No.";
+          ShipToAddress2_LT."Source Ship-to Code" := ShipToAddress_LT.Code;
+          ShipToAddress2_LT.INSERT(TRUE);
+        UNTIL ShipToAddress_LT.NEXT = 0;
+      END;
+
+      Customer_LT.MODIFY(TRUE);
+
+      PAGE.RUN(PAGE::"Customer Card",Customer_LT);
+    END;
+
+    PROCEDURE InsertNewShipToAddress@5079207(VAR ShiptoAddress_PT@5079203 : Record 222);
+    VAR
+      ShipToAddress_LT@5079200 : Record 222;
+      MaxAddressNo_L@5079201 : Integer;
+      Customer_LT@5079202 : Record 18;
+    BEGIN
+      IF ShiptoAddress_PT.Code = '' THEN BEGIN
+        ShipToAddress_LT.RESET;
+        ShipToAddress_LT.LOCKTABLE;
+        ShipToAddress_LT.SETRANGE("Customer No.",ShiptoAddress_PT."Customer No.");
+        IF NOT ShipToAddress_LT.FIND('+') THEN
+          ShiptoAddress_PT.Code := '001'
+        ELSE
+          ShiptoAddress_PT.Code:= INCSTR(ShipToAddress_LT.Code);
+      END;
+    END;
+
+    PROCEDURE "###Start DC ###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE SetDCAddress@5079213(Customer_PT@5079200 : Record 18);
+    VAR
+      ShipToAddress_LT@5079202 : Record 222;
+      ShipToAddress2_LT@5079201 : Record 222;
+      CustomerSource_LT@5079204 : Record 18;
+      Index_L@5079205 : Integer;
+      CheckDCAddress_L@5079206 : Boolean;
+    BEGIN
+      //Nicht mehr aktuelle Lieferadressen löschen
+      ShipToAddress_LT.RESET;
+      ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."No.");
+      IF ShipToAddress_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF (ShipToAddress_LT."Source Ship-to-Addr. Cust. No." <> '') AND
+             (ShipToAddress_LT."Source Ship-to Code" <> '') AND
+             (ShipToAddress_LT."Source Ship-to-Addr. Cust. No." <> Customer_PT."Head Establishment") AND
+             (ShipToAddress_LT."Source Ship-to-Addr. Cust. No." <> Customer_PT."Organization Unit No.")
+          THEN BEGIN
+            ShipToAddress_LT.DELETE(TRUE);
+          END;
+        UNTIL ShipToAddress_LT.NEXT = 0
+      END;
+
+      //Nichts vererben, wenn die Kundenstruktur leer
+      IF ((Customer_PT."Organization Unit No." = Customer_PT."No.") OR
+          (Customer_PT."Organization Unit No." = ''))
+         AND
+         ((Customer_PT."Head Establishment" = Customer_PT."No.") OR
+          (Customer_PT."Head Establishment" = ''))
+      THEN
+        EXIT;
+
+      // Lieferadresse aus 1. und 2. Ebene
+      FOR Index_L := 1 TO 2 DO BEGIN
+        CASE Index_L OF
+          1 :
+            CheckDCAddress_L := ((Customer_PT."Head Establishment" <> Customer_PT."No.") AND
+                                  (Customer_PT."Head Establishment" <> ''));
+          2 :
+            CheckDCAddress_L := ((Customer_PT."Organization Unit No." <> Customer_PT."No.") AND
+                                  (Customer_PT."Organization Unit No." <> ''))
+          ELSE
+            CheckDCAddress_L := FALSE;
+        END;
+        IF CheckDCAddress_L THEN BEGIN
+          ShipToAddress2_LT.RESET;
+          CASE Index_L OF
+            1 :
+              ShipToAddress2_LT.SETRANGE("Customer No.",Customer_PT."Head Establishment");
+            2 :
+              ShipToAddress2_LT.SETRANGE("Customer No.",Customer_PT."Organization Unit No.");
+          END;
+          ShipToAddress2_LT.SETRANGE("Distribution Center",TRUE);
+          ShipToAddress2_LT.SETRANGE("Source Ship-to-Addr. Cust. No.",'');
+          ShipToAddress2_LT.SETRANGE("Source Ship-to Code",'');
+          IF ShipToAddress2_LT.FINDSET THEN BEGIN
+            REPEAT
+              IF NOT AddressExist(Customer_PT,ShipToAddress2_LT) THEN BEGIN
+                ShipToAddress_LT.INIT;
+                ShipToAddress_LT."Customer No." := Customer_PT."No.";
+                ShipToAddress_LT.Code := '';
+                ShipToAddress_LT."Distribution Center" := TRUE;
+                ShipToAddress_LT."Source Ship-to-Addr. Cust. No." := ShipToAddress2_LT."Customer No.";
+                ShipToAddress_LT."Source Ship-to Code" := ShipToAddress2_LT.Code;
+                ShipToAddress_LT.INSERT(TRUE);
+                UpdateDCAdressData(ShipToAddress2_LT,ShipToAddress_LT);
+              END;
+            UNTIL ShipToAddress2_LT.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateDCAddress@5079215(ShipToAddress_PT@5079202 : Record 222);
+    VAR
+      ShipToAddress_LT@5079200 : Record 222;
+      ShipToAddressUpdate_LT@5079201 : Record 222;
+    BEGIN
+      IF NOT ShipToAddress_PT."Distribution Center" THEN
+        EXIT;
+
+      ShipToAddressUpdate_LT.RESET;
+      ShipToAddressUpdate_LT.SETCURRENTKEY("Source Ship-to-Addr. Cust. No.","Source Ship-to Code");
+      ShipToAddressUpdate_LT.SETRANGE("Source Ship-to-Addr. Cust. No.",ShipToAddress_PT."Customer No.");
+      ShipToAddressUpdate_LT.SETRANGE("Source Ship-to Code",ShipToAddress_PT.Code);
+      IF ShipToAddressUpdate_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          UpdateDCAdressData(ShipToAddress_PT,ShipToAddressUpdate_LT);
+        UNTIL ShipToAddressUpdate_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateDCAdressData@5079205(SourceShipToAddress_PT@5079200 : Record 222;VAR DestinationShipToAddress_PT@5079201 : Record 222);
+    BEGIN
+      DestinationShipToAddress_PT.Name := SourceShipToAddress_PT.Name;
+      DestinationShipToAddress_PT."Name 2" := SourceShipToAddress_PT."Name 2";
+      DestinationShipToAddress_PT.Address := SourceShipToAddress_PT.Address;
+      DestinationShipToAddress_PT."Address 2" := SourceShipToAddress_PT."Address 2";
+      DestinationShipToAddress_PT.City := SourceShipToAddress_PT.City;
+      DestinationShipToAddress_PT.Contact:= SourceShipToAddress_PT.Contact;
+      DestinationShipToAddress_PT."Phone No." := SourceShipToAddress_PT."Phone No.";
+      DestinationShipToAddress_PT."Telex No." := SourceShipToAddress_PT."Telex No.";
+      DestinationShipToAddress_PT."Shipment Method Code" := SourceShipToAddress_PT."Shipment Method Code";
+      DestinationShipToAddress_PT."Place of Export" := SourceShipToAddress_PT."Place of Export";
+      DestinationShipToAddress_PT."Country/Region Code" := SourceShipToAddress_PT."Country/Region Code";
+      DestinationShipToAddress_PT."Last Date Modified" := SourceShipToAddress_PT."Last Date Modified";
+      DestinationShipToAddress_PT."Location Code" := SourceShipToAddress_PT."Location Code";
+      DestinationShipToAddress_PT."Fax No." := SourceShipToAddress_PT."Fax No.";
+      DestinationShipToAddress_PT."Telex Answer Back" := SourceShipToAddress_PT."Telex Answer Back";
+      DestinationShipToAddress_PT."Post Code" := SourceShipToAddress_PT."Post Code";
+      DestinationShipToAddress_PT.County := SourceShipToAddress_PT.County;
+      DestinationShipToAddress_PT."E-Mail" := SourceShipToAddress_PT."E-Mail";
+      DestinationShipToAddress_PT."Home Page" := SourceShipToAddress_PT."Home Page";
+      DestinationShipToAddress_PT."Tax Area Code" := SourceShipToAddress_PT."Tax Area Code";
+      DestinationShipToAddress_PT."Tax Liable" := SourceShipToAddress_PT."Tax Liable";
+      DestinationShipToAddress_PT."Service Zone Code" := SourceShipToAddress_PT."Service Zone Code";
+
+      //BEDAV LT 01.07.16 Feld nicht mehr vorhanden
+      //DestinationShipToAddress_PT."EDI alternative Consignee" := SourceShipToAddress_PT."EDI alternative Consignee";
+
+      DestinationShipToAddress_PT."Shipping Agent Code" := SourceShipToAddress_PT."Shipping Agent Code";
+      DestinationShipToAddress_PT."Shipping Agent Service Code" := SourceShipToAddress_PT."Shipping Agent Service Code";
+      DestinationShipToAddress_PT.MODIFY;
+    END;
+
+    PROCEDURE UpdateDCAdressInStructure@71004(Customer_PT@71000 : Record 18);
+    VAR
+      ShipToAddress_LT@71001 : Record 222;
+      Customer_LT@71002 : Record 18;
+      Index_L@71003 : Integer;
+    BEGIN
+      FOR Index_L := 1 TO 2 DO BEGIN
+        ShipToAddress_LT.RESET;
+        CASE Index_L OF
+          1 :
+            BEGIN
+              IF Customer_PT."Head Establishment" <> '' THEN BEGIN
+                ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."Head Establishment");
+              END ELSE
+                ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."No.");
+            END;
+          2 :
+            BEGIN
+              IF Customer_PT."Organization Unit No." <> '' THEN BEGIN
+                ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."Organization Unit No.");
+              END ELSE
+                EXIT;
+            END;
+        END;
+        ShipToAddress_LT.SETRANGE("Distribution Center",TRUE);
+        IF ShipToAddress_LT.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            UpdateDCAddress(ShipToAddress_LT);
+          UNTIL ShipToAddress_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeleteDCAdress@5079202(ShipToAddress_PT@5079200 : Record 222);
+    VAR
+      ShipToAddress_LT@5079201 : Record 222;
+    BEGIN
+      ShipToAddress_PT.TESTFIELD("Source Ship-to-Addr. Cust. No.",'');
+      ShipToAddress_PT.TESTFIELD("Source Ship-to Code",'');
+
+      ShipToAddress_LT.RESET;
+      ShipToAddress_LT.SETCURRENTKEY("Source Ship-to-Addr. Cust. No.","Source Ship-to Code");
+      ShipToAddress_LT.SETRANGE("Source Ship-to-Addr. Cust. No.",ShipToAddress_PT."Customer No.");
+      ShipToAddress_LT.SETRANGE("Source Ship-to Code",ShipToAddress_PT.Code);
+      IF NOT ShipToAddress_LT.ISEMPTY THEN
+        ShipToAddress_LT.DELETEALL;
+    END;
+
+    PROCEDURE AddressExist@5079203(Customer_PT@5079200 : Record 18;ShipToAddress_PT@5079201 : Record 222) : Boolean;
+    VAR
+      ShipToAddress_LT@5079202 : Record 222;
+    BEGIN
+      ShipToAddress_LT.RESET;
+      ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."No.");
+
+      ShipToAddress_LT.SETRANGE(Name,ShipToAddress_PT.Name);
+      ShipToAddress_LT.SETRANGE("Name 2",ShipToAddress_PT."Name 2");
+      ShipToAddress_LT.SETRANGE(Address,ShipToAddress_PT.Address);
+      ShipToAddress_LT.SETRANGE("Address 2",ShipToAddress_PT."Address 2");
+      ShipToAddress_LT.SETRANGE(City,ShipToAddress_PT.City);
+      ShipToAddress_LT.SETRANGE(Contact,ShipToAddress_PT.Contact);
+      ShipToAddress_LT.SETRANGE("Post Code",ShipToAddress_PT."Post Code");
+      ShipToAddress_LT.SETRANGE(County,ShipToAddress_PT.County);
+      ShipToAddress_LT.SETRANGE("Country/Region Code",ShipToAddress_PT."Country/Region Code");
+
+      EXIT(NOT ShipToAddress_LT.ISEMPTY);
+    END;
+
+    PROCEDURE "###Start Order###"@5079208();
+    BEGIN
+    END;
+
+    PROCEDURE CreateSalesOrderFromCustomerStructur@5079209(VAR CustomerStructureBuffer_PTT@5079201 : TEMPORARY Record 5407529;AskConfirm_P@5079200 : Boolean);
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Wollen Sie für den Kunden %1 (%2) einen neuen Auftrag erstellen?\Fortfahren?;ENU=Would you like to Create an Sales Order for Customer %1 (%2)?\Continue?';
+      Text002_L@5079203 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
+      SalesHeader_LT@5079204 : Record 36;
+      Text003_L@5079205 : TextConst 'DEU=Auftrag %1 wurde erstellt.;ENU=Sales Order %1 was created.';
+      FashionSalesOrder_LP@5079206 : Page 5079400;
+    BEGIN
+      CustomerStructureBuffer_PTT.TESTFIELD("Customer No.");
+      CustomerStructureBuffer_PTT.TESTFIELD("Line Type",CustomerStructureBuffer_PTT."Line Type" :: Customer);
+
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L,TRUE,CustomerStructureBuffer_PTT.Name,CustomerStructureBuffer_PTT."Customer No.") THEN
+          ERROR(Text002_L);
+      END;
+
+      CreateSalesInitSalesOrder(CustomerStructureBuffer_PTT,SalesHeader_LT);
+
+      IF AskConfirm_P THEN BEGIN
+        MESSAGE(Text003_L,SalesHeader_LT."No.");
+
+        CLEAR(FashionSalesOrder_LP);
+        SalesHeader_LT.GET(SalesHeader_LT."Document Type",SalesHeader_LT."No.");
+        FashionSalesOrder_LP.SETRECORD(SalesHeader_LT);
+        FashionSalesOrder_LP.RUN;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesInitSalesOrder@5079212(CustomerStructureBuffer_PTT@5079200 : TEMPORARY Record 5407529;VAR SalesHeader_PT@5079201 : Record 36);
+    BEGIN
+      SalesHeader_PT.INIT;
+      SalesHeader_PT.VALIDATE("Document Type",SalesHeader_PT."Document Type" :: Order);
+      SalesHeader_PT."No." := '';
+      SalesHeader_PT.INSERT(TRUE);
+
+      SalesHeader_PT.VALIDATE("Sell-to Customer No.",CustomerStructureBuffer_PTT."Customer No.");
+      SalesHeader_PT.MODIFY;
+    END;
+
+    BEGIN
+    {
+      BEDAV LT 01.07.16 UpdateDCAdressData-->EDI Feld nicht mehr vorhanden
+    }
+    END.
+  }
+}
+

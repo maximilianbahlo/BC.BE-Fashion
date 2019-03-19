@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN9.02,FK;
   }
   PROPERTIES
   {
@@ -49,6 +49,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Calculate Freight" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -67,6 +70,11 @@
   {
 
     BEGIN
+    {
+      Fashion FK
+
+      BEDAV SF 26.02.16 Frachtkosten
+    }
     END.
   }
 }

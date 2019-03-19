@@ -1,0 +1,62 @@
+﻿OBJECT Table 5407565 Webshop Payment ID
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Payment ID;
+    CaptionML=[DEU=Webshop Zahlungs ID;
+               ENU=Webshop Payment ID];
+    LookupPageID=Page5407591;
+    DrillDownPageID=Page5407591;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Payment ID          ;Code10        ;CaptionML=[DEU=Payment-ID;
+                                                              ENU=Payment ID];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel";
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 12  ;   ;Payment ID necessary;Boolean       ;CaptionML=[DEU=Payment-ID notwendig;
+                                                              ENU=Payment ID necessary] }
+    { 13  ;   ;Payment Methode Code;Code10        ;TableRelation="Payment Method".Code;
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Methode Code] }
+    { 100 ;   ;Payment Cost Type   ;Option        ;OnValidate=BEGIN
+                                                                IF "Payment Cost Type" = "Payment Cost Type"::" " THEN
+                                                                  "Payment Cost No." := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlartkostenart;
+                                                              ENU=Payment Cost Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Ressource";
+                                                                    ENU=" ,G/L Account,Resource"];
+                                                   OptionString=[ ,G/L Account,Resource] }
+    { 101 ;   ;Payment Cost No.    ;Code10        ;TableRelation=IF (Payment Cost Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Payment Cost Type=CONST(Resource)) Resource;
+                                                   CaptionML=[DEU=Zahlartkostennr.;
+                                                              ENU=Payment Cost No.] }
+  }
+  KEYS
+  {
+    {    ;Payment ID,Webshop Channel Code         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

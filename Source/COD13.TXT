@@ -4,7 +4,7 @@
   {
     Date=26.04.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836;
+    Version List=NAVW111.00.00.21836,NAVDACH11.00.00.21836,OPP11.00,FA,FN9.01;
   }
   PROPERTIES
   {
@@ -104,6 +104,9 @@
       PmtApplnErr@1140000 : TextConst '@@@=%1 - Template name, %2 - Batch Name, %3 - Line no.;DEU=Die Fibu Buch.-Blattzeile %1, %2, %3 kann nicht gebucht und der Ausgleich kann nicht vorgenommen werden, da das entsprechende Ausgleichskonto MwSt. enthält.;ENU=You cannot post and apply general journal line %1, %2, %3 because the corresponding balance contains VAT.';
       SkippedLineMsg@1092 : TextConst 'DEU=Mindestens eine Zeile wurde nicht gebucht, weil der Betrag null ist.;ENU=One or more lines has not been posted because the amount is zero.';
       ConfirmPostingAfterCurrentPeriodQst@1079 : TextConst 'DEU=The posting date of one or more journal lines is after the current fiscal year. Do you want to continue?;ENU=The posting date of one or more journal lines is after the current fiscal year. Do you want to continue?';
+      "+++OPplus+++"@5157803 : Integer;
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPplusTriggerMgt@5483221 : Codeunit 5158001;
 
     LOCAL PROCEDURE Code@7(VAR GenJnlLine@1000 : Record 81);
     VAR
@@ -228,6 +231,10 @@
             NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
           UNTIL NoSeries.NEXT = 0;
 
+        // gbedv FA -------------------------------------------------- BEGIN
+        OPplusTriggerMgt.PostFADuplicateFromRegister(GLRegNo,TRUE);
+        // gbedv FA -------------------------------------------------- END
+
         COMMIT;
         CLEAR(GenJnlCheckLine);
         CLEAR(GenJnlPostLine);
@@ -266,6 +273,10 @@
         CurrentBalanceReverse := 0;
         CurrencyBalance := 0;
 
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF GenJnlBatch."Do not force Doc. Balance" THEN
+          GenJnlTemplate."Force Doc. Balance" := FALSE;
+        // gbedv EA -------------------------------------------------- END
         FINDSET(TRUE,FALSE);
         LastCurrencyCode := "Currency Code";
 
@@ -305,7 +316,10 @@
           END;
           GetGenJnlLineParameters(PaymentApplication,PaymentBalanceVAT,GenJnlLine);
 
-          IF Amount <> 0 THEN BEGIN
+          // gbedv EA -------------------------------------------------- BEGIN
+          // IF Amount <> 0 THEN BEGIN
+          IF (Amount <> 0) OR ("Amount (LCY)" <> 0) THEN BEGIN
+          // gbedv EA -------------------------------------------------- END
             IF LastFAAddCurrExchRate <> "FA Add.-Currency Factor" THEN
               CheckAddExchRateBalance(GenJnlLine);
             IF (CurrentBalance = 0) AND (CurrentICPartner = '') THEN BEGIN
@@ -592,6 +606,7 @@
             GenJnlLine2."Posting Date" := "Posting Date";
             GenJnlLine2."Document Type" := "Document Type";
             GenJnlLine2."Document No." := "Document No.";
+            GenJnlLine2."External Document No." := "External Document No.";  // Fashion
             GenJnlLine2.Description := Description;
             GenJnlLine2."Source Code" := "Source Code";
             GenJnlLine2."Journal Batch Name" := "Journal Batch Name";
@@ -599,6 +614,10 @@
             GenJnlLine2."Reason Code" := "Reason Code";
             GenJnlLine2.Correction := Correction;
             GenJnlLine2."Recurring Method" := "Recurring Method";
+            // gbedv TAX ------------------------------------------------- BEGIN
+            IF OPPLicInfo.GetVATCorrectionEnabled THEN
+              GenJnlLine2."Invoice Entrance Date" := "Invoice Entrance Date";
+            // gbedv TAX ------------------------------------------------- END
             IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor] THEN BEGIN
               GenJnlLine2."Bill-to/Pay-to No." := "Bill-to/Pay-to No.";
               GenJnlLine2."Ship-to/Order Address Code" := "Ship-to/Order Address Code";
@@ -854,12 +873,18 @@
          (AccountType = AccountType::Vendor) AND
          (GenJnlLine6."Gen. Posting Type" = GenJnlLine6."Gen. Posting Type"::Sale)
       THEN
+        // gbedv TAX -------------------------------------------------- BEGIN
+        IF NOT OPplusTriggerMgt.IsShiftPostingTypeSalesPurch(GenJnlLine6,TRUE) THEN
+        // gbedv TAX -------------------------------------------------- END
         GenJnlLine6.FIELDERROR("Gen. Posting Type");
       IF (AccountType = AccountType::Customer) AND
          (GenJnlLine6."Bal. Gen. Posting Type" = GenJnlLine6."Bal. Gen. Posting Type"::Purchase) OR
          (AccountType = AccountType::Vendor) AND
          (GenJnlLine6."Bal. Gen. Posting Type" = GenJnlLine6."Bal. Gen. Posting Type"::Sale)
       THEN
+        // gbedv TAX -------------------------------------------------- BEGIN
+        IF NOT OPplusTriggerMgt.IsShiftPostingTypeSalesPurch(GenJnlLine6,FALSE) THEN
+        // gbedv TAX -------------------------------------------------- END
         GenJnlLine6.FIELDERROR("Bal. Gen. Posting Type");
     END;
 
@@ -1143,6 +1168,9 @@
             GenJnlBatch.DELETE;
             IF GenJnlTemplate.Type = GenJnlTemplate.Type::Assets THEN
               FAJnlSetup.IncGenJnlBatchName(GenJnlBatch);
+            // gbedv EA -------------------------------------------------- BEGIN
+            IF NOT GenJnlTemplate."No Batch Incrementing" THEN
+            // gbedv EA -------------------------------------------------- END
             GenJnlBatch.Name := INCSTR(GenJnlLine."Journal Batch Name");
             IF GenJnlBatch.INSERT THEN;
             GenJnlLine."Journal Batch Name" := GenJnlBatch.Name;
@@ -1317,6 +1345,18 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   16.07.10   Extended Application
+      PMT  01.11.08   OPplus Payment
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+      Fashion
+    }
     END.
   }
 }

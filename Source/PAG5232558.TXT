@@ -1,0 +1,227 @@
+﻿OBJECT Page 5232558 Advice Lines Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079407;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             FieldsEditable := TRUE;
+           END;
+
+    OnNewRecord=VAR
+                  AdviceHeader_LT@1119402001 : Record 5079418;
+                BEGIN
+                  "Not orderd" := TRUE;
+                  CLEAR(AdviceHeader_LT);
+                  IF AdviceHeader_LT.GET("Document No.") THEN
+                    "Location Code" := AdviceHeader_LT."Location Code";
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF "Posted Whse. Receipt No." <> '' THEN
+                             FieldsEditable := FALSE
+                           ELSE
+                             FieldsEditable := TRUE;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079231 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079230 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line];
+                      Description=FN;
+                      Image=Action }
+      { 5079228 ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 5079234 ;2   ;Action    ;
+                      CaptionML=[DEU=Bestellzeile;
+                                 ENU=Purchase Order List];
+                      RunObject=Page 518;
+                      RunPageLink=Document Type=CONST(Order),
+                                  Document No.=FIELD(Source No.),
+                                  Line No.=FIELD(Source Line No.);
+                      Image=Purchasing }
+      { 5079233 ;2   ;Action    ;
+                      CaptionML=[DEU=Wareneingangszeilen;
+                                 ENU=Whs. Receipt Lines];
+                      RunObject=Page 7342;
+                      RunPageLink=Source Type=CONST(5079407),
+                                  Source No.=FIELD(Document No.),
+                                  Source Line No.=FIELD(Line No.);
+                      Image=ReceiptLines }
+    }
+  }
+  CONTROLS
+  {
+    { 5079227;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079226;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Posted Whse. Receipt No.";
+                Editable=FALSE }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Posted Whse. Receipt Line No.";
+                Editable=FALSE }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Expected Receipt Date" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Source No.";
+                Editable=FALSE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Source Line No.";
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Order Type (variable)";
+                Editable=FALSE }
+
+    { 5079219;2;Field     ;
+                OptionCaptionML=ENU=Bitmap37,Bitmap8;
+                SourceExpr=Comment;
+                Editable=False;
+                OnValidate=BEGIN
+                             CommentOnPush;
+                           END;
+                            }
+
+    { 5079218;2;Field     ;
+                SourceExpr="EAN-Code";
+                Editable=FALSE }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Item No.";
+                Editable=FieldsEditable }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Item No. 2";
+                Editable=FieldsEditable }
+
+    { 5079215;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                Editable=FieldsEditable }
+
+    { 5079213;2;Field     ;
+                SourceExpr=Colour;
+                Editable=FieldsEditable }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=FieldsEditable }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Size;
+                Editable=FieldsEditable }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Quantity;
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Receive Total" }
+
+    { 5079206;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Qty.to Receive Part QM" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Quantity Received Total";
+                Editable=FALSE }
+
+    { 5079204;2;Field     ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Qty. Received Part QM";
+                Editable=FALSE }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Outstanding Quantity";
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr="Quantity (Order)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Purch. Order Outst. Quantity" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Not orderd";
+                Editable=FALSE }
+
+    { 5079229;2;Field     ;
+                SourceExpr=Canceled;
+                Editable=false }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Canceled Qty.";
+                Editable=false }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Reason Code" }
+
+  }
+  CODE
+  {
+    VAR
+      FieldsEditable@19055681 : Boolean INDATASET;
+
+    LOCAL PROCEDURE CommentOnPush@19063718();
+    VAR
+      PurchCommentLine_LT@1000000000 : Record 43;
+    BEGIN
+      CLEAR(PurchCommentLine_LT);
+      PurchCommentLine_LT.ShowPurchComment_FN(1,"Source No.","Source Line No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

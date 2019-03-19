@@ -1,0 +1,516 @@
+﻿OBJECT Codeunit 5232606 Innercompany Posting Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###Posting###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE IsSalesNeeded@1117300008(TransferHeader_PT@1117300001 : Record 5740;VAR Inbound_P@1117300000 : Boolean;Type_P@1117300004 : 'Shipment,Receipt,WithoutTransit') : Boolean;
+    VAR
+      SourceLocation_LT@1117300003 : Record 14;
+      TargetLocation_LT@1117300002 : Record 14;
+    BEGIN
+      //Fashion BEDAV TJ 08.02.17
+      CASE Type_P OF
+        Type_P::Shipment:
+          BEGIN
+            SourceLocation_LT.GET(TransferHeader_PT."Transfer-from Code");
+            TargetLocation_LT.GET(TransferHeader_PT."In-Transit Code");
+          END;
+        Type_P::Receipt:
+          BEGIN
+            SourceLocation_LT.GET(TransferHeader_PT."In-Transit Code");
+            TargetLocation_LT.GET(TransferHeader_PT."Transfer-to Code");
+          END;
+        Type_P::WithoutTransit:
+          BEGIN
+            SourceLocation_LT.GET(TransferHeader_PT."Transfer-from Code");
+            TargetLocation_LT.GET(TransferHeader_PT."Transfer-to Code");
+          END;
+      END;
+
+      IF CheckTransferAsSales(SourceLocation_LT,TargetLocation_LT) THEN BEGIN
+        Inbound_P := TargetLocation_LT."Transfer with Invoice/Cr. Memo";
+        EXIT(SourceLocation_LT."Transfer with Invoice/Cr. Memo" OR TargetLocation_LT."Transfer with Invoice/Cr. Memo");
+      END;
+    END;
+
+    PROCEDURE CheckTransferAsSales@1117300017(SourceLocation_PT@1117300001 : Record 14;TargetLocation_PT@1117300000 : Record 14) : Boolean;
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Es darf nicht in beiden Lagerorten das Kennzeichen %1 gesetzt sein.;ENU=It is not possible to have both location codes with field %1 set.';
+    BEGIN
+      //Fashion BEDAV TJ 08.02.17
+
+      //es dürfen nicht beide Lagerorte "Transfer with Invoice" haben
+      IF (SourceLocation_PT."Transfer with Invoice/Cr. Memo" AND TargetLocation_PT."Transfer with Invoice/Cr. Memo") AND  //möglich über Umlagerung, kein Sales
+        (SourceLocation_PT."Country/Region Code" = TargetLocation_PT."Country/Region Code") THEN
+        EXIT(FALSE);
+
+      EXIT(SourceLocation_PT."Transfer with Invoice/Cr. Memo" OR TargetLocation_PT."Transfer with Invoice/Cr. Memo");
+    END;
+
+    PROCEDURE PostTransferAsInvoiceFromTransferDocument@1117300011(VAR TransferHeader_PT@1117300001 : Record 5740;Inbound_P@1117300000 : Boolean;Type_P@1117300021 : 'Shipment,Receipt,WithoutTransit');
+    VAR
+      PostAsInvoiceSalesHeader_LT@1117300018 : Record 36;
+      PostAsInvoiceSalesLine_LT@1117300017 : Record 37;
+      PostAsInvoicePurchHeader_LT@1117300016 : Record 38;
+      PostAsInvoicePurchLine_LT@1117300015 : Record 39;
+      TransferLine_LT@5079203 : Record 5741;
+      ItemLedgerEntry_LT@5079206 : Record 32;
+      TargetLocation_LT@5079202 : Record 14;
+      SourceLocation_LT@5079201 : Record 14;
+      Location_LTT@5079200 : TEMPORARY Record 14;
+      Item_LT@5079204 : Record 27;
+      PurchPost_LC@1117300007 : Codeunit 90;
+      SalesPost_LC@1117300006 : Codeunit 80;
+      ItemCostManagement_LC@1117300005 : Codeunit 5804;
+      NextLineNo_L@5079207 : Integer;
+      AVGCost_LCY_L@1117300003 : Decimal;
+      AVGCost_ACY_L@1117300002 : Decimal;
+    BEGIN
+      //Fashion BEDAV TJ 08.02.17
+      CASE Type_P OF
+        Type_P::Shipment:
+          BEGIN
+            SourceLocation_LT.GET(TransferHeader_PT."Transfer-from Code");
+            TargetLocation_LT.GET(TransferHeader_PT."In-Transit Code");
+          END;
+        Type_P::Receipt:
+          BEGIN
+            SourceLocation_LT.GET(TransferHeader_PT."In-Transit Code");
+            TargetLocation_LT.GET(TransferHeader_PT."Transfer-to Code");
+          END;
+        Type_P::WithoutTransit:
+          BEGIN
+            SourceLocation_LT.GET(TransferHeader_PT."Transfer-from Code");
+            TargetLocation_LT.GET(TransferHeader_PT."Transfer-to Code");
+          END;
+      END;
+
+      IF Inbound_P THEN BEGIN
+        TargetLocation_LT.TESTFIELD("Buy-from Vendor No.");
+        TargetLocation_LT.TESTFIELD("Sell-to Customer No.");
+        Location_LTT := TargetLocation_LT;
+      END ELSE BEGIN
+        SourceLocation_LT.TESTFIELD("Buy-from Vendor No.");
+        SourceLocation_LT.TESTFIELD("Sell-to Customer No.");
+        Location_LTT := SourceLocation_LT;
+        TransferHeader_PT.TESTFIELD("Return Reason Code");
+      END;
+
+      CheckCustomerAndVendor(Location_LTT);
+
+      IF (TargetLocation_LT."Transfer with Invoice/Cr. Memo" OR SourceLocation_LT."Transfer with Invoice/Cr. Memo") THEN BEGIN
+        TransferLine_LT.RESET;
+        TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
+        TransferLine_LT.SETFILTER(TransferLine_LT."Qty. to Ship",'>%1',0);
+        IF TransferLine_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+          //Verkaufskopf Rechnung/Gutschrift
+          PostAsInvoiceSalesHeader_LT.INIT;
+
+          IF Inbound_P THEN
+            PostAsInvoiceSalesHeader_LT."Document Type" := PostAsInvoiceSalesHeader_LT."Document Type"::Invoice
+          ELSE
+            PostAsInvoiceSalesHeader_LT."Document Type" := PostAsInvoiceSalesHeader_LT."Document Type"::"Credit Memo";
+
+          PostAsInvoiceSalesHeader_LT.INSERT(TRUE);
+
+          PostAsInvoiceSalesHeader_LT.VALIDATE("Sell-to Customer No.",Location_LTT."Sell-to Customer No.");
+          PostAsInvoiceSalesHeader_LT."Your Reference" := TransferHeader_PT."No.";
+
+          PostAsInvoiceSalesHeader_LT.VALIDATE("Order Date",TransferHeader_PT."Posting Date");
+          PostAsInvoiceSalesHeader_LT.VALIDATE("Posting Date",TransferHeader_PT."Posting Date");
+          PostAsInvoiceSalesHeader_LT.VALIDATE("Shipment Date",TransferHeader_PT."Posting Date");
+
+          IF NOT Inbound_P THEN
+            PostAsInvoiceSalesHeader_LT.VALIDATE("Location Code",TargetLocation_LT.Code)
+          ELSE
+            PostAsInvoiceSalesHeader_LT.VALIDATE("Location Code",SourceLocation_LT.Code);
+
+          PostAsInvoiceSalesHeader_LT."Transfer Order No." := TransferHeader_PT."No.";
+
+          PostAsInvoiceSalesHeader_LT.MODIFY;
+
+          //Einkaufskopf Rechnung/Gutschrift
+          PostAsInvoicePurchHeader_LT.INIT;
+
+          IF Inbound_P THEN
+            PostAsInvoicePurchHeader_LT."Document Type" := PostAsInvoicePurchHeader_LT."Document Type"::Invoice
+          ELSE
+            PostAsInvoicePurchHeader_LT."Document Type" := PostAsInvoicePurchHeader_LT."Document Type"::"Credit Memo";
+
+          PostAsInvoicePurchHeader_LT."Vendor Invoice No." := PostAsInvoiceSalesHeader_LT."No.";
+          PostAsInvoicePurchHeader_LT.INSERT(TRUE);
+
+          PostAsInvoicePurchHeader_LT.VALIDATE("Buy-from Vendor No.",Location_LTT."Buy-from Vendor No.");
+          PostAsInvoicePurchHeader_LT."Your Reference" := TransferHeader_PT."No.";
+          PostAsInvoicePurchHeader_LT.VALIDATE("Order Date",TransferHeader_PT."Posting Date");
+          PostAsInvoicePurchHeader_LT.VALIDATE("Posting Date",TransferHeader_PT."Posting Date");
+          PostAsInvoicePurchHeader_LT.VALIDATE("Document Date",PostAsInvoicePurchHeader_LT."Posting Date");
+          PostAsInvoicePurchHeader_LT.VALIDATE("Expected Receipt Date",TransferHeader_PT."Posting Date");
+
+          IF NOT Inbound_P THEN
+            PostAsInvoicePurchHeader_LT.VALIDATE("Location Code",SourceLocation_LT.Code)
+          ELSE
+            PostAsInvoicePurchHeader_LT.VALIDATE("Location Code",TargetLocation_LT.Code);
+
+          PostAsInvoicePurchHeader_LT."Transfer Order No." := TransferHeader_PT."No.";
+
+          IF PostAsInvoicePurchHeader_LT."Document Type" = PostAsInvoicePurchHeader_LT."Document Type"::"Credit Memo" THEN
+            PostAsInvoicePurchHeader_LT."Vendor Cr. Memo No." := PostAsInvoiceSalesHeader_LT."No.";
+
+          PostAsInvoicePurchHeader_LT.MODIFY;
+
+          REPEAT
+            //Erstelle Zeilen
+            NextLineNo_L := NextLineNo_L + 10000;
+
+            //Verkaufszeilen
+            PostAsInvoiceSalesLine_LT.INIT;
+            PostAsInvoiceSalesLine_LT."Document Type" := PostAsInvoiceSalesHeader_LT."Document Type";
+            PostAsInvoiceSalesLine_LT."Document No." := PostAsInvoiceSalesHeader_LT."No.";
+            PostAsInvoiceSalesLine_LT."Line No." := NextLineNo_L;
+            PostAsInvoiceSalesLine_LT.INSERT(TRUE);
+
+            PostAsInvoiceSalesLine_LT.VALIDATE(Type,PostAsInvoiceSalesLine_LT.Type::Item);
+            PostAsInvoiceSalesLine_LT.VALIDATE("No.",TransferLine_LT."Item No.");
+            PostAsInvoiceSalesLine_LT."Is Innercompany Posting" := TransferLine_LT."Is Innercompany Posting";
+            PostAsInvoiceSalesLine_LT.VALIDATE("Variant Code",TransferLine_LT."Variant Code");
+            PostAsInvoiceSalesLine_LT.VALIDATE(Quantity,TransferLine_LT."Qty. to Ship");
+
+            //Einkaufszeilen
+            PostAsInvoicePurchLine_LT.INIT;
+            PostAsInvoicePurchLine_LT."Document Type" := PostAsInvoicePurchHeader_LT."Document Type";
+            PostAsInvoicePurchLine_LT."Document No." := PostAsInvoicePurchHeader_LT."No.";
+            PostAsInvoicePurchLine_LT."Line No." := NextLineNo_L;
+            PostAsInvoicePurchLine_LT.INSERT(TRUE);
+
+            PostAsInvoicePurchLine_LT.VALIDATE(Type,PostAsInvoicePurchLine_LT.Type::Item);
+            PostAsInvoicePurchLine_LT.VALIDATE("No.",TransferLine_LT."Item No.");
+            PostAsInvoicePurchLine_LT."Is Innercompany Posting" := TransferLine_LT."Is Innercompany Posting";
+            PostAsInvoicePurchLine_LT.VALIDATE("Variant Code",TransferLine_LT."Variant Code");
+            PostAsInvoicePurchLine_LT.VALIDATE(Quantity,PostAsInvoiceSalesLine_LT.Quantity);
+
+            //Reklamationsgründe validieren, wenn notwendig und vorhanden
+            IF (PostAsInvoiceSalesHeader_LT."Document Type" = PostAsInvoiceSalesHeader_LT."Document Type"::"Credit Memo") AND
+               (TransferHeader_PT."Return Reason Code" <> '') THEN BEGIN
+              PostAsInvoicePurchLine_LT.VALIDATE("Return Reason Code",TransferHeader_PT."Return Reason Code");
+              PostAsInvoiceSalesLine_LT.VALIDATE("Return Reason Code",TransferHeader_PT."Return Reason Code");
+            END;
+
+            IF Item_LT."No." <> TransferLine_LT."Item No." THEN
+              Item_LT.GET(TransferLine_LT."Item No.");
+
+            Item_LT.SETRANGE("Variant Filter",TransferLine_LT."Variant Code");
+            Item_LT.SETRANGE("Location Filter",TransferLine_LT."Transfer-from Code");  //Abgebender Lagerort bestimmt
+            ItemCostManagement_LC.CalculateAverageCost(Item_LT,AVGCost_LCY_L,AVGCost_ACY_L);
+
+            IF AVGCost_LCY_L = 0 THEN
+              AVGCost_LCY_L := Item_LT."Last Direct Cost";  //EK Preis aus Artikel
+
+            PostAsInvoicePurchLine_LT.VALIDATE("Direct Unit Cost",AVGCost_LCY_L);
+            PostAsInvoicePurchLine_LT.MODIFY;
+
+            PostAsInvoiceSalesLine_LT.VALIDATE("Unit Price",AVGCost_LCY_L);
+            PostAsInvoiceSalesLine_LT.MODIFY;
+
+            PostAsInvoiceSalesLine_LT.TESTFIELD("VAT Calculation Type",PostAsInvoicePurchLine_LT."VAT Calculation Type");
+          UNTIL TransferLine_LT.NEXT = 0;
+          CLEAR(SalesPost_LC);
+          SalesPost_LC.RUN(PostAsInvoiceSalesHeader_LT);
+          CLEAR(PurchPost_LC);
+          PurchPost_LC.RUN(PostAsInvoicePurchHeader_LT);
+        END;
+      END;
+    END;
+
+    PROCEDURE PostTransferAsInvoiceFromSalesDocument@5079203(SalesHeader_PT@5079206 : Record 36;SalesLine_PT@5079204 : Record 37;QtyToBeShipped@5079203 : Decimal;QtyToBeShippedBase@5079202 : Decimal;QtyToBeInvoiced@5079201 : Decimal;QtyToBeInvoicedBase@5079200 : Decimal;VAR HeaderCreated_P@5079212 : Boolean;VAR InvoiceLineNo_P@5079217 : Integer;VAR PostAsInvoiceSalesHeader_PT@5079216 : Record 36;VAR PostAsInvoiceSalesLine_PT@5079215 : Record 37;VAR PostAsInvoicePurchHeader_PT@5079214 : Record 38;VAR PostAsInvoicePurchLine_PT@5079213 : Record 39);
+    VAR
+      Location_LT@5079205 : Record 14;
+      Item_LT@5079207 : Record 27;
+      ItemCostManagement_LC@5079208 : Codeunit 5804;
+      TransferOrderWithoutTransfer_LC@5079211 : Codeunit 5079345;
+      AVGCost_LCY_L@5079210 : Decimal;
+      AVGCost_ACY_L@5079209 : Decimal;
+    BEGIN
+      //Erstelle Köpfe
+      IF NOT HeaderCreated_P THEN BEGIN
+        Location_LT.GET(SalesHeader_PT."Transfer Cust. Location Code");
+        Location_LT.TESTFIELD("Buy-from Vendor No.");
+        Location_LT.TESTFIELD("Sell-to Customer No.");
+
+        CheckCustomerAndVendor(Location_LT);
+
+        //Verkaufskopf Rechnung/Gutschrift
+        PostAsInvoiceSalesHeader_PT.INIT;
+        IF SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order THEN
+          PostAsInvoiceSalesHeader_PT."Document Type" := PostAsInvoiceSalesHeader_PT."Document Type"::Invoice
+        ELSE
+          PostAsInvoiceSalesHeader_PT."Document Type" := PostAsInvoiceSalesHeader_PT."Document Type"::"Credit Memo";
+        PostAsInvoiceSalesHeader_PT.INSERT(TRUE);
+
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Sell-to Customer No.",Location_LT."Sell-to Customer No.");
+        PostAsInvoiceSalesHeader_PT."Your Reference" := SalesHeader_PT."No.";
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Order Date",SalesHeader_PT."Posting Date");
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Posting Date",SalesHeader_PT."Posting Date");
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Shipment Date",SalesHeader_PT."Shipment Date");
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Currency Code",SalesHeader_PT."Currency Code");
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Location Code",SalesHeader_PT."Location Code");
+        PostAsInvoiceSalesHeader_PT.VALIDATE("Ship-to Code",'');
+        PostAsInvoiceSalesHeader_PT."Ship-to Name" := SalesHeader_PT."Ship-to Name";
+        PostAsInvoiceSalesHeader_PT."Ship-to Name 2" := SalesHeader_PT."Ship-to Name 2";
+        PostAsInvoiceSalesHeader_PT."Ship-to Address" := SalesHeader_PT."Ship-to Address";
+        PostAsInvoiceSalesHeader_PT."Ship-to Address 2" := SalesHeader_PT."Ship-to Address 2";
+        PostAsInvoiceSalesHeader_PT."Ship-to City" := SalesHeader_PT."Ship-to City";
+        PostAsInvoiceSalesHeader_PT."Ship-to Contact" := SalesHeader_PT."Ship-to Contact";
+        PostAsInvoiceSalesHeader_PT."Ship-to Post Code" := SalesHeader_PT."Ship-to Post Code";
+        PostAsInvoiceSalesHeader_PT."Ship-to County" := SalesHeader_PT."Ship-to County";
+        PostAsInvoiceSalesHeader_PT."Ship-to Country/Region Code" := SalesHeader_PT."Ship-to Country/Region Code";
+        PostAsInvoiceSalesHeader_PT.MODIFY;
+
+        //Einkaufskopf
+        PostAsInvoicePurchHeader_PT.INIT;
+        IF SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order THEN BEGIN
+          PostAsInvoicePurchHeader_PT."Document Type" := PostAsInvoicePurchHeader_PT."Document Type"::Invoice;
+          PostAsInvoicePurchHeader_PT."Vendor Invoice No." := PostAsInvoiceSalesHeader_PT."No.";
+        END ELSE BEGIN
+          PostAsInvoicePurchHeader_PT."Document Type" := PostAsInvoicePurchHeader_PT."Document Type"::"Credit Memo";
+          PostAsInvoicePurchHeader_PT."Vendor Cr. Memo No." := PostAsInvoiceSalesHeader_PT."No.";
+        END;
+
+        PostAsInvoicePurchHeader_PT.INSERT(TRUE);
+
+        PostAsInvoicePurchHeader_PT.VALIDATE("Buy-from Vendor No.",Location_LT."Buy-from Vendor No.");
+        PostAsInvoicePurchHeader_PT."Your Reference" := SalesHeader_PT."No.";
+        PostAsInvoicePurchHeader_PT.VALIDATE("Order Date",SalesHeader_PT."Posting Date");
+        PostAsInvoicePurchHeader_PT.VALIDATE("Posting Date",SalesHeader_PT."Posting Date");
+        PostAsInvoicePurchHeader_PT.VALIDATE("Document Date",PostAsInvoicePurchHeader_PT."Posting Date");
+
+        PostAsInvoicePurchHeader_PT.VALIDATE("Expected Receipt Date",SalesHeader_PT."Shipment Date");
+        PostAsInvoicePurchHeader_PT.VALIDATE("Currency Code",SalesHeader_PT."Currency Code");
+        PostAsInvoicePurchHeader_PT.VALIDATE("Location Code",SalesHeader_PT."Transfer Cust. Location Code");
+
+        PostAsInvoicePurchHeader_PT.MODIFY;
+        HeaderCreated_P := TRUE;
+      END;
+      //Ende Köpfe
+      //Erstelle Zeilen
+      InvoiceLineNo_P := InvoiceLineNo_P + 10000;
+
+      //Verkaufszeilen
+      PostAsInvoiceSalesLine_PT.INIT;
+      PostAsInvoiceSalesLine_PT."Document Type" := PostAsInvoiceSalesHeader_PT."Document Type";
+      PostAsInvoiceSalesLine_PT."Document No." := PostAsInvoiceSalesHeader_PT."No.";
+      PostAsInvoiceSalesLine_PT."Line No." := InvoiceLineNo_P;
+      PostAsInvoiceSalesLine_PT.INSERT(TRUE);
+
+      PostAsInvoiceSalesLine_PT.VALIDATE(Type,SalesLine_PT.Type);
+      PostAsInvoiceSalesLine_PT.VALIDATE("No.",SalesLine_PT."No.");
+      PostAsInvoiceSalesLine_PT.VALIDATE("Variant Code",SalesLine_PT."Variant Code");
+      PostAsInvoiceSalesLine_PT."Is Innercompany Posting" := SalesLine_PT."Is Innercompany Posting";
+
+      CASE SalesHeader_PT."Document Type" OF
+      SalesHeader_PT."Document Type"::Order:
+        BEGIN
+          PostAsInvoiceSalesLine_PT.Quantity := -QtyToBeShipped;
+          PostAsInvoiceSalesLine_PT."Quantity (Base)" := -QtyToBeShippedBase;
+          PostAsInvoiceSalesLine_PT."Qty. to Ship" := -QtyToBeShipped;
+          PostAsInvoiceSalesLine_PT."Qty. to Ship (Base)" := -QtyToBeShippedBase;
+          PostAsInvoiceSalesLine_PT."Qty. to Invoice" := -QtyToBeInvoiced;
+          PostAsInvoiceSalesLine_PT."Qty. to Invoice (Base)" := -QtyToBeInvoicedBase;
+        END;
+      SalesHeader_PT."Document Type"::"Return Order":
+        BEGIN
+          PostAsInvoiceSalesLine_PT.Quantity := QtyToBeShipped;
+          PostAsInvoiceSalesLine_PT."Quantity (Base)" := QtyToBeShippedBase;
+          PostAsInvoiceSalesLine_PT."Return Qty. to Receive" := QtyToBeShipped;
+          PostAsInvoiceSalesLine_PT."Return Qty. to Receive (Base)" := QtyToBeShippedBase;
+          PostAsInvoiceSalesLine_PT."Qty. to Invoice" := QtyToBeInvoiced;
+          PostAsInvoiceSalesLine_PT."Qty. to Invoice (Base)" := QtyToBeInvoicedBase;
+        END;
+      END;
+      PostAsInvoiceSalesLine_PT.VALIDATE(Quantity);
+
+      PostAsInvoiceSalesLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
+      //PostAsInvoiceSalesLine_PT.VALIDATE("Unit Price",SalesLine_PT."Unit Price");
+      PostAsInvoiceSalesLine_PT.VALIDATE("Line Discount %",SalesLine_PT."Line Discount %");
+      PostAsInvoiceSalesLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
+      PostAsInvoiceSalesLine_PT.MODIFY;
+
+      //Einkaufszeilen
+      PostAsInvoicePurchLine_PT.INIT;
+      PostAsInvoicePurchLine_PT."Document Type" := PostAsInvoicePurchHeader_PT."Document Type";
+      PostAsInvoicePurchLine_PT."Document No." := PostAsInvoicePurchHeader_PT."No.";
+      PostAsInvoicePurchLine_PT."Line No." := InvoiceLineNo_P;
+      PostAsInvoicePurchLine_PT.INSERT(TRUE);
+
+      PostAsInvoicePurchLine_PT.VALIDATE(Type,SalesLine_PT.Type);
+      PostAsInvoicePurchLine_PT.VALIDATE("No.",SalesLine_PT."No.");
+      PostAsInvoicePurchLine_PT.VALIDATE("Variant Code",SalesLine_PT."Variant Code");
+      PostAsInvoicePurchLine_PT."Is Innercompany Posting" := SalesLine_PT."Is Innercompany Posting";
+
+      CASE SalesHeader_PT."Document Type" OF
+      SalesHeader_PT."Document Type"::Order:
+        BEGIN
+          PostAsInvoicePurchLine_PT.Quantity := -QtyToBeShipped;
+          PostAsInvoicePurchLine_PT."Quantity (Base)" := -QtyToBeShippedBase;
+          PostAsInvoicePurchLine_PT."Qty. to Receive" := -QtyToBeShipped;
+          PostAsInvoicePurchLine_PT."Qty. to Receive (Base)" := -QtyToBeShippedBase;
+          PostAsInvoicePurchLine_PT."Qty. to Invoice" := -QtyToBeInvoiced;
+          PostAsInvoicePurchLine_PT."Qty. to Invoice (Base)" := -QtyToBeInvoicedBase;
+        END;
+      SalesHeader_PT."Document Type"::"Return Order":
+        BEGIN
+          PostAsInvoicePurchLine_PT.Quantity := QtyToBeShipped;
+          PostAsInvoicePurchLine_PT."Quantity (Base)" := QtyToBeShippedBase;
+          PostAsInvoicePurchLine_PT."Return Qty. to Ship" := QtyToBeShipped;
+          PostAsInvoicePurchLine_PT."Return Qty. to Ship (Base)" := QtyToBeShippedBase;
+          PostAsInvoicePurchLine_PT."Qty. to Invoice" := QtyToBeInvoiced;
+          PostAsInvoicePurchLine_PT."Qty. to Invoice (Base)" := QtyToBeInvoicedBase;
+        END;
+      END;
+      PostAsInvoicePurchLine_PT.VALIDATE(Quantity);
+
+      PostAsInvoicePurchLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";;
+      //PostAsInvoicePurchLine_PT.VALIDATE("Direct Unit Cost",SalesLine_PT."Unit Price");
+      PostAsInvoicePurchLine_PT.VALIDATE("Line Discount %",SalesLine_PT."Line Discount %");
+      PostAsInvoicePurchLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
+      PostAsInvoicePurchLine_PT.MODIFY;
+
+      IF Item_LT."No." <> SalesLine_PT."No." THEN
+        Item_LT.GET(SalesLine_PT."No.");
+
+      Item_LT.SETRANGE("Variant Filter",SalesLine_PT."Variant Code");
+      Item_LT.SETRANGE("Location Filter",SalesHeader_PT."Location Code");  //Abgebender Lagerort bestimmt
+      ItemCostManagement_LC.CalculateAverageCost(Item_LT,AVGCost_LCY_L,AVGCost_ACY_L);
+
+      IF AVGCost_LCY_L = 0 THEN
+        AVGCost_LCY_L := Item_LT."Last Direct Cost";  //EK Preis aus Artikel
+
+      PostAsInvoicePurchLine_PT.VALIDATE("Direct Unit Cost",AVGCost_LCY_L);
+      PostAsInvoicePurchLine_PT.MODIFY;
+
+      PostAsInvoiceSalesLine_PT.VALIDATE("Unit Price",AVGCost_LCY_L);
+      PostAsInvoiceSalesLine_PT.MODIFY;
+
+      PostAsInvoiceSalesLine_PT.TESTFIELD("VAT Calculation Type",PostAsInvoicePurchLine_PT."VAT Calculation Type");
+    END;
+
+    LOCAL PROCEDURE "###Check###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CheckCustomerAndVendor@5079202(VAR Location_PT@5079205 : Record 14);
+    VAR
+      Customer_LT@5079202 : Record 18;
+      Vendor_LT@5079203 : Record 23;
+      Text001_L@5079204 : TextConst 'DEU=%1 %2 und %3 %4 am Lagerort %5 müssen den gleichen Wärhungscode besitzen.;ENU=%1 %2 and %3 %4 on location %5 must have the same currency code.';
+      GeneralLedgerSetup_LT@5079200 : Record 98;
+      Text002_L@5079201 : TextConst 'DEU=%1 an %2 %3 muss leer sein.;ENU=%1 on %2 %3 must be empty.';
+      Text003_L@5079206 : TextConst 'DEU=%1 ist im Innercompanyprozess für Debitor %2 nicht zulässig.;ENU=%1 is not allowed in the innercompany process for Customer %2.';
+    BEGIN
+      Customer_LT.GET(Location_PT."Sell-to Customer No.");
+      //Debitor darf keine Kennzeichnung Preise inkl. MwSt. haben
+      IF Customer_LT."Prices Including VAT" THEN
+        ERROR(Text003_L,Customer_LT.FIELDCAPTION(Customer_LT."Prices Including VAT"),Customer_LT."No.");
+
+      Vendor_LT.GET(Location_PT."Buy-from Vendor No.");
+
+      IF Customer_LT."Currency Code" <> Vendor_LT."Currency Code" THEN
+        ERROR(Text001_L,
+              Location_PT.FIELDCAPTION("Sell-to Customer No."),
+              Location_PT."Sell-to Customer No.",
+              Location_PT.FIELDCAPTION("Buy-from Vendor No."),
+              Location_PT."Buy-from Vendor No.",
+              Location_PT.Code);
+
+      GeneralLedgerSetup_LT.GET;
+
+      IF (Customer_LT."Currency Code" <> '') AND (Customer_LT."Currency Code" <> GeneralLedgerSetup_LT."LCY Code") THEN
+        ERROR(Text002_L,
+              Customer_LT.FIELDCAPTION("Currency Code"),
+              Location_PT.FIELDCAPTION("Sell-to Customer No."),
+              Location_PT."Sell-to Customer No.");
+
+      IF (Vendor_LT."Currency Code" <> '') AND (Vendor_LT."Currency Code" <> GeneralLedgerSetup_LT."LCY Code") THEN
+        ERROR(Text002_L,
+              Vendor_LT.FIELDCAPTION("Currency Code"),
+              Location_PT.FIELDCAPTION("Buy-from Vendor No."),
+              Location_PT."Buy-from Vendor No.");
+    END;
+
+    PROCEDURE SetIsInnerCompanyPostingOnTransferLine@5079204(VAR TransferLine_PT@5079201 : Record 5741;LocationCode_P@5079200 : Code[10]);
+    VAR
+      Location_LT@5079202 : Record 14;
+    BEGIN
+      IF NOT Location_LT.GET(LocationCode_P) THEN
+        EXIT;
+
+      IF NOT TransferLine_PT."Is Innercompany Posting" THEN
+        TransferLine_PT."Is Innercompany Posting" := Location_LT."Transfer with Invoice/Cr. Memo";
+    END;
+
+    PROCEDURE SetIsInnerCompanyPostingOnSalesLine@5079205(SalesHeader_PT@5079200 : Record 36;VAR SalesLine_PT@5079203 : Record 37;WhichLine_P@5079204 : 'All,One');
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+      Location_LT@5079202 : Record 14;
+    BEGIN
+      IF SalesHeader_PT."Transfer Customer" AND
+          Location_LT.GET(SalesHeader_PT."Transfer Cust. Location Code") AND
+          (Location_LT."Sell-to Customer No." <> '') AND
+          (Location_LT."Buy-from Vendor No." <> '') THEN BEGIN
+        CASE WhichLine_P OF
+          WhichLine_P::All:
+            BEGIN
+              SalesLine_LT.RESET;
+              SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+              SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+              SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+              SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+              IF NOT SalesLine_LT.ISEMPTY THEN
+                SalesLine_LT.MODIFYALL("Is Innercompany Posting",Location_LT."Transfer with Invoice/Cr. Memo");
+            END;
+          WhichLine_P::One:
+            BEGIN
+              SalesLine_PT."Is Innercompany Posting" := Location_LT."Transfer with Invoice/Cr. Memo";
+            END;
+        END;
+      END ELSE BEGIN
+        CASE WhichLine_P OF
+          WhichLine_P::All:
+            BEGIN
+              SalesLine_LT.RESET;
+              SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+              SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+              SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+              SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+              IF NOT SalesLine_LT.ISEMPTY THEN
+                SalesLine_LT.MODIFYALL("Is Innercompany Posting",FALSE);
+            END;
+          WhichLine_P::One:
+            BEGIN
+              SalesLine_PT."Is Innercompany Posting" := FALSE;
+            END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

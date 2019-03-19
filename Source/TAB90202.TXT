@@ -1,0 +1,49 @@
+﻿OBJECT Table 90202 Source Table Field
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.03.17;
+    Time=10:55:33;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    LookupPageID=Page90202;
+    DrillDownPageID=Page90202;
+  }
+  FIELDS
+  {
+    { 5   ;   ;SQL Source DB       ;Text50         }
+    { 10  ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabelle Nr.;
+                                                              ENU=Table No.] }
+    { 20  ;   ;Column ID           ;Integer       ;CaptionML=[DEU=Column ID;
+                                                              ENU=Feld Nr.] }
+    { 30  ;   ;Name                ;Text30        ;CaptionML=DEU=Name }
+    { 40  ;   ;System Type ID      ;Integer        }
+    { 50  ;   ;System Type Name    ;Text30         }
+    { 60  ;   ;Max. Length         ;Integer       ;BlankZero=Yes }
+    { 70  ;   ;Collation Name      ;Text50        ;CaptionML=DEU=Collation Name }
+    { 80  ;   ;Auto Increment      ;Boolean       ;CaptionML=[DEU=Auto Increment;
+                                                              ENU=Auto Increment] }
+    { 100 ;   ;Search Name         ;Text30         }
+    { 200 ;   ;Insertion Timestamp ;DateTime      ;CaptionML=[DEU=Zeitstempel eingefügt;
+                                                              ENU=Insertion Timestamp] }
+  }
+  KEYS
+  {
+    {    ;SQL Source DB,Table No.,Column ID       ;Clustered=Yes }
+    {    ;Table No.,Name                           }
+    {    ;Table No.,Search Name                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

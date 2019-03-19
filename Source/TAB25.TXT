@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.20783,OPP11.00,CH,INS;
   }
   PROPERTIES
   {
@@ -385,6 +385,66 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157803;;Original Pmt. Discount %;Decimal   ;CaptionML=[DEU=Urspr. Skonto %;
+                                                              ENU=Original Pmt. Discount %];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157804;;Orig. Pmt. Disc.Possible (LCY);Decimal;
+                                                   CaptionML=[DEU=Urspr. Skonto möglich (MW);
+                                                              ENU=Original Pmt. Disc. Possible (LCY)];
+                                                   Description=EA;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5157805;;Posted on           ;Date          ;CaptionML=[DEU=Gebucht am;
+                                                              ENU=Posted on];
+                                                   Description=EA }
+    { 5157842;;Association No.     ;Code20        ;CaptionML=[DEU=Verbandsnr.;
+                                                              ENU=Association No.];
+                                                   Description=EXT }
+    { 5157843;;Last Issued Reminder Level;Integer ;CaptionML=[DEU=Letzte registrierte Mahnstufe;
+                                                              ENU=Last Issued Reminder Level];
+                                                   Description=EXT }
+    { 5157862;;Entry Comment       ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Ledger Entry Comment Line" WHERE (Table Name=CONST(Vendor),
+                                                                                                        No.=FIELD(Vendor No.),
+                                                                                                        Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Postenbemerkung;
+                                                              ENU=Entry Comment];
+                                                   Description=VAL;
+                                                   Editable=No }
+    { 5157863;;Search Amount (LCY) ;Decimal       ;CaptionML=[DEU=Suchbetrag (MW);
+                                                              ENU=Search Amount (LCY)];
+                                                   Description=VAL }
+    { 5157882;;Invoice Entrance Date;Date         ;CaptionML=[DEU=Belegeingangsdatum;
+                                                              ENU=Document Entrance Date];
+                                                   Description=TAX }
+    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
+                                                                                                            Account No.=FIELD(Vendor No.));
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
+    { 5157940;;ESR Reference No.   ;Code35        ;CaptionML=[DEU=ESR-Referenznummer;
+                                                              ENU=ESR Reference No.;
+                                                              DES=ESR-Referenznummer];
+                                                   Description=PMT CH }
+    { 5157941;;IPI Reference No.   ;Code35        ;CaptionML=[DEU=IPI-Referenznummer;
+                                                              ENU=IPI Reference No.;
+                                                              DES=IPI-Referenznummer];
+                                                   Description=PMT CH }
+    { 5157960;;Customer Reference No.;Code35      ;CaptionML=[DEU=Kundendaten;
+                                                              ENU=Customer Reference No.];
+                                                   Description=PMT }
+    { 5483207;;Installment Show Control;Boolean   ;CaptionML=[DEU=Ratenzahlungsanzeigeparameter;
+                                                              ENU=Installment Show Control];
+                                                   Description=INS }
+    { 5483208;;Installment Entry   ;Boolean       ;CaptionML=[DEU=Ratenzahlungsposten;
+                                                              ENU=Installment Entry];
+                                                   Description=INS }
   }
   KEYS
   {
@@ -410,6 +470,19 @@
                                                    MaintainSIFTIndex=No }
     {    ;Vendor No.,Applies-to ID,Open,Positive,Due Date }
     {    ;Vendor Posting Group                     }
+    {    ;Vendor No.,Document No.                 ;KeyGroups=EA }
+    {    ;Document Type,External Document No.,Vendor No.;
+                                                   KeyGroups=EA }
+    {    ;Vendor No.,Open,Document Date           ;KeyGroups=EA }
+    {    ;Open,Vendor No.,Document Date           ;KeyGroups=EA }
+    {    ;Open,Document No.,Vendor No.            ;KeyGroups=EA }
+    {    ;Document No.,Document Type,Vendor No.   ;KeyGroups=EA }
+    {    ;Association No.,Open,Document Date      ;KeyGroups=EXT }
+    {    ;Association No.,Open,Document No.       ;KeyGroups=EXT }
+    {    ;Document Date,Document No.              ;KeyGroups=VAL }
+    {    ;Document No.,Vendor No.                 ;KeyGroups=VAL }
+    {    ;External Document No.,Vendor No.        ;KeyGroups=VAL }
+    {    ;Search Amount (LCY)                     ;KeyGroups=VAL }
   }
   FIELDGROUPS
   {
@@ -648,6 +721,20 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Modules
+                      - New Fields added
+                      - New Keys added
+      CH   20.05.10   OPplus Payment CH
+                      - New fields added
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

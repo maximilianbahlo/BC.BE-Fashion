@@ -1,0 +1,65 @@
+﻿OBJECT Table 5079264 Price Management Date
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PREV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preisverwaltung Datum;
+               ENU=Price Management Date];
+    LookupPageID=Page5232627;
+    DrillDownPageID=Page5232627;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikel Nr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Colour Code         ;Code35        ;TableRelation=Colour;
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 3   ;   ;Reduction Date      ;Date          ;CaptionML=[DEU=Reduzierungsdatum;
+                                                              ENU=Reduction Date] }
+    { 4   ;   ;New Gross Sales Price (LCY);Decimal;CaptionML=[DEU=Neuer Brutto-VK (MW);
+                                                              ENU=New Gross Sales Price (LCY)] }
+    { 5   ;   ;Old Gross Sales Price (LCY);Decimal;CaptionML=[DEU=Alter Brutto-VK (MW);
+                                                              ENU=Old Gross Sales Price (LCY)] }
+    { 6   ;   ;First Reduction     ;Boolean       ;CaptionML=[DEU=Erste Abschrift;
+                                                              ENU=First Reduction] }
+    { 7   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 8   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Description=BEDAV FD 29.04.16 TableRelation }
+    { 9   ;   ;Reduction Level     ;Integer       ;CaptionML=[DEU=Reduzierungsstufe;
+                                                              ENU=Reduction Level];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Item No.,Colour Code,Entry No.          ;Clustered=Yes }
+    {    ;Item No.,Reduction Date                 ;MaintainSIFTIndex=No }
+    {    ;Reduction Date,Item No.,Colour Code     ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV FD 29.04.16  TableRelation Colour bei "Document No." entfernt, Feldlänge auf 20 erhöht
+    }
+    END.
+  }
+}
+

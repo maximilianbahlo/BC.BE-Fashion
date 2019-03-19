@@ -1,0 +1,55 @@
+﻿OBJECT Page 5407538 Purch. Order Split List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Order Split Übersicht;
+               ENU=Order Split List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407650;
+    DataCaptionFields=No.,Description;
+    PageType=List;
+    CardPageID=Purch. Order Split Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 25  ;2   ;Field     ;
+                SourceExpr="Source Document No.";
+                Editable=FALSE }
+
+    { 71000;2  ;Field     ;
+                SourceExpr="Destination Document No.";
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Finished }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      HB HW 26.06.14 Übernahme aus ML
+    }
+    END.
+  }
+}
+

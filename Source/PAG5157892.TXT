@@ -1,0 +1,512 @@
+﻿OBJECT Page 5157892 OPplus Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.18;
+    Time=12:00:00;
+    Version List=OPP11.00,CH;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Zahlungsverkehr Einrichtung;
+               ENU=OPplus Payment Setup];
+    InsertAllowed=No;
+    SourceTable=Table5157892;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+
+                 OPplusExtEnabled := OPPLicenseInfo.IsExtended;
+                 OPplusGLOEEnabled := OPPLicenseInfo.IsGLOE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157892 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157818 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PmtTools.PmtSetup;
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+      { 5157853 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Meldewesen;
+                                 ENU=&Reporting] }
+      { 5157852 ;2   ;Action    ;
+                      Name=FederalStates;
+                      CaptionML=[DEU=Bundesländer;
+                                 ENU=Federal States];
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PmtSuppCode.SETRANGE(Type, PmtSuppCode.Type::Bundesland);
+                                 PAGE.RUNMODAL(0,PmtSuppCode);
+                               END;
+                                }
+      { 5157851 ;2   ;Action    ;
+                      Name=Countries;
+                      CaptionML=[DEU=Länder;
+                                 ENU=Countries];
+                      RunObject=Page 5157919;
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157894;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157893;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Clearing Sender" }
+
+    { 5157895;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Pmt. File Path";
+                OnAssistEdit=BEGIN
+                               "Pmt. File Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("Pmt. File Path"),"Pmt. File Path",TRUE);
+                             END;
+                              }
+
+    { 5157819;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Pmt. Advice File Path";
+                OnAssistEdit=BEGIN
+                               "Pmt. Advice File Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("Pmt. Advice File Path"),"Pmt. Advice File Path",TRUE);
+                             END;
+                              }
+
+    { 5157881;2;Field     ;
+                SourceExpr="Rem. Terms Code Mandate";
+                Importance=Additional }
+
+    { 5157890;2;Field     ;
+                SourceExpr="Email Sender" }
+
+    { 5157889;2;Field     ;
+                SourceExpr="Rem. Terms Code Advice Cust." }
+
+    { 5157888;2;Field     ;
+                SourceExpr="Rem. Terms Code Advice Vend." }
+
+    { 5157887;2;Field     ;
+                SourceExpr="Advice Shipping Automatic" }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Always Overwrite Payment File";
+                Importance=Additional }
+
+    { 5157896;2;Field     ;
+                CaptionML=[DEU=Zahlungsintervall;
+                           ENU=Pmt. Interval];
+                SourceExpr="Pmt. Interval";
+                Importance=Additional }
+
+    { 5157856;2;Field     ;
+                SourceExpr="Pmt. Interval Due Date" }
+
+    { 5157870;2;Field     ;
+                SourceExpr="Interval Disc. Option inPeriod" }
+
+    { 5157829;2;Field     ;
+                SourceExpr="Release needed";
+                Importance=Additional }
+
+    { 5157848;2;Field     ;
+                SourceExpr="Default Payment Type Customer";
+                Importance=Additional }
+
+    { 5157849;2;Field     ;
+                SourceExpr="Default Payment Type Vendor";
+                Importance=Additional }
+
+    { 5157884;2;Field     ;
+                SourceExpr="Default Payment Type G/L Acc.";
+                Importance=Additional;
+                Visible=OPplusGLOEEnabled }
+
+    { 5157858;2;Field     ;
+                SourceExpr="Action after Creating";
+                Importance=Additional }
+
+    { 5157859;2;Field     ;
+                SourceExpr="Apply Entries Manually";
+                Importance=Additional }
+
+    { 5157883;2;Field     ;
+                SourceExpr="Codeunit Webservice";
+                Importance=Additional;
+                OnAssistEdit=BEGIN
+                               MESSAGE(WebServiceCodeunitMsg);
+                             END;
+                              }
+
+    { 5157898;1;Group     ;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering] }
+
+    { 5157897;2;Field     ;
+                ToolTipML=[DEU=Die Nummernserie darf max. 9 Stellen lang sein. Diese referenziert auf den Fibu Buch.-Blattnamen, welcher auch nur 10 Stellen hat.;
+                           ENU=The no. series can be max. 9 characters in length. This references to the gen. journal batch which also has only 10 characters.];
+                SourceExpr="Pmt. Suggestion No. Series" }
+
+    { 5157882;2;Field     ;
+                ToolTipML=[DEU=Die Nummernserie darf max. 9 Stellen lang sein. Diese referenziert auf den Fibu Buch.-Blattnamen, welcher auch nur 10 Stellen hat.;
+                           ENU=The no. series can be max. 9 characters in length. This references to the gen. journal batch which also has only 10 characters.];
+                SourceExpr="Standing Order No. Series" }
+
+    { 5157909;2;Field     ;
+                SourceExpr="Pmt. File No. Series" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Mandate ID No. Series" }
+
+    { 5157808;1;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=Group }
+
+    { 5157813;2;Field     ;
+                ExtendedDatatype=URL;
+                CaptionML=[DEU=Homepage EPC;
+                           ENU=Homepage EPC];
+                SourceExpr=Text001 }
+
+    { 5157815;2;Field     ;
+                ExtendedDatatype=URL;
+                CaptionML=[DEU=Übersetzungen Mandate;
+                           ENU=Mandate translations];
+                SourceExpr=Text002 }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Creditor Identifier" }
+
+    { 5157803;2;Field     ;
+                SourceExpr=SepaGrouping;
+                Importance=Additional }
+
+    { 5157839;2;Field     ;
+                SourceExpr="SEPA Direct Debit Collection";
+                Importance=Additional }
+
+    { 5157869;2;Field     ;
+                SourceExpr="SEPA CT Collection";
+                Importance=Additional }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Fill SEPA Purpose";
+                Importance=Additional }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Mandate ID equals Account No." }
+
+    { 5157879;2;Field     ;
+                SourceExpr="SEPA Version SCT" }
+
+    { 5157880;2;Field     ;
+                SourceExpr="SEPA Version SDD" }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Adj. DD CORE one-off payment" }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Adj. DD CORE first payment" }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Adj. DD CORE recurrent payment" }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Adj. DD B2B" }
+
+    { 5157855;2;Field     ;
+                SourceExpr="Adj. DD COR1";
+                Importance=Additional }
+
+    { 5157830;2;Field     ;
+                SourceExpr="SEPA Bank Due over Target";
+                Importance=Additional }
+
+    { 5157805;2;Field     ;
+                SourceExpr="SEPA Due in Pmt. File";
+                Importance=Additional }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Log Mandate Creation";
+                Importance=Additional }
+
+    { 5157836;2;Field     ;
+                SourceExpr="SMC Interaction Template";
+                Importance=Additional }
+
+    { 5157845;2;Field     ;
+                SourceExpr=EndToEndIdSCT;
+                Importance=Additional }
+
+    { 5157843;2;Field     ;
+                SourceExpr=EndToEndTagSCT;
+                Importance=Additional }
+
+    { 5157846;2;Field     ;
+                SourceExpr=EndToEndIdSDD;
+                Importance=Additional }
+
+    { 5157844;2;Field     ;
+                SourceExpr=EndToEndTagSDD;
+                Importance=Additional }
+
+    { 5157842;2;Field     ;
+                SourceExpr="SEPA Extd. Charset";
+                Importance=Additional }
+
+    { 5157850;2;Field     ;
+                SourceExpr=SepaFilePerBatch }
+
+    { 5157872;2;Field     ;
+                SourceExpr="Invalid SEPA Characters";
+                Importance=Additional }
+
+    { 5157878;2;Field     ;
+                SourceExpr="Calculate SHA256 Hash";
+                Importance=Additional }
+
+    { 5157854;1;Group     ;
+                CaptionML=[DEU=Meldewesen;
+                           ENU=Reporting] }
+
+    { 5157847;2;Field     ;
+                SourceExpr="Reporting Limit (LCY)" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Reporting on Single Document" }
+
+    { 5157876;2;Field     ;
+                SourceExpr="Use Trading Type from Vendor" }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Default Trading Type Vendor" }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Default Service No. Vendor" }
+
+    { 5157867;2;Field     ;
+                SourceExpr="Detailed Vendor Reporting" }
+
+    { 5157877;2;Field     ;
+                SourceExpr="Use Trading Type from Customer" }
+
+    { 5157865;2;Field     ;
+                SourceExpr="Default Trading Type Customer" }
+
+    { 5157866;2;Field     ;
+                SourceExpr="Default Service No. Customer" }
+
+    { 5157868;2;Field     ;
+                SourceExpr="Detailed Customer Reporting" }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Company No." }
+
+    { 5157837;2;Field     ;
+                SourceExpr=Contact }
+
+    { 5157864;2;Field     ;
+                SourceExpr="Contact Phone No." }
+
+    { 5157863;2;Field     ;
+                SourceExpr="Contact E-Mail" }
+
+    { 5157871;2;Field     ;
+                SourceExpr="Add Company to Reporting File" }
+
+    { 5157899;1;Group     ;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options] }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Min. Pos. Payment Note" }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Max. Lines in HTML Avis";
+                Importance=Additional }
+
+    { 5157900;2;Field     ;
+                SourceExpr="Use Country Code Field" }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Default Country/Region Code" }
+
+    { 5157901;2;Field     ;
+                SourceExpr="Limit Payment Amount (LCY)";
+                Importance=Additional }
+
+    { 5157903;2;Field     ;
+                SourceExpr="Pmt. Dics. Tolerance accepted";
+                Importance=Additional }
+
+    { 5157902;2;Field     ;
+                SourceExpr="Show all Open Entries" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Association Payment";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Cust. / Vend. Linking";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Create Warning for missing BC" }
+
+    { 5157904;2;Field     ;
+                SourceExpr="Direct Payment allowed";
+                Visible=FALSE }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Reg. deleted Pmt. Proposals";
+                Importance=Additional }
+
+    { 5157905;2;Field     ;
+                SourceExpr="Summarize Per Pmt. Head";
+                Importance=Additional }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Payment Avis Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Check Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157811;2;Field     ;
+                SourceExpr="SEPA DD Mandate Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157822;2;Field     ;
+                SourceExpr="SEPA Reclass. Report ID";
+                Importance=Additional;
+                LookupPageID=Objects }
+
+    { 5157861;2;Field     ;
+                SourceExpr="Customer Discount Option" }
+
+    { 5157860;2;Field     ;
+                SourceExpr="Vendor Discount Option" }
+
+    { 5157862;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie eine Batch-Datei eintragen, die nach dem Import aufgerufen werden soll.;
+                           ENU=You can insert a batch file that will be called after the import.];
+                SourceExpr="Call after Creating Pmt. File";
+                Importance=Additional;
+                OnAssistEdit=VAR
+                               BrowseTxt@5157802 : TextConst 'DEU=Textdateien (*.bat)|*.BAT|Alle Dateien (*.*)|*.*;ENU=Textfiles (*.txt)|*.TXT|Alle Files (*.*)|*.*';
+                               LocalFile@5157803 : Text[1024];
+                             BEGIN
+                               IF LocalFile = '' THEN
+                                 LocalFile := 'CALL.BAT';
+                               "Call after Creating Pmt. File" := OPPTriggerMgt.BrowseFolderFile(FIELDCAPTION("Call after Creating Pmt. File"),LocalFile,BrowseTxt,0,'');
+                             END;
+                              }
+
+    { 5157857;2;Field     ;
+                SourceExpr="Save IBAN in blocks of 4";
+                Importance=Additional }
+
+    { 5157873;2;Field     ;
+                SourceExpr="Automatic Entry Suggestion";
+                Importance=Additional }
+
+    { 5157874;2;Field     ;
+                SourceExpr="With Backlog";
+                Importance=Additional }
+
+    { 5157875;2;Field     ;
+                SourceExpr="ISO Pmt.: Warn if Schema miss.";
+                Importance=Additional }
+
+    { 5157885;2;Field     ;
+                SourceExpr="Verify ISO 11649 Reference" }
+
+    { 5157886;2;Field     ;
+                SourceExpr="Separator in ISO MsgId";
+                Importance=Additional }
+
+    { 5157908;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157907;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157906;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157805 : Codeunit 5158000;
+      PmtTools@5157802 : Codeunit 5157892;
+      Text001@5157804 : TextConst 'DEU=http://www.europeanpaymentscouncil.eu;ENU=http://www.europeanpaymentscouncil.eu';
+      Text002@5157803 : TextConst 'DEU="https://www.europeanpaymentscouncil.eu/search?search=mandate+translation";ENU="https://www.europeanpaymentscouncil.eu/search?search=mandate+translation"';
+      OPplusExtEnabled@5157806 : Boolean INDATASET;
+      OPplusGLOEEnabled@5157807 : Boolean INDATASET;
+      PmtSuppCode@5157899 : Record 5157902;
+      OPPTriggerMgt@5157814 : Codeunit 5158001;
+      WebServiceCodeunitMsg@5157808 : TextConst 'DEU=Im Standard-OPplus wird die Codeunit 5157905 zur Verfügung gestellt.;ENU=The Codeunit 5157905 is provided in the standard OPplus.';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001803  10.01.2018  gbedv.kk   New field "Separator in MsgId"
+    }
+    END.
+  }
+}
+

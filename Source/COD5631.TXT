@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00,FA;
   }
   PROPERTIES
   {
@@ -152,6 +152,8 @@
       Text017@1035 : TextConst 'DEU=%1 + %2 muss -%3 sein.;ENU=%1 + %2 must be -%3.';
       Text018@1036 : TextConst 'DEU=Sie können die Hauptanlage %1 erst verkaufen, nachdem die Unteranlagen verkauft wurden.;ENU=You cannot dispose Main Asset %1 until Components are disposed.';
       Text019Err@1037 : TextConst 'DEU=Sie können keine Abschreibung buchen, da die Berechnung verschiedene Geschäftsjahre umfasst, was nicht unterstützt wird.;ENU=You cannot post depreciation, because the calculation is across different fiscal year periods, which is not supported.';
+      "+++OPplus+++"@5483220 : Integer;
+      OPplusLicInfo@5483221 : Codeunit 5158000;
 
     [External]
     PROCEDURE CheckFAJnlLine@2(VAR FAJnlLine2@1000 : Record 5621);
@@ -263,6 +265,8 @@
     LOCAL PROCEDURE CheckFAIntegration@5();
     VAR
       GLIntegration@1000 : Boolean;
+      "+++OPplus+++"@5483220 : Integer;
+      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       IF GenJnlPosting AND FA."Budgeted Asset" THEN
         GenJnlLine.FIELDERROR("Account No.",STRSUBSTNO(Text006,FA.FIELDCAPTION("Budgeted Asset")));
@@ -320,6 +324,10 @@
               "Depr. Acquisition Cost",STRSUBSTNO(Text009,
                 DeprBook.FIELDCAPTION("G/L Integration - Depreciation"),TRUE,DeprBook.TABLECAPTION));
         END;
+      // gbedv FA ------------------------------------------------- BEGIN
+      IF (FAPostingType IN [FAPostingType::"Acquisition Cost",FAPostingType::Disposal]) THEN
+        OPplusTriggerMgt.CheckFAJLine(FA,GenJnlLine,FAJnlLine,GenJnlPosting);
+       // gbedv FA ------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckErrorNo@8();
@@ -378,6 +386,13 @@
     BEGIN
       IF GenJnlPosting THEN
         WITH GenJnlLine DO BEGIN
+          // gbedv FA ------------------------------------------------- BEGIN
+          IF OPplusLicInfo.IsFA THEN BEGIN
+            IF NOT FA."With Quantity" THEN
+              IF "Journal Template Name" = '' THEN
+                Quantity := 0;
+          END ELSE
+          // gbedv FA ------------------------------------------------- END
           IF "Journal Template Name" = '' THEN
             Quantity := 0;
           FieldErrorText :=
@@ -394,6 +409,14 @@
               "Insurance No." <> '':
                 FIELDERROR("Insurance No.",FieldErrorText);
               Quantity <> 0:
+                // gbedv FA ------------------------------------------------- BEGIN
+                IF OPplusLicInfo.IsFA THEN BEGIN
+                  IF ("FA Posting Type" <> "FA Posting Type"::Maintenance) AND
+                     ("FA Posting Type" <> "FA Posting Type"::Disposal)
+                  THEN
+                    FIELDERROR(Quantity,FieldErrorText);
+                END ELSE
+                // gbedv FA ------------------------------------------------- END
                 IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
                   FIELDERROR(Quantity,FieldErrorText);
             END;
@@ -451,6 +474,13 @@
               "Salvage Value" <> 0:
                 FIELDERROR("Salvage Value",FieldErrorText);
               Quantity <> 0:
+                // gbedv FA ------------------------------------------------- BEGIN
+                IF OPplusLicInfo.IsFA THEN BEGIN
+                  IF NOT (FA."With Quantity" AND ("FA Posting Type" = "FA Posting Type"::Disposal)) THEN
+                    IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
+                      FIELDERROR(Quantity,FieldErrorText);
+                END ELSE
+                // gbedv FA ------------------------------------------------- END
                 IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN
                   FIELDERROR(Quantity,FieldErrorText);
               "Insurance No." <> '':
@@ -553,6 +583,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

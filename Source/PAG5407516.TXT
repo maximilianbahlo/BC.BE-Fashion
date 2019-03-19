@@ -1,0 +1,62 @@
+﻿OBJECT Page 5407516 Scanpage Whse. Ship. Posting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,Scan;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scanpage Warenausgang Buchen;
+               ENU=Scanpage Whse. Ship. Posting];
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                Name=ScanFrame_N;
+                CaptionML=[DEU=Warenausgang Buchen;
+                           ENU=Post Whse. Ship] }
+
+    { 1000000004;2;Field  ;
+                Name=InputWS_N;
+                CaptionML=[DEU=Eingabe WA-Nr.;
+                           ENU=Input WS-No.];
+                SourceExpr=WarehouseShipmentHeader_GT."No.";
+                TableRelation="Warehouse Shipment Header";
+                OnValidate=BEGIN
+                             WarehouseShipmentHeaderGTNoOnA;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      WarehouseShipmentHeader_GT@5079200 : Record 7320;
+
+    LOCAL PROCEDURE WarehouseShipmentHeaderGTNoOnA@19010597();
+    VAR
+      WarehouseShipmentHeader_LT@1119402001 : Record 7320;
+      WarehouseShipment_LF@1119402002 : Page 7335;
+    BEGIN
+      WarehouseShipmentHeader_GT.FIND();
+      WarehouseShipmentHeader_LT.FILTERGROUP(8);
+      WarehouseShipmentHeader_LT.COPY(WarehouseShipmentHeader_GT);
+      WarehouseShipmentHeader_LT.SETRANGE("No.",WarehouseShipmentHeader_LT."No.");
+      WarehouseShipmentHeader_LT.FILTERGROUP(0);
+      CLEAR(WarehouseShipment_LF);
+      WarehouseShipment_LF.SETTABLEVIEW(WarehouseShipmentHeader_LT);
+      WarehouseShipment_LF.RUNMODAL;
+      CLEAR(WarehouseShipmentHeader_GT);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

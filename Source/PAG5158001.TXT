@@ -1,0 +1,89 @@
+﻿OBJECT Page 5158001 Object Run
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Starte Objekt;
+               ENU=Object Run];
+    SourceTable=Table5158001;
+    SourceTableView=SORTING(Start ID);
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157813 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157812 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157809 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+R;
+                      CaptionML=[DEU=Objekt starten;
+                                 ENU=Start Object];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CASE "Object Type" OF
+                                   "Object Type"::Page : PAGE.RUN("Object ID");
+                                   "Object Type"::Report : REPORT.RUN("Object ID");
+                                   "Object Type"::XMLPort : XMLPORT.RUN("Object ID");
+                                   "Object Type"::Codeunit : CODEUNIT.RUN("Object ID");
+                                   "Object Type"::Table : HYPERLINK(GETURL(CLIENTTYPE::Current,COMPANYNAME,OBJECTTYPE::Table,"Object ID"));
+                                   "Object Type"::Query : HYPERLINK(GETURL(CLIENTTYPE::Current,COMPANYNAME,OBJECTTYPE::Query,"Object ID"));
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Object Type" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Object ID" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Start ID" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Created By" }
+
+    { 5157807;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Object Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.07.15   OPplus general
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

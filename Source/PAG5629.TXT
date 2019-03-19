@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,OPP10.00,FA;
   }
   PROPERTIES
   {
@@ -184,6 +184,14 @@
                                  ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
+      { 5483223 ;2   ;Action    ;
+                      Name=CreateFAfromTemplate;
+                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
+                                 ENU=Create FA from Template];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FixedAssets;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -262,11 +270,17 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
+    { 5483220;2;Field     ;
+                SourceExpr=Scrapping }
+
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU="Gibt eine Beschreibung der Anlage an. ";
                            ENU="Specifies a description of the fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Description }
+
+    { 5483222;2;Field     ;
+                SourceExpr=Quantity }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, aus dem die Buch.-Blattzeile besteht.;
@@ -520,6 +534,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

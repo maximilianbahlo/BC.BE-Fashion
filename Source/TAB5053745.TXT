@@ -1,0 +1,35 @@
+﻿OBJECT Table 5053745 POS Campaign Status
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer        }
+    { 2   ;   ;POS Campaign No.    ;Code20         }
+    { 3   ;   ;ID POS Campaign No. ;Integer        }
+    { 4   ;   ;Linked POS Campaign No.;Code20      }
+    { 5   ;   ;ID Linked POS Campaign No.;Integer  }
+  }
+  KEYS
+  {
+    {    ;ID,POS Campaign No.,Linked POS Campaign No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

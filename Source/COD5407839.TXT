@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407839 C_82_SalesPostPrint_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,82,OnBeforeConfirmPost)]
+    LOCAL PROCEDURE OnBeforeConfirmPost_FN@5079201(VAR SalesHeader@5079200 : Record 36;VAR HideDialog@5079201 : Boolean);
+    VAR
+      ReleaseSalesDocument_LC@5079202 : Codeunit 414;
+    BEGIN
+      ReleaseSalesDocument_LC.CheckICDoc_FN(SalesHeader);  // Fashion IC  // beterna USC 02.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 02.02.2018 - Objekt angelegt
+      beterna USC 02.02.2018 - Quellcode aus C82 ausgelagert
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,952 @@
+﻿OBJECT Codeunit 5157930 OPplus Clearing UK
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,UK;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@5157833 : TextConst 'DEU=Die Datei %1 wurde erzeugt.;ENU=The File %1 has been created.';
+      Text003@5157802 : TextConst 'DEU="Fehler beim Erstellen der %1-Datei. Falsche Satzlänge: %2. ";ENU=Error generating %1 file. Incorrect record length: %2.';
+      PmtSetup@5157814 : Record 5157892;
+      UKSetup@5157819 : Record 5157930;
+      PmtProposal@5157818 : Record 5157895;
+      PmtHead@5157817 : Record 5157896;
+      BankAcc@5157807 : Record 270;
+      Paymenttype@5157820 : Record 5157893;
+      Stream@5157823 : OutStream;
+      PmtTools@5157808 : Codeunit 5157892;
+      OPPLicInfo@5157803 : Codeunit 5158000;
+      ExecDate@5157804 : Date;
+      PmtFile@5157827 : File;
+      CRLF@5157806 : Text[2];
+      TotalAmt@5157805 : Decimal;
+      Amount@5157809 : Decimal;
+      RecCounter@5157810 : Integer;
+      MessageID@5157811 : Text[30];
+      MessageNo@5157813 : Text[30];
+      ServiceUserNumber@5157812 : Text[6];
+      BACSHoliday@5157815 : ARRAY [10] OF Date;
+      BACS18NoHeader@5157821 : Boolean;
+      UKSetupRead@5157816 : Boolean;
+
+    PROCEDURE Create_Pmt_GB@5157820(VAR _PmtProposal@5157802 : Record 5157895;New@5157804 : Boolean;VAR FileCreated@5157809 : Boolean) : Boolean;
+    VAR
+      Clearing@5157808 : Codeunit 5157893;
+      FileName@5157803 : Text[1024];
+      ServerFileName@5157805 : Text[1024];
+      MessageFileName@5157806 : Text[250];
+    BEGIN
+      PmtSetup.GET;
+      PmtProposal := _PmtProposal;
+
+      CLEAR(ExecDate);
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+      _init_bacs_holiday(PmtProposal."Posting Date");
+
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+
+      PmtHead.SETFILTER("Payment Type Code",'%1',UKSetup.GetBACS);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF NOT PmtHead.ISEMPTY THEN BEGIN
+        BankAcc.GET(PmtProposal."Bal. Account No.");
+        Paymenttype.GET(UKSetup.GetBACS);
+        FileName := PrepareFile(FALSE);
+        MessageFileName := OPPLicInfo.ExtractFilename(FileName);
+        Clearing.CreateFileName(FileName,ServerFileName,PmtFile,Paymenttype);
+        PmtFile.CREATE(ServerFileName);
+        PmtFile.CREATEOUTSTREAM(Stream);
+        Hex4WFile;
+        PmtFile.CLOSE;
+        CLEAR(Stream);
+        CLEAR(PmtFile);
+        IF New THEN
+          PmtHead.MODIFYALL("Payment Done",TRUE);
+        Clearing.WritePmtFile(FileName,ServerFileName);
+        IF GUIALLOWED THEN
+          MESSAGE(Text001,MessageFileName);
+      END;
+
+      PmtHead.SETFILTER("Payment Type Code",'%1',UKSetup.GetBACS_EUR);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF NOT PmtHead.ISEMPTY THEN BEGIN
+        BankAcc.GET(PmtProposal."Bal. Account No.");
+        Paymenttype.GET(UKSetup.GetBACS_EUR);
+        FileName := PrepareFile(FALSE);
+        MessageFileName := OPPLicInfo.ExtractFilename(FileName);
+        Clearing.CreateFileName(FileName,ServerFileName,PmtFile,Paymenttype);
+        PmtFile.CREATE(ServerFileName);
+        PmtFile.CREATEOUTSTREAM(Stream);
+        Hex4WFile;
+        CLEAR(Stream);
+        CLEAR(PmtFile);
+        IF New THEN
+          PmtHead.MODIFYALL("Payment Done",TRUE);
+        Clearing.WritePmtFile(FileName,ServerFileName);
+        IF GUIALLOWED THEN
+          MESSAGE(Text001,MessageFileName);
+      END;
+
+      PmtHead.SETFILTER("Payment Type Code",'%1',UKSetup.GetBACS18);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF NOT PmtHead.ISEMPTY THEN BEGIN
+        BankAcc.GET(PmtProposal."Bal. Account No.");
+        Paymenttype.GET(UKSetup.GetBACS18);
+        FileName := PrepareFile(TRUE);
+        MessageFileName := OPPLicInfo.ExtractFilename(FileName);
+        ExecDate := __next_bankday(PmtHead."Posting Date");
+        Clearing.CreateFileName(FileName,ServerFileName,PmtFile,Paymenttype);
+        PmtFile.CREATE(ServerFileName);
+        PmtFile.CREATEOUTSTREAM(Stream);
+        Standard18(FALSE);
+        PmtFile.CLOSE;
+        CLEAR(Stream);
+        CLEAR(PmtFile);
+        IF New THEN BEGIN
+          IF PmtHead."Serial No." = '' THEN BEGIN
+            PmtHead.MODIFYALL("Serial No.",MessageID);
+            PmtHead.MODIFYALL("File No.",MessageNo);
+          END;
+          PmtHead.MODIFYALL("Payment Done",TRUE);
+        END;
+        Clearing.WritePmtFile(FileName,ServerFileName);
+        IF GUIALLOWED THEN
+          MESSAGE(Text001,MessageFileName);
+      END;
+
+      PmtHead.SETFILTER("Payment Type Code",'%1',UKSetup.GetBACS18DD);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF NOT PmtHead.ISEMPTY THEN BEGIN
+        BankAcc.GET(PmtProposal."Bal. Account No.");
+        Paymenttype.GET(UKSetup.GetBACS18DD);
+        FileName := PrepareFile(NOT BACS18NoHeader);
+        MessageFileName := OPPLicInfo.ExtractFilename(FileName);
+        IF BACS18NoHeader = FALSE THEN
+          ExecDate := __next_bankday(PmtHead."Posting Date");
+        Clearing.CreateFileName(FileName,ServerFileName,PmtFile,Paymenttype);
+        PmtFile.CREATE(ServerFileName);
+        PmtFile.CREATEOUTSTREAM(Stream);
+        Standard18(TRUE);
+        PmtFile.CLOSE;
+        CLEAR(Stream);
+        CLEAR(PmtFile);
+        IF New THEN BEGIN
+          IF (PmtHead."Serial No." = '') AND (BACS18NoHeader = FALSE) THEN BEGIN
+            PmtHead.MODIFYALL("Serial No.",MessageID);
+            PmtHead.MODIFYALL("File No.",MessageNo);
+          END;
+          PmtHead.MODIFYALL("Payment Done",TRUE);
+        END;
+        Clearing.WritePmtFile(FileName,ServerFileName);
+        IF GUIALLOWED THEN
+          MESSAGE(Text001,MessageFileName);
+      END;
+
+      PmtHead.SETFILTER("Payment Type Code",'%1',UKSetup.GetBACS_XB6);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+      IF NOT PmtHead.ISEMPTY THEN BEGIN
+        BankAcc.GET(PmtProposal."Bal. Account No.");
+        Paymenttype.GET(UKSetup.GetBACS_XB6);
+        FileName := PrepareFile(FALSE);
+        MessageFileName := OPPLicInfo.ExtractFilename(FileName);
+        Clearing.CreateFileName(FileName,ServerFileName,PmtFile,Paymenttype);
+        PmtFile.CREATE(ServerFileName);
+        PmtFile.CREATEOUTSTREAM(Stream);
+        BacsXB6;
+        PmtFile.CLOSE;
+        CLEAR(Stream);
+        CLEAR(PmtFile);
+        PmtHead.MODIFYALL("Payment Done",TRUE);
+        Clearing.WritePmtFile(FileName,ServerFileName);
+        IF GUIALLOWED THEN
+          MESSAGE(Text001,MessageFileName);
+      END;
+      FileCreated := TRUE;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE PrepareFile@5157823(Bacs18New@5157803 : Boolean) : Text[255];
+    VAR
+      NoSeriesMgt@5157802 : Codeunit 396;
+    BEGIN
+      UKSetup.GET;
+      IF UKSetup."Update Version" = '' THEN
+        UKSetup.Demand4Update;
+
+      BACS18NoHeader := UKSetup."BACS18 without Header";
+      PmtHead.FINDSET;
+      CLEAR(TotalAmt);
+      CLEAR(RecCounter);
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        TotalAmt += ABS(PmtHead."Payment Amount");
+        RecCounter += 1;
+      UNTIL PmtHead.NEXT = 0;
+      PmtHead.FINDFIRST;
+
+      IF Bacs18New THEN BEGIN
+        MessageID := PmtHead."Serial No.";
+        MessageNo := PmtHead."File No.";
+        IF (MessageID = '') OR (MessageNo = '') THEN BEGIN
+          UKSetup.TESTFIELD("No. Series Message ID");
+          UKSetup.TESTFIELD("No. Series File No.");
+          IF MessageID = '' THEN BEGIN
+            MessageID := NoSeriesMgt.GetNextNo(UKSetup."No. Series Message ID",TODAY,TRUE);
+            WHILE STRLEN(MessageID) < 6 DO
+              MessageID := '0' + MessageID;
+          END;
+          IF MessageNo = '' THEN BEGIN
+            MessageNo := NoSeriesMgt.GetNextNo(UKSetup."No. Series File No.",TODAY,TRUE);
+            WHILE STRLEN(MessageNo) < 3 DO
+              MessageNo := '0' + MessageNo;
+          END;
+        END;
+      END;
+
+      EXIT(PmtTools.GetFileName(BankAcc,Paymenttype,PmtProposal."Journal Batch Name",''));
+    END;
+
+    PROCEDURE BACSLine@5157812();
+    VAR
+      RecType@5157803 : Code[10];
+      RecLen@5157804 : Integer;
+      Text118@5157805 : Text[118];
+    BEGIN
+      RecType := 'BACS';
+      RecLen := 118;
+      Text118 := PADSTR(COPYSTR(DELCHR(PmtHead."Bank Branch No."),1,8),10);
+      Text118 += PADSTR(COPYSTR(DELCHR(PmtHead."Bank Account No."),1,8),10);
+      Text118 += PADSTR('0',3);
+      IF PmtHead."Bank Account Owner" <> '' THEN
+        Text118 += PADSTR(COPYSTR(PmtHead."Bank Account Owner",1,18),20)
+      ELSE
+        Text118 += PADSTR(COPYSTR(PmtHead.Name,1,18),20);
+      Text118 += PADSTR(FORMAT(PmtHead."Payment Amount",0,'<sign><integer><decimals,3>'),10);
+      Text118 += MakeBACSReference(PmtHead);
+      Text118 += PADSTR(COPYSTR(DELCHR(PmtHead."Orderer Bank Branch No."),1,8),10);
+      Text118 += PADSTR(COPYSTR(DELCHR(PmtHead."Orderer Bank Account No."),1,8),10);
+      Text118 += PADSTR('0',3);
+      Text118 += PADSTR(PmtHead."Orderer Bank Name",18);
+      IF STRLEN(Text118) = RecLen THEN
+        Stream.WRITETEXT(Text118 + CRLF)
+      ELSE
+        ERROR(Text003,RecType,STRLEN(Text118));
+    END;
+
+    PROCEDURE Hex4WFile@5157802();
+    VAR
+      GLSetup@5157802 : Record 98;
+    BEGIN
+      IF STRLEN(FORMAT(TotalAmt,0,'<integer><decimal,3>')) > 19 THEN
+        ERROR('Betrag zu groß');
+
+      // Total number of payment batches
+      Stream.WRITETEXT('$FN:' + FORMAT(1) + CRLF);
+      // <Total amount in this file>
+      Stream.WRITETEXT('$FT:' + _bacs_amt(TotalAmt) + CRLF);
+
+      // <Payment CCY>
+      IF PmtHead."Pmt. Currency Code" = '' THEN BEGIN
+        GLSetup.GET;
+        Stream.WRITETEXT('$FC:' + GLSetup."LCY Code" + CRLF);
+      END ELSE
+        Stream.WRITETEXT('$FC:' + PmtHead."Pmt. Currency Code" + CRLF);
+
+      // Payment Batch
+      Stream.WRITETEXT('$DS' + CRLF);
+      Stream.WRITETEXT('F01:' + PmtTools.Clean_Number(PmtHead."Orderer Bank Account No.") + CRLF);
+      Stream.WRITETEXT('F02:' + FORMAT(PmtHead."Posting Date",0,'<day,2><month,2><year,2>') + CRLF);
+      Stream.WRITETEXT('F03:' + _bacs_text(PmtHead."Gen. Journal Batch",10) + CRLF);
+      Stream.WRITETEXT('F04:' + FORMAT(RecCounter) + CRLF);
+      Stream.WRITETEXT('F05:' + _bacs_amt(TotalAmt) + CRLF);
+
+      // Payment
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        IF STRLEN(FORMAT(TotalAmt,0,'<integer><decimal,3>')) > 13 THEN
+          ERROR('Betrag zu groß');
+        Stream.WRITETEXT('$LS' + CRLF);
+        Stream.WRITETEXT('S01:' + PmtTools.Clean_Number(PmtHead."Bank Account No.") + CRLF);
+        Stream.WRITETEXT('S02:' + PmtTools.Clean_Number(PmtHead."Bank Branch No.") + CRLF);
+        IF PmtHead."Bank Account Owner" <> '' THEN
+          Stream.WRITETEXT('S03:' + _bacs_text(PmtHead."Bank Account Owner",18) + CRLF)
+        ELSE
+          Stream.WRITETEXT('S03:' + _bacs_text(PmtHead.Name,18) + CRLF);
+        Stream.WRITETEXT('S04:' + _bacs_amt(Amount) + CRLF);
+        Stream.WRITETEXT('S05:' + MakeBACSReference(PmtHead) + CRLF);
+        Stream.WRITETEXT('$LE' + CRLF);
+      UNTIL PmtHead.NEXT = 0;
+      Stream.WRITETEXT('$DE' + CRLF);
+    END;
+
+    PROCEDURE Standard18@5157803(DirectDebit@5157802 : Boolean);
+    BEGIN
+      CLEAR(RecCounter);
+
+      PmtHead.FINDSET;
+      IF BACS18NoHeader = FALSE THEN BEGIN
+        Stream.WRITETEXT(Bacs18_Vol('VOL') + CRLF);
+        Stream.WRITETEXT(Bacs18_HDR1('HDR') + CRLF);
+        Stream.WRITETEXT(Bacs18_HDR2('HDR') + CRLF);
+        Stream.WRITETEXT(Bacs18_UHL('UHL') + CRLF);
+      END;
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        RecCounter += 1;
+        IF DirectDebit THEN
+          Stream.WRITETEXT(Bacs18_Standard('<Trans.>','17') + CRLF)
+        ELSE
+          Stream.WRITETEXT(Bacs18_Standard('<Trans.>','99') + CRLF);
+      UNTIL PmtHead.NEXT = 0;
+      IF BACS18NoHeader = FALSE THEN BEGIN
+        Stream.WRITETEXT(Bacs18_Contra('Contra',DirectDebit) + CRLF);
+        Stream.WRITETEXT(Bacs18_HDR1('EOF') + CRLF);
+        Stream.WRITETEXT(Bacs18_HDR2('EOF') + CRLF);
+        Stream.WRITETEXT(Bacs18_UTL('UTL',DirectDebit) + CRLF);
+      END;
+    END;
+
+    PROCEDURE Bacs18_Vol@5157804(RecType@5157802 : Code[10]) OutText : Text[80];
+    VAR
+      RecLen@5157803 : Integer;
+      BankAccount@5157804 : Record 270;
+    BEGIN
+      // *** VOL Record ************************************
+      // No. Length Position Contents Explanation
+      // 1:  3      1-3      Label identifier Must be ╚VOL╔
+      // 2:  1      4        Label number Must be ╚1╔
+      // 3:  6      5-10     Serial number
+      // 4:  1      11       Accessibility indicator Should be blank or ╚0╔
+      // 5:  20     12-31    Reserved field Blank filled
+      // 6:  6      32-37    Reserved field Blank filled.
+      // If uploading ILA without an OIN/SUN then SAGEbb OR HSBCbb should be input.
+      // (where b = blank space) - please see Example 2 below.
+      // 7:  14     38-51    Owner ID
+      //              38-41  Blank filled
+      //              42-47 Must be Service User Number (SUN) Assigned by BACS to a customer. This is coordinated by HSBC
+      // Business Implementation and provided to the customer upon setup. Customers using Faster Payments must
+      // include their SUN as they would for BACS.
+      //              48-51 Blank filled
+      // 8:  28     52-79 Reserved field Blank filled
+      // 9:  1      80 Label standard level Should
+      // *****************************************************
+
+      IF BankAccount."No." <> PmtHead."Bal. Account No." THEN
+        BankAccount.GET(PmtHead."Bal. Account No.");
+      ServiceUserNumber := BankAccount."BACS ONI / SUN";
+      IF ServiceUserNumber = '' THEN
+        ServiceUserNumber := PADSTR('SAGE',6);
+      // ServiceUserNumber := padstr('HSBC',6);
+
+      RecLen := 80;
+      OutText := RecType;
+      OutText += '1';
+      OutText += MessageID;
+      OutText += '0';
+      OutText += PADSTR('',20);
+      OutText += PADSTR('',6);
+      OutText += PADSTR(PADSTR('',4) + ServiceUserNumber,14);
+      OutText += PADSTR('',28);
+      OutText += '1';
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE Bacs18_HDR1@5157806(RecType@5157802 : Code[10]) OutText : Text[80];
+    VAR
+      RecLen@5157803 : Integer;
+    BEGIN
+      //  *** HDR1 Record ************************************
+      // No. Length Position Contents Explanation
+      // 1:  3      1-3      Label identifier Must be ╚HDR╔
+      // 2:  1      4        Label number Must be ╚1╔
+      // 3:  17     5-21     File identifier
+      //               5: Should be ╚A╔
+      //               6-11 Must be same as VOL1 (character positions 42-47)
+      //               12 Should be ╚S╔
+      //               13-14 Space filled
+      //               15 Blank space or 1
+      //               16-21 Should be blank filled or the same as VOL1 (character positions 42-47)
+      // 4: 6       22-27    Set identification Must be the same as the submission serial number in VOL1 (character positions 5-10)
+      // 5: 4       28-31    File section number Must be 0001
+      // 6: 4       32-35    File sequence number Must be 0001
+      // 7: 4       36-39    Generation number 4 numeric or space filled
+      // 8: 2       40-41    Generation version number 2 numeric or space filled
+      // 9: 6       42-47    Creation date Must be in the form bYYDDD,
+      // 10: 6      48-53    Expiration date
+      // Should be in the form bYYDDD as defined for character positions 42-47 above. Should be greater than the
+      // BACS processing day in UHL1 (positions 5-10) The expiration date indicates to BACS the earliest date at
+      // which file may be overwritten For Faster Payments this must be the same as the processing day. Date must
+      // be same as current day, weekdays and weekend days accepted.
+      // 11: 1      54         Accessibility indicator Should be blank space or 0 (zero)
+      // 12: 6      55-60      Block count Should be zero filled (000000)
+      // 13: 13     61-73      System code May contain any valid characters or be space filled
+      // 14: 7      74-80      Reserved field Should be blank space filled
+      //
+      // *****************************************************
+      RecLen := 80;
+      OutText := RecType;
+      OutText += '1';
+      OutText += 'A' + ServiceUserNumber + 'S' + PADSTR('',2) + '1' + ServiceUserNumber;
+      OutText += MessageID;
+      OutText += '0001';
+      OutText += '0001';
+      OutText += PADSTR('',4);
+      OutText += PADSTR('',2);
+      OutText += _bacs18_day(PmtHead."Posting Date");
+      OutText += _bacs18_day(CALCDATE('<+1D>',ExecDate));
+      OutText += '0';
+      OutText += PADSTR('',6,'0');
+      OutText += PADSTR('',13);
+      OutText += PADSTR('',7);
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE Bacs18_HDR2@5157805(RecType@5157802 : Code[10]) OutText : Text[80];
+    VAR
+      RecLen@5157803 : Integer;
+    BEGIN
+      //  *** HDR2 Record ************************************
+      // No. Length Position Contents Explanation
+      // 1:  3      1-3      Label identifier Must be ╚HDR╔ / 'EOF'
+      // 2:  1      4        Label number Must be ╚2╔
+      // 3:  1      5        Record format Should be ╚F╔
+      // 4:  5      6-10     Block length Should be 5 numeric characters. Use 02000
+      // 5:  5      11-15    Record length
+      // 00100 for single processing day files, 00106 for multiple processing day files
+      // 6:  35     16-50    Reserved for operating systems May contain any valid characters or be space filled
+      // 7:  2      51-52    Buffer offset Should be zero filled
+      // 8:  28     53-80    Reserved field Should be blank space filled
+      // *****************************************************
+      RecLen := 80;
+      OutText := RecType;
+      OutText += '2';
+      OutText += 'F';
+      OutText += '02000';
+      OutText += '00100';
+      OutText += PADSTR('',35);
+      OutText += PADSTR('',2,'0');
+      OutText += PADSTR('',28);
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE Bacs18_UHL@5157807(RecType@5157802 : Code[10]) OutText : Text[80];
+    VAR
+      RecLen@5157803 : Integer;
+    BEGIN
+      //  *** HDR2/EOF record *******************************
+      // No. Length Position Contents Explanation
+      // 1:  3      1-3      Label identifier Must be ╚UHL╔ / 'EOF'
+      // 2:  1      4        Label number Must be ╚1╔
+      // 3:  6      5-10     BACS processing day Must be in the form bYYDDD,
+      // 4:  10     11-20    Identifying number of receiving party
+      //                     6 11-16 Must be 999999, 4 17-20 Should be blank space filled
+      // 5:  2      21-22    Currency code Should be 00
+      // 6:  6      23-28    Country code Should be zero filled
+      // 7:  9      29-37    Work code
+      //                     For a single processing day file, must be 1bDAILYbb where b indicates a blank
+      //                     For a multi processing day file, must be 4bMULTIbb where b indicates a blank
+      //                     For Faster Payments file this must be 2bFPSbbbb where b indicates a blank
+      // 8:  3      38-40    File number Must be all numeric. Unique IDs should be used
+      // 9:  7      41-47    Reserved field Should be blank space filled
+      // 10: 7      48-54    Audit print identifier
+      //                     48-50 May contain the alphabetic characters AUD
+      //                     if a sample of transactions is required to be printed on
+      //                     the input report. HSBC can use this field as necessary.
+      //                     51-54 May be all numeric and used to indicate the frequency of transactions
+      //                     printed on the input report
+      // 11: 26    55-80     For use by User/bureau
+      // *****************************************************
+      RecLen := 80;
+      OutText := RecType;
+      OutText += '1';
+      OutText += _bacs18_day(ExecDate);
+      OutText += '999999' + PADSTR('',4);
+      OutText += '00';
+      OutText += PADSTR('',6);
+      OutText += '1 DAILY  ';
+      OutText += PmtTools.FillZeroBeforeText(FORMAT(MessageNo),3);
+      OutText += PADSTR('',7);
+      OutText += PADSTR('',3) + PADSTR('',4,'0');
+      OutText += PADSTR('',26);
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE Bacs18_Standard@5157809(RecType@5157802 : Code[10];TransactionType@5157804 : Code[10]) OutText : Text[106];
+    VAR
+      RecLen@5157803 : Integer;
+    BEGIN
+      //  *** Standard Record *******************************
+      // No. Length Position Contents Explanation
+      // 1:  6      1-6      Destination sorting code number This must be six numbers and must be a valid sorting code
+      // 2:  8      7-14     Destination account number This must be eight numbers and must be a valid account number
+      // 3:  1      15       Destination type of account Must be 0 (zero)
+      // 4:  2      16-17    Transaction code
+      //                     01 ═ First payment Direct Debit
+      //                     17 ═ Direct Debit
+      //                     18 ═ Re-Presented Direct Debit
+      //                     19 ═ Final payment Direct Debit
+      //                     99 ═ Bank Giro Credit
+      //                     0N ═ AUDDIS ═ New DDI
+      //                     0C ═ AUDDIS ═ Cancel DDI
+      //                     0S ═ AUDDIS ═ Convert DDI
+      //                     For Faster Payments must b ╚99╔ Z4╔ or ╚Z5╔
+      // 5:  6       18-23   Originating sorting code number
+      // 6:  8       24-31   Originating account number
+      // 7:  4       32-35   Free format Must be 4 blank spaces
+      // 8:  11      36-46   Amount (in pence)
+      // 9:  18      47-64   Users name The contents must begin at the left and
+      // 10: 18      65-82   Users reference To identify the payment being claimed (Direct Debit) or made (Direct Credit).
+      // 11: 18      83-100  Destination account name
+      // 12: 6       101-106 BACS processing day of data. For multi-processing day files only.
+      // *****************************************************
+      // BACS 18 No Header ---------------- BEGIN
+      IF BACS18NoHeader THEN
+        RecLen := 100
+      ELSE
+      // BACS 18 No Header ---------------- END
+        RecLen := 106;
+
+      OutText := PmtTools.Clean_Number(PmtHead."Bank Branch No.");
+      OutText += PmtTools.Clean_Number(PmtHead."Bank Account No.");
+      OutText += '0';
+      OutText += TransactionType;
+      OutText += PmtTools.Clean_Number(PmtHead."Orderer Bank Branch No.");
+      OutText += PmtTools.Clean_Number(PmtHead."Orderer Bank Account No.");
+      OutText += PADSTR('',4);
+      OutText += PmtTools.FillZeroBeforeText(FORMAT(Amount * 100,0,'<integer>'),11);
+      OutText += PADSTR(PmtSetup."Clearing Sender",18);
+      OutText += MakeBACSReference(PmtHead);
+      IF PmtHead."Bank Account Owner" <> '' THEN
+        OutText += PADSTR(PmtHead."Bank Account Owner",18)
+      ELSE
+        OutText += PADSTR(PmtHead.Name,18);
+      // BACS 18 No Header ---------------- BEGIN
+      IF BACS18NoHeader = FALSE THEN
+      // BACS 18 No Header ---------------- END
+        OutText += PADSTR('',6);
+
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE Bacs18_Contra@5157808(RecType@5157802 : Code[10];DirectDebit@5157804 : Boolean) OutText : Text[106];
+    VAR
+      RecLen@5157803 : Integer;
+    BEGIN
+      //  *** Contra Record ************************************
+      // No. Length Position Contents Explanation
+      // 1:  6      1-6      Sorting code number at which users nominated account is held
+      // 2:  8      7-14     Account number of users nominated account
+      // 3:  1      15       Type of users account. Must be 0 (zero)
+      // 4:  2      16-17    Transaction code 17 -> Debit 99 -> Credit. For Faster Payments this should always be 17.
+      // 5:  6      18-23    Sorting code number at which user nominated account is held
+      // 6:  8      24-31    Account number of users nominated account
+      // 7:  4      32-35    Free format. Must be 4 blank spaces
+      // 8:  11     36-46    Amount (in pence)
+      // 9:  18     47-64    Narrative of users choice
+      // 10: 18     65-82    Contra identification Must be CONTRA and then 12 blank spaces
+      // 11: 18     83-100   Abbreviated account name of users nominated account
+      // 12: 6      101-106  BACS processing day of data. In MULTI-PROCESSING FILES ONLY.
+      // *****************************************************
+      RecLen := 106;
+      OutText := PmtTools.Clean_Number(PmtHead."Orderer Bank Branch No.");
+      OutText += PmtTools.Clean_Number(PmtHead."Orderer Bank Account No.");
+      OutText += '0';
+      IF DirectDebit THEN
+        OutText += '17'
+      ELSE
+        OutText += '99';
+      OutText += PmtTools.Clean_Number(PmtHead."Orderer Bank Branch No.");
+      OutText += PmtTools.Clean_Number(PmtHead."Orderer Bank Account No.");
+      OutText += PADSTR('',4);
+      OutText += _bacs18_amt(TotalAmt,11);
+      OutText += _bacs_text(PmtHead."Gen. Journal Batch",18);
+      OutText += PADSTR('CONTRA',18);
+      OutText += _bacs_text(PmtSetup."Clearing Sender",18);
+      OutText += PADSTR('',6);
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE Bacs18_UTL@5157813(RecType@5157802 : Code[10];DirectDebit@5157804 : Boolean) OutText : Text[80];
+    VAR
+      RecLen@5157803 : Integer;
+    BEGIN
+      // *** UTL Record ************************************
+      // No. Length Position Contents Explanation
+      // 1:  3      1-3      Label identifier Must be ╚UTL╔
+      // 2:  1      4        Label number Must be ╚1╔
+      // 3:  13     5-17     Monetary total of debit records
+      // 4:  13     18-30    Monetary total of credit records
+      // 5:  7      31-37    Count of debit records
+      // 6:  7      38-44    Count of credit records
+      // 7:  10     45-54    Reserved for future standardisation Should be blank space filled
+      // 8:  26     55-80    For use by user or bureau Should be blank space filled.
+      // *****************************************************
+      RecLen := 80;
+      OutText := RecType;
+      OutText += '1';
+      OutText += _bacs18_amt(TotalAmt,13);
+      OutText += _bacs18_amt(TotalAmt,13);
+      IF DirectDebit THEN BEGIN
+        OutText += PmtTools.FillZeroBeforeText(FORMAT(RecCounter),7);
+        OutText += PmtTools.FillZeroBeforeText('1',7);
+      END ELSE BEGIN
+        OutText += PmtTools.FillZeroBeforeText('1',7);
+        OutText += PmtTools.FillZeroBeforeText(FORMAT(RecCounter),7);
+      END;
+      OutText += PADSTR('',10);
+      OutText += PADSTR('',26);
+      IF STRLEN(OutText) <> RecLen THEN
+        ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(OutText)));
+    END;
+
+    PROCEDURE _bacs18_amt@5157811(Amount@5157802 : Decimal;MaxLen@5157803 : Integer) : Text[30];
+    BEGIN
+      EXIT(PmtTools.FillZeroBeforeText(FORMAT(Amount * 100,0,'<integer>'),MaxLen));
+    END;
+
+    PROCEDURE _bacs18_day@5157816(DatePara@5157802 : Date) : Text[30];
+    VAR
+      TempDate@5157803 : Date;
+    BEGIN
+      TempDate := CALCDATE('<CY-1Y>',DatePara);
+      EXIT(' ' + FORMAT(DatePara,0,'<year,2>') + PmtTools.FillZeroBeforeText(FORMAT(DatePara-TempDate),3));
+    END;
+
+    PROCEDURE _bacs_text@5157818(TextPara@5157802 : Text[100];MaxLen@5157803 : Integer) OutStr : Text[100];
+    VAR
+      Length@5157804 : Integer;
+      i@5157805 : Integer;
+      Dummy@5157806 : Text[1];
+    BEGIN
+      TextPara := CONVERTSTR(TextPara,'åáàâéèêíìîóòôúùû╡╖╢ÅÉ╘╥╓▐╫απΓΘδΩ','aaaaeeeiiiooouuuAAAAEEEIIIOOOUUU');
+      Length := STRLEN(TextPara);
+
+      FOR i := 1 TO Length DO BEGIN
+        Dummy := COPYSTR(TextPara,i,1);
+        IF STRPOS('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ./-&',Dummy) > 0 THEN
+          OutStr := OutStr + Dummy
+        ELSE IF STRPOS('Ä',Dummy) > 0 THEN
+          OutStr := OutStr + 'AE'
+        ELSE IF STRPOS('ä',Dummy) > 0 THEN
+          OutStr := OutStr + 'ae'
+        ELSE IF STRPOS('Ö',Dummy) > 0 THEN
+          OutStr := OutStr + 'OE'
+        ELSE IF STRPOS('ö',Dummy) > 0 THEN
+          OutStr := OutStr + 'oe'
+        ELSE IF STRPOS('Ü',Dummy) > 0 THEN
+          OutStr := OutStr + 'UE'
+        ELSE IF STRPOS('ü',Dummy) > 0 THEN
+          OutStr := OutStr + 'ue'
+        ELSE IF STRPOS('ß',Dummy) > 0 THEN
+          OutStr := OutStr + 'ss'
+        ELSE
+          OutStr := OutStr + ' ';
+      END;
+
+      IF MaxLen > 0 THEN
+        EXIT(PADSTR(OutStr,MaxLen))
+      ELSE
+        EXIT(OutStr);
+    END;
+
+    PROCEDURE _bacs_amt@5157824(AmtPara@5157802 : Decimal) OutText : Text[30];
+    BEGIN
+      OutText := FORMAT(AmtPara * 100,0,'<integer>');
+      OutText := COPYSTR(OutText,1,STRLEN(OutText)-2) + '.' + COPYSTR(OutText,STRLEN(OutText)-1);
+    END;
+
+    PROCEDURE __next_bankday@5157828(DatePara@5157802 : Date) : Date;
+    BEGIN
+      WHILE _is_bacs_holiday(DatePara) OR (DATE2DWY(DatePara,1) > 5) DO
+        DatePara := CALCDATE('<+1D>',DatePara);
+      EXIT(DatePara);
+    END;
+
+    PROCEDURE __first_last_weekday@5157815(Weekday@5157803 : Integer;Month@5157805 : Integer;Year@5157802 : Integer;First@5157804 : Boolean) : Date;
+    VAR
+      TempDate@5157806 : Date;
+    BEGIN
+      IF First THEN BEGIN
+        TempDate := DMY2DATE(1,Month,Year);
+        WHILE DATE2DWY(TempDate,1) <> Weekday DO
+          TempDate := CALCDATE('<+1D>',TempDate);
+      END ELSE BEGIN
+        IF Month = 12 THEN BEGIN
+          Month := 1;
+          Year += 1;
+        END ELSE
+          Month += 1;
+        TempDate := DMY2DATE(1,Month,Year);
+        TempDate := CALCDATE('<-WD1>',TempDate);
+      END;
+      EXIT(TempDate);
+    END;
+
+    PROCEDURE __get_Easter_Sunday@5157814(DatePara@5157802 : Date) : Date;
+    VAR
+      Year@5157803 : Integer;
+      Text1000@5157804 : TextConst 'DEU=Der Osterkalender reicht von %1 bis %2.;ENU=The calendar or easter day is limited from %1 to %2.';
+    BEGIN
+      Year := DATE2DMY(DatePara,3);
+      CASE Year OF
+        2009: EXIT(DMY2DATE(12,4,Year));
+        2010: EXIT(DMY2DATE(4,4,Year));
+        2011: EXIT(DMY2DATE(24,4,Year));
+        2012: EXIT(DMY2DATE(8,4,Year));
+        2013: EXIT(DMY2DATE(31,3,Year));
+        2014: EXIT(DMY2DATE(20,4,Year));
+        2015: EXIT(DMY2DATE(5,4,Year));
+        2016: EXIT(DMY2DATE(27,3,Year));
+        2017: EXIT(DMY2DATE(16,4,Year));
+        2018: EXIT(DMY2DATE(1,4,Year));
+        2019: EXIT(DMY2DATE(21,4,Year));
+        2020: EXIT(DMY2DATE(12,4,Year));
+        2021: EXIT(DMY2DATE(4,4,Year));
+        2022: EXIT(DMY2DATE(17,4,Year));
+        2023: EXIT(DMY2DATE(9,4,Year));
+        2024: EXIT(DMY2DATE(31,3,Year));
+        2025: EXIT(DMY2DATE(20,4,Year));
+        2026: EXIT(DMY2DATE(5,4,Year));
+        2027: EXIT(DMY2DATE(28,3,Year));
+        2028: EXIT(DMY2DATE(16,4,Year));
+        2029: EXIT(DMY2DATE(1,4,Year));
+        2030: EXIT(DMY2DATE(21,4,Year));
+        2031: EXIT(DMY2DATE(13,4,Year));
+        ELSE
+          ERROR(Text1000,2009,2031);
+      END;
+    END;
+
+    PROCEDURE _init_bacs_holiday@5157810(DatePara@5157802 : Date);
+    VAR
+      Year@5157803 : Integer;
+    BEGIN
+      CLEAR(BACSHoliday);
+      Year := DATE2DMY(DatePara,3);
+      BACSHoliday[1] := DMY2DATE(1,1,Year);                   // New Year∩s Day
+      WHILE DATE2DWY(BACSHoliday[1],1) IN [6..7] DO
+        BACSHoliday[1] := CALCDATE('<+1D>',BACSHoliday[1]);
+      BACSHoliday[2] := __get_Easter_Sunday(DatePara) - 2;    // Good Friday
+      BACSHoliday[3] := __get_Easter_Sunday(DatePara) + 1;    // Easter Monday
+      BACSHoliday[4] := __first_last_weekday(1,5,Year,TRUE);  // Early May Bank Holiday
+      BACSHoliday[5] := __first_last_weekday(1,5,Year,FALSE); // Spring Bank Holiday
+      BACSHoliday[6] := __first_last_weekday(1,8,Year,FALSE); // Summer Bank Holiday
+      BACSHoliday[7] := DMY2DATE(25,12,Year);                 // Christmas Day
+      IF DATE2DWY(BACSHoliday[7],1) = 5 THEN
+        BACSHoliday[8] := DMY2DATE(28,12,Year)                // Boxing Day
+      ELSE IF DATE2DWY(BACSHoliday[7],1) = 6 THEN BEGIN
+        BACSHoliday[7] := DMY2DATE(27,12,Year);
+        BACSHoliday[8] := DMY2DATE(28,12,Year);
+      END ELSE IF DATE2DWY(BACSHoliday[7],1) = 7 THEN BEGIN
+        BACSHoliday[7] := DMY2DATE(27,12,Year);
+        BACSHoliday[8] := DMY2DATE(26,12,Year);
+      END ELSE
+        BACSHoliday[8] := DMY2DATE(26,12,Year);
+    END;
+
+    PROCEDURE _is_bacs_holiday@5157819(DatePara@5157802 : Date) : Boolean;
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      FOR i := 1 TO ARRAYLEN(BACSHoliday) DO
+        IF DatePara = BACSHoliday[i] THEN
+          EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE MakeBACSReference@5157822(RecVar@5157802 : Record 5157896) : Text[30];
+    VAR
+      Reference@5157803 : Text[30];
+    BEGIN
+      CLEAR(Reference);
+      IF RecVar."Reason Row 1" <> '' THEN
+        EXIT(_bacs_text(RecVar."Reason Row 1",18));
+
+      IF RecVar."Account Type" = RecVar."Account Type"::Customer THEN
+        Reference := RecVar."Account No."
+      ELSE IF RecVar."Account Type" = RecVar."Account Type"::Vendor THEN
+        Reference := RecVar."Our Account No.";
+      IF Reference = '' THEN
+        Reference := RecVar."Gen. Journal Batch";
+      EXIT(_bacs_text(Reference,18));
+    END;
+
+    PROCEDURE BacsXB6@5157817();
+    VAR
+      RecType@5157802 : Code[10];
+      RecLen@5157803 : Integer;
+      Line@5157805 : Text[100];
+      Name@5157804 : Text[50];
+    BEGIN
+      RecType := 'BACS XB6';
+      RecLen := 63;
+      REPEAT
+        PmtHead.CALCFIELDS("Payment Amount");
+        Amount := ABS(PmtHead."Payment Amount");
+        IF STRLEN(FORMAT(TotalAmt,0,'<integer><decimal,3>')) > 11 THEN
+          ERROR('Betrag zu groß!');
+        Name := '';
+        IF PmtHead."Bank Account Owner" <> '' THEN
+          Name := PmtHead."Bank Account Owner"
+        ELSE
+          Name := PmtHead.Name;
+
+        Line := PADSTR(PmtTools.Clean_Number(PmtHead."Bank Branch No."),6) +
+          PADSTR(DELCHR(PmtHead."Bank Account No."),8) +
+          UPPERCASE(_bacs_text(Name,18)) +
+          UPPERCASE(MakeBACSReference(PmtHead)) +
+          PmtTools.FillZeroBeforeText(_bacs_amt(Amount),11) +
+          '99';
+
+        IF STRLEN(Line) = RecLen THEN
+          Stream.WRITETEXT(Line + CRLF)
+        ELSE
+          ERROR(RecType + ' -- Soll: ' + FORMAT(RecLen) + ' Ist: ' + FORMAT(STRLEN(Line)));
+
+      UNTIL PmtHead.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateRolePmtUK@5157829();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-UK;ENU=OPP-UK';
+      Text002@5157803 : TextConst 'DEU=OPP-UK, SETUP;ENU=OPP-UK, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-UK, BEARB;ENU=OPP-UK, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus UK ZV lesen;ENU=OPplus UK payment read';
+      Text005@5157806 : TextConst 'DEU=OPplus UK ZV einrichten;ENU=OPplus UK payment setup';
+      Text006@5157805 : TextConst 'DEU=OPplus UK ZV bearbeiten;ENU=OPplus UK payment use';
+      UserRole@5157808 : Record 2000000004;
+      Text1001@5157810 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5157809 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+    BEGIN
+      UserRole."Role ID" := Text001;
+      UserRole.Name := Text004;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text001,0,5157930,5157930,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,2,5157930,5157931,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,3,5157930,5157932,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5157930,5157931,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5157930,5157931,1,1,1,1);
+
+      UserRole."Role ID" := Text002;
+      UserRole.Name := Text005;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text002,0,5157930,5157930,1,1,1,1);
+
+      UserRole."Role ID" := Text003;
+      UserRole.Name := Text006;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text003,0,5157930,5157930,1,0,0,0);
+
+      UserRole."Role ID" := Text1001;
+      UserRole.Name := Text1002;
+      IF UserRole.INSERT THEN;
+      OPPLicInfo.CreatePermission(Text1001,0,5157930,5157930,1,0,0,0);
+    END;
+
+    LOCAL PROCEDURE ReadUKSetup@5157835();
+    VAR
+      Text1000@5157803 : TextConst 'DEU=Bitte zuerst die Einrichtung für %1 starten.;ENU=Please run %1 setup first.';
+    BEGIN
+      IF UKSetupRead THEN
+        EXIT;
+      UKSetup.GET;
+      IF UKSetup."BACS Limit" = 0 THEN
+        ERROR(Text1000,STRSUBSTNO(UKSetup.TABLECAPTION));
+
+      UKSetupRead := TRUE;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER++++"@5157821();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,270,OnAfterValidateEvent,"BACS ONI / SUN",Skip,Skip)]
+    LOCAL PROCEDURE BankAccOnValidateONISUN@5157825(VAR Rec@5157802 : Record 270;VAR xRec@5157803 : Record 270;CurrFieldNo@5157804 : Integer);
+    VAR
+      TextFormat@5157805 : TextConst 'DEU=%1 besteht aus %2 Ziffern.;ENU=%1 consists of %2 digits.';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtUK THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("BACS ONI / SUN") THEN
+        EXIT;
+      IF Rec."BACS ONI / SUN" <> '' THEN
+        IF STRLEN(PmtTools.Clean_Number(Rec."BACS ONI / SUN")) <> 6 THEN
+          ERROR(TextFormat,Rec.FIELDCAPTION("BACS ONI / SUN"),6);
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnCreatePmtFiles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreatePmt@5157826(VAR _PmtProposal@5157802 : Record 5157895;VAR FileCreated@5157803 : Boolean;VAR Successful@5157804 : Boolean);
+    BEGIN
+      IF Successful THEN
+        Successful := Create_Pmt_GB(_PmtProposal,TRUE,FileCreated);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157833();
+    BEGIN
+      CreateRolePmtUK;
+    END;
+
+    [EventSubscriber(Table,5157896,OnCheckValidity,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtHeadCheckValidity@5157834(VAR PmtHead@5157802 : Record 5157896);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtUK THEN
+        EXIT;
+      IF NOT UKSetup.IsBACS(PmtHead."Payment Type Code") THEN
+        EXIT;
+
+      ReadUKSetup;
+    END;
+
+    [EventSubscriber(Table,5157896,OnCreateReasonRow,"",Skip,Skip)]
+    LOCAL PROCEDURE OnPmtHeadCreateReasonRow@5157827(VAR PmtHead@5157802 : Record 5157896;VAR Rows@5157803 : ARRAY [15,2] OF Text[35]);
+    VAR
+      Text5157946@5157805 : TextConst 'DEU=<s. ESR-Referenznummer>;ENU=<conf. ESR Reference No.>';
+      Text5157947@5157804 : TextConst 'DEU=<s. IPI-Nummer>;ENU=<conf. IPI No.>';
+      PmtLine@5157806 : Record 5157897;
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtUK THEN
+        EXIT;
+      IF NOT UKSetup.IsBACS(PmtHead."Payment Type Code") THEN
+        EXIT;
+      CLEAR(Rows);
+      IF (PmtHead."Our Account No." <> '') AND (PmtHead."Account Type" = PmtHead."Account Type"::Vendor) THEN
+        Rows[1,1] := PmtHead."Our Account No.";
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      UK   30.05.10   OPplus Payment UK
+                      - Object Created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

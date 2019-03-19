@@ -1,0 +1,557 @@
+﻿OBJECT Page 5079427 Prod. BOM Consumption Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modellstückliste Größenverbrauch;
+               ENU=Prod. BOM Consumption Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138664;
+    PageType=Worksheet;
+    OnInit=BEGIN
+             "Field 20Editable" := TRUE;
+             "Field 19Editable" := TRUE;
+             "Field 18Editable" := TRUE;
+             "Field 17Editable" := TRUE;
+             "Field 16Editable" := TRUE;
+             "Field 15Editable" := TRUE;
+             "Field 14Editable" := TRUE;
+             "Field 13Editable" := TRUE;
+             "Field 12Editable" := TRUE;
+             "Field 11Editable" := TRUE;
+             "Field 10Editable" := TRUE;
+             "Field 9Editable" := TRUE;
+             "Field 8Editable" := TRUE;
+             "Field 7Editable" := TRUE;
+             "Field 6Editable" := TRUE;
+             "Field 5Editable" := TRUE;
+             "Field 4Editable" := TRUE;
+             "Field 3Editable" := TRUE;
+             "Field 2Editable" := TRUE;
+             "Field 1Editable" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF NOT Item_GT.GET(ModelNo_G) THEN
+                   CLEAR(Item_GT);
+                 IF NOT ColoursAssigned_GT.GET(ModelNo_G,ModelColour_G) THEN
+                   CLEAR(ColoursAssigned_GT);
+                 ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G,Item_GT,ModelColour_G,ProdBOMMatrixSizeTmp_GT);
+
+                 ModelNo2_G := Item_GT."No. 2";
+               END;
+
+    OnFindRecord=VAR
+                   Found_L@1117300000 : Boolean;
+                 BEGIN
+                   ProdBOMMatrixSizeTmp_GT.COPY(Rec);
+                   Found_L := ProdBOMMatrixSizeTmp_GT.FIND(Which);
+                   Rec := ProdBOMMatrixSizeTmp_GT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@1117300000 : Integer;
+                 BEGIN
+                   ProdBOMMatrixSizeTmp_GT.COPY(Rec);
+                   ResultSteps_L := ProdBOMMatrixSizeTmp_GT.NEXT(Steps);
+                   Rec := ProdBOMMatrixSizeTmp_GT;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       SetFieldsEditable;
+                       FieldsOnFormat;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     ModifyTempRecord;
+                     EXIT(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300069;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 1117300070;2 ;Action    ;
+                      CaptionML=[DEU=Mengen von Basisstückliste initialisieren;
+                                 ENU=&Inititialize Qty. from Prod. BOM Base];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ResetStatus;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text001_G) THEN
+                                   EXIT;
+
+                                 ProdBOMMatrix_GC.InitConsumptionFromBaseBOM(ProdBOMNo_G,ModelNo_G,ModelColour_G);
+
+                                 ProdBOMMatrixSizeTmp_GT.DELETEALL;
+                                 ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G,Item_GT,ModelColour_G,ProdBOMMatrixSizeTmp_GT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079241;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079240;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079239;2;Field     ;
+                CaptionML=[DEU=Stückliste;
+                           ENU=Prod. BOM];
+                SourceExpr=ProdBOMNo_G;
+                Editable=FALSE }
+
+    { 5079238;2;Field     ;
+                CaptionML=[DEU=Modell Nr.;
+                           ENU=Model No.];
+                SourceExpr=ModelNo_G;
+                Editable=FALSE }
+
+    { 5079237;2;Field     ;
+                CaptionML=[DEU=Modell Nr. 2;
+                           ENU=Model No. 2];
+                SourceExpr=ModelNo2_G;
+                Editable=FALSE }
+
+    { 5079236;2;Field     ;
+                CaptionML=[DEU=Modellbeschreibung;
+                           ENU=Modell Description];
+                SourceExpr=Item_GT.Description;
+                Editable=FALSE }
+
+    { 5079235;2;Field     ;
+                CaptionML=[DEU=Modell Farbe;
+                           ENU=Model Colour];
+                SourceExpr=ModelColour_G;
+                Editable=FALSE }
+
+    { 5079234;2;Field     ;
+                CaptionML=[DEU=Farbbeschreibung;
+                           ENU=Colour Description];
+                SourceExpr=ColoursAssigned_GT."Colour Description";
+                Editable=FALSE }
+
+    { 5079233;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Ingredient Unit of Measure }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Ingredient No.";
+                Editable=FALSE }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Ingredient No. 2";
+                Editable=false }
+
+    { 5079230;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                CaptionML=[DEU=Komponente Beschreibung;
+                           ENU=Ingredient Description];
+                SourceExpr="Item Description" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Ingredient Size Run";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Ingredient Size";
+                Editable=FALSE }
+
+    { 5079227;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Ingredient Colour";
+                Editable=FALSE }
+
+    { 5079226;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Colour Description" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Ingredient Unit of Measure";
+                Editable=FALSE }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Line Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079223;2;Field     ;
+                SourceExpr=FieldsEmphasize_G;
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 1Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 1"),"Field 1");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Field 1";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 1Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 1"),"Field 1");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Field 2";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 2Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 2"),"Field 2");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Field 3";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 3Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 3"),"Field 3");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Field 4";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 4Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 4"),"Field 4");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Field 5";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 5Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 5"),"Field 5");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Field 6";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 6Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 6"),"Field 6");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Field 7";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 7Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 7"),"Field 7");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Field 8";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 8Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 8"),"Field 8");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Field 9";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 9Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 9"),"Field 9");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Field 10";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 10Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 10"),"Field 10");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Field 11";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 11Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 11"),"Field 11");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Field 12";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 12Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 12"),"Field 12");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Field 13";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 13Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 13"),"Field 13");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Field 14";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 14Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 14"),"Field 14");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Field 15";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 15Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 15"),"Field 15");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Field 16";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 16Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 16"),"Field 16");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Field 17";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 17Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 17"),"Field 17");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Field 18";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 18Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 18"),"Field 18");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Field 19";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 19Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 19"),"Field 19");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Field 20";
+                CaptionClass=SizeCaptions_G[1];
+                Editable="Field 20Editable";
+                Style=Strong;
+                StyleExpr=FieldsEmphasize_G;
+                OnValidate=BEGIN
+                             ProdBOMMatrix_GC.MarixConsumptionInsertConsumpt(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 20"),"Field 20");
+                             ModifyTempRecord;
+                           END;
+                            }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079202;1;Part      ;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(Model No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Item_GT@5079229 : Record 27;
+      ColoursAssigned_GT@5079228 : Record 5079216;
+      ProdBOMMatrixSizeTmp_GT@5079227 : TEMPORARY Record 5138664;
+      ProdBOMMatrix_GC@5079226 : Codeunit 5138650;
+      ProdBOMNo_G@5079225 : Code[20];
+      ModelNo_G@5079224 : Code[20];
+      ModelNo2_G@5079223 : Code[20];
+      ModelColour_G@5079222 : Code[35];
+      SizeCaptions_G@5079221 : ARRAY [20] OF Code[30];
+      FieldsEmphasize_G@5079220 : Boolean INDATASET;
+      "Field 1Editable"@5079219 : Boolean INDATASET;
+      "Field 2Editable"@5079218 : Boolean INDATASET;
+      "Field 3Editable"@5079217 : Boolean INDATASET;
+      "Field 4Editable"@5079216 : Boolean INDATASET;
+      "Field 5Editable"@5079215 : Boolean INDATASET;
+      "Field 6Editable"@5079214 : Boolean INDATASET;
+      "Field 7Editable"@5079213 : Boolean INDATASET;
+      "Field 8Editable"@5079212 : Boolean INDATASET;
+      "Field 9Editable"@5079211 : Boolean INDATASET;
+      "Field 10Editable"@5079210 : Boolean INDATASET;
+      "Field 11Editable"@5079209 : Boolean INDATASET;
+      "Field 12Editable"@5079208 : Boolean INDATASET;
+      "Field 13Editable"@5079207 : Boolean INDATASET;
+      "Field 14Editable"@5079206 : Boolean INDATASET;
+      "Field 15Editable"@5079205 : Boolean INDATASET;
+      "Field 16Editable"@5079204 : Boolean INDATASET;
+      "Field 17Editable"@5079203 : Boolean INDATASET;
+      "Field 18Editable"@5079202 : Boolean INDATASET;
+      "Field 19Editable"@5079201 : Boolean INDATASET;
+      "Field 20Editable"@5079200 : Boolean INDATASET;
+      Text001_G@5079230 : TextConst 'DEU=Achtung: bestehende Einträge für den Verbrauch werden gelöscht. Wollen Sie den Verbrauch aus der Basisstückliste übernehmen?;ENU=Existing Values will be deleted. Do want to transfer the values from basis?';
+
+    PROCEDURE SetHeaderInfos@5079203(ProdBomNo_P@5079202 : Code[20];ModellNo_P@5079201 : Code[20];ModellColour_P@5079200 : Code[35]);
+    BEGIN
+      // BEDAV USC 04.11.15 ModellColour_P Code10 => Code35
+      ProdBOMNo_G := ProdBomNo_P;
+      ModelNo_G := ModellNo_P;
+      ModelColour_G := ModellColour_P;
+    END;
+
+    LOCAL PROCEDURE ModifyTempRecord@5079202();
+    BEGIN
+      ProdBOMMatrixSizeTmp_GT := Rec;
+      ProdBOMMatrixSizeTmp_GT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetFieldsEditable@5079201();
+    BEGIN
+      "Field 1Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 1"));
+      "Field 2Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 2"));
+      "Field 3Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 3"));
+      "Field 4Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 4"));
+      "Field 5Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 5"));
+      "Field 6Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 6"));
+      "Field 7Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 7"));
+      "Field 8Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 8"));
+      "Field 9Editable"  := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 9"));
+      "Field 10Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 10"));
+      "Field 11Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 11"));
+      "Field 12Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 12"));
+      "Field 13Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 13"));
+      "Field 14Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 14"));
+      "Field 15Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 15"));
+      "Field 16Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 16"));
+      "Field 17Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 17"));
+      "Field 18Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 18"));
+      "Field 19Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 19"));
+      "Field 20Editable" := ProdBOMMatrix_GC.CheckIfFieldConsumptEditable(Rec,ProdBOMMatrixSizeTmp_GT,FIELDNO("Field 20"));
+    END;
+
+    LOCAL PROCEDURE FieldsOnFormat@5079200();
+    BEGIN
+      FieldsEmphasize_G := "Line Type" = "Line Type"::Size;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (ModelColour_G Code10 => Code35)
+    }
+    END.
+  }
+}
+

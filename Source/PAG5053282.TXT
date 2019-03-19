@@ -1,0 +1,508 @@
+﻿OBJECT Page 5053282 POS Receipt Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.08.17;
+    Time=08:59:17;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bon Karte;
+               ENU=Receipt Card;
+               ESP=mapa de Bon;
+               FRA=Bon plan;
+               ITA=Bon mappa;
+               DES=Bon Karte;
+               DEA=Bon Karte];
+    SourceTable=Table5053252;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    OnAfterGetRecord=VAR
+                       ReceiptSlip_LT@5079200 : Record 5053292;
+                       Xml_L@1117300000 : Text;
+                     BEGIN
+                       IF ReceiptSlip_LT.GET(Location,POS,"POS Process No.","Receipt No.") THEN
+                         Xml_L := ReceiptSlip_LT.GetReceiptSlip();
+
+                       CurrPage.SubpageReceiptSlip.PAGE.Initialize(Xml_L);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300064;  ;ActionContainer;
+                      Name=<Action1117300064>;
+                      ActionContainerType=ActionItems }
+      { 1117300068;1 ;Action    ;
+                      Name=Nachdrucken;
+                      CaptionML=[DEU=Nachdrucken;
+                                 ENU=Reprint;
+                                 ESP=reimpresión;
+                                 FRA=réimpression;
+                                 ITA=ristampa;
+                                 DES=Nachdrucken;
+                                 DEA=Nachdrucken];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintForm;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@5079200 : Codeunit 5053254;
+                               BEGIN
+                                 // TC100040 +++
+                                 //Setup_LT.GET();
+                                 //IF Setup_LT."Allow Read in POS Data" THEN BEGIN // Kasse
+                                 //  TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+                                 //  IF (CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Online) OR (CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::OnlineJobQueue) THEN
+                                 //    ReceiptPrint_LC.PrintReceiptSlipWithPrintDialog2(Location,POS,"POS Process No.","Receipt No.")
+                                 //  ELSE
+                                 //    ReceiptPrint_LC.PrintReceiptSlip2(Location,POS,"POS Process No.","Receipt No.")
+                                 //END ELSE BEGIN // ERP
+                                 //  ReceiptPrint_LC.PrintReceiptSlipWithPrintDialog2(Location,POS,"POS Process No.","Receipt No.");
+                                 //END;
+
+                                 ReceiptPrint_LC.ReprintOnReceiptPage(Location, POS, "POS Process No.", "Receipt No.");
+                                 // TC100040 ---
+                               END;
+                                }
+      { 1117300072;1 ;Action    ;
+                      CaptionML=[DEU=Rechnungsbeleg drucken;
+                                 ENU=Print Invoice;
+                                 ESP=Imprimir factura;
+                                 FRA=Imprimer la facture;
+                                 ITA=Stampa fattura;
+                                 DES=Rechnungsbeleg drucken;
+                                 DEA=Rechnungsbeleg drucken];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSReceipt_LT@5079200 : Record 5053252;
+                                 Text001@1117300000 : TextConst 'DEU=Bonart muss Normalbon sein!;ENU=Receipt Type have to be Standard Receipt!;ESP=Bonart debe ser Normalbon!;FRA=Bonart doit être Normalbon!;ITA=Bonart deve essere Normalbon!;DES=Bonart muss Normalbon sein!;DEA=Bonart muss Normalbon sein!';
+                               BEGIN
+                                 IF "Receipt Type" <> "Receipt Type"::"Standard Receipt" THEN
+                                   ERROR(Text001);
+
+                                 POSReceipt_LT.SETRANGE(Location,Location);
+                                 POSReceipt_LT.SETRANGE(POS,POS);
+                                 POSReceipt_LT.SETRANGE("POS Process No.","POS Process No.");
+                                 POSReceipt_LT.SETRANGE("Receipt No.","Receipt No.");
+                                 IF POSReceipt_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053281,TRUE,TRUE,POSReceipt_LT);
+                               END;
+                                }
+      { 1117300073;1 ;Action    ;
+                      Name=Send by e-mail;
+                      CaptionML=[DEU=Per E-Mail versenden;
+                                 ENU=Send by e-mail;
+                                 ESP=Enviar por correo electrónico;
+                                 FRA=Envoyer par e-mail;
+                                 ITA=Invia per e-mail;
+                                 DES=Per E-Mail versenden;
+                                 DEA=Per E-Mail versenden];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Email;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EReceiptMgt_LC@1117300001 : Codeunit 5053331;
+                                 EReceiptInputDialog_LP@1117300003 : Page 5053331;
+                                 Recipient_L@1117300004 : Text;
+                                 ErrorMessage_L@1117300000 : Text;
+                                 Text001_L@1117300002 : TextConst 'DEU=Die E-Mail wurde für den Versand vorgemerkt.;ENU=The e-mail was marked for sending.;ESP=El correo electrónico se ha marcado para el envío.;FRA=L''e-mail a été marquée pour l''expédition.;ITA=L''e-mail è stato contrassegnato per la spedizione.;DES=Die E-Mail wurde für den Versand vorgemerkt.;DEA=Die E-Mail wurde für den Versand vorgemerkt.';
+                               BEGIN
+                                 IF EReceiptMgt_LC.IsValidReceipt2(Location, POS, "POS Process No.", "Receipt No.", ErrorMessage_L) THEN BEGIN
+                                   CLEAR(EReceiptInputDialog_LP);
+                                   EReceiptInputDialog_LP.SetRecipient(EReceiptMgt_LC.GetAssignedRecipient2(Location, POS, "POS Process No.", "Receipt No."));
+                                   IF EReceiptInputDialog_LP.RUNMODAL() = ACTION::OK THEN BEGIN
+                                     IF EReceiptMgt_LC.LogEreceipt2(Location, POS, "POS Process No.", "Receipt No.", EReceiptInputDialog_LP.GetRecipient(), ErrorMessage_L) THEN
+                                       MESSAGE(Text001_L)
+                                   END;
+                                 END;
+
+                                 IF ErrorMessage_L <> '' THEN
+                                   MESSAGE(ErrorMessage_L);
+                               END;
+                                }
+      { 62002   ;1   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries;
+                                 ESP=entradas de valor;
+                                 FRA=entrées de valeur;
+                                 ITA=voci di valore;
+                                 DES=Wertposten;
+                                 DEA=Wertposten];
+                      RunObject=Page 5802;
+                      RunPageLink=Location Code=FIELD(Location),
+                                  Cash Register No.=FIELD(POS),
+                                  Field5053251=FIELD(Receipt No.),
+                                  Field5053250=FIELD(POS Process No.);
+                      PromotedIsBig=Yes;
+                      Image=ValueLedger }
+      { 62000   ;1   ;Action    ;
+                      CaptionML=[DEU=Artikelposten;
+                                 ENU=Item Ledger Entries;
+                                 ESP=artículo elemento;
+                                 FRA=No d'article;
+                                 ITA=Articolo voce;
+                                 DES=Artikelposten;
+                                 DEA=Artikelposten];
+                      RunObject=Page 38;
+                      RunPageLink=Location Code=FIELD(Location),
+                                  Cash Register No.=FIELD(POS),
+                                  Field5053251=FIELD(Receipt No.),
+                                  Field5053250=FIELD(POS Process No.);
+                      PromotedIsBig=Yes;
+                      Image=ItemLedger }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Clock Time" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Receipt Type" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Cash to Bank" }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Cashier Code" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Salesperson Code" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Salesperson Name" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Customer No." }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Customer Name" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Customer Discount Code";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Repl Reserve Code1" }
+
+    { 1117300071;2;Field  ;
+                SourceExpr="Repl Reserve Code2" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Minimum Turnover";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Campaign Code";
+                Visible=false }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Protocol Receipt Open Drawer" }
+
+    { 1117300067;2;Field  ;
+                SourceExpr="Login Receipt" }
+
+    { 1117300066;1;Part   ;
+                Name=SubPage;
+                CaptionML=[DEU=Bonzeilen;
+                           ENU=Receipt Lines;
+                           ESP=BonZeilen;
+                           FRA=BonZeilen;
+                           ITA=BonZeilen;
+                           DES=Bonzeilen;
+                           DEA=Bonzeilen];
+                SubPageView=SORTING(Location,POS,POS Process No.,Receipt No.);
+                SubPageLink=Location=FIELD(Location),
+                            POS=FIELD(POS),
+                            POS Process No.=FIELD(POS Process No.),
+                            Receipt No.=FIELD(Receipt No.);
+                PagePartID=Page5053284;
+                PartType=Page }
+
+    { 1117300016;1;Group  ;
+                Name=Zahlung;
+                CaptionML=[DEU=Zahlung;
+                           ENU=Payment;
+                           ESP=PAGO;
+                           FRA=PAIEMENT;
+                           ITA=PAGAMENTO;
+                           DES=Zahlung;
+                           DEA=Zahlung];
+                GroupType=Group }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Only Deposit" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Receipt Total#" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Cash Amount Tendered#" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Balance (LCY)#" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr=Change }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Remainder of Prepayments#" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Sum Payments#" }
+
+    { 1117300059;1;Part   ;
+                Name=SubpageReceiptSlip;
+                CaptionML=[DEU=Bonbeleg;
+                           ENU=Receipt Slip;
+                           ESP=Deslizamiento recibo;
+                           FRA=Bon de réception;
+                           HUN=╡tvételét csúszik;
+                           ITA=Slittamento ricevuta;
+                           NLD=Ontvangst slip;
+                           DES=Bonbeleg;
+                           DEA=Bonbeleg];
+                PagePartID=Page5053304;
+                PartType=Page }
+
+    { 1117300024;1;Group  ;
+                Name=Rabatte;
+                CaptionML=[DEU=Rabatte;
+                           ENU=Discount;
+                           ESP=descuentos;
+                           FRA=Réductions;
+                           ITA=sconti;
+                           DES=Rabatte;
+                           DEA=Rabatte];
+                GroupType=Group }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Position Discount %#" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Position Reduce#" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Only Line Discount Sum#" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Only Line Reduce Sum#" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Customer Discount" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Receipt Discount Sum#" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Receipt Reduce Sum#" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Discount %  Actual Position" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Reduce Actual Position" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Total Reduce" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Total Reduce %" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Employee Sale#" }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Employee No. Discount" }
+
+    { 1117300058;1;Part   ;
+                Name=SubpageCoupon;
+                CaptionML=[DEU=Coupon/ Zugaben zugeordnet;
+                           ENU=Coupon Assigned Subpage;
+                           ESP=Cupón / adiciones asociados;
+                           FRA=Coupon / additions associées;
+                           ITA=coupon / aggiunte associate;
+                           DES=Coupon/ Zugaben zugeordnet;
+                           DEA=Coupon/ Zugaben zugeordnet];
+                SubPageView=SORTING(Location,POS,POS Process No.,Receipt No.,Line No.);
+                SubPageLink=Location=FIELD(Location),
+                            POS=FIELD(POS),
+                            POS Process No.=FIELD(POS Process No.),
+                            Receipt No.=FIELD(Receipt No.);
+                PagePartID=Page5053360;
+                PartType=Page }
+
+    { 1117300060;1;Part   ;
+                CaptionML=[DEU=Eingelöste Coupons;
+                           ENU=Campaign Coupon Assigned;
+                           ESP=cupones canjeados;
+                           FRA=coupons remboursés;
+                           ITA=coupon utilizzati;
+                           DES=Eingelöste Coupons;
+                           DEA=Eingelöste Coupons];
+                Description=^;
+                SubPageView=SORTING(Location,POS,POS Process No.,Receipt No.,Line No.);
+                SubPageLink=Location=FIELD(Location),
+                            POS=FIELD(POS),
+                            POS Process No.=FIELD(POS Process No.),
+                            Receipt No.=FIELD(Receipt No.);
+                PagePartID=Page5053362;
+                PartType=Page }
+
+    { 1117300061;1;Part   ;
+                CaptionML=[DEU=Bonzeilen zugeordneten Kampagnen;
+                           ENU=Line Campaign Assigned;
+                           ESP=Campaña línea recibo asignada;
+                           FRA=Ligne bon campagne attribuée;
+                           ITA=Campagna assegnata a riga scontrino;
+                           DES=Bonzeilen zugeordneten Kampagnen;
+                           DEA=Bonzeilen zugeordneten Kampagnen];
+                SubPageView=SORTING(Location,POS,POS Process No.,Receipt No.,Receipt Line No.,Line No.);
+                SubPageLink=Location=FIELD(Location),
+                            POS=FIELD(POS),
+                            POS Process No.=FIELD(POS Process No.),
+                            Receipt No.=FIELD(Receipt No.);
+                PagePartID=Page5053363;
+                PartType=Page }
+
+    { 1117300038;1;Group  ;
+                Name=MwSt.;
+                CaptionML=[DEU=MwSt.;
+                           ENU=VAT.;
+                           ESP=IVA.;
+                           FRA=TVA.;
+                           ITA=IVA.;
+                           DES=MwSt.;
+                           DEA=MwSt.];
+                GroupType=Group }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="VAT Percent Filter#" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Only VAT Sum#" }
+
+    { 1117300041;1;Group  ;
+                Name=Mengen;
+                CaptionML=[DEU=Mengen;
+                           ENU=Quantity;
+                           ESP=cantidades;
+                           FRA=quantités;
+                           ITA=quantità;
+                           DES=Mengen;
+                           DEA=Mengen];
+                GroupType=Group }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Number of Items#" }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Number of Receipt Lines#" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Last Sale Entry#" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Actual Entry No." }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Position Quantity" }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Receipt Sale Sum new#" }
+
+    { 1117300048;1;Group  ;
+                Name=Status;
+                CaptionML=[DEU=Status;
+                           ENU=Status;
+                           ESP=Estado;
+                           FRA=État;
+                           ITA=Stato;
+                           DES=Status;
+                           DEA=Status];
+                GroupType=Group }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Receipt Mode" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Receipt Closed" }
+
+    { 1117300051;2;Field  ;
+                SourceExpr=Reversal }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Park Receipt" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Take Parked Receipt" }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Action Type" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Line Type" }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Settle Receipt";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Settle Receipt Done";
+                Visible=False;
+                Enabled=False }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100040
+    }
+    END.
+  }
+}
+

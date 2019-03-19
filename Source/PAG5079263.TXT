@@ -1,0 +1,77 @@
+﻿OBJECT Page 5079263 Order Correction List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02,KB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Korrekturbeleg Übersicht;
+               ENU=Correction Document List];
+    SourceTable=Table5079261;
+    PageType=List;
+    CardPageID=Order Correction;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Type }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Order Type (variable)" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Cancel Reason Code" }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="New Shipment Date" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="From Order No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="To Order No." }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Processing Date" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

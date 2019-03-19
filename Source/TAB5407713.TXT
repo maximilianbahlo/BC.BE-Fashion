@@ -1,0 +1,60 @@
+﻿OBJECT Table 5407713 EDI Partner Item Hirarchy Conv
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Partner Artikelhierarchieumschlüsselung;
+               ENU=EDI Item Partner Hierarchy Conversion];
+    LookupPageID=Page5407773;
+    DrillDownPageID=Page5407773;
+  }
+  FIELDS
+  {
+    { 1   ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Allocation Type     ;Option        ;OnValidate=BEGIN
+                                                                IF "Allocation Type" <> xRec."Allocation Type" THEN
+                                                                  "Allocation No." := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Zuordnungsart;
+                                                              ENU=Allocation Type];
+                                                   OptionCaptionML=[DEU=Alle Artikel,,Abteilung,Hauptwarengruppe,Artikelkategorie,Artikel;
+                                                                    ENU=All Items,,Division,Main Waregroup,Item Category,Item];
+                                                   OptionString=All Items,,Division,Main Waregroup,Item Category,Item }
+    { 3   ;   ;Allocation No.      ;Code20        ;TableRelation=IF (Allocation Type=CONST(Division)) Division.Code
+                                                                 ELSE IF (Allocation Type=CONST(Main Waregroup)) "Main Waregroup".Code
+                                                                 ELSE IF (Allocation Type=CONST(Item Category)) "Item Category".Code
+                                                                 ELSE IF (Allocation Type=CONST(Item)) Item.No.;
+                                                   CaptionML=[DEU=Zuordnungsnr.;
+                                                              ENU=Allocation No.] }
+    { 4   ;   ;EDI Partner Waregroup;Text30       ;CaptionML=[DEU=EDI Partner Warengruppe;
+                                                              ENU=EDI Partner Waregroup] }
+  }
+  KEYS
+  {
+    {    ;EDI Partner Code,Allocation Type,Allocation No.;
+                                                   Clustered=Yes }
+    {    ;EDI Partner Waregroup                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 10.03.2016 : erstellt
+    }
+    END.
+  }
+}
+

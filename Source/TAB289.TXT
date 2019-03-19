@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=31.03.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00,FN11.01,SAL,WHS;
   }
   PROPERTIES
   {
@@ -15,6 +15,16 @@
 
     OnModify=BEGIN
                "Last Modified Date Time" := CURRENTDATETIME;
+             END;
+
+    OnDelete=VAR
+               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
+               RecRefToCheck_LTR@5079200 : RecordRef;
+             BEGIN
+               // Fashion BEDAV THK 10.02.16...
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+               // ...Fashion BEDAV THK 10.02.16
              END;
 
     OnRename=BEGIN
@@ -104,6 +114,70 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5079200;;Is COD              ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "Is COD" THEN
+                                                                  "COD Bank Account" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachnahme;
+                                                              ENU=COD];
+                                                   Description=FN WHS }
+    { 5079201;;COD Bank Account    ;Code20        ;TableRelation="Bank Account".No.;
+                                                   OnValidate=BEGIN
+                                                                IF "COD Bank Account" <> '' THEN
+                                                                  "Is COD" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachnahme Bank;
+                                                              ENU=COD Bank Account];
+                                                   Description=FN SAL, beterna USC 13.03.2018 Code10 => Code20 }
+    { 5157892;;Default Payment Type Code;Code10   ;TableRelation="Payment Type Code" WHERE (Inactive=CONST(No));
+                                                   CaptionML=[DEU=Vorgabe Zahlungsartencode;
+                                                              ENU=Default Payment Type Code];
+                                                   Description=PMT }
+    { 5157893;;Single Payment      ;Boolean       ;CaptionML=[DEU=Einzelzahlung;
+                                                              ENU=Single Payment];
+                                                   Description=PMT }
+    { 5157894;;Default Pmt. Bank Account No.;Code20;
+                                                   TableRelation="Bank Account";
+                                                   CaptionML=[DEU=Vorgabe Zlg. Bankkonto;
+                                                              ENU=Default Pmt. Bank Account No.];
+                                                   Description=PMT }
+    { 5157895;;Separate Pmt. Proposal Head;Boolean;CaptionML=[DEU=Separater Zahlungsvorschlagskopf;
+                                                              ENU=Separate Pmt. Proposal Head];
+                                                   Description=PMT }
+    { 5157896;;Vendor Purpose Text ;Text30        ;CaptionML=[DEU=Text Verwendungszweck Kreditor;
+                                                              ENU=Vendor Purpose Text];
+                                                   Description=PMT }
+    { 5157897;;Customer Purpose Text;Text30       ;CaptionML=[DEU=Text Verwendungszweck Debitor;
+                                                              ENU=Customer Purpose Text];
+                                                   Description=PMT }
+    { 5157898;;Payment Note Purpose Text;Text30   ;CaptionML=[DEU=Avis Verwendungszweck;
+                                                              ENU=Payment Note Purpose Text];
+                                                   Description=PMT }
+    { 5157899;;Vendor Purpose Text Header;Text30  ;CaptionML=[DEU=Verwendungszweck Kopf Kreditor;
+                                                              ENU=Vendor Purpose Text Header];
+                                                   Description=PMT }
+    { 5157900;;Purpose Text Footer ;Text30        ;CaptionML=[DEU=Verwendungszweck Fuß;
+                                                              ENU=Purpose Text Footer];
+                                                   Description=PMT }
+    { 5157901;;Limit Payment Amount (LCY);Decimal ;CaptionML=[DEU=Grenzwert Zahlbetrag (MW);
+                                                              ENU=Limit Payment Amount (LCY)];
+                                                   Description=PMT }
+    { 5157902;;Customer Purpose Text Header;Text30;CaptionML=[DEU=Verwendungszweck Kopf Debitor;
+                                                              ENU=Customer Purpose Text Header];
+                                                   Description=PMT }
+    { 5157903;;Limit Lines per Head;Integer       ;CaptionML=[DEU=Neuer Kopf ab Posten;
+                                                              ENU=New Head per Entry];
+                                                   Description=PMT }
+    { 5157904;;Min. Pos. Payment Note;Integer     ;CaptionML=[DEU=Avis ab Posten;
+                                                              ENU=Min. Pos. Payment Note];
+                                                   Description=PMT }
+    { 5157905;;Default Instruction Code;Code10    ;TableRelation="Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                  Payment Type Code=FIELD(Default Payment Type Code));
+                                                   CaptionML=[DEU=Vorgabe Weisungsschlüssel;
+                                                              ENU=Default Instruction Code];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -115,6 +189,10 @@
   }
   CODE
   {
+    VAR
+      Text5157890@5157803 : TextConst 'DEU=Neuer Kopf ab Zeile darf nicht größer sein als Avis ab Posten, wenn Avis ab Posten ungleich 0 ist.;ENU=The value of limit line per head must not be higher than Max. Pos. Payment Note if Max. Pos. Payment Note is unequal 0.';
+      Text5157891@5157802 : TextConst 'DEU=Avis ab Posten darf nicht kleiner sein als Neuer Kopf ab Zeile, wenn Neuer Kopf ab Zeile ungleich 0 ist.;ENU=The value of Max. Pos. Payment Note must not be lower than limit line per head  if limit line per head is unequal 0.';
+      Text5157892@5157804 : TextConst 'DEU=Der Mindestwert für eine sinnvolle Einrichtung für "Neuer Kopf ab Zeile" beträgt 3.;ENU=The min. value for a reasonable value of "Limit Lines per Head" is 3.';
 
     LOCAL PROCEDURE CheckGLAcc@2(AccNo@1000 : Code[20]);
     VAR
@@ -139,6 +217,22 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+      -----------------------------------------------------
+
+      Fashion SAL,WHS
+
+      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
+      BEDAV FL 01.04.16 - Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    }
     END.
   }
 }

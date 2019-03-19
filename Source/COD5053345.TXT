@@ -1,0 +1,307 @@
+﻿OBJECT Codeunit 5053345 POS Finance Check
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE DoPosCheck@71500(POSImportJournalonlinePOS_PT@71506 : Record 5053308);
+    VAR
+      POSSetup_LT@71500 : Record 5053260;
+      CashRegisterSetup_LT@71502 : Record 5053250;
+      POSCheck_LT@71504 : Record 5053344;
+      POSCheckLine_LT@71505 : Record 5053345;
+      Text001_L@71000 : TextConst 'DEU=Für den Kassenstamm Lagerort %1 Kasse %2 ist kein Kassenprüfcode hinterlegt.;ENU=There are no POS Check Code for Cash Register Location %1 POS %2.;ESP=Para el almacenamiento de caja cepa ubicación %1 clase %2 no se almacena un código de verificación.;FRA=Pour le stockage de déformation de trésorerie emplacement %1 de la classe %2 pas de code de contrôle est stocké.;ITA=Per lo stoccaggio ceppo contanti posizione %1  classe %2 è memorizzato alcun codice di controllo.;DES=Für den Kassenstamm Lagerort %1 Kasse %2 ist kein Kassenprüfcode hinterlegt.;DEA=Für den Kassenstamm Lagerort %1 Kasse %2 ist kein Kassenprüfcode hinterlegt.';
+    BEGIN
+      POSSetup_LT.GET;
+      IF NOT POSSetup_LT."POS Check active" THEN
+        EXIT;
+
+      POSCheck_LT.RESET;
+      POSCheck_LT.SETRANGE(Status,POSCheck_LT.Status::Released);
+      IF POSCheck_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF CheckPOSFilter(POSCheck_LT."No.",POSImportJournalonlinePOS_PT.Location,POSImportJournalonlinePOS_PT.POS) THEN BEGIN
+            CheckLine(POSCheck_LT,POSImportJournalonlinePOS_PT);
+          END;
+        UNTIL POSCheck_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckLine@71505(POSCheck_PT@71500 : Record 5053344;POSImportJournalonlinePOS_PT@71501 : Record 5053308);
+    BEGIN
+      WITH POSCheck_PT DO BEGIN
+        CASE "Check Type" OF
+          "Check Type"::"G/L Account"                       : Check_AccountAmount(POSCheck_PT,POSImportJournalonlinePOS_PT);
+          "Check Type"::"Minimum Number of Lines"           : Check_MinimumNumber(POSCheck_PT,POSImportJournalonlinePOS_PT);
+          "Check Type"::"Balance Check"                     : Check_Balance(POSCheck_PT,POSImportJournalonlinePOS_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckPOSFilter@1117300000(POSCheckCode_P@1117300000 : Code[20];Location_P@1117300001 : Code[10];POS_P@1117300002 : Code[10]) : Boolean;
+    VAR
+      POSCheckAssignedPOS_LT@1117300003 : Record 5053343;
+    BEGIN
+      POSCheckAssignedPOS_LT.RESET;
+      IF POSCheckAssignedPOS_LT.ISEMPTY THEN
+        EXIT(TRUE);
+
+      POSCheckAssignedPOS_LT.RESET;
+      POSCheckAssignedPOS_LT.SETRANGE("POS Check Code",POSCheckCode_P);
+      POSCheckAssignedPOS_LT.SETRANGE(Location,Location_P);
+      POSCheckAssignedPOS_LT.SETRANGE(POS,POS_P);
+      IF NOT POSCheckAssignedPOS_LT.ISEMPTY THEN
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE Check_AccountAmount@1117300001(POSCheck_PT@1117300001 : Record 5053344;POSImportJournalonlinePOS_PT@1117300000 : Record 5053308);
+    VAR
+      POSCheckAssignedAccounts_LT@1117300002 : Record 5053345;
+      POSGenJournalLine_LT@1117300003 : Record 5053340;
+      Text001_L@1117300004 : TextConst 'DEU=Fehler bei der Kassenprüfung %1. Das Konto %2 wird verwendet.;ENU=Error by POS Check %1. Using of Account %2.;ESP=Error en la auditoría, %1.;FRA=Erreur dans l''audit, %1.;ITA=Problemi con la revisione contabile, %1.;DES=Fehler bei der Kassenprüfung %1. Das Konto %2 wird verwendet.;DEA=Fehler bei der Kassenprüfung %1. Das Konto %2 wird verwendet.';
+      Text002_L@1117300006 : TextConst 'DEU=Fehler bei der Kassenprüfung %1. Das Konto %2 wird verwendet und liegt über den Betrag von %3.;ENU=Error by POS Check %1. Using of Account %2 and is over the amount %3.;ESP=Error en la auditoría, %1.;FRA=Erreur dans l''audit, %1.;ITA=Problemi con la revisione contabile, %1.;DES=Fehler bei der Kassenprüfung %1. Das Konto %2 wird verwendet und liegt über den Betrag von %3.;DEA=Fehler bei der Kassenprüfung %1. Das Konto %2 wird verwendet und liegt über den Betrag von %3.';
+    BEGIN
+      POSCheckAssignedAccounts_LT.RESET;
+      POSCheckAssignedAccounts_LT.SETRANGE("POS Check Code",POSCheck_PT."No.");
+      IF POSCheckAssignedAccounts_LT.FINDSET THEN BEGIN
+        REPEAT
+          POSGenJournalLine_LT.RESET;
+          POSGenJournalLine_LT.SETRANGE("POS Document No.",POSImportJournalonlinePOS_PT."POS Document No.");
+          POSGenJournalLine_LT.SETRANGE("Account Type",POSGenJournalLine_LT."Account Type"::"G/L Account");
+          POSGenJournalLine_LT.SETRANGE("Account No.",POSCheckAssignedAccounts_LT."Account No.");
+          IF POSGenJournalLine_LT.FINDFIRST THEN BEGIN
+            CASE TRUE OF
+              (POSCheckAssignedAccounts_LT."Min. Amount" <> 0) AND (ABS(POSGenJournalLine_LT."Amount (LCY)") > ABS(POSCheckAssignedAccounts_LT."Min. Amount")) :
+                BEGIN
+                  AddErrorLine(STRSUBSTNO(Text001_L,POSCheck_PT."No.",POSCheckAssignedAccounts_LT."Account No."),POSImportJournalonlinePOS_PT."POS Document No.",POSGenJournalLine_LT."Line No.");
+                END;
+              (POSCheckAssignedAccounts_LT."Min. Amount" = 0) :
+                BEGIN
+                  AddErrorLine(STRSUBSTNO(Text001_L,POSCheck_PT."No.",POSCheckAssignedAccounts_LT."Account No."),POSImportJournalonlinePOS_PT."POS Document No.",POSGenJournalLine_LT."Line No.");
+                END;
+            END;
+          END;
+
+          POSGenJournalLine_LT.RESET;
+          POSGenJournalLine_LT.SETRANGE("POS Document No.",POSImportJournalonlinePOS_PT."POS Document No.");
+          POSGenJournalLine_LT.SETRANGE("Bal. Account Type",POSGenJournalLine_LT."Bal. Account Type"::"G/L Account");
+          POSGenJournalLine_LT.SETRANGE("Bal. Account No.",POSCheckAssignedAccounts_LT."Account No.");
+          IF POSGenJournalLine_LT.FINDFIRST THEN BEGIN
+            CASE TRUE OF
+              (POSCheckAssignedAccounts_LT."Min. Amount" <> 0) AND (ABS(POSGenJournalLine_LT."Amount (LCY)") > ABS(POSCheckAssignedAccounts_LT."Min. Amount")) :
+                BEGIN
+                  AddErrorLine(STRSUBSTNO(Text001_L,POSCheck_PT."No.",POSCheckAssignedAccounts_LT."Account No."),POSImportJournalonlinePOS_PT."POS Document No.",POSGenJournalLine_LT."Line No.");
+                END;
+              (POSCheckAssignedAccounts_LT."Min. Amount" = 0) :
+                BEGIN
+                  AddErrorLine(STRSUBSTNO(Text001_L,POSCheck_PT."No.",POSCheckAssignedAccounts_LT."Account No."),POSImportJournalonlinePOS_PT."POS Document No.",POSGenJournalLine_LT."Line No.");
+                END;
+            END;
+          END;
+        UNTIL POSCheckAssignedAccounts_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE Check_Balance@1117300004(POSCheck_PT@1117300013 : Record 5053344;POSImportJournalonlinePOS_PT@1117300012 : Record 5053308);
+    VAR
+      POSCheckAssignedAccounts_LT@1117300015 : Record 5053345;
+      POSGenJournalLine_LT@1117300014 : Record 5053340;
+      GLAccount_LT@1117300000 : Record 15;
+      Customer_LT@1117300002 : Record 18;
+      Vendor_LT@1117300003 : Record 23;
+      Account_L@1117300011 : Code[20];
+      BalAccount_L@1117300010 : Code[20];
+      AccountCarriedForward_L@1117300009 : Decimal;
+      BalAccountCarriedForward_L@1117300008 : Decimal;
+      AccountFlow_L@1117300007 : Decimal;
+      BalAccountFlow_L@1117300006 : Decimal;
+      AccountName_L@1117300005 : Text;
+      BalAccountName_L@1117300004 : Text;
+      Text001_L@1117300001 : TextConst 'DEU=Fehler bei der Kassenprüfung %1. Es gibt für das Konto %2 einen Saldo von %3.;ENU=Error by POS Check %1. There are for the account %2 a balance of %3.;ESP=Error en la auditoría, %1.;FRA=Erreur dans l''audit, %1.;ITA=Problemi con la revisione contabile, %1.;DES=Fehler bei der Kassenprüfung %1. Es gibt für das Konto %2 einen Saldo von %3.;DEA=Fehler bei der Kassenprüfung %1. Es gibt für das Konto %2 einen Saldo von %3.';
+    BEGIN
+      WITH POSCheckAssignedAccounts_LT DO BEGIN
+        RESET;
+        SETRANGE("POS Check Code",POSCheck_PT."No.");
+        IF FINDSET THEN BEGIN
+          REPEAT
+
+            AccountCarriedForward_L := 0;
+            AccountFlow_L := 0;
+            AccountName_L := '';
+
+            IF ("Account No." <> '') THEN BEGIN
+              IF GLAccount_LT.GET("Account No.") THEN BEGIN
+                GLAccount_LT.CALCFIELDS(Balance);
+                AccountName_L := GLAccount_LT.Name;
+                AccountCarriedForward_L := GLAccount_LT.Balance;
+              END;
+              POSGenJournalLine_LT.RESET;
+              POSGenJournalLine_LT.SETRANGE("POS Document No.",POSImportJournalonlinePOS_PT."POS Document No.");
+              POSGenJournalLine_LT.SETRANGE("Account No.","Account No.");
+              IF POSGenJournalLine_LT.FINDSET() THEN BEGIN
+                REPEAT
+                  AccountFlow_L += POSGenJournalLine_LT."Amount (LCY)";
+                UNTIL POSGenJournalLine_LT.NEXT = 0;
+              END;
+              POSGenJournalLine_LT.SETRANGE("Account No.");
+              POSGenJournalLine_LT.SETRANGE("Bal. Account No.","Account No.");
+              IF POSGenJournalLine_LT.FINDSET() THEN BEGIN
+                REPEAT
+                  AccountFlow_L += -POSGenJournalLine_LT."Amount (LCY)";
+                UNTIL POSGenJournalLine_LT.NEXT = 0;
+              END;
+
+              CASE "Balance Check" OF
+                "Balance Check"::"no balance" :
+                  BEGIN
+                    IF AccountFlow_L + AccountCarriedForward_L <> 0 THEN
+                      AddErrorLine(STRSUBSTNO(Text001_L,POSCheck_PT."No.",POSCheckAssignedAccounts_LT."Account No.",AccountFlow_L + AccountCarriedForward_L),POSImportJournalonlinePOS_PT."POS Document No.",0);
+                  END;
+              END;
+            END;
+
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE Check_MinimumNumber@1117300003(POSCheck_PT@1117300001 : Record 5053344;POSImportJournalonlinePOS_PT@1117300000 : Record 5053308);
+    VAR
+      POSCheckAssignedAccounts_LT@1117300002 : Record 5053345;
+      POSGenJournalLine_LT@1117300003 : Record 5053340;
+      Text001_L@1117300004 : TextConst 'DEU=Fehler bei der Kassenprüfung %1. Es gibt für das Konto %2 nur %3 statt %4 Zeilen.;ENU=Error by POS Check %1. There are for the account %2 only %3 rather than %4 lines.;ESP=Error en la auditoría, %1.;FRA=Erreur dans l''audit, %1.;ITA=Problemi con la revisione contabile, %1.;DES=Fehler bei der Kassenprüfung %1. Es gibt für das Konto %2 nur %3 statt %4 Zeilen.;DEA=Fehler bei der Kassenprüfung %1. Es gibt für das Konto %2 nur %3 statt %4 Zeilen.';
+      POSGenJnlCheck_LC@1117300005 : Codeunit 5053350;
+      Count_L@1117300007 : Integer;
+    BEGIN
+
+      POSCheckAssignedAccounts_LT.RESET;
+      POSCheckAssignedAccounts_LT.SETRANGE("POS Check Code",POSCheck_PT."No.");
+      IF POSCheckAssignedAccounts_LT.FINDSET THEN BEGIN
+        REPEAT
+          CLEAR(Count_L);
+          POSGenJournalLine_LT.RESET;
+          POSGenJournalLine_LT.SETRANGE("POS Document No.",POSImportJournalonlinePOS_PT."POS Document No.");
+          POSGenJournalLine_LT.SETRANGE("Account Type",POSGenJournalLine_LT."Account Type"::"G/L Account");
+          POSGenJournalLine_LT.SETRANGE("Account No.",POSCheckAssignedAccounts_LT."Account No.");
+          Count_L := POSGenJournalLine_LT.COUNT();
+
+          POSGenJournalLine_LT.RESET;
+          POSGenJournalLine_LT.SETRANGE("POS Document No.",POSImportJournalonlinePOS_PT."POS Document No.");
+          POSGenJournalLine_LT.SETRANGE("Bal. Account Type",POSGenJournalLine_LT."Bal. Account Type"::"G/L Account");
+          POSGenJournalLine_LT.SETRANGE("Bal. Account No.",POSCheckAssignedAccounts_LT."Account No.");
+          Count_L += POSGenJournalLine_LT.COUNT();
+
+          IF (POSCheckAssignedAccounts_LT."Minimum Number of Lines" > Count_L) THEN
+            AddErrorLine(STRSUBSTNO(Text001_L,POSCheck_PT."No.",POSCheckAssignedAccounts_LT."Account No.",Count_L,POSCheckAssignedAccounts_LT."Minimum Number of Lines"),POSImportJournalonlinePOS_PT."POS Document No.",0);
+
+        UNTIL POSCheckAssignedAccounts_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE AddErrorLine@1117300002(Text_P@1000 : Text[250];POSDocumentNo_P@1117300000 : Code[20];LineNo_P@1117300001 : Integer);
+    VAR
+      POSGenJnlErrorText_LT@1117300002 : Record 5053347;
+    BEGIN
+      IF NOT POSGenJnlErrorText_LT.GET(POSDocumentNo_P,LineNo_P,Text_P) THEN BEGIN
+        POSGenJnlErrorText_LT.INIT;
+        POSGenJnlErrorText_LT."Error Text" := Text_P;
+        POSGenJnlErrorText_LT."POS Document No." := POSDocumentNo_P;
+        POSGenJnlErrorText_LT."Line No." := LineNo_P;
+        POSGenJnlErrorText_LT."POS Check Error" := TRUE;
+        POSGenJnlErrorText_LT.INSERT();
+      END;
+    END;
+
+    PROCEDURE Release@1117300005(VAR POSCheck_PT@1117300000 : Record 5053344);
+    VAR
+      POSCheckAssignedAccounts_LT@1117300001 : Record 5053345;
+      POSCheckAssignedPOS_LT@1117300006 : Record 5053343;
+      GLAccount_LT@1117300002 : Record 15;
+      CashRegisterSetup_LT@1117300003 : Record 5053250;
+      Text001_L@1117300004 : TextConst 'DEU=Konto %1 ist kein gültiges Konto.;ENU=G/L Account %1 is invalid.;ESP=Cuenta %1 no es una cuenta válida.;FRA=Compte %1 n''est pas un compte valide.;ITA=Account %1 non è un account valido.;DES=Konto %1 ist kein gültiges Konto.;DEA=Konto %1 ist kein gültiges Konto.';
+      Text002_L@1117300005 : TextConst 'DEU=Die Kasse %1 - %2 existiert nicht.;ENU=POS %1 - %2 don''t exist.;ESP=no existe %2 - Pedido del %1.;FRA=La Caisse %1 - %2 n''existe pas.;ITA=Il Checkout %1 - %2 non esiste.;DES=Die Kasse %1 - %2 existiert nicht.;DEA=Die Kasse %1 - %2 existiert nicht.';
+      Text003_L@1117300007 : TextConst 'DEU=Es muss eine Saldoprüfung ausgewählt werden.;ENU=You have to select balance check.;ESP=Debe seleccionar una consulta de saldo.;FRA=Vous devez sélectionner un contrôle de l''équilibre.;ITA=╘ necessario selezionare un controllo di equilibrio.;DES=Es muss eine Saldoprüfung ausgewählt werden.;DEA=Es muss eine Saldoprüfung ausgewählt werden.';
+      Text004_L@1117300008 : TextConst 'DEU=Für die Tabelle %1 wurden keine Datensätze ausgewählt.;ENU=There are no Records in table %1.;ESP=Para la tabla %1 fueron seleccionados ningún registro.;FRA=Pour la table %1 aucun enregistrement n''a été sélectionné.;ITA=Per la tabella %1 sono stati selezionati nessun record.;DES=Für die Tabelle %1 wurden keine Datensätze ausgewählt.;DEA=Für die Tabelle %1 wurden keine Datensätze ausgewählt.';
+    BEGIN
+      WITH POSCheck_PT DO BEGIN
+        IF Status = Status::Released THEN
+          EXIT;
+
+        POSCheckAssignedAccounts_LT.RESET;
+        POSCheckAssignedAccounts_LT.SETRANGE("POS Check Code","No.");
+        IF POSCheckAssignedAccounts_LT.FINDSET THEN BEGIN
+          REPEAT
+            IF NOT GLAccount_LT.GET(POSCheckAssignedAccounts_LT."Account No.") THEN
+              ERROR(Text001_L,POSCheckAssignedAccounts_LT."Account No.");
+
+            CASE "Check Type" OF
+              "Check Type"::"Balance Check" :
+                BEGIN
+                  IF POSCheckAssignedAccounts_LT."Balance Check" = 0 THEN
+                    ERROR(Text003_L);
+                END;
+            END;
+          UNTIL POSCheckAssignedAccounts_LT.NEXT = 0;
+        END ELSE
+          ERROR(Text004_L,POSCheckAssignedAccounts_LT.TABLECAPTION);
+
+        POSCheckAssignedPOS_LT.RESET;
+        POSCheckAssignedPOS_LT.SETRANGE("POS Check Code","No.");
+        IF POSCheckAssignedPOS_LT.FINDSET THEN BEGIN
+          REPEAT
+            IF NOT CashRegisterSetup_LT.GET(POSCheckAssignedPOS_LT.Location,POSCheckAssignedPOS_LT.POS) THEN
+              ERROR(Text002_L,POSCheckAssignedPOS_LT.Location,POSCheckAssignedPOS_LT.POS);
+          UNTIL POSCheckAssignedPOS_LT.NEXT = 0;
+        END;
+
+      POSCheck_PT.VALIDATE(Status,POSCheck_PT.Status::Released);
+      POSCheck_PT.MODIFY;
+
+      END;
+    END;
+
+    PROCEDURE Reopen@1117300006(VAR POSCheck_PT@1117300000 : Record 5053344);
+    BEGIN
+      POSCheck_PT.VALIDATE(Status,POSCheck_PT.Status::Open);
+      POSCheck_PT.MODIFY;
+    END;
+
+    PROCEDURE TestStatus@1117300007(POSCheckCode_P@1117300001 : Code[20]);
+    VAR
+      POSCheck_LT@1117300000 : Record 5053344;
+    BEGIN
+      POSCheck_LT.RESET();
+      IF POSCheck_LT.GET(POSCheckCode_P) THEN
+        POSCheck_LT.TESTFIELD(Status,POSCheck_LT.Status::Open);
+    END;
+
+    PROCEDURE DeleteAssignedTable@1117300008(POSCheckCode_P@1117300000 : Code[20]);
+    VAR
+      POSCheckAssignedAccounts_LT@1117300002 : Record 5053345;
+      POSCheckAssignedPOS_LT@1117300001 : Record 5053343;
+    BEGIN
+      POSCheckAssignedAccounts_LT.RESET;
+      POSCheckAssignedAccounts_LT.SETRANGE("POS Check Code",POSCheckCode_P);
+      POSCheckAssignedAccounts_LT.DELETEALL;
+
+      POSCheckAssignedPOS_LT.RESET;
+      POSCheckAssignedPOS_LT.SETRANGE("POS Check Code",POSCheckCode_P);
+      POSCheckAssignedPOS_LT.DELETEALL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

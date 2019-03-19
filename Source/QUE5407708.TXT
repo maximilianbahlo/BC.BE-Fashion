@@ -1,0 +1,57 @@
+﻿OBJECT Query 5407708 IN INVOIC Count Ret. Ship. No
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 72311;   ;DataItem;                    ;
+               DataItemTable=Table5079475 }
+
+    { 72310;1  ;Filter  ;DocumentNo_Filter   ;
+               DataSource=No. }
+
+    { 72309;1  ;Column  ;DocumentNo          ;
+               DataSource=No. }
+
+    { 72308;1  ;DataItem;                    ;
+               DataItemTable=Table5079476;
+               DataItemLink=Document No.=IN_INVOIC_Header."No." }
+
+    { 72307;2  ;Filter  ;DeliveryReceiptNo_Filter;
+               DataSource=Delivery Receipt No. }
+
+    { 72306;2  ;Column  ;DeliveryReceiptNo   ;
+               DataSource=Delivery Receipt No. }
+
+    { 72305;2  ;DataItem;                    ;
+               DataItemTable=Table6650;
+               DataItemLink=Buy-from Vendor No.=IN_INVOIC_Header."Buy-from Vendor No. (int.)",
+                            Vendor Shipment No.=IN_INVOIC_Line."Delivery Receipt No. (int.)",
+                            Currency Code=IN_INVOIC_Header."Currency Code (internal)" }
+
+    { 72304;3  ;Column  ;RcptNo              ;
+               DataSource=No. }
+
+    { 72303;3  ;Column  ;LocationCode        ;
+               DataSource=Location Code }
+
+    { 72302;3  ;Column  ;Quantity_Total      ;
+               MethodType=Totals;
+               Method=Count }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

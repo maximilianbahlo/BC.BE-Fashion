@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN9.01;
   }
   PROPERTIES
   {
@@ -64,7 +64,33 @@
   CODE
   {
 
+    PROCEDURE GetSelectionFilterPostCode_FN@5079201() : Text;
+    VAR
+      PostCode_LT@5079201 : Record 225;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
     BEGIN
+      // BEDAV CLI 17.12.15..
+      CurrPage.SETSELECTIONFILTER(PostCode_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
+      // ..BEDAV CLI 17.12.15
+    END;
+
+    PROCEDURE GetSelectionFilterCity_FN@5079200() : Text;
+    VAR
+      PostCode_LT@5079201 : Record 225;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
+    BEGIN
+      // BEDAV CLI 17.12.15..
+      CurrPage.SETSELECTIONFILTER(PostCode_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCity_FN(PostCode_LT));
+      // ..BEDAV CLI 17.12.15
+    END;
+
+    BEGIN
+    {
+      Fashion
+      BEDAV CLI 17.12.15 Fkt. GetSelectionFilterPostCode_FN, GetSelectionFilterCity_FN eingefügt
+    }
     END.
   }
 }
