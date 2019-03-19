@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -38,6 +38,9 @@
       { 1102601002;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Whse. Receipt),
                                   Type=CONST(" "),
@@ -46,6 +49,9 @@
       { 1102601003;2 ;Action    ;
                       CaptionML=[DEU=Gebuchte &Wareneingänge;
                                  ENU=Posted &Whse. Receipts];
+                      ToolTipML=[DEU=Zeigt die Menge an, die als geliefert gebucht wurde.;
+                                 ENU=View the quantity that has been posted as received.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7333;
                       RunPageView=SORTING(Whse. Receipt No.);
                       RunPageLink=Whse. Receipt No.=FIELD(No.);
@@ -58,6 +64,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Warehouse;
                       Image=EditLines;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"Warehouse Receipt",Rec);
@@ -74,139 +83,63 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Wareneingangskopfes an, die entsprechend der Nummernserie vergeben wird, die im Fenster "Logistik Einrichtung" festgelegt wurde.;
-                           ENU=Specifies the warehouse receipt header number, which is generated according to the No. Series specified in the Warehouse Mgt. Setup window.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Ware eintrifft.;
                            ENU=Specifies the code of the location in which the items are being received.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assigned User ID" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Methode an, nach der die Wareneingangszeilen sortiert werden.;
                            ENU=Specifies the method by which the receipts are sorted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sorting Method" }
 
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt die Zone an, in der die Artikel des Wareneingangs angeliefert werden, wenn Sie die gesteuerte Einlagerung und Kommissionierung verwenden.;
                            ENU=Specifies the zone in which the items are being received if you are using directed put-away and pick.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Zone Code";
                 Visible=FALSE }
 
     { 1102601005;2;Field  ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, in dem die Artikel des Wareneingangs eingelagert werden sollen.;
-                           ENU=Indicates the code of the bin in which you will place the items being received.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt den Status des Wareneingangs an.;
                            ENU=Specifies the status of the warehouse receipt.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Document Status";
                 Visible=FALSE }
 
     { 1102601009;2;Field  ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Wareneingangs an.;
                            ENU=Specifies the posting date of the warehouse receipt.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
     { 1102601011;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date on which the document was assigned to the user.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Date";
                 Visible=FALSE }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Destination Type" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Destination No." }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Destination Name" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Vendor Invoice No." }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Currency Code" }
-
-    { 5079205;2;Field     ;
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr="Total Quantity" }
-
-    { 5079204;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount" }
-
-    { 5079203;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount (LCY)" }
-
-    { 5079202;2;Field     ;
-                DecimalPlaces=0:2;
-                SourceExpr="Total Quantity To Receive" }
-
-    { 5079201;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount  To Receive" }
-
-    { 5079200;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Total Amount (LCY)  To Receive" }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Transport Method" }
-
-    { 5079213;2;Field     ;
-                SourceExpr="Transport Reference" }
-
-    { 5079214;2;Field     ;
-                SourceExpr="Est. Time of Departure ETD" }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Port of Departure" }
-
-    { 5079216;2;Field     ;
-                SourceExpr="Port of Arrival" }
-
-    { 5079217;2;Field     ;
-                SourceExpr="Estimated Time of Arrival ETA" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="Bill of Lading No." }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Container Type" }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Container No." }
-
-    { 5079226;2;Field     ;
-                SourceExpr="Customs Registration No." }
-
-    { 5079221;2;Field     ;
-                SourceExpr="No. of Boxes" }
-
-    { 5079222;2;Field     ;
-                SourceExpr="Type of shipment" }
-
-    { 5079223;2;Field     ;
-                SourceExpr="Unit Volume" }
-
-    { 5079224;2;Field     ;
-                SourceExpr=Weight }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -226,11 +159,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV FD 15.03.16 Avisinformationen, Destination No.
-    }
     END.
   }
 }

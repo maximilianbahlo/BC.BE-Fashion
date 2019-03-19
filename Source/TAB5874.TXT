@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetWarning@40(TheWarning@1000 : Text[250];TheTableID@1002 : Integer;TheTablePosition@1003 : Text[250]);
     BEGIN
       "Entry No." := "Entry No." + 1;
@@ -42,6 +43,7 @@
       INSERT;
     END;
 
+    [Internal]
     PROCEDURE ShowWarning@2();
     VAR
       Item@1010 : Record 27;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE FindRecordID@1(IntegrationTableID@1001 : Integer;IntegrationFieldID@1002 : Integer;OptionValue@1003 : Integer) : Boolean;
     BEGIN
       RESET;
@@ -46,6 +47,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetRecordKeyValue@2() : Text;
     VAR
       FieldRef@1001 : FieldRef;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,12 +29,14 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Priorität der Profilantwort an. Es sind fünf Optionen verfügbar:;
                            ENU=Specifies the priority of the profile answer. There are five options:];
+                ApplicationArea=#Advanced;
                 SourceExpr="Answer Priority";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Priorität der Befragung an, mit der die Profilantwort verknüpft ist. Es sind fünf Optionen verfügbar: "Sehr niedrig", "Niedrig", "Normal", "Hoch" und "Sehr hoch".;
                            ENU=Specifies the priority of the questionnaire that the profile answer is linked to. There are five options: Very Low, Low, Normal, High, and Very High.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Profile Questionnaire Priority";
                 Visible=FALSE }
 

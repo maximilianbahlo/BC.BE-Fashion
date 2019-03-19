@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,6 +62,7 @@
     VAR
       PostedAsmHeader@1000 : Record 910;
 
+    [External]
     PROCEDURE AsmExistsForPostedShipmentLine@1(SalesShipmentLine@1000 : Record 111) : Boolean;
     BEGIN
       RESET;
@@ -72,6 +73,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE DeleteAsmFromSalesShptLine@2(SalesShptLine@1000 : Record 111);
     BEGIN
       IF AsmExistsForPostedShipmentLine(SalesShptLine) THEN BEGIN
@@ -84,6 +86,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowPostedAsm@11(SalesShptLine@1000 : Record 111);
     BEGIN
       IF AsmExistsForPostedShipmentLine(SalesShptLine) THEN BEGIN
@@ -92,6 +95,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowSalesShpt@13(PostedAsmHeader@1000 : Record 910);
     VAR
       SalesShptHeader@1001 : Record 110;
@@ -110,6 +114,7 @@
       EXIT(PostedAsmHeader.GET("Assembly Document No."));
     END;
 
+    [External]
     PROCEDURE FindLinksFromSalesLine@3(SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       CASE SalesLine."Document Type" OF

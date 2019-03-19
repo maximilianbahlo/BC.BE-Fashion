@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,11 +19,8 @@
                     WHERE(Visible=CONST(Yes));
     PageType=NavigatePage;
     OnOpenPage=BEGIN
-                 IF ParentID <> 0 THEN
-                   IF AssistedSetup.GET(ParentID) THEN
-                     ShowBrowser := (AssistedSetup."Video Url" <> '');
-
                  SETRANGE(Parent,ParentID);
+                 SETCURRENTKEY(Order,Visible);
                END;
 
     OnAfterGetRecord=BEGIN
@@ -102,15 +99,6 @@
     { 1   ;0   ;Container ;
                 ContainerType=ContentArea }
 
-    { 10  ;1   ;Group     ;
-                Visible=ShowBrowser;
-                GroupType=Group }
-
-    { 9   ;2   ;Field     ;
-                Name=WebViewer;
-                ApplicationArea=#Basic,#Suite;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.WebPageViewer;PublicKeyToken=31bf3856ad364e35] }
-
     { 2   ;1   ;Group     ;
                 CaptionML=[DEU=Ressourcen;
                            ENU=Resources];
@@ -118,17 +106,24 @@
                 GroupType=Repeater }
 
     { 5   ;2   ;Field     ;
+                Name=Icon;
+                CaptionML=[DEU=Symbol;
+                           ENU=Icon];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Icon }
 
     { 4   ;2   ;Field     ;
                 Name=Resource;
+                CaptionML=[DEU=Ressource;
+                           ENU=Resource];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 3   ;2   ;Field     ;
                 Name=Help;
                 Width=3;
+                CaptionML=[DEU=Hilfe;
+                           ENU=Help];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=HelpAvailable;
                 StyleExpr=HelpStyle;
@@ -141,13 +136,12 @@
     { 11  ;2   ;Field     ;
                 Name=Video;
                 Width=3;
+                CaptionML=[DEU=Video;
+                           ENU=Video];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=VideoAvailable;
                 StyleExpr=VideoStyle;
                 OnDrillDown=BEGIN
-                              IF ("Item Type" = "Item Type"::Group) OR ("Item Type" = "Item Type"::"5") THEN
-                                IF ShowBrowser THEN
-                                  CurrPage.WebViewer.Navigate(AssistedSetup."Video Url");
                               NavigateVideo;
                               CurrPage.UPDATE;
                             END;
@@ -156,6 +150,8 @@
     { 12  ;2   ;Field     ;
                 Name=Assisted Setup;
                 Width=3;
+                CaptionML=[DEU=Unterstütztes Setup;
+                           ENU=Assisted Setup];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AssistedSetupAvailable;
                 StyleExpr=AssistedSetupStyle;
@@ -187,11 +183,9 @@
   CODE
   {
     VAR
-      AssistedSetup@1003 : Record 1803;
-      UserTours@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
-      ShowBrowser@1002 : Boolean;
+      UserTourObj@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       ParentID@1000 : Integer;
-      TourNotAvailableMsg@1001 : TextConst 'DEU=Tour ist nicht verfügbar.;ENU=Tour is not available.';
+      TourNotAvailableMsg@1001 : TextConst 'DEU=Die Tour ist nicht verfügbar.;ENU=Tour is not available.';
       HelpAvailable@1006 : Text;
       VideoAvailable@1007 : Text;
       AssistedSetupAvailable@1008 : Text;
@@ -207,6 +201,7 @@
       StandardStatusStyleTok@1018 : TextConst '@@@={Locked};DEU=Standard;ENU=Standard';
       SeenStatusStyleTok@1019 : TextConst '@@@={Locked};DEU=Subordinate;ENU=Subordinate';
 
+    [External]
     PROCEDURE SetGroup@1(GroupID@1000 : Integer);
     BEGIN
       ParentID := GroupID;
@@ -214,37 +209,19 @@
 
     LOCAL PROCEDURE StartProductTour@13(TourID@1000 : Integer);
     BEGIN
-      IF UserTours.IsAvailable THEN BEGIN
-        UserTours := UserTours.Create;
-        UserTours.StartUserTour(TourID);
+      IF UserTourObj.IsAvailable THEN BEGIN
+        UserTourObj := UserTourObj.Create;
+        UserTourObj.StartUserTour(TourID);
         CurrPage.CLOSE;
       END ELSE
         MESSAGE(TourNotAvailableMsg);
     END;
 
-    EVENT WebViewer@-9::ControlAddInReady@8(callbackUrl@1000 : Text);
-    BEGIN
-      IF ShowBrowser THEN
-        CurrPage.WebViewer.Navigate(AssistedSetup."Video Url");
-    END;
-
-    EVENT WebViewer@-9::DocumentReady@9();
+    EVENT UserTourObj@1004::ShowTourWizard@15(hasTourCompleted@1000 : Boolean);
     BEGIN
     END;
 
-    EVENT WebViewer@-9::Callback@10(data@1000 : Text);
-    BEGIN
-    END;
-
-    EVENT WebViewer@-9::Refresh@11(callbackUrl@1000 : Text);
-    BEGIN
-    END;
-
-    EVENT UserTours@1004::ShowTourWizard@15(hasTourCompleted@1000 : Boolean);
-    BEGIN
-    END;
-
-    EVENT UserTours@1004::IsTourInProgressResultReady@16(isInProgress@1000 : Boolean);
+    EVENT UserTourObj@1004::IsTourInProgressResultReady@16(isInProgress@1000 : Boolean);
     BEGIN
     END;
 

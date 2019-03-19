@@ -1,0 +1,44 @@
+﻿OBJECT Table 2000000187 Tenant Profile Page Metadata
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.12.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Tenantprofilseiten-Metadaten;
+               ENU=Tenant Profile Page Metadata];
+  }
+  FIELDS
+  {
+    { 1   ;   ;App ID              ;GUID          ;CaptionML=[DEU=App-ID;
+                                                              ENU=App ID] }
+    { 2   ;   ;Profile ID          ;Code30        ;TableRelation="Tenant Profile"."Profile ID";
+                                                   CaptionML=[DEU=Profil-ID;
+                                                              ENU=Profile ID] }
+    { 3   ;   ;Page ID             ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page));
+                                                   CaptionML=[DEU=Seiten-ID;
+                                                              ENU=Page ID] }
+    { 4   ;   ;Page Metadata       ;BLOB          ;CaptionML=[DEU=Seitenmetadaten;
+                                                              ENU=Page Metadata] }
+    { 5   ;   ;Page AL             ;BLOB          ;CaptionML=[DEU=Seite AL;
+                                                              ENU=Page AL] }
+  }
+  KEYS
+  {
+    {    ;Profile ID,Page ID,App ID               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

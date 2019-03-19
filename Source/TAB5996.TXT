@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -89,6 +89,7 @@
       Text002@1003 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The update has been interrupted to respect the warning.';
       Text003@1004 : TextConst 'DEU=%1 vom Standardservicecode muss gleich %2 auf %3 sein.;ENU=%1 of the standard service code must be equal to %2 on the %3.';
 
+    [External]
     PROCEDURE InsertServiceLines@1(ServiceHeader@1000 : Record 5900);
     VAR
       Currency@1001 : Record 4;

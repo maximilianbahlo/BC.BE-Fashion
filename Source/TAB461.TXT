@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,16 +23,16 @@
                                                    AutoFormatType=2 }
     { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 5   ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 5   ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 6   ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 6   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 7   ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 7   ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 8   ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 8   ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 9   ;   ;VAT Amount          ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag;
@@ -61,7 +61,7 @@
     { 16  ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MwSt. %;
                                                               ENU=VAT %];
                                                    DecimalPlaces=1:1 }
-    { 17  ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+    { 17  ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
     { 19  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -83,7 +83,7 @@
                                                               ENU=Tax Area Code] }
     { 25  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 26  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 26  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 27  ;   ;Invoice Rounding    ;Boolean       ;CaptionML=[DEU=Rechnungsrundung;
@@ -97,16 +97,6 @@
     { 1001;   ;Job Task No.        ;Code20        ;TableRelation="Job Task";
                                                    CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.] }
-    { 5079200;;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
-                                                              ENU=Source Document No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079201;;Source Document Line No.;Integer   ;CaptionML=[DEU=Herkunftsbelegzeilennr.;
-                                                              ENU=Source Document Line No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079202;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -121,6 +111,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE IncrAmounts@1(PrepmtInvLineBuf@1001 : Record 461);
     BEGIN
       Amount := Amount + PrepmtInvLineBuf.Amount;
@@ -133,6 +124,7 @@
       "VAT Difference" := "VAT Difference" + PrepmtInvLineBuf."VAT Difference";
     END;
 
+    [External]
     PROCEDURE ReverseAmounts@2();
     BEGIN
       Amount := -Amount;
@@ -145,6 +137,7 @@
       "VAT Difference" := -"VAT Difference";
     END;
 
+    [External]
     PROCEDURE SetAmounts@12(AmountLCY@1000 : Decimal;AmountInclVAT@1001 : Decimal;VATBaseAmount@1002 : Decimal;AmountACY@1003 : Decimal;VATBaseAmountACY@1004 : Decimal;VATDifference@1005 : Decimal);
     BEGIN
       Amount := AmountLCY;
@@ -155,6 +148,7 @@
       "VAT Difference" := VATDifference;
     END;
 
+    [External]
     PROCEDURE InsertInvLineBuffer@3(PrepmtInvLineBuf2@1000 : Record 461);
     BEGIN
       Rec := PrepmtInvLineBuf2;
@@ -165,6 +159,7 @@
         INSERT;
     END;
 
+    [External]
     PROCEDURE CopyWithLineNo@4(PrepmtInvLineBuf@1001 : Record 461;LineNo@1002 : Integer);
     BEGIN
       Rec := PrepmtInvLineBuf;
@@ -172,6 +167,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE CopyFromPurchLine@11(PurchLine@1000 : Record 39);
     BEGIN
       "Gen. Prod. Posting Group" := PurchLine."Gen. Prod. Posting Group";
@@ -191,6 +187,7 @@
       "Tax Group Code" := PurchLine."Tax Group Code";
     END;
 
+    [External]
     PROCEDURE CopyFromSalesLine@13(SalesLine@1000 : Record 37);
     BEGIN
       "Gen. Prod. Posting Group" := SalesLine."Gen. Prod. Posting Group";
@@ -210,6 +207,7 @@
       "Tax Group Code" := SalesLine."Tax Group Code";
     END;
 
+    [External]
     PROCEDURE SetFilterOnPKey@5(PrepmtInvLineBuf@1001 : Record 461);
     BEGIN
       RESET;
@@ -225,6 +223,7 @@
         SETRANGE("Line No.",PrepmtInvLineBuf."Line No.");
     END;
 
+    [External]
     PROCEDURE FillAdjInvLineBuffer@6(PrepmtInvLineBuf@1000 : Record 461;GLAccountNo@1003 : Code[20];CorrAmount@1002 : Decimal;CorrAmountACY@1001 : Decimal);
     BEGIN
       INIT;
@@ -240,6 +239,7 @@
       Description := PrepmtInvLineBuf.Description;
     END;
 
+    [External]
     PROCEDURE FillFromGLAcc@7(CompressPrepayment@1002 : Boolean);
     VAR
       GLAcc@1001 : Record 15;
@@ -251,6 +251,7 @@
         Description := GLAcc.Name;
     END;
 
+    [External]
     PROCEDURE AdjustVATBase@8(VATAdjustment@1002 : ARRAY [2] OF Decimal);
     BEGIN
       IF Amount <> "Amount Incl. VAT" THEN BEGIN
@@ -261,12 +262,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE AmountsToArray@9(VAR VATAmount@1001 : ARRAY [2] OF Decimal);
     BEGIN
       VATAmount[1] := Amount;
       VATAmount[2] := "Amount Incl. VAT" - Amount;
     END;
 
+    [External]
     PROCEDURE CompressBuffer@10();
     VAR
       TempPrepmtInvLineBuffer2@1000 : TEMPORARY Record 461;
@@ -291,6 +294,7 @@
       UNTIL TempPrepmtInvLineBuffer2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateVATAmounts@14();
     VAR
       GLSetup@1000 : Record 98;
@@ -305,11 +309,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 15.03.16 new fields 5079200..5079202
-    }
     END.
   }
 }

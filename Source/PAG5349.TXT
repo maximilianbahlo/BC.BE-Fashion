@@ -2,22 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Anfragen;
-               ENU=Microsoft Dynamics CRM Cases];
+    CaptionML=[DEU=Anfragen - Microsoft Dynamics 365 for Sales;
+               ENU=Cases - Microsoft Dynamics 365 for Sales];
     InsertAllowed=No;
     LinksAllowed=No;
     SourceTable=Table5349;
     SourceTableView=SORTING(Title);
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Berichte,Dynamics CRM;
-                                ENU=New,Process,Reports,Dynamics CRM];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dynamics 365 for Sales;
+                                ENU=New,Process,Report,Dynamics 365 for Sales];
     OnInit=BEGIN
              CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
            END;
@@ -28,12 +28,14 @@
                       ActionContainerType=RelatedInformation }
       { 8       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM] }
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales] }
       { 7       ;2   ;Action    ;
                       Name=CRMGoToCase;
                       CaptionML=[DEU=Anfrage;
                                  ENU=Case];
+                      ToolTipML=[DEU=Zeigen Sie die Anfrage an.;
+                                 ENU=View the case.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=CoupledOrder;
@@ -58,12 +60,16 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Anfragetitel;
                            ENU=Case Title];
+                ToolTipML=[DEU=Gibt den Namen der Anfrage an.;
+                           ENU=Specifies the name of the case.];
                 ApplicationArea=#Suite;
                 SourceExpr=Title }
 
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU=Gibt den Status der Anfrage an.;
+                           ENU=Specifies the status of the case.];
                 OptionCaptionML=[DEU=Aktiv,Gelöst,Storniert;
                                  ENU=Active,Resolved,Canceled];
                 ApplicationArea=#Suite;
@@ -72,6 +78,8 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Anfragenummer;
                            ENU=Case Number];
+                ToolTipML=[DEU=Gibt die Nummer der Anfrage an.;
+                           ENU=Specifies the number of the case.];
                 ApplicationArea=#Suite;
                 SourceExpr=TicketNumber }
 

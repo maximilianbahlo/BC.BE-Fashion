@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Text003@1003 : TextConst 'DEU=STANDARD;ENU=DEFAULT';
       Text004@1004 : TextConst 'DEU=Standardmäßige Stapelverarbeitung;ENU=Default Batch';
 
+    [External]
     PROCEDURE TemplateSelection@1(VAR CostJnlLine@1000 : Record 1101;VAR JnlSelected@1001 : Boolean);
     VAR
       CostJnlTemplate@1002 : Record 1100;
@@ -55,6 +56,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@15(VAR CostJnlBatch@1000 : Record 1102);
     VAR
       CostJnlLine@1002 : Record 1101;
@@ -73,6 +75,7 @@
       PAGE.RUN(PAGE::"Cost Journal",CostJnlLine);
     END;
 
+    [External]
     PROCEDURE OpenJnl@2(VAR CostJnlBatchName@1000 : Code[10];VAR CostJnlLine@1001 : Record 1101);
     BEGIN
       CheckTemplateName(CostJnlLine.GETRANGEMAX("Journal Template Name"),CostJnlBatchName);
@@ -81,6 +84,7 @@
       CostJnlLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@6(VAR CostJnlBatch@1000 : Record 1102);
     VAR
       CostJnlTemplate@1004 : Record 1100;
@@ -124,6 +128,7 @@
       CostJnlBatch.FILTERGROUP(0);
     END;
 
+    [External]
     PROCEDURE CheckTemplateName@7(CostJnlTemplateName@1001 : Code[10];VAR CostJnlBatchName@1002 : Code[10]);
     VAR
       CostJnlBatch@1000 : Record 1102;
@@ -142,6 +147,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@11(CostJnlBatchName@1000 : Code[10];VAR CostJnlLine@1001 : Record 1101);
     VAR
       CostJnlBatch@1002 : Record 1102;
@@ -149,6 +155,7 @@
       CostJnlBatch.GET(CostJnlLine.GETRANGEMAX("Journal Template Name"),CostJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CostJnlBatchName@1000 : Code[10];VAR CostJnlLine@1001 : Record 1101);
     BEGIN
       CostJnlLine.FILTERGROUP := 2;
@@ -157,6 +164,7 @@
       IF CostJnlLine.FINDFIRST THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@4(VAR CostJnlBatchName@1000 : Code[10];VAR CostJnlLine@1001 : Record 1101);
     VAR
       CostJnlBatch@1002 : Record 1102;
@@ -175,6 +183,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcBalance@8(VAR CostJnlLine@1000 : Record 1101;LastCostJnlLine@1001 : Record 1101;VAR Balance@1002 : Decimal;VAR TotalBalance@1003 : Decimal;VAR ShowBalance@1004 : Boolean;VAR ShowTotalBalance@1005 : Boolean);
     VAR
       CostJnlLine2@1006 : Record 1101;

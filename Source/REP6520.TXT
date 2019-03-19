@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 19  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 2   ;1   ;Column  ;HeaderText1         ;
                SourceExpr=HeaderText[1] }
@@ -165,12 +165,18 @@
                   Name=Customer;
                   CaptionML=[DEU=Debitor;
                              ENU=Customer];
+                  ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                             ENU=Specifies the name of the customer.];
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=PrintCustomer }
 
       { 11  ;3   ;Field     ;
                   Name=Vendor;
                   CaptionML=[DEU=Kreditor;
                              ENU=Vendor];
+                  ToolTipML=[DEU=Gibt an, ob die Kontaktinformationen des Kreditors im Bericht gedruckt werden sollen.;
+                             ENU=Specifies whether to print the vendors' contact information in the report.];
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=PrintVendor }
 
       { 25  ;2   ;Group     ;
@@ -180,6 +186,9 @@
       { 3   ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 1;
                              ENU=No. 1];
+                  ToolTipML=[DEU=Gibt das erste Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the first column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[1];
                   OnValidate=BEGIN
@@ -194,6 +203,9 @@
       { 2   ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 2;
                              ENU=No. 2];
+                  ToolTipML=[DEU=Gibt das zweite Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the second column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[2];
                   OnValidate=BEGIN
@@ -208,6 +220,9 @@
       { 7   ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 3;
                              ENU=No. 3];
+                  ToolTipML=[DEU=Gibt das dritte Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the third column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[3];
                   OnValidate=BEGIN
@@ -222,6 +237,9 @@
       { 10  ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 4;
                              ENU=No. 4];
+                  ToolTipML=[DEU=Gibt das vierte Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the fourth column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[4];
                   OnValidate=BEGIN
@@ -236,6 +254,9 @@
       { 15  ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 5;
                              ENU=No. 5];
+                  ToolTipML=[DEU=Gibt das fünfte Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the fifth column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[5];
                   OnValidate=BEGIN
@@ -250,6 +271,9 @@
       { 16  ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 6;
                              ENU=No. 6];
+                  ToolTipML=[DEU=Gibt das sechste Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the sixth column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[6];
                   OnValidate=BEGIN
@@ -264,6 +288,9 @@
       { 20  ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 7;
                              ENU=No. 7];
+                  ToolTipML=[DEU=Gibt das siebte Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the seventh column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[7];
                   OnValidate=BEGIN
@@ -278,6 +305,9 @@
       { 23  ;3   ;Field     ;
                   CaptionML=[DEU=Nr. 8;
                              ENU=No. 8];
+                  ToolTipML=[DEU=Gibt das achte Spaltenauswahlfeld an, das im Bericht angezeigt werden soll.;
+                             ENU=Specifies the eighth column selection field that you would like to see in the report.];
+                  ApplicationArea=#ItemTracking;
                   BlankZero=Yes;
                   SourceExpr=FldNo[8];
                   OnValidate=BEGIN
@@ -290,41 +320,49 @@
                             }
 
       { 1   ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[1];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 6   ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[2];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 9   ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[3];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 12  ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[4];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 13  ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[5];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 14  ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[6];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 19  ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[7];
                   Editable=FALSE;
                   ShowCaption=No }
 
       { 22  ;2   ;Field     ;
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=FieldCaption[8];
                   Editable=FALSE;
                   ShowCaption=No }
@@ -408,7 +446,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -521,48 +559,48 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>1.68307in</Width>
+                  <Width>4.275cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.70866in</Width>
+                  <Width>1.8cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.23622in</Width>
+                  <Width>0.6cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.47244in</Width>
+                  <Width>1.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.47244in</Width>
+                  <Width>1.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.23622in</Width>
+                  <Width>0.6cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.70866in</Width>
+                  <Width>1.8cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.70866in</Width>
+                  <Width>1.8cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.23622in</Width>
+                  <Width>0.6cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.47244in</Width>
+                  <Width>1.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.47244in</Width>
+                  <Width>1.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.23622in</Width>
+                  <Width>0.6cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.70866in</Width>
+                  <Width>1.8cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.19779in</Height>
+                  <Height>0.50239cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -607,7 +645,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.33307in</Height>
+                  <Height>0.846cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -861,7 +899,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -904,7 +942,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.33307in</Height>
+                  <Height>0.846cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1109,7 +1147,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1152,7 +1190,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1347,6 +1385,7 @@
                           </Style>
                         </Textbox>
                         <ColSpan>2</ColSpan>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell />
@@ -1408,7 +1447,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1619,7 +1658,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.16654in</Height>
+                  <Height>0.42301cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -2029,6 +2068,24 @@
       <Prompt>EmptyStringCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>DescriptionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>EmptyStringCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

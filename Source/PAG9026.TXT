@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rollencenter;
-               ENU=Role Center];
+    CaptionML=[@@@=Use same translation as 'Profile Description' (if applicable);
+               DEU=Marketing- und Vertriebsmanager;
+               ENU=Sales and Relationship Manager];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
@@ -60,35 +61,14 @@
       { 24      ;1   ;Action    ;
                       CaptionML=[DEU=Kampagne - &Details;
                                  ENU=Campaign - &Details];
+                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über die Kampagne an.;
+                                 ENU=Show detailed information about the campaign.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Report 5060;
                       Image=Report }
       { 1900000011;0 ;ActionContainer;
                       ActionContainerType=HomeItems }
-      { 5       ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsangebote;
-                                 ENU=Sales Quotes];
-                      ToolTipML=[DEU=Öffnet die Liste der Verkaufsangebote, in der Sie Debitoren Artikel oder Dienste anbieten.;
-                                 ENU=Open the list of sales quotes where you offer items or services to customers.];
-                      ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 9300;
-                      Image=Quote }
-      { 15      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsaufträge;
-                                 ENU=Sales Orders];
-                      ToolTipML=[DEU=Öffnet die Liste der Verkaufsaufträge, in der Sie Artikel und Dienste verkaufen können.;
-                                 ENU=Open the list of sales orders where you can sell items and services.];
-                      ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 9305;
-                      Image=Order }
-      { 23      ;1   ;Action    ;
-                      CaptionML=[DEU=Artikel;
-                                 ENU=Items];
-                      ToolTipML=[DEU=Öffnet die Liste der Artikel, mit denen Sie handeln.;
-                                 ENU=Open the list of items that you trade in.];
-                      ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 31;
-                      Image=Item }
-      { 25      ;1   ;Action    ;
+      { 8       ;1   ;Action    ;
                       CaptionML=[DEU=Kontakte;
                                  ENU=Contacts];
                       ToolTipML=[DEU=Zeigt eine Liste aller Ihrer Kontakte an.;
@@ -96,21 +76,45 @@
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5052;
                       Image=CustomerContact }
-      { 26      ;1   ;Action    ;
-                      CaptionML=[DEU=Debitoren;
-                                 ENU=Customers];
-                      ToolTipML=[DEU=Öffnet die Liste der Debitoren.;
-                                 ENU=Open the list of customers.];
-                      ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 22;
-                      Image=Customer }
-      { 41      ;1   ;Action    ;
+      { 25      ;1   ;Action    ;
                       CaptionML=[DEU=Verkaufschancen;
                                  ENU=Opportunities];
                       ToolTipML=[DEU=Zeigt die Verkaufschancen für den Kontakt an, die von Verkäufern bearbeitet werden. Verkaufschancen benötigen einen Kontakt und können mit Kampagnen verbunden werden.;
                                  ENU=View the sales opportunities that are handled by salespeople for the contact. Opportunities must involve a contact and can be linked to campaigns.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5123 }
+      { 5       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebote;
+                                 ENU=Sales Quotes];
+                      ToolTipML=[DEU=Debitoren Angebote machen, bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Während der Verhandlung mit einem Debitor können Sie das Verkaufsangebot je nach Bedarf ändern und neu senden. Wenn der Debitor das Angebot akzeptiert, wandeln Sie das Verkaufsangebot in eine Verkaufsrechnung oder einen Verkaufsauftrag um, in der/dem Sie den Verkauf abwickeln.;
+                                 ENU=Make offers to customers to sell certain products on certain delivery and payment terms. While you negotiate with a customer, you can change and resend the sales quote as much as needed. When the customer accepts the offer, you convert the sales quote to a sales invoice or a sales order in which you process the sale.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 9300;
+                      Image=Quote }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders];
+                      ToolTipML=[DEU=Dokumentieren Sie Ihre Vereinbarungen mit Debitoren, um bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Verkaufsaufträge ermöglichen Ihnen im Gegensatz zu Verkaufsrechnungen Teillieferungen, Direktlieferungen von Ihrem Kreditor an Ihren Debitor, das Starten des Lagerdurchlaufs und das Drucken verschiedener kundenrelevanter Belege. Die Fakturierung ist in den Verkaufsauftragsprozess integriert.;
+                                 ENU=Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 9305;
+                      Image=Order }
+      { 41      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 23      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
+                                 ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 31;
+                      Image=Item }
       { 9       ;1   ;Action    ;
                       CaptionML=[DEU=Aktive Segmente;
                                  ENU=Active Segments];
@@ -125,16 +129,17 @@
                                  ENU=View a list of the segments that you have logged.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5139 }
-      { 8       ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsprozesse;
-                                 ENU=Sales Cycles];
-                      ToolTipML=[DEU=Zeigt die verschiedenen Verkaufsprozesse, die Sie verwenden, um Verkaufschancen zu verwalten.;
-                                 ENU=View the different sales cycles that you use to manage sales opportunities.];
+      { 53      ;1   ;Action    ;
+                      CaptionML=[DEU=Kampagnen;
+                                 ENU=Campaigns];
+                      ToolTipML=[DEU=Zeigt eine Liste aller Ihrer Kampagnen an.;
+                                 ENU=View a list of all your campaigns.];
                       ApplicationArea=#RelationshipMgmt;
-                      RunObject=Page 5119 }
+                      RunObject=Page 5087;
+                      Image=Campaign }
       { 28      ;1   ;Action    ;
-                      CaptionML=[DEU=Vertriebsmitarbeiter;
-                                 ENU=Sales Persons];
+                      CaptionML=[DEU=Verkäufer;
+                                 ENU=Salespersons];
                       ToolTipML=[DEU=Zeigt eine Liste Ihrer Verkäufer an.;
                                  ENU=View a list of your sales people.];
                       ApplicationArea=#Suite,#RelationshipMgmt;
@@ -152,6 +157,13 @@
                                  ENU=View a list of your sales people and your purchasers.];
                       ApplicationArea=#Suite,#RelationshipMgmt;
                       RunObject=Page 14 }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Debitorenpreisgruppen;
+                                 ENU=Customer Price Groups];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste Ihrer Debitorenpreisgruppen an.;
+                                 ENU=View a list of your customer price groups.];
+                      ApplicationArea=#Suite,#RelationshipMgmt;
+                      RunObject=Page 7 }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Debitorenrechnungsrabatte;
                                  ENU=Cust. Invoice Discounts];
@@ -173,6 +185,13 @@
                                  ENU=View or edit discount group codes that you can use as criteria when you grant special discounts to customers.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 513 }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsprozesse;
+                                 ENU=Sales Cycles];
+                      ToolTipML=[DEU=Zeigt die verschiedenen Verkaufsprozesse, die Sie verwenden, um Verkaufschancen zu verwalten.;
+                                 ENU=View the different sales cycles that you use to manage sales opportunities.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5119 }
       { 7       ;1   ;ActionGroup;
                       CaptionML=[DEU=Analyse;
                                  ENU=Analysis] }
@@ -181,14 +200,21 @@
                                  ENU=Sales Analysis Reports];
                       ToolTipML=[DEU=Analysiert die Entwicklung der Verkäufe anhand der ausgewählten Schlüsselindikatoren für die Verkaufsperformance, beispielsweise den Verkaufsumsatz in Beträgen und Mengen, die Beitragsspanne oder den Status der aktuellen Verkäufe gegenüber dem Budget. Sie können den Bericht auch verwenden, um durchschnittliche VK-Preise zu analysieren und die Verkaufsperformance der Verkaufsabteilung zu bewerten.;
                                  ENU=Analyze the dynamics of your sales according to key sales performance indicators that you select, for example, sales turnover in both amounts and quantities, contribution margin, or progress of actual sales against the budget. You can also use the report to analyze your average sales prices and evaluate the sales performance of your sales force.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9376 }
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsanalyse nach Dimensionen;
                                  ENU=Sales Analysis by Dimensions];
+                      ToolTipML=[DEU=Zeigt die Verkaufsbeträge in Sachkonten nach deren Dimensionswerten und anderen Filtern an, die in einer Analyseansicht definiert und in einem Matrixfenster angezeigt wurden.;
+                                 ENU=View sales amounts in G/L accounts by their dimension values and other filters that you define in an analysis view and then show in a matrix window.];
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 9371 }
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=Verkaufsbudgets;
                                  ENU=Sales Budgets];
+                      ToolTipML=[DEU=Geben Sie Artikelverkaufswerte vom Typ Betrag, Menge oder Kosten für die erwarteten Artikelverkäufe in verschiedenen Zeitperioden ein. Sie können Verkaufsbudgets nach Artikeln, Debitoren, Debitorengruppen oder anderen Dimensionen in Ihrem Unternehmen erstellen. Die resultierenden Verkaufsbudgets können hier geprüft werden oder in Vergleichen mit tatsächlichen Verkaufszahlen in Verkaufsanalyseberichten verwendet werden.;
+                                 ENU=Enter item sales values of type amount, quantity, or cost for expected item sales in different time periods. You can create sales budgets by items, customers, customer groups, or other dimensions in your business. The resulting sales budgets can be reviewed here or they can be used in comparisons with actual sales data in sales analysis reports.];
+                      ApplicationArea=#SalesBudget;
                       RunObject=Page 9374 }
       { 38      ;2   ;Action    ;
                       CaptionML=[DEU=Kontakte;
@@ -201,25 +227,61 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Debitoren;
                                  ENU=Customers];
-                      ToolTipML=[DEU=Öffnet die Liste der Debitoren.;
-                                 ENU=Open the list of customers.];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 22;
                       Image=Customer }
       { 49      ;1   ;ActionGroup;
                       CaptionML=[DEU=Self-Service;
                                  ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeittabellen und Zuweisungen.;
+                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
                                  ENU=Manage your time sheets and assignments.];
                       Image=HumanResources }
       { 36      ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise;
                                  ENU=Time Sheets];
-                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
-                                 ENU=View all time sheets.];
+                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
+                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       Gesture=None }
+      { 48      ;2   ;Action    ;
+                      Name=Page Time Sheet List Open;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
+      { 47      ;2   ;Action    ;
+                      Name=Page Time Sheet List Submitted;
+                      CaptionML=[DEU=Übermittelt;
+                                 ENU=Submitted];
+                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
+                                 ENU=View submitted time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
+      { 37      ;2   ;Action    ;
+                      Name=Page Time Sheet List Rejected;
+                      CaptionML=[DEU=Abgelehnt;
+                                 ENU=Rejected];
+                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
+                                 ENU=View rejected time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
+      { 35      ;2   ;Action    ;
+                      Name=Page Time Sheet List Approved;
+                      CaptionML=[DEU=Genehmigt;
+                                 ENU=Approved];
+                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
+                                 ENU=View approved time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 42      ;1   ;ActionGroup;
@@ -255,14 +317,24 @@
                       RunObject=Page 5091;
                       Image=Segment;
                       RunPageMode=Create }
+      { 54      ;2   ;Action    ;
+                      Name=NewCampaign;
+                      CaptionML=[DEU=Kampagne;
+                                 ENU=Campaign];
+                      ToolTipML=[DEU=Neue Kampagne erstellen;
+                                 ENU=Create a new campaign];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5086;
+                      Image=Campaign;
+                      RunPageMode=Create }
       { 44      ;1   ;ActionGroup;
                       CaptionML=[DEU=Verkaufspreise;
                                  ENU=Sales Prices] }
-      { 37      ;2   ;Action    ;
+      { 26      ;2   ;Action    ;
                       CaptionML=[DEU=VK-Preis&vorschlag;
                                  ENU=Sales Price &Worksheet];
-                      ToolTipML=[DEU=Ändert den VK-Preis für mindestens einen Artikel oder ändert die Preisvereinbarung für mindestens einen Debitor.;
-                                 ENU=Change the unit price for one or more items or change the price agreement for one or more customers.];
+                      ToolTipML=[DEU=Verwaltung von Verkaufspreisen für individuelle Debitoren, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne.;
+                                 ENU=Manage sales prices for individual customers, for a group of customers, for all customers, or for a campaign.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 7023;
                       Image=PriceWorksheet }
@@ -277,11 +349,24 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=VK-Zei&lenrabatte;
                                  ENU=Sales Line &Discounts];
-                      ToolTipML=[DEU=Zeigen Sie die verfügbaren VK-Zeilenrabatte an. Diese Rabattvereinbarungen können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
-                                 ENU=View the sales line discounts that are available. These discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.];
+                      ToolTipML=[DEU=Verkaufszeilenrabatte anzeigen oder bearbeiten, die Sie gewähren, wenn bestimmte Bedingungen erfüllt sind, wie etwa Debitor, Menge oder Enddatum. Die Rabattvereinbarungen können für individuelle Debitoren, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
+                                 ENU=View or edit sales line discounts that you grant when certain conditions are met, such as customer, quantity, or ending date. The discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 7004;
                       Image=SalesLineDisc }
+      { 29      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Flow;
+                                 ENU=Flow] }
+      { 27      ;2   ;Action    ;
+                      Name=Manage Flows;
+                      CaptionML=[DEU=Workflows verwalten;
+                                 ENU=Manage Flows];
+                      ToolTipML=[DEU=Mit Flow erstellte automatische Workflows anzeigen oder bearbeiten.;
+                                 ENU=View or edit automated workflows created with Flow.;
+                                 ENG=View and manage your flows.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 6401;
+                      Image=Flow }
     }
   }
   CONTROLS
@@ -317,6 +402,11 @@
     { 2   ;1   ;Part      ;
                 ApplicationArea=#RelationshipMgmt;
                 PagePartID=Page6303;
+                PartType=Page }
+
+    { 56  ;1   ;Part      ;
+                ApplicationArea=#RelationshipMgmt;
+                PagePartID=Page9078;
                 PartType=Page }
 
   }

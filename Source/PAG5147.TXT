@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,20 @@
                       OnAction=BEGIN
                                  LogCall;
                                  CurrPage.CLOSE;
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=OpenCommentsPage;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowComment;
                                END;
                                 }
     }
@@ -207,6 +221,7 @@
                            ENU=Campaign Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Kampagne für das Segment an. Die Beschreibung wird von der Kampagnenkarte übernommen.;
                            ENU=Specifies a description of the campaign that is related to the segment. The description is copied from the campaign card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Description";
                 TableRelation=Campaign;
                 Importance=Promoted;
@@ -228,6 +243,7 @@
                            ENU=Campaign Target];
                 ToolTipML=[DEU=Gibt an, dass das Segment in dieser Aktivität das Ziel einer Kampagne ist. Hiermit wird die Rücklaufrate einer Kampagne gemessen.;
                            ENU=Specifies that the segment involved in this interaction is the target of a campaign. This is used to measure the response rate of a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Target";
                 Importance=Additional;
                 Editable=CampaignTargetEditable }
@@ -237,6 +253,7 @@
                            ENU=Campaign Response];
                 ToolTipML=[DEU=Gibt an, dass die für das Segment erstellte Aktivität die Reaktion auf eine Kampagne ist. Dies können z. B. Coupons sein, die als Reaktion auf eine Kampagne verschickt werden.;
                            ENU=Specifies that the interaction created for the segment is the response to a campaign. For example, coupons that are sent as a response to a campaign.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign Response";
                 Importance=Additional;
                 Editable=CampaignResponseEditable }

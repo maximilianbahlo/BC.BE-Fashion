@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -1924,7 +1924,7 @@
       ELSE
         OppositeSignAmount := TotalAmount[Sign::Positive];
       IF (IsPostingDateBeforePmtDate OR AcceptedPmtTolerance) AND
-         (ABS(AmountPaid - AmountPmtTolerance - RemPmtDiscPossible) >= ABS(AmountDue - OppositeSignAmount))
+         (ABS(AmountPaid + AmountPmtTolerance - RemPmtDiscPossible) >= ABS(AmountDue - OppositeSignAmount))
       THEN BEGIN
         IF IsPostingDateBeforePmtDate THEN
           AmountDiscounted := -RemPmtDiscPossible
@@ -2396,7 +2396,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2404,6 +2404,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>81da1a93-6a8c-4b5c-873e-243bdfd86bfe</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -2946,7 +2947,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>#ff0000</Color>
@@ -3003,7 +3004,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!USE001Err.Value)</Value>
+                                                    <Value>=first(Fields!USE001Err.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3050,7 +3051,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3098,7 +3099,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3127,7 +3128,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!DocumentCaption.Value)</Value>
+                                                    <Value>=First(Fields!DocumentCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3163,7 +3164,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3194,7 +3195,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!AccountCaption.Value)</Value>
+                                                    <Value>=First(Fields!AccountCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3231,7 +3232,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3265,7 +3266,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Bal__AccountCaption.Value)</Value>
+                                                    <Value>=First(Fields!Bal__AccountCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3301,7 +3302,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3342,7 +3343,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Posting_Date_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Posting_Date_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3370,7 +3371,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Document_Type_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Document_Type_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3398,7 +3399,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Document_No__Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Document_No__Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3426,7 +3427,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Bank_Payment_Type_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Bank_Payment_Type_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3455,7 +3456,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Account_Type_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Account_Type_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3483,7 +3484,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Account_No__Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Account_No__Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3513,7 +3514,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line_DescriptionCaption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line_DescriptionCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3544,7 +3545,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Account_Type_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Account_Type_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3574,7 +3575,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Bal__Account_No__Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Bal__Account_No__Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3602,7 +3603,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -3629,7 +3630,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line_AmountCaption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line_AmountCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3660,7 +3661,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3697,7 +3698,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Posting_Date_.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Posting_Date_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>d</Format>
@@ -3729,7 +3730,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Document_Type_.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Document_Type_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3758,7 +3759,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Document_No__.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Document_No__.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3789,7 +3790,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Bank_Payment_Type_.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Bank_Payment_Type_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3819,7 +3820,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Account_Type_.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Account_Type_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3848,7 +3849,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Account_No__.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Account_No__.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3881,7 +3882,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Cust_Vend_Name.Value</Value>
+                                                    <Value>=Fields!Cust_Vend_Name.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3913,7 +3914,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Bal__Account_Type_.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Bal__Account_Type_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3943,7 +3944,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Bal__Account_No__.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Bal__Account_No__.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -3973,7 +3974,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4013,7 +4014,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -4042,7 +4043,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Applies_to_Doc__Type_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Applies_to_Doc__Type_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4069,7 +4070,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Applies_to_Doc__No__Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Applies_to_Doc__No__Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4101,7 +4102,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Due_Date_Caption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line__Due_Date_Caption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4130,7 +4131,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line_DescriptionCaption.Value)</Value>
+                                                    <Value>=First(Fields!Gen__Journal_Line_DescriptionCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4159,7 +4160,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!AmountDueCaption.Value)</Value>
+                                                    <Value>=First(Fields!AmountDueCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4191,7 +4192,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!AmountDiscountedCaption.Value)</Value>
+                                                    <Value>=First(Fields!AmountDiscountedCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4221,7 +4222,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!AmountPmtDiscToleranceCaption.Value)</Value>
+                                                    <Value>=First(Fields!AmountPmtDiscToleranceCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4252,7 +4253,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!AmountPmtToleranceCaption.Value)</Value>
+                                                    <Value>=First(Fields!AmountPmtToleranceCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4283,7 +4284,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4321,7 +4322,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -4349,7 +4350,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Gen__Journal_Line__Applies_to_Doc__Type_.Value</Value>
+                                                    <Value>=Fields!Gen__Journal_Line__Applies_to_Doc__Type_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4377,7 +4378,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Gen__Journal_Line__Applies_to_Doc__No__.Value</Value>
+                                                    <Value>=Fields!Gen__Journal_Line__Applies_to_Doc__No__.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4409,7 +4410,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Gen__Journal_Line__Due_Date_.Value</Value>
+                                                    <Value>=Fields!Gen__Journal_Line__Due_Date_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>d</Format>
@@ -4440,7 +4441,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Gen__Journal_Line_Description.Value</Value>
+                                                    <Value>=Fields!Gen__Journal_Line_Description.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4470,7 +4471,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountDue.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountDue.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountDueFormat.Value</Format>
@@ -4503,7 +4504,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountDiscounted.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountDiscounted.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountDiscountedFormat.Value</Format>
@@ -4534,7 +4535,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPmtDiscTolerance.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPmtDiscTolerance.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPmtDiscToleranceFormat.Value</Format>
@@ -4565,7 +4566,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPmtTolerance.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPmtTolerance.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPmtToleranceFormat.Value</Format>
@@ -4596,7 +4597,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPaid___AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPaid___AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPaid___AmountDiscounted___AmountPmtDiscTolerance___AmountPmtToleranceFormat.Value</Format>
@@ -4627,7 +4628,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Gen__Journal_Line__Currency_Code_.Value</Value>
+                                                    <Value>=Fields!Gen__Journal_Line__Currency_Code_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4666,7 +4667,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -4694,7 +4695,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Cust__Ledger_Entry__Document_Type_.Value</Value>
+                                                    <Value>=Fields!Cust__Ledger_Entry__Document_Type_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4724,7 +4725,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Cust__Ledger_Entry__Document_No__.Value</Value>
+                                                    <Value>=Fields!Cust__Ledger_Entry__Document_No__.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4754,7 +4755,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Cust__Ledger_Entry__Due_Date_.Value</Value>
+                                                    <Value>=Fields!Cust__Ledger_Entry__Due_Date_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>d</Format>
@@ -4785,7 +4786,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Cust__Ledger_Entry_Description.Value</Value>
+                                                    <Value>=Fields!Cust__Ledger_Entry_Description.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -4815,7 +4816,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!Remaining_Amount_.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!Remaining_Amount_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!Remaining_Amount_Format.Value</Format>
@@ -4848,7 +4849,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountDiscounted_Control3033.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountDiscounted_Control3033.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountDiscounted_Control3033Format.Value</Format>
@@ -4879,7 +4880,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPmtDiscTolerance_Control3050.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPmtDiscTolerance_Control3050.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPmtDiscTolerance_Control3050Format.Value</Format>
@@ -4910,7 +4911,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPmtTolerance_Control3049.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPmtTolerance_Control3049.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPmtTolerance_Control3049Format.Value</Format>
@@ -4941,7 +4942,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!Amount_to_Apply____AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance_.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!Amount_to_Apply____AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!Amount_to_Apply____AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance_Format.Value</Format>
@@ -4972,7 +4973,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Cust__Ledger_Entry__Currency_Code_.Value</Value>
+                                                    <Value>=Fields!Cust__Ledger_Entry__Currency_Code_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5007,7 +5008,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -5035,7 +5036,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Vendor_Ledger_Entry__Document_Type_.Value</Value>
+                                                    <Value>=Fields!Vendor_Ledger_Entry__Document_Type_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5063,7 +5064,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Vendor_Ledger_Entry__Document_No__.Value</Value>
+                                                    <Value>=Fields!Vendor_Ledger_Entry__Document_No__.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5092,7 +5093,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Vendor_Ledger_Entry__Due_Date_.Value</Value>
+                                                    <Value>=Fields!Vendor_Ledger_Entry__Due_Date_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>d</Format>
@@ -5123,7 +5124,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Vendor_Ledger_Entry_Description.Value</Value>
+                                                    <Value>=Fields!Vendor_Ledger_Entry_Description.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5153,7 +5154,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!Remaining_Amount__Control3035.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!Remaining_Amount__Control3035.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!Remaining_Amount__Control3035Format.Value</Format>
@@ -5186,7 +5187,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountDiscounted_Control3037.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountDiscounted_Control3037.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountDiscounted_Control3037Format.Value</Format>
@@ -5217,7 +5218,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPmtDiscTolerance_Control3052.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPmtDiscTolerance_Control3052.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPmtDiscTolerance_Control3052Format.Value</Format>
@@ -5248,7 +5249,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!AmountPmtTolerance_Control3051.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!AmountPmtTolerance_Control3051.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!AmountPmtTolerance_Control3051Format.Value</Format>
@@ -5279,7 +5280,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Fields!Amount_to_Apply____AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance__Control3036.Value)</Value>
+                                                    <Value>=code.BlankZero(Fields!Amount_to_Apply____AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance__Control3036.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!Amount_to_Apply____AmountDiscounted___AmountPmtDiscTolerance___AmountPmtTolerance__Control3036Format.Value</Format>
@@ -5310,7 +5311,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Vendor_Ledger_Entry__Currency_Code_.Value</Value>
+                                                    <Value>=Fields!Vendor_Ledger_Entry__Currency_Code_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5345,7 +5346,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ErrorText_Number_Caption.Value</Value>
+                                                    <Value>=Fields!ErrorText_Number_Caption.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5373,7 +5374,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ErrorText_Number_.Value</Value>
+                                                    <Value>=Fields!ErrorText_Number_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5419,7 +5420,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -5452,7 +5453,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!Unapplied_AmountsCaption.Value)</Value>
+                                                    <Value>=first(Fields!Unapplied_AmountsCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -5482,7 +5483,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -5512,7 +5513,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=last(Fields!Amount___TotalAmountDiscounted___TotalAmountPmtDiscTolerance___TotalAmountPmtTolerance___AmountApplied.Value)</Value>
+                                                    <Value>=last(Fields!Amount___TotalAmountDiscounted___TotalAmountPmtDiscTolerance___TotalAmountPmtTolerance___AmountApplied.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!Amount___TotalAmountDiscounted___TotalAmountPmtDiscTolerance___TotalAmountPmtTolerance___AmountAppliedFormat.Value</Format>
@@ -5542,7 +5543,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!Amount___TotalAmountDiscounted___TotalAmountPmtDiscTolerance___TotalAmountPmtTolerance___AmountAppliedFormat.Value</Format>
@@ -5578,7 +5579,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -5610,7 +5611,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!STRSUBSTNO_USE003Err__Document_Type___Document_No___.Value)</Value>
+                                                    <Value>=first(Fields!STRSUBSTNO_USE003Err__Document_Type___Document_No___.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5642,7 +5643,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(Last(Fields!TotalAmountDiscounted.value))</Value>
+                                                    <Value>=code.BlankZero(Last(Fields!TotalAmountDiscounted.value))</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5674,7 +5675,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(last(Fields!TotalAmountPmtDiscTolerance.Value))</Value>
+                                                    <Value>=code.BlankZero(last(Fields!TotalAmountPmtDiscTolerance.Value))</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5707,7 +5708,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=code.BlankZero(last(Fields!TotalAmountPmtTolerance.Value))</Value>
+                                                    <Value>=code.BlankZero(last(Fields!TotalAmountPmtTolerance.Value))</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5740,7 +5741,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=last(Fields!TotalAmount.Value)</Value>
+                                                    <Value>=last(Fields!TotalAmount.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5772,7 +5773,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=last(Fields!Gen__Journal_Line__Currency_Code_.Value)</Value>
+                                                    <Value>=last(Fields!Gen__Journal_Line__Currency_Code_.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5810,7 +5811,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -5860,7 +5861,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -5908,7 +5909,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=First(Fields!STRSUBSTNO_USE002Err__Journal_Template_Name___Journal_Batch_Name__.Value)</Value>
+                                                        <Value>=First(Fields!STRSUBSTNO_USE002Err__Journal_Template_Name___Journal_Batch_Name__.Value)</Value>
                                                         <Style>
                                                           <FontSize>7pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -5933,7 +5934,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=First(Fields!Gen__Journal_Line__Amount__LCY__Caption.Value)</Value>
+                                                        <Value>=First(Fields!Gen__Journal_Line__Amount__LCY__Caption.Value)</Value>
                                                         <Style>
                                                           <FontSize>7pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -5960,7 +5961,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=last(Fields!AmountLcy.Value)</Value>
+                                                        <Value>=last(Fields!AmountLcy.Value)</Value>
                                                         <Style>
                                                           <FontSize>7pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -5988,7 +5989,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto" />
+                                                        <Value />
                                                         <Style>
                                                           <FontSize>7pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -6015,7 +6016,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=last(Fields!Gen__Journal_Line__Balance__LCY__Caption.Value)</Value>
+                                                        <Value>=last(Fields!Gen__Journal_Line__Balance__LCY__Caption.Value)</Value>
                                                         <Style>
                                                           <FontSize>7pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -6042,7 +6043,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=last(Fields!AmountBalLcy.Value)</Value>
+                                                        <Value>=last(Fields!AmountBalLcy.Value)</Value>
                                                         <Style>
                                                           <FontSize>7pt</FontSize>
                                                           <FontWeight>Bold</FontWeight>
@@ -6099,7 +6100,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -6145,7 +6146,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -6363,7 +6364,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ReconciliationCaption.Value</Value>
+                                                    <Value>=Fields!ReconciliationCaption.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -6402,7 +6403,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -6441,7 +6442,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">= Fields!GLAccNetChange__No__Caption.Value</Value>
+                                                    <Value>= Fields!GLAccNetChange__No__Caption.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -6471,7 +6472,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange_NameCaption.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange_NameCaption.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -6502,7 +6503,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange__Net_Change_in_Jnl__Caption.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange__Net_Change_in_Jnl__Caption.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -6533,7 +6534,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange__Balance_after_Posting_Caption.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange__Balance_after_Posting_Caption.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -6564,7 +6565,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -6601,7 +6602,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange__No__.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange__No__.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -6631,7 +6632,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange_Name.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange_Name.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                     </Style>
@@ -6662,7 +6663,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange__Net_Change_in_Jnl__.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange__Net_Change_in_Jnl__.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!GLAccNetChange__Net_Change_in_Jnl__Format.Value</Format>
@@ -6694,7 +6695,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GLAccNetChange__Balance_after_Posting_.Value</Value>
+                                                    <Value>=Fields!GLAccNetChange__Balance_after_Posting_.Value</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!GLAccNetChange__Balance_after_Posting_Format.Value</Format>
@@ -6726,7 +6727,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Format>=Fields!GLAccNetChange__Balance_after_Posting_Format.Value</Format>
@@ -6816,7 +6817,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=first(Fields!Gen__Journal_Line__TABLECAPTION__________GenJnlLineFilter.Value)</Value>
+                                      <Value>=first(Fields!Gen__Journal_Line__TABLECAPTION__________GenJnlLineFilter.Value)</Value>
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -6908,7 +6909,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(6)</Value>
+                      <Value>=Code.GetData(6)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -6933,7 +6934,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(4)</Value>
+                      <Value>=Code.GetData(4)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -6959,7 +6960,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(3)</Value>
+                      <Value>=Code.GetData(3)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -6987,7 +6988,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(7)</Value>
+                      <Value>=Code.GetData(7)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -7014,7 +7015,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(5)</Value>
+                      <Value>=Code.GetData(5)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -7041,7 +7042,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(2)</Value>
+                      <Value>=Code.GetData(2)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -7067,7 +7068,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!ExecutionTime</Value>
+                      <Value>=Globals!ExecutionTime</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>f</Format>
@@ -7098,7 +7099,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=User!UserID</Value>
+                      <Value>=User!UserID</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -7128,7 +7129,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">= Code.GetGroupPageNumber(Code.IsNewPage(Code.GetData(5),Code.GetData(7)),Globals!PageNumber)</Value>
+                      <Value>= Code.GetGroupPageNumber(Code.IsNewPage(Code.GetData(5),Code.GetData(7)),Globals!PageNumber)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>

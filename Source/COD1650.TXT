@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE DeployManifests@2(Username@1002 : Text[80];Password@1003 : Text[30]) : Boolean;
     VAR
       AddinDeploymentHelper@1000 : Codeunit 1640;
@@ -23,6 +24,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE DeployManifestsWithExchangeEndpoint@3(Username@1002 : Text[80];Password@1003 : Text[30];Endpoint@1004 : Text[250]) : Boolean;
     VAR
       AddinDeploymentHelper@1001 : Codeunit 1640;

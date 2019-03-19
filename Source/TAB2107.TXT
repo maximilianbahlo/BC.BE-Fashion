@@ -1,0 +1,62 @@
+﻿OBJECT Table 2107 O365 Customer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Debitor;
+               ENU=O365 Customer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 8   ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+                                                              ENU=Contact] }
+    { 55  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 59  ;   ;Balance (LCY)       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Customer No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Saldo (MW);
+                                                              ENU=Balance (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 67  ;   ;Balance Due (LCY)   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Customer No.=FIELD(No.),
+                                                                                                                      Posting Date=FIELD(UPPERLIMIT(Date Filter)),
+                                                                                                                      Initial Entry Due Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Fälliger Saldo (MW);
+                                                              ENU=Balance Due (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 75  ;   ;Inv. Amounts (LCY)  ;Decimal       ;CaptionML=[DEU=Fakturierter Betrag (MW);
+                                                              ENU=Inv. Amounts (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 140 ;   ;Image               ;Media         ;ExtendedDatatype=Person;
+                                                   CaptionML=[DEU=Abbildung;
+                                                              ENU=Image] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;No.,Name,Inv. Amounts (LCY),Contact,Balance Due (LCY),Image }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

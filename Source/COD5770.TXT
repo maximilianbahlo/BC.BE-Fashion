@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       OldLocationCode@1001 : Code[10];
       First@1000 : Boolean;
 
+    [External]
     PROCEDURE Release@1(ServiceHeader@1000 : Record 5900);
     VAR
       WhseType@1001 : 'Inbound,Outbound';
@@ -44,10 +45,8 @@
             ELSE
               WhseType := WhseType::Inbound;
 
-            IF First OR (ServiceLine."Location Code" <> OldLocationCode) OR
-               (WhseType <> OldWhseType)
-            THEN
-              CreateWhseRqst(ServiceHeader,WhseType);
+            IF First OR (ServiceLine."Location Code" <> OldLocationCode) OR (WhseType <> OldWhseType) THEN
+              CreateWhseRqst(ServiceHeader,ServiceLine,WhseType);
 
             First := FALSE;
             OldLocationCode := ServiceLine."Location Code";
@@ -59,6 +58,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Reopen@2(ServiceHeader@1000 : Record 5900);
     VAR
       WhseRqst@1001 : Record 5765;
@@ -75,7 +75,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateWhseRqst@3(VAR ServiceHeader@1000 : Record 5900;WhseType@1002 : 'Inbound,Outbound');
+    LOCAL PROCEDURE CreateWhseRqst@3(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1003 : Record 5902;WhseType@1002 : 'Inbound,Outbound');
     VAR
       ServiceLine2@1001 : Record 5902;
     BEGIN
@@ -107,6 +107,7 @@
           "Shipment Method Code" := ServiceHeader."Shipment Method Code";
           "Shipping Agent Code" := ServiceHeader."Shipping Agent Code";
           "Completely Handled" := CalcCompletelyShipped(ServiceLine);
+          OnBeforeCreateWhseRequest(WhseRqst,ServiceHeader,ServiceLine);
           IF NOT INSERT THEN
             MODIFY;
         END;
@@ -138,6 +139,11 @@
         SETRANGE("Source No.",ServiceHeader."No.");
         SETRANGE("Document Status",Status);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseRequest@6(VAR WarehouseRequest@1000 : Record 5765;ServiceHeader@1001 : Record 5900;ServiceLine@1002 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

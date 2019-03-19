@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -24,100 +24,100 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Order No." }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
-                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferbenachrichtigung buchen möchten.;
+                           ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE }
 
     { 1140009;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
 
     { 1140011;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
-                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
+                           ENU=Specifies the unit of measure used for the item, for example bottle or piece.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure" }
 
     { 1140015;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Reorder Quantity" }
 
     { 1140017;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Remaining Quantity" }
 
     { 1140019;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Order Date" }
 
     { 1140021;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Del. Rem. Date Field" }
 
     { 1140023;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
-                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                ToolTipML=[DEU="Gibt das Datum an, an dem der Kreditor Ihre Bestellung liefern soll. Das Feld wird verwendet, um das späteste Datum zu berechnen, an dem Sie bestellen können (Formel: Eingangsdatum - Beschaffungszeit = Bestelldatum). Wenn Sie die Lieferung nicht an einem bestimmten Tag erfolgen muss, können Sie das Feld leer lassen.";
+                           ENU="Specifies the date that you want the vendor to deliver your order. The field is used to calculate the latest date you can order, as follows: requested receipt date - lead time calculation = order date. If you do not need delivery on a specific date, you can leave the field blank."];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requested Receipt Date" }
 
     { 1140025;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
-                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor die Lieferung der Bestellung zugesagt hat.;
+                           ENU=Specifies the date that the vendor has promised to deliver the order.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Promised Receipt Date" }
 
     { 1140027;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Expected Receipt Date" }
 
     { 1140029;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Days overdue" }
 
     { 1140031;2;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferbenachrichtigung an.;
                            ENU=Specifies the value of the same field in the original delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;

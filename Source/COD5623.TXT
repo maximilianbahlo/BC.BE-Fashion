@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       AccountingPeriod@1008 : Record 50;
       FiscalYearStartDate@1009 : Date;
 
+    [External]
     PROCEDURE MoveFAEntries@1(FADeprBook@1000 : Record 5612);
     BEGIN
       CLEARALL;
@@ -101,6 +102,7 @@
       MoveFAInsuranceEntries(FADeprBook."FA No.");
     END;
 
+    [External]
     PROCEDURE MoveInsuranceEntries@3(Insurance@1000 : Record 5628);
     BEGIN
       WITH InsCoverageLedgEntry DO BEGIN
@@ -117,6 +119,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MoveFAInsuranceEntries@6(FANo@1000 : Code[20]);
     BEGIN
       WITH InsCoverageLedgEntry DO BEGIN
@@ -131,6 +134,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ChangeBudget@5(FA@1000 : Record 5600);
     BEGIN
       FALedgEntry.RESET;

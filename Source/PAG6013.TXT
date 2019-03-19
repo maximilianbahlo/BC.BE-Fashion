@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
                       Name=UpdateCapacity;
                       CaptionML=[DEU=&Kapazität aktualisieren;
                                  ENU=Update &Capacity];
+                      ToolTipML=[DEU=Die Kapazität basierend auf den im Fenster vorgenommenen Änderungen aktualisieren.;
+                                 ENU=Update the capacity based on the changes you have made in the window.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Approve;
                       PromotedCategory=Process;
@@ -121,11 +124,17 @@
     { 41  ;2   ;Field     ;
                 CaptionML=[DEU=Startdatum;
                            ENU=Starting Date];
+                ToolTipML=[DEU=Gibt das Startdatum der Periode an, für die Sie die Kapazität ändern möchten.;
+                           ENU=Specifies the starting date for the time period for which you want to change capacity.];
+                ApplicationArea=#Jobs;
                 SourceExpr=StartDate }
 
     { 45  ;2   ;Field     ;
                 CaptionML=[DEU=Enddatum;
                            ENU=Ending Date];
+                ToolTipML=[DEU=Gibt das Enddatum für die Ressourcenkapazität an.;
+                           ENU=Specifies the end date relating to the resource capacity.];
+                ApplicationArea=#Jobs;
                 SourceExpr=EndDate;
                 OnValidate=BEGIN
                              IF StartDate > EndDate THEN
@@ -136,6 +145,9 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Arbeitszeitvorlage;
                            ENU=Work-Hour Template];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden pro Woche an: 30, 36 oder 40.;
+                           ENU=Specifies the number of hours in the work week: 30, 36, or 40.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateCode;
                 TableRelation="Work-Hour Template";
                 LookupPageID=Work-Hour Templates;
@@ -147,6 +159,9 @@
     { 23  ;2   ;Field     ;
                 CaptionML=[DEU=Montag;
                            ENU=Monday];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Montag an.;
+                           ENU=Specifies the number of work-hours on Monday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Monday;
                 MinValue=0;
                 MaxValue=24;
@@ -158,6 +173,9 @@
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=Dienstag;
                            ENU=Tuesday];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Dienstag an.;
+                           ENU=Specifies the number of work-hours on Tuesday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Tuesday;
                 MinValue=0;
                 MaxValue=24;
@@ -169,6 +187,9 @@
     { 29  ;2   ;Field     ;
                 CaptionML=[DEU=Mittwoch;
                            ENU=Wednesday];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Mittwoch an.;
+                           ENU=Specifies the number of work-hours on Wednesday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Wednesday;
                 MinValue=0;
                 MaxValue=24;
@@ -180,6 +201,9 @@
     { 31  ;2   ;Field     ;
                 CaptionML=[DEU=Donnerstag;
                            ENU=Thursday];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Donnerstag an.;
+                           ENU=Specifies the number of work-hours on Thursday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Thursday;
                 MinValue=0;
                 MaxValue=24;
@@ -191,6 +215,9 @@
     { 33  ;2   ;Field     ;
                 CaptionML=[DEU=Freitag;
                            ENU=Friday];
+                ToolTipML=[DEU=Gibt den Arbeitszeitplan für Freitag an.;
+                           ENU=Specifies the work-hour schedule for Friday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Friday;
                 MinValue=0;
                 MaxValue=24;
@@ -202,6 +229,9 @@
     { 35  ;2   ;Field     ;
                 CaptionML=[DEU=Samstag;
                            ENU=Saturday];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Freitag an.;
+                           ENU=Specifies the number of work-hours on Friday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Saturday;
                 MinValue=0;
                 MaxValue=24;
@@ -213,6 +243,9 @@
     { 37  ;2   ;Field     ;
                 CaptionML=[DEU=Sonntag;
                            ENU=Sunday];
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Samstag an.;
+                           ENU=Specifies the number of work-hours on Saturday.];
+                ApplicationArea=#Jobs;
                 SourceExpr=WorkTemplateRec.Sunday;
                 MinValue=0;
                 MaxValue=24;
@@ -224,6 +257,9 @@
     { 39  ;2   ;Field     ;
                 CaptionML=[DEU=Stunden pro Woche;
                            ENU=Week Total];
+                ToolTipML=[DEU=Gibt die Gesamtanzahl der Stunden pro Woche an. Die Gesamtsumme wird automatisch berechnet.;
+                           ENU=Specifies the total number of hours for the week. The total is calculated automatically.];
+                ApplicationArea=#Jobs;
                 DecimalPlaces=0:5;
                 SourceExpr=WeekTotal;
                 Editable=FALSE }

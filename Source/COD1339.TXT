@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
       UnappliedErr@1001 : TextConst 'DEU=Sie können diese gebuchte Verkaufsgutschrift nicht stornieren, da sie vollständig oder teilweise ausgeglichen wurde.\\Zum Stornieren einer ausgeglichenen Verkaufsgutschrift müssen Sie den Ausgleich aller ausgeglichenen Posten manuell aufheben.;ENU=You cannot cancel this posted sales credit memo because it is fully or partially applied.\\To reverse an applied sales credit memo, you must manually unapply all applied entries.';
       NotAppliedCorrectlyErr@1002 : TextConst 'DEU=Sie können diese gebuchte Verkaufsgutschrift nicht stornieren, da sie nicht vollständig auf eine Rechnung angewendet wird.;ENU=You cannot cancel this posted sales credit memo because it is not fully applied to an invoice.';
 
+    [Internal]
     PROCEDURE CancelPostedCrMemo@13(VAR SalesCrMemoHeader@1000 : Record 114) : Boolean;
     VAR
       SalesHeader@1004 : Record 36;
@@ -83,6 +84,7 @@
       CopyDocMgt.CopySalesDocForCrMemoCancelling(SalesCrMemoHeader."No.",SalesHeader);
     END;
 
+    [External]
     PROCEDURE TestCorrectCrMemoIsAllowed@5(VAR SalesCrMemoHeader@1000 : Record 114);
     BEGIN
       TestIfPostingIsAllowed(SalesCrMemoHeader);
@@ -299,7 +301,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TestCustomerPostingGroup@27(SalesCrMemoLine@1000 : Record 115;CustomerPostingGr@1002 : Code[10]);
+    LOCAL PROCEDURE TestCustomerPostingGroup@27(SalesCrMemoLine@1000 : Record 115;CustomerPostingGr@1002 : Code[20]);
     VAR
       CustomerPostingGroup@1001 : Record 92;
     BEGIN

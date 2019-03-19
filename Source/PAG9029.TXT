@@ -2,37 +2,79 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=O365-Verkaufsaktivitäten-RC;
-               ENU=O365 Sales Activities RC];
+    CaptionML=[@@@=Use same translation as 'Profile Description' (if applicable);
+               DEU=Verkaufsaktivitäten;
+               ENU=Sales Activities];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
       { 6       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 7       ;1   ;Action    ;
-                      Name=Email Settings;
-                      CaptionML=[DEU=E-Mail-Einstellungen;
-                                 ENU=Email Settings];
-                      ToolTipML=[DEU=E-Mail-Einstellungen verwalten;
-                                 ENU=Manage your email settings];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 2128;
-                      Image=Setup }
-      { 8       ;1   ;Action    ;
-                      Name=Export Invoices;
-                      CaptionML=[DEU=Rechnungen exportieren;
-                                 ENU=Export Invoices];
-                      ToolTipML=[DEU=Exportieren und senden Sie Rechnungen.;
-                                 ENU=Export and send invoices.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 2129;
-                      Image=SendEmailPDF }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einstellungen;
+                                 ENU=Settings] }
+      { 7       ;2   ;Action    ;
+                      Name=BusinessInformation;
+                      CaptionML=[DEU=Unternehmensinformationen;
+                                 ENU=Business information];
+                      ToolTipML=[DEU=Unternehmensinformationen, Logo;
+                                 ENU=Company info, logo];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2130 }
+      { 8       ;2   ;Action    ;
+                      Name=InvoiceSendOptions;
+                      CaptionML=[DEU=Rechnungssendeoptionen;
+                                 ENU=Invoice send options];
+                      ToolTipML=[DEU=E-Mail-Konto, CC, BCC;
+                                 ENU=Email account, CC, BCC];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2132 }
+      { 9       ;2   ;Action    ;
+                      Name=TaxPayments;
+                      CaptionML=[DEU=Steuer und Zahlungen;
+                                 ENU=Tax & Payments];
+                      ToolTipML=[DEU=Steuer- und Zahlungsinformationen;
+                                 ENU=Tax and payment information];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2133 }
+      { 12      ;2   ;Action    ;
+                      Name=ServicesSettings;
+                      CaptionML=[DEU=Dienste;
+                                 ENU=Services];
+                      ToolTipML=[DEU=Zeigt die Einstellungen für externe Dienste an oder ändert diese.;
+                                 ENU=View or change settings for external services.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2147 }
+      { 10      ;2   ;Action    ;
+                      Name=ImportExport;
+                      CaptionML=[DEU=Export und Synchronisierung;
+                                 ENU=Export and Synchronization];
+                      ToolTipML=[DEU=Rechnungen exportieren und Daten mit anderen Apps synchronisieren;
+                                 ENU=Export invoices and synchronize data with other apps];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2134 }
+      { 14      ;2   ;Action    ;
+                      Name=Language;
+                      CaptionML=[DEU=Sprache;
+                                 ENU=Language];
+                      ToolTipML=[DEU=Die Sprache ändern.;
+                                 ENU=Change the language.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2139 }
+      { 11      ;2   ;Action    ;
+                      Name=HelpFeedback;
+                      CaptionML=[DEU=Hilfe und Feedback;
+                                 ENU=Help & Feedback];
+                      ToolTipML=[DEU=Lernen, Feedback bereitstellen, Nutzungsbedingungen, Datenschutz;
+                                 ENU=Learn, provide feedback, terms, privacy];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2136 }
     }
   }
   CONTROLS
@@ -41,30 +83,30 @@
                 ContainerType=RoleCenterArea }
 
     { 2   ;1   ;Part      ;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page9039;
                 PartType=Page }
 
     { 3   ;1   ;Part      ;
                 CaptionML=[DEU=Rechnungen;
                            ENU=Invoices];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 PagePartID=Page2103;
                 PartType=Page }
 
     { 4   ;1   ;Part      ;
-                CaptionML=[DEU=Artikelübersicht;
-                           ENU=Item List];
-                ApplicationArea=#Basic,#Suite;
-                SubPageView=WHERE(Blocked=CONST(No));
-                PagePartID=Page2104;
+                CaptionML=[DEU=Debitoren;
+                           ENU=Customers];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                PagePartID=Page2101;
                 PartType=Page }
 
     { 5   ;1   ;Part      ;
-                CaptionML=[DEU=Debitorenübersicht;
-                           ENU=Customer List];
-                ApplicationArea=#Basic,#Suite;
-                PagePartID=Page2101;
+                CaptionML=[DEU=Preise;
+                           ENU=Prices];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SubPageView=WHERE(Blocked=CONST(No));
+                PagePartID=Page2104;
                 PartType=Page }
 
   }

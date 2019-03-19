@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetInitialState@5(VAR CRMSynchJobStatusCue@1001 : Record 5370);
     BEGIN
       WITH CRMSynchJobStatusCue DO BEGIN
@@ -28,6 +29,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OnReset@6(VAR CRMSynchJobStatusCue@1000 : Record 5370);
     BEGIN
       WITH CRMSynchJobStatusCue DO BEGIN
@@ -70,6 +72,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDefaultJobRunner@8() : Integer;
     BEGIN
       EXIT(CODEUNIT::"Integration Synch. Job Runner");

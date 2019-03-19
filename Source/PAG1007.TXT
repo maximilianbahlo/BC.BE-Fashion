@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
     OnOpenPage=VAR
                  Job@1000 : Record 167;
                BEGIN
-                 IF Job.GET(JobNo) THEN
+                 IF Job.GET("Job No.") THEN
                    CurrPage.EDITABLE(NOT (Job.Blocked = Job.Blocked::All));
 
                  IF ActiveField = 1 THEN;
@@ -108,9 +108,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierungsposten;
                                  ENU=&Reservation Entries];
-                      ToolTipML=[DEU=Zeigt alle Reservierungen, die für den Artikel in der Projektplanungszeile vorgenommen werden, entweder manuell oder automatisch.;
-                                 ENU=View all reservations that are made for the item on the job planning line, either by you manually or automatically.];
-                      ApplicationArea=#Suite;
+                      ToolTipML=[DEU=Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.;
+                                 ENU=View all reservations that are made for the item, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -121,9 +121,9 @@
                       Name=OrderPromising;
                       CaptionML=[DEU=Lie&ferterminzusagen;
                                  ENU=Order &Promising];
-                      ToolTipML=[DEU=Berechnet das Warenausgangs- und Lieferdatum auf Grundlage der bekannten und erwarteten Verfügbarkeitsdaten und verspricht die Daten dann dem Debitor.;
+                      ToolTipML=[DEU=Berechnet das Warenausgangs- und Lieferdatum auf Grundlage der bekannten und erwarteten Verfügbarkeitsdaten und sagt dem Debitor die Daten anschließend zu.;
                                  ENU=Calculate the shipment and delivery dates based on the item's known and expected availability dates, and then promise the dates to the customer.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Planning;
                       Image=OrderPromising;
                       OnAction=BEGIN
                                  ShowOrderPromisingLine;
@@ -246,7 +246,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reserviert mindestens eine Einheit des Artikels in der Projektplanungszeile, entweder aus dem Lagerbestand oder aus der eingehenden Lieferung.;
                                  ENU=Reserve one or more units of the item on the job planning line, either from inventory or from incoming supply.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#Advanced;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ShowReservation;
@@ -257,7 +257,7 @@
                                  ENU=Order &Tracking];
                       ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
                                  ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
-                      ApplicationArea=#Jobs;
+                      ApplicationArea=#ItemTracking;
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
@@ -270,7 +270,7 @@
                                  ENU=&Demand Overview];
                       ToolTipML=[DEU=Verschafft einen Überblick über die Bedarfsplanung im Zusammenhang mit Projekten, wie etwa die Verfügbarkeit von Ersatzteilen oder anderen Artikeln, die Sie möglicherweise in einem Projekt verwenden. Sie können beispielsweise bestimmen, ob der benötigte Artikel am Lager ist, und andernfalls ermitteln, wann der Artikel wieder am Lager ist.;
                                  ENU=Get an overview of demand planning related to jobs, such as the availability of spare parts or other items that you may use in a job. For example, you can determine whether the item you need is in stock, and if it is not, you can determine when the item will be in stock.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Planning;
                       Image=Forecast;
                       OnAction=VAR
                                  DemandOverview@1000 : Page 5830;
@@ -343,9 +343,16 @@
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                ApplicationArea=#All;
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
     { 35  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Projektaufgabe an, mit der die Planungszeile verknüpft ist.;
-                           ENU=Specifies the number of the job task to which the planning line is linked.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#All;
                 SourceExpr="Job Task No.";
                 Visible=JobTaskNoVisible }
@@ -436,23 +443,23 @@
                 Editable=DescriptionEditable }
 
     { 78  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general business posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 80  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the general product posting group that will be used when you post the entry on the journal line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 82  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den entsprechenden Variantencode an, wenn das Feld "Art" die Option "Artikel" enthält.;
-                           ENU=Specifies an item variant code if the Type field is Item.];
-                ApplicationArea=#Jobs;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=VariantCodeEditable;
@@ -464,6 +471,7 @@
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Lagerortcode für einen Artikel an.;
                            ENU=Specifies a location code for an item.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 Editable=LocationCodeEditable;
@@ -481,8 +489,8 @@
                 Editable=WorkTypeCodeEditable }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Einheitencode für die Bestimmung des VK-Preises an. Mit diesem Code wird die Einheit für die Menge angegeben. Der Code wird von der entsprechenden Artikel- oder Ressourcenkarte abgerufen.;
-                           ENU=Specifies a unit of measure code, which is used in determining the unit price. This code specifies how the quantity is measured. The code is retrieved from the corresponding item or resource card.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE;
@@ -521,8 +529,8 @@
                 Visible=FALSE }
 
     { 86  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird automatisch aktualisiert. Die Menge in diesem Feld ist die Menge, ausgedrückt in Basiseinheiten.;
-                           ENU=This field is automatically updated. The quantity in the field is the Quantity expressed in base units of measure.];
+                ToolTipML=[DEU=Gibt die Menge in Basiseinheiten an.;
+                           ENU=Specifies the quantity expressed in the base units of measure.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Quantity (Base)";
                 Visible=FALSE }
@@ -535,23 +543,23 @@
                 Visible=FALSE }
 
     { 43  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den EK-Preis einer Einheit der ausgewählten Art und Nummer in der Landeswährung an.;
-                           ENU=Specifies the direct unit cost, in the local currency, of one unit of the selected Type and No.];
+                ToolTipML=[DEU=Gibt die Kosten für eine Einheit des ausgewählten Artikels oder der Ressource in der Landeswährung an.;
+                           ENU=Specifies the cost, in the local currency, of one unit of the selected item or resource.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Direct Unit Cost (LCY)";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis für die in der Planungszeile ausgewählte Art und Nummer an. Der Einstandspreis ist in der Projektwährung angegeben, die anhand des Felds "Währungscode" auf der Projektkarte ermittelt wird.;
-                           ENU=Specifies the unit cost for the selected Type and No. on the planning line. The unit cost is in the job currency, which comes from the Currency Code field on the Job Card.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Cost";
                 Editable=UnitCostEditable }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis für die in der Planungszeile ausgewählte Art und Nummer an. Der Betrag ist in der Landeswährung angegeben.;
-                           ENU=Specifies the unit cost for the selected Type and No. on the planning line. The unit cost is in the local currency.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
@@ -584,58 +592,58 @@
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den VK-Preis für die ausgewählte Art und Nummer in der Projektwährung an.;
-                           ENU=Specifies the unit price, in the job currency, of the selected Type and No..];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Price";
                 Editable=UnitPriceEditable }
 
     { 58  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den VK-Preis für die ausgewählte Art und Nummer an.;
-                           ENU=Specifies the unit price of the selected Type and No.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource in der Mandantenwährung an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price, in LCY, of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Unit Price (LCY)";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag (vor Abzug des Rechnungsrabattbetrags) an, der für die Artikel in der Zeile gezahlt werden muss.;
-                           ENU=Specifies the net amount (before subtracting the invoice discount amount) that must be paid for the items on the line.];
+                ToolTipML=[DEU=Gibt den in den Projektposten gebuchten Betrag an.;
+                           ENU=Specifies the amount that will be posted to the job ledger.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Line Amount";
                 Editable=LineAmountEditable }
 
     { 106 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag der Planungszeile an. Der Betrag ist in der Projektwährung angegeben, die anhand des Felds "Währungscode" auf der Projektkarte ermittelt wird.;
-                           ENU=Specifies the net amount of the planning line, in the job currency, which comes from the Currency Code field in the Job Card.];
+                ToolTipML=[DEU=Gibt den in den Projektposten gebuchten Betrag an.;
+                           ENU=Specifies the amount that will be posted to the job ledger.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Remaining Line Amount";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag in MW (vor Abzug des Rechnungsrabattbetrags) an, der für die Artikel in der Zeile gezahlt werden muss.;
-                           ENU=Specifies the net amount in (LCY) (before subtracting the invoice discount amount) that must be paid for the items on the line.];
+                ToolTipML=[DEU=Gibt den in den Projektposten gebuchten Betrag in Mandantenwährung an.;
+                           ENU=Specifies the amount in the local currency that will be posted to the job ledger.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Line Amount (LCY)";
                 Visible=FALSE }
 
     { 108 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag der Planungszeile in der Landeswährung an.;
-                           ENU=Specifies the net amount of the planning line in the local currency.];
+                ToolTipML=[DEU=Gibt den in den Projektposten gebuchten Betrag in Mandantenwährung an.;
+                           ENU=Specifies the amount in the local currency that will be posted to the job ledger.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Remaining Line Amount (LCY)";
                 Visible=FALSE }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rabattbetrag für die Planungszeile an.;
-                           ENU=Specifies the amount of the discount that applies to the planning line.];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Artikel auf der Zeile gewährt wird.;
+                           ENU=Specifies the discount amount that is granted for the item on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Line Discount Amount";
                 Visible=FALSE;
                 Editable=LineDiscountAmountEditable }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt an.;
-                           ENU=Specifies the line discount percentage.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Line Discount %";
                 Visible=FALSE;
@@ -666,8 +674,7 @@
                 ToolTipML=[DEU=Gibt die Menge an, die in das Projekt Buch.-Blatt übertragen werden soll. Ihr Standardwert wird als Menge abzüglich der bereits gebuchten Menge berechnet, wenn das Kontrollkästchen "Verbrauchslink anwenden" aktiviert wurde.;
                            ENU=Specifies the quantity you want to transfer to the job journal. Its default value is calculated as quantity minus the quantity that has already been posted, if the Apply Usage Link check box has been selected.];
                 ApplicationArea=#Jobs;
-                SourceExpr="Qty. to Transfer to Journal";
-                Visible=FALSE }
+                SourceExpr="Qty. to Transfer to Journal" }
 
     { 114 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den im Projektposten gebuchten Einstandsbetrag an, wenn das Kontrollkästchen "Verbrauchslink" aktiviert wurde.;
@@ -684,15 +691,15 @@
                 Visible=FALSE }
 
     { 118 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die im Projektposten gebuchte Zeilensumme an, wenn das Kontrollkästchen "Verbrauchslink anwenden" aktiviert wurde.;
-                           ENU=Specifies the total posted line that has been posted to the job ledger, if the Apply Usage Link check box has been selected.];
+                ToolTipML=[DEU=Gibt den im Projektposten gebuchten Betrag an. Dieses Feld ist nur ausgefüllt, wenn das Kontrollkästchen "Verbrauchslink anwenden" auf der Projektkarte aktiviert wurde.;
+                           ENU=Specifies the amount that has been posted to the job ledger. This field is only filled in if the Apply Usage Link check box selected on the job card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Posted Line Amount";
                 Visible=FALSE }
 
     { 120 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die im Projektposten gebuchte Zeilensumme (MW) an, wenn das Kontrollkästchen "Verbrauchslink" aktiviert wurde.;
-                           ENU=Specifies the total posted line (LCY) that has been posted to the job ledger, if the Usage Link check box has been selected.];
+                ToolTipML=[DEU=Gibt den im Projektposten gebuchten Betrag in Mandantenwährung an. Dieses Feld ist nur ausgefüllt, wenn das Kontrollkästchen "Verbrauchslink anwenden" auf der Projektkarte aktiviert wurde.;
+                           ENU=Specifies the amount in the local currency that has been posted to the job ledger. This field is only filled in if the Apply Usage Link check box selected on the job card.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Posted Line Amount (LCY)";
                 Visible=FALSE }
@@ -755,8 +762,8 @@
                              }
 
     { 84  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Planungszeile zuletzt geändert hat.;
-                           ENU=Specifies the ID of the user who last modified the planning line.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Jobs;
                 SourceExpr="User ID";
                 Visible=FALSE }
@@ -764,20 +771,20 @@
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die für den gebuchten Artikel gültige Seriennummer an, wenn die Planungszeile aus der Buchung einer Projekt Buch.-Blattzeile erstellt wurde.;
                            ENU=Specifies the serial number that is applied to the posted item if the planning line was created from the posting of a job journal line.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Visible=FALSE }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die für den gebuchten Artikel gültige Chargennummer an, wenn die Planungszeile aus der Buchung einer Projekt Buch.-Blattzeile erstellt wurde.;
                            ENU=Specifies the lot number that is applied to the posted item if the planning line was created from the posting of a job journal line.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt die Postennummer der Projektplanungszeile an, mit der die Verkaufszeile verknüpft ist.;
+                           ENU=Specifies the entry number of the job planning line that the sales line is linked to.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Contract Entry No.";
                 Visible=FALSE }
@@ -797,8 +804,8 @@
                 Visible=FALSE }
 
     { 96  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass ein Posten von Microsoft Dynamics NAV erstellt wurde und sich auf einen Projektposten bezieht. Das Kontrollkästchen wird automatisch aktiviert.;
-                           ENU=Specifies that an entry has been created by Microsoft Dynamics NAV and is related to a job ledger entry. The check box is selected automatically.];
+                ToolTipML=[DEU=Gibt an, dass ein Posten von Dynamics NAV erstellt wurde und sich auf einen Projektposten bezieht. Das Kontrollkästchen wird automatisch aktiviert.;
+                           ENU=Specifies that an entry has been created by Dynamics NAV and is related to a job ledger entry. The check box is selected automatically.];
                 ApplicationArea=#Jobs;
                 SourceExpr="System-Created Entry";
                 Visible=FALSE }
@@ -833,7 +840,6 @@
       JobCreateInvoice@1000 : Codeunit 1002;
       ActiveField@1001 : ' ,Cost,CostLCY,PriceLCY,Price';
       Text001@1002 : TextConst 'DEU=Diese Projektplanungszeile wurde automatisch generiert. Soll der Vorgang fortgesetzt werden?;ENU=This job planning line was automatically generated. Do you want to continue?';
-      JobNo@1003 : Code[20];
       JobTaskNoVisible@19035147 : Boolean INDATASET;
       PlanningDateEditable@19058788 : Boolean INDATASET;
       CurrencyDateEditable@19063095 : Boolean INDATASET;
@@ -883,16 +889,13 @@
       UnitCostEditable := Edit;
     END;
 
+    [External]
     PROCEDURE SetActiveField@3(ActiveField2@1000 : Integer);
     BEGIN
       ActiveField := ActiveField2;
     END;
 
-    PROCEDURE SetJobNo@12(No@1000 : Code[20]);
-    BEGIN
-      JobNo := No;
-    END;
-
+    [External]
     PROCEDURE SetJobTaskNoVisible@5(NewJobTaskNoVisible@1000 : Boolean);
     BEGIN
       JobTaskNoVisible := NewJobTaskNoVisible;

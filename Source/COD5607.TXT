@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.06.01;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW13.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       FA@1000 : Record 5600;
 
+    [External]
     PROCEDURE AdjustFALedgEntry@1(VAR FALedgEntry@1000 : Record 5601);
     BEGIN
       WITH FALedgEntry DO BEGIN
@@ -36,6 +37,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AdjustMaintenanceLedgEntry@3(VAR MaintenanceLedgEntry@1000 : Record 5625);
     BEGIN
       WITH MaintenanceLedgEntry DO BEGIN
@@ -54,6 +56,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AdjustGLEntry@2(VAR GLEntry@1000 : Record 17);
     BEGIN
       WITH GLEntry DO BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
                 GroupType=Group }
 
     { 4   ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=OpenSourceVideoInNewWindowLbl;
                 Editable=FALSE;
                 OnDrillDown=BEGIN
@@ -59,6 +60,7 @@
       OpenSourceVideoInNewWindowLbl@1004 : TextConst 'DEU=Sehen Sie sich das Video in einem neuen Fenster an.;ENU=Watch the video in a new window.';
       VideoLinkVisible@1005 : Boolean;
 
+    [External]
     PROCEDURE SetParameters@3(VideoHeight@1000 : Integer;VideoWidth@1001 : Integer;VideoSrc@1002 : Text;VideoLinkSrc@1004 : Text;PageCaption@1003 : Text);
     BEGIN
       Height := VideoHeight;

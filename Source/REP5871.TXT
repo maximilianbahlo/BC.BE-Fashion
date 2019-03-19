@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                ReqFilterFields=No.,Location Filter,Variant Filter }
 
     { 4   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 9   ;1   ;Column  ;Item__No__          ;
                IncludeCaption=Yes;
@@ -107,16 +107,25 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum auf der X-Achse an.;
+                             ENU=Specifies the first date on the X-axis.];
+                  ApplicationArea=#Planning;
                   SourceExpr=StartDate }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Datumsintervall;
                              ENU=Date Interval];
+                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden auf der x-Achse an. Sie können Tag, Woche, Monat, Quartal oder Jahr auswählen.;
+                             ENU=Specifies the length of each period on the x-axis. You can select from Day, Week, Month, Quarter, or Year.];
+                  ApplicationArea=#Planning;
                   SourceExpr=DateInterval }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Intervallanzahl;
                              ENU=No. of Intervals];
+                  ToolTipML=[DEU=Gibt an, wie viele Datumsintervalle auf der x-Achse angezeigt werden.;
+                             ENU=Specifies how many date intervals are shown on the x-axis.];
+                  ApplicationArea=#Planning;
                   SourceExpr=NoOfIntervals;
                   MinValue=1;
                   MaxValue=31;
@@ -129,6 +138,9 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Details anzeigen;
                              ENU=Show Details];
+                  ToolTipML=[DEU=Gibt eine Tabelle unterhalb des Diagramms mit den Mengen an, auf denen die Zeilen im Diagramm basieren.;
+                             ENU=Specifies a table under the graph with the quantities that the lines in the graph are based on.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ShowDetails }
 
     }
@@ -261,7 +273,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2783,6 +2795,64 @@
       <Prompt>AbleToMakeQtyCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>10</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Item__No__Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Item_DescriptionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>ItemAbleToMakeProjectionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>AsOfPeriodCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>CurrReport_PAGENOCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>TotalQtyCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>GrossReqQtyCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>SchRcptQtyCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>InvtQtyCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>AbleToMakeQtyCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

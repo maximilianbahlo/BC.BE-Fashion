@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                ReqFilterFields=No. }
 
     { 4   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 5   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -141,20 +141,29 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Kostenanteile anzeigen als;
                              ENU=Show Cost Shares as];
+                  ToolTipML=[DEU=Gibt die Stücklisten-Kostenanteile als einstufige oder mehrstufige Kosten an.;
+                             ENU=Specifies the BOM cost shares as single-level costs or as rolled-up costs.];
                   OptionCaptionML=[DEU=Einstufig,Mehrstufig;
                                    ENU=Single-level,Rolled-up];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowCostShareAs }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Nur anzeigen;
                              ENU=Show only];
+                  ToolTipML=[DEU=Gibt die ersten Kostenanteile nur für Artikel auf der ersten Stücklistenebene oder nur für Artikel auf den untersten Stücklistenebenen, Komponenten an.;
+                             ENU=Specifies the cost shares for items on the first BOM level only or for items on the lowest BOM levels, components, only.];
                   OptionCaptionML=[DEU=Erste Stücklistenebene,Stücklistenabgänge;
                                    ENU=First BOM Level,BOM Leaves];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowLevelAs }
 
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Details einbeziehen;
                              ENU=Include Details];
+                  ToolTipML=[DEU=Gibt an, dass eine Tabelle am Ende des Berichts hinzugefügt wird, die eine Zusammenfassung der einstufigen oder mehrstufigen Werte im Fenster "Stücklisten-Kostenanteile" bereitstellt.;
+                             ENU=Specifies that a table is added at the bottom of the report that provides a summary of the single-level or rolled-up values in the BOM Cost Shares window.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowDetails }
 
     }
@@ -357,7 +366,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -3949,6 +3958,119 @@
       <Prompt>OverheadCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>21</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ItemNoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>ItemDescriptionCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>BOMCostSharesReportCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>TypeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>QtyPerTopItemCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>UnitPriceCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>UnitCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>DirectCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>IndirectCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>MaterialCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>10</RowIndex>
+          <ParameterName>CapacityCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>SubcontrdCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>CapOvhdCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>MfgOvhdCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>CostDistributionByMaterialLaborCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>CostDistributionByDirectIndirectCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>CostDistributionByCostSharesCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>17</RowIndex>
+          <ParameterName>TotalCostCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>18</RowIndex>
+          <ParameterName>MaterialCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>19</RowIndex>
+          <ParameterName>LaborCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>20</RowIndex>
+          <ParameterName>OverheadCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

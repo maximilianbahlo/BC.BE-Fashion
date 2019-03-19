@@ -1,0 +1,41 @@
+﻿OBJECT Page 9628 Available Table Selection List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Tabelle auswählen;
+               ENU=Select Table];
+    SourceTable=Table2000000136;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt die Namen der verfügbaren Windows-Sprachen an.;
+                           ENU=Specifies the names of the available Windows languages.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

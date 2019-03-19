@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -161,7 +161,7 @@
 
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 10  ;   ;Inventory Posting Group;Code10     ;TableRelation="Inventory Posting Group";
+    { 10  ;   ;Inventory Posting Group;Code20     ;TableRelation="Inventory Posting Group";
                                                    CaptionML=[DEU=Lagerbuchungsgruppe;
                                                               ENU=Inventory Posting Group];
                                                    Editable=No }
@@ -288,7 +288,7 @@
                                                    CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
-    { 23  ;   ;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser;
+    { 23  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=BEGIN
                                                                 CreateDim(
                                                                   DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
@@ -387,10 +387,10 @@
     { 56  ;   ;Phys. Inventory     ;Boolean       ;CaptionML=[DEU=Inventur;
                                                               ENU=Phys. Inventory];
                                                    Editable=No }
-    { 57  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 57  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 58  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 58  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 59  ;   ;Entry/Exit Point    ;Code10        ;TableRelation="Entry/Exit Point";
@@ -402,7 +402,7 @@
     { 64  ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
                                                    CaptionML=[DEU=Verfahren;
                                                               ENU=Transaction Specification] }
-    { 65  ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 65  ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Buchungsnr.-Serie;
                                                               ENU=Posting No. Series] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
@@ -521,6 +521,8 @@
                                                               ENU=Purchasing Code] }
     { 5707;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
     { 5800;   ;Value Entry Type    ;Option        ;CaptionML=[DEU=Wertpostenart;
@@ -584,22 +586,26 @@
       Text003@1014 : TextConst 'DEU=Sie können %3 nicht ändern, wenn %2 %1 ist.;ENU=You cannot change %3 when %2 is %1.';
       PhysInvtEntered@1018 : Boolean;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@3(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE LookupShortcutDimCode@18(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.LookupDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@15(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       "Dimension Set ID" :=
@@ -637,13 +643,13 @@
       No[2] := No2;
       TableID[3] := Type3;
       No[3] := No3;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
 
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,"Source Code",
-          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
     END;
 
     LOCAL PROCEDURE GetItem@2();
@@ -733,6 +739,11 @@
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardItemJournalLine@1000 : Record 753;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

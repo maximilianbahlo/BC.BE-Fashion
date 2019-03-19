@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -175,20 +175,22 @@
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kontonummer an, auf die die Stornierung gebucht wird.;
                            ENU=Specifies the account number that the reversal was posted to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account No.";
                 Editable=FALSE }
 
     { 66  ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die fehlerhaften Buchungen an, die Sie mithilfe der Funktion "Stornieren" rückgängig machen möchten.;
+                           ENU=Specifies erroneous postings that you want to undo by using the Reverse function.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account Name";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Postennummer an, die dem Posten zugeordnet ist.;
-                           ENU=Specifies the entry number that is assigned to the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No.";
                 Editable=FALSE }
@@ -230,42 +232,46 @@
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
-                           ENU=Specifies the amount of VAT included in the total amount.];
+                           ENU=Specifies the amount of VAT that is included in the total amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Amount";
                 Editable=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent debits, expressed in LCY.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Debit Amount (LCY)";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU="Gibt die Gesamtmenge der Posten an, die Guthaben darstellen; wird in Mandantenwährung angezeigt.";
+                           ENU=Specifies the total of the ledger entries that represent credits, expressed in LCY.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Credit Amount (LCY)";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die Nummer des Fibujournals an, in dem der Sachposten in diesem Datensatz gebucht wurde.;
+                           ENU=Specifies the number of the general ledger register, where the general ledger entry in this record was posted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="G/L Register No.";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Artikel Buch.-Blatts an, aus dem die Posten gebucht wurden.;
-                           ENU=Specifies the name of the item journal that the entries were posted from.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Journal Batch Name";
                 Editable=FALSE }
@@ -292,36 +298,39 @@
                 Editable=FALSE }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Gegenkontoart an, die mit dieser Stornierung verwendet wird.;
-                           ENU=Specifies the code for the balancing account type that will be used with this reversal.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account Type";
                 Editable=FALSE }
 
     { 43  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer für das Gegenkonto an, das mit dieser Stornierung verwendet wird.;
-                           ENU=Specifies the number for the balancing account that will be used with this reversal.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No.";
                 Editable=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Legt den Betrag des zu stornierenden Postens fest.;
+                           ENU=Specifies the amount on the entry to be reversed.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amount;
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Debit Amount";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Credit Amount";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -334,8 +343,8 @@
                 Editable=FALSE }
 
     { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anlagenbuchungsart an, wenn Sie im Feld "Kontoart" die Option "Anlage" ausgewählt haben.;
-                           ENU=Specifies the FA posting type, if you have selected Fixed Asset in the Account Type field.];
+                ToolTipML=[DEU=Gibt die Buchungsart an, wenn Feld "Kontoart" den Eintrag "Anlage" enthält.;
+                           ENU=Specifies the posting type, if Account Type field contains Fixed Asset.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="FA Posting Type";
                 Editable=FALSE }

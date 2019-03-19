@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,8 @@
     { 20  ;   ;Transformation Rule ;Code20        ;TableRelation="Transformation Rule";
                                                    CaptionML=[DEU=Transformationsregel;
                                                               ENU=Transformation Rule] }
+    { 21  ;   ;Overwrite Value     ;Boolean       ;CaptionML=[DEU=Wert überschreiben;
+                                                              ENU=Overwrite Value] }
   }
   KEYS
   {
@@ -113,6 +115,7 @@
     VAR
       ZeroNotAllowedErr@1000 : TextConst 'DEU=Alle numerischen Werte außer Null sind erlaubt.;ENU=All numeric values are allowed except zero.';
 
+    [External]
     PROCEDURE InsertRec@1(DataExchDefCode@1003 : Code[20];DataExchLineDefCode@1005 : Code[20];TableId@1000 : Integer;ColumnNo@1001 : Integer;FieldId@1002 : Integer;NewOptional@1004 : Boolean;NewMultiplier@1006 : Decimal);
     BEGIN
       INIT;
@@ -126,6 +129,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE FillSourceRecord@2(Field@1000 : Record 2000000041);
     BEGIN
       SETRANGE("Field ID");
@@ -135,6 +139,7 @@
       "Field ID" := Field."No.";
     END;
 
+    [External]
     PROCEDURE GetColumnCaption@7() : Text;
     VAR
       DataExchColDef@1000 : Record 1223;
@@ -147,6 +152,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE GetFieldCaption@12() : Text;
     VAR
       recRef@1000 : RecordRef;
@@ -168,6 +174,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetPath@3() : Text;
     VAR
       DataExchColDef@1000 : Record 1223;

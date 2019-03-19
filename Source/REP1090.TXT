@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -108,8 +108,8 @@
                   Lookup=No;
                   CaptionML=[DEU=Buch.-Blattname;
                              ENU=Batch Name];
-                  ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an.;
-                             ENU=Specifies the name of the journal batch.];
+                  ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                             ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                   ApplicationArea=#Jobs;
                   SourceExpr=BatchName;
                   Editable=FALSE;
@@ -151,12 +151,14 @@
       Text000@1013 : TextConst 'DEU=%1 muss angegeben werden.;ENU=You must specify %1.';
       Text001@1012 : TextConst 'DEU=%1 %2 muss %3 sein.;ENU=%1 %2 must be %3.';
 
+    [External]
     PROCEDURE SetBatch@1(TemplateName2@1000 : Code[10];BatchName2@1001 : Code[10]);
     BEGIN
       TemplateName3 := TemplateName2;
       BatchName3 := BatchName2;
     END;
 
+    [External]
     PROCEDURE SetDocNo@2(InputDocNo@1000 : Code[20]);
     BEGIN
       DocNo2 := InputDocNo;

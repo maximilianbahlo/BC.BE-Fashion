@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,8 +23,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Frage an. Für manuell erstellte Fragen beginnt die Nummerierung mit 0, es sei denn, Sie geben einen anderen Ausgangspunkt an. Andernfalls ist die Nummerierung fortlaufend und beginnt mit 1.;
-                           ENU=Specifies a number for the question. For manually created questions, numbering starts from 0 unless you specify another starting point. Otherwise, numbering is sequential and starts from 1.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 MinValue=1 }
@@ -37,7 +37,7 @@
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Frage an, die im Einrichtungsfragebogen beantwortet werden muss. Wählen Sie auf der Registerkarte "Aktionen" in der Gruppe "Frage" die Option "Fragen aktualisieren", um die Frageliste auf Grundlage der Felder in der Tabelle, auf der der Fragenbereich basiert, automatisch auszufüllen. Sie können den Text so ändern, dass er für die Person, die für das Ausfüllen des Fragebogens verantwortlich ist, mehr Sinn ergibt. Sie können z. B. die Frage "Name?" in "Wie lautet der Name Ihres Unternehmens?" umschreiben.;
-                           ENU=Specifies a question that is to be answered on the setup questionnaire. On the Actions tab, in the Question group, choose Update Questions to autopopulate the question list based on the fields in the table on which the question area is based. You can modify the text to be more meaningful to the person responsible for filling out the questionnaire. For example, you could rewrite the Name? question as What is the name of your company?];
+                           ENU=Specifies a question that is to be answered on the setup questionnaire. On the Actions tab, in the Question group, choose Update Questions to auto populate the question list based on the fields in the table on which the question area is based. You can modify the text to be more meaningful to the person responsible for filling out the questionnaire. For example, you could rewrite the Name? question as What is the name of your company?];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Question }
 
@@ -82,6 +82,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursprung der Frage an.;
                            ENU=Specifies the origin of the question.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Question Origin";
                 Visible=FALSE }
 

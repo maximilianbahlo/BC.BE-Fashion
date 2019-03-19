@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,9 @@
                    ConfPersMgt@1000 : Codeunit 9170;
                    ToFile@1001 : Text[1024];
                  BEGIN
-                   ConfPersMgt.ExportProfiles(FileName,Profile);
+                   ConfPersMgt.ExportProfiles(FileName,"All Profile");
 
-                   ToFile := Profile."Profile ID" + '.xml';
+                   ToFile := "All Profile"."Profile ID" + '.xml';
                    DOWNLOAD(FileName,Text001,'',Text002,ToFile);
                  END;
 
@@ -31,7 +31,7 @@
   DATASET
   {
     { 3203;    ;DataItem;                    ;
-               DataItemTable=Table2000000072;
+               DataItemTable=Table2000000178;
                DataItemTableView=SORTING(Profile ID);
                ReqFilterFields=Profile ID }
 

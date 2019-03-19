@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       NextEntryNo@1008 : Integer;
       GLSetupRead@1009 : Boolean;
 
+    [External]
     PROCEDURE RunWithCheck@3(VAR ResJnlLine2@1000 : Record 207);
     BEGIN
       ResJnlLine.COPY(ResJnlLine2);
@@ -86,70 +87,30 @@
         "Resource Group No." := Res."Resource Group No.";
 
         ResLedgEntry.INIT;
-        ResLedgEntry."Entry Type" := "Entry Type";
-        ResLedgEntry."Document No." := "Document No.";
-        ResLedgEntry."External Document No." := "External Document No.";
-        ResLedgEntry."Order Type" := "Order Type";
-        ResLedgEntry."Order No." := "Order No.";
-        ResLedgEntry."Order Line No." := "Order Line No.";
-        ResLedgEntry."Posting Date" := "Posting Date";
-        ResLedgEntry."Document Date" := "Document Date";
-        ResLedgEntry."Resource No." := "Resource No.";
-        ResLedgEntry."Resource Group No." := "Resource Group No.";
-        ResLedgEntry.Description := Description;
-        ResLedgEntry."Work Type Code" := "Work Type Code";
-        ResLedgEntry."Job No." := "Job No.";
-        ResLedgEntry."Unit of Measure Code" := "Unit of Measure Code";
-        ResLedgEntry.Quantity := Quantity;
-        ResLedgEntry."Direct Unit Cost" := "Direct Unit Cost";
-        ResLedgEntry."Unit Cost" := "Unit Cost";
-        ResLedgEntry."Total Cost" := "Total Cost";
-        ResLedgEntry."Unit Price" := "Unit Price";
-        ResLedgEntry."Total Price" := "Total Price";
-        ResLedgEntry."Global Dimension 1 Code" := "Shortcut Dimension 1 Code";
-        ResLedgEntry."Global Dimension 2 Code" := "Shortcut Dimension 2 Code";
-        ResLedgEntry."Dimension Set ID" := "Dimension Set ID";
-        ResLedgEntry."Source Code" := "Source Code";
-        ResLedgEntry."Journal Batch Name" := "Journal Batch Name";
-        ResLedgEntry."Reason Code" := "Reason Code";
-        ResLedgEntry."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
-        ResLedgEntry."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
-        ResLedgEntry."No. Series" := "Posting No. Series";
-        ResLedgEntry."Source Type" := "Source Type";
-        ResLedgEntry."Source No." := "Source No.";
-        ResLedgEntry."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-
-        // Fashion...
-        ResLedgEntry."Location Code" := "Location Code";
-        ResLedgEntry."Total Price Gross" := "Total Price Gross";
-        ResLedgEntry."Salespers./Purch. Code" := "Salespers./Purch. Code";
-        ResLedgEntry."Sale Time" := "Sale Time";
-        ResLedgEntry."Cash Register No." := "Cash Register No.";
-        // ...Fashion
+        ResLedgEntry.CopyFromResJnlLine(ResJnlLine);
 
         GetGLSetup;
-
-        WITH ResLedgEntry DO BEGIN
-          "Total Cost" := ROUND("Total Cost");
-          "Total Price" := ROUND("Total Price");
-          IF "Entry Type" = "Entry Type"::Sale THEN BEGIN
-            Quantity := -Quantity;
-            "Total Cost" := -"Total Cost";
-            "Total Price" := -"Total Price";
-            "Total Price Gross" := -"Total Price Gross";  // Fashion USC 03.02.14
-          END;
-          "Direct Unit Cost" := ROUND("Direct Unit Cost",GLSetup."Unit-Amount Rounding Precision");
-          "User ID" := USERID;
-          "Entry No." := NextEntryNo;
-          ResUOM.GET("Resource No.","Unit of Measure Code");
-          IF ResUOM."Related to Base Unit of Meas." THEN
-            "Quantity (Base)" := Quantity * "Qty. per Unit of Measure";
+        ResLedgEntry."Total Cost" := ROUND(ResLedgEntry."Total Cost");
+        ResLedgEntry."Total Price" := ROUND(ResLedgEntry."Total Price");
+        IF ResLedgEntry."Entry Type" = ResLedgEntry."Entry Type"::Sale THEN BEGIN
+          ResLedgEntry.Quantity := -ResLedgEntry.Quantity;
+          ResLedgEntry."Total Cost" := -ResLedgEntry."Total Cost";
+          ResLedgEntry."Total Price" := -ResLedgEntry."Total Price";
         END;
+        ResLedgEntry."Direct Unit Cost" := ROUND(ResLedgEntry."Direct Unit Cost",GLSetup."Unit-Amount Rounding Precision");
+        ResLedgEntry."User ID" := USERID;
+        ResLedgEntry."Entry No." := NextEntryNo;
+        ResUOM.GET(ResLedgEntry."Resource No.",ResLedgEntry."Unit of Measure Code");
+        IF ResUOM."Related to Base Unit of Meas." THEN
+          ResLedgEntry."Quantity (Base)" := ResLedgEntry.Quantity * ResLedgEntry."Qty. per Unit of Measure";
 
-        IF "Entry Type" = "Entry Type"::Usage THEN BEGIN
+        IF ResLedgEntry."Entry Type" = ResLedgEntry."Entry Type"::Usage THEN BEGIN
           PostTimeSheetDetail(ResJnlLine,ResLedgEntry."Quantity (Base)");
           ResLedgEntry.Chargeable := IsChargable(ResJnlLine,ResLedgEntry.Chargeable);
         END;
+
+        OnBeforeResLedgEntryInsert(ResLedgEntry,ResJnlLine);
+
         ResLedgEntry.INSERT(TRUE);
 
         NextEntryNo := NextEntryNo + 1;
@@ -198,6 +159,11 @@
         EXIT(TimeSheetLine.Chargeable);
       END;
       EXIT(Chargeable);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeResLedgEntryInsert@7(VAR ResLedgerEntry@1000 : Record 203;ResJournalLine@1001 : Record 207);
+    BEGIN
     END;
 
     BEGIN

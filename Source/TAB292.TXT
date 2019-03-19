@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,22 @@
     VAR
       ReminderTermsTranslation@1001 : Record 1052;
       ReminderLevel@1000 : Record 293;
+
+    PROCEDURE SetAccountVisibility@1(VAR InterestVisible@1000 : Boolean;VAR AdditionalFeeVisible@1001 : Boolean;VAR AddFeePerLineVisible@1002 : Boolean);
+    VAR
+      ReminderTerms@1003 : Record 292;
+    BEGIN
+      ReminderTerms.SETRANGE("Post Interest",TRUE);
+      InterestVisible := NOT ReminderTerms.ISEMPTY;
+
+      ReminderTerms.SETRANGE("Post Interest");
+      ReminderTerms.SETRANGE("Post Additional Fee",TRUE);
+      AdditionalFeeVisible := NOT ReminderTerms.ISEMPTY;
+
+      ReminderTerms.SETRANGE("Post Additional Fee");
+      ReminderTerms.SETRANGE("Post Add. Fee per Line",TRUE);
+      AddFeePerLineVisible := NOT ReminderTerms.ISEMPTY;
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE DisableInstruction@1(InstrCode@1000 : Code[50]);
     VAR
       UserPreference@1001 : Record 1306;
@@ -43,6 +44,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE EnableInstruction@2(InstrCode@1000 : Code[50]);
     VAR
       UserPreference@1001 : Record 1306;
@@ -51,6 +53,7 @@
         UserPreference.DELETE;
     END;
 
+    [External]
     PROCEDURE GetUserSelectionAsText@4() ReturnValue : Text;
     VAR
       Instream@1000 : InStream;
@@ -59,6 +62,7 @@
       Instream.READTEXT(ReturnValue);
     END;
 
+    [External]
     PROCEDURE SetUserSelection@6(Variant@1000 : Variant);
     VAR
       OutStream@1001 : OutStream;

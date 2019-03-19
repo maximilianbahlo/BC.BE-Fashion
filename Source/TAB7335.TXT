@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -91,6 +91,7 @@
       Location@1009 : Record 14;
       Zone@1000 : Record 7300;
 
+    [External]
     PROCEDURE SetUpNewLine@8();
     BEGIN
       GetLocation("Location Code");

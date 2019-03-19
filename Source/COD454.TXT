@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,17 @@
       ErrorText1@1002 : TextConst 'DEU=Fehler beim Verarbeiten von ''%1''.;ENU=Error when processing ''%1''.';
       ErrorText2@1000 : TextConst 'DEU=Fehlermeldung:;ENU=Error message:';
       Text001@1001 : TextConst '@@@="%1 = job description, e.g. ''Post Sales Order 1234''";DEU=''%1'' wurde erfolgreich beendet.;ENU=''%1'' finished successfully.';
+
+    PROCEDURE SetJobQueueEntryStatusToOnHold@1(ModifyOnlyWhenReadOnlyNotification@1001 : Notification);
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      IF NOT ModifyOnlyWhenReadOnlyNotification.HASDATA(JobQueueEntry.FIELDNAME(ID)) THEN
+        EXIT;
+
+      IF JobQueueEntry.GET(ModifyOnlyWhenReadOnlyNotification.GETDATA(JobQueueEntry.FIELDNAME(ID))) THEN
+        JobQueueEntry.SetStatus(JobQueueEntry.Status::"On Hold");
+    END;
 
     LOCAL PROCEDURE SetURL@3(VAR JobQueueEntry@1002 : Record 472;VAR RecordLink@1000 : Record 2000000068);
     VAR

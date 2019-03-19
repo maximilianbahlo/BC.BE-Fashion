@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -227,6 +227,8 @@
                   Name=AmountInclItemCharges;
                   CaptionML=[DEU=Betrag einschl. Artikel Zu-/Abschläge;
                              ENU=Amount incl. Item Charges];
+                  ToolTipML=[DEU=Gibt den Betrag des Postens an, einschließlich aller Artikelzuschläge/-abschläge.;
+                             ENU=Specifies the amount of the entry including any item charges.];
                   SourceExpr=AmountInclItemCharges;
                   OnValidate=BEGIN
                                IF AmountInclItemCharges THEN
@@ -242,7 +244,9 @@
                   Name=Cost Regulation %;
                   CaptionML=[DEU=Kosten Zu-/Abschlag %;
                              ENU=Cost Regulation %];
-                  ToolTipML=DEU=Legt den Prozentsatz zur Deckung von Fracht und Versicherung fest. Der Statistikwert für jede Zeile des Buch.-Blatts wird um diesen Prozentsatz erhöht.;
+                  ToolTipML=[DEU=Gibt die indirekten Kosten als Prozentsatz an. Geben Sie das Prozentzeichen nicht ein (z. B. wenn die indirekten Kosten 10 % betragen, geben Sie 10 ein). Die indirekte Kosten beinhalten die Kosten für Fracht und Versicherung.;
+                             ENU=Specifies any indirect costs, as a percentage. Do not enter the percent sign (for example, if the indirect cost % is 10%, enter 10). The indirect cost includes the costs connected with freight and insurance.];
+                  ApplicationArea=#CostAccounting;
                   DecimalPlaces=0:5;
                   SourceExpr=IndirectCostPctReq;
                   Enabled="Cost Regulation %Enable" }
@@ -274,6 +278,9 @@
                   Name=ShowingItemCharges;
                   CaptionML=[DEU=Artikel Zu-/Abschlagseinträge anzeigen;
                              ENU=Show Item Charge Entries];
+                  ToolTipML=[DEU=Gibt an, ob direkte Kosten angezeigt werden sollen, die Ihr Unternehmen als Artikel Zu-/Abschläge zugewiesen und gebucht hat.;
+                             ENU=Specifies if you want to show direct costs that your company has assigned and posted as item charges.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowItemCharges }
 
     }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -96,6 +96,7 @@
       Text003@1003 : TextConst 'DEU=1,5,,Dimensionswertcode 4;ENU=1,5,,Dimension 4 Value Code';
       AnalysisView@1004 : Record 363;
 
+    [External]
     PROCEDURE GetCaptionClass@7(AnalysisViewDimType@1000 : Integer) : Text[250];
     BEGIN
       IF AnalysisView.Code <> "Analysis View Code" THEN
@@ -151,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyDimFilters@2(VAR AccSchedLine@1000 : Record 85);
     BEGIN
       AccSchedLine.COPYFILTER("Dimension 1 Filter","Dimension 1 Value Code");
@@ -159,6 +161,7 @@
       AccSchedLine.COPYFILTER("Dimension 4 Filter","Dimension 4 Value Code");
     END;
 
+    [External]
     PROCEDURE SetDimFilters@3(DimFilter1@1000 : Text;DimFilter2@1001 : Text;DimFilter3@1002 : Text;DimFilter4@1003 : Text);
     BEGIN
       SETFILTER("Dimension 1 Value Code",DimFilter1);

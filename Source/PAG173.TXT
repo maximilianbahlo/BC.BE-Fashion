@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,8 +25,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigen Sie die Standardverkaufszeilen an, die durch den Code in der wiederkehrenden Verkaufszeile dargestellt werden, oder erstellen Sie sie.;
-                                 ENU=View or create the standard sales line s that are represented by the code on the recurring sales line.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Suite;
                       RunObject=Page 170;
                       RunPageLink=Code=FIELD(Code);
@@ -48,6 +48,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die Debitorennummer des Debitors an, dem der Standardverkaufscode zugeordnet ist.;
                            ENU=Specifies the customer number of the customer to which the standard sales code is assigned.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customer No.";
                 Visible=FALSE }
 
@@ -66,31 +67,37 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den ersten Tag an, an dem die Stapelverarbeitung "Wiederkehrende Verkaufsrechn. erstellen" verwendet werden kann, um Verkaufsrechnungen zu erstellen.;
                            ENU=Specifies the first day when the Create Recurring Sales Inv. batch job can be used to create sales invoices.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Valid From Date" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den letzten Tag an, an dem die Stapelverarbeitung "Wiederkehrende Verkaufsrechn. erstellen" verwendet werden kann, um Verkaufsrechnungen zu erstellen.;
                            ENU=Specifies the last day when the Create Recurring Sales Inv. batch job can be used to create sales invoices.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Valid To date" }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zahlungsmethode für Verkaufsrechnungen mit diesem Standarddebitorenverkaufscode an.;
-                           ENU=Specifies the payment method for sales invoices with this standard customer sales code.];
+                ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
+                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Payment Method Code" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zahlungsmethode für Verkaufsrechnungen mit diesem Standarddebitorenverkaufscode an.;
-                           ENU=Specifies the payment method for sales invoices with this standard customer sales code.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Payment Terms Code" }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kennung des Lastschrift-Mandats an, die dieser Standarddebitorenverkaufscode verwendet, um Rechnungen zur Lastschrift zu erstellen.;
                            ENU=Specifies the ID of the direct-debit mandate that this standard customer sales code uses to create sales invoices for direct debit collection.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Direct Debit Mandate ID" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass der Standarddebitorenverkaufscode nicht verwendet werden kann.;
-                           ENU=Specifies that the standard customer sales code cannot be used.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Blocked }
 
     { 1900000007;0;Container;
@@ -110,6 +117,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetSelected@3(VAR StdCustSalesCode@1000 : Record 172);
     BEGIN
       CurrPage.SETSELECTIONFILTER(StdCustSalesCode);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigen Sie Statistiken für Kreditlimitposten an.;
                                  ENU=View statistics for credit limit entries.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 151;
                       RunPageLink=No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter),
@@ -85,6 +86,7 @@
                            ENU=Do not show this message again.];
                 ToolTipML=[DEU=Gibt an, dass diese Nachricht nicht mehr angezeigt wird, wenn Sie mit diesem Beleg arbeiten, während der Debitor das Kreditlimit überschritten hat;
                            ENU=Specifies to no longer show this message when working with this document while the customer is over credit limit];
+                ApplicationArea=#Advanced;
                 SourceExpr=HideMessage;
                 Visible=HideMessageVisible }
 
@@ -112,6 +114,7 @@
       SalesSetup@1008 : Record 311;
       CustNo@1009 : Code[20];
       Heading@1010 : Text[250];
+      SecondHeading@1024 : Text[250];
       NotificationId@1001 : GUID;
       NewOrderAmountLCY@1011 : Decimal;
       OldOrderAmountLCY@1012 : Decimal;
@@ -121,11 +124,11 @@
       ShippedRetRcdNotIndLCY@1016 : Decimal;
       OutstandingRetOrdersLCY@1017 : Decimal;
       RcdNotInvdRetOrdersLCY@1018 : Decimal;
-      Text004@1019 : TextConst 'DEU=Dieser Debitor hat einen überfälligen Saldo und das Kreditlimit wurde ebenfalls überschritten;ENU=This customer has an overdue balance and the customer''s credit limit has been exceeded.';
       DeltaAmount@1022 : Decimal;
       HideMessage@1023 : Boolean;
       HideMessageVisible@1026 : Boolean;
 
+    [Internal]
     PROCEDURE GenJnlLineShowWarning@2(GenJnlLine@1000 : Record 81) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -138,6 +141,17 @@
       EXIT(ShowWarning(GenJnlLine."Bal. Account No.",-GenJnlLine.Amount,0,TRUE));
     END;
 
+    [Internal]
+    PROCEDURE GenJnlLineShowWarningAndGetCause@26(GenJnlLine@1003 : Record 81;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
+    VAR
+      Result@1002 : Boolean;
+    BEGIN
+      Result := GenJnlLineShowWarning(GenJnlLine);
+      NotificationContextGuidOut := NotificationId;
+      EXIT(Result);
+    END;
+
+    [Internal]
     PROCEDURE SalesHeaderShowWarning@3(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       OldSalesHeader@1001 : Record 36;
@@ -177,6 +191,17 @@
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
+    [Internal]
+    PROCEDURE SalesHeaderShowWarningAndGetCause@16(SalesHeader@1000 : Record 36;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
+    VAR
+      Result@1002 : Boolean;
+    BEGIN
+      Result := SalesHeaderShowWarning(SalesHeader);
+      NotificationContextGuidOut := NotificationId;
+      EXIT(Result);
+    END;
+
+    [Internal]
     PROCEDURE SalesLineShowWarning@4(SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -202,6 +227,17 @@
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,OldOrderAmountLCY,FALSE))
     END;
 
+    [Internal]
+    PROCEDURE SalesLineShowWarningAndGetCause@18(SalesLine@1003 : Record 37;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
+    VAR
+      Result@1002 : Boolean;
+    BEGIN
+      Result := SalesLineShowWarning(SalesLine);
+      NotificationContextGuidOut := NotificationId;
+      EXIT(Result);
+    END;
+
+    [Internal]
     PROCEDURE ServiceHeaderShowWarning@8(ServHeader@1000 : Record 5900) : Boolean;
     VAR
       ServSetup@1002 : Record 5911;
@@ -243,6 +279,17 @@
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
+    [Internal]
+    PROCEDURE ServiceHeaderShowWarningAndGetCause@19(ServHeader@1003 : Record 5900;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
+    VAR
+      Result@1002 : Boolean;
+    BEGIN
+      Result := ServiceHeaderShowWarning(ServHeader);
+      NotificationContextGuidOut := NotificationId;
+      EXIT(Result);
+    END;
+
+    [Internal]
     PROCEDURE ServiceLineShowWarning@10(ServLine@1000 : Record 5902) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -268,6 +315,17 @@
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,OldOrderAmountLCY,FALSE))
     END;
 
+    [Internal]
+    PROCEDURE ServiceLineShowWarningAndGetCause@21(ServLine@1003 : Record 5902;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
+    VAR
+      Result@1002 : Boolean;
+    BEGIN
+      Result := ServiceLineShowWarning(ServLine);
+      NotificationContextGuidOut := NotificationId;
+      EXIT(Result);
+    END;
+
+    [Internal]
     PROCEDURE ServiceContractHeaderShowWarning@11(ServiceContractHeader@1000 : Record 5965) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -276,6 +334,16 @@
       THEN
         EXIT(FALSE);
       EXIT(ShowWarning(ServiceContractHeader."Bill-to Customer No.",0,0,TRUE));
+    END;
+
+    [Internal]
+    PROCEDURE ServiceContractHeaderShowWarningAndGetCause@22(ServiceContractHeader@1003 : Record 5965;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
+    VAR
+      Result@1002 : Boolean;
+    BEGIN
+      Result := ServiceContractHeaderShowWarning(ServiceContractHeader);
+      NotificationContextGuidOut := NotificationId;
+      EXIT(Result);
     END;
 
     LOCAL PROCEDURE SalesLineAmount@5(DocType@1000 : Integer;DocNo@1001 : Code[20]) : Decimal;
@@ -344,8 +412,9 @@
             END;
           3:
             BEGIN
-              Heading := Text004;
-              NotificationId := CustCheckCrLimit.GetOverdueBalanceNotificationId;
+              Heading := Text002;
+              SecondHeading := Text003;
+              NotificationId := CustCheckCrLimit.GetBothNotificationsId;
             END;
         END;
         EXIT(TRUE);
@@ -405,31 +474,43 @@
         "Outstanding Serv.Invoices(LCY)" - SalesOutstandingAmountFromShipment - ServOutstandingAmountFromShipment);
     END;
 
+    [External]
     PROCEDURE SetHideMessageVisible@40(HideMsgVisible@1000 : Boolean);
     BEGIN
       HideMessageVisible := HideMsgVisible;
     END;
 
+    [External]
     PROCEDURE SetHideMessage@20(HideMsg@1000 : Boolean);
     BEGIN
       HideMessage := HideMsg;
     END;
 
+    [External]
     PROCEDURE GetHideMessage@24() : Boolean;
     BEGIN
       EXIT(HideMessage);
     END;
 
+    [External]
     PROCEDURE GetHeading@14() : Text[250];
     BEGIN
       EXIT(Heading);
     END;
 
+    [External]
+    PROCEDURE GetSecondHeading@23() : Text[250];
+    BEGIN
+      EXIT(SecondHeading);
+    END;
+
+    [External]
     PROCEDURE GetNotificationId@17() : GUID;
     BEGIN
       EXIT(NotificationId);
     END;
 
+    [Internal]
     PROCEDURE PopulateDataOnNotification@25(CreditLimitNotification@1000 : Notification);
     BEGIN
       CurrPage.CreditLimitDetails.PAGE.SetCustomerNumber("No.");

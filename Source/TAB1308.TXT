@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,8 @@
                                                               ENU=Image] }
     { 12  ;   ;Body Text           ;BLOB          ;CaptionML=[DEU=Text;
                                                               ENU=Body Text] }
+    { 13  ;   ;Media Resources Ref ;Code50        ;CaptionML=[DEU=Medienressourcen-Ref.;
+                                                              ENU=Media Resources Ref] }
   }
   KEYS
   {
@@ -41,7 +43,9 @@
   {
     VAR
       AllDisplayTargetsTxt@1000 : TextConst '@@@={LOCKED};DEU=DEFAULT;ENU=DEFAULT';
+      ClientTypeManagement@1077 : Codeunit 4;
 
+    [External]
     PROCEDURE GetPageBodyText@2(VAR O365GettingStartedPageData@1002 : Record 1308;CurrentPageID@1001 : Integer;WizardID@1004 : Integer) : Boolean;
     BEGIN
       CLEAR(O365GettingStartedPageData);
@@ -53,6 +57,7 @@
       EXIT(GetPageDataForCurrentDisplayTarget(O365GettingStartedPageData));
     END;
 
+    [External]
     PROCEDURE GetPageImage@7(VAR ImageO365GettingStartedPageData@1000 : Record 1308;CurrentPageID@1001 : Integer;WizardID@1002 : Integer);
     BEGIN
       CLEAR(ImageO365GettingStartedPageData);
@@ -65,7 +70,7 @@
 
     LOCAL PROCEDURE GetPageDataForCurrentDisplayTarget@5(VAR O365GettingStartedPageData@1000 : Record 1308) : Boolean;
     BEGIN
-      O365GettingStartedPageData.SETFILTER("Display Target",STRSUBSTNO('*%1*',FORMAT(CURRENTCLIENTTYPE)));
+      O365GettingStartedPageData.SETFILTER("Display Target",STRSUBSTNO('*%1*',FORMAT(ClientTypeManagement.GetCurrentClientType)));
 
       IF NOT O365GettingStartedPageData.FINDLAST THEN BEGIN
         O365GettingStartedPageData.SETRANGE("Display Target",AllDisplayTargetsTxt);

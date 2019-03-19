@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -131,6 +131,9 @@
                   Name=BinTemplateCode;
                   CaptionML=[DEU=Lagerplatzvorlagencode;
                              ENU=Bin Template Code];
+                  ToolTipML=[DEU="Gibt den Code für den Lagerplatz an. ";
+                             ENU="Specifies the code for the bin. "];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BinCreateFilter.Code;
                   OnValidate=BEGIN
                                IF  BinCreateFilter.Code <> '' THEN BEGIN
@@ -165,17 +168,26 @@
       { 31  ;2   ;Field     ;
                   CaptionML=[DEU=Beschreibung;
                              ENU=Description];
+                  ToolTipML=[DEU=Gibt die Beschreibung für den Lagerplatz an.;
+                             ENU=Specifies the description of the bin.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BinCreateFilter.Description }
 
       { 33  ;2   ;Field     ;
                   CaptionML=[DEU=Lagerortcode;
                              ENU=Location Code];
+                  ToolTipML=[DEU="Gibt den Lagerort an, an dem die Lageraktivität erfolgt. ";
+                             ENU="Specifies the location where the warehouse activity takes place. "];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BinCreateFilter."Location Code";
                   Editable=FALSE }
 
       { 35  ;2   ;Field     ;
                   CaptionML=[DEU=Zonencode;
                              ENU=Zone Code];
+                  ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz dieser Zeile befindet.;
+                             ENU=Specifies the zone code where the bin on this line is located.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BinCreateFilter."Zone Code";
                   Editable=FALSE }
 
@@ -187,6 +199,9 @@
                   Name=RackFromNo;
                   CaptionML=[DEU=Von Nr.;
                              ENU=From No.];
+                  ToolTipML=[DEU=Gibt die kleinstmögliche Anzahl an, ab der Sie den Lagerplatz berechnen.;
+                             ENU=Specifies the lowest number from which you will calculate the bin.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=FromRack;
                   OnValidate=BEGIN
                                IF (FromRack <> '') AND
@@ -201,6 +216,7 @@
                   Name=RackToNo;
                   CaptionML=[DEU=Nach Nr.;
                              ENU=To No.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ToRack;
                   OnValidate=BEGIN
                                IF (FromRack <> '') AND
@@ -219,6 +235,9 @@
                   Name=SelectionFromNo;
                   CaptionML=[DEU=Von Nr.;
                              ENU=From No.];
+                  ToolTipML=[DEU=Gibt die kleinstmögliche Anzahl an, ab der Sie den Lagerplatz berechnen.;
+                             ENU=Specifies the lowest number from which you will calculate the bin.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=FromSection;
                   OnValidate=BEGIN
                                IF (FromSection <> '') AND
@@ -233,6 +252,7 @@
                   Name=SelectionToNo;
                   CaptionML=[DEU=Nach Nr.;
                              ENU=To No.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ToSection;
                   OnValidate=BEGIN
                                IF (FromSection <> '') AND
@@ -251,6 +271,9 @@
                   Name=LevelFromNo;
                   CaptionML=[DEU=Von Nr.;
                              ENU=From No.];
+                  ToolTipML=[DEU=Gibt die kleinstmögliche Anzahl an, ab der Sie den Lagerplatz berechnen.;
+                             ENU=Specifies the lowest number from which you will calculate the bin.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=FromLevel;
                   OnValidate=BEGIN
                                IF (FromLevel <> '') AND
@@ -265,6 +288,7 @@
                   Name=LevelToNo;
                   CaptionML=[DEU=Nach Nr.;
                              ENU=To No.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ToLevel;
                   OnValidate=BEGIN
                                IF (FromLevel <> '') AND
@@ -279,11 +303,17 @@
                   Name=FieldSeparator;
                   CaptionML=[DEU=Feldbegrenzung;
                              ENU=Field Separator];
+                  ToolTipML=[DEU=Gibt an, ob ein Zeichen (z. B. ein Bindestrich) als Trennzeichen für die Kategoriefelder verwendet werden soll, die Sie als Teil des Lagerplatzcodes definiert haben. Tragen Sie in diesem Fall dieses Zeichen in das Feld "Feldbegrenzung" ein.;
+                             ENU=Specifies if you want a character, such as a hyphen, to separate the category fields you have defined as part of the bin code. If so, fill in the Field Separator field with this character.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=FieldSeparator }
 
       { 27  ;2   ;Field     ;
                   CaptionML=[DEU=Auf vorh. Lagerplätzen prüfen;
                              ENU=Check on Existing Bin];
+                  ToolTipML=[DEU=Gibt an, ob ein bestehender Lagerplatz geprüft werden soll.;
+                             ENU=Specifies whether or not to check on an existing bin.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=CheckOnBin }
 
     }
@@ -339,6 +369,7 @@
       LineNo := LineNo + 10000;
     END;
 
+    [External]
     PROCEDURE SetTemplAndWorksheet@2(TemplateName@1001 : Code[10];WorksheetName@1000 : Code[10];LocationCode@1002 : Code[10]);
     BEGIN
       CurrTemplateName := TemplateName;

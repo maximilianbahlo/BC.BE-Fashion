@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
                       ShortCutKey=Shift+Ctrl+L;
                       CaptionML=[DEU=Übersicht;
                                  ENU=List];
+                      ToolTipML=[DEU=Zeigt alle vorhandenen Logistikbelege dieses Typs.;
+                                 ENU=View all warehouse documents of this type that exist.];
+                      ApplicationArea=#Warehouse;
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupRegisteredActivityHeader("Location Code",Rec);
@@ -39,6 +42,9 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Rgstrd. Whse. Activity Header),
                                   Type=FIELD(Type),
@@ -56,65 +62,76 @@
                            ENU=General] }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die registrierte Lageraktivitätsnummer an.;
-                           ENU=Specifies the registered warehouse activity number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No.";
                 Editable=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lageraktivitätsnummer an, von der aus die Aktivität registriert wurde.;
                            ENU=Specifies the warehouse activity number from which the activity was registered.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Activity No.";
                 Editable=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerortes an, in dem die registrierte Lageraktivität erfolgt ist.;
                            ENU=Specifies the code of the location in which the registered warehouse activity occurred.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code";
                 Editable=FALSE }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Objekt unterstützt die Anwendungsinfrastruktur und ist zur internen Verwendung bestimmt.;
-                           ENU=This object supports the program infrastructure and is intended for internal use.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
+                           ENU=Specifies the date the line is registered.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Registering Date";
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Mitarbeiters an, der für den Beleg verantwortlich ist und der eingeteilt ist, die Lageraktivität auszuführen.;
-                           ENU=Specifies the ID of the employee who is responsible for the document and assigned to perform the warehouse activity.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assigned User ID";
                 Editable=FALSE }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date the user was assigned the activity.];
+                           ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Date";
                 Editable=FALSE }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Tageszeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the time of day the user was assigned the activity.];
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the time when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Time";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen im Lagerkopf sortiert wurden, etwa nach Artikel oder Lagerplatzcode.;
                            ENU=Specifies the method by which the lines were sorted on the warehouse header, such as by item, or bin code.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sorting Method";
                 Editable=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie oft diese Lageraktivität gedruckt wurde.;
-                           ENU=Specifies the number of times the warehouse activity has been printed.];
+                ToolTipML=[DEU=Gibt an, wie häufig der Beleg gedruckt wurde.;
+                           ENU=Specifies how many times the document has been printed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. Printed";
                 Editable=FALSE }
 
     { 97  ;1   ;Part      ;
                 Name=WhseActivityLines;
+                ApplicationArea=#Warehouse;
                 SubPageView=SORTING(Activity Type,No.,Sorting Sequence No.);
                 SubPageLink=Activity Type=FIELD(Type),
                             No.=FIELD(No.);
-                PagePartID=Page5799 }
+                PagePartID=Page5799;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

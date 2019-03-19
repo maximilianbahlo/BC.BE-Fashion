@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,30 +33,27 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
                            ENU=Specifies the date the comment was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die eigentliche Bemerkung an.;
                            ENU=Specifies the comment itself.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt einen Code für die Bemerkung an.;
                            ENU=Specifies a code for the comment.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code;
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Picking Document" }
 
   }
   CODE
   {
 
     BEGIN
-    {
-      Fashion WHS
-    }
     END.
   }
 }

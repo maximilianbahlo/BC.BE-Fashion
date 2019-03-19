@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -130,16 +130,25 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum für die Gutschrift(en) an, die die Stapelverarbeitung erstellt.;
+                             ENU=Specifies the posting date for the credit memo(s) that the batch job creates.];
+                  ApplicationArea=#SalesReturnOrder;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Belegdatum;
                              ENU=Document Date];
+                  ToolTipML=[DEU=Gibt das Belegdatum für die Gutschrift(en) an, die die Stapelverarbeitung erstellt. Dieses Feld muss ausgefüllt werden.;
+                             ENU=Specifies the document date for the credit memo(s) that the batch job creates. This field must be filled in.];
+                  ApplicationArea=#SalesReturnOrder;
                   SourceExpr=DocDateReq }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob die Rechnungsrabatte automatisch berechnet werden sollen.;
+                             ENU=Specifies if you want the invoice discounts calculated automatically.];
+                  ApplicationArea=#SalesReturnOrder;
                   SourceExpr=CalcInvDisc;
                   OnValidate=BEGIN
                                SalesSetup.GET;
@@ -150,6 +159,9 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Gutschriften buchen;
                              ENU=Post Credit Memos];
+                  ToolTipML=[DEU=Gibt an, ob die Gutschriften sofort gebucht werden sollen.;
+                             ENU=Specifies if you want to have the credit memos posted immediately.];
+                  ApplicationArea=#SalesReturnOrder;
                   SourceExpr=PostInv }
 
     }

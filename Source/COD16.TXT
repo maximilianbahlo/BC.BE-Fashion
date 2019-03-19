@@ -2,17 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=81;
     OnRun=BEGIN
-            IF NOT ("Document Type" IN ["Document Type"::Payment,"Document Type"::Refund]) THEN
+            IF NOT ("Document Type" IN ["Document Type"::Payment,"Document Type"::Refund,"Document Type"::" "]) THEN
               EXIT;
-            IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) THEN
+            IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee]) THEN
               EXIT;
 
             SetFiltersOnCreditTransferEntry(Rec,CreditTransferEntry);
@@ -26,11 +26,13 @@
     VAR
       CreditTransferEntry@1000 : Record 1206;
 
+    [External]
     PROCEDURE SetFiltersOnCreditTransferEntry@86(VAR GenJournalLine@1005 : Record 81;VAR CreditTransferEntry@1000 : Record 1206);
     VAR
       GeneralLedgerSetup@1001 : Record 98;
       CustLedgerEntry@1002 : Record 21;
       VendorLedgerEntry@1003 : Record 25;
+      EmployeeLedgerEntry@1006 : Record 5222;
       FoundCorrespondingLedgerEntry@1004 : Boolean;
     BEGIN
       WITH GenJournalLine DO BEGIN
@@ -57,6 +59,18 @@
                 CustLedgerEntry.SETRANGE("Document No.","Applies-to Doc. No.");
                 IF CustLedgerEntry.FINDFIRST THEN BEGIN
                   CreditTransferEntry.SETRANGE("Applies-to Entry No.",CustLedgerEntry."Entry No.");
+                  FoundCorrespondingLedgerEntry := TRUE;
+                END;
+              END;
+            END;
+          "Account Type"::Employee:
+            BEGIN
+              CreditTransferEntry.SETRANGE("Account Type",CreditTransferEntry."Account Type"::Employee);
+              IF "Applies-to Doc. No." <> '' THEN BEGIN
+                EmployeeLedgerEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+                EmployeeLedgerEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+                IF EmployeeLedgerEntry.FINDFIRST THEN BEGIN
+                  CreditTransferEntry.SETRANGE("Applies-to Entry No.",EmployeeLedgerEntry."Entry No.");
                   FoundCorrespondingLedgerEntry := TRUE;
                 END;
               END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,9 +63,13 @@
                       Visible=FinishVisible;
                       InFooterBar=Yes;
                       Image=Approve;
-                      OnAction=BEGIN
-                                 // Replace with call to created page when attached to compiler
-                                 PAGE.RUN(PAGE::"Customer List");
+                      OnAction=VAR
+                                 PageID@1000 : Integer;
+                                 TableID@1001 : Integer;
+                               BEGIN
+                                 TableID := 18;
+                                 PageID := NavDesigner.CreateNewPage(FORMAT(SourceTable) + CardTxt,CardTxt,TableID);
+                                 PAGE.RUN(PageID);
                                  CurrPage.CLOSE;
                                END;
                                 }
@@ -117,13 +121,6 @@
                 InstructionalTextML=[DEU=Die Rollencenter-Seite ist eine Eintragshomepage für einen Benutzer oder eine Rolle in Ihrem Unternehmen. Rollencenter enthalten Informationen dazu, was zuerst zu erledigen ist und welche Aktionen zum Initiieren der häufigsten Aufgaben von Bedeutung sind.;
                                      ENU=Role Center page is an entry homepage for a user or role in your business.  Role Centres  provide information about what to attend to first and prominent actions for initiating the most commonly used tasks.] }
 
-    { 4   ;2   ;Part      ;
-                ApplicationArea=#All;
-                PagePartID=Page9626;
-                Visible=FALSE;
-                Editable=FALSE;
-                PartType=Page }
-
     { 13  ;1   ;Group     ;
                 Name=Choose Source;
                 CaptionML=[DEU=Quelle wählen;
@@ -147,16 +144,11 @@
                 SourceExpr=SourceTable;
                 ShowCaption=No }
 
-    { 6   ;2   ;Part      ;
-                ApplicationArea=#All;
-                PagePartID=Page9627;
-                Visible=FALSE;
-                PartType=Page }
-
   }
   CODE
   {
     VAR
+      NavDesigner@1007 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
       ChoosePatternVisible@1000 : Boolean;
       ChooseSourceVisible@1001 : Boolean;
       NextVisible@1002 : Boolean;
@@ -164,6 +156,7 @@
       FinishVisible@1004 : Boolean;
       PageDesignTemplates@1005 : 'Card details,Document,Role Center';
       SourceTable@1006 : ',Activity,Case,Company,Document,Event,Invitee,KB Article,Meeting,Opportunity,Partner,Person,Preference,Solution,Task,User Profile';
+      CardTxt@1008 : TextConst 'DEU=Karte;ENU=Card';
 
     BEGIN
     END.

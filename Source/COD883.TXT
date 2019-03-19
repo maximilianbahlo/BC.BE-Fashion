@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -69,29 +69,9 @@
     LOCAL PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
     VAR
       DummyVendor@1004 : Record 23;
-      IntegrationRecord@1006 : Record 5151;
-      IdFieldRef@1003 : FieldRef;
-      FieldValue@1005 : GUID;
+      GraphMgtGeneralTools@1003 : Codeunit 5465;
     BEGIN
-      IF Handled THEN
-        EXIT;
-
-      IF RecRef.NUMBER <> DATABASE::Vendor THEN
-        EXIT;
-
-      IdFieldRef := RecRef.FIELD(DummyVendor.FIELDNO(Id));
-      FieldValue := FORMAT(IdFieldRef.VALUE);
-
-      IF ISNULLGUID(FieldValue) THEN
-        EXIT;
-
-      EVALUATE(Id,FieldValue);
-      IF IntegrationRecord.GET(Id) THEN BEGIN
-        CLEAR(Id);
-        EXIT;
-      END;
-
-      Handled := TRUE;
+      GraphMgtGeneralTools.HandleGetPredefinedIdValue(Id,RecRef,Handled,DATABASE::Vendor,DummyVendor.FIELDNO(Id));
     END;
 
     [EventSubscriber(Codeunit,5150,OnGetIntegrationActivated)]

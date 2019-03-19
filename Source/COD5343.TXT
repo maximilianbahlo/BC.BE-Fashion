@@ -2,13 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    OnRun=BEGIN
+    TableNo=5353;
+    OnRun=VAR
+            SalesHeader@1000 : Record 36;
+          BEGIN
+            CreateInNAV(Rec,SalesHeader);
           END;
 
   }
@@ -16,21 +20,21 @@
   {
     VAR
       CannotCreateSalesOrderInNAVTxt@1003 : TextConst 'DEU=Der Auftrag kann nicht erstellt werden.;ENU=The sales order cannot be created.';
-      CannotFindCRMAccountForOrderErr@1014 : TextConst '@@@="%1=Dynamics CRM Sales Order Name";DEU=Das Dynamics CRM-Konto für den CRM-Auftrag %1 existiert nicht.;ENU=The Dynamics CRM account for CRM sales order %1 does not exist.';
+      CannotFindCRMAccountForOrderErr@1014 : TextConst '@@@="%1=Dynamics CRM Sales Order Name, %2 - Microsoft Dynamics CRM";DEU=Das %2-Konto für den %2-Verkaufsauftrag %1 existiert nicht.;ENU=The %2 account for %2 sales order %1 does not exist.';
       ItemDoesNotExistErr@1002 : TextConst '@@@="%1= the text: ""The sales order cannot be created."", %2=product name";DEU=%1 Der Artikel %2 existiert nicht.;ENU=%1 The item %2 does not exist.';
-      NoCustomerErr@1005 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=sales order title";DEU=%1 Im Dynamics CRM-Auftrag %2 ist kein potenzieller Debitor definiert.;ENU=%1 There is no potential customer defined on the Dynamics CRM sales order %2.';
+      NoCustomerErr@1005 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=sales order title, %3 - Microsoft Dynamics CRM";DEU=%1 Im %3-Verkaufsauftrag %2 ist kein potenzieller Debitor definiert.;ENU=%1 There is no potential customer defined on the %3 sales order %2.';
       CRMSynchHelper@1017 : Codeunit 5342;
+      CRMProductName@1001 : Codeunit 5344;
       LastSalesLineNo@1004 : Integer;
-      NotCoupledCustomerErr@1012 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=account name";DEU=%1 Mit dem Dynamics CRM-Konto %2 ist kein Debitor gekoppelt.;ENU=%1 There is no customer coupled to Dynamics CRM account %2.';
-      NotCoupledCRMProductErr@1006 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name";DEU=%1 Das Dynamics CRM-Produkt %2 ist nicht mit einem Element gekoppelt.;ENU=%1 The Dynamics CRM product %2 is not coupled to an item.';
-      NotCoupledCRMResourceErr@1007 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=resource name";DEU=%1 Die Dynamics CRM-Ressource %2 ist nicht mit einer Ressource gekoppelt.;ENU=%1 The Dynamics CRM resource %2 is not coupled to a resource.';
-      NotCoupledCRMSalesOrderErr@1000 : TextConst '@@@="%1=sales order number";DEU=Der Dynamics CRM-Auftrag %1 ist nicht gekoppelt.;ENU=The Dynamics CRM sales order %1 is not coupled.';
-      NotCoupledSalesHeaderErr@1015 : TextConst '@@@="%1=sales order number";DEU=Der Auftrag %1 ist nicht mit Dynamics CRM gekoppelt.;ENU=The sales order %1 is not coupled to Dynamics CRM.';
-      OverwriteCRMDiscountQst@1016 : TextConst '@@@=%1 - product name;DEU=Für den Dynamics CRM-Verkaufsauftrag besteht ein Rabatt, der von den %1-Einstellungen überschrieben wird. Sie haben die Möglichkeit, die Rabatte direkt im Verkaufsauftrag zu aktualisieren, sobald dieser erstellt ist. Möchten Sie fortfahren?;ENU=There is a discount on the Dynamics CRM sales order, which will be overwritten by %1 settings. You will have the possibility to update the discounts directly on the sales order, after it is created. Do you want to continue?';
+      NotCoupledCustomerErr@1012 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=account name, %3 - Microsoft Dynamics CRM";DEU=%1 Mit dem %3-Konto %2 ist kein Debitor gekoppelt.;ENU=%1 There is no customer coupled to %3 account %2.';
+      NotCoupledCRMProductErr@1006 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name, %3 - Microsoft Dynamics CRM";DEU=%1 Das %3-Produkt %2 ist nicht mit einem Element gekoppelt.;ENU=%1 The %3 product %2 is not coupled to an item.';
+      NotCoupledCRMResourceErr@1007 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=resource name, %3 - Microsoft Dynamics CRM";DEU=%1 Die %3-Ressource %2 ist nicht mit einer Ressource gekoppelt.;ENU=%1 The %3 resource %2 is not coupled to a resource.';
+      NotCoupledCRMSalesOrderErr@1000 : TextConst '@@@="%1=sales order number, %2 - Microsoft Dynamics CRM";DEU=Der %2-Verkaufsauftrag %1 ist nicht gekoppelt.;ENU=The %2 sales order %1 is not coupled.';
+      NotCoupledSalesHeaderErr@1015 : TextConst '@@@="%1=sales order number, %2 - Microsoft Dynamics CRM";DEU=Der Verkaufsauftrag %1 ist nicht mit %2 gekoppelt.;ENU=The sales order %1 is not coupled to %2.';
+      OverwriteCRMDiscountQst@1016 : TextConst '@@@=%1 - product name, %2 - Microsoft Dynamics CRM;DEU=Für den %2-Verkaufsauftrag besteht ein Rabatt, der von den %1-Einstellungen überschrieben wird. Sie haben die Möglichkeit, die Rabatte direkt im Verkaufsauftrag zu aktualisieren, sobald dieser erstellt ist. Möchten Sie fortfahren?;ENU=There is a discount on the %2 sales order, which will be overwritten by %1 settings. You will have the possibility to update the discounts directly on the sales order, after it is created. Do you want to continue?';
       ResourceDoesNotExistErr@1009 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name";DEU=%1 Die Ressource %2 existiert nicht.;ENU=%1 The resource %2 does not exist.';
-      WriteInProductDoesNotExistErr@1008 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name";DEU=%1 Das manuell einzutragende Produkt %2 ist nicht vorhanden.;ENU=%1 The write-in product %2 does not exist.';
       UnexpectedProductTypeErr@1011 : TextConst '@@@="%1= the text: ""The Dynamics CRM Sales Order cannot be created."", %2=product name";DEU=%1 Nicht erwarteter Wert des Produkttypcodes für Produkt %2. Die unterstützten Werte sind: Verkaufsbestand, Dienste.;ENU=%1 Unexpected value of product type code for product %2. The supported values are: sales inventory, services.';
-      ZombieCouplingErr@1013 : TextConst '@@@=%1 - product name;DEU=Die Kopplung von Dynamics CRM ist zwar vorhanden, der Auftrag wurde allerdings manuell gelöscht. Verwenden Sie bei Bedarf das Menü, um ihn erneut in %1 zu erstellen.;ENU=Although the coupling from Dynamics CRM exists, the sales order had been manually deleted. If needed, please use the menu to create it again in %1.';
+      ZombieCouplingErr@1013 : TextConst '@@@=%1 - product name, %2 - Microsoft Dynamics CRM;DEU=Die Kopplung von %2 ist zwar vorhanden, der Verkaufsauftrag wurde allerdings manuell gelöscht. Verwenden Sie bei Bedarf das Menü, um ihn erneut in %1 zu erstellen.;ENU=Although the coupling from %2 exists, the sales order had been manually deleted. If needed, please use the menu to create it again in %1.';
 
     LOCAL PROCEDURE ApplySalesOrderDiscounts@22(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36);
     VAR
@@ -49,7 +53,7 @@
       // NAV settings (in G/L Setup as well as per-customer discounts) did not allow using the CRM discounts
       // Using NAV discounts
       // But the user will be able to manually update the discounts after the order is created in NAV
-      IF NOT CONFIRM(STRSUBSTNO(OverwriteCRMDiscountQst,PRODUCTNAME.SHORT),TRUE) THEN
+      IF NOT CONFIRM(STRSUBSTNO(OverwriteCRMDiscountQst,PRODUCTNAME.SHORT,CRMProductName.SHORT),TRUE) THEN
         ERROR('');
     END;
 
@@ -122,6 +126,18 @@
       SalesHeader.VALIDATE("Ship-to County",FORMAT(CRMSalesorder.ShipTo_StateOrProvince,MAXSTRLEN(SalesHeader."Ship-to County")));
     END;
 
+    LOCAL PROCEDURE CopyProductDescription@27(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;CRMSalesOrderProductDescription@1002 : Text);
+    BEGIN
+      IF STRLEN(CRMSalesOrderProductDescription) > MAXSTRLEN(SalesLine.Description) THEN BEGIN
+        SalesLine.Description := COPYSTR(CRMSalesOrderProductDescription,1,MAXSTRLEN(SalesLine.Description));
+        CreateExtendedDescriptionOrderLines(
+          SalesHeader,
+          COPYSTR(
+            CRMSalesOrderProductDescription,
+            MAXSTRLEN(SalesLine.Description) + 1));
+      END;
+    END;
+
     LOCAL PROCEDURE CoupledSalesHeaderExists@16(CRMSalesorder@1001 : Record 5353) : Boolean;
     VAR
       SalesHeader@1002 : Record 36;
@@ -133,6 +149,7 @@
           EXIT(SalesHeader.GET(NAVSalesHeaderRecordId));
     END;
 
+    [External]
     PROCEDURE CreateInNAV@1(CRMSalesorder@1012 : Record 5353;VAR SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       CRMSalesorder.TESTFIELD(StateCode,CRMSalesorder.StateCode::Submitted);
@@ -156,6 +173,7 @@
     END;
 
     [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
+    [Internal]
     PROCEDURE ClearLastBackOfficeSubmitOnSalesHeaderDelete@14(VAR Rec@1000 : Record 36;RunTrigger@1004 : Boolean);
     VAR
       CRMSalesorder@1002 : Record 5353;
@@ -186,6 +204,7 @@
       CopyShipToInformationIfNotEmpty(CRMSalesorder,SalesHeader);
       CopyCRMOptionFields(CRMSalesorder,SalesHeader);
       SalesHeader.VALIDATE("Payment Discount %",CRMSalesorder.DiscountPercentage);
+      SalesHeader.VALIDATE("External Document No.",COPYSTR(CRMSalesorder.Name,1,MAXSTRLEN(SalesHeader."External Document No.")));
       SalesHeader.INSERT;
     END;
 
@@ -210,6 +229,20 @@
       SalesLine.InsertFreightLine(CRMSalesorder.FreightAmount);
     END;
 
+    PROCEDURE CreateExtendedDescriptionOrderLines@5(SalesHeader@1000 : Record 36;FullDescription@1001 : Text);
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      WHILE STRLEN(FullDescription) > 0 DO BEGIN
+        InitNewSalesLine(SalesHeader,SalesLine);
+
+        SalesLine.VALIDATE(Description,COPYSTR(FullDescription,1,MAXSTRLEN(SalesLine.Description)));
+        SalesLine.INSERT;
+        FullDescription := COPYSTR(FullDescription,MAXSTRLEN(SalesLine.Description) + 1);
+      END;
+    END;
+
+    [Internal]
     PROCEDURE CRMIsCoupledToValidRecord@9(CRMSalesorder@1002 : Record 5353;NAVTableID@1001 : Integer) : Boolean;
     VAR
       CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -220,31 +253,34 @@
         CoupledSalesHeaderExists(CRMSalesorder));
     END;
 
+    [External]
     PROCEDURE GetCRMSalesOrder@19(VAR CRMSalesorder@1001 : Record 5353;YourReference@1000 : Text[35]) : Boolean;
     BEGIN
       CRMSalesorder.SETRANGE(OrderNumber,YourReference);
       EXIT(CRMSalesorder.FINDFIRST)
     END;
 
+    [External]
     PROCEDURE GetCoupledCRMSalesorder@21(SalesHeader@1000 : Record 36;VAR CRMSalesorder@1001 : Record 5353);
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
       CoupledCRMId@1004 : GUID;
     BEGIN
       IF SalesHeader.ISEMPTY THEN
-        ERROR(NotCoupledSalesHeaderErr,SalesHeader."No.");
+        ERROR(NotCoupledSalesHeaderErr,SalesHeader."No.",CRMProductName.SHORT);
 
       IF NOT CRMIntegrationRecord.FindIDFromRecordID(SalesHeader.RECORDID,CoupledCRMId) THEN
-        ERROR(NotCoupledSalesHeaderErr,SalesHeader."No.");
+        ERROR(NotCoupledSalesHeaderErr,SalesHeader."No.",CRMProductName.SHORT);
 
       IF CRMSalesorder.GET(CoupledCRMId) THEN
         EXIT;
 
       // If we reached this point, a zombie coupling exists but the sales order most probably was deleted manually by the user.
       CRMIntegrationRecord.RemoveCouplingToCRMID(CoupledCRMId,DATABASE::"Sales Header");
-      ERROR(ZombieCouplingErr,PRODUCTNAME.SHORT);
+      ERROR(ZombieCouplingErr,PRODUCTNAME.SHORT,CRMProductName.SHORT);
     END;
 
+    [External]
     PROCEDURE GetCoupledCustomer@4(CRMSalesorder@1001 : Record 5353;VAR Customer@1000 : Record 18) : Boolean;
     VAR
       CRMAccount@1004 : Record 5341;
@@ -253,39 +289,41 @@
       CRMAccountId@1005 : GUID;
     BEGIN
       IF ISNULLGUID(CRMSalesorder.CustomerId) THEN
-        ERROR(NoCustomerErr,CannotCreateSalesOrderInNAVTxt,CRMSalesorder.Description);
+        ERROR(NoCustomerErr,CannotCreateSalesOrderInNAVTxt,CRMSalesorder.Description,CRMProductName.SHORT);
 
       // Get the ID of the CRM Account associated to the sales order. Works for both CustomerType(s): account, contact
       IF NOT GetCRMAccountOfCRMSalesOrder(CRMSalesorder,CRMAccount) THEN
-        ERROR(CannotFindCRMAccountForOrderErr,CRMSalesorder.Name);
+        ERROR(CannotFindCRMAccountForOrderErr,CRMSalesorder.Name,CRMProductName.SHORT);
       CRMAccountId := CRMAccount.AccountId;
 
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMAccountId,DATABASE::Customer,NAVCustomerRecordId) THEN
-        ERROR(NotCoupledCustomerErr,CannotCreateSalesOrderInNAVTxt,CRMAccount.Name);
+        ERROR(NotCoupledCustomerErr,CannotCreateSalesOrderInNAVTxt,CRMAccount.Name,CRMProductName.SHORT);
 
       EXIT(Customer.GET(NAVCustomerRecordId));
     END;
 
+    [External]
     PROCEDURE GetCoupledSalesHeader@2(CRMSalesorder@1001 : Record 5353;VAR SalesHeader@1000 : Record 36) : Boolean;
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
       NAVSalesHeaderRecordId@1003 : RecordID;
     BEGIN
       IF ISNULLGUID(CRMSalesorder.SalesOrderId) THEN
-        ERROR(NotCoupledCRMSalesOrderErr,CRMSalesorder.OrderNumber);
+        ERROR(NotCoupledCRMSalesOrderErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
 
       // Attempt to find the coupled sales header
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMSalesorder.SalesOrderId,DATABASE::"Sales Header",NAVSalesHeaderRecordId) THEN
-        ERROR(NotCoupledCRMSalesOrderErr,CRMSalesorder.OrderNumber);
+        ERROR(NotCoupledCRMSalesOrderErr,CRMSalesorder.OrderNumber,CRMProductName.SHORT);
 
       IF SalesHeader.GET(NAVSalesHeaderRecordId) THEN
         EXIT(TRUE);
 
       // If we reached this point, a zombie coupling exists but the sales order most probably was deleted manually by the user.
       CRMIntegrationRecord.RemoveCouplingToCRMID(CRMSalesorder.SalesOrderId,DATABASE::"Sales Header");
-      ERROR(ZombieCouplingErr);
+      ERROR(ZombieCouplingErr,PRODUCTNAME.SHORT,CRMProductName.SHORT);
     END;
 
+    [External]
     PROCEDURE GetCRMAccountOfCRMSalesOrder@11(CRMSalesorder@1002 : Record 5353;VAR CRMAccount@1000 : Record 5341) : Boolean;
     VAR
       CRMContact@1001 : Record 5342;
@@ -299,35 +337,44 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetCRMContactOfCRMSalesOrder@17(CRMSalesorder@1002 : Record 5353;VAR CRMContact@1000 : Record 5342) : Boolean;
     BEGIN
       IF CRMSalesorder.CustomerIdType = CRMSalesorder.CustomerIdType::contact THEN
         EXIT(CRMContact.GET(CRMSalesorder.CustomerId));
     END;
 
-    LOCAL PROCEDURE InitializeSalesOrderLine@18(CRMSalesorderdetail@1003 : Record 5354;SalesHeader@1000 : Record 36;VAR SalesLine@1002 : Record 37);
-    VAR
-      CRMProduct@1004 : Record 5348;
+    LOCAL PROCEDURE InitNewSalesLine@32(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
-      IF ISNULLGUID(CRMSalesorderdetail.ProductId) THEN // This is a CRM write-in product, not supported in NAV
-        ERROR(WriteInProductDoesNotExistErr,CannotCreateSalesOrderInNAVTxt,CRMSalesorderdetail.ProductDescription);
-      CRMProduct.GET(CRMSalesorderdetail.ProductId);
-      CRMProduct.TESTFIELD(StateCode,CRMProduct.StateCode::Active);
-
       SalesLine.INIT;
       SalesLine.VALIDATE("Document Type",SalesHeader."Document Type");
       SalesLine.VALIDATE("Document No.",SalesHeader."No.");
       LastSalesLineNo := LastSalesLineNo + 10000;
       SalesLine.VALIDATE("Line No.",LastSalesLineNo);
+    END;
 
-      CASE CRMProduct.ProductTypeCode OF
-        CRMProduct.ProductTypeCode::SalesInventory:
-          InitializeSalesOrderLineFromItem(CRMProduct,SalesLine);
-        CRMProduct.ProductTypeCode::Services:
-          InitializeSalesOrderLineFromResource(CRMProduct,SalesLine);
-        ELSE
-          ERROR(UnexpectedProductTypeErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.ProductNumber);
+    LOCAL PROCEDURE InitializeSalesOrderLine@18(CRMSalesorderdetail@1003 : Record 5354;SalesHeader@1000 : Record 36;VAR SalesLine@1002 : Record 37);
+    VAR
+      CRMProduct@1004 : Record 5348;
+    BEGIN
+      InitNewSalesLine(SalesHeader,SalesLine);
+
+      IF ISNULLGUID(CRMSalesorderdetail.ProductId) THEN
+        InitializeWriteInOrderLine(SalesLine)
+      ELSE BEGIN
+        CRMProduct.GET(CRMSalesorderdetail.ProductId);
+        CRMProduct.TESTFIELD(StateCode,CRMProduct.StateCode::Active);
+        CASE CRMProduct.ProductTypeCode OF
+          CRMProduct.ProductTypeCode::SalesInventory:
+            InitializeSalesOrderLineFromItem(CRMProduct,SalesLine);
+          CRMProduct.ProductTypeCode::Services:
+            InitializeSalesOrderLineFromResource(CRMProduct,SalesLine);
+          ELSE
+            ERROR(UnexpectedProductTypeErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.ProductNumber);
+        END;
       END;
+
+      CopyProductDescription(SalesHeader,SalesLine,CRMSalesorderdetail.ProductDescription);
 
       SalesLine.VALIDATE(Quantity,CRMSalesorderdetail.Quantity);
       SalesLine.VALIDATE("Unit Price",CRMSalesorderdetail.PricePerUnit);
@@ -346,7 +393,7 @@
     BEGIN
       // Attempt to find the coupled item
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMProduct.ProductId,DATABASE::Item,NAVItemRecordID) THEN
-        ERROR(NotCoupledCRMProductErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.Name);
+        ERROR(NotCoupledCRMProductErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.Name,CRMProductName.SHORT);
 
       IF NOT Item.GET(NAVItemRecordID) THEN
         ERROR(ItemDoesNotExistErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.ProductNumber);
@@ -362,12 +409,28 @@
     BEGIN
       // Attempt to find the coupled resource
       IF NOT CRMIntegrationRecord.FindRecordIDFromID(CRMProduct.ProductId,DATABASE::Resource,NAVResourceRecordID) THEN
-        ERROR(NotCoupledCRMResourceErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.Name);
+        ERROR(NotCoupledCRMResourceErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.Name,CRMProductName.SHORT);
 
-      IF NOT Resource.GET(CRMProduct.ProductNumber) THEN
+      IF NOT Resource.GET(NAVResourceRecordID) THEN
         ERROR(ResourceDoesNotExistErr,CannotCreateSalesOrderInNAVTxt,CRMProduct.ProductNumber);
       SalesLine.VALIDATE(Type,SalesLine.Type::Resource);
       SalesLine.VALIDATE("No.",Resource."No.");
+    END;
+
+    LOCAL PROCEDURE InitializeWriteInOrderLine@12(VAR SalesLine@1001 : Record 37);
+    VAR
+      SalesSetup@1000 : Record 311;
+    BEGIN
+      SalesSetup.GET;
+      SalesSetup.TESTFIELD("Write-in Product No.");
+      SalesSetup.VALIDATE("Write-in Product No.");
+      CASE SalesSetup."Write-in Product Type" OF
+        SalesSetup."Write-in Product Type"::Item:
+          SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+        SalesSetup."Write-in Product Type"::Resource:
+          SalesLine.VALIDATE(Type,SalesLine.Type::Resource);
+      END;
+      SalesLine.VALIDATE("No.",SalesSetup."Write-in Product No.");
     END;
 
     LOCAL PROCEDURE SetLastBackOfficeSubmit@20(VAR CRMSalesorder@1001 : Record 5353;NewDate@1000 : Date);

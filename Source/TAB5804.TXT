@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ValuationExists@8(ValueEntry@1000 : Record 5802) : Boolean;
     VAR
       CalendarPeriod@1001 : Record 2000000007;
@@ -90,6 +91,7 @@
       EXIT(FIND);
     END;
 
+    [External]
     PROCEDURE PrevValuationAdjusted@9(ValueEntry@1001 : Record 5802) ValuationAdjusted : Boolean;
     VAR
       CopyOfAvgCostAdjmtPoint@1000 : Record 5804;
@@ -109,6 +111,7 @@
       EXIT(ValuationAdjusted);
     END;
 
+    [External]
     PROCEDURE UpdateValuationDate@7(ValueEntry@1000 : Record 5802);
     BEGIN
       IF ValuationExists(ValueEntry) THEN BEGIN
@@ -144,6 +147,7 @@
       COPY(CopyOfAvgCostAdjmtPoint);
     END;
 
+    [External]
     PROCEDURE AvgCostCalcTypeIsChanged@6(FromDate@1001 : Date) : Boolean;
     VAR
       NextFiscalYearAccPeriod@1000 : Record 50;
@@ -152,6 +156,7 @@
       EXIT(NextFiscalYearAccPeriod."Starting Date" > FromDate);
     END;
 
+    [External]
     PROCEDURE GetAvgCostCalcTypeIsChgPeriod@12(VAR NextFiscalYearAccPeriod@1001 : Record 50;FromDate@1000 : Date);
     BEGIN
       NextFiscalYearAccPeriod.SETRANGE("New Fiscal Year",TRUE);
@@ -159,6 +164,7 @@
       NextFiscalYearAccPeriod.SETFILTER("Average Cost Calc. Type",'<>%1',FiscalYearAccPeriod."Average Cost Calc. Type");
     END;
 
+    [Internal]
     PROCEDURE GetValuationPeriod@2(VAR CalendarPeriod@1000 : Record 2000000007);
     VAR
       PeriodMgt@1001 : Codeunit 359;
@@ -190,6 +196,7 @@
           CalendarPeriod."Period Start" := FiscalYearAccPeriod."Starting Date";
     END;
 
+    [External]
     PROCEDURE IsAvgCostCalcTypeItem@4(ValuationDate@1000 : Date) : Boolean;
     BEGIN
       GetFiscalYearAccPeriod(ValuationDate);
@@ -206,6 +213,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetAvgCostAjmtFilter@10(VAR AvgCostAdjmtPoint@1000 : Record 5804);
     VAR
       NextFiscalYearAccPeriod@1001 : Record 50;

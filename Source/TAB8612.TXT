@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -108,6 +108,7 @@
     VAR
       Text002@1001 : TextConst 'DEU=Frage Nr. %1 ist bereits für das Feld %2 vorhanden.;ENU=Question no. %1 already exists for the field %2.';
 
+    [Internal]
     PROCEDURE FieldLookup@1();
     VAR
       ConfigQuestion1@1004 : Record 8612;
@@ -171,6 +172,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE LookupValue@3() : Text;
     VAR
       RecRef@1000 : RecordRef;

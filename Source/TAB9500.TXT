@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -77,12 +77,22 @@
                                                    OptionCaptionML=[DEU=Benutzerdefinierte Nachricht,Von E-Mail-Textvorlage;
                                                                     ENU=Custom Message,From Email Body Template];
                                                    OptionString=Custom Message,From Email Body Template }
-    { 5157802;;Report Usage        ;Integer       ;CaptionML=[DEU=Verwendeter Bericht;
-                                                              ENU=Report Usage];
-                                                   Description=OPP }
-    { 5157803;;Report Record ID    ;RecordID      ;CaptionML=[DEU=Berichts Record ID;
-                                                              ENU=Report Record ID];
-                                                   Description=OPP }
+    { 21  ;   ;Attachment File Path 2;Text250     ;CaptionML=[DEU=Dateianhangpfad 2;
+                                                              ENU=Attachment File Path 2] }
+    { 22  ;   ;Attachment Name 2   ;Text50        ;CaptionML=[DEU=Dateianhangname 2;
+                                                              ENU=Attachment Name 2] }
+    { 23  ;   ;Attachment File Path 3;Text250     ;CaptionML=[DEU=Dateianhangpfad 3;
+                                                              ENU=Attachment File Path 3] }
+    { 24  ;   ;Attachment Name 3   ;Text50        ;CaptionML=[DEU=Dateianhangname 3;
+                                                              ENU=Attachment Name 3] }
+    { 25  ;   ;Attachment File Path 4;Text250     ;CaptionML=[DEU=Dateianhangpfad 4;
+                                                              ENU=Attachment File Path 4] }
+    { 26  ;   ;Attachment Name 4   ;Text50        ;CaptionML=[DEU=Dateianhangname 4;
+                                                              ENU=Attachment Name 4] }
+    { 27  ;   ;Attachment File Path 5;Text250     ;CaptionML=[DEU=Dateianhangpfad 5;
+                                                              ENU=Attachment File Path 5] }
+    { 28  ;   ;Attachment Name 5   ;Text50        ;CaptionML=[DEU=Dateianhangname 5;
+                                                              ENU=Attachment Name 5] }
   }
   KEYS
   {
@@ -93,12 +103,16 @@
   }
   CODE
   {
+    VAR
+      O365EmailSetup@1000 : Record 2118;
 
+    [External]
     PROCEDURE Init@1();
     BEGIN
       ID := CREATEGUID;
     END;
 
+    [Internal]
     PROCEDURE Send@2(HideMailDialog@1000 : Boolean) : Boolean;
     VAR
       MailManagement@1001 : Codeunit 9520;
@@ -107,6 +121,7 @@
       EXIT(MailManagement.IsSent);
     END;
 
+    [External]
     PROCEDURE SetBodyText@5(Value@1000 : Text);
     VAR
       DataStream@1001 : OutStream;
@@ -118,6 +133,7 @@
       BodyText.WRITE(DataStream);
     END;
 
+    [Internal]
     PROCEDURE GetBodyText@3() Value : Text;
     VAR
       TempBlob@1005 : Record 99008535;
@@ -135,7 +151,7 @@
         IF ("Body File Path" <> '') AND FileManagement.ServerFileExists("Body File Path") THEN BEGIN
           TempBlob.INIT;
           FileManagement.BLOBImportFromServerFile(TempBlob,"Body File Path");
-          TempBlob.Blob.CREATEINSTREAM(BlobInStream);
+          TempBlob.Blob.CREATEINSTREAM(BlobInStream,TEXTENCODING::UTF8);
           Body.CREATEOUTSTREAM(BodyOutStream);
           COPYSTREAM(BodyOutStream,BlobInStream);
         END ELSE
@@ -163,17 +179,87 @@
       MailManagement.CheckValidEmailAddresses(EmailAddresses);
     END;
 
+    [External]
+    PROCEDURE AddCcBcc@4();
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      "Send CC" := O365EmailSetup.GetCCAddressesFromO365EmailSetup;
+      "Send BCC" := O365EmailSetup.GetBCCAddressesFromO365EmailSetup;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
+    [Internal]
+    PROCEDURE AttachIncomingDocuments@7(SalesInvoiceNo@1001 : Code[20]);
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesInvoiceHeader@1002 : Record 112;
+      IncomingDocumentAttachment@1003 : Record 133;
+      FileManagement@1006 : Codeunit 419;
+      InStr@1007 : InStream;
+      OutStr@1008 : OutStream;
+      File@1009 : File;
+      AttachmentCounter@1004 : Integer;
+      FilePath@1005 : Text[250];
+      AttachmentName@1010 : Text[50];
+      IsPostedDocument@1011 : Boolean;
+    BEGIN
+      IF SalesInvoiceNo = '' THEN
+        EXIT;
+      IsPostedDocument := TRUE;
+      IF NOT SalesInvoiceHeader.GET(SalesInvoiceNo) THEN BEGIN
+        IF NOT SalesHeader.GET(SalesHeader."Document Type"::Quote,SalesInvoiceNo) THEN
+          EXIT;
+        IF SalesHeader."Incoming Document Entry No." = 0 THEN
+          EXIT;
+        IsPostedDocument := FALSE;
+      END;
+
+      IF IsPostedDocument THEN BEGIN
+        IncomingDocumentAttachment.SETRANGE("Document No.",SalesInvoiceNo);
+        IncomingDocumentAttachment.SETRANGE("Posting Date",SalesInvoiceHeader."Posting Date");
+      END ELSE
+        IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.",SalesHeader."Incoming Document Entry No.");
+
+      IncomingDocumentAttachment.SETAUTOCALCFIELDS(Content);
+      IF IncomingDocumentAttachment.FINDSET THEN
+        REPEAT
+          IF IncomingDocumentAttachment.Content.HASVALUE THEN BEGIN
+            AttachmentCounter += 1;
+            FilePath := COPYSTR(FileManagement.ServerTempFileName(IncomingDocumentAttachment."File Extension"),1,MAXSTRLEN(FilePath));
+            File.CREATE(FilePath);
+            File.CREATEOUTSTREAM(OutStr);
+            IncomingDocumentAttachment.Content.CREATEINSTREAM(InStr);
+            COPYSTREAM(OutStr,InStr);
+            File.CLOSE;
+            AttachmentName :=
+              COPYSTR(
+                STRSUBSTNO(
+                  '%1.%2',IncomingDocumentAttachment.Name,IncomingDocumentAttachment."File Extension"),1,MAXSTRLEN(AttachmentName));
+            CASE AttachmentCounter OF
+              1:
+                BEGIN
+                  "Attachment File Path 2" := FilePath;
+                  "Attachment Name 2" := AttachmentName;
+                END;
+              2:
+                BEGIN
+                  "Attachment File Path 3" := FilePath;
+                  "Attachment Name 3" := AttachmentName;
+                END;
+              3:
+                BEGIN
+                  "Attachment File Path 4" := FilePath;
+                  "Attachment Name 4" := AttachmentName;
+                END;
+              4:
+                BEGIN
+                  "Attachment File Path 5" := FilePath;
+                  "Attachment Name 5" := AttachmentName;
+                END;
+            END;
+          END;
+        UNTIL (AttachmentCounter = 4) OR (IncomingDocumentAttachment.NEXT = 0);
+    END;
+
+    BEGIN
     END.
   }
 }

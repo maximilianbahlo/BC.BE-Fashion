@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -144,18 +144,21 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, wenn vorhanden, den der Aktivitätenprotokollposten erfasst. Der Inhalt dieses Felds kann nicht geändert werden.;
                            ENU=Specifies the type of document if there is one that the interaction log entry records. You cannot change the contents of this field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Type";
                 Visible=FALSE }
 
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Belegs an, wenn vorhanden, den der Aktivitätenprotokollposten erfasst.;
                            ENU=Specifies the number of the document (if any) that the interaction log entry records.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Versands des Dateianhangs an. Es sind drei Optionen verfügbar:;
                            ENU=Specifies the status of the delivery of the attachment. There are three options:];
+                ApplicationArea=#Advanced;
                 SourceExpr="Delivery Status";
                 Visible=FALSE }
 
@@ -168,18 +171,21 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität erstellt wurde. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the time when the interaction was created. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Time of Interaction";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Korrespondenzart des Dateianhangs in der Aktivitätenvorlage an. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the type of correspondence of the attachment in the interaction template. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Correspondence Type";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der zur Erstellung dieser Aktivität verwendeten Aktivitätengruppe an. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the code of the interaction group used to create this interaction. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Interaction Group Code";
                 Visible=FALSE }
 
@@ -198,8 +204,8 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Dateianhang;
                            ENU=Attachment];
-                ToolTipML=[DEU=Gibt an, ob der mit der Segmentszeile verknüpfte Dateianhang übernommen wurde oder eindeutig ist.;
-                           ENU=Specifies if the attachment that is linked to the segment line is inherited or unique.];
+                ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the linked attachment is inherited or unique.];
                 ApplicationArea=#RelationshipMgmt;
                 BlankZero=Yes;
                 SourceExpr="Attachment No." <> 0;
@@ -212,12 +218,14 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Richtung des von der Aktivität erfassten Informationsflusses an. Es sind zwei Optionen verfügbar: "Ausgehend" (Ihr Kontakt hat die Informationen erhalten) und "Eingehend" (Ihr Unternehmen hat die Informationen erhalten).;
                            ENU=Specifies the direction of information flow recorded by the interaction. There are two options: Outbound (the information was received by your contact) and Inbound (the information was received by your company).];
+                ApplicationArea=#Advanced;
                 SourceExpr="Information Flow";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wer die Aktivität veranlasst hat. Es sind zwei Optionen verfügbar: "Uns" (Ihr Unternehmen hat die Aktivität veranlasst) und "Kontakt" (Ihr Kontakt hat die Aktivität veranlasst).;
                            ENU=Specifies who initiated the interaction. There are two options: Us (the interaction was initiated by your company) and Them (the interaction was initiated by your contact).];
+                ApplicationArea=#Advanced;
                 SourceExpr="Initiated By";
                 Visible=FALSE }
 
@@ -230,6 +238,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kontaktunternehmens an.;
                            ENU=Specifies the number of the contact company.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Contact Company No.";
                 Visible=FALSE }
 
@@ -260,35 +269,41 @@
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der diesen Posten protokolliert hat. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the ID of the user who logged this entry. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Segments an. Dieses Feld gilt nur für Aktivitäten, die für Segmente erstellt wurden, und es kann nicht bearbeitet werden.;
                            ENU=Specifies the number of the segment. This field is valid only for interactions created for segments, and is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Segment No.";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an (wenn vorhanden), mit der die Aktivität verknüpft ist. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies the number of the campaign (if any) to which the interaction is linked. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Campaign No." }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kampagnenpostens an, mit dem der Aktivitätenprotokollposten verknüpft ist.;
                            ENU=Specifies the number of the campaign entry to which the interaction log entry is linked.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Campaign Entry No.";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Aktivität eine Reaktion auf eine Kampagne erfasst.;
                            ENU=Specifies whether the interaction records a response to a campaign.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Campaign Response";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Aktivität auf Kontakte angewendet wird, die Teil des Kampagnenziels sind. Dieses Feld kann nicht bearbeitet werden.;
                            ENU=Specifies whether the interaction is applied to contacts that are part of the campaign target. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Campaign Target";
                 Visible=FALSE }
 
@@ -300,37 +315,42 @@
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Aufgabe an, wenn die Aktivität erstellt wurde, um eine Aufgabe auszuführen. Dieses Feld kann nicht bearbeitet werden.;
-                           ENU=Specifies the number of the to-do if the interaction has been created to complete a to-do. This field is not editable.];
+                           ENU=Specifies the number of the task if the interaction has been created to complete a task. This field is not editable.];
+                ApplicationArea=#Advanced;
                 SourceExpr="To-do No.";
                 Visible=FALSE }
 
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Sprachcode für die Aktivität für das Aktivitätenprotokoll an. Der Code wird aus dem Sprachcode der Aktivitätenvorlage übernommen, falls angegeben.;
                            ENU=Specifies the language code for the interaction for the interaction log. The code is copied from the language code of the interaction template, if one is specified.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Interaction Language Code";
                 Visible=FALSE }
 
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrefftext an, der für diese Aktivität verwendet wird.;
                            ENU=Specifies the subject text that will be used for this interaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Subject;
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer an, unter der Sie den Kontakt angerufen haben.;
                            ENU=Specifies the telephone number that you used when calling the contact.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Contact Via";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die eindeutige Nummer zur Identifizierung des Aktivitätenprotokollpostens an. Dieses Feld kann nicht bearbeitet werden.;
-                           ENU=Specifies the unique number identifying the interaction log entry. The field is not editable.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#All;
                 SourceExpr="Entry No." }
 
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass für diesen Aktivitätenprotokollposten eine Bemerkung vorhanden ist.;
                            ENU=Specifies that a comment exists for this interaction log entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 78  ;1   ;Group      }
@@ -374,8 +394,8 @@
     LOCAL PROCEDURE SetCaption@2();
     VAR
       Contact@1000 : Record 5050;
-      SalespersonPurchaser@1003 : Record 13;
-      ToDo@1002 : Record 5080;
+      Salesperson@1003 : Record 13;
+      Task@1002 : Record 5080;
       Opportunity@1001 : Record 5092;
     BEGIN
       IF Contact.GET("Contact Company No.") THEN
@@ -386,16 +406,16 @@
       END;
       IF "Contact Company No." <> '' THEN
         EXIT;
-      IF SalespersonPurchaser.GET("Salesperson Code") THEN BEGIN
-        CurrPage.CAPTION(CurrPage.CAPTION + ' - ' + "Salesperson Code" + ' . ' + SalespersonPurchaser.Name);
+      IF Salesperson.GET("Salesperson Code") THEN BEGIN
+        CurrPage.CAPTION(CurrPage.CAPTION + ' - ' + "Salesperson Code" + ' . ' + Salesperson.Name);
         EXIT;
       END;
       IF "Interaction Template Code" <> '' THEN BEGIN
         CurrPage.CAPTION(CurrPage.CAPTION + ' - ' + "Interaction Template Code");
         EXIT;
       END;
-      IF ToDo.GET("To-do No.") THEN BEGIN
-        CurrPage.CAPTION(CurrPage.CAPTION + ' - ' + ToDo."No." + ' . ' + ToDo.Description);
+      IF Task.GET("To-do No.") THEN BEGIN
+        CurrPage.CAPTION(CurrPage.CAPTION + ' - ' + Task."No." + ' . ' + Task.Description);
         EXIT;
       END;
       IF Opportunity.GET("Opportunity No.") THEN

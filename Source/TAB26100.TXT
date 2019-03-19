@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   {
     { 1   ;   ;Usage               ;Option        ;CaptionML=[DEU=Verwendung;
                                                               ENU=Usage];
-                                                   OptionCaptionML=[DEU=Intrastat-Prüfung,Intrastat-Formular,Intrastat-Diskette,Intrastat-Diskettenetikett,,,,,,MwSt.-Abrechnung,UVA Kontennachweis,MwSt.-Abrechnungsschema,,,,,,Inventurauftrag - Test,Inventurauftrag,Geb. Inventurauftrag,Inventurerfassung,Geb. Inventurerfassung,,,,,,Lieferanmahnung - Test,Registrierte Lieferanmahnung,,,,,,Arch. Rahmenauftrag,Arch. Rahmenbestellung;
+                                                   OptionCaptionML=[DEU=Intrastat-Prüfung,Intrastat-Formular,Intrastat-Diskette,Intrastat-Diskettenetikett,,,,,,MwSt.-Abrechnung,UVA Kontennachweis,MwSt.-Abrechnungsschema,,,,,,Inventurauftrag - Test,Inventurauftrag,Geb. Inventurauftrag,Inventurerfassung,Geb. Inventurerfassung,,,,,,Lieferbenachrichtigung - Test,Registrierte Lieferbenachrichtigung,,,,,,Arch. Rahmenauftrag,Arch. Rahmenbestellung;
                                                                     ENU=Intrastat Checklist,Intrastat Form,Intrastat Disk,Intrastat Disklabel,,,,,,VAT Statement,Sales VAT Acc. Proof,VAT Statement Schedule,,,,,,Phys. Invt. Order Test,Phys. Invt. Order,Posted Phys. Invt. Order,Phys. Invt. Recording,Posted Phys. Invt. Recording,,,,,,Delivery Reminder Test,Issued Delivery Reminder,,,,,,S.Arch. Blanket Order,P.Arch. Blanket Order];
                                                    OptionString=Intrastat Checklist,Intrastat Form,Intrastat Disk,Intrastat Disklabel,,,,,,VAT Statement,Sales VAT Acc. Proof,VAT Statement Schedule,,,,,,Phys. Invt. Order Test,Phys. Invt. Order,Posted Phys. Invt. Order,Phys. Invt. Recording,Posted Phys. Invt. Recording,,,,,,Delivery Reminder Test,Issued Delivery Reminder,,,,,,S.Arch. Blanket Order,P.Arch. Blanket Order }
     { 2   ;   ;Sequence            ;Code10        ;CaptionML=[DEU=Reihenfolge;

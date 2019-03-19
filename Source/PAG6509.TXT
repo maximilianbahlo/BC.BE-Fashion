@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -34,6 +34,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungsposten;
                                  ENU=Item &Tracking Entries];
+                      ToolTipML=[DEU=Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.;
+                                 ENU=View serial or lot numbers that are assigned to items.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLedger;
                       OnAction=VAR
                                  ItemTrackingDocMgt@1000 : Codeunit 6503;
@@ -44,6 +47,9 @@
       { 1102601003;2 ;Action    ;
                       CaptionML=[DEU=Bemerkung;
                                  ENU=Comment];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6506;
                       RunPageLink=Type=CONST(Serial No.),
                                   Item No.=FIELD(Item No.),
@@ -54,6 +60,9 @@
       { 1102601005;2 ;Action    ;
                       CaptionML=[DEU=Art&ikelablaufverfolgung;
                                  ENU=&Item Tracing];
+                      ToolTipML=[DEU=Verfolgt nach, wo eine Chargen- oder Seriennummer, die dem Artikel zugewiesen wurde, verwendet wurde. So können Sie beispielsweise herausfinden, von welcher Charge eine fehlerhafte Komponente herrührte, oder Sie können herausfinden, welche Debitoren Artikel mit der fehlerhaften Komponente erhalten haben.;
+                                 ENU=Trace where a lot or serial number assigned to the item was used, for example, to find which lot a defective component came from or to find all the customers that have received items containing the defective component.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTracing;
                       OnAction=VAR
                                  ItemTracingBuffer@1002 : Record 6520;
@@ -74,6 +83,9 @@
                       Name=Navigate;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -97,45 +109,53 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer aus der Tabelle "Verfolgungsspezifikation" an, wenn ein Datensatz mit Informationen zur Seriennummer erzeugt wird.;
                            ENU=Specifies the number that is copied from the Tracking Specification table, when a serial number information record is created.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Item No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code aus der Tabelle "Verfolgungsspezifikation" an, wenn ein Datensatz mit Informationen zur Seriennummer erzeugt wird.;
-                           ENU=Specifies the code from the Tracking Specification table, when a serial number information record is created.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt diese Nummer aus der Tabelle "Verfolgungsspezifikation" an, wenn ein Datensatz mit Informationen zur Seriennummer erzeugt wird.;
                            ENU=Specifies this number from the Tracking Specification table when a serial number information record is created.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für den Datensatz mit Informationen zur Seriennummer an.;
                            ENU=Specifies a description of the serial no. information record.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Description;
                 Editable=TRUE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass eine Beleg- oder Buch.-Blattzeile mit der angegebenen Seriennummer nicht gebucht werden kann.;
-                           ENU=Specifies that a document or journal line carrying the specified serial number cannot be posted.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Blocked }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Bemerkung für diese Seriennummer erfasst wurde.;
                            ENU=Specifies that a comment has been recorded for the serial number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Comment }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lagerbestandsmenge für die angegebene Seriennummer an.;
                            ENU=Specifies the inventory quantity of the specified serial number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=Inventory;
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerbestand der Seriennummer an, deren Ablaufdatum vor dem Buchungsdatum im verknüpften Beleg liegt.;
                            ENU=Specifies the inventory of the serial number with an expiration date before the posting date on the associated document.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expired Inventory";
                 Visible=FALSE }
 
@@ -143,11 +163,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -156,6 +178,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE GetSelectionFilter@4() : Text;
     VAR
       SerialNoInfo@1001 : Record 6504;

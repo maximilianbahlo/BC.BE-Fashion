@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -124,7 +124,7 @@
     { 10  ;   ;Allow Invoice Disc. ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Rech.-Rabatt zulassen;
                                                               ENU=Allow Invoice Disc.] }
-    { 11  ;   ;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
+    { 11  ;   ;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
                                                               ENU=VAT Bus. Posting Gr. (Price)] }
     { 13  ;   ;Sales Type          ;Option        ;OnValidate=BEGIN
@@ -199,6 +199,7 @@
       PriceAlreadyExists@1004 : Boolean;
       Text002@1007 : TextConst 'DEU="Sie können %1 und %2 nur in der Kampagnenkarte ändern, wenn %3 = %4 ist.";ENU="%1 and %2 can only be altered from the Campaign Card when %3 = %4."';
 
+    [External]
     PROCEDURE CalcCurrentPrice@1(VAR PriceAlreadyExists@1000 : Boolean);
     VAR
       SalesPrice@1001 : Record 7002;
@@ -224,6 +225,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSalesDescription@4();
     VAR
       Customer@1002 : Record 18;

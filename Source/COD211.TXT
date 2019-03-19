@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       AllowPostingFrom@1008 : Date;
       AllowPostingTo@1009 : Date;
 
+    [External]
     PROCEDURE RunCheck@1(VAR ResJnlLine@1000 : Record 207);
     VAR
       TableID@1002 : ARRAY [10] OF Integer;

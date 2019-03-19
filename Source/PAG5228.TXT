@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
                       Name=ShowMatrix;
                       CaptionML=[DEU=&Matrix anzeigen;
                                  ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -42,30 +45,32 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 4       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Next);
-                               END;
-                                }
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Previous);
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Advanced;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Next);
                                END;
                                 }
     }
@@ -82,6 +87,9 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column Set];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Advanced;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
 
@@ -92,9 +100,9 @@
       MatrixRecords@1044 : ARRAY [32] OF Record 5213;
       MATRIX_MatrixRecord@1001 : Record 5213;
       MatrixMgt@1000 : Codeunit 9200;
-      MATRIX_CaptionSet@1045 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionRange@1046 : Text[1024];
-      MATRIX_PKFirstRecInCurrSet@1050 : Text[1024];
+      MATRIX_CaptionSet@1045 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionRange@1046 : Text[80];
+      MATRIX_PKFirstRecInCurrSet@1050 : Text;
       MATRIX_CurrentNoOfColumns@1051 : Integer;
       MATRIX_SetWanted@1005 : 'First,Previous,Same,Next';
 

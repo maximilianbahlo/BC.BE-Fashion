@@ -1,0 +1,86 @@
+﻿OBJECT Table 1829 Consolidation Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Konsolidierungskonto;
+               ENU=Consolidation Account];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Income/Balance      ;Option        ;CaptionML=[DEU=GuV/Bilanz;
+                                                              ENU=Income/Balance];
+                                                   OptionCaptionML=[DEU=GuV,Bilanz;
+                                                                    ENU=Income Statement,Balance Sheet];
+                                                   OptionString=Income Statement,Balance Sheet }
+    { 4   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 5   ;   ;Direct Posting      ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Direktbuchung;
+                                                              ENU=Direct Posting] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE PopulateAccounts@1();
+    BEGIN
+      InsertData('10100','Checking account',1,TRUE);
+    END;
+
+    LOCAL PROCEDURE InsertData@2(AccountNo@1000 : Code[20];AccountName@1001 : Text[50];IncomeBalance@1003 : Option;DirectPosting@1009 : Boolean);
+    VAR
+      ConsolidationAccount@1010 : Record 1829;
+    BEGIN
+      ConsolidationAccount.INIT;
+      ConsolidationAccount.VALIDATE("No.",AccountNo);
+      ConsolidationAccount.VALIDATE(Name,AccountName);
+      ConsolidationAccount.VALIDATE("Direct Posting",DirectPosting);
+      ConsolidationAccount.VALIDATE("Income/Balance",IncomeBalance);
+      ConsolidationAccount.INSERT;
+    END;
+
+    PROCEDURE PopulateConsolidationAccountsForExistingCompany@4(ConsolidatedCompany@1000 : Text[50]);
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      GLAccount.CHANGECOMPANY(ConsolidatedCompany);
+      GLAccount.RESET;
+      GLAccount.SETFILTER("Account Type",FORMAT(GLAccount."Account Type"::Posting));
+      IF GLAccount.FIND('-') THEN
+        REPEAT
+          InsertData(GLAccount."No.",GLAccount.Name,GLAccount."Income/Balance",GLAccount."Direct Posting");
+        UNTIL GLAccount.NEXT = 0;
+    END;
+
+    PROCEDURE ValidateCountry@3(CountryCode@1000 : Code[2]) : Boolean;
+    VAR
+      ApplicationManagement@1001 : Codeunit 1;
+    BEGIN
+      IF STRPOS(ApplicationManagement.ApplicationVersion,CountryCode) = 1 THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,9 @@
       { 9       ;2   ;Action    ;
                       CaptionML=[DEU=Spezifische &Kalenderänderungen verwalten;
                                  ENU=&Maintain Customized Calendar Changes];
+                      ToolTipML=[DEU=Zeigt einen angepassten Kalender an oder bearbeitet diesen. Sie würden normalerweise alle freien Tage eingeben, die Sie in einem von Ihnen eingerichteten Basiskalender anwenden, um ihren Status von "Arbeitstag" in "freien Tag" zu ändern. In diesem Fenster können Sie auch einen Basiskalender bearbeiten, der bereits eingerichtet wurde.;
+                                 ENU=View or edit a customized calendar. You would typically enter any nonworking days that you want to apply to a calendar that you are setting up, to change their status from working to nonworking. You can also use this window to edit a base calendar that has already been set up.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7603;
                       RunPageLink=Source Type=FIELD(Source Type),
                                   Source Code=FIELD(FILTER(Source Code)),
@@ -51,6 +54,7 @@
                            ENU=Source Type];
                 ToolTipML=[DEU=Gibt an, ob dieser spezifische Kalenderposten für Ihre Firma, Ihren Kunden, Lieferanten, Lagerort, Zusteller oder Service angelegt wurde.;
                            ENU=Specifies whether this customized calendar entry was set up for your company, a customer, vendor, location, shipping agent, or a service.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Type" }
 
     { 10  ;2   ;Field     ;
@@ -59,10 +63,12 @@
                            ENU=Base Calendar Code];
                 ToolTipML=[DEU=Gibt an, welcher Basiskalender als Grundlage für diesen spezifischen Kalender verwendet wurde.;
                            ENU=Specifies which base calendar was used as the basis for this customized calendar.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Base Calendar Code" }
 
     { 23  ;1   ;Part      ;
                 Name=BaseCalendarEntries;
+                ApplicationArea=#Advanced;
                 PagePartID=Page7605 }
 
     { 1900000007;0;Container;

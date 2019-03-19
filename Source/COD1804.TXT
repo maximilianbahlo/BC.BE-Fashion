@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       GeneralJournalLineApprWorkflowDescTxt@1006 : TextConst 'DEU=Fibu Buch.-Blattzeile - Genehmigungsworkflow;ENU=General Journal Line Approval Workflow';
       FinCategoryDescTxt@1007 : TextConst 'DEU=Finanzen;ENU=Finance';
 
+    [Internal]
     PROCEDURE ApplyInitialWizardUserInput@6(TempApprovalWorkflowWizard@1000 : TEMPORARY Record 1804);
     VAR
       SalesHeader@1001 : Record 36;
@@ -38,6 +39,7 @@
       CreateApprovalSetup(TempApprovalWorkflowWizard);
     END;
 
+    [Internal]
     PROCEDURE ApplyCustomerWizardUserInput@5(TempApprovalWorkflowWizard@1000 : TEMPORARY Record 1804);
     VAR
       Workflow@1001 : Record 1501;
@@ -65,6 +67,7 @@
       Workflow.MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ApplyItemWizardUserInput@7(TempApprovalWorkflowWizard@1000 : TEMPORARY Record 1804);
     VAR
       Workflow@1007 : Record 1501;
@@ -127,6 +130,7 @@
       ChangeWorkflowStepArgument(WorkflowStepArgument,Workflow.Code,TempApprovalWorkflowWizard."Approver ID");
     END;
 
+    [Internal]
     PROCEDURE ApplyPaymantJrnlWizardUserInput@8(TempApprovalWorkflowWizard@1000 : TEMPORARY Record 1804);
     VAR
       GenJournalLine@1002 : Record 81;
@@ -138,6 +142,7 @@
       CreateGenJnlLineApprovalWorkflow(GenJournalLine,TempApprovalWorkflowWizard."Approver ID");
     END;
 
+    [External]
     PROCEDURE CreateApprovalSetup@1(TempApprovalWorkflowWizard@1000 : TEMPORARY Record 1804);
     BEGIN
       IF TempApprovalWorkflowWizard."Use Exist. Approval User Setup" THEN
@@ -150,6 +155,7 @@
       CreateLimitedAmountApprovers(TempApprovalWorkflowWizard);
     END;
 
+    [Internal]
     PROCEDURE CreateGenJnlLineApprovalWorkflow@10(VAR GenJournalLine@1000 : Record 81;ApproverId@1008 : Code[50]) : Code[20];
     VAR
       Workflow@1001 : Record 1501;
@@ -179,6 +185,7 @@
       EXIT(WizardWorkflowCode);
     END;
 
+    [Internal]
     PROCEDURE CreateSalesDocumentApprovalWorkflow@2(DocumentType@1000 : Option) : Code[20];
     VAR
       SalesHeader@1007 : Record 36;
@@ -212,6 +219,7 @@
       EXIT(WizardWorkflowCode);
     END;
 
+    [Internal]
     PROCEDURE CreatePurchaseDocumentApprovalWorkflow@3(DocumentType@1000 : Option) : Code[20];
     VAR
       PurchaseHeader@1007 : Record 38;
@@ -314,6 +322,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindWorkflowStepArgument@4(VAR WorkflowStepArgument@1000 : Record 1523;WorkflowCode@1002 : Code[50];FunctionName@1001 : Code[128]) : Boolean;
     VAR
       WorkflowStep@1003 : Record 1502;
@@ -322,14 +331,9 @@
       WorkflowStep.SETRANGE("Workflow Code",WorkflowCode);
       WorkflowStep.SETRANGE(Type,WorkflowStep.Type::Response);
       WorkflowStep.SETRANGE("Function Name",FunctionName);
-      IF WorkflowStep.FINDFIRST THEN BEGIN
+      IF WorkflowStep.FINDFIRST THEN
         // Get the step arguments
-        WorkflowStepArgument.SETRANGE(ID,WorkflowStep.Argument);
-        WorkflowStepArgument.SETRANGE(Type,WorkflowStepArgument.Type::Response);
-        WorkflowStepArgument.SETRANGE("Response Function Name",WorkflowStep."Function Name");
-        IF WorkflowStepArgument.FINDFIRST THEN
-          EXIT(TRUE);
-      END;
+        EXIT(WorkflowStepArgument.GET(WorkflowStep.Argument));
 
       EXIT(FALSE);
     END;
@@ -412,8 +416,7 @@
         WorkflowStep.SETRANGE("Workflow Code",Workflow.Code);
         WorkflowStep.SETRANGE("Previous Workflow Step ID",0);
         WorkflowStep.FINDFIRST;
-        WorkflowStepArgument.SETRANGE(ID,WorkflowStep.Argument);
-        WorkflowStepArgument.FINDFIRST;
+        WorkflowStepArgument.GET(WorkflowStep.Argument);
         EventConditions := WorkflowStepArgument.GetEventFilters;
         DisableWorkflowWithEntryPointEventConditions(TableID,WorkflowStep."Function Name",EventConditions);
       END;

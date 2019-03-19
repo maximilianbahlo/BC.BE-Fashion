@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -72,13 +72,13 @@
                       RunPageView=SORTING(G/L Account No.);
                       RunPageLink=G/L Account No.=FIELD(No.);
                       Promoted=No;
-                      Image=GLRegisters;
-                      PromotedCategory=Process }
+                      Image=GLRegisters }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(G/L Account),
                                   No.=FIELD(No.);
@@ -87,8 +87,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(15),
@@ -108,8 +108,8 @@
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=Liquidität;
                                  ENU=Receivables-Payables];
-                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung der Forderungen und Verbindlichkeiten an.;
-                                 ENU=View a summary of receivables and payables.];
+                      ToolTipML=[DEU=Zeigt eine Übersicht über die Forderungen und Verbindlichkeiten für das Konto an, einschließlich fälliger Debitorensaldo- und Kreditorensaldobeträge.;
+                                 ENU=View a summary of the receivables and payables for the account, including customer and vendor balance due amounts.];
                       ApplicationArea=#Suite;
                       RunObject=Page 159;
                       Image=ReceivablesPayables }
@@ -246,8 +246,8 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nr. des Sachkontos an, das Sie einrichten.;
-                           ENU=Specifies the No. of the G/L Account you are setting up.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 Style=Strong;
@@ -270,8 +270,8 @@
                 StyleExpr=Emphasize }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Sollposten an, die auf das Konto gebucht wurden.;
-                           ENU=Specifies the total of the debit entries that have been posted to the account.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
                 ApplicationArea=#Basic,#Suite;
                 BlankNumbers=BlankZero;
                 SourceExpr="Debit Amount";
@@ -279,8 +279,8 @@
                 StyleExpr=Emphasize }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Habenposten an, die auf das Konto gebucht wurden.;
-                           ENU=Specifies the total of the credit entries that have been posted to the account.];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
                 ApplicationArea=#Basic,#Suite;
                 BlankNumbers=BlankZero;
                 SourceExpr="Credit Amount";
@@ -290,6 +290,7 @@
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bewegung des Kontensaldos für die im Feld "Datumsfilter" angegebene Periode an.;
                            ENU=Specifies the net change in the account balance during the time period in the Date Filter field.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="Net Change";
                 Visible=FALSE;

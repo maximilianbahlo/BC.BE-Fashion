@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -49,8 +49,9 @@
                 SourceExpr="Date and Time" }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer für die Bemerkung an.;
-                           ENU=Specifies the entry number for the comment.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -140,20 +140,29 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Buchung bis Datum;
                              ENU=Post until Date];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu welchem die vorausbezahlten Posten gebucht werden sollen. Die Stapelverarbeitung umfasst Serviceposten mit Buchungsdaten an oder vor diesem Datum.;
+                             ENU=Specifies the date up to which you want to post prepaid entries. The batch job includes service ledger entries with posting dates on or before this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=UntilDate;
                   MultiLine=Yes }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das als Buchungsdatum für die Serviceposten verwendet werden soll.;
+                             ENU=Specifies the date that you want to use as the posting date on the service ledger entries.];
+                  ApplicationArea=#Service;
                   SourceExpr=PostingDate;
                   MultiLine=Yes }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Aktion;
                              ENU=Action];
+                  ToolTipML=[DEU=Gibt die gewünschte Aktion zur Aktualisierung von vorausbezahlten Vertragsposten an.;
+                             ENU=Specifies the desired action relating to prepaid contract entries.];
                   OptionCaptionML=[DEU=Vorausbezahlte Transaktionen buchen,Nur Drucken;
                                    ENU=Post Prepaid Transactions,Print Only];
+                  ApplicationArea=#Service;
                   SourceExpr=PostPrepaidContracts }
 
     }

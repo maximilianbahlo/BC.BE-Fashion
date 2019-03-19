@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
     OnFindRecord=BEGIN
                    UpdateChart;
                    IsChartDataReady := TRUE;
+                   IF NOT IsCashFlowSetUp THEN
+                     EXIT(TRUE);
                  END;
 
     ActionList=ACTIONS
@@ -82,6 +84,8 @@
                       Name=FisrtEntryDate;
                       CaptionML=[DEU=Datum des ersten Postens;
                                  ENU=First Entry Date];
+                      ToolTipML=[DEU=Zeigen Sie an, wann der erste Vorhersageeintrag vorgenommen wurde.;
+                                 ENU=View when the first forecast entry was made.];
                       ApplicationArea=#Basic,#Suite;
                       OnAction=BEGIN
                                  CashFlowChartSetup.SetStartDate(CashFlowChartSetup."Start Date"::"First Entry Date");
@@ -188,8 +192,8 @@
                       Name=Account;
                       CaptionML=[DEU=Kontonr.;
                                  ENU=Account No.];
-                      ToolTipML=[DEU=Zeigt das verknüpfte Cashflowkonto an.;
-                                 ENU=Specifies the related cash flow account.];
+                      ToolTipML=[DEU=Zeigen Sie das zugehörige Cashflowkonto an.;
+                                 ENU=View the related cash flow account.];
                       ApplicationArea=#Basic,#Suite;
                       OnAction=BEGIN
                                  CashFlowChartSetup.SetGroupBy(CashFlowChartSetup."Group By"::"Account No.");
@@ -200,6 +204,8 @@
                       Name=SourceType;
                       CaptionML=[DEU=Herkunftsart;
                                  ENU=Source Type];
+                      ToolTipML=[DEU=Zeigen Sie den Typ der Quelle für die Vorhersage an.;
+                                 ENU=View the type of the source for the forecast.];
                       ApplicationArea=#Basic,#Suite;
                       OnAction=BEGIN
                                  CashFlowChartSetup.SetGroupBy(CashFlowChartSetup."Group By"::"Source Type");
@@ -237,7 +243,7 @@
                                END;
                                 }
       { 13      ;1   ;Action    ;
-                      CaptionML=[DEU=Unterstützte Einrichtung öffnen;
+                      CaptionML=[DEU=Unterstütztes Setup öffnen;
                                  ENU=Open Assisted Setup];
                       ToolTipML=[DEU=Öffnet die unterstützte Einrichtung der Cashflowplanung;
                                  ENU=Opens the assisted cash flow forecast setup];
@@ -286,6 +292,8 @@
                 Name=StatusText;
                 CaptionML=[DEU=Statustext;
                            ENU=Status Text];
+                ToolTipML=[DEU=Gibt den Status der Cashflowvorhersage an.;
+                           ENU=Specifies the status of the cash flow forecast.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=StatusText;
                 Visible=IsCashFlowSetUp;
@@ -316,7 +324,7 @@
       IsChartDataReady@1006 : Boolean;
       IsChartAddInReady@1004 : Boolean;
       IsCashFlowSetUp@1007 : Boolean INDATASET;
-      NotSetupLbl@1009 : TextConst 'DEU=Eine Cashflowplanung wurde nicht eingerichtet. Zum einfachen Einrichten ist eine unterstützte Einrichtung verfügbar.;ENU=Cash Flow Forecast is not set up. An Assisted Setup is available for easy set up.';
+      NotSetupLbl@1009 : TextConst 'DEU=Eine Cashflowplanung wurde nicht eingerichtet. Zum einfachen Einrichten ist ein unterstütztes Setup verfügbar.;ENU=Cash Flow Forecast is not set up. An Assisted Setup is available for easy set up.';
       ChartDescriptionMsg@1012 : TextConst 'DEU=Zeigt den erwarteten Geldfluss in Ihr Unternehmen und aus diesem an.;ENU=Shows the expected movement of money into or out of your company.';
       ConfirmRecalculationQst@1022 : TextConst 'DEU=Sie sind im Begriff, die Informationen im Diagramm zu aktualisieren. Dies kann einige Zeit in Anspruch nehmen. Möchten Sie fortfahren?;ENU=You are about to update the information in the chart. This can take some time. Do you want to continue?';
 
@@ -379,13 +387,13 @@
       UpdateStatus;
     END;
 
-    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       SetDrillDownIndexes(point);
       CashFlowChartMgt.DrillDown(Rec);
     END;
 
-    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 
@@ -400,6 +408,8 @@
 
     EVENT BusinessChart@-5::Refresh@15();
     BEGIN
+      NeedsUpdate := TRUE;
+      UpdateChart
     END;
 
     BEGIN

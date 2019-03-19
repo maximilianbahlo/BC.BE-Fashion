@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177,FN10.05;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -43,10 +43,9 @@
                                   FormatDocumentFields("Purchase Header");
 
                                   IF NOT CurrReport.PREVIEW THEN BEGIN
+                                    CODEUNIT.RUN(CODEUNIT::"Purch.Header-Printed","Purchase Header");
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction
-                                                                           ,FALSE   // Fashion beterna USC 01.06.2017
-                                                                           );
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
 
                                     IF LogInteraction THEN
                                       SegManagement.LogDocument(
@@ -449,6 +448,10 @@
                                   TotalSubTotal += "Line Amount";
                                   TotalInvoiceDiscountAmount -= "Inv. Discount Amount";
                                   TotalAmount += Amount;
+                                  IF "Cross-Reference No." <> '' THEN
+                                    "No." := "Cross-Reference No.";
+
+                                  FormatDocument.SetPurchaseLine("Purchase Line",FormattedQuanitity,FormattedDirectUnitCost);
                                 END;
 
                DataItemLink=Document Type=FIELD(Document Type),
@@ -470,13 +473,13 @@
                SourceExpr=Description }
 
     { 64  ;2   ;Column  ;Qty_PurchLine       ;
-               SourceExpr=Quantity }
+               SourceExpr=FormattedQuanitity }
 
     { 65  ;2   ;Column  ;UOM_PurchLine       ;
                SourceExpr="Unit of Measure" }
 
     { 66  ;2   ;Column  ;DirUnitCost_PurchLine;
-               SourceExpr="Direct Unit Cost";
+               SourceExpr=FormattedDirectUnitCost;
                AutoFormatType=2;
                AutoFormatExpr="Purchase Header"."Currency Code" }
 
@@ -873,8 +876,8 @@
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
-                  ToolTipML=[DEU=Gibt an, ob die Aktivität protokolliert werden soll.;
-                             ENU=Specifies whether to log interaction.];
+                  ToolTipML=[DEU=Gibt an, ob diese Aktivität protokolliert werden soll.;
+                             ENU=Specifies if you want to log this interaction.];
                   ApplicationArea=#Suite;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
@@ -957,6 +960,8 @@
       TotalText@1074 : Text[50];
       TotalInclVATText@1073 : Text[50];
       TotalExclVATText@1072 : Text[50];
+      FormattedQuanitity@1064 : Text;
+      FormattedDirectUnitCost@1070 : Text;
       OutputNo@1067 : Integer;
       DimText@1066 : Text[120];
       LogInteraction@1061 : Boolean;
@@ -1038,23 +1043,21 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      beterna USC 01.06.2017 Parameter in Funktionsaufruf ergänzt
-    }
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
       <ConnectionProperties>
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>b928d656-4b77-4e83-a4e1-e05b6b5e779f</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <ReportSections>
@@ -1106,8 +1109,8 @@ End Function
 </Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
 </Report>
     END_OF_RDLDATA
   }

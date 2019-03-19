@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdatePresentationOrder@3();
     VAR
       ItemCategory@1002 : Record 5722;
@@ -123,6 +124,14 @@
           TempItemCategory.MODIFY;
         END;
       END;
+    END;
+
+    [External]
+    PROCEDURE DoesValueExistInItemCategories@5(Text@1000 : Code[20];VAR ItemCategory@1001 : Record 5722) : Boolean;
+    BEGIN
+      ItemCategory.RESET;
+      ItemCategory.SETFILTER(Code,'@' + Text);
+      EXIT(ItemCategory.FINDSET);
     END;
 
     BEGIN

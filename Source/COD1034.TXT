@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
       ProdIDTxt@1011 : TextConst '@@@={Locked};DEU=//Microsoft Corporation//Dynamics 365//EN;ENU=//Microsoft Corporation//Dynamics 365//EN';
       Resource@1006 : Record 156;
 
+    [External]
     PROCEDURE SetPlanningLine@4(NewJobPlanningLine@1000 : Record 1003);
     BEGIN
       JobPlanningLine := NewJobPlanningLine;
@@ -49,6 +50,7 @@
       UpdateResource;
     END;
 
+    [Internal]
     PROCEDURE CreateAndSend@13();
     VAR
       TempEmailItem@1000 : TEMPORARY Record 9500;
@@ -65,6 +67,7 @@
           TempEmailItem.Send(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CreateRequest@14(VAR TempEmailItem@1002 : TEMPORARY Record 9500) : Boolean;
     VAR
       Email@1000 : Text[80];
@@ -81,6 +84,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateCancellation@7(VAR TempEmailItem@1002 : TEMPORARY Record 9500) : Boolean;
     VAR
       Email@1001 : Text[80];

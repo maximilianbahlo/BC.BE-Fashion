@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -255,6 +255,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportPackage@4(ConfigPackage@1000 : Record 8623);
     VAR
       ConfigPackageTable@1001 : Record 8613;
@@ -267,6 +268,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportPackageXML@10(VAR ConfigPackageTable@1004 : Record 8613;XMLDataFile@1000 : Text) : Boolean;
     VAR
       ConfigPackage@1001 : Record 8623;
@@ -304,6 +306,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportPackageXMLDocument@1100(VAR PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR ConfigPackageTable@1101 : Record 8613;ConfigPackage@1001 : Record 8623;Advanced@1102 : Boolean);
     VAR
       DocumentElement@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
@@ -367,6 +370,7 @@
       ConfigPackageTable.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXMLFromClient@1024() : Boolean;
     VAR
       ServerFileName@1000 : Text;
@@ -382,6 +386,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXML@12(XMLDataFile@1000 : Text) : Boolean;
     VAR
       PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -391,6 +396,7 @@
       EXIT(ImportPackageXMLDocument(PackageXML));
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXMLFromStream@19(InStream@1000 : InStream) : Boolean;
     VAR
       PackageXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -400,6 +406,7 @@
       EXIT(ImportPackageXMLDocument(PackageXML));
     END;
 
+    [Internal]
     PROCEDURE ImportPackageXMLDocument@1104(PackageXML@1107 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Boolean;
     VAR
       ConfigPackage@1004 : Record 8623;
@@ -628,6 +635,8 @@
                     ConfigPackageField."Include Field" := TRUE;
                     FieldNode := RecordNode.SelectSingleNode(GetElementName(Field.FieldName));
                     IF NOT ISNULL(FieldNode) AND NOT ExcelMode THEN BEGIN
+                      Value := GetAttribute(GetElementName(ConfigPackageField.FIELDNAME("Primary Key")),FieldNode);
+                      ConfigPackageField."Primary Key" := Value = '1';
                       Value := GetAttribute(GetElementName(ConfigPackageField.FIELDNAME("Validate Field")),FieldNode);
                       ConfigPackageField."Validate Field" := (Value = '1') AND
                         NOT ConfigPackageMgt.ValidateException(TableID,Field."No.");
@@ -773,6 +782,7 @@
       EXIT(InnerText);
     END;
 
+    [External]
     PROCEDURE GetAttribute@2(AttributeName@1001 : Text[1024];VAR XMLNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode") : Text[1000];
     VAR
       XMLAttributes@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamedNodeMap";
@@ -815,6 +825,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetElementName@22(NameIn@1000 : Text[250]) : Text[250];
     VAR
       XMLDOMManagement@1001 : Codeunit 6224;
@@ -828,6 +839,7 @@
       EXIT(NameIn);
     END;
 
+    [External]
     PROCEDURE GetFieldElementName@120(NameIn@1000 : Text[250]) : Text[250];
     BEGIN
       IF AddPrefixMode THEN
@@ -836,6 +848,7 @@
       EXIT(GetElementName(NameIn));
     END;
 
+    [External]
     PROCEDURE GetTableElementName@124(NameIn@1000 : Text[250]) : Text[250];
     BEGIN
       IF AddPrefixMode THEN
@@ -858,6 +871,7 @@
       EXIT(Text031);
     END;
 
+    [External]
     PROCEDURE GetPackageCode@20(PackageXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Code[20];
     VAR
       ConfigPackage@1002 : Record 8623;
@@ -889,6 +903,7 @@
       EXIT(FileManagement.CombinePath(WorkingFolder,GetMediaFolderName));
     END;
 
+    [Internal]
     PROCEDURE GetMediaFolder@37(VAR MediaFolderPath@1000 : Text;SourcePath@1001 : Text) : Boolean;
     VAR
       SourceDirectory@1002 : Text;
@@ -906,11 +921,13 @@
       EXIT(FileManagement.ServerDirectoryExists(MediaFolderPath));
     END;
 
+    [External]
     PROCEDURE GetMediaFolderName@31() : Text;
     BEGIN
       EXIT('Media');
     END;
 
+    [External]
     PROCEDURE GetXSDType@3(TableID@1000 : Integer;FieldID@1001 : Integer) : Text[30];
     VAR
       Field@1002 : Record 2000000041;
@@ -934,11 +951,13 @@
       EXIT('xsd:string');
     END;
 
+    [External]
     PROCEDURE SetAdvanced@34(NewAdvanced@1000 : Boolean);
     BEGIN
       Advanced := NewAdvanced;
     END;
 
+    [External]
     PROCEDURE SetCalledFromCode@1013(NewCalledFromCode@1000 : Boolean);
     BEGIN
       CalledFromCode := NewCalledFromCode;
@@ -949,26 +968,31 @@
       WorkingFolder := NewWorkingFolder;
     END;
 
+    [External]
     PROCEDURE SetExcelMode@21(NewExcelMode@1000 : Boolean);
     BEGIN
       ExcelMode := NewExcelMode;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@1(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
     END;
 
+    [External]
     PROCEDURE SetExportFromWksht@17(NewExportFromWksht@1000 : Boolean);
     BEGIN
       ExportFromWksht := NewExportFromWksht;
     END;
 
+    [External]
     PROCEDURE SetPrefixMode@125(PrefixMode@1000 : Boolean);
     BEGIN
       AddPrefixMode := PrefixMode;
     END;
 
+    [External]
     PROCEDURE TableObjectExists@18(TableId@1000 : Integer) : Boolean;
     VAR
       AllObj@1001 : Record 2000000038;
@@ -976,6 +1000,7 @@
       EXIT(AllObj.GET(AllObj."Object Type"::Table,TableId));
     END;
 
+    [Internal]
     PROCEDURE DecompressPackage@6(ServerFileName@1000 : Text) DecompressedFileName : Text;
     BEGIN
       DecompressedFileName := FileManagement.ServerTempFileName('');
@@ -988,6 +1013,7 @@
       EXIT(UPLOAD(Text028,'',GetFileDialogFilter,'',ServerFileName));
     END;
 
+    [External]
     PROCEDURE GetFileDialogFilter@15() : Text;
     BEGIN
       EXIT(FileDialogFilterTxt);

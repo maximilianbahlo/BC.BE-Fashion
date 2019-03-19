@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -141,19 +141,28 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Budgetname;
                              ENU=Budget Name];
+                  ToolTipML=[DEU=Gibt den Namen des Budgets an.;
+                             ENU=Specifies the name of the budget.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ToCostBudgetName;
                   TableRelation="Cost Budget Name" }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Option;
                              ENU=Option];
+                  ToolTipML=[DEU=Gibt an, ob die Budgetposten aus Excel den bereits bestehenden Budgetposten in der Kostenrechnung hinzugefügt werden oder ob die Posten in der Kostenrechnung durch die Budgetposten aus Excel ersetzt werden.;
+                             ENU=Specifies whether the budget entries are added from Excel to budget entries that are currently in cost accounting, or whether the entries are replaced in cost accounting with the budget entries from Excel.];
                   OptionCaptionML=[DEU=Posten ersetzen,Posten hinzufügen;
                                    ENU=Replace entries,Add entries];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ImportOption }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Beschreibung;
                              ENU=Description];
+                  ToolTipML=[DEU=Gibt die Beschreibung des Imports aus Excel an.;
+                             ENU=Specifies the description of what you are importing from Excel.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Description }
 
     }

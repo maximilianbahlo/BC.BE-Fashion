@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,21 +25,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Arbeitstage der Woche an.;
                            ENU=Specifies your working days of the week.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Day }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit der Schicht an diesem Arbeitstag an.;
                            ENU=Specifies the starting time of the shift for this working day.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit der Schicht an diesem Arbeitstag an.;
                            ENU=Specifies the ending time of the shift for this working day.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Schicht an, mit der dieser Arbeitstag verknüpft ist.;
                            ENU=Specifies the work shift that this working day refers to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Work Shift Code" }
 
     { 1900000007;0;Container;

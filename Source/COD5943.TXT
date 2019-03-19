@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,11 +22,14 @@
       Text003@1004 : TextConst 'DEU=Sie können einen Servicevertrag, der im Feld Zu fakturieren (Jahr) einen negativen Betrag aufweist, nicht sperren.;ENU=You cannot lock service contract with negative annual amount.';
       Text004@1005 : TextConst 'DEU=Sie können einen Servicevertrag, der im Feld Zu fakturieren (Jahr) einen negativen Betrag aufweist und für den ein Fakturierungsintervall festgelegt wurde, nicht sperren.;ENU=You cannot lock service contract with zero annual amount when invoice period is different from None.';
 
+    [External]
     PROCEDURE LockServContract@1(FromServContractHeader@1000 : Record 5965);
     VAR
       ServContractHeader@1002 : Record 5965;
       ServContractLine@1001 : Record 5964;
     BEGIN
+      OnBeforeLockServContract(FromServContractHeader);
+
       ServContractHeader := FromServContractHeader;
       WITH ServContractHeader DO BEGIN
         IF "Change Status" = "Change Status"::Locked THEN
@@ -65,6 +68,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenServContract@2(ServContractHeader@1000 : Record 5965);
     BEGIN
       WITH ServContractHeader DO BEGIN
@@ -76,6 +80,11 @@
         "Change Status" := "Change Status"::Open;
         MODIFY;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLockServContract@3(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
     END;
 
     BEGIN

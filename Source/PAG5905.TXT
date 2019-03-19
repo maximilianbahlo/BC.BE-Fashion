@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -100,6 +100,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Servicep&osten;
                                  ENU=Service Ledger E&ntries];
+                      ToolTipML=[DEU=Alle Posten für den Serviceartikel oder Serviceauftrag anzeigen, die sich aus dem Buchen von Transaktionen in Servicebelegen ergeben.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5912;
                       RunPageView=SORTING(Service Order No.,Service Item No. (Serviced),Entry Type,Moved from Prepaid Acc.,Posting Date,Open,Type);
                       RunPageLink=Service Order No.=FIELD(Document No.);
@@ -107,6 +110,9 @@
       { 153     ;2   ;Action    ;
                       CaptionML=[DEU=Gara&ntieposten;
                                  ENU=&Warranty Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Posten für den Serviceartikel oder Serviceauftrag an, der sich aus dem Buchen von Transaktionen in Servicebelegen ergeben, die Garantievereinbarungen enthalten.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents that contain warranty agreements.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5913;
                       RunPageView=SORTING(Service Order No.,Posting Date,Document No.);
                       RunPageLink=Service Order No.=FIELD(Document No.);
@@ -114,27 +120,30 @@
       { 154     ;2   ;Action    ;
                       CaptionML=[DEU=&Projektposten;
                                  ENU=&Job Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Projektposten an, die sich aus dem Buchen von Transaktionen in Servicebelegen mit Aufträgen ergeben.;
+                                 ENU=View all the job ledger entries that result from posting transactions in the service document that involve a job.];
+                      ApplicationArea=#Jobs;
                       RunObject=Page 92;
                       RunPageView=SORTING(Service Order No.,Posting Date)
                                   WHERE(Entry Type=CONST(Usage));
                       RunPageLink=Service Order No.=FIELD(Document No.);
                       Image=JobLedger }
-      { 157     ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 158     ;2   ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Debitoren&karte;
                                  ENU=&Customer Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Debitor an.;
+                                 ENU=View detailed information about the customer.];
+                      ApplicationArea=#Service;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Customer No.);
                       Image=Customer }
-      { 161     ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 162     ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Service Header),
                                   Table Subtype=FIELD(Document Type),
@@ -144,6 +153,9 @@
       { 163     ;2   ;Action    ;
                       CaptionML=[DEU=&Lieferungen;
                                  ENU=S&hipments];
+                      ToolTipML=[DEU=Zeigt die zugehörigen gebuchten Servicelieferungen an.;
+                                 ENU=View related posted service shipments.];
+                      ApplicationArea=#Service;
                       Image=Shipment;
                       OnAction=VAR
                                  ServShptHeader@1000 : Record 5990;
@@ -158,6 +170,9 @@
       { 164     ;2   ;Action    ;
                       CaptionML=[DEU=Rechnungen;
                                  ENU=Invoices];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsrechnungen für den Auftrag an.;
+                                 ENU=View a list of ongoing sales invoices for the order.];
+                      ApplicationArea=#Service;
                       Image=Invoice;
                       OnAction=VAR
                                  ServInvHeader@1000 : Record 5992;
@@ -172,6 +187,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
                                  ENU=Whse. Shipment Lines];
+                      ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
+                                 ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7341;
                       RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.);
                       RunPageLink=Source Type=CONST(5902),
@@ -189,14 +207,12 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
                                 }
-      { 128     ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 110     ;2   ;ActionGroup;
                       CaptionML=[DEU=Artikelverfügbarkeit nach;
                                  ENU=Item Availability by];
@@ -204,6 +220,9 @@
       { 5       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Planning;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByEvent);
@@ -213,6 +232,9 @@
       { 111     ;3   ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
+                      ApplicationArea=#Planning;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByPeriod);
@@ -222,6 +244,9 @@
       { 112     ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByVariant);
@@ -232,6 +257,9 @@
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByLocation);
@@ -241,6 +269,9 @@
       { 23      ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Planning;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromServLine(Rec,ItemAvailFormsMgt.ByBOM);
@@ -252,6 +283,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=Reservierungsposten;
                                  ENU=Reservation Entries];
+                      ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
+                                 ENU=View the entries for every reservation that is made, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -262,19 +296,22 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 129     ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 17      ;2   ;Action    ;
                       Name=SelectItemSubstitution;
                       AccessByPermission=TableData 5715=R;
                       CaptionML=[DEU=Ersatzartikel auswählen;
                                  ENU=Select Item Substitution];
+                      ToolTipML=[DEU=Wählt einen anderen Artikel aus, der anstelle des ursprünglichen Artikels gehandelt werden soll, falls dieser nicht verfügbar ist.;
+                                 ENU=Select another item that has been set up to be traded instead of the original item if it is unavailable.];
+                      ApplicationArea=#Advanced;
                       Image=SelectItemSubstitution;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
@@ -286,16 +323,21 @@
       { 133     ;2   ;Action    ;
                       CaptionML=[DEU=Problem-/&Lösungszuordnungen;
                                  ENU=&Fault/Resol. Codes Relationships];
+                      ToolTipML=[DEU=Hier können Sie die Beziehungen zwischen Problemcodes anzeigen oder bearbeiten, einschließlich Problem, Problembereich und Symptomcodes sowie Lösungscodes und Serviceartikelgruppen. Es zeigt die bestehenden Kombinationen dieser Codes für die Serviceartikelgruppe des Serviceartikels an, von dem aus das Fenster geöffnet wurde, sowie die Häufigkeit für jede einzelne Kombination.;
+                                 ENU=View or edit the relationships between fault codes, including the fault, fault area, and symptom codes, as well as resolution codes and service item groups. It displays the existing combinations of these codes for the service item group of the service item from which you accessed the window and the number of occurrences for each one.];
+                      ApplicationArea=#Service;
                       Image=FaultDefault;
                       OnAction=BEGIN
                                  SelectFaultResolutionCode;
                                END;
                                 }
-      { 184     ;2   ;Separator  }
       { 185     ;2   ;Action    ;
                       AccessByPermission=TableData 99000880=R;
                       CaptionML=[DEU=Lie&ferterminzusagen;
                                  ENU=Order &Promising];
+                      ToolTipML=[DEU=Berechnet das Warenausgangs- und Lieferdatum auf Grundlage der bekannten und erwarteten Verfügbarkeitsdaten und sagt dem Debitor die Daten anschließend zu.;
+                                 ENU=Calculate the shipment and delivery dates based on the item's known and expected availability dates, and then promise the dates to the customer.];
+                      ApplicationArea=#Planning;
                       Image=OrderPromising;
                       OnAction=BEGIN
                                  ShowOrderPromisingLine;
@@ -311,6 +353,9 @@
                       AccessByPermission=TableData 279=R;
                       CaptionML=[DEU=Textbausteine &einfügen;
                                  ENU=Insert &Ext. Texts];
+                      ToolTipML=[DEU=Fügt die erweiterte Artikelbeschreibung ein, die für den Artikel eingerichtet ist, der in der Zeile verarbeitet wird.;
+                                 ENU=Insert the extended item description that is set up for the item that is being processed on the line.];
+                      ApplicationArea=#Service;
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
@@ -319,6 +364,9 @@
       { 98      ;2   ;Action    ;
                       CaptionML=[DEU=&Grundgebühr einfügen;
                                  ENU=Insert &Starting Fee];
+                      ToolTipML=[DEU=Allgemeine Grundgebühr für den Serviceauftrag hinzufügen.;
+                                 ENU=Add a general starting fee for the service order.];
+                      ApplicationArea=#Service;
                       Image=InsertStartingFee;
                       OnAction=BEGIN
                                  InsertStartFee;
@@ -327,6 +375,9 @@
       { 16      ;2   ;Action    ;
                       CaptionML=[DEU=R&eisekosten einfügen;
                                  ENU=Insert &Travel Fee];
+                      ToolTipML=[DEU=Allgemeine Reisekosten für den Serviceauftrag hinzufügen.;
+                                 ENU=Add a general travel fee for the service order.];
+                      ApplicationArea=#Service;
                       Image=InsertTravelFee;
                       OnAction=BEGIN
                                  InsertTravelFee;
@@ -335,6 +386,9 @@
       { 99      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcen&zeile aufteilen;
                                  ENU=S&plit Resource Line];
+                      ToolTipML=[DEU=Arbeitszeit einer Ressource auf mehrere Serviceartikelzeilen verteilen. Wenn dieselbe Ressource an allen Serviceartikeln im Serviceauftrag arbeitet, können Sie die gesamten Ressourcenzeiten nur für einen Serviceartikel erfassen und die Ressourcenzeile aufteilen, um die Ressourcenzeiten auf die Ressourcenzeilen der anderen Serviceartikel zu verteilen.;
+                                 ENU=Distribute a resource's work on multiple service item lines. If the same resource works on all the service items in the service order, you can register the total resource hours for one service item only and then split the resource line to divide the resource hours onto the resource lines for the other service items.];
+                      ApplicationArea=#Service;
                       Image=Split;
                       OnAction=BEGIN
                                  SplitResourceLine;
@@ -344,15 +398,20 @@
                       Name=Reserve;
                       CaptionML=[DEU=Re&servieren;
                                  ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Service;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ShowReservation;
                                END;
                                 }
-      { 182     ;2   ;Separator  }
       { 183     ;2   ;Action    ;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#Service;
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
@@ -362,6 +421,9 @@
                       AccessByPermission=TableData 5718=R;
                       CaptionML=[DEU=&Katalogartikel;
                                  ENU=Nonstoc&k Items];
+                      ToolTipML=[DEU="Zeigt die Liste der Artikel an, die Sie nicht im Lager führen. ";
+                                 ENU="View the list of items that you do not carry in inventory. "];
+                      ApplicationArea=#Service;
                       Image=NonStockItem;
                       OnAction=BEGIN
                                  ShowNonstock;
@@ -369,8 +431,11 @@
                                END;
                                 }
       { 9       ;2   ;Action    ;
-                      CaptionML=[DEU=Zeilen anhand von Arbeitszeitta&bellen erstellen;
+                      CaptionML=[DEU=&Zeilen anhand von Arbeitszeitnachweisen erstellen;
                                  ENU=&Create Lines from Time Sheets];
+                      ToolTipML=[DEU=Fügt Servicezeilen gemäß einem vorhandenen Arbeitszeitnachweis ein.;
+                                 ENU=Insert service lines according to an existing time sheet.];
+                      ApplicationArea=#Service;
                       Image=CreateLinesFromTimesheet;
                       OnAction=VAR
                                  TimeSheetMgt@1000 : Codeunit 950;
@@ -381,7 +446,6 @@
                                  END;
                                END;
                                 }
-      { 181     ;2   ;Separator  }
       { 25      ;1   ;ActionGroup;
                       CaptionML=[DEU=Preis/Rabatt;
                                  ENU=Price/Discount];
@@ -389,6 +453,9 @@
       { 172     ;2   ;Action    ;
                       CaptionML=[DEU=Preis abrufen;
                                  ENU=Get Price];
+                      ToolTipML=[DEU=Fügt den niedrigsten möglichen Preis im Feld "VK-Preis" ein, entsprechend irgendeines Sonderpreises, den Sie eingerichtet haben.;
+                                 ENU=Insert the lowest possible price in the Unit Price field according to any special price that you have set up.];
+                      ApplicationArea=#Service;
                       Image=Price;
                       OnAction=BEGIN
                                  ShowPrices;
@@ -398,6 +465,9 @@
       { 96      ;2   ;Action    ;
                       CaptionML=[DEU=Servicepreis korrigieren;
                                  ENU=Adjust Service Price];
+                      ToolTipML=[DEU=Passen Sie vorhandene Servicepreise entsprechend den geänderten Kosten, Ersatzteilen und Ressourcenstunden an. Beachten Sie, dass die Preise für Serviceartikel, die Teil von Serviceverträgen oder Serviceartikel mit Garantie sind, sowie für Artikelservices in Zeilen nicht angepasst werden, die teilweise oder vollständig fakturiert sind. Wenn Sie die Servicepreiskorrektur ausführen, werden alle Rabatte im Auftrag durch die Werte der Servicepreiskorrektur ersetzt.;
+                                 ENU=Adjust existing service prices according to changed costs, spare parts, and resource hours. Note that prices are not adjusted for service items that belong to service contracts, service items with a warranty, items service on lines that are partially or fully invoiced. When you run the service price adjustment, all discounts in the order are replaced by the values of the service price adjustment.];
+                      ApplicationArea=#Service;
                       Image=PriceAdjustment;
                       OnAction=VAR
                                  ServPriceMgmt@1001 : Codeunit 6080;
@@ -406,10 +476,12 @@
                                  ServPriceMgmt.ShowPriceAdjustment(ServItemLine);
                                END;
                                 }
-      { 150     ;2   ;Separator  }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Preiskorrektur zurücksetzen;
                                  ENU=Undo Price Adjustment];
+                      ToolTipML=[DEU=Letzte VK-Preisänderung abbrechen und auf den vorherigen Preis zurücksetzen.;
+                                 ENU=Cancel the latest price change and reset the previous price.];
+                      ApplicationArea=#Service;
                       Image=Undo;
                       OnAction=VAR
                                  ServPriceMgmt@1000 : Codeunit 6080;
@@ -424,6 +496,9 @@
                       AccessByPermission=TableData 7004=R;
                       CaptionML=[DEU=Zeile&nrabatt abrufen;
                                  ENU=Get Li&ne Discount];
+                      ToolTipML=[DEU=Fügt den bestmöglichen Rabatt in das Feld "Zeilenrabatt" ein, entsprechend irgendeines Sonderrabatts, den Sie eingerichtet haben.;
+                                 ENU=Insert the best possible discount in the Line Discount field according to any special discounts that you have set up.];
+                      ApplicationArea=#Service;
                       Image=LineDiscount;
                       OnAction=BEGIN
                                  ShowLineDisc;
@@ -434,14 +509,14 @@
                       Name=Calculate Invoice Discount;
                       CaptionML=[DEU=&Rechnungsrab. berechnen;
                                  ENU=Calculate &Invoice Discount];
+                      ToolTipML=[DEU=Berechnet den für den Serviceauftrag geltenden Rechnungsrabatt.;
+                                 ENU=Calculate the invoice discount that applies to the service order.];
+                      ApplicationArea=#Service;
                       Image=CalculateInvoiceDiscount;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Service-Disc. (Yes/No)",Rec);
                                END;
                                 }
-      { 95      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 79      ;1   ;ActionGroup;
                       CaptionML=[DEU=Bu&chung;
                                  ENU=P&osting];
@@ -451,6 +526,9 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
+                                 ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
@@ -493,6 +571,7 @@
                                  ENU=Preview Posting];
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
+                      ApplicationArea=#Service;
                       Image=ViewPostedOrder;
                       OnAction=VAR
                                  ServLine@1002 : Record 5902;
@@ -530,6 +609,7 @@
                            ENU=Specifies a service line filter.];
                 OptionCaptionML=[DEU=Alle,Nach ausgewählten Serviceartikelzeilen,Serviceartikelzeilen nicht artikelbezogen;
                                  ENU=All,Per Selected Service Item Line,Service Item Line Non-Related];
+                ApplicationArea=#Service;
                 SourceExpr=SelectionFilter;
                 OnValidate=BEGIN
                              SelectionFilterOnAfterValidate;
@@ -542,17 +622,20 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Serviceartikelzeile an, die mit dieser Servicezeile verknüpft ist.;
                            ENU=Specifies the service item line number linked to this service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Line No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der mit dieser Servicezeile verknüpft ist.;
                            ENU=Specifies the service item number linked to this service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No." }
 
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der mit dieser Zeile verknüpft ist.;
                            ENU=Specifies the service item serial number linked to this line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Service Item Serial No.";
                 Visible=FALSE }
 
@@ -560,12 +643,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Beschreibung der Serviceartikelzeile im Serviceauftrag an.;
                            ENU=Specifies the description of the service item line in the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Line Description";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ der Servicezeile an.;
                            ENU=Specifies the type of the service line.];
+                ApplicationArea=#Service;
                 SourceExpr=Type;
                 OnValidate=BEGIN
                              NoOnAfterValidate;
@@ -573,8 +658,9 @@
                             }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer eines Artikels, ein Sachkonto, einen Ressourcencode oder Standardtext an.;
-                           ENU=Specifies the number of an item, general ledger account, resource code, cost, or standard text.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No.";
                 OnValidate=BEGIN
                              NoOnAfterValidate;
@@ -582,37 +668,43 @@
                             }
 
     { 138 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code einer Varianteneinrichtung für den Artikel in dieser Zeile an.;
-                           ENU=Specifies a code of a variant set up for the item on this line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 131 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel ein Katalogartikel ist.;
                            ENU=Specifies that the item is a nonstock item.];
+                ApplicationArea=#Service;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
 
     { 140 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Ersatzartikel für den Artikel verfügbar ist.;
-                           ENU=Indicates whether a substitute is available for the item.];
+                           ENU=Specifies whether a substitute is available for the item.];
+                ApplicationArea=#Service;
                 SourceExpr="Substitution Available";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung eines Artikels, einer Ressource, der Kosten oder des Standardtextes in der Zeile an.;
                            ENU=Specifies the description of an item, resource, cost, or a standard text on the line.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung für einen Artikel, eine Ressource oder für Kosten an.;
                            ENU=Specifies an additional description of the item, resource, or cost.];
+                ApplicationArea=#Service;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die Artikel entnommen und wo sie erfasst werden sollen.;
-                           ENU=Indicates the inventory location from where the items on the line should be taken and where they should be registered.];
+                           ENU=Specifies the inventory location from where the items on the line should be taken and where they should be registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 OnValidate=BEGIN
                              LocationCodeOnAfterValidate;
@@ -620,20 +712,23 @@
                             }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code an, der den Lagerplatz beschreibt.;
-                           ENU=Specifies a code that describes the bin.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 134 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob für Artikel in dieser Zeile Reservierungen vorgenommen werden können.;
-                           ENU=Indicates whether a reservation can be made for items on this line.];
+                ToolTipML=[DEU=Zeigt an, ob für Artikel in dieser Zeile Reservierungen vorgenommen werden können.;
+                           ENU=Specifies whether a reservation can be made for items on this line.];
+                ApplicationArea=#Service;
                 SourceExpr=Reserve;
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, Arbeitsstunden, Kosten in der Servicezeile an.;
                            ENU=Specifies the number of item units, resource hours, cost on the service line.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
@@ -644,91 +739,106 @@
 
     { 143 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Artikeleinheiten in dieser Zeile reserviert wurden.;
-                           ENU=Indicates how many item units on this line have been reserved.];
+                           ENU=Specifies how many item units on this line have been reserved.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE }
 
     { 126 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code einer Einheit des Artikels, der Ressourcenzeit oder der Kosten in dieser Zeile an.;
-                           ENU=Specifies the code of one unit of measure of the item, resource time, or cost on this line.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Code" }
 
     { 58  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten pro Artikeleinheit, Ressource oder der Kosten in der Zeile an.;
-                           ENU=Specifies the cost per item unit, resource, or cost on the line.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis pro Artikeleinheit, Ressource oder der Kosten in der Zeile an.;
-                           ENU=Specifies the price per item unit, resource, or cost on the line.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Unit Price" }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag (ohne Rechnungsrabattbetrag) der Zeile in der Währung des Servicebelegs an.;
-                           ENU=Specifies the net amount (excluding the invoice discount amount) on the line, in the currency of the service document.];
+                ToolTipML=[DEU=Gibt den Nettobetrag (abzüglich des Rechnungsrabattbetrags) an, der für die Produkte in der Zeile gezahlt werden muss.;
+                           ENU=Specifies the net amount, excluding any invoice discount amount, that must be paid for products on the line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Line Amount" }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rabatt an, der für bestimmte Gruppen, Artikel oder eine Kombination daraus definiert ist.;
-                           ENU=Specifies the discount defined for a particular group, item, or combination of the two.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %" }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag des Rabatts an, der für diese Zeile berechnet wurde.;
-                           ENU=Specifies the amount of discount calculated for this line.];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Artikel auf der Zeile gewährt wird.;
+                           ENU=Specifies the discount amount that is granted for the item on the line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Line Discount Amount" }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ des Zeilenrabatts an, der dieser Zeile zugeordnet ist.;
                            ENU=Specifies the type of the line discount assigned to this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line Discount Type" }
 
     { 101 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge der Artikel an, die in der Serviceauftragszeile als Warenausgang gebucht werden.;
-                           ENU=Specifies the quantity of items that will be posted as shipped from the service order line.];
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch geliefert werden muss.;
+                           ENU=Specifies the quantity of items that remain to be shipped.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Qty. to Ship" }
 
     { 136 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Einheiten der Artikel, Ressourcenstunden, Sachkontozahlungen oder Kosten an, die bereits an den Debitor ausgeliefert wurden.;
-                           ENU=Indicates the number of units of items, resource hours, general ledger account payments, or costs that have been shipped to the customer.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als geliefert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the line have been posted as shipped.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Quantity Shipped" }
 
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel, Ressourcen, Kosten oder Sachkontozahlungen an, die fakturiert werden sollen.;
                            ENU=Specifies the quantity of the items, resources, costs, or general ledger account payments, which should be invoiced.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Qty. to Invoice" }
 
     { 145 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Artikeleinheiten, Ressourcenstunden, Sachkontozahlungen oder Kosten fakturiert wurden.;
-                           ENU=Indicates how many item units, resource hours, general ledger account payments, or costs have been invoiced.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als fakturiert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the line have been posted as invoiced.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Quantity Invoiced" }
 
     { 124 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel, Ressourcenstunden, Kosten oder Sachkontozahlungen an, die verbraucht werden sollen.;
-                           ENU=Indicates the quantity of items, resource hours, costs, or G/L account payments that should be consumed.];
+                           ENU=Specifies the quantity of items, resource hours, costs, or G/L account payments that should be consumed.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Qty. to Consume" }
 
     { 130 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel, die Ressourcenstunden, Kosten oder Sachkontozahlungen in dieser Zeile an, die als verbraucht gebucht wurden.;
                            ENU=Specifies the quantity of items, resource hours, costs, or general ledger account payments on this line, which have been posted as consumed.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Quantity Consumed" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbleibende Menge zur Fertigstellung eines Auftrags an.;
                            ENU=Specifies the quantity that remains to complete a job.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Qty.";
                 Visible=FALSE }
@@ -736,6 +846,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsrestbetrag als Summe der Kosten aus Projektplanungszeilen an, die dem Auftrag zugeordnet sind.;
                            ENU=Specifies the remaining total cost, as the sum of costs from job planning lines associated with the order.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Total Cost";
                 Visible=FALSE }
@@ -743,13 +854,15 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Einstandsrestbetrag für die Projektplanungszeile an, die dem Serviceauftrag zugeordnet ist.;
                            ENU=Specifies the remaining total cost for the job planning line associated with the service order.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Total Cost (LCY)";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nettobetrag der Planungszeile an. Der Betrag ist in der Projektwährung angegeben, die anhand des Felds "Währungscode" auf der Projektkarte ermittelt wird.;
-                           ENU=Specifies the net amount of the planning line, in the job currency, that comes from the Currency Code field in the Job Card.];
+                ToolTipML=[DEU=Gibt den Nettobetrag der Projektplanungszeile an.;
+                           ENU=Specifies the net amount of the job planning line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Job Remaining Line Amount";
                 Visible=FALSE }
@@ -757,75 +870,88 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Typ der Arbeit an, die von der in dieser Zeile erfassten Ressource ausgeführt wird.;
                            ENU=Specifies a code for the type of work performed by the resource registered on this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Work Type Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Problemursache für diese Servicezeile an.;
                            ENU=Specifies the code of the fault reason for this service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Reason Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Problembereichs an, der dieser Zeile zugeordnet ist.;
                            ENU=Specifies the code of the fault area associated with this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Area Code";
                 Visible=FaultAreaCodeVisible }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Symptoms an, der dieser Zeile zugeordnet ist.;
                            ENU=Specifies the code of the symptom associated with this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Symptom Code";
                 Visible=SymptomCodeVisible }
 
     { 76  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Problems an, der dieser Zeile zugeordnet ist.;
                            ENU=Specifies the code of the fault associated with this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Code";
                 Visible=FaultCodeVisible }
 
     { 119 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Lösung an, der dieser Zeile zugeordnet ist.;
                            ENU=Specifies the code of the resolution associated with this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Resolution Code";
                 Visible=ResolutionCodeVisible }
 
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Dieses Feld enthält den Servicepreiskorrekturgruppencode, der für diese Zeile gültig ist.;
                            ENU=Specifies the service price adjustment group code that applies to this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Price Adjmt. Gr. Code";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass der Rechnungsrabatt für die Zeile berechnet wird.;
-                           ENU=Specifies that the invoice discount will be calculated for the line.];
+                ToolTipML=[DEU=Gibt an, ob die Rechnungszeile bei der Berechnung des Rechnungsrabatts berücksichtigt wird.;
+                           ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
+                ApplicationArea=#Service;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag an, der in der Zeile berechnet wurde.;
-                           ENU=Specifies the invoice discount amount that is calculated on the line.];
+                ToolTipML=[DEU=Gibt den Gesamt-Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
+                           ENU=Specifies the total calculated invoice discount amount for the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Inv. Discount Amount";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass in dieser Zeile der Garantierabatt ausgeschlossen ist.;
                            ENU=Specifies that the warranty discount is excluded on this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Exclude Warranty" }
 
     { 117 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass für den Artikel, die Ressource oder die Kosten, die in dieser Zeile angegeben sind, der Vertragsrabatt ausgeschlossen ist.;
                            ENU=Specifies that the contract discount is excluded for the item, resource, or cost on this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Exclude Contract Discount" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass in dieser Zeile des Typs "Artikel" oder "Ressource" ein Garantierabatt verfügbar ist.;
                            ENU=Specifies that a warranty discount is available on this line of type Item or Resource.];
+                ApplicationArea=#Service;
                 SourceExpr=Warranty }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des Garantierabatts der für Artikel oder Ressourcen in dieser Zeile gültig ist.;
                            ENU=Specifies the percentage of the warranty discount that is valid for the items or resources on this line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Warranty Disc. %";
                 Visible=FALSE }
@@ -833,12 +959,14 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer dieses Vertrags an, wenn der Serviceauftrag von einem Servicevertrag stammt.;
                            ENU=Specifies the number of the contract, if the service order originated from a service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No.";
                 Editable=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des Vertragsrabatts an, der für Artikel, Ressourcen und Kosten in dieser Zeile gültig ist.;
                            ENU=Specifies the contract discount percentage that is valid for the items, resources, and costs on this line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Contract Disc. %";
                 Visible=FALSE }
@@ -846,13 +974,15 @@
     { 100 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Mehrwertsteuersatz an, der zur Berechnung des Betrags inkl. MwSt. in dieser Zeile verwendet wird.;
                            ENU=Specifies the VAT percentage used to calculate Amount Including VAT on this line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="VAT %";
                 Visible=FALSE }
 
     { 105 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Betrag an, der als Basis für die Berechnung des Betrags inkl. MwSt. fungiert.;
-                           ENU=Specifies the amount that serves as a base for calculating Amount Including VAT.];
+                ToolTipML=[DEU=Gibt den Betrag an, der die Grundlage für die Berechnung des Felds "Betrag inkl. MwSt." bildet.;
+                           ENU=Specifies the amount that serves as a base for calculating the Amount Including VAT field.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="VAT Base Amount";
                 Visible=FALSE }
@@ -860,41 +990,48 @@
     { 103 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Nettobetrag (inkl. MwSt.) für diese Zeile an.;
                            ENU=Specifies the net amount, including VAT, for this line.];
+                ApplicationArea=#Service;
                 BlankZero=Yes;
                 SourceExpr="Amount Including VAT";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe des Debitors an.;
-                           ENU=Specifies the code for the customer general business posting group.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Service;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Produktbuchungsgruppe an.;
-                           ENU=Specifies the code for the general product posting group.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Service;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lagerbuchungsgruppe an, die dem Artikel zugeordnet ist.;
                            ENU=Specifies the inventory posting group assigned to the item.];
+                ApplicationArea=#Service;
                 SourceExpr="Posting Group";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das geplante Datum für die Lieferung des Artikels, der Ressource oder der Sachkontozahlung an, die diesem Auftrag zugeordnet ist.;
-                           ENU=Specifies the date when is planned to deliver the item, resource, or G/L account payment associated with this order.];
+                ToolTipML=[DEU=Gibt das geplante Datum an, an dem die Lieferung an die Adresse des Debitors erfolgen soll. Wenn der Kunde ein bestimmtes Lieferdatum wünscht, berechnet die Anwendung, ob die Artikel an diesem Datum zur Lieferung verfügbar sind. Sind die Artikel verfügbar, stimmt das geplante Lieferdatum mit dem gewünschten Lieferdatum überein. Andernfalls berechnet die Anwendung das Datum, an dem die Artikel zur Lieferung verfügbar sind, und fügt es in das Feld "Geplantes Lieferdatum" ein.;
+                           ENU=Specifies the planned date that the shipment will be delivered at the customer's address. If the customer requests a delivery date, the program calculates whether the items will be available for delivery on this date. If the items are available, the planned delivery date will be the same as the requested delivery date. If not, the program calculates the date that the items are available for delivery and enters this date in the Planned Delivery Date field.];
+                ApplicationArea=#Service;
                 SourceExpr="Planned Delivery Date" }
 
     { 159 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Artikel für einen Serviceauftrag verfügbar sein muss.;
                            ENU=Specifies the date when you require the item to be available for a service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Needed by Date" }
 
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Datum fest, an dem die Servicezeile gebucht werden soll.;
                            ENU=Specifies the date when the service line should be posted.];
+                ApplicationArea=#Service;
                 SourceExpr="Posting Date";
                 OnValidate=BEGIN
                              PostingDateOnAfterValidate;
@@ -902,42 +1039,49 @@
                             }
 
     { 174 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, zu dem der Serviceauftrag gehört.;
-                           ENU=Specifies the number of the job corresponding to the service order.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                ApplicationArea=#Service;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 176 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welcher Projektaufgabe dieser Artikel, diese Ressource, dieser Einstandspreis oder dieses Sachkonto zugeordnet wird.;
-                           ENU=Specifies to which job task this item, resource, cost, or general ledger account will be assigned to.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
+                ApplicationArea=#Service;
                 SourceExpr="Job Task No.";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Projektplanungszeile an, die dieser Zeile zugeordnet ist. Dadurch wird ein Link erstellt, der verwendet werden kann, um den tatsächlichen Verbrauch zu berechnen.;
                            ENU=Specifies the job planning line number associated with this line. This establishes a link that can be used to calculate actual usage.];
+                ApplicationArea=#Service;
                 SourceExpr="Job Planning Line No.";
                 Visible=FALSE }
 
     { 178 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Buchungsblattzeile an, die in der Tabelle "Projektplanungszeile" aus dieser Zeile erstellt wird.;
                            ENU=Specifies the type of journal line that is created in the Job Planning Line table from this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Job Line Type";
                 Visible=FALSE }
 
     { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Shortcutdimension 1 an, die im Feld "Shortcutdimensionscode 1" im Fenster "Finanzbuchhaltung Einrichtung" definiert ist.;
-                           ENU=Specifies the code of the Shortcut Dimension 1, which is defined in the Shortcut Dimension 1 Code field in the General Ledger Setup window.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 74  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Shortcutdimension 2 an, die im Feld "Shortcutdimensionscode 2" im Fenster "Finanzbuchhaltung Einrichtung" festgelegt ist.;
-                           ENU=Specifies the code of the Shortcut Dimension 2, which is specified in the Shortcut Dimension 2 Code field in the General Ledger Setup window.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 81  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -950,6 +1094,7 @@
                             }
 
     { 83  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -962,6 +1107,7 @@
                             }
 
     { 85  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -974,6 +1120,7 @@
                             }
 
     { 87  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -986,6 +1133,7 @@
                             }
 
     { 89  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -998,6 +1146,7 @@
                             }
 
     { 91  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -1013,6 +1162,7 @@
                 ContainerType=FactBoxArea }
 
     { 1904739907;1;Part   ;
+                ApplicationArea=#Service;
                 SubPageLink=Document Type=FIELD(Document Type),
                             Document No.=FIELD(Document No.),
                             Line No.=FIELD(Line No.);
@@ -1048,19 +1198,22 @@
       SymptomCodeVisible@19078417 : Boolean INDATASET;
       FaultCodeVisible@19037502 : Boolean INDATASET;
       ResolutionCodeVisible@19021279 : Boolean INDATASET;
-      Text012@1000 : TextConst 'DEU=Möchten Sie Servicezeilen auf der Grundlage von Arbeitszeittabellen erstellen?;ENU=Do you want to create service lines from time sheets?';
+      Text012@1000 : TextConst 'DEU=Möchten Sie Servicezeilen auf der Grundlage von Arbeitszeitnachweisen erstellen?;ENU=Do you want to create service lines from time sheets?';
       AddExtendedText@1003 : Boolean;
 
+    [External]
     PROCEDURE CalcInvDisc@3(VAR ServLine@1000 : Record 5902);
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Service-Calc. Discount",ServLine);
     END;
 
+    [External]
     PROCEDURE Initialize@5(ServItemLine@1000 : Integer);
     BEGIN
       ServItemLineNo := ServItemLine;
     END;
 
+    [External]
     PROCEDURE SetSelectionFilter@2();
     BEGIN
       CASE SelectionFilter OF

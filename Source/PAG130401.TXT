@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,8 @@
                       Name=DeleteLines;
                       CaptionML=[DEU=Delete Lines;
                                  ENU=Delete Lines];
+                      ToolTipML=[DEU=Delete the selected line.;
+                                 ENU=Delete the selected line.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -169,7 +171,6 @@
                                  ENU=Test Coverage Map];
                       ApplicationArea=#All;
                       Image=Workdays;
-                      PromotedCategory=Process;
                       OnAction=VAR
                                  CALTestCoverageMap@1000 : Record 130406;
                                BEGIN
@@ -183,6 +184,8 @@
                       Name=ExportProject;
                       CaptionML=[DEU=Export;
                                  ENU=Export];
+                      ToolTipML=[DEU=Export the picture to a file.;
+                                 ENU=Export the picture to a file.];
                       ApplicationArea=#All;
                       Image=Export;
                       OnAction=VAR
@@ -207,6 +210,8 @@
                       Name=NextError;
                       CaptionML=[DEU=Next Error;
                                  ENU=Next Error];
+                      ToolTipML=[DEU=Go to the next error.;
+                                 ENU=Go to the next error.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=NextRecord;
@@ -219,6 +224,8 @@
                       Name=PreviousError;
                       CaptionML=[DEU=Previous Error;
                                  ENU=Previous Error];
+                      ToolTipML=[DEU=Go to the previous error.;
+                                 ENU=Go to the previous error.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=PreviousRecord;
@@ -286,6 +293,8 @@
 
     { 20  ;2   ;Field     ;
                 Name=Name;
+                ToolTipML=[DEU=Specifies the name of the test tool.;
+                           ENU=Specifies the name of the test tool.];
                 ApplicationArea=#All;
                 SourceExpr=Name;
                 Editable=FALSE;

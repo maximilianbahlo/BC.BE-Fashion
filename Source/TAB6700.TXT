@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
     VAR
       EncryptionIsNotActivatedQst@1000 : TextConst 'DEU=Die Datenverschlüsselung ist nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?';
 
+    [External]
     PROCEDURE SetExchangeAccountPassword@4(PasswordText@1001 : Text);
     VAR
       ServicePassword@1000 : Record 1261;
@@ -83,6 +84,7 @@
         ServicePassword.DELETE;
     END;
 
+    [External]
     PROCEDURE SaveFilter@2(FilterText@1000 : Text);
     VAR
       WriteStream@1001 : OutStream;
@@ -92,6 +94,7 @@
       WriteStream.WRITETEXT(FilterText);
     END;
 
+    [External]
     PROCEDURE GetSavedFilter@3() FilterText : Text;
     VAR
       ReadStream@1000 : InStream;
@@ -101,6 +104,7 @@
       ReadStream.READTEXT(FilterText);
     END;
 
+    [External]
     PROCEDURE DeleteActivityLog@5();
     VAR
       ActivityLog@1000 : Record 710;

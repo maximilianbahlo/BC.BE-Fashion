@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -78,6 +78,7 @@
       GLAccountNoQst@1003 : TextConst '@@@=%1 is option: G/L Account and %2 is the record value in this field.;DEU=Das Feld "Sollkontonr." oder "Habenkontonr." muss einen Wert aufweisen, wenn das Feld "Herkunftsart Saldo" %1 enthält.\\Betroffener Zuordnungstext: %2. Beenden, ohne die Daten zu speichern?;ENU=The Debit Acc. No. field or the Credit Acc. No. field must have a value if the Bal. Source Type field contains %1.\\Affected Mapping Text: %2. Do you want to quit without saving the data?';
       FilterInvalidCharTxt@1004 : TextConst '@@@={Locked};DEU=(&);ENU=(&)';
 
+    [External]
     PROCEDURE InsertRec@1(GenJnlLine@1000 : Record 81);
     VAR
       TextToAccMapping@1001 : Record 1251;
@@ -113,6 +114,7 @@
       PAGE.RUN(PAGE::"Text-to-Account Mapping",Rec);
     END;
 
+    [External]
     PROCEDURE InsertRecFromBankAccReconciliationLine@7(BankAccReconciliationLine@1000 : Record 274);
     VAR
       TextToAccMapping@1001 : Record 1251;
@@ -151,6 +153,7 @@
       PAGE.RUNMODAL(PAGE::"Text-to-Account Mapping",Rec);
     END;
 
+    [External]
     PROCEDURE GetAccountNo@2(Amount@1000 : Decimal) : Code[20];
     BEGIN
       IF Amount >= 0 THEN
@@ -159,6 +162,7 @@
       EXIT("Credit Acc. No.");
     END;
 
+    [External]
     PROCEDURE GetPaymentDocType@5(VAR PaymentDocType@1002 : Option;ActualSourceType@1005 : Option;Amount@1000 : Decimal);
     VAR
       GenJournalLine@1004 : Record 81;
@@ -175,6 +179,7 @@
         PaymentDocType := GenJournalLine."Document Type"::Refund;
     END;
 
+    [External]
     PROCEDURE GetDocTypeForPmt@4(VAR DocType@1000 : Option;PaymentDocType@1002 : Option);
     VAR
       GenJournalLine@1004 : Record 81;
@@ -207,6 +212,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsBalSourceNoEnabled@6() : Boolean;
     BEGIN
       EXIT(NOT ("Bal. Source Type" IN ["Bal. Source Type"::"G/L Account","Bal. Source Type"::"Bank Account"]));
@@ -223,6 +229,7 @@
         ERROR(AlreadyExistErr,"Mapping Text");
     END;
 
+    [External]
     PROCEDURE CheckEntriesAreConsistent@10() : Boolean;
     VAR
       TextToAccMapping@1000 : Record 1251;
@@ -268,19 +275,18 @@
       END;
     END;
 
+    [External]
     PROCEDURE SearchEnteriesInText@17(VAR TextToAccountMapping@1000 : Record 1251;LineDescription@1001 : Text;VendorNo@1002 : Code[20]) : Integer;
     VAR
       TempTextToAccountMapping@1003 : TEMPORARY Record 1251;
       TempDefaultTextToAccountMapping@1005 : TEMPORARY Record 1251;
       ResultCount@1004 : Integer;
     BEGIN
-      TextToAccountMapping.INIT;
-
       IF SearchExactMapping(TextToAccountMapping,LineDescription,VendorNo) THEN
         EXIT(1);
 
-      RESET;
-      SETRANGE("Vendor No.",VendorNo);
+      TextToAccountMapping.RESET;
+      TextToAccountMapping.SETRANGE("Vendor No.",VendorNo);
       IF NOT TextToAccountMapping.FINDSET THEN
         EXIT(ResultCount);
 
@@ -300,8 +306,10 @@
           TextToAccountMapping.COPY(TempDefaultTextToAccountMapping);
           EXIT(1);
         END;
+
       IF ResultCount <> 1 THEN
         EXIT(ResultCount);
+
       TempTextToAccountMapping.FINDFIRST;
       TextToAccountMapping.COPY(TempTextToAccountMapping);
       EXIT(ResultCount);

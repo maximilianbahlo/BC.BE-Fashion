@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -66,6 +66,16 @@
                                                    CalcFormula=Exist("NAV App Installed App" WHERE (Package ID=FIELD(Package ID)));
                                                    CaptionML=[DEU=Installiert;
                                                               ENU=Installed] }
+    { 25  ;   ;Package Type        ;Integer       ;CaptionML=[DEU=Pakettyp;
+                                                              ENU=Package Type] }
+    { 26  ;   ;Symbols             ;BLOB          ;CaptionML=[DEU=Symbole;
+                                                              ENU=Symbols] }
+    { 27  ;   ;Content Hash        ;Text250       ;CaptionML=[DEU=Inhaltshash;
+                                                              ENU=Content Hash] }
+    { 28  ;   ;Tenant ID           ;Text128       ;CaptionML=[DEU=Tenant-ID;
+                                                              ENU=Tenant ID] }
+    { 29  ;   ;Show My Code        ;Boolean       ;CaptionML=[DEU=Meinen Code anzeigen;
+                                                              ENU=Show My Code] }
   }
   KEYS
   {

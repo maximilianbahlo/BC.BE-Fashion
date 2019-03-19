@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -166,7 +166,7 @@
 
                                                    CaptionML=[DEU=Gegenkontonr.;
                                                               ENU=Bal. Account No.] }
-    { 21  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 21  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "No. Series" <> '' THEN BEGIN
                                                                   IF Recurring THEN
@@ -180,7 +180,7 @@
 
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
-    { 22  ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 22  ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF ("Posting No. Series" = "No. Series") AND ("Posting No. Series" <> '') THEN
                                                                   FIELDERROR("Posting No. Series",STRSUBSTNO(Text001,"Posting No. Series"));
@@ -232,15 +232,6 @@
                                                    CaptionML=[DEU=Kreditor-Bestätigung Berichtsbezeichnung;
                                                               ENU=Vendor Receipt Report Caption];
                                                    Editable=No }
-    { 5157802;;Application Method  ;Option        ;CaptionML=[DEU=Ausgleichsmethode;
-                                                              ENU=Application Method];
-                                                   OptionCaptionML=[DEU=Standard,Erweitert;
-                                                                    ENU=Standard,Extended];
-                                                   OptionString=Standard,Extended;
-                                                   Description=EA }
-    { 5157803;;No Batch Incrementing;Boolean      ;CaptionML=[DEU=Buchblatt nicht hochzählen;
-                                                              ENU=No Batch Incrementing];
-                                                   Description=EA }
   }
   KEYS
   {
@@ -272,16 +263,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

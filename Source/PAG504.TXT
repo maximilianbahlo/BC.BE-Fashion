@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -78,6 +79,7 @@
                                  ENU=&Reserve];
                       ToolTipML=[DEU=Reservieren Sie die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Reserve;
                       OnAction=VAR
                                  NewQtyReservedThisLine2@1000 : Decimal;
@@ -111,6 +113,7 @@
                                  ENU=&Cancel Reservation];
                       ToolTipML=[DEU=Stornieren Sie die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text001,FALSE) THEN
@@ -149,43 +152,51 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, aus welcher Art Transaktion der Posten erstellt wurde.;
                            ENU=Specifies which type of transaction that the entry is created from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry Type" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Postens an. Der Beleg ist das Dokument, das die Basis des Postens darstellte, z. B. ein Lieferschein.;
                            ENU=Specifies the document number on the entry. The document is the voucher that the entry was based on, for example, a receipt.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No." }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Seriennummer an, wenn es für den gebuchten Artikel eine derartige Nummer gibt.;
                            ENU=Specifies a serial number if the posted item carries such a number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Chargennummer an, wenn es für den gebuchten Artikel eine derartige Nummer gibt.;
                            ENU=Specifies a lot number if the posted item carries such a number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the code for the location that the entry is linked to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die im Lager verbleibende Menge im Feld "Menge" an, wenn der Posten einen Zugang darstellt (einen Einkauf oder Zugang).;
-                           ENU=Specifies the quantity that remains in inventory in the Quantity field if the entry is an increase (a purchase or positive adjustment).];
+                ToolTipML=[DEU=Gibt die Menge der Artikel im Feld "Menge" an, die noch verarbeitet werden müssen.;
+                           ENU=Specifies the quantity in the Quantity field that remains to be processed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Remaining Quantity" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile reserviert wurden.;
                            ENU=Specifies how many units of the item on the line have been reserved.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Quantity";
                 Editable=FALSE }
 
@@ -194,6 +205,7 @@
                            ENU=Available Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die für Reservierungen verfügbar ist.;
                            ENU=Specifies the quantity of the item that is available for reservation.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserve;
                 Editable=FALSE }
@@ -204,6 +216,7 @@
                            ENU=Current Reserved Quantity];
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, die vom Artikelposten für die aktuelle Zeile oder den Posten reserviert ist.;
                            ENU=Specifies the quantity of the item that is reserved from the item ledger entry, for the current line or entry.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine;
                 OnDrillDown=BEGIN
@@ -260,6 +273,7 @@
       MaxQtyDefined@1033 : Boolean;
       CaptionText@1029 : Text[80];
 
+    [External]
     PROCEDURE SetSalesLine@24(VAR CurrentSalesLine@1000 : Record 37;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentSalesLine.TESTFIELD(Type,CurrentSalesLine.Type::Item);
@@ -273,6 +287,7 @@
       CaptionText := ReserveSalesLine.Caption(SalesLine);
     END;
 
+    [External]
     PROCEDURE SetReqLine@23(VAR CurrentReqLine@1000 : Record 246;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ReqLine := CurrentReqLine;
@@ -285,6 +300,7 @@
       CaptionText := ReserveReqLine.Caption(ReqLine);
     END;
 
+    [External]
     PROCEDURE SetPurchLine@22(VAR CurrentPurchLine@1000 : Record 39;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentPurchLine.TESTFIELD(Type,CurrentPurchLine.Type::Item);
@@ -298,6 +314,7 @@
       CaptionText := ReservePurchLine.Caption(PurchLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@19(VAR CurrentProdOrderLine@1000 : Record 5406;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderLine := CurrentProdOrderLine;
@@ -310,6 +327,7 @@
       CaptionText := ReserveProdOrderLine.Caption(ProdOrderLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@18(VAR CurrentProdOrderComp@1000 : Record 5407;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderComp := CurrentProdOrderComp;
@@ -322,6 +340,7 @@
       CaptionText := ReserveProdOrderComp.Caption(ProdOrderComp);
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@15(VAR CurrentPlanningComponent@1000 : Record 99000829;CurrentReservEntry@1001 : Record 337);
     BEGIN
       PlanningComponent := CurrentPlanningComponent;
@@ -334,6 +353,7 @@
       CaptionText := ReservePlanningComponent.Caption(PlanningComponent);
     END;
 
+    [External]
     PROCEDURE SetTransferLine@16(VAR CurrentTransLine@1000 : Record 5741;CurrentReservEntry@1001 : Record 337;Direction@1002 : 'Outbound,Inbound');
     BEGIN
       TransLine := CurrentTransLine;
@@ -346,6 +366,7 @@
       CaptionText := ReserveTransLine.Caption(TransLine);
     END;
 
+    [External]
     PROCEDURE SetServiceLine@8(VAR CurrentServiceLine@1000 : Record 5902;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentServiceLine.TESTFIELD(Type,CurrentServiceLine.Type::Item);
@@ -359,6 +380,7 @@
       CaptionText := ReserveServiceLine.Caption(ServiceLine);
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@5(VAR CurrentJobPlanningLine@1000 : Record 1003;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentJobPlanningLine.TESTFIELD(Type,CurrentJobPlanningLine.Type::Item);
@@ -372,17 +394,20 @@
       CaptionText := JobPlanningLineReserve.Caption(JobPlanningLine);
     END;
 
+    [External]
     PROCEDURE SetTotalAvailQty@1(TotalAvailQty2@1000 : Decimal);
     BEGIN
       TotalAvailQty := TotalAvailQty2;
     END;
 
+    [External]
     PROCEDURE SetMaxQtyToReserve@3(NewMaxQtyToReserve@1000 : Decimal);
     BEGIN
       MaxQtyToReserve := NewMaxQtyToReserve;
       MaxQtyDefined := TRUE;
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@4(VAR CurrentAsmLine@1002 : Record 901;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentAsmLine.TESTFIELD(Type,CurrentAsmLine.Type::Item);
@@ -396,6 +421,7 @@
       CaptionText := AssemblyLineReserve.Caption(AssemblyLine);
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@7(VAR CurrentAsmHeader@1000 : Record 900;CurrentReservEntry@1001 : Record 337);
     BEGIN
       AssemblyHeader := CurrentAsmHeader;

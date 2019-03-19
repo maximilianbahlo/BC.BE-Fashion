@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -19,6 +19,11 @@
     OnModify=BEGIN
                TESTFIELD("Report ID");
                SetUpdated;
+             END;
+
+    OnDelete=BEGIN
+               IF "Built-In" THEN
+                 ERROR(DeleteBuiltInLayoutErr);
              END;
 
     CaptionML=[DEU=Benutzerdefiniertes Berichtslayout;
@@ -67,7 +72,7 @@
     { 10  ;   ;File Extension      ;Text30        ;CaptionML=[DEU=Dateierweiterung;
                                                               ENU=File Extension];
                                                    Editable=No }
-    { 11  ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Custom XML Part     ;BLOB          ;CaptionML=[DEU=Benutzerdefinierter XML-Teil;
                                                               ENU=Custom XML Part] }
@@ -104,7 +109,8 @@
       AbortWithValidationErr@1009 : TextConst 'DEU=Die RDLC-Layoutaktion wurde aufgrund von Überprüfungsfehlern abgebrochen.;ENU=The RDLC layout action has been canceled because of validation errors.';
       ModifyBuiltInLayoutQst@1012 : TextConst 'DEU=Dies ist ein integriertes benutzerdefiniertes Berichtslayout und kann nicht geändert werden.\\Möchten Sie stattdessen eine Kopie des benutzerdefinierten Berichtslayouts ändern?;ENU=This is a built-in custom report layout, and it cannot be modified.\\Do you want to modify a copy of the custom report layout instead?';
       NoLayoutSelectedMsg@1013 : TextConst 'DEU=Sie müssen angeben, wenn Sie ein Word-Layout oder ein RDLC-Layout für den Bericht einfügen möchten.;ENU=You must specify if you want to insert a Word layout or an RDLC layout for the report.';
-      SkipModifyRec@1014 : Boolean;
+      DeleteBuiltInLayoutErr@1014 : TextConst 'DEU=Dies ist ein integriertes benutzerdefiniertes Berichtslayout und kann nicht gelöscht werden.;ENU=This is a built-in custom report layout, and it cannot be deleted.';
+      ModifyBuiltInLayoutErr@1015 : TextConst 'DEU=Dies ist ein integriertes benutzerdefiniertes Berichtslayout und kann nicht geändert werden.;ENU=This is a built-in custom report layout, and it cannot be modified.';
 
     LOCAL PROCEDURE SetUpdated@2();
     BEGIN
@@ -112,45 +118,52 @@
       "Last Modified by User" := USERID;
     END;
 
-    PROCEDURE InitBuiltInLayout@11(ReportID@1003 : Integer;LayoutType@1004 : Option);
+    [Internal]
+    PROCEDURE InitBuiltInLayout@11(ReportID@1003 : Integer;LayoutType@1004 : Option) : Code[20];
     VAR
       CustomReportLayout@1002 : Record 9650;
+      TempBlob@1007 : Record 99008535;
       DocumentReportMgt@1005 : Codeunit 9651;
       InStr@1001 : InStream;
       OutStr@1000 : OutStream;
     BEGIN
       IF ReportID = 0 THEN
         EXIT;
+
       CustomReportLayout.INIT;
       CustomReportLayout."Report ID" := ReportID;
       CustomReportLayout.Type := LayoutType;
       CustomReportLayout.Description := COPYSTR(STRSUBSTNO(CopyOfTxt,BuiltInTxt),1,MAXSTRLEN(Description));
+      CustomReportLayout."Built-In" := FALSE;
+      CustomReportLayout.Code := GetDefaultCode(ReportID);
+      CustomReportLayout.INSERT(TRUE);
 
       CASE LayoutType OF
         CustomReportLayout.Type::Word:
           BEGIN
-            CustomReportLayout.Layout.CREATEOUTSTREAM(OutStr);
+            TempBlob.Blob.CREATEOUTSTREAM(OutStr);
             IF NOT REPORT.WORDLAYOUT(ReportID,InStr) THEN BEGIN
               DocumentReportMgt.NewWordLayout(ReportID,OutStr);
               CustomReportLayout.Description := COPYSTR(NewLayoutTxt,1,MAXSTRLEN(Description));
             END ELSE
               COPYSTREAM(OutStr,InStr);
+            CustomReportLayout.SetLayoutBlob(TempBlob);
           END;
         CustomReportLayout.Type::RDLC:
-          BEGIN
-            CustomReportLayout.Layout.CREATEOUTSTREAM(OutStr);
-            IF REPORT.RDLCLAYOUT(ReportID,InStr) THEN
-              COPYSTREAM(OutStr,InStr);
+          IF REPORT.RDLCLAYOUT(ReportID,InStr) THEN BEGIN
+            TempBlob.Blob.CREATEOUTSTREAM(OutStr);
+            COPYSTREAM(OutStr,InStr);
+            CustomReportLayout.SetLayoutBlob(TempBlob);
           END;
       END;
 
-      InsertCustomXmlPart(CustomReportLayout);
+      CustomReportLayout.SetDefaultCustomXmlPart;
 
-      CustomReportLayout.Code := GetDefaultCode(ReportID);
-      CustomReportLayout.INSERT(TRUE);
+      EXIT(CustomReportLayout.Code);
     END;
 
-    PROCEDURE InsertBuiltInLayout@13();
+    [Internal]
+    PROCEDURE CopyBuiltInLayout@13();
     VAR
       ReportLayoutLookup@1000 : Page 9651;
       ReportID@1001 : Integer;
@@ -175,6 +188,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetCustomRdlc@10(ReportID@1000 : Integer) : Text;
     VAR
       ReportLayoutSelection@1003 : Record 9651;
@@ -191,34 +205,46 @@
 
       IF (CustomLayoutCode <> '') AND GET(CustomLayoutCode) THEN BEGIN
         TESTFIELD(Type,Type::RDLC);
-        SkipModifyRec := TRUE;
         IF UpdateLayout(TRUE,FALSE) THEN
           COMMIT; // Save the updated layout
-        SkipModifyRec := FALSE;
-        CALCFIELDS(Layout);
-        Layout.CREATEINSTREAM(InStream,TEXTENCODING::UTF8);
-      END ELSE
+        RdlcTxt := GetLayout;
+      END ELSE BEGIN
         REPORT.RDLCLAYOUT(ReportID,InStream);
-      InStream.READ(RdlcTxt);
+        InStream.READ(RdlcTxt);
+      END;
 
       EXIT(RdlcTxt);
     END;
 
-    PROCEDURE CopyRecord@7();
+    [Internal]
+    PROCEDURE CopyRecord@7() : Code[20];
+    VAR
+      CustomReportLayout@1001 : Record 9650;
+      TempBlob@1002 : Record 99008535;
     BEGIN
       IF ISEMPTY THEN
         ERROR(NoRecordsErr);
-      CALCFIELDS(Layout);
+
+      CALCFIELDS(Layout,"Custom XML Part");
+      CustomReportLayout := Rec;
+
       Description := COPYSTR(STRSUBSTNO(CopyOfTxt,Description),1,MAXSTRLEN(Description));
       Code := GetDefaultCode("Report ID");
-      CALCFIELDS("Custom XML Part");
-      IF NOT "Custom XML Part".HASVALUE THEN
-        InsertCustomXmlPart(Rec);
       "Built-In" := FALSE;
-
       INSERT(TRUE);
+
+      IF CustomReportLayout."Built-In" THEN BEGIN
+        CustomReportLayout.GetLayoutBlob(TempBlob);
+        SetLayoutBlob(TempBlob);
+      END;
+
+      IF NOT HasCustomXmlPart THEN
+        SetDefaultCustomXmlPart;
+
+      EXIT(Code);
     END;
 
+    [Internal]
     PROCEDURE ImportLayout@6(DefaultFileName@1005 : Text);
     VAR
       TempBlob@1000 : Record 99008535;
@@ -252,6 +278,7 @@
       ImportLayoutBlob(TempBlob,UPPERCASE(FileMgt.GetExtension(FileName)));
     END;
 
+    [Internal]
     PROCEDURE ImportLayoutBlob@17(VAR TempBlob@1000 : Record 99008535;FileExtension@1001 : Text[30]);
     VAR
       OutputTempBlob@1008 : Record 99008535;
@@ -265,7 +292,7 @@
       // Result is stored in the DocumentOutStream (..)
       TESTFIELD("Report ID");
       OutputTempBlob.Blob.CREATEOUTSTREAM(DocumentOutStream);
-      XmlPart := REPORT.WORDXMLPART("Report ID",TRUE);
+      XmlPart := GetWordXmlPart("Report ID");
 
       CASE Type OF
         Type::Word:
@@ -287,12 +314,11 @@
           END;
       END;
 
-      CLEAR(Layout);
-      Layout := OutputTempBlob.Blob;
+      SetLayoutBlob(OutputTempBlob);
 
       IF FileExtension <> '' THEN
         "File Extension" := FileExtension;
-      InsertCustomXmlPart(Rec);
+      SetDefaultCustomXmlPart;
       MODIFY(TRUE);
       COMMIT;
 
@@ -300,6 +326,7 @@
         MESSAGE(ErrorMessage);
     END;
 
+    [Internal]
     PROCEDURE ExportLayout@1(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -307,27 +334,30 @@
     BEGIN
       UpdateLayout(TRUE,FALSE); // Don't block on errors (return false) as we in all cases want to have an export file to edit.
 
-      IF NOT Layout.HASVALUE THEN
-        EXIT;
+      GetLayoutBlob(TempBlob);
+      IF NOT TempBlob.Blob.HASVALUE THEN
+        EXIT('');
 
       IF DefaultFileName = '' THEN
         DefaultFileName := '*.' + GetFileExtension;
 
-      TempBlob.Blob := Layout;
       EXIT(FileMgt.BLOBExport(TempBlob,DefaultFileName,ShowFileDialog));
     END;
 
+    [Internal]
     PROCEDURE ValidateLayout@14(useConfirm@1002 : Boolean;UpdateContext@1003 : Boolean) : Boolean;
     VAR
+      TempBlob@1005 : Record 99008535;
       DocumentReportMgt@1001 : Codeunit 9651;
       DocumentInStream@1000 : InStream;
       ValidationErrorFormat@1004 : Text;
     BEGIN
       TESTFIELD("Report ID");
-      CALCFIELDS(Layout);
-      IF NOT Layout.HASVALUE THEN
+      GetLayoutBlob(TempBlob);
+      IF NOT TempBlob.Blob.HASVALUE THEN
         EXIT;
-      Layout.CREATEINSTREAM(DocumentInStream);
+
+      TempBlob.Blob.CREATEINSTREAM(DocumentInStream);
 
       CASE Type OF
         Type::Word:
@@ -348,6 +378,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE UpdateLayout@22(ContinueOnError@1007 : Boolean;IgnoreDelete@1000 : Boolean) : Boolean;
     VAR
       ErrorMessage@1008 : Text;
@@ -369,51 +400,45 @@
       ERROR(ErrorMessage);
     END;
 
+    [Internal]
     PROCEDURE TryUpdateLayout@16(IgnoreDelete@1006 : Boolean) : Text;
     VAR
-      TempBlob@1003 : Record 99008535;
+      InTempBlob@1003 : Record 99008535;
+      OutTempBlob@1005 : Record 99008535;
       DocumentReportMgt@1004 : Codeunit 9651;
       DocumentInStream@1000 : InStream;
       DocumentOutStream@1001 : OutStream;
-      PartStream@1005 : OutStream;
       WordXmlPart@1002 : Text;
       ErrorMessage@1007 : Text;
     BEGIN
-      CALCFIELDS(Layout);
-      IF NOT Layout.HASVALUE THEN
+      GetLayoutBlob(InTempBlob);
+      IF NOT InTempBlob.Blob.HASVALUE THEN
         EXIT('');
 
-      CALCFIELDS("Custom XML Part");
-      TESTFIELD("Custom XML Part");
+      TestCustomXmlPart;
       TESTFIELD("Report ID");
 
-      WordXmlPart := REPORT.WORDXMLPART("Report ID",TRUE);
+      WordXmlPart := GetWordXmlPart("Report ID");
+      InTempBlob.Blob.CREATEINSTREAM(DocumentInStream);
 
       CASE Type OF
         Type::Word:
           BEGIN
-            Layout.CREATEINSTREAM(DocumentInStream);
-            TempBlob.Blob.CREATEOUTSTREAM(DocumentOutStream);
+            OutTempBlob.Blob.CREATEOUTSTREAM(DocumentOutStream);
             ErrorMessage := DocumentReportMgt.TryUpdateWordLayout(DocumentInStream,DocumentOutStream,GetCustomXmlPart,WordXmlPart);
           END;
         Type::RDLC:
           BEGIN
-            Layout.CREATEINSTREAM(DocumentInStream,TEXTENCODING::UTF8);
-            TempBlob.Blob.CREATEOUTSTREAM(DocumentOutStream,TEXTENCODING::UTF8);
+            OutTempBlob.Blob.CREATEOUTSTREAM(DocumentOutStream,TEXTENCODING::UTF8);
             ErrorMessage := DocumentReportMgt.TryUpdateRdlcLayout(
                 "Report ID",DocumentInStream,DocumentOutStream,GetCustomXmlPart,WordXmlPart,IgnoreDelete);
           END;
       END;
 
-      CLEAR("Custom XML Part");
-      "Custom XML Part".CREATEOUTSTREAM(PartStream,TEXTENCODING::UTF16);
-      PartStream.WRITE(WordXmlPart);
-      IF TempBlob.Blob.HASVALUE THEN BEGIN
-        CLEAR(Layout);
-        Layout := TempBlob.Blob;
-      END;
-      IF NOT SkipModifyRec THEN
-        MODIFY;
+      SetCustomXmlPart(WordXmlPart);
+
+      IF OutTempBlob.Blob.HASVALUE THEN
+        SetLayoutBlob(OutTempBlob);
 
       EXIT(ErrorMessage);
     END;
@@ -427,6 +452,7 @@
       OutStr.WRITETEXT(REPORT.WORDXMLPART("Report ID"));
     END;
 
+    [Internal]
     PROCEDURE ExportSchema@9(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -442,6 +468,7 @@
         EXIT(FileMgt.BLOBExport(TempBlob,DefaultFileName,ShowFileDialog));
     END;
 
+    [Internal]
     PROCEDURE EditLayout@4();
     BEGIN
       IF CanBeModified THEN BEGIN
@@ -466,30 +493,17 @@
       END;
     END;
 
-    PROCEDURE InsertCustomXmlPart@18(VAR CustomReportLayout@1000 : Record 9650);
+    [Internal]
+    PROCEDURE GetWordXmlPart@18(ReportID@1000 : Integer) : Text;
     VAR
-      OutStr@1002 : OutStream;
       WordXmlPart@1001 : Text;
     BEGIN
       // Store the current design as an extended WordXmlPart. This data is used for later updates / refactorings.
-      CustomReportLayout."Custom XML Part".CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF16);
-      WordXmlPart := REPORT.WORDXMLPART(CustomReportLayout."Report ID",TRUE);
-      IF WordXmlPart <> '' THEN
-        OutStr.WRITE(WordXmlPart);
+      WordXmlPart := REPORT.WORDXMLPART(ReportID,TRUE);
+      EXIT(WordXmlPart);
     END;
 
-    PROCEDURE GetCustomXmlPart@19() XmlPart : Text;
-    VAR
-      InStr@1000 : InStream;
-    BEGIN
-      CALCFIELDS("Custom XML Part");
-      IF NOT "Custom XML Part".HASVALUE THEN
-        EXIT;
-
-      "Custom XML Part".CREATEINSTREAM(InStr,TEXTENCODING::UTF16);
-      InStr.READ(XmlPart);
-    END;
-
+    [External]
     PROCEDURE RunCustomReport@3();
     VAR
       ReportLayoutSelection@1000 : Record 9651;
@@ -502,16 +516,18 @@
       ReportLayoutSelection.SetTempLayoutSelected('');
     END;
 
-    PROCEDURE ApplyUpgrade@5(VAR ReportUpgrade@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.ReportUpgradeSet";VAR ReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";testOnly@1000 : Boolean);
+    [Internal]
+    PROCEDURE ApplyUpgrade@5(VAR ReportUpgrade@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.ReportUpgradeSet";VAR ReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";testOnly@1000 : Boolean);
     VAR
-      TempBlob@1010 : Record 99008535;
-      TempReportChangeLogCollection@1008 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";
+      InTempBlob@1005 : Record 99008535;
+      OutTempBlob@1010 : Record 99008535;
+      TempReportChangeLogCollection@1008 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";
       DataInStream@1004 : InStream;
       DataOutStream@1003 : OutStream;
       ModifyLayout@1002 : Boolean;
     BEGIN
-      CALCFIELDS(Layout);
-      IF NOT Layout.HASVALUE THEN
+      GetLayoutBlob(InTempBlob);
+      IF NOT InTempBlob.Blob.HASVALUE THEN
         EXIT;
 
       IF ReportUpgrade.ChangeCount < 1 THEN
@@ -519,30 +535,28 @@
 
       CLEAR(DataInStream);
       CLEAR(DataOutStream);
+
       IF Type = Type::Word THEN BEGIN
-        Layout.CREATEINSTREAM(DataInStream);
-        TempBlob.Blob.CREATEOUTSTREAM(DataOutStream);
+        InTempBlob.Blob.CREATEINSTREAM(DataInStream);
+        OutTempBlob.Blob.CREATEOUTSTREAM(DataOutStream);
       END ELSE BEGIN
-        Layout.CREATEINSTREAM(DataInStream,TEXTENCODING::UTF8);
-        TempBlob.Blob.CREATEOUTSTREAM(DataOutStream,TEXTENCODING::UTF8);
+        InTempBlob.Blob.CREATEINSTREAM(DataInStream,TEXTENCODING::UTF8);
+        OutTempBlob.Blob.CREATEOUTSTREAM(DataOutStream,TEXTENCODING::UTF8);
       END;
 
       TempReportChangeLogCollection := ReportUpgrade.Upgrade(Description,DataInStream,DataOutStream);
 
       IF NOT testOnly THEN BEGIN
         IF TempReportChangeLogCollection.Failures = 0 THEN BEGIN
-          InsertCustomXmlPart(Rec);
+          SetDefaultCustomXmlPart;
           ModifyLayout := TRUE;
         END;
-        IF TempBlob.Blob.HASVALUE THEN BEGIN
-          CLEAR(Layout);
-          Layout := TempBlob.Blob;
+        IF OutTempBlob.Blob.HASVALUE THEN BEGIN
+          SetLayoutBlob(OutTempBlob);
           ModifyLayout := TRUE;
         END;
-        IF ModifyLayout = TRUE THEN BEGIN
-          MODIFY;
+        IF ModifyLayout THEN
           COMMIT;
-        END;
       END;
 
       IF TempReportChangeLogCollection.Count > 0 THEN BEGIN
@@ -556,7 +570,7 @@
     [TryFunction]
     LOCAL PROCEDURE TryValidateRdlcReport@15(VAR InStr@1002 : InStream);
     VAR
-      RdlcReportManager@1001 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.RdlcReportManager";
+      RdlcReportManager@1001 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.RdlcReportManager";
       RdlcString@1000 : Text;
     BEGIN
       InStr.READ(RdlcString);
@@ -571,12 +585,14 @@
       SETRANGE("Report ID",ReportID);
     END;
 
+    [External]
     PROCEDURE LookupLayoutOK@21(ReportID@1000 : Integer) : Boolean;
     BEGIN
       FilterOnReport(ReportID);
       EXIT(PAGE.RUNMODAL(PAGE::"Custom Report Layouts",Rec) = ACTION::LookupOK);
     END;
 
+    [External]
     PROCEDURE GetDefaultCode@23(ReportID@1002 : Integer) : Code[20];
     VAR
       CustomReportLayout@1000 : Record 9650;
@@ -592,9 +608,10 @@
       EXIT(NewCode);
     END;
 
+    [Internal]
     PROCEDURE CanBeModified@24() : Boolean;
     BEGIN
-      IF "Built-In" = FALSE THEN
+      IF NOT "Built-In" THEN
         EXIT(TRUE);
 
       IF NOT CONFIRM(ModifyBuiltInLayoutQst) THEN
@@ -602,6 +619,309 @@
 
       CopyRecord;
       EXIT(TRUE);
+    END;
+
+    [Internal]
+    PROCEDURE NewExtensionLayout@26(ExtensionAppId@1000 : GUID;LayoutDataTable@1003 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable");
+    VAR
+      Row@1006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";
+      Version@1002 : Text;
+    BEGIN
+      Row := LayoutDataTable.Rows.Item(0);
+      IF LayoutDataTable.Columns.Contains('NavApplicationVersion') THEN
+        Version := Row.Item('NavApplicationVersion');
+
+      CASE Version OF
+        ELSE
+          HandleW10Layout(ExtensionAppId,Row,LayoutDataTable);
+      END;
+    END;
+
+    LOCAL PROCEDURE HandleW10Layout@25(ExtensionAppId@1005 : GUID;Row@1003 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataRow";LayoutDataTable@1004 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.DataTable");
+    VAR
+      CustomReportLayout@1002 : Record 9650;
+      LayoutCode@1000 : Code[20];
+    BEGIN
+      IF NOT LayoutDataTable.Columns.Contains('Code') THEN BEGIN
+        LayoutCode := 'MS-EXT-0000000001';
+        CustomReportLayout.SETFILTER(Code,'MS-EXT-*');
+        IF CustomReportLayout.FINDLAST THEN
+          LayoutCode := INCSTR(CustomReportLayout.Code);
+      END ELSE
+        LayoutCode := Row.Item('Code');
+
+      CustomReportLayout.RESET;
+      CustomReportLayout.INIT;
+      CustomReportLayout.Code := LayoutCode;
+      CustomReportLayout."App ID" := ExtensionAppId;
+      CustomReportLayout.Type := Row.Item('Type');
+      CustomReportLayout."Custom XML Part" := Row.Item('CustomXMLPart');
+      CustomReportLayout.Description := Row.Item('Description');
+      CustomReportLayout.Layout := Row.Item('Layout');
+      CustomReportLayout."Report ID" := Row.Item('ReportID');
+      CustomReportLayout.CALCFIELDS("Report Name");
+      CustomReportLayout."Built-In" := TRUE;
+      CustomReportLayout.INSERT;
+    END;
+
+    [External]
+    PROCEDURE HasLayout@29() : Boolean;
+    BEGIN
+      IF "Built-In" THEN
+        EXIT(HasBuiltInLayout);
+      EXIT(HasNonBuiltInLayout);
+    END;
+
+    [External]
+    PROCEDURE HasCustomXmlPart@47() : Boolean;
+    BEGIN
+      IF "Built-In" THEN
+        EXIT(HasBuiltInCustomXmlPart);
+      EXIT(HasNonBuiltInCustomXmlPart);
+    END;
+
+    [External]
+    PROCEDURE GetLayout@30() : Text;
+    BEGIN
+      IF "Built-In" THEN
+        EXIT(GetBuiltInLayout);
+      EXIT(GetNonBuiltInLayout);
+    END;
+
+    [External]
+    PROCEDURE GetCustomXmlPart@46() : Text;
+    BEGIN
+      IF "Built-In" THEN
+        EXIT(GetBuiltInCustomXmlPart);
+      EXIT(GetNonBuiltInCustomXmlPart);
+    END;
+
+    [External]
+    PROCEDURE GetLayoutBlob@105(VAR TempBlob@1000 : Record 99008535);
+    VAR
+      ReportLayout@1001 : Record 2000000082;
+    BEGIN
+      TempBlob.INIT;
+      IF NOT "Built-In" THEN BEGIN
+        CALCFIELDS(Layout);
+        TempBlob.Blob := Layout;
+      END ELSE BEGIN
+        ReportLayout.GET(Code);
+        ReportLayout.CALCFIELDS(Layout);
+        TempBlob.Blob := ReportLayout.Layout;
+      END;
+    END;
+
+    [External]
+    PROCEDURE ClearLayout@57();
+    BEGIN
+      IF "Built-In" THEN
+        ERROR(ModifyBuiltInLayoutErr);
+      SetNonBuiltInLayout('');
+    END;
+
+    [External]
+    PROCEDURE ClearCustomXmlPart@63();
+    BEGIN
+      IF "Built-In" THEN
+        ERROR(ModifyBuiltInLayoutErr);
+      SetNonBuiltInCustomXmlPart('');
+    END;
+
+    [External]
+    PROCEDURE TestLayout@115();
+    VAR
+      ReportLayout@1000 : Record 2000000082;
+    BEGIN
+      IF NOT "Built-In" THEN BEGIN
+        CALCFIELDS(Layout);
+        TESTFIELD(Layout);
+        EXIT;
+      END;
+      ReportLayout.GET(Code);
+      ReportLayout.CALCFIELDS(Layout);
+      ReportLayout.TESTFIELD(Layout);
+    END;
+
+    [External]
+    PROCEDURE TestCustomXmlPart@117();
+    VAR
+      ReportLayout@1000 : Record 2000000082;
+    BEGIN
+      IF NOT "Built-In" THEN BEGIN
+        CALCFIELDS("Custom XML Part");
+        TESTFIELD("Custom XML Part");
+        EXIT;
+      END;
+      ReportLayout.GET(Code);
+      ReportLayout.CALCFIELDS("Custom XML Part");
+      ReportLayout.TESTFIELD("Custom XML Part");
+    END;
+
+    [External]
+    PROCEDURE SetLayout@19(Content@1000 : Text);
+    BEGIN
+      IF "Built-In" THEN
+        ERROR(ModifyBuiltInLayoutErr);
+      SetNonBuiltInLayout(Content);
+    END;
+
+    [External]
+    PROCEDURE SetCustomXmlPart@45(Content@1000 : Text);
+    BEGIN
+      IF "Built-In" THEN
+        ERROR(ModifyBuiltInLayoutErr);
+      SetNonBuiltInCustomXmlPart(Content);
+    END;
+
+    [External]
+    PROCEDURE SetDefaultCustomXmlPart@60();
+    BEGIN
+      SetCustomXmlPart(GetWordXmlPart("Report ID"));
+    END;
+
+    [External]
+    PROCEDURE SetLayoutBlob@39(VAR TempBlob@1000 : Record 99008535);
+    BEGIN
+      IF "Built-In" THEN
+        ERROR(ModifyBuiltInLayoutErr);
+      CLEAR(Layout);
+      IF TempBlob.Blob.HASVALUE THEN
+        Layout := TempBlob.Blob;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE HasNonBuiltInLayout@35() : Boolean;
+    BEGIN
+      CALCFIELDS(Layout);
+      EXIT(Layout.HASVALUE);
+    END;
+
+    LOCAL PROCEDURE HasNonBuiltInCustomXmlPart@53() : Boolean;
+    BEGIN
+      CALCFIELDS("Custom XML Part");
+      EXIT("Custom XML Part".HASVALUE);
+    END;
+
+    LOCAL PROCEDURE HasBuiltInLayout@32() : Boolean;
+    VAR
+      ReportLayout@1000 : Record 2000000082;
+    BEGIN
+      IF NOT ReportLayout.GET(Code) THEN
+        EXIT(FALSE);
+
+      ReportLayout.CALCFIELDS(Layout);
+      EXIT(ReportLayout.Layout.HASVALUE);
+    END;
+
+    LOCAL PROCEDURE HasBuiltInCustomXmlPart@50() : Boolean;
+    VAR
+      ReportLayout@1000 : Record 2000000082;
+    BEGIN
+      IF NOT ReportLayout.GET(Code) THEN
+        EXIT(FALSE);
+
+      ReportLayout.CALCFIELDS("Custom XML Part");
+      EXIT(ReportLayout."Custom XML Part".HASVALUE);
+    END;
+
+    LOCAL PROCEDURE GetNonBuiltInLayout@34() : Text;
+    VAR
+      InStr@1002 : InStream;
+      Content@1001 : Text;
+    BEGIN
+      CALCFIELDS(Layout);
+      IF NOT Layout.HASVALUE THEN
+        EXIT('');
+
+      IF Type = Type::RDLC THEN
+        Layout.CREATEINSTREAM(InStr,TEXTENCODING::UTF8)
+      ELSE
+        Layout.CREATEINSTREAM(InStr);
+
+      InStr.READ(Content);
+      EXIT(Content);
+    END;
+
+    LOCAL PROCEDURE GetNonBuiltInCustomXmlPart@52() : Text;
+    VAR
+      InStr@1002 : InStream;
+      Content@1001 : Text;
+    BEGIN
+      CALCFIELDS("Custom XML Part");
+      IF NOT "Custom XML Part".HASVALUE THEN
+        EXIT('');
+
+      "Custom XML Part".CREATEINSTREAM(InStr,TEXTENCODING::UTF16);
+      InStr.READ(Content);
+      EXIT(Content);
+    END;
+
+    LOCAL PROCEDURE GetBuiltInLayout@80() : Text;
+    VAR
+      ReportLayout@1000 : Record 2000000082;
+      InStr@1002 : InStream;
+      Content@1001 : Text;
+    BEGIN
+      IF NOT ReportLayout.GET(Code) THEN
+        EXIT('');
+
+      ReportLayout.CALCFIELDS(Layout);
+      IF NOT ReportLayout.Layout.HASVALUE THEN
+        EXIT('');
+
+      IF Type = Type::RDLC THEN
+        ReportLayout.Layout.CREATEINSTREAM(InStr,TEXTENCODING::UTF8)
+      ELSE
+        ReportLayout.Layout.CREATEINSTREAM(InStr);
+
+      InStr.READ(Content);
+      EXIT(Content);
+    END;
+
+    LOCAL PROCEDURE GetBuiltInCustomXmlPart@49() : Text;
+    VAR
+      ReportLayout@1000 : Record 2000000082;
+      InStr@1002 : InStream;
+      Content@1001 : Text;
+    BEGIN
+      IF NOT ReportLayout.GET(Code) THEN
+        EXIT('');
+
+      ReportLayout.CALCFIELDS("Custom XML Part");
+      IF NOT ReportLayout."Custom XML Part".HASVALUE THEN
+        EXIT('');
+
+      ReportLayout."Custom XML Part".CREATEINSTREAM(InStr,TEXTENCODING::UTF16);
+      InStr.READ(Content);
+      EXIT(Content);
+    END;
+
+    LOCAL PROCEDURE SetNonBuiltInLayout@33(Content@1001 : Text);
+    VAR
+      OutStr@1002 : OutStream;
+    BEGIN
+      CLEAR(Layout);
+      IF Content <> '' THEN BEGIN
+        IF Type = Type::RDLC THEN
+          Layout.CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF8)
+        ELSE
+          Layout.CREATEOUTSTREAM(OutStr);
+        OutStr.WRITE(Content);
+      END;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE SetNonBuiltInCustomXmlPart@51(Content@1001 : Text);
+    VAR
+      OutStr@1002 : OutStream;
+    BEGIN
+      CLEAR("Custom XML Part");
+      IF Content <> '' THEN BEGIN
+        "Custom XML Part".CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF16);
+        OutStr.WRITE(Content);
+      END;
+      MODIFY;
     END;
 
     BEGIN

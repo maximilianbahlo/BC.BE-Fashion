@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,12 @@
     SourceTable=Table1520;
     SourceTableView=SORTING(Independent,Description);
     PageType=List;
+    OnOpenPage=VAR
+                 WorkflowWebhookEvents@1000 : Codeunit 1541;
+               BEGIN
+                 SETFILTER("Function Name",'<>%1',WorkflowWebhookEvents.WorkflowWebhookResponseReceivedEventCode);
+               END;
+
     OnAfterGetRecord=BEGIN
                        StyleTxt := GetStyle;
                      END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,15 @@
       GLSetup@1000 : Record 98;
       GLSetupRead@1002 : Boolean;
       Text012@1003 : TextConst 'DEU=<Precision,%1><Standard Format,0>;ENU=<Precision,%1><Standard Format,0>';
+      CurrFormatTxt@1004 : TextConst '@@@={LOCKED} Do not translate;DEU=<Custom,%3%2<Precision,%1><Standard Format,0>>;ENU=<Custom,%3%2<Precision,%1><Standard Format,0>>';
 
+    [External]
     PROCEDURE AutoFormatTranslate@12(AutoFormatType@1000 : Integer;AutoFormatExpr@1001 : Text[80]) : Text[80];
+    VAR
+      FormatSubtype@1002 : Text;
+      AutoFormatPrefixedText@1004 : Text;
+      AutoFormatCurrencyCode@1003 : Text;
+      NumCommasInAutoFomatExpr@1005 : Integer;
     BEGIN
       IF AutoFormatType = 0 THEN
         EXIT('');
@@ -49,11 +56,52 @@
               EXIT(STRSUBSTNO(Text012,Currency."Unit-Amount Decimal Places"));
             EXIT(STRSUBSTNO(Text012,GLSetup."Unit-Amount Decimal Places"));
           END;
-        10:
-          EXIT('<Custom,' + AutoFormatExpr + '>');
+        10: // Custom or AutoFormatExpr = '1[,<curr>[,<PrefixedText>]]' or '2[,<curr>[,<PrefixedText>]]'
+          BEGIN
+            FormatSubtype := SELECTSTR(1,AutoFormatExpr);
+            IF FormatSubtype IN ['1','2'] THEN BEGIN
+              NumCommasInAutoFomatExpr := STRLEN(AutoFormatExpr) - STRLEN(DELCHR(AutoFormatExpr,'=',','));
+              IF NumCommasInAutoFomatExpr >= 1 THEN
+                AutoFormatCurrencyCode := SELECTSTR(2,AutoFormatExpr);
+              IF NumCommasInAutoFomatExpr >= 2 THEN
+                AutoFormatPrefixedText := SELECTSTR(3,AutoFormatExpr);
+              IF AutoFormatPrefixedText <> '' THEN
+                AutoFormatPrefixedText := AutoFormatPrefixedText + ' ';
+            END ELSE
+              FormatSubtype := '';
+
+            CASE FormatSubtype OF
+              '1':
+                BEGIN
+                  IF AutoFormatCurrencyCode = '' THEN
+                    EXIT(STRSUBSTNO(CurrFormatTxt,GLSetup."Amount Decimal Places",GLSetup.GetCurrencySymbol,AutoFormatPrefixedText));
+                  IF GetCurrency(COPYSTR(AutoFormatCurrencyCode,1,10)) AND
+                     (Currency."Amount Decimal Places" <> '')
+                  THEN
+                    EXIT(STRSUBSTNO(CurrFormatTxt,Currency."Amount Decimal Places",Currency.GetCurrencySymbol,AutoFormatPrefixedText));
+                  EXIT(STRSUBSTNO(CurrFormatTxt,GLSetup."Amount Decimal Places",GLSetup.GetCurrencySymbol,AutoFormatPrefixedText));
+                END;
+              '2':
+                BEGIN
+                  IF AutoFormatCurrencyCode = '' THEN
+                    EXIT(
+                      STRSUBSTNO(CurrFormatTxt,GLSetup."Unit-Amount Decimal Places",GLSetup.GetCurrencySymbol,AutoFormatPrefixedText));
+                  IF GetCurrency(COPYSTR(AutoFormatCurrencyCode,1,10)) AND
+                     (Currency."Unit-Amount Decimal Places" <> '')
+                  THEN
+                    EXIT(
+                      STRSUBSTNO(CurrFormatTxt,Currency."Unit-Amount Decimal Places",Currency.GetCurrencySymbol,AutoFormatPrefixedText));
+                  EXIT(
+                    STRSUBSTNO(CurrFormatTxt,GLSetup."Unit-Amount Decimal Places",GLSetup.GetCurrencySymbol,AutoFormatPrefixedText));
+                END;
+              ELSE
+                EXIT('<Custom,' + AutoFormatExpr + '>');
+            END;
+          END;
       END;
     END;
 
+    [External]
     PROCEDURE ReadRounding@14() : Decimal;
     BEGIN
       GetGLSetup;

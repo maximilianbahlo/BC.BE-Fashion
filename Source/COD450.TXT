@@ -2,31 +2,41 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=472;
-    OnRun=VAR
-            JobQueueLogEntry@1000 : Record 474;
-            JobQueueDispatcher@1001 : Codeunit 448;
-          BEGIN
-            IF NOT FIND THEN
+    OnRun=BEGIN
+            IF NOT DoesExistLocked THEN
               EXIT;
             SetError(GETLASTERRORTEXT);
-            JobQueueLogEntry.SETRANGE(ID,ID);
-            IF JobQueueLogEntry.FINDFIRST THEN BEGIN
-              JobQueueLogEntry.SetErrorMessage(GETLASTERRORTEXT);
-              JobQueueLogEntry.MarkAsError;
-            END ELSE
-              JobQueueDispatcher.InsertLogEntry(Rec,CURRENTDATETIME);
+            LogError(Rec);
           END;
 
   }
   CODE
   {
+
+    LOCAL PROCEDURE LogError@1(JobQueueEntry@1000 : Record 472);
+    VAR
+      JobQueueLogEntry@1002 : Record 474;
+    BEGIN
+      WITH JobQueueLogEntry DO BEGIN
+        SETRANGE(ID,JobQueueEntry.ID);
+        SETRANGE(Status,Status::"In Process");
+        IF FINDFIRST THEN BEGIN
+          SetErrorMessage(JobQueueEntry.GetErrorMessage);
+          Status := Status::Error;
+          MODIFY;
+        END ELSE BEGIN
+          JobQueueEntry.InsertLogEntry(JobQueueLogEntry);
+          JobQueueEntry.FinalizeLogEntry(JobQueueLogEntry);
+        END;
+      END;
+    END;
 
     BEGIN
     END.

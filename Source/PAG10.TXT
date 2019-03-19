@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,OPP10.00,FN9.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                                  ENU=VAT Reg. No. Formats];
                       ToolTipML=[DEU=Geben Sie an, dass die Steuernummer für ein Konto wie z. B. ein Debitorenkonto dem Standardformat des Landes bzw. der Region entspricht.;
                                  ENU=Specify that the tax registration number for an account, such as a customer, corresponds to the standard format for tax registration numbers in an account's country/region.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 575;
                       RunPageLink=Country/Region Code=FIELD(Code);
                       Image=NumberSetup }
@@ -41,18 +42,18 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Format der Adresse an, die auf Ausdrucken verwendet wird.;
-                           ENU=Specifies the format of the address, which is used on printouts.];
+                ToolTipML=[DEU=Gibt das Format der Adresse an, die auf externen Belegen angezeigt wird. Verknüpfen Sie ein Adressformat mit einem Länder-/Regionscode, sodass externe Belege, die auf Karten oder Belegen mit diesem Länder-/Regionscode basieren, das angegebene Adressformat verwenden. HINWEIS: Wenn das Feld "Landkreis" ausgefüllt ist, dann wird der Landkreis über dem Land/der Region gedruckt, sofern Sie nicht die Option "Ort+Landkreis+Postleitzahl" auswählen.;
+                           ENU=Specifies the format of the address that is displayed on external-facing documents. You link an address format to a country/region code so that external-facing documents based on cards or documents with that country/region code use the specified address format. NOTE: If the County field is filled in, then the county will be printed above the country/region unless you select the City+County+Post Code option.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Address Format" }
 
@@ -65,29 +66,20 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den EU-Code für das Land bzw. die Region des jeweiligen Geschäftspartners an.;
                            ENU=Specifies the EU code for the country/region you are doing business with.];
-                SourceExpr="EU Country/Region Code";
-                Visible=FALSE }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="EU Country/Region Code" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den INTRASTAT-Code für das Land bzw. die Region des jeweiligen Geschäftspartners an.;
                            ENU=Specifies an INTRASTAT code for the country/region you are trading with.];
-                SourceExpr="Intrastat Code";
-                Visible=FALSE }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Intrastat Code" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die nationale Behörde an, die die USt-IdNr. für das Land bzw. die Region ausgibt, die zum Senden des elektronischen Belegs erforderlich ist.;
                            ENU=Specifies the national body that issues the VAT registration number for the country/region in connection with electronic document sending.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Scheme" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Default Length Branch Code" }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Default Length Account No." }
-
-    { 5157804;2;Field     ;
-                SourceExpr="ISO Bank Code" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -106,38 +98,7 @@
   CODE
   {
 
-    PROCEDURE GetSelectionFilter_FN@5079201() : Text;
-    VAR
-      CountryRegion_LT@5079201 : Record 9;
-      SelectionFilterManagement_LC@5079200 : Codeunit 46;
     BEGIN
-      // BEDAV CLI 03.08.15..
-      CurrPage.SETSELECTIONFILTER(CountryRegion_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCountryRegionCode_FN(CountryRegion_LT));
-      // ..BEDAV CLI 03.08.15
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Field added
-      -----------------------------------------------------
-      Fashion
-      BEDAV CLI 17.12.15 Fkt. GetSelectionFilter_FN
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

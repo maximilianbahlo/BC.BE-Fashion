@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       LastReqLine@1006 : Record 246;
 
+    [External]
     PROCEDURE SetName@5(CurrentWkshBatchName@1000 : Code[10];VAR ReqLine@1001 : Record 246);
     BEGIN
       ReqLine.FILTERGROUP(2);
@@ -25,6 +26,7 @@
       IF ReqLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE GetDescriptionAndRcptName@7(VAR ReqLine@1000 : Record 246;VAR ItemDescription@1001 : Text[50];VAR RoutingDescription@1002 : Text[50]);
     VAR
       Item@1003 : Record 27;

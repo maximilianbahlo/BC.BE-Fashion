@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -42,6 +43,9 @@
       { 1102601004;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5179;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -60,203 +64,238 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No." }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Versionsnummer des archivierten Belegs an.;
                            ENU=Specifies the version number of the archived document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Version No." }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg archiviert wurde.;
                            ENU=Specifies the date when the document was archived.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Date Archived" }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, zu welchem Zeitpunkt der Beleg archiviert wurde.;
                            ENU=Specifies what time the document was archived.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Time Archived" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die diesen Beleg archiviert hat.;
                            ENU=Specifies the user ID of the person who archived this document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Archived By" }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der archivierte Beleg mit einem Aktivitätenprotokollposten verknüpft ist.;
                            ENU=Specifies that the archived document is linked to an interaction log entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Interaction Exist" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Buy-from Vendor No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die Bestelladresse des verknüpften Kreditors an.;
+                           ENU=Specifies the order address of the related vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Order Address Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Buy-from Vendor Name" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
                            ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor Authorization No." }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the post code of the vendor who delivered the items.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Buy-from Post Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the city of the vendor who delivered the items.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Buy-from Country/Region Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the contact person at the vendor who delivered the items.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Buy-from Contact";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the number of the vendor that you received the invoice from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pay-to Vendor No.";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the name of the vendor who you received the invoice from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pay-to Name";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the post code of the vendor that you received the invoice from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pay-to Post Code";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
+                           ENU=Specifies the country/region code of the address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pay-to Country/Region Code";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
                            ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pay-to Contact";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Code";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Name";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the postal code of the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Post Code";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the country/region code of the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Country/Region Code";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.;
+                           ENU=Specifies the name of the contact person at the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Contact";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
                            ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
                            ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=TRUE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt an, welcher Einkäufer dem Kreditor zugewiesen ist.;
+                           ENU=Specifies which purchaser is assigned to the vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Purchaser Code";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
                            ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
     { 1102601001;2;Field  ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
     { 1102601005;2;Field  ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
                            ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Due Date";
                 Visible=FALSE }
 
     { 1102601009;2;Field  ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
+                           ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Payment Discount %";
                 Visible=FALSE }
 
     { 1102601011;2;Field  ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
+                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Payment Method Code";
                 Visible=FALSE }
 
     { 1102601013;2;Field  ;
-                ToolTipML=[DEU=Gibt Informationen zu Verkaufsangeboten, Einkaufsanfragen oder Bestellungen in früheren Versionen des Belegs an.;
-                           ENU=Specifies information about sales quotes, purchase quotes, or orders in earlier versions of the document.];
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipment Method Code";
                 Visible=FALSE }
 

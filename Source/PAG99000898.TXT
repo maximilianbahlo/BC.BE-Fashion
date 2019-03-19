@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -63,6 +66,9 @@
                       Name=Reserve;
                       CaptionML=[DEU=Re&servieren;
                                  ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ReservEntry.LOCKTABLE;
@@ -85,6 +91,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierung stornieren;
                                  ENU=&Cancel Reservation];
+                      ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Cancel the reservation that exists for the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text001,FALSE) THEN
@@ -114,39 +123,48 @@
                 GroupType=Repeater }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fertigungsauftrags an, zu dem die Komponentenübersicht gehört.;
-                           ENU=Specifies the number of the production order to which the component list belongs.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Order No." }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Fertigungsauftrags an, zu dem die Komponentenübersicht gehört.;
                            ENU=Specifies the status of the production order to which the component list belongs.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Status }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Lagerortcode aus dem entsprechenden Feld in der Fertigungsauftragszeile.;
-                           ENU=Copies the location code from the corresponding field on the production order line.];
+                ToolTipML=[DEU=Gibt den Lagerort der Komponente an. Er wird aus dem entsprechenden Feld der Fertigungsauftragszeile kopiert.;
+                           ENU=Specifies the location where the component is stored. It is copied from the corresponding field on the production order line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt das Datum aus dem Startdatum in der der Komponente zugeordneten Fertigungsauftragszeile.;
-                           ENU=Copies the date from the Starting Date on the production order line associated with the component.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Komponente des Fertigungsauftrags für den Verbrauch verfügbar sein muss. Das Datum wird aus dem Feld "Startdatum" der zugehörigen Fertigungsauftragszeile kopiert.;
+                           ENU=Specifies the date when the production order component must be available for consumption. The date is copied from the Starting Date field on the related production order line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Due Date" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Restmenge der Komponente an, die während der Fertigung der Menge in der Fertigungsauftragszeile verbraucht werden soll.;
-                           ENU=Specifies the remaining quantity of the component to be consumed during the production of the quantity on the production order line.];
+                ToolTipML=[DEU=Gibt die Differenz zwischen geplanter Menge und fertig gestellter Menge an oder Null, wenn die fertig gestellte Menge größer als die Restmenge ist.;
+                           ENU=Specifies the difference between the finished and planned quantities, or zero if the finished quantity is greater than the remaining quantity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Remaining Quantity" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels in Basiseinheiten an.;
                            ENU=Specifies the reserved quantity of the item in base units of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Qty. (Base)";
                 Editable=FALSE }
 
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbare Menge;
                            ENU=Available Quantity];
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die verfügbar sind.;
+                           ENU=Specifies the quantity of the item that is available.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -155,6 +173,9 @@
                 Name=ReservedThisLine;
                 CaptionML=[DEU=Aktuell reservierte Menge;
                            ENU=Current Reserved Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, der für den Belegtyp reserviert ist.;
+                           ENU=Specifies the quantity of the item that is reserved for the document type.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine;
                 OnDrillDown=BEGIN
@@ -223,6 +244,7 @@
       CaptionText@1028 : Text[80];
       CurrentSubType@1029 : Option;
 
+    [External]
     PROCEDURE SetSalesLine@24(VAR CurrentSalesLine@1000 : Record 37;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentSalesLine.TESTFIELD(Type,CurrentSalesLine.Type::Item);
@@ -236,6 +258,7 @@
       CaptionText := ReserveSalesLine.Caption(SalesLine);
     END;
 
+    [External]
     PROCEDURE SetReqLine@23(VAR CurrentReqLine@1000 : Record 246;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ReqLine := CurrentReqLine;
@@ -248,6 +271,7 @@
       CaptionText := ReserveReqLine.Caption(ReqLine);
     END;
 
+    [External]
     PROCEDURE SetPurchLine@22(VAR CurrentPurchLine@1000 : Record 39;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentPurchLine.TESTFIELD(Type,CurrentPurchLine.Type::Item);
@@ -261,6 +285,7 @@
       CaptionText := ReservePurchLine.Caption(PurchLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@19(VAR CurrentProdOrderLine@1000 : Record 5406;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderLine := CurrentProdOrderLine;
@@ -273,6 +298,7 @@
       CaptionText := ReserveProdOrderLine.Caption(ProdOrderLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@18(VAR CurrentProdOrderComp@1000 : Record 5407;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderComp := CurrentProdOrderComp;
@@ -285,6 +311,7 @@
       CaptionText := ReserveProdOrderComp.Caption(ProdOrderComp);
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@15(VAR CurrentPlanningComponent@1000 : Record 99000829;CurrentReservEntry@1001 : Record 337);
     BEGIN
       PlanningComponent := CurrentPlanningComponent;
@@ -297,6 +324,7 @@
       CaptionText := ReservePlanningComponent.Caption(PlanningComponent);
     END;
 
+    [External]
     PROCEDURE SetTransferLine@16(VAR CurrentTransLine@1000 : Record 5741;CurrentReservEntry@1001 : Record 337;Direction@1002 : 'Outbound,Inbound');
     BEGIN
       TransLine := CurrentTransLine;
@@ -309,6 +337,7 @@
       CaptionText := ReserveTransLine.Caption(TransLine);
     END;
 
+    [External]
     PROCEDURE SetServiceInvLine@8(VAR CurrentServiceInvLine@1000 : Record 5902;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentServiceInvLine.TESTFIELD(Type,CurrentServiceInvLine.Type::Item);
@@ -322,6 +351,7 @@
       CaptionText := ReserveServiceInvLine.Caption(ServiceInvLine);
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@1(VAR CurrentJobPlanningLine@1000 : Record 1003;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentJobPlanningLine.TESTFIELD(Type,CurrentJobPlanningLine.Type::Item);
@@ -348,10 +378,9 @@
       TESTFIELD("Location Code",ReservEntry."Location Code");
 
       UpdateReservMgt;
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Prod. Order Component",Status,"Prod. Order No.",'',
-        "Prod. Order Line No.","Line No.",
-        "Variant Code","Location Code",'','',"Qty. per Unit of Measure");
+        "Prod. Order Line No.","Line No.","Variant Code","Location Code","Qty. per Unit of Measure");
       ReservMgt.CreateReservation(
         ReservEntry.Description,"Due Date",ReserveQuantity,ReserveQuantityBase,TrackingSpecification);
       UpdateReservFrom;
@@ -441,11 +470,13 @@
       EXIT(ReservMgt.MarkReservConnection(ReservEntry2,ReservEntry));
     END;
 
+    [External]
     PROCEDURE SetCurrentSubType@9(SubType@1000 : Option);
     BEGIN
       CurrentSubType := SubType;
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@4(VAR CurrentAsmLine@1002 : Record 901;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentAsmLine.TESTFIELD(Type,CurrentAsmLine.Type::Item);
@@ -459,6 +490,7 @@
       CaptionText := AssemblyLineReserve.Caption(AssemblyLine);
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@7(VAR CurrentAsmHeader@1000 : Record 900;CurrentReservEntry@1001 : Record 337);
     BEGIN
       AssemblyHeader := CurrentAsmHeader;

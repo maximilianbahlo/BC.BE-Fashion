@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,23 +16,21 @@
   {
     VAR
       ExchangePowerShellRunner@1009 : Codeunit 1651;
-      AddInManifestManagement@1026 : Codeunit 1652;
+      AddinManifestMgt@1026 : Codeunit 1652;
       AppNotInstalledErr@1015 : TextConst '@@@=%1: A GUID identifying the office add-in.;DEU=Die Anwendung %1 wurde nicht wie erwartet installiert. Dies wird möglicherweise durch Probleme mit der Manifest-Datei verursacht, Probleme bei der Verbindung mit dem Exchange PowerShell-Server oder eine Versionsnummer, die nicht mindestens der bereits installierten Anwendung entspricht. Sie können das Manifest lokal herunterladen und dann in das Exchange Administration Center hochladen, um die Ursache zu ermitteln.;ENU=The application %1 did not install as expected. This might be caused by problems with the manifest file, problems connecting to the Exchange PowerShell server, or a version number that is not equal to or higher than the already installed application. You can download the manifest locally and then upload it to the Exchange Administration Center to determine the cause.';
 
-    PROCEDURE DeployManifest@26(VAR NewOfficeAddin@1000 : Record 1610);
+    [Internal]
+    PROCEDURE DeployManifest@1026(VAR NewOfficeAddin@1000 : Record 1610);
     VAR
       UserPreference@1001 : Record 1306;
       InstructionMgt@1002 : Codeunit 1330;
-      ManifestStream@1003 : InStream;
+      ManifestText@1004 : Text;
     BEGIN
       InitializeExchangePSRunner;
-
-      AddInManifestManagement.GenerateManifest(NewOfficeAddin);
-      NewOfficeAddin.CALCFIELDS(Manifest);
-      NewOfficeAddin.Manifest.CREATEINSTREAM(ManifestStream);
+      AddinManifestMgt.GenerateManifest(NewOfficeAddin,ManifestText);
 
       // Clear the credentials if the action fails and reset the PS object.
-      IF NOT RunManifestDeployer(ManifestStream,NewOfficeAddin."Application ID") THEN BEGIN
+      IF NOT RunManifestDeployer(ManifestText,NewOfficeAddin."Application ID") THEN BEGIN
         ExchangePowerShellRunner.ResetInitialization;
         ERROR(GETLASTERRORTEXT);
       END;
@@ -45,11 +43,11 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE RunManifestDeployer@34(ManifestStream@1011 : InStream;AppID@1016 : GUID);
+    LOCAL PROCEDURE RunManifestDeployer@1034(ManifestText@1011 : Text;AppID@1016 : GUID);
     VAR
-      PSObj@1010 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
-      MemStream@1001 : DotNet "'mscorlib'.System.IO.MemoryStream";
-      StreamBytes@1000 : DotNet "'mscorlib'.System.Array";
+      PSObj@1010 : DotNet "'Microsoft.Dynamics.Nav.PowerShellRunner, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.PSObjectAdapter";
+      Encoding@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.UTF8Encoding";
+      ManifestBytes@1000 : DotNet "'mscorlib'.System.Array";
       ProvisionMode@1008 : Text;
       DefaultUserEnableState@1004 : Text;
       EnabledState@1003 : Text;
@@ -64,55 +62,60 @@
         ProvisionMode := 'Everyone';
       END;
 
-      // Need to copy the manifest into a MemStream for use in PS
-      MemStream := MemStream.MemoryStream;
-      COPYSTREAM(MemStream,ManifestStream);
-      StreamBytes := MemStream.ToArray;
+      Encoding := Encoding.UTF8Encoding;
+      ManifestBytes := Encoding.GetBytes(ManifestText);
 
       // Add the add-in
-      IF NOT ExchangePowerShellRunner.NewApp(StreamBytes,DefaultUserEnableState,EnabledState,ProvisionMode) THEN
+      IF NOT ExchangePowerShellRunner.NewApp(ManifestBytes,DefaultUserEnableState,EnabledState,ProvisionMode) THEN
         ERROR(AppNotInstalledErr,FORMAT(AppID));
     END;
 
-    PROCEDURE SetManifestDeploymentCredentials@3(Username@1000 : Text[80];Password@1001 : Text[30]);
+    [External]
+    PROCEDURE SetManifestDeploymentCredentials@1003(Username@1000 : Text[80];Password@1001 : Text[30]);
     BEGIN
       ExchangePowerShellRunner.SetCredentials(Username,Password);
     END;
 
-    PROCEDURE SetManifestDeploymentCustomEndpoint@4(Endpoint@1000 : Text[250]);
+    [External]
+    PROCEDURE SetManifestDeploymentCustomEndpoint@1004(Endpoint@1000 : Text[250]);
     BEGIN
       ExchangePowerShellRunner.SetEndpoint(Endpoint);
     END;
 
-    PROCEDURE RemoveApp@1(VAR OfficeAddin@1000 : Record 1610);
+    [Internal]
+    PROCEDURE RemoveApp@1001(VAR OfficeAddin@1000 : Record 1610);
     VAR
       AppID@1001 : GUID;
     BEGIN
       InitializeExchangePSRunner;
-      AppID := AddInManifestManagement.GetAppID(OfficeAddin);
+      AppID := AddinManifestMgt.GetAppID(OfficeAddin.GetDefaultManifestText);
       ExchangePowerShellRunner.RemoveApp(AppID);
     END;
 
-    LOCAL PROCEDURE InitializeExchangePSRunner@7();
+    LOCAL PROCEDURE InitializeExchangePSRunner@1007();
     BEGIN
       ExchangePowerShellRunner.PromptForCredentials;
       ExchangePowerShellRunner.InitializePSRunner;
       ExchangePowerShellRunner.ValidateCredentials;
     END;
 
-    PROCEDURE InitializeAndValidate@10();
+    [Internal]
+    PROCEDURE InitializeAndValidate@1010();
     BEGIN
       InitializeExchangePSRunner;
     END;
 
-    PROCEDURE CheckVersion@2(HostType@1000 : Text;Version@1001 : Text) CanContinue : Boolean;
+    [External]
+    PROCEDURE CheckVersion@1002(HostType@1000 : Text;UserVersion@1001 : Text) CanContinue : Boolean;
     VAR
       OfficeAddin@1002 : Record 1610;
       InstructionMgt@1004 : Codeunit 1330;
     BEGIN
-      GetAddinFromHostType(OfficeAddin,HostType);
+      AddinManifestMgt.GetAddinByHostType(OfficeAddin,HostType);
+
       CanContinue := TRUE;
-      IF OfficeAddin.Version <> Version THEN
+      IF UserVersion <> OfficeAddin.Version THEN BEGIN
+        OfficeAddin.Breaking := OfficeAddin.IsBreakingChange(UserVersion);
         IF OfficeAddin.Breaking THEN
           PAGE.RUNMODAL(PAGE::"Office Update Available Dlg",OfficeAddin)
         ELSE
@@ -120,17 +123,6 @@
             PAGE.RUNMODAL(PAGE::"Office Update Available Dlg",OfficeAddin);
             CanContinue := NOT OfficeAddin.Breaking;
           END;
-    END;
-
-    PROCEDURE GetAddinFromHostType@5(VAR OfficeAddin@1000 : Record 1610;HostType@1001 : Text);
-    VAR
-      OfficeHostType@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
-    BEGIN
-      CASE HostType OF
-        OfficeHostType.OutlookItemRead,OfficeHostType.OutlookItemEdit,OfficeHostType.OutlookTaskPane,OfficeHostType.OutlookMobileApp:
-          OfficeAddin.GET('cfca30bd-9846-4819-a6fc-56c89c5aae96');
-        OfficeHostType.OutlookHyperlink:
-          OfficeAddin.GET('cf6f2e6a-5f76-4a17-b966-2ed9d0b3e88a');
       END;
     END;
 

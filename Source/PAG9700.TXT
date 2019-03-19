@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,9 +23,6 @@
                  FileManagement@1005 : Codeunit 419;
                  OfficeMgt@1001 : Codeunit 1630;
                  OrigMailBodyText@1000 : Text;
-                 "+++OPplus+++"@5157802 : Integer;
-                 OPplusLicenseInformation@5157803 : Codeunit 5158000;
-                 DocumentMailing@5157804 : Codeunit 260;
                BEGIN
                  OriginalFromEmail := OrigEmailItem."From Address";
 
@@ -64,14 +61,6 @@
                  END;
 
                  OrigMailBodyText := EmailItem.GetBodyText;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 IF (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatIsAdviceReport) OR (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatIsAdviceReport + 1) THEN
-                   DocumentMailing.CalculateAdviceBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
-                 IF (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatAreBalAckReports(0)) OR (OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatAreBalAckReports(1)) THEN
-                   DocumentMailing.CalculateBalAckBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
-                 IF OrigEmailItem."Report Usage" = OPplusLicenseInformation.WhatIsMandateReport THEN
-                   DocumentMailing.CalculateMandateBodyText(OrigMailBodyText,OrigEmailItem,EmailItem);
-                 // gbedv OPP ------------------------------------------------- END
                  IF OrigMailBodyText <> '' THEN
                    BodyText := OrigMailBodyText
                  ELSE
@@ -93,6 +82,7 @@
 
     { 3   ;1   ;Field     ;
                 Name=FromAddress;
+                ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=Von;
                            ENU=From];
                 ToolTipML=[DEU=Gibt den Absender der E-Mail an.;
@@ -104,6 +94,7 @@
 
     { 10  ;1   ;Field     ;
                 Name=SendTo;
+                ExtendedDatatype=E-Mail;
                 CaptionML=[DEU=An;
                            ENU=To];
                 ToolTipML=[DEU=Gibt den Empfänger der E-Mail an.;
@@ -264,6 +255,7 @@
     VAR
       EmailItem@1009 : Record 9500;
       OrigEmailItem@1001 : Record 9500;
+      ClientTypeManagement@1077 : Codeunit 4;
       LocalEdit@1003 : Boolean;
       IsEditEnabled@1006 : Boolean;
       HasAttachment@1008 : Boolean;
@@ -278,13 +270,14 @@
       ShownFromEmail@1004 : Text;
       PreviousBodyText@1014 : Text;
 
+    [External]
     PROCEDURE SetValues@1(ParmEmailItem@1000 : Record 9500;ParmOutlookSupported@1005 : Boolean;ParmSmtpSupported@1001 : Boolean);
     BEGIN
       EmailItem := ParmEmailItem;
       OrigEmailItem.COPY(ParmEmailItem);
 
       ForceOutlook := ParmOutlookSupported AND NOT ParmSmtpSupported;
-      IsEditEnabled := ParmOutlookSupported AND (CURRENTCLIENTTYPE = CLIENTTYPE::Windows);
+      IsEditEnabled := ParmOutlookSupported AND (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows);
       IF NOT IsEditEnabled THEN
         LocalEdit := FALSE
       ELSE
@@ -294,6 +287,7 @@
         HasAttachment := TRUE;
     END;
 
+    [External]
     PROCEDURE GetDoEdit@6() : Boolean;
     BEGIN
       EXIT(LocalEdit);
@@ -331,16 +325,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  24.11.17   OPplus Payment
-      VAL  24.11.17   Views and Lists
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                ReqFilterFields=No.,Search Description,Inventory Posting Group }
 
     { 14  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 8   ;1   ;Column  ;AsOfFormatCalcDate  ;
                SourceExpr=Text000 + FORMAT(CalculateDate) }
@@ -300,6 +300,9 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Berechnungsdatum;
                              ENU=Calculation Date];
+                  ToolTipML=[DEU=Gibt das Datum an, zu dem Kosten berechnet werden sollen.;
+                             ENU=Specifies the date you want the cost shares to be calculated.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalculateDate }
 
     }
@@ -371,7 +374,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

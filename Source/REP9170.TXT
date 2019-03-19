@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,12 +15,12 @@
   DATASET
   {
     { 3203;    ;DataItem;                    ;
-               DataItemTable=Table2000000072;
+               DataItemTable=Table2000000178;
                DataItemTableView=SORTING(Profile ID);
                OnAfterGetRecord=VAR
                                   ConfPersMgt@1000 : Codeunit 9170;
                                 BEGIN
-                                  ConfPersMgt.CopyProfile(Profile,NewProfileID);
+                                  ConfPersMgt.CopyProfile("All Profile",NewProfileID,NewProfileScope);
                                 END;
                                  }
 
@@ -29,6 +29,15 @@
   {
     PROPERTIES
     {
+      OnOpenPage=VAR
+                   PermissionManager@1000 : Codeunit 9002;
+                 BEGIN
+                   IsSaaS := PermissionManager.SoftwareAsAService;
+
+                   IF IsSaaS THEN
+                     NewProfileScope := NewProfileScope::Tenant;
+                 END;
+
     }
     CONTROLS
     {
@@ -49,6 +58,16 @@
                   NotBlank=Yes;
                   SourceExpr=NewProfileID }
 
+      { 4   ;2   ;Field     ;
+                  Name=NewProfileScope;
+                  CaptionML=[DEU=Neuer Profil-Bereich;
+                             ENU=New Profile Scope];
+                  ToolTipML=[DEU=Festlegen des neuen Bereichs des Profils nach dem Kopieren;
+                             ENU=Specifies the new scope of the profile after copying.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=NewProfileScope;
+                  Enabled=NOT IsSaaS }
+
     }
   }
   LABELS
@@ -58,7 +77,10 @@
   {
     VAR
       NewProfileID@1002 : Code[30];
+      NewProfileScope@1000 : 'System,Tenant';
+      IsSaaS@1001 : Boolean INDATASET;
 
+    [External]
     PROCEDURE GetProfileID@1005() : Code[30];
     BEGIN
       EXIT(NewProfileID);

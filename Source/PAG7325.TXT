@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Lagerplatzposten;
                                  ENU=&Warehouse Entries];
+                      ToolTipML=[DEU="Zeigt die Historie der Mengen, die für den Artikel in Lageraktivitäten registriert werden. ";
+                                 ENU="View the history of quantities that are registered for the item in warehouse activities. "];
+                      ApplicationArea=#Warehouse;
                       Image=BinLedger;
                       OnAction=VAR
                                  WhseEntry@1000 : Record 7312;
@@ -44,38 +47,45 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Lagerplatzjournals an.;
-                           ENU=Specifies the number of the warehouse register.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des ersten Lagerplatzpostens im Journal an.;
-                           ENU=Specifies the first warehouse entry number in the register.];
+                ToolTipML=[DEU=Gibt die erste Artikelposten Lfd. Nr. im Journal an.;
+                           ENU=Specifies the first item entry number in the register.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="From Entry No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die letzte Nummer des Lagerplatzpostens im Journal an.;
                            ENU=Specifies the last warehouse entry number in the register.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Entry No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Posten im Journal gebucht wurden.;
                            ENU=Specifies the date on which the entries in the register were posted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Creation Date" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode für die Posten im Journal an.;
-                           ENU=Specifies the source code for the entries in the register.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Code" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Benutzer-ID des Benutzers an, der die Posten gebucht und das Lagerplatzjournal erstellt hat.;
-                           ENU=Specifies the user ID of the user who posted the entries and created the warehouse register.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="User ID" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Logistik Buch.-Blattnamens an, aus dem die Posten gebucht wurden.;
-                           ENU=Specifies the name of the warehouse journal batch from which the entries were posted.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Journal Batch Name" }
 
     { 1900000007;0;Container;

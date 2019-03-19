@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,6 +27,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Karte;
                                  ENU=&Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen für den Servicevertrag an oder bearbeitet diese.;
+                                 ENU=View or edit detailed information for the service contract.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6050;
                       RunPageLink=Contract Type=FIELD(Contract Type),
                                   Contract No.=FIELD(Contract No.);
@@ -44,48 +47,57 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Servicevertrags oder des Serviceangebots an.;
                            ENU=Specifies the status of the service contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr=Status }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicevertrags oder des Servicevertragsangebots an.;
                            ENU=Specifies the number of the service contract or service contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No." }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Servicevertrags an.;
                            ENU=Specifies a description of the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Serviceartikel im Servicevertrag oder Vertragsangebot gehören.;
                            ENU=Specifies the number of the customer who owns the service items in the service contract/contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors im Servicevertrag an.;
                            ENU=Specifies the name of the customer in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Name;
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Lief. an Code für den Debitor fest.;
-                           ENU=Specifies the ship-to code for the customer.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
-                           ENU=Specifies the customer name.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Name";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Servicevertrags an.;
                            ENU=Specifies the starting date of the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Date" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Servicevertrag abläuft.;
                            ENU=Specifies the date when the service contract expires.];
+                ApplicationArea=#Service;
                 SourceExpr="Expiration Date" }
 
     { 1900000007;0;Container;

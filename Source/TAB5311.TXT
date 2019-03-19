@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -107,6 +107,7 @@
       OSynchFilter@1002 : Record 5303;
       Text003@1003 : TextConst 'DEU=Diese Abhängigkeit für die %1-Sammlung der %2-Einheit kann nicht geändert werden, weil für sie Synchronisierung eingerichtet ist.;ENU=You cannot change this dependency for the %1 collection of the %2 entity because it is set up for synchronization.';
 
+    [External]
     PROCEDURE LoopCheck@21(DependSynchEntityCode@1003 : Code[10];SynchEntityCode@1000 : Code[10]);
     VAR
       OSynchDependency@1002 : Record 5311;
@@ -127,6 +128,7 @@
         UNTIL OSynchDependency.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckUserSetup@1();
     VAR
       OSynchEntityElement@1002 : Record 5301;

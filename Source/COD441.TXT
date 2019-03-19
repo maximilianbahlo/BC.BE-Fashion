@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetSalesPrepaymentPct@1000000000(VAR SalesLine@1000000000 : Record 37;Date@1000000002 : Date);
     VAR
       Cust@1000 : Record 18;
@@ -65,6 +66,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SetPurchPrepaymentPct@1(VAR PurchLine@1000000000 : Record 39;Date@1000000002 : Date);
     VAR
       PurchPrepaymentPct@1000000001 : Record 460;
@@ -97,6 +99,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE TestSalesPrepayment@37(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       SalesLine@1001 : Record 37;
@@ -111,6 +114,7 @@
         UNTIL SalesLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE TestPurchasePrepayment@36(PurchaseHeader@1000 : Record 38) : Boolean;
     VAR
       PurchaseLine@1001 : Record 39;
@@ -125,6 +129,7 @@
         UNTIL PurchaseLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE TestSalesPayment@30(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       SalesSetup@1002 : Record 311;
@@ -151,6 +156,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE TestPurchasePayment@35(PurchaseHeader@1004 : Record 38) : Boolean;
     VAR
       PurchasesPayablesSetup@1003 : Record 312;

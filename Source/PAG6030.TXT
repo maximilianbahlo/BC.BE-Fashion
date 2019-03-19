@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -123,6 +123,9 @@
                 Name=Amount_General;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount];
+                ToolTipML=[DEU=Gibt den Betrag für den relevanten Serviceauftrag an.;
+                           ENU=Specifies the amount for the relevant service order.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[1]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -133,6 +136,9 @@
                 Name=Inv. Discount Amount_General;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für den gesamten Servicebeleg an.;
+                           ENU=Specifies the invoice discount amount for the entire service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[1]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -144,6 +150,9 @@
     { 80  ;2   ;Field     ;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Servicezeilen (mit und ohne MwSt.), MwSt.-Anteil, Einstandspreis sowie DB der Servicezeilen an.;
+                           ENU=Specifies the total amount on the service lines (including and excluding VAT), VAT part, cost, and profit on the service lines.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount1[1];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -157,6 +166,9 @@
                 Name=VAT Amount_General;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag an, der sich aus allen Zeilen des Servicebelegs ergibt.;
+                           ENU=Specifies the total VAT amount that has been calculated for all the lines in the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=VATAmount[1];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -167,6 +179,9 @@
                 Name=Total Incl. VAT_General;
                 CaptionML=[DEU=Total inkl. MwSt.;
                            ENU=Total Incl. VAT];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag des Servicebelegs (inkl. MwSt.) an. Dies ist der Betrag, der für alle Zeilen im Servicebeleg auf dem Konto des Debitors gebucht wird.;
+                           ENU=Specifies the total amount on the service document, including VAT. This is the amount that will be posted to the customer's account for all the lines in the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount2[1];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -177,6 +192,9 @@
                 Name=Sales (LCY)_General;
                 CaptionML=[DEU=Verkauf (MW);
                            ENU=Sales (LCY)];
+                ToolTipML=[DEU=Gibt den gesamten Servicevertriebsumsatz im Geschäftsjahr an. Er wird aus den Beträgen ohne MwSt. für alle abgeschlossenen und offenen Servicevertriebsrechnungen und Gutschriften berechnet.;
+                           ENU=Specifies your total service sales turnover in the fiscal year. It is calculated from amounts excluding VAT on all completed and open service sales invoices and credit memos.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[1].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -184,6 +202,9 @@
     { 79  ;2   ;Field     ;
                 CaptionML=[DEU=DB ursprünglich (MW);
                            ENU=Original Profit (LCY)];
+                ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der mit dem Servicebeleg verknüpft war.;
+                           ENU=Specifies the original profit that was associated with the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitLCY[1];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -191,6 +212,9 @@
     { 52  ;2   ;Field     ;
                 CaptionML=[DEU=DB reguliert (MW);
                            ENU=Adjusted Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag (in Mandantenwährung) für den Servicebeleg an, der hinsichtlich sämtlicher Änderungen an den ursprünglichen Artikelkosten korrigiert wurde.;
+                           ENU=Specifies the amount of profit for the service document, in LCY, adjusted for any changes in the original item costs.];
+                ApplicationArea=#Service;
                 SourceExpr=AdjProfitLCY[1];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -198,6 +222,9 @@
     { 81  ;2   ;Field     ;
                 CaptionML=[DEU=DB ursprünglich %;
                            ENU=Original Profit %];
+                ToolTipML=[DEU=Gibt den Betrag für den ursprünglichen Gewinn auf dem Servicebeleg an, der als Prozentsatz des Betrags im Feld "Betrag" ausgedrückt wird.;
+                           ENU=Specifies the amount of the original profit on the service document, expressed as percentage of the amount in the Amount field.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[1];
                 Editable=FALSE }
@@ -205,6 +232,9 @@
     { 54  ;2   ;Field     ;
                 CaptionML=[DEU=DB reguliert %;
                            ENU=Adjusted Profit %];
+                ToolTipML=[DEU=Gibt den Betrag für "DB reguliert" auf dem Servicebeleg an, der als Prozentsatz des Betrags im Feld "Betrag" ausgedrückt wird.;
+                           ENU=Specifies the amount of the adjusted profit on the service document, expressed as percentage of the amount in the Amount field.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct[1];
                 Editable=FALSE }
@@ -212,6 +242,9 @@
     { 95  ;2   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge aller Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden auf dem Serviceauftrag an.;
+                           ENU=Specifies the quantity of all G/L account entries, costs, items and/or resource hours in the service order.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[1].Quantity;
                 Editable=FALSE }
@@ -219,6 +252,9 @@
     { 73  ;2   ;Field     ;
                 CaptionML=[DEU=Pakete;
                            ENU=Parcels];
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Pakete der gebuchten Servicegutschrift an.;
+                           ENU=Specifies the total number of parcels in the posted service credit memo.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[1]."Units per Parcel";
                 Editable=FALSE }
@@ -226,6 +262,9 @@
     { 91  ;2   ;Field     ;
                 CaptionML=[DEU=Nettogewicht;
                            ENU=Net Weight];
+                ToolTipML=[DEU=Gibt das Nettogewicht für die in den Servicezeilen des Belegs angegebenen Artikel an.;
+                           ENU=Specifies the net weight of the items specified on the service lines in the document.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[1]."Net Weight";
                 Editable=FALSE }
@@ -233,6 +272,9 @@
     { 82  ;2   ;Field     ;
                 CaptionML=[DEU=Bruttogewicht;
                            ENU=Gross Weight];
+                ToolTipML=[DEU=Gibt das Bruttogewicht für die in den Servicezeilen des Belegs angegebenen Artikel an.;
+                           ENU=Specifies the gross weight of the items on the service lines in the document.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[1]."Gross Weight";
                 Editable=FALSE }
@@ -240,6 +282,9 @@
     { 71  ;2   ;Field     ;
                 CaptionML=[DEU=Volumen;
                            ENU=Volume];
+                ToolTipML=[DEU=Gibt das Volumen für die in den Servicezeilen des Belegs angegebenen Artikel an.;
+                           ENU=Specifies the volume of the items on the service lines in the document.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[1]."Unit Volume";
                 Editable=FALSE }
@@ -247,6 +292,9 @@
     { 78  ;2   ;Field     ;
                 CaptionML=[DEU=Urspr.-Einstandsbetrag (MW);
                            ENU=Original Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag (in Mandantenwährung) der Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden im Servicebeleg an. Der Einstandsbetrag wird als Produkt aus Einstandspreis * Menge der entsprechenden Artikel, Ressourcen und/oder Kosten berechnet.;
+                           ENU=Specifies the total cost (in LCY) of the G/L account entries, costs, items and/or resource hours on the service document. The cost is calculated as a product of unit cost multiplied by quantity of the relevant items, resources and/or costs.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[1]."Unit Cost (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -254,6 +302,9 @@
     { 56  ;2   ;Field     ;
                 CaptionML=[DEU=Lagerwert reguliert (MW);
                            ENU=Adjusted Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag in Mandantenwährung der Artikel im Servicebeleg an, der hinsichtlich sämtlicher Änderungen am ursprünglichen Einstandsbetrag für diese Artikel korrigiert wurde.;
+                           ENU=Specifies the total cost, in LCY, of the items in the service document, adjusted for any changes in the original costs of these items.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAdjCostLCY[1];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -261,6 +312,9 @@
     { 58  ;2   ;Field     ;
                 CaptionML=[DEU=Kostenregulierungsbetrag (MW);
                            ENU=Cost Adjmt. Amount (LCY)];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem ursprünglichen Einstandsbetrag und dem gesamten regulierten Lagerwert der Artikel im Servicebeleg an.;
+                           ENU=Specifies the difference between the original cost and the total adjusted cost of the items in the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAdjCostLCY[1] - TotalServLineLCY[1]."Unit Cost (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE;
@@ -271,7 +325,9 @@
 
     { 5   ;1   ;Part      ;
                 Name=SubForm;
-                PagePartID=Page576 }
+                ApplicationArea=#Service;
+                PagePartID=Page576;
+                PartType=Page }
 
     { 1903781401;1;Group  ;
                 CaptionML=[DEU=Servicezeile;
@@ -287,6 +343,9 @@
     { 8   ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge aller Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden auf dem Serviceauftrag an.;
+                           ENU=Specifies the quantity of all G/L account entries, costs, items and/or resource hours in the service order.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[5].Quantity;
                 Editable=FALSE }
@@ -295,6 +354,9 @@
                 Name=Amount_Items;
                 CaptionML=[DEU=Betrag;
                            ENU=Amount];
+                ToolTipML=[DEU=Gibt den Betrag für den relevanten Serviceauftrag an.;
+                           ENU=Specifies the amount for the relevant service order.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[5]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -304,6 +366,9 @@
                 Name=Inv. Discount Amount_Items;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für den gesamten Servicebeleg an.;
+                           ENU=Specifies the invoice discount amount for the entire service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[5]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -313,6 +378,9 @@
                 Name=Total;
                 CaptionML=[DEU=Gesamt;
                            ENU=Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Servicezeilen (mit und ohne MwSt.), MwSt.-Anteil, Einstandspreis sowie DB der Servicezeilen an.;
+                           ENU=Specifies the total amount on the service lines (including and excluding VAT), VAT part, cost, and profit on the service lines.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount1[5];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -326,6 +394,9 @@
                 Name=VAT Amount_Items;
                 CaptionML=[DEU=MwSt.-Betrag;
                            ENU=VAT Amount];
+                ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag an, der sich aus allen Zeilen des Servicebelegs ergibt.;
+                           ENU=Specifies the total VAT amount that has been calculated for all the lines in the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=VATAmount[5];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -335,6 +406,9 @@
                 Name=Total Incl. VAT_Items;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag der Servicezeilen (mit und ohne MwSt.), MwSt.-Anteil, Einstandspreis sowie DB der Servicezeilen an.;
+                           ENU=Specifies the total amount on the service lines including and excluding VAT, VAT part, cost, and profit on the service lines.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount2[5];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -344,6 +418,9 @@
                 Name=Sales (LCY)_Items;
                 CaptionML=[DEU=Verkauf (MW);
                            ENU=Sales (LCY)];
+                ToolTipML=[DEU=Gibt den gesamten Servicevertriebsumsatz im Geschäftsjahr an. Er wird aus den Beträgen ohne MwSt. für alle abgeschlossenen und offenen Servicevertriebsrechnungen und Gutschriften berechnet.;
+                           ENU=Specifies your total service sales turnover in the fiscal year. It is calculated from amounts excluding VAT on all completed and open service sales invoices and credit memos.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[5].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -351,6 +428,9 @@
     { 43  ;4   ;Field     ;
                 CaptionML=[DEU=DB ursprünglich (MW);
                            ENU=Original Profit (LCY)];
+                ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der mit dem Servicebeleg verknüpft war.;
+                           ENU=Specifies the original profit that was associated with the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitLCY[5];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -358,6 +438,9 @@
     { 61  ;4   ;Field     ;
                 CaptionML=[DEU=DB reguliert (MW);
                            ENU=Adjusted Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag (in Mandantenwährung) für den Servicebeleg an, der hinsichtlich sämtlicher Änderungen an den ursprünglichen Artikelkosten korrigiert wurde.;
+                           ENU=Specifies the amount of profit for the service document, in LCY, adjusted for any changes in the original item costs.];
+                ApplicationArea=#Service;
                 SourceExpr=AdjProfitLCY[5];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -365,6 +448,9 @@
     { 47  ;4   ;Field     ;
                 CaptionML=[DEU=DB ursprünglich %;
                            ENU=Original Profit %];
+                ToolTipML=[DEU=Gibt den Betrag für den ursprünglichen Gewinn auf dem Servicebeleg an, der als Prozentsatz des Betrags im Feld "Betrag" ausgedrückt wird.;
+                           ENU=Specifies the amount of the original profit on the service document, expressed as percentage of the amount in the Amount field.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[5];
                 Editable=FALSE }
@@ -372,6 +458,9 @@
     { 65  ;4   ;Field     ;
                 CaptionML=[DEU=DB reguliert %;
                            ENU=Adjusted Profit %];
+                ToolTipML=[DEU=Gibt den Betrag für "DB reguliert" auf dem Servicebeleg an, der als Prozentsatz des Betrags im Feld "Betrag" ausgedrückt wird.;
+                           ENU=Specifies the amount of the adjusted profit on the service document, expressed as percentage of the amount in the Amount field.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct[5];
                 Editable=FALSE }
@@ -379,6 +468,9 @@
     { 30  ;4   ;Field     ;
                 CaptionML=[DEU=Urspr.-Einstandsbetrag (MW);
                            ENU=Original Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag (in Mandantenwährung) der Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden im Servicebeleg an. Der Einstandsbetrag wird als Produkt aus Einstandspreis * Menge der entsprechenden Artikel, Ressourcen und/oder Kosten berechnet.;
+                           ENU=Specifies the total cost (in LCY) of the G/L account entries, costs, items and/or resource hours on the service document. The cost is calculated as a product of unit cost multiplied by quantity of the relevant items, resources and/or costs.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[5]."Unit Cost (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -386,6 +478,9 @@
     { 77  ;4   ;Field     ;
                 CaptionML=[DEU=Lagerwert reguliert (MW);
                            ENU=Adjusted Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag in Mandantenwährung der Artikel im Servicebeleg an, der hinsichtlich sämtlicher Änderungen am ursprünglichen Einstandsbetrag für diese Artikel korrigiert wurde.;
+                           ENU=Specifies the total cost, in LCY, of the items in the service document, adjusted for any changes in the original costs of these items.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAdjCostLCY[5];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -393,6 +488,9 @@
     { 104 ;4   ;Field     ;
                 CaptionML=[DEU=Kostenregulierungsbetrag (MW);
                            ENU=Cost Adjmt. Amount (LCY)];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem ursprünglichen Einstandsbetrag und dem gesamten regulierten Lagerwert der Artikel im Servicebeleg an.;
+                           ENU=Specifies the difference between the original cost and the total adjusted cost of the items in the service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAdjCostLCY[5] - TotalServLineLCY[5]."Unit Cost (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE;
@@ -408,12 +506,16 @@
     { 19  ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge aller Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden auf dem Serviceauftrag an.;
+                           ENU=Specifies the quantity of all G/L account entries, costs, items and/or resource hours in the service order.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[6].Quantity;
                 Editable=FALSE }
 
     { 18  ;4   ;Field     ;
                 Name=Amount_Resources;
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[6]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -424,12 +526,16 @@
                 Name=Inv. Discount Amount_Resources;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für den gesamten Servicebeleg an.;
+                           ENU=Specifies the invoice discount amount for the entire service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[6]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
                 Editable=FALSE }
 
     { 16  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount1[6];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -442,6 +548,7 @@
 
     { 23  ;4   ;Field     ;
                 Name=VAT Amount_Resources;
+                ApplicationArea=#Service;
                 SourceExpr=VATAmount[6];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -450,6 +557,7 @@
 
     { 26  ;4   ;Field     ;
                 Name=Total Incl. VAT_Resources;
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount2[6];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -460,6 +568,9 @@
                 Name=Sales (LCY)_Resources;
                 CaptionML=[DEU=Betrag (MW);
                            ENU=Amount (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag des Sachpostens in der Landeswährung an.;
+                           ENU=Specifies the amount of the ledger entry, in the local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[6].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -467,6 +578,9 @@
     { 45  ;4   ;Field     ;
                 CaptionML=[DEU=DB (MW);
                            ENU=Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag für den Servicebeleg in der Landeswährung an.;
+                           ENU=Specifies the profit related to the service document, in local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitLCY[6];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -474,6 +588,9 @@
     { 60  ;4   ;Field     ;
                 CaptionML=[DEU=DB (MW);
                            ENU=Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag für den Servicebeleg in der Landeswährung an.;
+                           ENU=Specifies the profit related to the service document, in local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=AdjProfitLCY[6];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -481,26 +598,35 @@
     { 49  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[6];
                 Editable=FALSE }
 
     { 63  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text006;
                 Visible=FALSE }
 
     { 32  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag (MW);
                            ENU=Cost (LCY)];
+                ToolTipML=[DEU=Gibt die Gesamtkosten des Serviceartikels in MW an.;
+                           ENU=Specifies the total cost of the service in LCY.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[6]."Unit Cost (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }
 
     { 85  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text006;
                 Visible=FALSE }
 
     { 98  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text006;
                 Visible=FALSE }
 
@@ -511,12 +637,16 @@
     { 37  ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge aller Sachposten, der Kosten, der Artikel und/oder der Ressourcenstunden auf dem Serviceauftrag an.;
+                           ENU=Specifies the quantity of all G/L account entries, costs, items and/or resource hours in the service order.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalServLine[7].Quantity;
                 Editable=FALSE }
 
     { 36  ;4   ;Field     ;
                 Name=Amount_Costs;
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[7]."Line Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -527,12 +657,16 @@
                 Name=Inv. Discount Amount_Costs;
                 CaptionML=[DEU=Rechnungsrabattbetrag;
                            ENU=Inv. Discount Amount];
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für den gesamten Servicebeleg an.;
+                           ENU=Specifies the invoice discount amount for the entire service document.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLine[7]."Inv. Discount Amount";
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
                 Editable=FALSE }
 
     { 33  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount1[7];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -545,6 +679,7 @@
 
     { 39  ;4   ;Field     ;
                 Name=VAT Amount_Costs;
+                ApplicationArea=#Service;
                 SourceExpr=VATAmount[7];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -553,6 +688,7 @@
 
     { 40  ;4   ;Field     ;
                 Name=Total Incl. VAT_Costs;
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount2[7];
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -563,6 +699,9 @@
                 Name=Sales (LCY)_Costs;
                 CaptionML=[DEU=Betrag (MW);
                            ENU=Amount (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag des Sachpostens in der Landeswährung an.;
+                           ENU=Specifies the amount of the ledger entry, in the local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[7].Amount;
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -570,6 +709,9 @@
     { 46  ;4   ;Field     ;
                 CaptionML=[DEU=DB (MW);
                            ENU=Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag für den Servicebeleg in der Landeswährung an.;
+                           ENU=Specifies the profit related to the service document, in local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitLCY[7];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -577,6 +719,9 @@
     { 51  ;4   ;Field     ;
                 CaptionML=[DEU=DB (MW);
                            ENU=Profit (LCY)];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag für den Servicebeleg in der Landeswährung an.;
+                           ENU=Specifies the profit related to the service document, in local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=AdjProfitLCY[7];
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -584,26 +729,35 @@
     { 50  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct[7];
                 Editable=FALSE }
 
     { 64  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text006;
                 Visible=FALSE }
 
     { 42  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag (MW);
                            ENU=Cost (LCY)];
+                ToolTipML=[DEU=Gibt die Gesamtkosten des Serviceartikels in MW an.;
+                           ENU=Specifies the total cost of the service in LCY.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalServLineLCY[7]."Unit Cost (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }
 
     { 87  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text006;
                 Visible=FALSE }
 
     { 99  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text006;
                 Visible=FALSE }
 
@@ -614,6 +768,9 @@
     { 67  ;2   ;Field     ;
                 CaptionML=[DEU=Saldo (MW);
                            ENU=Balance (LCY)];
+                ToolTipML=[DEU=Gibt den Saldo auf dem Konto des Debitors in MW an.;
+                           ENU=Specifies the balance in LCY on the customer's account.];
+                ApplicationArea=#Service;
                 SourceExpr=Cust."Balance (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -622,6 +779,9 @@
                 Name=Credit Limit (LCY);
                 CaptionML=[DEU=Kreditlimit (MW);
                            ENU=Credit Limit (LCY)];
+                ToolTipML=[DEU=Gibt Informationen über das Kreditlimit des Debitors an.;
+                           ENU=Specifies information about the customer's credit limit.];
+                ApplicationArea=#Service;
                 SourceExpr=Cust."Credit Limit (LCY)";
                 AutoFormatType=1;
                 Editable=FALSE }
@@ -632,6 +792,7 @@
                            ENU=Expended % of Credit Limit (LCY)];
                 ToolTipML=[DEU=Gibt den erweiterten Prozentsatz des Kreditlimits in MW an.;
                            ENU=Specifies the expended percentage of the credit limit in (LCY).];
+                ApplicationArea=#Service;
                 SourceExpr=CreditLimitLCYExpendedPct }
 
   }

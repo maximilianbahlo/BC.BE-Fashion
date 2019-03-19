@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,32 +51,38 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicevertrages an, zu der die Servicezeit gehört.;
                            ENU=Specifies the number of the service contract to which the service hours apply.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Contract No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum, ab dem die Servicezeiten gültig sind.;
                            ENU=Specifies the date when the service hours become valid.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Tag, ab dem die Servicezeiten gültig sind.;
                            ENU=Specifies the day when the service hours are valid.];
+                ApplicationArea=#Service;
                 SourceExpr=Day }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit der Servicezeit an.;
                            ENU=Specifies the starting time of the service hours.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Time" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit der Servicezeit an.;
                            ENU=Specifies the ending time of the service hours.];
+                ApplicationArea=#Service;
                 SourceExpr="Ending Time" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Servicezeiten an Feiertagen gültig sind.;
                            ENU=Specifies that service hours are valid on holidays.];
+                ApplicationArea=#Service;
                 SourceExpr="Valid on Holidays" }
 
     { 1900000007;0;Container;

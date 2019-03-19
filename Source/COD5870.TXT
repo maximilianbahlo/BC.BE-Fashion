@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -66,6 +66,7 @@
       TreeType := NewTreeType;
     END;
 
+    [External]
     PROCEDURE GenerateTreeForItems@1(VAR ParentItem@1000 : Record 27;VAR BOMBuffer@1001 : Record 5870;TreeType@1002 : ' ,Availability,Cost');
     VAR
       i@1005 : Integer;
@@ -97,6 +98,7 @@
       Window.CLOSE;
     END;
 
+    [External]
     PROCEDURE GenerateTreeForItem@33(VAR ParentItem@1000 : Record 27;VAR BOMBuffer@1001 : Record 5870;DemandDate@1005 : Date;TreeType@1004 : Option);
     BEGIN
       WITH ParentItem DO BEGIN
@@ -133,6 +135,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GenerateTreeForAsm@3(AsmHeader@1000 : Record 900;VAR BOMBuffer@1001 : Record 5870;TreeType@1002 : Option);
     BEGIN
       InitBOMBuffer(BOMBuffer);
@@ -150,6 +153,7 @@
       CalculateTreeType(BOMBuffer,ShowTotalAvailability,TreeType);
     END;
 
+    [External]
     PROCEDURE GenerateTreeForProdLine@20(ProdOrderLine@1000 : Record 5406;VAR BOMBuffer@1001 : Record 5870;TreeType@1002 : Option);
     BEGIN
       InitBOMBuffer(BOMBuffer);
@@ -255,6 +259,8 @@
       BomQtyPerUom@1009 : Decimal;
     BEGIN
       ParentBOMBuffer := BOMBuffer;
+      IF NOT ProdBOMLine.READPERMISSION THEN
+        EXIT;
       WITH ProdBOMLine DO BEGIN
         SETRANGE("Production BOM No.",ParentItem."Production BOM No.");
         SETRANGE("Version Code",VersionMgt.GetBOMVersion(ParentItem."Production BOM No.",WORKDATE,TRUE));
@@ -858,6 +864,7 @@
       EXIT(TempItemAvailByDate.GET(BOMBuffer."No.",BOMBuffer."Variant Code",'',BOMBuffer."Needed by Date"));
     END;
 
+    [External]
     PROCEDURE SetShowTotalAvailability@30(NewShowTotalAvailability@1000 : Boolean);
     BEGIN
       ShowTotalAvailability := NewShowTotalAvailability;
@@ -898,6 +905,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetItemFilter@34(VAR Item@1000 : Record 27);
     BEGIN
       ItemFilter.COPYFILTERS(Item);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
       ColIdx@1028 : ',StdCost,ExpCost,ActCost,Dev,Var';
       RowIdx@1029 : ',MatCost,ResCost,ResOvhd,AsmOvhd,Total';
 
+    [External]
     PROCEDURE SetProperties@1(NewCalculationDate@1000 : Date;NewCalcMultiLevel@1001 : Boolean;NewUseAssemblyList@1002 : Boolean;NewLogErrors@1003 : Boolean;NewStdCostWkshName@1004 : Text[50];NewShowDialog@1005 : Boolean);
     BEGIN
       TempItem.DELETEALL;
@@ -65,6 +66,7 @@
       GLSetup.GET;
     END;
 
+    [External]
     PROCEDURE TestPreconditions@18(VAR Item@1000 : Record 27;VAR NewProdBOMVersionErrBuf@1002 : Record 99000779;VAR NewRtngVersionErrBuf@1001 : Record 99000786);
     VAR
       TempItem2@1003 : TEMPORARY Record 27;
@@ -172,6 +174,7 @@
         Instruction += STRSUBSTNO(NonAssemblyComponentWithList,CalculationTarget)
     END;
 
+    [External]
     PROCEDURE CalcItem@4(ItemNo@1001 : Code[20];NewUseAssemblyList@1000 : Boolean);
     VAR
       Item@1002 : Record 27;
@@ -213,6 +216,7 @@
         UNTIL TempItem.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CalcItems@7(VAR Item@1000 : Record 27;VAR NewTempItem@1001 : Record 27);
     VAR
       Item2@1002 : Record 27;
@@ -378,6 +382,7 @@
       END
     END;
 
+    [External]
     PROCEDURE CalcAssemblyItemPrice@15(ItemNo@1001 : Code[20]);
     VAR
       Item@1002 : Record 27;
@@ -744,6 +749,7 @@
       Cost := Cost + (Qty * UnitCost);
     END;
 
+    [External]
     PROCEDURE CalculateAssemblyCostExp@19(AssemblyHeader@1000 : Record 900;VAR ExpCost@1002 : ARRAY [5] OF Decimal);
     BEGIN
       GLSetup.GET;
@@ -787,6 +793,7 @@
           GLSetup."Unit-Amount Rounding Precision");
     END;
 
+    [External]
     PROCEDURE CalcOverHeadAmt@27(CostAmt@1000 : Decimal;IndirectCostPct@1001 : Decimal;OverheadRateAmt@1002 : Decimal) : Decimal;
     BEGIN
       EXIT(CostAmt * IndirectCostPct / 100 + OverheadRateAmt);
@@ -841,6 +848,7 @@
       EXIT(ROUND((Sum - Value) / Value * 100,1));
     END;
 
+    [External]
     PROCEDURE CalcAsmOrderStatistics@33(AssemblyHeader@1000 : Record 900;VAR Value@1001 : ARRAY [5,5] OF Decimal);
     BEGIN
       CalculateAssemblyCostStd(
@@ -852,6 +860,7 @@
       CalcTotalAndVar(Value);
     END;
 
+    [External]
     PROCEDURE CalcPostedAsmOrderStatistics@34(PostedAssemblyHeader@1000 : Record 910;VAR Value@1001 : ARRAY [5,5] OF Decimal);
     BEGIN
       CalculateAssemblyCostStd(
@@ -863,6 +872,7 @@
       CalcTotalAndVar(Value);
     END;
 
+    [External]
     PROCEDURE CalcRtngLineCost@35(RtngLine@1000 : Record 99000764;MfgItemQtyBase@1009 : Decimal;VAR SLCap@1012 : Decimal;VAR SLSub@1011 : Decimal;VAR SLCapOvhd@1010 : Decimal);
     VAR
       WorkCenter@1002 : Record 99000754;

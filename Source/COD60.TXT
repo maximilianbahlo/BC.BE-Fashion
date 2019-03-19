@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,13 +34,13 @@
       ChargeBase@1009 : Decimal;
       CurrencyDate@1011 : Date;
       UpdateHeader@1012 : Boolean;
-      DoNotCreateServiceCharge@1007 : Boolean;
 
     LOCAL PROCEDURE CalculateInvoiceDiscount@1(VAR SalesHeader@1000 : Record 36;VAR SalesLine2@1001 : Record 37);
     VAR
       TempVATAmountLine@1002 : TEMPORARY Record 290;
       SalesSetup@1003 : Record 311;
       TempServiceChargeLine@1005 : TEMPORARY Record 37;
+      SalesCalcDiscountByType@1004 : Codeunit 56;
     BEGIN
       SalesSetup.GET;
       IF NOT UpdateHeader THEN
@@ -91,11 +91,7 @@
           SalesHeader."Invoice Disc. Code",SalesHeader."Currency Code",CurrencyDate,ChargeBase);
 
         IF CustInvDisc."Service Charge" <> 0 THEN BEGIN
-          CustPostingGr.TESTFIELD("Service Charge Acc.");
-          IF SalesHeader."Currency Code" = '' THEN
-            Currency.InitRoundingPrecision
-          ELSE
-            Currency.GET(SalesHeader."Currency Code");
+          Currency.Initialize(SalesHeader."Currency Code");
           IF UpdateHeader THEN
             SalesLine2.SetSalesHeader(SalesHeader);
           IF NOT TempServiceChargeLine.ISEMPTY THEN BEGIN
@@ -110,9 +106,36 @@
             ELSE
               SalesLine2.VALIDATE("Unit Price",CustInvDisc."Service Charge");
             SalesLine2.MODIFY;
-          END ELSE
-            CreateServiceCharge(SalesHeader,SalesLine2);
-
+          END ELSE BEGIN
+            SalesLine2.RESET;
+            SalesLine2.SETRANGE("Document Type","Document Type");
+            SalesLine2.SETRANGE("Document No.","Document No.");
+            SalesLine2.FINDLAST;
+            SalesLine2.INIT;
+            IF UpdateHeader THEN
+              SalesLine2.SetSalesHeader(SalesHeader);
+            SalesLine2."Line No." := SalesLine2."Line No." + 10000;
+            SalesLine2."System-Created Entry" := TRUE;
+            SalesLine2.Type := SalesLine2.Type::"G/L Account";
+            SalesLine2.VALIDATE("No.",CustPostingGr.GetServiceChargeAccount);
+            SalesLine2.Description := Text000;
+            SalesLine2.VALIDATE(Quantity,1);
+            IF SalesLine2."Document Type" IN
+               [SalesLine2."Document Type"::"Return Order",SalesLine2."Document Type"::"Credit Memo"]
+            THEN
+              SalesLine2.VALIDATE("Return Qty. to Receive",SalesLine2.Quantity)
+            ELSE
+              SalesLine2.VALIDATE("Qty. to Ship",SalesLine2.Quantity);
+            IF SalesHeader."Prices Including VAT" THEN
+              SalesLine2.VALIDATE(
+                "Unit Price",
+                ROUND(
+                  (1 + SalesLine2."VAT %" / 100) * CustInvDisc."Service Charge",
+                  Currency."Unit-Amount Rounding Precision"))
+            ELSE
+              SalesLine2.VALIDATE("Unit Price",CustInvDisc."Service Charge");
+            SalesLine2.INSERT;
+          END;
           SalesLine2.CalcVATAmountLines(0,SalesHeader,SalesLine2,TempVATAmountLine);
         END ELSE
           IF TempServiceChargeLine.FINDSET(FALSE,FALSE) THEN
@@ -144,6 +167,7 @@
         END;
       END;
 
+      SalesCalcDiscountByType.ResetRecalculateInvoiceDisc(SalesHeader);
       OnAfterCalcSalesDiscount(SalesHeader);
     END;
 
@@ -155,6 +179,7 @@
       EXIT(CustInvDisc.FINDFIRST);
     END;
 
+    [Internal]
     PROCEDURE CalculateWithSalesHeader@24(VAR TempSalesHeader@1000 : Record 36;VAR TempSalesLine@1001 : Record 37);
     VAR
       FilterSalesLine@1002 : Record 37;
@@ -168,6 +193,7 @@
       TempSalesLine.COPY(FilterSalesLine);
     END;
 
+    [External]
     PROCEDURE CalculateInvoiceDiscountOnLine@5(VAR SalesLineToUpdate@1001 : Record 37);
     BEGIN
       SalesLine.COPY(SalesLineToUpdate);
@@ -179,6 +205,7 @@
       SalesLineToUpdate.COPY(SalesLine);
     END;
 
+    [External]
     PROCEDURE CalculateIncDiscForHeader@3(VAR TempSalesHeader@1000 : Record 36);
     VAR
       SalesSetup@1003 : Record 311;
@@ -191,46 +218,6 @@
         SalesLine."Document No." := "No.";
         CalculateInvoiceDiscount(TempSalesHeader,TempSalesLine);
       END;
-    END;
-
-    LOCAL PROCEDURE CreateServiceCharge@7(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
-    BEGIN
-      IF DoNotCreateServiceCharge THEN
-        EXIT;
-
-      SalesLine.RESET;
-      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
-      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
-      SalesLine.FINDLAST;
-      SalesLine.INIT;
-      IF UpdateHeader THEN
-        SalesLine.SetSalesHeader(SalesHeader);
-      SalesLine."Line No." := SalesLine."Line No." + 10000;
-      SalesLine."System-Created Entry" := TRUE;
-      SalesLine.Type := SalesLine.Type::"G/L Account";
-      SalesLine.VALIDATE("No.",CustPostingGr."Service Charge Acc.");
-      SalesLine.Description := Text000;
-      SalesLine.VALIDATE(Quantity,1);
-      IF SalesLine."Document Type" IN
-         [SalesLine."Document Type"::"Return Order",SalesLine."Document Type"::"Credit Memo"]
-      THEN
-        SalesLine.VALIDATE("Return Qty. to Receive",SalesLine.Quantity)
-      ELSE
-        SalesLine.VALIDATE("Qty. to Ship",SalesLine.Quantity);
-      IF SalesHeader."Prices Including VAT" THEN
-        SalesLine.VALIDATE(
-          "Unit Price",
-          ROUND(
-            (1 + SalesLine."VAT %" / 100) * CustInvDisc."Service Charge",
-            Currency."Unit-Amount Rounding Precision"))
-      ELSE
-        SalesLine.VALIDATE("Unit Price",CustInvDisc."Service Charge");
-      SalesLine.INSERT;
-    END;
-
-    PROCEDURE DoNotCreateServiceChargeLine@10(DontCreateServiceCharge@1000 : Boolean);
-    BEGIN
-      DoNotCreateServiceCharge := DontCreateServiceCharge;
     END;
 
     LOCAL PROCEDURE UpdatePrepmtLineAmount@8(SalesHeader@1000 : Record 36);
@@ -255,11 +242,13 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnBeforeCalcSalesDiscount@4(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterCalcSalesDiscount@6(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;

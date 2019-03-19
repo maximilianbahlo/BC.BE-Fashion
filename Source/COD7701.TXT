@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       Text006@1002 : TextConst 'DEU=Es muss eine auf ''%1'' festgelegte Miniform vorhanden sein.;ENU=There must be one miniform that is set to %1.';
       Text007@1013 : TextConst 'DEU=<%1> wird nicht verwendet.;ENU=<%1> not used.';
 
+    [Internal]
     PROCEDURE EncodeMiniForm@9(MiniFormHdr@1002 : Record 7700;StackCode@1013 : Code[250];VAR XMLDOMin@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";ActiveInputField@1005 : Integer;cMessage@1011 : Text[250];ADCSUserId@1012 : Text[250]);
     VAR
       CurrNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -252,6 +253,7 @@
         ERROR(Text002,AttribName);
     END;
 
+    [External]
     PROCEDURE SetRecRef@34(VAR NewRecRef@1001 : RecordRef);
     BEGIN
       RecRef := NewRecRef.DUPLICATE;
@@ -263,6 +265,7 @@
       EXIT(RecRef.NEXT);
     END;
 
+    [External]
     PROCEDURE FindRecRef@6(SelectOption@1001 : Integer;NoOfLines@1004 : Integer) : Boolean;
     VAR
       i@1003 : Integer;
@@ -315,6 +318,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE FieldSetvalue@37(VAR NewRecRef@1000 : RecordRef;FldNo@1001 : Integer;Text@1002 : Text[80]) : Boolean;
     VAR
       FldRef@1003 : FieldRef;
@@ -454,16 +458,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetXMLDOMS@4(VAR oXMLDOM@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     BEGIN
       XMLDOM := oXMLDOM;
     END;
 
+    [External]
     PROCEDURE GetReturnXML@5(VAR xmlout@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     BEGIN
       xmlout := XMLDOM;
     END;
 
+    [External]
     PROCEDURE GetNodeAttribute@33(CurrNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttributeName@1003 : Text[250]) AttribValue@1001 : Text[250];
     VAR
       oTempNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -478,6 +485,7 @@
         AttribValue := '';
     END;
 
+    [External]
     PROCEDURE SetNodeAttribute@39(CurrNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttributeName@1003 : Text[250];AttribValue@1001 : Text[250]);
     VAR
       oTempNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -488,11 +496,13 @@
       oTempNode.Value := AttribValue;
     END;
 
+    [External]
     PROCEDURE SetUserNo@2(uNo@1000 : Text[250]);
     BEGIN
       ADCSUser.GET(uNo)
     END;
 
+    [External]
     PROCEDURE GetWhseEmployee@22(ADCSLoginId@1000 : Text[250];VAR WhseEmpId@1003 : Text[250];VAR LocationFilter@1002 : Text[250]) : Boolean;
     VAR
       WhseEmployee@1001 : Record 7301;
@@ -519,12 +529,14 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetNextMiniForm@40(ActualMiniFormHeader@1002 : Record 7700;VAR MiniformHeader2@1001 : Record 7700);
     BEGIN
       IF NOT MiniformHeader2.GET(ActualMiniFormHeader."Next Miniform") THEN
         ERROR(Text005,ActualMiniFormHeader.Code);
     END;
 
+    [External]
     PROCEDURE GetCallMiniForm@41(MiniFormCode@1003 : Code[20];VAR MiniformHeader2@1001 : Record 7700;ReturnTextValue@1002 : Text[250]);
     VAR
       MiniformLine@1000 : Record 7701;
@@ -537,6 +549,7 @@
       MiniformHeader2.GET(MiniformLine."Call Miniform");
     END;
 
+    [External]
     PROCEDURE RunPreviousMiniform@17(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       MiniformHeader2@1003 : Record 7700;
@@ -548,6 +561,7 @@
       CODEUNIT.RUN(MiniformHeader2."Handling Codeunit",MiniformHeader2);
     END;
 
+    [External]
     PROCEDURE IncreaseStack@42(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";NextElement@1001 : Text[250]);
     VAR
       ReturnedNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -567,6 +581,7 @@
       SetNodeAttribute(ReturnedNode,'RunReturn','0');
     END;
 
+    [External]
     PROCEDURE DecreaseStack@43(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR PreviousElement@1001 : Text[250]);
     VAR
       ReturnedNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -602,6 +617,7 @@
       SetNodeAttribute(ReturnedNode,'RunReturn','1');
     END;
 
+    [External]
     PROCEDURE GetFunctionKey@45(MiniformCode@1001 : Code[20];InputValue@1002 : Text[250]) : Integer;
     VAR
       MiniformFunction@1003 : Record 7703;
@@ -618,6 +634,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetActiveInputNo@46(MiniformCode@1000 : Code[20];FieldID@1001 : Integer) : Integer;
     VAR
       MiniFormLine@1002 : Record 7701;
@@ -638,6 +655,7 @@
       EXIT(1);
     END;
 
+    [External]
     PROCEDURE LastEntryField@47(MiniformCode@1000 : Code[20];FieldID@1001 : Integer) : Boolean;
     VAR
       MiniFormLine@1002 : Record 7701;
@@ -653,6 +671,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetLoginFormCode@48() : Code[20];
     VAR
       MiniformHeader@1000 : Record 7700;

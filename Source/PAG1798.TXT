@@ -1,0 +1,93 @@
+﻿OBJECT Page 1798 Data Migration About
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Info zur Datenmigration;
+               ENU=About Data Migration];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    PageType=StandardDialog;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                Name=Line1;
+                CaptionML=[DEU=Die Daten werden nach Dynamics NAV migriert. Abhängig von der getroffenen Auswahl, kann es sich dabei um Debitoren, Kreditoren, Artikel, Sachkonten oder alle diese Entitäten plus eine Historie der jeweiligen Transaktionen handeln.;
+                           ENU=We're migrating data to Dynamics NAV. Depending on what was chosen, this can be customers, vendors, items, G/L accounts, or all of these entities, plus a history of transactions for them.];
+                ApplicationArea=#All;
+                MultiLine=Yes }
+
+    { 4   ;1   ;Field     ;
+                Name=Line2;
+                CaptionML=[DEU=Die Migration wird einige Minuten in Anspruch nehmen. Wir teilen Ihnen mit, wenn sie abgeschlossen ist.;
+                           ENU=Migration will take a few minutes. We'll let you know when migration is complete.];
+                ApplicationArea=#All;
+                MultiLine=Yes }
+
+    { 3   ;1   ;Field     ;
+                Name=Line3;
+                CaptionML=[DEU=In der Zwischenzeit können Sie Dynamics NAV erkunden. Fügen Sie aber keine neuen Debitoren, Kreditoren, Artikel oder Sachkonten hinzu.;
+                           ENU=In the meantime you can explore Dynamics NAV, but do not add new customers, vendors, items, or G/L accounts.];
+                ApplicationArea=#All;
+                MultiLine=Yes }
+
+    { 5   ;1   ;Field     ;
+                Name=Line4;
+                CaptionML=[DEU=Wenn Sie den Fortschritt überwachen möchten, wählen Sie "OK", um die Seite "Datenmigrationsübersicht" zu öffnen.;
+                           ENU=To monitor progress, choose OK to go to the Data Migration Overview page.];
+                ApplicationArea=#All;
+                MultiLine=Yes }
+
+    { 6   ;1   ;Field     ;
+                Name=LearnMore;
+                Lookup=No;
+                DrillDown=Yes;
+                AssistEdit=No;
+                ApplicationArea=#All;
+                SourceExpr=LearnMoreLbl;
+                Editable=False;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=VAR
+                              DataMigrationStatus@1001 : Record 1799;
+                              Url@1000 : Text;
+                            BEGIN
+                              DataMigrationStatus.SETFILTER(Status,'%1|%2',
+                                DataMigrationStatus.Status::"In Progress",
+                                DataMigrationStatus.Status::Pending);
+                              IF DataMigrationStatus.FINDFIRST THEN
+                                DataMigrationFacade.OnGetMigrationHelpTopicUrl(DataMigrationStatus."Migration Type",Url);
+                              IF Url = '' THEN
+                                HYPERLINK(GeneralHelpTopicUrlTxt)
+                              ELSE
+                                HYPERLINK(Url);
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      GeneralHelpTopicUrlTxt@1001 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=859445";ENU="https://go.microsoft.com/fwlink/?linkid=859445"';
+      LearnMoreLbl@1002 : TextConst 'DEU=Weitere Informationen;ENU=Learn more';
+      DataMigrationFacade@1000 : Codeunit 6100;
+
+    BEGIN
+    END.
+  }
+}
+

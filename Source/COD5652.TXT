@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       MakeInsCoverageLedgEntry@1009 : Codeunit 5657;
       NextEntryNo@1011 : Integer;
 
+    [External]
     PROCEDURE RunWithCheck@3(VAR InsuranceJnlLine2@1000 : Record 5635);
     BEGIN
       InsuranceJnlLine.COPY(InsuranceJnlLine2);
@@ -38,6 +39,7 @@
       InsuranceJnlLine2 := InsuranceJnlLine;
     END;
 
+    [External]
     PROCEDURE RunWithOutCheck@1(VAR InsuranceJnlLine2@1000 : Record 5635);
     BEGIN
       InsuranceJnlLine.COPY(InsuranceJnlLine2);

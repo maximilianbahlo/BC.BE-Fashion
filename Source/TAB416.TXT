@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.12.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN7.02,IC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,10 +51,9 @@
                                                    Editable=No }
     { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation,Geb. Lieferung,Geb. Rücklieferung";
-                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt"];
-                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt];
-                                                   Description=FN IC: Posted Shipment/Receipt,Posted Return Shipment/Receipt added;
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order];
                                                    Editable=No }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
@@ -81,18 +80,6 @@
                                                               ENU=IC Partner G/L Acc. No.] }
     { 13  ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
                                                               ENU=Source Line No.] }
-    { 5232600;;Delete Sales Order No.;Code20      ;CaptionML=[DEU=Lösche Verkaufsauftragsnr.;
-                                                              ENU=Delete Sales Order No.];
-                                                   Description=FN IC }
-    { 5232601;;Undo Return Shipment No.;Code20    ;CaptionML=[DEU=Storniere Rücklieferungsnr.;
-                                                              ENU=Undo Return Shipment No.];
-                                                   Description=FN IC }
-    { 5232602;;Park                ;Boolean       ;CaptionML=[DEU=Parken;
-                                                              ENU=Park];
-                                                   Description=FN IC }
-    { 5232603;;Delete Purch. Order No.;Code20     ;CaptionML=[DEU=Lösche Einkaufsbestellungsnr.;
-                                                              ENU=Delete Purch. Order No.];
-                                                   Description=FN IC }
   }
   KEYS
   {
@@ -105,39 +92,43 @@
   CODE
   {
 
+    [External]
     PROCEDURE ShowDetails@1();
     VAR
-      ComplICOutBoxJnlLine@1000 : Record 417;
-      ComplICOutboxSalesHeader@1001 : Record 430;
-      ComplICOutboxPurchHeader@1002 : Record 432;
-      FrmComplICOutBoxJnlLine@1005 : Page 614;
-      FrmComplICOutboxSalesHeader@1004 : Page 640;
-      FrmComplICOutboxPurchHeader@1003 : Page 642;
+      HandledICOutboxJnlLine@1000 : Record 417;
+      HandledICOutboxSalesHeader@1001 : Record 430;
+      HandledICOutboxPurchHdr@1002 : Record 432;
+      HandledICOutboxJnlLines@1005 : Page 614;
+      HandledICOutboxSalesDoc@1004 : Page 640;
+      HandledICOutboxPurchDoc@1003 : Page 642;
     BEGIN
       CASE "Source Type" OF
         "Source Type"::Journal:
           BEGIN
-            ComplICOutBoxJnlLine.SETRANGE("Transaction No.","Transaction No.");
-            ComplICOutBoxJnlLine.SETRANGE("IC Partner Code","IC Partner Code");
-            ComplICOutBoxJnlLine.SETRANGE("Transaction Source","Transaction Source");
-            FrmComplICOutBoxJnlLine.SETTABLEVIEW(ComplICOutBoxJnlLine);
-            FrmComplICOutBoxJnlLine.RUNMODAL;
+            HandledICOutboxJnlLine.SETRANGE("Transaction No.","Transaction No.");
+            HandledICOutboxJnlLine.SETRANGE("IC Partner Code","IC Partner Code");
+            HandledICOutboxJnlLine.SETRANGE("Transaction Source","Transaction Source");
+            CLEAR(HandledICOutboxJnlLines);
+            HandledICOutboxJnlLines.SETTABLEVIEW(HandledICOutboxJnlLine);
+            HandledICOutboxJnlLines.RUNMODAL;
           END;
         "Source Type"::"Sales Document":
           BEGIN
-            ComplICOutboxSalesHeader.SETRANGE("IC Transaction No.","Transaction No.");
-            ComplICOutboxSalesHeader.SETRANGE("IC Partner Code","IC Partner Code");
-            ComplICOutboxSalesHeader.SETRANGE("Transaction Source","Transaction Source");
-            FrmComplICOutboxSalesHeader.SETTABLEVIEW(ComplICOutboxSalesHeader);
-            FrmComplICOutboxSalesHeader.RUNMODAL;
+            HandledICOutboxSalesHeader.SETRANGE("IC Transaction No.","Transaction No.");
+            HandledICOutboxSalesHeader.SETRANGE("IC Partner Code","IC Partner Code");
+            HandledICOutboxSalesHeader.SETRANGE("Transaction Source","Transaction Source");
+            CLEAR(HandledICOutboxSalesDoc);
+            HandledICOutboxSalesDoc.SETTABLEVIEW(HandledICOutboxSalesHeader);
+            HandledICOutboxSalesDoc.RUNMODAL;
           END;
         "Source Type"::"Purchase Document":
           BEGIN
-            ComplICOutboxPurchHeader.SETRANGE("IC Partner Code","IC Partner Code");
-            ComplICOutboxPurchHeader.SETRANGE("IC Transaction No.","Transaction No.");
-            ComplICOutboxPurchHeader.SETRANGE("Transaction Source","Transaction Source");
-            FrmComplICOutboxPurchHeader.SETTABLEVIEW(ComplICOutboxPurchHeader);
-            FrmComplICOutboxPurchHeader.RUNMODAL;
+            HandledICOutboxPurchHdr.SETRANGE("IC Partner Code","IC Partner Code");
+            HandledICOutboxPurchHdr.SETRANGE("IC Transaction No.","Transaction No.");
+            HandledICOutboxPurchHdr.SETRANGE("Transaction Source","Transaction Source");
+            CLEAR(HandledICOutboxPurchDoc);
+            HandledICOutboxPurchDoc.SETTABLEVIEW(HandledICOutboxPurchHdr);
+            HandledICOutboxPurchDoc.RUNMODAL;
           END;
       END;
     END;
@@ -153,9 +144,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

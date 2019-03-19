@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=10.12.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177,FN10.06,IC;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -25,58 +25,65 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
-      Text001@1001 : TextConst 'DEU=Möchten Sie die %1 buchen?;ENU=Do you want to post the %1?';
-      Text002@1002 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Ship,&Invoice,Ship &and Invoice';
-      Selection@1005 : Integer;
+      ReceiveInvoiceQst@1000 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
+      PostConfirmQst@1001 : TextConst '@@@="%1 = Document Type";DEU=Möchten Sie die %1 buchen?;ENU=Do you want to post the %1?';
+      ShipInvoiceQst@1002 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Ship,&Invoice,Ship &and Invoice';
       NothingToPostErr@1007 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
 
     LOCAL PROCEDURE Code@1(VAR PurchaseHeader@1002 : Record 38);
     VAR
       PurchSetup@1000 : Record 312;
       PurchPostViaJobQueue@1001 : Codeunit 98;
+      HideDialog@1003 : Boolean;
+    BEGIN
+      HideDialog := FALSE;
+
+      OnBeforeConfirmPost(PurchaseHeader,HideDialog);
+      IF NOT HideDialog THEN
+        IF NOT ConfirmPost(PurchaseHeader) THEN
+          EXIT;
+
+      PurchSetup.GET;
+      IF PurchSetup."Post with Job Queue" THEN
+        PurchPostViaJobQueue.EnqueuePurchDoc(PurchaseHeader)
+      ELSE
+        CODEUNIT.RUN(CODEUNIT::"Purch.-Post",PurchaseHeader);
+
+      OnAfterPost(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE ConfirmPost@4(VAR PurchaseHeader@1001 : Record 38) : Boolean;
+    VAR
+      Selection@1000 : Integer;
     BEGIN
       WITH PurchaseHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              Selection := STRMENU(Text000,3);
+              Selection := STRMENU(ReceiveInvoiceQst,3);
               IF Selection = 0 THEN
-                EXIT;
+                EXIT(FALSE);
               Receive := Selection IN [1,3];
               Invoice := Selection IN [2,3];
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // Fashion IC...
-              IF "Buy-from IC Partner Code" <> '' THEN BEGIN
-                IF NOT CONFIRM(Text001,FALSE,"Document Type") THEN
-                  EXIT;
-
-                Ship := TRUE;
-                Invoice := FALSE;
-              END ELSE BEGIN
-              // ...Fashion IC
-                Selection := STRMENU(Text002,3);
-                IF Selection = 0 THEN
-                  EXIT;
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END; // Fashion
-            END;
+              Selection := STRMENU(ShipInvoiceQst,3);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+            END
           ELSE
-            IF NOT CONFIRM(Text001,FALSE,FORMAT("Document Type")) THEN
-              EXIT;
+            IF NOT CONFIRM(PostConfirmQst,FALSE,FORMAT("Document Type")) THEN
+              EXIT(FALSE);
         END;
         "Print Posted Documents" := FALSE;
       END;
-      PurchSetup.GET;
-      IF PurchSetup."Post with Job Queue" THEN
-        PurchPostViaJobQueue.EnqueuePurchDoc(PurchaseHeader)
-      ELSE
-        CODEUNIT.RUN(CODEUNIT::"Purch.-Post",PurchaseHeader)
+      EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE Preview@2(VAR PurchaseHeader@1000 : Record 38);
     VAR
       GenJnlPostPreview@1002 : Codeunit 19;
@@ -84,6 +91,11 @@
     BEGIN
       BINDSUBSCRIPTION(PurchPostYesNo);
       GenJnlPostPreview.Preview(PurchPostYesNo,PurchaseHeader);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPost@5(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
     END;
 
     [EventSubscriber(Codeunit,19,OnRunPreview)]
@@ -102,10 +114,12 @@
       Result := PurchPost.RUN(PurchaseHeader);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR PurchaseHeader@1000 : Record 38;VAR HideDialog@1001 : Boolean);
     BEGIN
-    {
-      Fashion IC
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

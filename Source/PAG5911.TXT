@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,11 +38,13 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Servicebemerkung erstellt wurde.;
                            ENU=Specifies the date you entered the service comment.];
+                ApplicationArea=#Service;
                 SourceExpr=Date }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Servicebemerkung an.;
                            ENU=Specifies the service comment.];
+                ApplicationArea=#Service;
                 SourceExpr=Comment }
 
   }

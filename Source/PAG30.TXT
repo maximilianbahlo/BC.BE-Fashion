@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,NAVDACH10.00.00.18609;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -13,20 +13,20 @@
     SourceTable=Table27;
     PageType=Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern;
-                                ENU=New,Process,Report,Item,History,Special Prices & Discounts,Approve,Request Approval];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderverkaufspreise und -rabatte,Genehmigen,Genehmigung anfordern;
+                                ENU=New,Process,Report,Item,History,Special Sales Prices & Discounts,Approve,Request Approval];
     OnInit=BEGIN
-             InitControls
+             InitControls;
            END;
 
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 PermissionManager@1000 : Codeunit 9002;
+               BEGIN
                  IsFoundationEnabled := ApplicationAreaSetup.IsFoundationEnabled;
                  EnableControls;
+                 SetNoFieldVisible;
+                 IsSaaS := PermissionManager.SoftwareAsAService;
                END;
-
-    OnAfterGetRecord=BEGIN
-                       EnableControls
-                     END;
 
     OnNewRecord=BEGIN
                   OnNewRec
@@ -40,12 +40,20 @@
                            CRMCouplingManagement@1002 : Codeunit 5331;
                            WorkflowManagement@1001 : Codeunit 1501;
                            WorkflowEventHandling@1000 : Codeunit 1520;
+                           WorkflowWebhookManagement@1003 : Codeunit 1543;
                          BEGIN
                            CreateItemFromTemplate;
-                           CRMIsCoupledToRecord := CRMIntegrationEnabled AND CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                           EnableControls;
+                           IF CRMIntegrationEnabled THEN BEGIN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                             IF "No." <> xRec."No." THEN
+                               CRMIntegrationManagement.SendResultNotification(Rec);
+                           END;
                            OpenApprovalEntriesExistCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(RECORDID);
                            OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
                            ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RECORDID);
+
+                           WorkflowWebhookManagement.GetCanRequestAndCanCancel(RECORDID,CanRequestApprovalForFlow,CanCancelApprovalForFlow);
 
                            EventFilter := WorkflowEventHandling.RunWorkflowOnSendItemForApprovalCode + '|' +
                              WorkflowEventHandling.RunWorkflowOnItemChangedCode;
@@ -94,28 +102,37 @@
                       Image=InventoryCalculation;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
-                      OnAction=BEGIN
+                      OnAction=VAR
+                                 AdjustInventory@1000 : Page 1327;
+                               BEGIN
                                  COMMIT;
-                                 PAGE.RUNMODAL(PAGE::"Adjust Inventory",Rec)
+                                 AdjustInventory.SetItem("No.");
+                                 AdjustInventory.RUNMODAL;
                                END;
                                 }
       { 119     ;2   ;Action    ;
                       CaptionML=[DEU=Varia&nten;
                                  ENU=Va&riants];
+                      ToolTipML=[DEU=Zeigen Sie an, wie sich die Lagerebene eines Artikels im Zeitverlauf je nach ausgewählter Variante entwickelt.;
+                                 ENU=View how the inventory level of an item will develop over time according to the variant that you select.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5401;
                       RunPageLink=Item No.=FIELD(No.);
                       Image=ItemVariant }
       { 218     ;2   ;Action    ;
                       CaptionML=[DEU=Artikelbarcodes;
                                  ENU=Identifiers];
+                      ToolTipML=[DEU=Zeigt einen eindeutigen Bezeichner für jeden Artikel an, die innerhalb des Lagers bei Verwendung eines mobilen Gerätes verfolgt werden sollen. Der Artikelbarcode kann die Artikelnummer, den Variantencode und die Maßeinheit enthalten.;
+                                 ENU=View a unique identifier for each item that you want warehouse employees to keep track of within the warehouse when using handheld devices. The item identifier can include the item number, the variant code and the unit of measure.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7706;
                       RunPageView=SORTING(Item No.,Variant Code,Unit of Measure Code);
                       RunPageLink=Item No.=FIELD(No.);
                       Image=BarCode }
       { 182     ;1   ;ActionGroup;
                       Name=PricesandDiscounts;
-                      CaptionML=[DEU=Sonderpreise und -rabatte;
-                                 ENU=Special Prices & Discounts] }
+                      CaptionML=[DEU=Sonderverkaufspreise und -rabatte;
+                                 ENU=Special Sales Prices & Discounts] }
       { 82      ;2   ;Action    ;
                       CaptionML=[DEU=Sonderpreise festlegen;
                                  ENU=Set Special Prices];
@@ -146,8 +163,8 @@
                       Name=PricesDiscountsOverview;
                       CaptionML=[DEU=Übersicht über Sonderpreise und -rabatte;
                                  ENU=Special Prices & Discounts Overview];
-                      ToolTipML=[DEU=Zeigt die Sonderpreise und Zeilenrabatte an, die Sie für diesen Artikel gewähren, wenn bestimmte Kriterien erfüllt sind, wie etwa Debitor, Menge oder Enddatum.;
-                                 ENU=View the special prices and line discounts that you grant for this item when certain criteria are met, such as customer, quantity, or ending date.];
+                      ToolTipML=[DEU=Zeigt die Sonderpreise und Zeilenrabatte an, die Sie für diesen Artikel gewähren, wenn bestimmte Kriterien erfüllt sind, wie etwa Kreditor, Menge oder Enddatum.;
+                                 ENU=View the special prices and line discounts that you grant for this item when certain criteria are met, such as vendor, quantity, or ending date.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -221,8 +238,8 @@
                       Name=Comment;
                       CaptionML=[DEU=Kommentare;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Visible=OpenApprovalEntriesExistCurrUser;
@@ -242,11 +259,11 @@
                       Name=SendApprovalRequest;
                       CaptionML=[DEU=&Genehmigungsanforderung senden;
                                  ENU=Send A&pproval Request];
-                      ToolTipML=[DEU=Sendet eine Genehmigungsanforderung.;
-                                 ENU=Send an approval request.];
-                      ApplicationArea=#Suite;
+                      ToolTipML=[DEU=Fordert die Genehmigung zum Ändern des Datensatzes an.;
+                                 ENU=Request approval to change the record.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Enabled=(NOT OpenApprovalEntriesExist) AND EnabledApprovalWorkflowsExist;
+                      Enabled=(NOT OpenApprovalEntriesExist) AND EnabledApprovalWorkflowsExist AND CanRequestApprovalForFlow;
                       Image=SendApprovalRequest;
                       PromotedCategory=Category8;
                       PromotedOnly=Yes;
@@ -263,18 +280,57 @@
                                  ENU=Cancel Approval Re&quest];
                       ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
                                  ENU=Cancel the approval request.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Enabled=OpenApprovalEntriesExist;
+                      Enabled=OpenApprovalEntriesExist OR CanCancelApprovalForFlow;
                       Image=CancelApprovalRequest;
                       PromotedCategory=Category8;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
+                                 WorkflowWebhookManagement@1000 : Codeunit 1543;
                                BEGIN
                                  ApprovalsMgmt.OnCancelItemApprovalRequest(Rec);
+                                 WorkflowWebhookManagement.FindAndCancel(RECORDID);
                                END;
                                 }
+      { 46      ;2   ;ActionGroup;
+                      Name=Flow;
+                      CaptionML=[DEU=Flow;
+                                 ENU=Flow] }
+      { 47      ;3   ;Action    ;
+                      Name=CreateFlow;
+                      CaptionML=[DEU=Workflow erstellen;
+                                 ENU=Create a Flow];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Workflow aus einer Liste passender Workflow-Vorlagen.;
+                                 ENU=Create a new Flow from a list of relevant Flow templates.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaaS;
+                      Image=Flow;
+                      PromotedCategory=Category8;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 FlowServiceManagement@1001 : Codeunit 6400;
+                                 FlowTemplateSelector@1000 : Page 6400;
+                               BEGIN
+                                 // Opens page 6400 where the user can use filtered templates to create new Flows.
+                                 FlowTemplateSelector.SetSearchText(FlowServiceManagement.GetItemTemplateFilter);
+                                 FlowTemplateSelector.RUN;
+                               END;
+                                }
+      { 70      ;3   ;Action    ;
+                      Name=SeeFlows;
+                      CaptionML=[DEU=Meine Workflows anzeigen;
+                                 ENU=See my Flows];
+                      ToolTipML=[DEU=Erstellte Workflows anzeigen und konfigurieren.;
+                                 ENU=View and configure Flows that you created.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 6401;
+                      Promoted=Yes;
+                      Image=Flow;
+                      PromotedCategory=Category8;
+                      PromotedOnly=Yes }
       { 193     ;1   ;ActionGroup;
                       CaptionML=[DEU=Workflow;
                                  ENU=Workflow] }
@@ -284,6 +340,7 @@
                                  ENU=Create Approval Workflow];
                       ToolTipML=[DEU=Richten Sie einen Genehmigungsworkflow für das Erstellen oder Ändern von Artikeln ein, in dem Sie einige Seiten zur Anleitung durchgehen.;
                                  ENU=Set up an approval workflow for creating or changing items, by going through a few pages that will guide you.];
+                      ApplicationArea=#Advanced;
                       Enabled=NOT EnabledApprovalWorkflowsExist;
                       Image=CreateWorkflow;
                       OnAction=BEGIN
@@ -296,6 +353,7 @@
                                  ENU=Manage Approval Workflow];
                       ToolTipML=[DEU=Zeigen Sie vorhandene Genehmigungsworkflows für das Erstellen oder Ändern von Artikeln an, oder bearbeiten Sie sie.;
                                  ENU=View or edit existing approval workflows for creating or changing items.];
+                      ApplicationArea=#Advanced;
                       Enabled=EnabledApprovalWorkflowsExist;
                       Image=WorkflowSetup;
                       OnAction=VAR
@@ -312,6 +370,9 @@
                       AccessByPermission=TableData 5700=R;
                       CaptionML=[DEU=&Lagerhaltungsdaten erstellen;
                                  ENU=&Create Stockkeeping Unit];
+                      ToolTipML=[DEU=Erstellen Sie eine Instanz des Artikels an jedem eingerichtetem Standort.;
+                                 ENU=Create an instance of the item at each location that is set up.];
+                      ApplicationArea=#Warehouse;
                       Image=CreateSKU;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -325,6 +386,9 @@
                       AccessByPermission=TableData 7380=R;
                       CaptionML=[DEU=&Inventurhäufigkeit berechnen;
                                  ENU=C&alculate Counting Period];
+                      ToolTipML=[DEU=Bereitet eine physische Inventur vor, indem berechnet wird, welche Artikel oder Lagerhaltungsdaten in der aktuellen Periode gezählt werden müssen.;
+                                 ENU=Prepare for a physical inventory by calculating which items or SKUs need to be counted in the current period.];
+                      ApplicationArea=#Warehouse;
                       Image=CalculateCalendar;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -334,7 +398,6 @@
                                  PhysInvtCountMgt.UpdateItemPhysInvtCount(Item);
                                END;
                                 }
-      { 241     ;2   ;Separator  }
       { 178     ;2   ;Action    ;
                       Name=Templates;
                       CaptionML=[DEU=Vorlagen;
@@ -350,8 +413,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Vorlage anwenden;
                                  ENU=Apply Template];
-                      ToolTipML=[DEU=Verwenden Sie eine Vorlage, um schnell eine neue Artikelkarte zu erstellen.;
-                                 ENU=Use a template to quickly create a new item card.];
+                      ToolTipML=[DEU=Wenden Sie eine Vorlage zum Aktualisieren der Einheit mit Ihren Standardeinstellungen für einen bestimmten Einheitentyp an.;
+                                 ENU=Apply a template to update the entity with your standard settings for a certain type of entity.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ApplyTemplate;
                       OnAction=VAR
@@ -364,6 +427,8 @@
                       Name=CopyItem;
                       CaptionML=[DEU=Artikel k&opieren;
                                  ENU=C&opy Item];
+                      ToolTipML=[DEU=Die Informationen von einer anderen Artikelkarte auf diese Artikelkarte kopieren.;
+                                 ENU=Copy the information on another item card to this item card.];
                       ApplicationArea=#Basic,#Suite;
                       OnAction=VAR
                                  CopyItem@1000002 : Report 11511;
@@ -394,11 +459,17 @@
       { 1905370404;1 ;Action    ;
                       CaptionML=[DEU=Bestellvorschlag;
                                  ENU=Requisition Worksheet];
+                      ToolTipML=[DEU=Berechnet einen Beschaffungsplan zur Erfüllung der Nachfrage für einen Artikel mit Einkäufen und Umlagerungen.;
+                                 ENU=Calculate a supply plan to fulfill item demand with purchases or transfers.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 291;
                       Image=Worksheet }
       { 1904344904;1 ;Action    ;
                       CaptionML=[DEU=Artikel Buch.-Blatt;
                                  ENU=Item Journal];
+                      ToolTipML=[DEU=Öffnet eine Liste der Buchungsblätter, in der Sie die physische Menge der Artikel im Lager regulieren können.;
+                                 ENU=Open a list of journals where you can adjust the physical quantity of items on inventory.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 40;
                       Promoted=Yes;
                       Image=Journals;
@@ -406,6 +477,9 @@
       { 1906716204;1 ;Action    ;
                       CaptionML=[DEU=Artikel Umlag. Buch.-Blatt;
                                  ENU=Item Reclassification Journal];
+                      ToolTipML=[DEU=Ändern Sie Informationen über Artikelposten, wie Dimensionen, Standortcodes, Lagerplatzcodes und Serien- oder Chargennummern.;
+                                 ENU=Change information on item ledger entries, such as dimensions, location codes, bin codes, and serial or lot numbers.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 393;
                       Promoted=Yes;
                       Image=Journals;
@@ -413,6 +487,9 @@
       { 1902532604;1 ;Action    ;
                       CaptionML=[DEU=Artikelablaufverfolgung;
                                  ENU=Item Tracing];
+                      ToolTipML=[DEU=Verfolgt nach, wo eine Chargen- oder Seriennummer, die dem Artikel zugewiesen wurde, verwendet wurde. So können Sie beispielsweise herausfinden, von welcher Charge eine fehlerhafte Komponente herrührte, oder Sie können herausfinden, welche Debitoren Artikel mit der fehlerhaften Komponente erhalten haben.;
+                                 ENU=Trace where a lot or serial number assigned to the item was used, for example, to find which lot a defective component came from or to find all the customers that have received items containing the defective component.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6520;
                       Image=ItemTracing }
       { 1900000003;0 ;ActionContainer;
@@ -444,6 +521,7 @@
                                  ENU=&Phys. Inventory Ledger Entries];
                       ToolTipML=[DEU=Zeigen Sie an, wie viele Einheiten des Artikels bei der letzten physischen Zählung auf Lager waren.;
                                  ENU=View how many units of the item you had in stock at the last physical count.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 390;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
@@ -454,6 +532,9 @@
       { 75      ;3   ;Action    ;
                       CaptionML=[DEU=&Reservierungsposten;
                                  ENU=&Reservation Entries];
+                      ToolTipML=[DEU=Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.;
+                                 ENU=View all reservations that are made for the item, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 497;
                       RunPageView=SORTING(Item No.,Variant Code,Location Code,Reservation Status);
                       RunPageLink=Reservation Status=CONST(Reservation),
@@ -462,6 +543,9 @@
       { 5800    ;3   ;Action    ;
                       CaptionML=[DEU=&Wertposten;
                                  ENU=&Value Entries];
+                      ToolTipML=[DEU=Zeigt die Historie der gebuchten Beträge an, die den Wert des Artikels beeinflussen. Wertposten werden für jede Transaktionen des Artikels erstellt.;
+                                 ENU=View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
@@ -469,6 +553,9 @@
       { 6500    ;3   ;Action    ;
                       CaptionML=[DEU=Artikel&verfolgungsposten;
                                  ENU=Item &Tracking Entries];
+                      ToolTipML=[DEU=Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.;
+                                 ENU=View serial or lot numbers that are assigned to items.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLedger;
                       OnAction=VAR
                                  ItemTrackingDocMgt@1000 : Codeunit 6503;
@@ -479,6 +566,9 @@
       { 11      ;3   ;Action    ;
                       CaptionML=[DEU=&Lagerplatzposten;
                                  ENU=&Warehouse Entries];
+                      ToolTipML=[DEU="Zeigt die Historie der Mengen, die für den Artikel in Lageraktivitäten registriert werden. ";
+                                 ENU="View the history of quantities that are registered for the item in warehouse activities. "];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7318;
                       RunPageView=SORTING(Item No.,Bin Code,Location Code,Variant Code,Unit of Measure Code,Lot No.,Serial No.,Entry Type,Dedicated);
                       RunPageLink=Item No.=FIELD(No.);
@@ -486,9 +576,29 @@
       { 237     ;3   ;Action    ;
                       CaptionML=[DEU=Ausgleichsvorschlag;
                                  ENU=Application Worksheet];
+                      ToolTipML=[DEU=Bearbeiten Sie Artikelausgleiche, die automatisch zwischen Artikelposten während Artikeltransaktionen erstellt werden. Verwenden Sie besondere Funktionen, um Artikelausgleichsposten manuell zurückzunehmen oder zu ändern.;
+                                 ENU=Edit item applications that are automatically created between item ledger entries during item transactions. Use special functions to manually undo or change item application entries.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 521;
                       RunPageLink=Item No.=FIELD(No.);
                       Image=ApplicationWorksheet }
+      { 65      ;3   ;Action    ;
+                      CaptionML=[DEU=Artikeldaten exportieren;
+                                 ENU=Export Item Data];
+                      ToolTipML=[DEU=Verwenden Sie diese Funktion, um Daten zu Artikeln in eine Textdatei zu exportieren. (Sie können diese Datei bei Problemen mit der Lagerabgangsberechnung an Anfragen anfügen.);
+                                 ENU=Use this function to export item related data to text file (you can attach this file to support requests in case you may have issues with costing calculation).];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ExportFile;
+                      OnAction=VAR
+                                 Item@1001 : Record 27;
+                                 ExportItemData@1000 : XMLport 5801;
+                               BEGIN
+                                 Item.SETRANGE("No.","No.");
+                                 CLEAR(ExportItemData);
+                                 ExportItemData.SETTABLEVIEW(Item);
+                                 ExportItemData.RUN;
+                               END;
+                                }
       { 190     ;1   ;ActionGroup;
                       CaptionML=[DEU=Artikel;
                                  ENU=Item] }
@@ -496,8 +606,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(27),
@@ -530,8 +640,8 @@
       { 117     ;2   ;Action    ;
                       CaptionML=[DEU=&Textbausteine;
                                  ENU=E&xtended Texts];
-                      ToolTipML=[DEU=Richten Sie einen zusätzlichen Text für die Beschreibung des Artikels ein. Erweiterter Text kann im Feld "Beschreibung" in Belegzeilen für den Artikel eingefügt werden.;
-                                 ENU=Set up additional text for the description of the item. Extended text can be inserted under the Description field on document lines for the item.];
+                      ToolTipML=[DEU=Wählt einen zusätzlichen Text für die Beschreibung des Artikels aus oder verfasst diesen. Erweiterter Text kann unter dem Feld "Beschreibung" in Belegzeilen für den Artikel eingefügt werden.;
+                                 ENU=Select or set up additional text for the description of the item. Extended text can be inserted under the Description field on document lines for the item.];
                       ApplicationArea=#Suite;
                       RunObject=Page 391;
                       RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
@@ -554,6 +664,8 @@
       { 158     ;2   ;Action    ;
                       CaptionML=[DEU=Ersat&zartikel;
                                  ENU=Substituti&ons];
+                      ToolTipML=[DEU=Zeigen Sie Ersatzartikel an, die eingerichtet sind, um anstelle des Artikels verkauft zu werden.;
+                                 ENU=View substitute items that are set up to be sold instead of the item.];
                       ApplicationArea=#Suite;
                       RunObject=Page 5716;
                       RunPageLink=Type=CONST(Item),
@@ -577,16 +689,16 @@
                                 }
       { 147     ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 146     ;2   ;Action    ;
                       Name=CRMGoToProduct;
                       CaptionML=[DEU=Produkt;
                                  ENU=Product];
-                      ToolTipML=[DEU=Öffnen Sie das gekoppelte Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Open the coupled Microsoft Dynamics CRM product.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Öffnet das gekoppelte Dynamics 365 for Sales-Produkt.;
+                                 ENU=Open the coupled Dynamics 365 for Sales product.];
+                      ApplicationArea=#Suite;
                       Image=CoupledItem;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -597,11 +709,11 @@
       { 144     ;2   ;Action    ;
                       Name=CRMSynchronizeNow;
                       AccessByPermission=TableData 5331=IM;
-                      CaptionML=[DEU=Jetzt synchronisieren;
-                                 ENU=Synchronize Now];
-                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
-                                 ENU=Send updated data to Microsoft Dynamics CRM.];
-                      ApplicationArea=#All;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales.;
+                                 ENU=Send updated data to Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
                       Image=Refresh;
                       OnAction=VAR
                                  CRMIntegrationManagement@1001 : Codeunit 5330;
@@ -614,17 +726,17 @@
                       CaptionML=[@@@=Coupling is a noun;
                                  DEU=Kopplung;
                                  ENU=Coupling];
-                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
-                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Dynamics 365 for Sales record.];
                       Image=LinkAccount }
       { 140     ;3   ;Action    ;
                       Name=ManageCRMCoupling;
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM product.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einem Dynamics 365 for Sales-Produkt.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales product.];
+                      ApplicationArea=#Suite;
                       Image=LinkAccount;
                       OnAction=VAR
                                  CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -637,15 +749,29 @@
                       AccessByPermission=TableData 5331=IM;
                       CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
-                                 ENU=Delete the coupling to a Microsoft Dynamics CRM product.];
-                      ApplicationArea=#All;
+                      ToolTipML=[DEU=Löscht die Kopplung mit einem Dynamics 365 for Sales-Produkt.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales product.];
+                      ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=UnLinkAccount;
                       OnAction=VAR
                                  CRMCouplingManagement@1000 : Codeunit 5331;
                                BEGIN
                                  CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 203     ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die Integrationssynchronisierungsaufträge für die Artikeltabelle an.;
+                                 ENU=View integration synchronization jobs for the item table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
                                END;
                                 }
       { 124     ;1   ;ActionGroup;
@@ -659,6 +785,7 @@
                                  ENU=Items b&y Location];
                       ToolTipML=[DEU=Zeigt eine Liste der Elemente an, angeordnet nach Speicherort.;
                                  ENU=Show a list of items grouped by location.];
+                      ApplicationArea=#Advanced;
                       Image=ItemAvailbyLoc;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"Items by Location",Rec);
@@ -672,8 +799,8 @@
                       Name=<Action110>;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
-                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und die voraussichtliche Lagerebene eines Artikels im Zeitverlauf gemäß den Angebots- und Nachfrageereignissen entwickelt.;
-                                 ENU=View how the actual and projected inventory level of an item will develop over time according to supply and demand events.];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Event;
                       OnAction=BEGIN
@@ -683,8 +810,8 @@
       { 110     ;3   ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
-                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels im Lauf der Zeit gemäß einem angegebenen Zeitintervall an, wie etwa nach Tag, Woche oder Monat.;
-                                 ENU=Show the actual and projected quantity of an item over time according to a specified time interval, such as by day, week or month.];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=Show the projected quantity of the item over time according to time periods, such as day, week, or month.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 157;
                       RunPageLink=No.=FIELD(No.),
@@ -697,8 +824,9 @@
       { 77      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
-                      ToolTipML=[DEU=Zeigen Sie an, wie sich die Lagerebene eines Artikels im Zeitverlauf je nach ausgewählter Variante entwickelt.;
-                                 ENU=View how the inventory level of an item will develop over time according to the variant that you select.];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5414;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -710,6 +838,9 @@
       { 69      ;3   ;Action    ;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       RunObject=Page 492;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -719,10 +850,12 @@
                                   Variant Filter=FIELD(Variant Filter);
                       Image=Warehouse }
       { 67      ;3   ;Action    ;
+                      AccessByPermission=TableData 5870=R;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
-                      ToolTipML=[DEU=Zeigen Sie Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen in zugrunde liegenden Zeilen erstellen können.;
-                                 ENU=View availability figures for BOM items that indicate how many units of a parent you can make based on the availability of child items on underlying lines.];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Assembly;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByBOM);
@@ -731,8 +864,9 @@
       { 74      ;3   ;Action    ;
                       CaptionML=[DEU=Zeitachse;
                                  ENU=Timeline];
-                      ToolTipML=[DEU=Zeigen Sie eine grafische Ansicht des voraussichtlichen Lagerwerts eines Artikels basierend auf zukünftigen Angebots- und Nachfrageereignissen mit oder ohne Planungsvorschlägen an.;
-                                 ENU=View a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions.];
+                      ToolTipML=[DEU=Ruft eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge ab. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
+                                 ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
+                      ApplicationArea=#Advanced;
                       Image=Timeline;
                       OnAction=BEGIN
                                  ShowTimelineFromItem(Rec);
@@ -790,8 +924,9 @@
       { 106     ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Item),
                                   No.=FIELD(No.);
@@ -803,33 +938,27 @@
       { 81      ;2   ;Action    ;
                       CaptionML=[DEU=&Lieferanten;
                                  ENU=Ven&dors];
+                      ToolTipML=[DEU=Zeigt die Liste der Kreditoren an, die den Artikel liefern können, und die jeweilige Vorlaufzeit.;
+                                 ENU=View the list of vendors who can supply the item, and at which lead time.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 114;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
                       Image=Vendor }
-      { 85      ;2   ;Action    ;
-                      CaptionML=[DEU=Sonderpreise festlegen;
-                                 ENU=Set Special Prices];
-                      RunObject=Page 7012;
-                      RunPageView=SORTING(Item No.);
-                      RunPageLink=Item No.=FIELD(No.);
-                      Image=Price }
-      { 86      ;2   ;Action    ;
-                      CaptionML=[DEU=Sonderrabatte festlegen;
-                                 ENU=Set Special Discounts];
-                      RunObject=Page 7014;
-                      RunPageLink=Item No.=FIELD(No.);
-                      Image=LineDiscount }
       { 240     ;2   ;Action    ;
                       CaptionML=[DEU=&Vorauszahlungsprozentsätze;
                                  ENU=Prepa&yment Percentages];
+                      ToolTipML=[DEU="Zeigt die Prozentsätze des Preises an, oder ermöglicht deren Bearbeitung, die als Vorauszahlung beglichen werden können. ";
+                                 ENU="View or edit the percentages of the price that can be paid as a prepayment. "];
+                      ApplicationArea=#Prepayments;
                       RunObject=Page 665;
                       RunPageLink=Item No.=FIELD(No.);
                       Image=PrepaymentPercentages }
-      { 47      ;2   ;Separator  }
       { 87      ;2   ;Action    ;
                       CaptionML=[DEU=Bestellungen;
                                  ENU=Orders];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Bestellungen für den Artikel.;
+                                 ENU=View a list of ongoing orders for the item.];
                       ApplicationArea=#Suite;
                       RunObject=Page 56;
                       RunPageView=SORTING(Document Type,Type,No.);
@@ -839,17 +968,52 @@
       { 191     ;2   ;Action    ;
                       CaptionML=[DEU=Reklamationen;
                                  ENU=Return Orders];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Reklamationen für den Artikel.;
+                                 ENU=Open the list of ongoing return orders for the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6643;
                       RunPageView=SORTING(Document Type,Type,No.);
                       RunPageLink=Type=CONST(Item),
                                   No.=FIELD(No.);
                       Image=ReturnOrder }
-      { 70      ;2   ;Action    ;
-                      CaptionML=[DEU=&Katalogartikel;
-                                 ENU=Nonstoc&k Items];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 5726;
-                      Image=NonStockItem }
+      { 42      ;1   ;ActionGroup;
+                      Name=PurchPricesandDiscounts;
+                      CaptionML=[DEU=Sondereinkaufspreise und -rabatte;
+                                 ENU=Special Purchase Prices & Discounts] }
+      { 86      ;2   ;Action    ;
+                      CaptionML=[DEU=Sonderpreise festlegen;
+                                 ENU=Set Special Prices];
+                      ToolTipML=[DEU=Richten Sie verschiedene Preise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.;
+                                 ENU=Set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 7012;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=Price }
+      { 85      ;2   ;Action    ;
+                      CaptionML=[DEU=Sonderrabatte festlegen;
+                                 ENU=Set Special Discounts];
+                      ToolTipML=[DEU=Richtet verschiedene Rabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.;
+                                 ENU=Set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 7014;
+                      RunPageLink=Item No.=FIELD(No.);
+                      Image=LineDiscount }
+      { 209     ;2   ;Action    ;
+                      Name=PurchPricesDiscountsOverview;
+                      CaptionML=[DEU=Übersicht über Sonderpreise und -rabatte;
+                                 ENU=Special Prices & Discounts Overview];
+                      ToolTipML=[DEU=Zeigt die Sonderpreise und Zeilenrabatte an, die Sie für diesen Artikel gewähren, wenn bestimmte Kriterien erfüllt sind, wie etwa Kreditor, Menge oder Enddatum.;
+                                 ENU=View the special prices and line discounts that you grant for this item when certain criteria are met, such as vendor, quantity, or ending date.];
+                      ApplicationArea=#Suite;
+                      Image=PriceWorksheet;
+                      OnAction=VAR
+                                 PurchasesPriceAndLineDisc@1000 : Page 1346;
+                               BEGIN
+                                 PurchasesPriceAndLineDisc.LoadItem(Rec);
+                                 PurchasesPriceAndLineDisc.RUNMODAL;
+                               END;
+                                }
       { 79      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Verkauf;
                                  ENU=S&ales];
@@ -857,13 +1021,18 @@
       { 300     ;2   ;Action    ;
                       CaptionML=[DEU=&Vorauszahlungsprozentsätze;
                                  ENU=Prepa&yment Percentages];
+                      ToolTipML=[DEU="Zeigt die Prozentsätze des Preises an, oder ermöglicht deren Bearbeitung, die als Vorauszahlung beglichen werden können. ";
+                                 ENU="View or edit the percentages of the price that can be paid as a prepayment. "];
+                      ApplicationArea=#Prepayments;
                       RunObject=Page 664;
                       RunPageLink=Item No.=FIELD(No.);
                       Image=PrepaymentPercentages }
-      { 46      ;2   ;Separator  }
       { 83      ;2   ;Action    ;
                       CaptionML=[DEU=Aufträge;
                                  ENU=Orders];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Bestellungen für den Artikel.;
+                                 ENU=View a list of ongoing orders for the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 48;
                       RunPageView=SORTING(Document Type,Type,No.);
                       RunPageLink=Type=CONST(Item),
@@ -872,19 +1041,25 @@
       { 163     ;2   ;Action    ;
                       CaptionML=[DEU=Reklamationen;
                                  ENU=Return Orders];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Reklamationen für den Artikel.;
+                                 ENU=Open the list of ongoing return orders for the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6633;
                       RunPageView=SORTING(Document Type,Type,No.);
                       RunPageLink=Type=CONST(Item),
                                   No.=FIELD(No.);
                       Image=ReturnOrder }
       { 128     ;1   ;ActionGroup;
-                      CaptionML=[DEU=Montage/Produktion;
-                                 ENU=Assembly/Production];
+                      CaptionML=[DEU=Stückliste;
+                                 ENU=Bill of Materials];
                       Image=Production }
       { 121     ;2   ;Action    ;
                       Name=BOMStructure;
                       CaptionML=[DEU=Struktur;
                                  ENU=Structure];
+                      ToolTipML=[DEU=Zeigt an, welche untergeordneten Artikel in der Montagestückliste oder Fertigungsstückliste eines Artikels verwendet werden. Jede Artikelebene kann erweitert oder reduziert werden, um eine Übersicht oder eine detaillierte Ansicht zu erhalten.;
+                                 ENU=View which child items are used in an item's assembly BOM or production BOM. Each item level can be collapsed or expanded to obtain an overview or detailed view.];
+                      ApplicationArea=#Assembly;
                       Image=Hierarchy;
                       OnAction=VAR
                                  BOMStructure@1000 : Page 5870;
@@ -894,9 +1069,11 @@
                                END;
                                 }
       { 104     ;2   ;Action    ;
-                      Name=CostShares;
                       CaptionML=[DEU=Kostenanteile;
                                  ENU=Cost Shares];
+                      ToolTipML=[DEU=Zeigt, wie die Kosten der zugrunde liegenden Artikel in der Stückliste zu den übergeordneten Artikel berechnet werden. Diese Informationen sind gemäß der Stücklistenstruktur unterteilt, um zu zeigen, welche Kosten auf den jeweiligen Ebenen entstehen. Jede Artikelebene kann erweitert oder reduziert werden, um eine Übersicht oder eine detaillierte Ansicht zu erhalten.;
+                                 ENU=View how the costs of underlying items in the BOM roll up to the parent item. The information is organized according to the BOM structure to reflect at which levels the individual costs apply. Each item level can be collapsed or expanded to obtain an overview or detailed view.];
+                      ApplicationArea=#Assembly;
                       Image=CostBudget;
                       OnAction=VAR
                                  BOMCostShares@1000 : Page 5872;
@@ -910,14 +1087,22 @@
                                  ENU=Assemb&ly];
                       Image=AssemblyBOM }
       { 98      ;3   ;Action    ;
+                      AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=Montagestückliste;
                                  ENU=Assembly BOM];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten der Stückliste an, der die Artikel und Ressourcen erforderlich, um den Montageartikel zu montieren erhalten.;
+                                 ENU=View or edit the bill of material that specifies which items and resources are required to assemble the assembly item.];
+                      ApplicationArea=#Assembly;
                       RunObject=Page 36;
                       RunPageLink=Parent Item No.=FIELD(No.);
                       Image=BOM }
       { 96      ;3   ;Action    ;
+                      AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=Verwendung;
                                  ENU=Where-Used];
+                      ToolTipML=[DEU=Zeigt eine Liste der Stücklisten an, an dem der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Assembly;
                       RunObject=Page 37;
                       RunPageView=SORTING(Type,No.);
                       RunPageLink=Type=CONST(Item),
@@ -927,6 +1112,9 @@
                       AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=Stückl. Einst.-Preis &berechnen;
                                  ENU=Calc. Stan&dard Cost];
+                      ToolTipML=[DEU=Berechnet den Einstandspreis des Artikels durch die Berechnung des Einstandspreises jeder Komponente und Ressource in der Montagestückliste oder der Fertigungsstückliste des Artikels. Der Einstandspreis eines übergeordneten Artikels muss immer gleich der Summe des Gesamtpreises der Komponenten, Halbfabrikate und Ressourcen sein.;
+                                 ENU=Calculate the unit cost of the item by rolling up the unit cost of each component and resource in the item's assembly BOM or production BOM. The unit cost of a parent item must always equals the total of the unit costs of its components, subassemblies, and any resources.];
+                      ApplicationArea=#Assembly;
                       Image=CalculateCost;
                       OnAction=BEGIN
                                  CLEAR(CalculateStdCost);
@@ -937,6 +1125,9 @@
                       AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=Ber. VK-Preis;
                                  ENU=Calc. Unit Price];
+                      ToolTipML=[DEU=Berechnen Sie den VK-Preis basierend auf dem Einstandspreis und dem Deckungsbeitrag in Prozent.;
+                                 ENU=Calculate the unit price based on the unit cost and the profit percentage.];
+                      ApplicationArea=#Assembly;
                       Image=SuggestItemPrice;
                       OnAction=BEGIN
                                  CLEAR(CalculateStdCost);
@@ -950,6 +1141,9 @@
       { 88      ;3   ;Action    ;
                       CaptionML=[DEU=Fertigungsstückliste;
                                  ENU=Production BOM];
+                      ToolTipML=[DEU=Öffnet die Fertigungsstückliste des Artikels, um dessen Komponenten anzuzeigen oder zu bearbeiten.;
+                                 ENU=Open the item's production bill of material to view or edit its components.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000786;
                       RunPageLink=No.=FIELD(Production BOM No.);
                       Image=BOM }
@@ -957,6 +1151,9 @@
                       AccessByPermission=TableData 99000771=R;
                       CaptionML=[DEU=Verwendung;
                                  ENU=Where-Used];
+                      ToolTipML=[DEU=Zeigt eine Liste der Stücklisten an, an dem der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Advanced;
                       Image=Where-Used;
                       OnAction=VAR
                                  ProdBOMWhereUsed@1001 : Page 99000811;
@@ -969,6 +1166,9 @@
                       AccessByPermission=TableData 99000771=R;
                       CaptionML=[DEU=Stückl. Einst.-Preis &berechnen;
                                  ENU=Calc. Stan&dard Cost];
+                      ToolTipML=[DEU=Berechnet den Einstandspreis des Artikels durch die Berechnung des Einstandspreises jeder Komponente und Ressource in der Montagestückliste oder der Fertigungsstückliste des Artikels. Der Einstandspreis eines übergeordneten Artikels muss immer gleich der Summe des Gesamtpreises der Komponenten, Halbfabrikate und Ressourcen sein.;
+                                 ENU=Calculate the unit cost of the item by rolling up the unit cost of each component and resource in the item's assembly BOM or production BOM. The unit cost of a parent item must always equals the total of the unit costs of its components, subassemblies, and any resources.];
+                      ApplicationArea=#Advanced;
                       Image=CalculateCost;
                       OnAction=BEGIN
                                  CLEAR(CalculateStdCost);
@@ -982,6 +1182,9 @@
       { 212     ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatz&inhalt;
                                  ENU=&Bin Contents];
+                      ToolTipML=[DEU=Zeigt die Mengen des Artikels in jedem Lagerplatz an, wenn vorhanden. Hier sehen Sie alle wichtigen Parameter für den Lagerplatzinhalt. Außerdem können Sie in diesem Fenster auch gewisse Parameter für den Lagerplatzinhalt ändern.;
+                                 ENU=View the quantities of the item in each bin where it exists. You can see all the important parameters relating to bin content, and you can modify certain bin content parameters in this window.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7379;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
@@ -989,6 +1192,9 @@
       { 157     ;2   ;Action    ;
                       CaptionML=[DEU=Lagerhalt&ungsdaten;
                                  ENU=Stockkeepin&g Units];
+                      ToolTipML=[DEU="Öffnet die Lagerhaltungsdaten des Artikels zum Anzeigen oder Bearbeiten von Instanzen des Artikels an unterschiedlichen Lagerorten oder mit verschiedenen Varianten. ";
+                                 ENU="Open the item's SKUs to view or edit instances of the item at different locations or with different variants. "];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5701;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
@@ -1000,6 +1206,9 @@
       { 183     ;2   ;Action    ;
                       CaptionML=[DEU=Ser&viceartikel;
                                  ENU=Ser&vice Items];
+                      ToolTipML=[DEU="Zeigt Instanzen des Artikels als Serviceartikel an, wie z. B. Maschinen, die Sie für Debitoren über Serviceaufträge warten oder reparieren. ";
+                                 ENU="View instances of the item as service items, such as machines that you maintain or repair for customers through service orders. "];
+                      ApplicationArea=#Service;
                       RunObject=Page 5988;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
@@ -1008,6 +1217,9 @@
                       AccessByPermission=TableData 5900=R;
                       CaptionML=[DEU=Problembehebung;
                                  ENU=Troubleshooting];
+                      ToolTipML=[DEU=Zeigt Informationen über technische Probleme bei einem Serviceartikel an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit information about technical problems with a service item.];
+                      ApplicationArea=#Service;
                       Image=Troubleshoot;
                       OnAction=VAR
                                  TroubleshootingHeader@1000 : Record 5943;
@@ -1018,6 +1230,9 @@
       { 185     ;2   ;Action    ;
                       CaptionML=[DEU=Lösungsanleitung Einrichtung;
                                  ENU=Troubleshooting Setup];
+                      ToolTipML=[DEU=Zeigt Ihre Einstellungen für die Problembehandlung bei Serviceartikeln an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit your settings for troubleshooting service items.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5993;
                       RunPageLink=Type=CONST(Item),
                                   No.=FIELD(No.);
@@ -1026,25 +1241,23 @@
                       CaptionML=[DEU=Ressourcen;
                                  ENU=Resources];
                       Image=Resource }
-      { 151     ;2   ;ActionGroup;
-                      CaptionML=[DEU=Ressour&cen;
-                                 ENU=R&esource];
-                      Image=Resource }
-      { 187     ;3   ;Action    ;
+      { 187     ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcenqualifikationen;
                                  ENU=Resource Skills];
                       ToolTipML=[DEU=Zeigt die Zuweisung von Qualifikationen zu Ressourcen, Artikeln, Serviceartikelgruppen und Serviceartikeln an. Sie können Qualifikationscodes verwenden, um den Serviceartikeln oder Artikeln, für deren Wartung spezielle Qualifikationen erforderlich sind, qualifizierte Ressourcen zuzuordnen.;
                                  ENU=View the assignment of skills to resources, items, service item groups, and service items. You can use skill codes to allocate skilled resources to service items or items that need special skills for servicing.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6019;
                       RunPageLink=Type=CONST(Item),
                                   No.=FIELD(No.);
                       Image=ResourceSkills }
-      { 188     ;3   ;Action    ;
+      { 188     ;2   ;Action    ;
                       AccessByPermission=TableData 5900=R;
                       CaptionML=[DEU=Qualifizierte Ressourcen;
                                  ENU=Skilled Resources];
                       ToolTipML=[DEU=Zeigt eine Übersicht aller Ressourcen mit Informationen darüber an, ob sie über die erforderlichen Qualifikationen verfügen, um die bestimmte Serviceartikelgruppe, den Artikel oder den Serviceartikel zu bearbeiten.;
                                  ENU=View a list of all registered resources with information about whether they have the skills required to service the particular service item group, item, or service item.];
+                      ApplicationArea=#Advanced;
                       Image=ResourceSkills;
                       OnAction=VAR
                                  ResourceSkill@1001 : Record 5956;
@@ -1068,8 +1281,8 @@
                 GroupType=Group }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
-                           ENU=Specifies the number of the item.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Importance=Additional;
@@ -1088,8 +1301,8 @@
                 ShowMandatory=TRUE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Transaktionen mit dem Artikel nicht gebucht werden können, z. B. weil sich der Artikel in Quarantäne befindet.;
-                           ENU=Specifies that transactions with the item cannot be posted, for example, because the item is in quarantine.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Blocked }
 
@@ -1098,15 +1311,16 @@
                            ENU=Specifies if the item card represents a physical item (Inventory) or a service (Service).];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type;
+                Visible=IsFoundationEnabled;
                 OnValidate=BEGIN
                              EnableControls;
                            END;
                             }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
-                           ENU=Specifies the unit in which the item is held in inventory.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt die Basiseinheit an, in der der Artikel gemessen wird, beispielsweise Stück, Kiste oder Palette. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
+                           ENU=Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Base Unit of Measure";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -1124,15 +1338,16 @@
                 Importance=Additional }
 
     { 135 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Artikel in Verbindung mit dem Senden und Empfangen von elektronischen Belegen an.;
-                           ENU=Specifies the item in connection with electronic document sending and receiving.];
+                ToolTipML=[DEU=Gibt die Global Trade Item Number (GTIN) für den Artikel an. Die GTIN wird beispielsweise verwendet, um Artikel mit Barcodes zu verfolgen oder beim Senden und Empfangen von elektronischen Dokumenten. Die GTIN-Nummer enthält in der Regel einen Produktcode (UPC) oder eine European Article Number (EAN).;
+                           ENU=Specifies the Global Trade Item Number (GTIN) for the item. For example, the GTIN is used with bar codes to track items, and when sending and receiving documents electronically. The GTIN number typically contains a Universal Product Code (UPC), or European Article Number (EAN).];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GTIN;
-                Importance=Additional }
+                Importance=Additional;
+                Enabled=InventoryItemEditable }
 
     { 170 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört.;
-                           ENU=Specifies the category that the item belongs to.];
+                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört. Artikelkategorien enthalten auch alle zugeordneten Artikelattribute.;
+                           ENU=Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item Category Code";
                 OnValidate=BEGIN
@@ -1142,14 +1357,16 @@
                             }
 
     { 168 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält einen Produktgruppencode, der der Artikelkategorie zugeordnet ist.;
-                           ENU=Contains a product group code associated with the item category.];
+                ToolTipML=[DEU=Gibt einen Produktgruppencode an, der der Artikelkategorie zugeordnet ist.;
+                           ENU=Specifies a product group code associated with the item category.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Product Group Code";
                 Visible=FALSE }
 
     { 180 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code der Serviceartikelgruppe, zu der der Artikel gehört.;
-                           ENU=Contains the code of the service item group that the item belongs to.];
+                ToolTipML=[DEU=Gibt den Code der Serviceartikelgruppe an, zu der der Artikel gehört.;
+                           ENU=Specifies the code of the service item group that the item belongs to.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Group";
                 Importance=Additional }
 
@@ -1164,22 +1381,26 @@
                 Name=InventoryGrp;
                 CaptionML=[DEU=Lagerbestand;
                            ENU=Inventory];
+                Visible=NOT IsService;
                 GroupType=Group }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wo der Artikel im Lager zu finden ist.;
-                           ENU=Specifies where to find the item in the warehouse.];
+                ToolTipML=[DEU=Gibt an, wo der Artikel im Lager zu finden ist. Dies dient nur Informationszwecken.;
+                           ENU=Specifies where to find the item in the warehouse. This is informational only.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shelf No." }
 
     { 164 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Artikel aus einem Katalogartikel erstellt wurde.;
                            ENU=Specifies that the item was created from a nonstock item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Created From Nonstock Item";
                 Importance=Additional }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Suchbegriff an.;
-                           ENU=Specifies a search description.];
+                ToolTipML=[DEU=Gibt einen Suchbegriff an, mit dem der Artikel in Listen zu finden ist.;
+                           ENU=Specifies a search description that you use to find the item in lists.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Description";
                 Importance=Additional }
 
@@ -1192,11 +1413,16 @@
                 Importance=Promoted;
                 Visible=IsFoundationEnabled;
                 Enabled=InventoryItemEditable;
-                OnAssistEdit=BEGIN
+                HideValue=IsService;
+                OnAssistEdit=VAR
+                               AdjustInventory@1000 : Page 1327;
+                             BEGIN
                                MODIFY(TRUE);
                                COMMIT;
-                               IF PAGE.RUNMODAL(PAGE::"Adjust Inventory",Rec) = ACTION::LookupOK THEN
-                                 FIND;
+
+                               AdjustInventory.SetItem("No.");
+                               IF AdjustInventory.RUNMODAL IN [ACTION::LookupOK,ACTION::OK] THEN
+                                 GET("No.");
                                CurrPage.UPDATE
                              END;
                               }
@@ -1216,40 +1442,47 @@
                 Enabled=InventoryItemEditable }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels in Bestellungen eingegangen sind, d. h. in ausstehenden Bestellzeilen aufgelistet sind.;
-                           ENU=Shows how many units of the item are inbound on purchase orders, meaning listed on outstanding purchase order lines.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Bestellungen eingegangen sind, d. h. in ausstehenden Bestellzeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are inbound on purchase orders, meaning listed on outstanding purchase order lines.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. on Purch. Order" }
 
     { 172 ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels Fertigungsaufträgen zugeordnet sind, d. h. in ausstehenden Fertigungsauftragszeilen aufgelistet sind.;
-                           ENU=Shows how many units of the item are allocated to production orders, meaning listed on outstanding production order lines.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Fertigungsaufträgen zugeordnet sind, d. h. in ausstehenden Fertigungsauftragszeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated to production orders, meaning listed on outstanding production order lines.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Qty. on Prod. Order" }
 
     { 174 ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels als Fertigungsauftragskomponenten zugeordnet sind, d. h. unter ausstehenden Fertigungsauftragszeilen aufgelistet sind.;
-                           ENU=Shows how many units of the item are allocated as production order components, meaning listed under outstanding production order lines.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels als Fertigungsauftragskomponenten zugeordnet sind, d. h. unter ausstehenden Fertigungsauftragszeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated as production order components, meaning listed under outstanding production order lines.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. on Component Lines" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels Verkaufsaufträgen zugeordnet sind, d. h. in ausstehenden Verkaufsauftragszeilen aufgelistet sind.;
-                           ENU=Shows how many units of the item are allocated to sales orders, meaning listed on outstanding sales orders lines.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Verkaufsaufträgen zugeordnet sind, d. h. in ausstehenden Verkaufsauftragszeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated to sales orders, meaning listed on outstanding sales orders lines.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. on Sales Order" }
 
     { 189 ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels Serviceaufträgen zugeordnet sind, d. h. in ausstehenden Serviceauftragszeilen aufgelistet sind.;
-                           ENU=Shows how many units of the item are allocated to service orders, meaning listed on outstanding service order lines.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Serviceaufträgen zugeordnet sind, d. h. in ausstehenden Serviceauftragszeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated to service orders, meaning listed on outstanding service order lines.];
+                ApplicationArea=#Service;
                 SourceExpr="Qty. on Service Order";
                 Importance=Additional }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels Montageaufträgen zugeordnet sind, d. h. wie viele Einheiten in ausstehenden Montageauftragsköpfen aufgelistet sind.;
-                           ENU=Shows how many units of the item are allocated to assembly orders, which is how many are listed on outstanding assembly order headers.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Montageaufträgen zugeordnet sind, d. h. wie viele Einheiten in ausstehenden Montageauftragsköpfen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated to assembly orders, which is how many are listed on outstanding assembly order headers.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Qty. on Assembly Order";
                 Importance=Additional }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels als Montagekomponenten zugeordnet sind, d. h. wie viele Einheiten in ausstehenden Montageauftragszeilen aufgelistet sind.;
-                           ENU=Shows how many units of the item are allocated as assembly components, which means how many are listed on outstanding assembly order lines.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels als Montagekomponenten zugeordnet sind, d. h. wie viele Einheiten in ausstehenden Montageauftragszeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated as assembly components, which means how many are listed on outstanding assembly order lines.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Qty. on Asm. Component";
                 Importance=Additional }
 
@@ -1261,9 +1494,10 @@
                            ENU=Specifies if a warning is displayed when you enter a quantity on a sales document that brings the item's inventory below zero.];
                 OptionCaptionML=[DEU=Standard (Ja),Nein,Ja;
                                  ENU=Default (Yes),No,Yes];
-                ApplicationArea=#All;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Stockout Warning";
-                Visible=ShowStockoutWarningDefaultYes }
+                Visible=ShowStockoutWarningDefaultYes;
+                Editable=Type <> Type::Service }
 
     { 115 ;2   ;Field     ;
                 Name=StockoutWarningDefaultNo;
@@ -1273,7 +1507,7 @@
                            ENU=Specifies if a warning is displayed when you enter a quantity on a sales document that brings the item's inventory below zero.];
                 OptionCaptionML=[DEU=Standard (Nein),Nein,Ja;
                                  ENU=Default (No),No,Yes];
-                ApplicationArea=#All;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Stockout Warning";
                 Visible=ShowStockoutWarningDefaultNo }
 
@@ -1285,7 +1519,7 @@
                            ENU=Specifies if you can post a transaction that will bring the item's inventory below zero.];
                 OptionCaptionML=[DEU=Standard (Ja),Nein,Ja;
                                  ENU=Default (Yes),No,Yes];
-                ApplicationArea=#All;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prevent Negative Inventory";
                 Importance=Additional;
                 Visible=ShowPreventNegInventoryDefaultYes }
@@ -1298,7 +1532,7 @@
                            ENU=Specifies if you can post a transaction that will bring the item's inventory below zero.];
                 OptionCaptionML=[DEU=Standard (Nein),Nein,Ja;
                                  ENU=Default (No),No,Yes];
-                ApplicationArea=#All;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prevent Negative Inventory";
                 Importance=Additional;
                 Visible=ShowPreventNegInventoryDefaultNo }
@@ -1313,19 +1547,205 @@
     { 235 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Bruttogewicht des Artikels an.;
                            ENU=Specifies the gross weight of the item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gross Weight";
                 Importance=Additional }
 
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Volumen einer Artikeleinheit an.;
+                           ENU=Specifies the volume of one unit of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit Volume" }
+
     { 169 ;1   ;Group     ;
-                Name=Price & Posting;
-                CaptionML=[DEU=Preis und Buchung;
-                           ENU=Price & Posting];
+                Name=Costs & Posting;
+                CaptionML=[DEU=Einstandspreise und Buchung;
+                           ENU=Costs & Posting];
+                GroupType=Group }
+
+    { 167 ;2   ;Group     ;
+                Name=Cost Details;
+                CaptionML=[DEU=Kostendetails;
+                           ENU=Cost Details];
+                GroupType=Group }
+
+    { 24  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der Kostenfluss des Artikels erfasst ist und ob ein tatsächlicher oder budgetierter Wert gebucht und in der Kostenberechnung verwendet wird.;
+                           ENU=Specifies how the item's cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Costing Method";
+                OnValidate=BEGIN
+                             EnableCostingControls;
+                           END;
+                            }
+
+    { 28  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Schätzung verwendet und zu einem späteren Zeitpunkt mit Abweichung angepasst wird. Er wird in der Regel in Montage oder Fertigung verwendet, wenn Kosten abweichen können.;
+                           ENU=Specifies the unit cost that is used as an estimation to be adjusted with variances later. It is typically used in assembly and production where costs can vary.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Standard Cost";
+                Enabled=StandardCostEnable;
+                OnDrillDown=VAR
+                              ShowAvgCalcItem@1000 : Codeunit 5803;
+                            BEGIN
+                              ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Rec)
+                            END;
+                             }
+
+    { 30  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit Cost";
+                Importance=Promoted;
+                Enabled=UnitCostEnable;
+                Editable=UnitCostEditable;
+                OnDrillDown=VAR
+                              ShowAvgCalcItem@1000 : Codeunit 5803;
+                            BEGIN
+                              ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Rec)
+                            END;
+                             }
+
+    { 155 ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Indirect Cost %";
+                Importance=Additional }
+
+    { 32  ;3   ;Field     ;
+                CaptionML=[DEU=Kosten letzter Einkauf;
+                           ENU=Last Purchase Cost];
+                ToolTipML=[DEU=Gibt den aktuellen EK-Preis des Artikels an.;
+                           ENU=Specifies the most recent direct unit cost of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Direct Cost";
+                Importance=Additional }
+
+    { 207 ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels im Lagerbestand fakturiert wurden.;
+                           ENU=Specifies how many units of the item in inventory have been invoiced.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Net Invoiced Qty." }
+
+    { 238 ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Einstandspreis des Artikels automatisch oder manuell reguliert wurde.;
+                           ENU=Specifies whether the item's unit cost has been adjusted, either automatically or manually.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Cost is Adjusted" }
+
+    { 26  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass alle Lagerkosten für diesen Artikel in die Finanzbuchhaltung gebucht wurden.;
+                           ENU=Specifies that all the inventory costs for this item have been posted to the general ledger.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cost is Posted to G/L";
+                Importance=Additional }
+
+    { 211 ;3   ;Field     ;
+                CaptionML=[DEU=Sondereinkaufspreise und -rabatte;
+                           ENU=Special Purch. Prices & Discounts];
+                ToolTipML=[DEU=Gibt Sondereinkaufspreise und Zeilenrabatte für den Artikel an.;
+                           ENU=Specifies special purchase prices and line discounts for the item.];
+                ApplicationArea=#Suite;
+                SourceExpr=SpecialPurchPricesAndDiscountsTxt;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              PurchasePrice@1001 : Record 7012;
+                              PurchaseLineDiscount@1002 : Record 7014;
+                              PurchasesPriceAndLineDisc@1000 : Page 1346;
+                            BEGIN
+                              IF SpecialPurchPricesAndDiscountsTxt = ViewExistingTxt THEN BEGIN
+                                PurchasesPriceAndLineDisc.LoadItem(Rec);
+                                PurchasesPriceAndLineDisc.RUNMODAL;
+                                EXIT;
+                              END;
+
+                              CASE STRMENU(STRSUBSTNO('%1,%2',CreateNewSpecialPriceTxt,CreateNewSpecialDiscountTxt),1,'') OF
+                                1:
+                                  BEGIN
+                                    PurchasePrice.SETRANGE("Item No.","No.");
+                                    PAGE.RUNMODAL(PAGE::"Purchase Prices",PurchasePrice);
+                                  END;
+                                2:
+                                  BEGIN
+                                    PurchaseLineDiscount.SETRANGE("Item No.","No.");
+                                    PAGE.RUNMODAL(PAGE::"Purchase Line Discounts",PurchaseLineDiscount);
+                                  END;
+                              END;
+
+                              UpdateSpecialPricesAndDiscountsTxt;
+                            END;
+                             }
+
+    { 176 ;2   ;Group     ;
+                Name=Posting Details;
+                CaptionML=[DEU=Buchungsdetails;
+                           ENU=Posting Details];
+                GroupType=Group }
+
+    { 95  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Prod. Posting Group";
+                Importance=Promoted;
+                ShowMandatory=TRUE }
+
+    { 66  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Prod. Posting Group";
+                Importance=Additional;
+                ShowMandatory=TRUE }
+
+    { 40  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt Verknüpfungen zwischen den Geschäftstransaktionen, die für den Artikel gebucht wurden, und einem Lagerkonto in der Finanzbuchhaltung an, um Beträge für diese Artikelart zu gruppieren.;
+                           ENU=Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inventory Posting Group";
+                Importance=Promoted;
+                Editable=InventoryItemEditable;
+                ShowMandatory=InventoryItemEditable }
+
+    { 136 ;3   ;Field     ;
+                CaptionML=[DEU=Standard-Abgrenzungsvorlage;
+                           ENU=Default Deferral Template];
+                ToolTipML=[DEU=Gibt an, wie Einnahmen oder Ausgaben für den Artikel vorgabemäßig in andere Buchhaltungsperioden abgegrenzt werden.;
+                           ENU=Specifies how revenue or expenses for the item are deferred to other accounting periods by default.];
+                ApplicationArea=#Suite;
+                SourceExpr="Default Deferral Template Code" }
+
+    { 177 ;2   ;Group     ;
+                Name=ForeignTrade;
+                CaptionML=[DEU=Außenhandel;
+                           ENU=Foreign Trade];
+                GroupType=Group }
+
+    { 62  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Zollposition des Artikels an.;
+                           ENU=Specifies a code for the item's tariff number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tariff No." }
+
+    { 93  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code des Landes/der Region an, in dem/der der Artikel hergestellt oder verarbeitet wurde.;
+                           ENU=Specifies a code for the country/region where the item was produced or processed.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Country/Region of Origin Code";
+                Importance=Additional }
+
+    { 1905885101;1;Group  ;
+                Name=Prices & Sales;
+                CaptionML=[DEU=Preise und Verkauf;
+                           ENU=Prices & Sales];
                 GroupType=Group }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels in MW an.;
-                           ENU=Specifies the price for one unit of the item, in LCY.];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Unit Price";
                 Importance=Promoted;
                 Editable=PriceEditable }
@@ -1351,8 +1771,8 @@
                             }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob das Feld "DB %", das Feld "VK-Preis" oder keines dieser Felder berechnet und ausgefüllt wird.;
-                           ENU=Specifies if the Profit Percentage field, the Unit Price field, or neither field is calculated and filled.];
+                ToolTipML=[DEU=Gibt die Beziehung zwischen den Feldern "Einstandspreis", "VK-Preis" und "DB %" für diesen Artikel an.;
+                           ENU=Specifies the relationship between the Unit Cost, Unit Price, and Profit Percentage fields associated with this item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Price/Profit Calculation";
                 Importance=Additional;
@@ -1362,20 +1782,27 @@
                             }
 
     { 181 ;2   ;Field     ;
-                CaptionML=[DEU=Sonderpreise und -rabatte;
-                           ENU=Special Prices & Discounts];
+                ToolTipML=[DEU=Gibt die Gewinnspanne an, mit der Sie den Artikel verkaufen möchten. Sie können einen Deckungsbeitrag in Prozent manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" eingeben lassen.;
+                           ENU=Specifies the profit margin that you want to sell the item at. You can enter a profit percentage manually or have it entered according to the Price/Profit Calculation field];
+                ApplicationArea=#Basic,#Suite;
+                DecimalPlaces=2:2;
+                SourceExpr="Profit %";
+                Editable=ProfitEditable }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Sonderverkaufspreise und -rabatte;
+                           ENU=Special Sales Prices & Discounts];
                 ToolTipML=[DEU=Gibt Sonderpreise und Zeilenrabatte für den Artikel an.;
                            ENU=Specifies special prices and line discounts for the item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=SpecialPricesAndDiscountsTxt;
-                Importance=Promoted;
                 Editable=FALSE;
                 OnDrillDown=VAR
                               SalesPrice@1001 : Record 7002;
                               SalesLineDiscount@1002 : Record 7004;
                               SalesPriceAndLineDiscounts@1000 : Page 1345;
                             BEGIN
-                              IF SpecialPricesAndDiscountsTxt = ViewOrChangeExistingTxt THEN BEGIN
+                              IF SpecialPricesAndDiscountsTxt = ViewExistingTxt THEN BEGIN
                                 SalesPriceAndLineDiscounts.InitPage(TRUE);
                                 SalesPriceAndLineDiscounts.LoadItem(Rec);
                                 SalesPriceAndLineDiscounts.RUNMODAL;
@@ -1395,36 +1822,10 @@
                                     PAGE.RUNMODAL(PAGE::"Sales Line Discounts",SalesLineDiscount);
                                   END;
                               END;
+
+                              UpdateSpecialPricesAndDiscountsTxt;
                             END;
                              }
-
-    { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Gewinnspanne an, mit der Sie den Artikel verkaufen möchten.;
-                           ENU=Specifies the profit margin you want to sell the item at.];
-                ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=2:2;
-                SourceExpr="Profit %";
-                Editable=ProfitEditable }
-
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lagerwert pro Einheit des Artikels an.;
-                           ENU=Specifies the cost per unit of the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Unit Cost";
-                Enabled=UnitCostEnable;
-                Editable=UnitCostEditable;
-                OnDrillDown=VAR
-                              ShowAvgCalcItem@1000 : Codeunit 5803;
-                            BEGIN
-                              ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Rec)
-                            END;
-                             }
-
-    { 153 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die indirekten Kosten des Artikels als absoluten Betrag an.;
-                           ENU=Specifies the item's indirect cost as an absolute amount.];
-                SourceExpr="Overhead Rate";
-                Importance=Additional }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Artikel in der Berechnung eines Rechnungsrabatts auf Belegen enthalten ist, in denen der Artikel gehandelt wird.;
@@ -1440,137 +1841,16 @@
                 SourceExpr="Item Disc. Group";
                 Importance=Additional }
 
-    { 167 ;2   ;Group     ;
-                Name=Cost Details;
-                CaptionML=[DEU=Kostendetails;
-                           ENU=Cost Details];
-                GroupType=Group }
-
-    { 24  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie der Kostenfluss des Artikels erfasst ist und ob ein tatsächlicher oder budgetierter Wert gebucht und in der Kostenberechnung verwendet wird.;
-                           ENU=Specifies how the item's cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.];
-                SourceExpr="Costing Method";
-                Importance=Additional;
-                OnValidate=BEGIN
-                             EnableCostingControls;
-                           END;
-                            }
-
-    { 155 ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den Prozentsatz des EK-Preises des Artikels an, aus dem indirekte Kosten entstehen, wie Fracht und Lagerdurchlauf.;
-                           ENU=Specifies the percentage of the item's direct unit cost that makes up indirect costs, such as freight and warehouse handling.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Indirect Cost %";
-                Importance=Additional }
-
-    { 32  ;3   ;Field     ;
-                CaptionML=[DEU=Kosten letzter Einkauf;
-                           ENU=Last Purchase Cost];
-                ToolTipML=[DEU=Gibt den aktuellen EK-Preis des Artikels an.;
-                           ENU=Specifies the most recent direct unit cost of the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Last Direct Cost";
-                Importance=Additional }
-
-    { 176 ;2   ;Group     ;
-                Name=Financial Details;
-                CaptionML=[DEU=Finanzielle Details;
-                           ENU=Financial Details];
-                GroupType=Group }
-
-    { 95  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe des Artikels an. Verknüpft Geschäftstransaktionen für diesen Artikel mit der Finanzbuchhaltung, um den Wert des Handels mit dem Artikel zu erhalten.;
-                           ENU=Specifies the item's general product posting group. It links business transactions made for this item with the general ledger to account for the value of trade with the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Gen. Prod. Posting Group";
-                Importance=Additional;
-                ShowMandatory=TRUE }
-
-    { 66  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an. Verknüpft Geschäftstransaktionen für diesen Artikel mit der Finanzbuchhaltung, um die MwSt.-Beträge anzugeben, die das Ergebnis des Handels mit dem Artikel sind.;
-                           ENU=Specifies the VAT product posting group. Links business transactions made for this item with the general ledger, to account for VAT amounts resulting from trade with the item.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="VAT Prod. Posting Group";
-                Importance=Additional;
-                ShowMandatory=TRUE }
-
-    { 40  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Lagerbuchungsgruppe an. Verknüpft die Geschäftstransaktionen, die für den Artikel mit einem Lagerkonto in der Finanzbuchhaltung gebucht werden, um Beträge für diese Artikelart zu gruppieren.;
-                           ENU=Specifies the inventory posting group. Links business transactions made for the item with an inventory account in the general ledger, to group amounts for that item type.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Inventory Posting Group";
-                Importance=Additional;
-                Editable=InventoryItemEditable;
-                ShowMandatory=InventoryItemEditable }
-
-    { 177 ;2   ;Group     ;
-                Name=ForeignTrade;
-                CaptionML=[DEU=Außenhandel;
-                           ENU=Foreign Trade];
-                GroupType=Group }
-
-    { 62  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für die Zollposition des Artikels an.;
-                           ENU=Specifies a code for the item's tariff number.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Tariff No.";
-                Importance=Additional }
-
-    { 93  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code des Landes/der Region an, in dem/der der Artikel hergestellt oder verarbeitet wurde.;
-                           ENU=Specifies a code for the country/region where the item was produced or processed.];
-                SourceExpr="Country/Region of Origin Code";
-                Importance=Additional }
-
-    { 1905885101;1;Group  ;
-                CaptionML=[DEU=Fakturierung;
-                           ENU=Invoicing] }
-
-    { 238 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Einstandspreis des Artikels automatisch oder manuell reguliert wurde.;
-                           ENU=Specifies whether the item's unit cost has been adjusted, either automatically or manually.];
-                SourceExpr="Cost is Adjusted" }
-
-    { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass alle Lagerkosten für diesen Artikel in die Finanzbuchhaltung gebucht wurden.;
-                           ENU=Specifies that all the inventory costs for this item have been posted to the general ledger.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Cost is Posted to G/L" }
-
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Standardkennzahl verwendet wird.;
-                           ENU=Specifies the unit cost that is used as a standard measure.];
-                SourceExpr="Standard Cost";
-                Enabled=StandardCostEnable;
-                OnDrillDown=VAR
-                              ShowAvgCalcItem@1000 : Codeunit 5803;
-                            BEGIN
-                              ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Rec)
-                            END;
-                             }
-
-    { 136 ;2   ;Field     ;
-                CaptionML=[DEU=Standard-Abgrenzungsvorlage;
-                           ENU=Default Deferral Template];
-                ToolTipML=[DEU=Gibt an, wie Einnahmen oder Ausgaben für den Artikel vorgabemäßig in andere Buchhaltungsperioden abgegrenzt werden.;
-                           ENU=Specifies how revenue or expenses for the item are deferred to other accounting periods by default.];
-                ApplicationArea=#Suite;
-                SourceExpr="Default Deferral Template Code" }
-
-    { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels im Lagerbestand fakturiert wurden.;
-                           ENU=Specifies that how many units of the item in inventory have been invoiced.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Net Invoiced Qty." }
-
     { 73  ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den beim Verkauf des Artikels verwendeten Einheitencode.;
-                           ENU=Contains the unit of measure code used when you sell the item.];
+                ToolTipML=[DEU=Gibt den beim Verkauf des Artikels verwendeten Einheitencode an.;
+                           ENU=Specifies the unit of measure code used when you sell the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Unit of Measure" }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die ID eines Benutzers an, der im Fenster "Ausgleichsvorschlag" arbeitet.;
                            ENU=Specifies the ID of a user who is working in the Application Worksheet window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Application Wksh. User ID";
                 Importance=Additional;
                 Visible=FALSE }
@@ -1582,12 +1862,14 @@
     { 133 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn der Artikel aufgefüllt werden muss.;
                            ENU=Specifies the type of supply order created by the planning system when the item needs to be replenished.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Replenishment System";
                 Importance=Promoted }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
                            ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Lead Time Calculation" }
 
     { 229 ;2   ;Group     ;
@@ -1603,11 +1885,13 @@
     { 52  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
                            ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor Item No." }
 
     { 99  ;3   ;Field     ;
-                ToolTipML=[DEU=Enthält den beim Kauf des Artikels verwendeten Einheitencode.;
-                           ENU=Contains the unit of measure code used when you purchase the item.];
+                ToolTipML=[DEU=Gibt den beim Kauf des Artikels verwendeten Einheitencode an.;
+                           ENU=Specifies the unit of measure code used when you purchase the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Purch. Unit of Measure" }
 
     { 230 ;2   ;Group     ;
@@ -1615,38 +1899,52 @@
                            ENU=Production] }
 
     { 227 ;3   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob zusätzliche Aufträge für verknüpfte Komponenten berechnet werden.;
-                           ENU=Defines whether additional orders for any related components are calculated.];
+                ToolTipML=[DEU=Gibt an, ob zusätzliche Aufträge für verknüpfte Komponenten berechnet werden.;
+                           ENU=Specifies if additional orders for any related components are calculated.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Manufacturing Policy" }
 
     { 137 ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Arbeitsplans an.;
-                           ENU=Specifies the number of the routing.];
+                ToolTipML=[DEU=Gibt die Nummer der Produktionsbestellung an, in der der Artikels verwendet wird.;
+                           ENU=Specifies the number of the production routing that the item is used in.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing No." }
 
     { 139 ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Fertigungsstückliste an.;
-                           ENU=Specifies the number of the production BOM.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels in der Fertigungsstückliste an.;
+                           ENU=Specifies the number of the production BOM that the item represents.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Production BOM No." }
 
     { 141 ;3   ;Field     ;
-                ToolTipML=[DEU=Definiert, wie berechnete Verbrauchsmengen gerundet werden, wenn sie in FA-Verbrauchs Buch.-Blattzeilen eingegeben werden.;
-                           ENU=Defines how calculated consumption quantities are rounded when entered on consumption journal lines.];
+                ToolTipML=[DEU=Gibt an, wie berechnete Verbrauchsmengen gerundet werden, wenn sie in FA-Verbrauchs-Buch.-Blattzeilen eingegeben werden.;
+                           ENU=Specifies how calculated consumption quantities are rounded when entered on consumption journal lines.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Rounding Precision" }
 
     { 143 ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Methode an, die für die Berechnung und Bearbeitung des Verbrauchs des Artikels als Komponente in Produktionsprozessen verwendet wird.;
-                           ENU=Specifies the method used to calculate and handle the consumption of the item as a component in production processes.];
+                ToolTipML=[DEU=Gibt an, wie der Verbrauch des Artikels (Komponente) berechnet und in Produktionsprozessen abgewickelt wird. Manuell: Geben Sie den Verbrauch manuell in das Verbrauchs Buch.-Blatt ein, und buchen Sie ihn. Vorwärts: Bucht den Verbrauch automatisch entsprechend den Fertigungsauftragskomponentenzeilen zu Beginn des ersten Arbeitsgangs. Rückwärts: Berechnet und bucht automatisch den Verbrauch entsprechend den Fertigungsauftragskomponentenzeilen am Ende des Fertigungsauftrags. Kommiss. + Vorwärts/Kommiss. + Rückwärts: Variationen mit Logistik.;
+                           ENU=Specifies how consumption of the item (component) is calculated and handled in production processes. Manual: Enter and post consumption in the consumption journal manually. Forward: Automatically posts consumption according to the production order component lines when the first operation starts. Backward: Automatically calculates and posts consumption according to the production order component lines when the production order is finished. Pick + Forward / Pick + Backward: Variations with warehousing.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Flushing Method" }
+
+    { 153 ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die indirekten Kosten des Artikels als absoluten Betrag an.;
+                           ENU=Specifies the item's indirect cost as an absolute amount.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Overhead Rate";
+                Importance=Additional }
 
     { 118 ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
                            ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap %" }
 
     { 145 ;3   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, wie viele Einheiten des Artikels in einem Fertigungsarbeitsgang standardmäßig verarbeitet werden.;
                            ENU=Specifies how many units of the item are processed in one production operation by default.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Lot Size" }
 
     { 13  ;2   ;Group     ;
@@ -1657,12 +1955,24 @@
     { 15  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Standardbestellfluss verwendet wird, um diesen Montageartikel zu liefern.;
                            ENU=Specifies which default order flow is used to supply this assembly item.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Assembly Policy" }
 
     { 8   ;3   ;Field     ;
+                AccessByPermission=TableData 90=R;
                 ToolTipML=[DEU=Gibt an, ob der Artikel eine Montagestückliste ist.;
-                           ENU=Indicates if the item is an assembly BOM.];
-                SourceExpr="Assembly BOM" }
+                           ENU=Specifies if the item is an assembly BOM.];
+                ApplicationArea=#Assembly;
+                SourceExpr="Assembly BOM";
+                OnDrillDown=VAR
+                              BOMComponent@1000 : Record 90;
+                            BEGIN
+                              COMMIT;
+                              BOMComponent.SETRANGE("Parent Item No.","No.");
+                              PAGE.RUN(PAGE::"Assembly BOM",BOMComponent);
+                              CurrPage.UPDATE;
+                            END;
+                             }
 
     { 1901343701;1;Group  ;
                 CaptionML=[DEU=Planung;
@@ -1671,6 +1981,7 @@
     { 125 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Wiederbeschaffungsverfahren an.;
                            ENU=Specifies the reordering policy.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reordering Policy";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -1680,24 +1991,28 @@
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Reservierungen für diesen Artikel vorgenommen werden können.;
-                           ENU=Indicates whether the program will allow reservations to be made for this item.];
+                           ENU=Specifies whether the program will allow reservations to be made for this item.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Reserve;
                 Importance=Additional }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob und wie Bedarfsverursacherposten zwischen Vorrat und dem zugehörigen Bedarf erstellt und verwaltet werden.;
                            ENU=Specifies if and how order tracking entries are created and maintained between supply and its corresponding demand.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Order Tracking Policy";
                 Importance=Promoted }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Lagerhaltungsdaten für diesen Artikel vorhanden sind.;
-                           ENU=Specifies that a SKU exists for this item.];
+                           ENU=Specifies that a stockkeeping unit exists for this item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Stockkeeping Unit Exists" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Zeitspanne an, innerhalb derer vom Planungssystem nicht vorgeschlagen werden soll, bestehende Beschaffungsaufträge in der Planung vorzuverlegen.;
                            ENU=Specifies a period of time during which you do not want the planning system to propose to reschedule existing supply orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Dampener Period";
                 Importance=Additional;
                 Enabled=DampenerPeriodEnable }
@@ -1705,6 +2020,7 @@
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Toleranzmenge an, um unwichtige Änderungsvorschläge für eine vorhandene Lieferung zu sperren, wenn die Änderungsmenge die Toleranzmenge nicht übersteigt.;
                            ENU=Specifies a dampener quantity to block insignificant change suggestions for an existing supply, if the change quantity is lower than the dampener quantity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Dampener Quantity";
                 Importance=Additional;
                 Enabled=DampenerQtyEnable }
@@ -1712,17 +2028,20 @@
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, ob der Artikel in Verfügbarkeitsberechnungen berücksichtigt wird, um ein Lieferdatum für einen übergeordneten Artikel zuzusagen.;
                            ENU=Specifies if the item is included in availability calculations to promise a shipment date for its parent item.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Critical }
 
     { 51  ;2   ;Field     ;
-                ToolTipML=[DEU=Definiert eine Datumsformel, die einen Sicherheitszuschlag Beschaffungszeit angibt, der als Pufferzeit für Verzögerungen bei der Produktion und andere Verzögerungen verwendet werden kann.;
-                           ENU=Defines a date formula to indicate a safety lead time that can be used as a buffer period for production and other delays.];
+                ToolTipML=[DEU=Gibt eine Datumsformel an, die einen Sicherheitszuschlag zur Beschaffungszeit angibt, der als Pufferzeit für Verzögerungen bei der Produktion und andere Verzögerungen verwendet werden kann.;
+                           ENU=Specifies a date formula to indicate a safety lead time that can be used as a buffer period for production and other delays.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Safety Lead Time";
                 Enabled=SafetyLeadTimeEnable }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Definiert eine Menge, die immer im Lager verfügbar sein soll, um gegen Schwankungen von Bedarf und Angebot während der Beschaffungszeit geschützt zu sein.;
-                           ENU=Defines a quantity of stock to have in inventory to protect against supply-and-demand fluctuations during replenishment lead time.];
+                ToolTipML=[DEU=Gibt eine Menge an, die immer im Lager verfügbar sein sollte, um gegen Schwankungen von Bedarf und Angebot während der Beschaffungszeit geschützt zu sein.;
+                           ENU=Specifies a quantity of stock to have in inventory to protect against supply-and-demand fluctuations during replenishment lead time.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Safety Stock Quantity";
                 Enabled=SafetyStockQtyEnable }
 
@@ -1732,8 +2051,9 @@
                 GroupType=Group }
 
     { 45  ;3   ;Field     ;
-                ToolTipML=[DEU=Schließt den Lagerbestand in den Verfügbarkeitssaldo ein, wenn Ersatzaufträge berechnet werden.;
-                           ENU=Includes inventory in the projected available balance when replenishment orders are calculated.];
+                ToolTipML=[DEU=Gibt an, dass die Lagerbestandsmenge im Verfügbarkeitssaldo enthalten ist, wenn Ersatzaufträge berechnet werden.;
+                           ENU=Specifies that the inventory quantity is included in the projected available balance when replenishment orders are calculated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Include Inventory";
                 Enabled=IncludeInventoryEnable;
                 OnValidate=BEGIN
@@ -1742,14 +2062,16 @@
                             }
 
     { 27  ;3   ;Field     ;
-                ToolTipML=[DEU=Definiert eine Periode, in der mehrere Bedarfsposten in einen Beschaffungsauftrag kumuliert werden, wenn Sie das Los-für-Los-Wiederbeschaffungsverfahren verwenden.;
-                           ENU=Defines a period in which multiple demands are accumulated into one supply order when you use the Lot-for-Lot reordering policy.];
+                ToolTipML=[DEU=Gibt eine Periode an, in der mehrere Bedarfsposten in einen Beschaffungsauftrag kumuliert werden, wenn Sie das Los-für-Los-Wiederbeschaffungsverfahren verwenden.;
+                           ENU=Specifies a period in which multiple demands are accumulated into one supply order when you use the Lot-for-Lot reordering policy.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Lot Accumulation Period";
                 Enabled=LotAccumulationPeriodEnable }
 
     { 41  ;3   ;Field     ;
                 ToolTipML=[DEU=Definiert eine Periode, innerhalb der jeder Vorschlag, ein Lieferdatum zu ändern, immer aus einer Aktion "Neu berechnen" und nie aus einer Aktion "Abbrechen + Neu" besteht.;
-                           ENU=Defines a period within which any suggestion to change a supply date always consists of a Reschedule action and never a Cancel + New action.];
+                           ENU=Specifies a period within which any suggestion to change a supply date always consists of a Reschedule action and never a Cancel + New action.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Rescheduling Period";
                 Enabled=ReschedulingPeriodEnable }
 
@@ -1758,34 +2080,34 @@
                            ENU=Reorder-Point Parameters];
                 GroupType=Group }
 
-    { 65  ;3   ;Group     ;
-                GroupType=GridLayout;
-                Layout=Rows }
-
-    { 64  ;4   ;Group     ;
+    { 64  ;3   ;Group     ;
                 GroupType=Group }
 
-    { 37  ;5   ;Field     ;
+    { 37  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Bestand an, der den Lagerbestand festlegt, bei dessen Unterschreitung der Artikel beschafft werden muss.;
                            ENU=Specifies a stock quantity that sets the inventory below the level that you must replenish the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reorder Point";
                 Enabled=ReorderPointEnable }
 
-    { 35  ;5   ;Field     ;
+    { 35  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt eine für alle Bestellvorschläge zu verwendende Standardlosgröße an.;
                            ENU=Specifies a standard lot size quantity to be used for all order proposals.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reorder Quantity";
                 Enabled=ReorderQtyEnable }
 
-    { 33  ;5   ;Field     ;
+    { 33  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Menge an, die Sie als maximalen Lagerbestand verwenden möchten.;
                            ENU=Specifies a quantity that you want to use as a maximum inventory level.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Maximum Inventory";
                 Enabled=MaximumInventoryEnable }
 
     { 31  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Menge an, um die der voraussichtliche Lagerbestand den Minimalbestand überschreiten darf, bevor das System vorschlägt, die Beschaffungsaufträge zu vermindern.;
                            ENU=Specifies a quantity you allow projected inventory to exceed the reorder point, before the system suggests to decrease supply orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Overflow Level";
                 Importance=Additional;
                 Enabled=OverflowLevelEnable }
@@ -1793,6 +2115,7 @@
     { 29  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Zeitraum an, der den mit den Wiederbeschaffungsverfahren "Feste Bestellmenge" oder "Auffüllen auf Maximalbestand" verwendeten wiederkehrenden Planungszeitraum festlegt.;
                            ENU=Specifies a time period that defines the recurring planning horizon used with Fixed Reorder Qty. or Maximum Qty. reordering policies.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Time Bucket";
                 Importance=Additional;
                 Enabled=TimeBucketEnable }
@@ -1802,28 +2125,27 @@
                            ENU=Order Modifiers];
                 GroupType=Group }
 
-    { 60  ;3   ;Group     ;
-                GroupType=GridLayout;
-                Layout=Rows }
-
-    { 61  ;4   ;Group     ;
+    { 61  ;3   ;Group     ;
                 GroupType=Group }
 
-    { 25  ;5   ;Field     ;
-                ToolTipML=[DEU=Legt eine minimal erlaubte Menge für einen Artikelauftragsvorschlag fest.;
-                           ENU=Defines a minimum allowable quantity for an item order proposal.];
+    { 25  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt eine erlaubte Mindestmenge für einen Artikelauftragsvorschlag an.;
+                           ENU=Specifies a minimum allowable quantity for an item order proposal.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Minimum Order Quantity";
                 Enabled=MinimumOrderQtyEnable }
 
-    { 23  ;5   ;Field     ;
+    { 23  ;4   ;Field     ;
                 ToolTipML=[DEU=Gibt eine maximal erlaubte Menge für einen Artikelauftragsvorschlag an.;
                            ENU=Specifies a maximum allowable quantity for an item order proposal.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Maximum Order Quantity";
                 Enabled=MaximumOrderQtyEnable }
 
-    { 21  ;5   ;Field     ;
-                ToolTipML=[DEU=Definiert einen Parameter, der vom Planungssystem verwendet wird, um die Menge geplanter Beschaffungsaufträge zu ändern.;
-                           ENU=Defines a parameter used by the planning system to modify the quantity of planned supply orders.];
+    { 21  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Parameter an, der vom Planungssystem verwendet wird, um die Menge geplanter Beschaffungsaufträge zu ändern.;
+                           ENU=Specifies a parameter used by the planning system to modify the quantity of planned supply orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Order Multiple";
                 Enabled=OrderMultipleEnable }
 
@@ -1832,24 +2154,28 @@
                            ENU=Item Tracking] }
 
     { 225 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code, der angibt, wie der Artikel im Bestand verfolgt wird.;
-                           ENU=Contains the code that indicates how the program will track the item in inventory.];
+                ToolTipML=[DEU=Gibt an, wie dem Artikel zugewiesene Serien- oder Chargennummern in der Lieferkette nachverfolgt werden.;
+                           ENU=Specifies how serial or lot numbers assigned to the item are tracked in the supply chain.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Item Tracking Code";
                 Importance=Promoted }
 
     { 210 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Nummernseriencode an, der für die fortlaufende Seriennummernvergabe an gefertigte Artikel verwendet werden soll.;
                            ENU=Specifies a number series code to assign consecutive serial numbers to items produced.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial Nos." }
 
     { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Nummernseriencode, der bei der Zuordnung von Chargennummern verwendet wird.;
-                           ENU=Contains the number series code that will be used when assigning lot numbers.];
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der bei der Zuordnung von Chargennummern verwendet wird.;
+                           ENU=Specifies the number series code that will be used when assigning lot numbers.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot Nos." }
 
     { 71  ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält die Formel, nach der das Ablaufdatum in der Artikelverfolgungszeile berechnet wird.;
-                           ENU=Contains the formula for calculating the expiration date on the item tracking line.];
+                ToolTipML=[DEU=Gibt die Formel an, nach der das Ablaufdatum in der Artikelverfolgungszeile berechnet wird.;
+                           ENU=Specifies the formula for calculating the expiration date on the item tracking line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Calculation" }
 
     { 1907509201;1;Group  ;
@@ -1859,56 +2185,71 @@
     { 215 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerklassencode für den Artikel an.;
                            ENU=Specifies the warehouse class code for the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Warehouse Class Code" }
 
     { 213 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code des Hilfsmittels, das Lagermitarbeiter bei Arbeitsprozessen mit dem Artikel einsetzen müssen.;
-                           ENU=Contains the code of the equipment that warehouse employees must use when handling the item.];
+                ToolTipML=[DEU=Gibt den Code des Hilfsmittels an, das Lagermitarbeiter bei Arbeitsprozessen mit dem Artikel einsetzen müssen.;
+                           ENU=Specifies the code of the equipment that warehouse employees must use when handling the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Special Equipment Code";
                 Importance=Additional }
 
     { 206 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code der Einlagerungsvorlage, mittels derer die Anwendung die am besten geeignete Zone und Lagerplatz für die Einlagerung des Artikels nach dem Wareneingang bestimmt.;
-                           ENU=Contains the code of the put-away template by which the program determines the most appropriate zone and bin for storage of the item after receipt.];
+                ToolTipML=[DEU=Gibt den Code der Einlagerungsvorlage an, mittels derer die Anwendung die am besten geeignete Zone und Lagerplatz für die Einlagerung des Artikels nach dem Wareneingang bestimmt.;
+                           ENU=Specifies the code of the put-away template by which the program determines the most appropriate zone and bin for storage of the item after receipt.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Put-away Template Code" }
 
     { 204 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code der Artikeleinheit, der für die Einlagerung verwendet werden soll.;
-                           ENU=Contains the code of the item unit of measure in which the program will put the item away.];
+                ToolTipML=[DEU=Gibt den Code der Artikeleinheit an, der für die Einlagerung verwendet werden soll.;
+                           ENU=Specifies the code of the item unit of measure in which the program will put the item away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Put-away Unit of Measure Code";
                 Importance=Promoted }
 
     { 202 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält den Code der Inventurhäufigkeit, die angibt, wie oft der Artikel über eine Inventur erfasst werden soll.;
-                           ENU=Contains the code of the counting period that indicates how often you want to count the item in a physical inventory.];
+                ToolTipML=[DEU=Gibt den Code der Inventurhäufigkeit an, die angibt, wie oft die Artikel über eine Inventur erfasst werden sollen.;
+                           ENU=Specifies the code of the counting period that indicates how often you want to count the item in a physical inventory.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Phys Invt Counting Period Code";
                 Importance=Promoted }
 
     { 200 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält das Datum, an dem zuletzt die Ergebnisse einer Inventur für den Artikel in den Artikelposten gebucht wurden.;
-                           ENU=Contains the date on which you last posted the results of a physical inventory for the item to the item ledger.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem zuletzt die Ergebnisse einer Inventur für den Artikel in den Artikelposten gebucht wurden.;
+                           ENU=Specifies the date on which you last posted the results of a physical inventory for the item to the item ledger.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Last Phys. Invt. Date" }
 
     { 198 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält das Datum, an dem Sie die Inventurhäufigkeit zuletzt berechnet haben. Es wird aktualisiert, wenn Sie die Funktion "Inventurhäufigkeit berechnen" verwenden.;
-                           ENU=Contains the last date on which you calculated the counting period. It is updated when you use the function Calculate Counting Period.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Inventurhäufigkeit zuletzt berechnet haben. Es wird aktualisiert, wenn Sie die Funktion "Inventurhäufigkeit berechnen" verwenden.;
+                           ENU=Specifies the last date on which you calculated the counting period. It is updated when you use the function Calculate Counting Period.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Last Counting Period Update" }
 
     { 194 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum für die nächste Inventurdatum an.;
+                           ENU=Specifies the starting date of the next counting period.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Next Counting Start Date" }
 
     { 131 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum für die nächste Inventurdatum an.;
+                           ENU=Specifies the ending date of the next counting period.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Next Counting End Date" }
 
     { 192 ;2   ;Field     ;
-                ToolTipML=[DEU=Enthält einen eindeutigen Code für den Artikel, mit dem die automatische Datenerfassung vereinfacht wird.;
-                           ENU=Contains a unique code for the item in terms that are useful for automatic data capture.];
+                ToolTipML=[DEU=Gibt einen eindeutigen Code für den Artikel an, mit dem die automatische Datenerfassung vereinfacht wird.;
+                           ENU=Specifies a unique code for the item in terms that are useful for automatic data capture.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Identifier Code";
                 Importance=Additional }
 
     { 208 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob dieser Artikel in Zuordnungen einbezogen werden kann.;
                            ENU=Specifies if this item can be cross-docked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Use Cross-Docking";
                 Importance=Additional }
 
@@ -1977,6 +2318,7 @@
     VAR
       ApplicationAreaSetup@1027 : Record 9178;
       CalculateStdCost@1005 : Codeunit 5812;
+      CRMIntegrationManagement@1030 : Codeunit 5330;
       ItemAvailFormsMgt@1000 : Codeunit 353;
       ApprovalsMgmt@1013 : Codeunit 1535;
       SkilledResourceList@1001 : Page 6023;
@@ -2016,21 +2358,26 @@
       PriceEditable@1018 : Boolean;
       SpecialPricesAndDiscountsTxt@1019 : Text;
       CreateNewTxt@1020 : TextConst 'DEU=Neue erstellen...;ENU=Create New...';
-      ViewOrChangeExistingTxt@1021 : TextConst 'DEU=Vorhandene anzeigen oder ändern...;ENU=View or Change Existing...';
+      ViewExistingTxt@1021 : TextConst 'DEU=Vorhandenen VK-Preise und Rabatte anzeigen...;ENU=View Existing Prices and Discounts...';
       CreateNewSpecialPriceTxt@1023 : TextConst 'DEU=Neuen Sonderpreis erstellen...;ENU=Create New Special Price...';
       CreateNewSpecialDiscountTxt@1024 : TextConst 'DEU=Neuen Sonderrabatt erstellen...;ENU=Create New Special Discount...';
+      SpecialPurchPricesAndDiscountsTxt@1033 : Text;
       EnabledApprovalWorkflowsExist@1025 : Boolean;
       EventFilter@1026 : Text;
       NoFieldVisible@1016 : Boolean;
       NewMode@1029 : Boolean;
+      IsService@1031 : Boolean;
+      CanRequestApprovalForFlow@1032 : Boolean;
+      CanCancelApprovalForFlow@1034 : Boolean;
+      IsSaaS@1035 : Boolean;
 
     LOCAL PROCEDURE EnableControls@6();
     VAR
       ItemLedgerEntry@1000 : Record 32;
       CRMIntegrationManagement@1001 : Codeunit 5330;
-      DocumentNoVisibility@1002 : Codeunit 1400;
     BEGIN
       InventoryItemEditable := Type = Type::Inventory;
+      IsService := (Type = Type::Service);
 
       IF Type = Type::Inventory THEN BEGIN
         ItemLedgerEntry.SETRANGE("Item No.","No.");
@@ -2047,7 +2394,6 @@
       EnableShowStockOutWarning;
 
       SetSocialListeningFactboxVisibility;
-      NoFieldVisible := DocumentNoVisibility.ItemNoIsVisible;
       EnableShowShowEnforcePositivInventory;
       CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
 
@@ -2070,11 +2416,14 @@
     VAR
       SalesSetup@1000 : Record 311;
     BEGIN
+      IF Type = Type::Service THEN
+        "Stockout Warning" := "Stockout Warning"::No;
+
       SalesSetup.GET;
       ShowStockoutWarningDefaultYes := SalesSetup."Stockout Warning";
       ShowStockoutWarningDefaultNo := NOT ShowStockoutWarningDefaultYes;
 
-      EnableShowShowEnforcePositivInventory
+      EnableShowShowEnforcePositivInventory;
     END;
 
     LOCAL PROCEDURE InsertItemUnitOfMeasure@8();
@@ -2183,17 +2532,22 @@
     LOCAL PROCEDURE UpdateSpecialPricesAndDiscountsTxt@7();
     VAR
       TempSalesPriceAndLineDiscBuff@1000 : TEMPORARY Record 1304;
+      TempPurchPriceLineDiscBuff@1001 : TEMPORARY Record 1315;
     BEGIN
       SpecialPricesAndDiscountsTxt := CreateNewTxt;
-      TempSalesPriceAndLineDiscBuff.LoadDataForItem(Rec);
-      IF NOT TempSalesPriceAndLineDiscBuff.ISEMPTY THEN
-        SpecialPricesAndDiscountsTxt := ViewOrChangeExistingTxt;
+      IF TempSalesPriceAndLineDiscBuff.ItemHasLines(Rec) THEN
+        SpecialPricesAndDiscountsTxt := ViewExistingTxt;
+
+      SpecialPurchPricesAndDiscountsTxt := CreateNewTxt;
+      IF TempPurchPriceLineDiscBuff.ItemHasLines(Rec) THEN
+        SpecialPurchPricesAndDiscountsTxt := ViewExistingTxt;
     END;
 
     LOCAL PROCEDURE CreateItemFromTemplate@11();
     VAR
       ItemTemplate@1001 : Record 1301;
       Item@1000 : Record 27;
+      InventorySetup@1002 : Record 313;
     BEGIN
       IF NewMode THEN BEGIN
         IF ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
@@ -2201,12 +2555,19 @@
           CurrPage.UPDATE;
         END;
 
-        // Enforce FIFO costing method for Foundation
         IF ApplicationAreaSetup.IsFoundationEnabled THEN
-          Item.VALIDATE("Costing Method","Costing Method"::FIFO);
+          IF (Item."No." = '') AND InventorySetup.GET THEN
+            VALIDATE("Costing Method",InventorySetup."Default Costing Method");
 
         NewMode := FALSE;
       END;
+    END;
+
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      NoFieldVisible := DocumentNoVisibility.ItemNoIsVisible;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,FK;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
                                  ENU=T&ranslation];
                       ToolTipML=[DEU=Beschreiben Sie die Lieferbedingung in verschiedenen Sprachen. Die übersetzten Beschreibungen werden in Angeboten, Aufträgen, Rechnungen und Gutschriften angezeigt, je nach Lieferbedingungscode und Sprachcode auf dem Beleg.;
                                  ENU=Describe the shipment method in different languages. The translated descriptions appear on quotes, orders, invoices, and credit memos, based on the shipment method code and the language code on the document.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 757;
                       RunPageLink=Shipment Method=FIELD(Code);
                       Promoted=Yes;
@@ -40,17 +40,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Lieferbedingung an.;
                            ENU=Specifies a code for the shipment method.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Lieferbedingung an.;
                            ENU=Specifies a description of the shipment method.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Calculate Freight" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -70,11 +67,6 @@
   {
 
     BEGIN
-    {
-      Fashion FK
-
-      BEDAV SF 26.02.16 Frachtkosten
-    }
     END.
   }
 }

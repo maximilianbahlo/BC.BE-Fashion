@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     DataCaptionExpr=Caption;
     PageType=Card;
     OnInit=BEGIN
-             CancelOldToDoEnable := TRUE;
+             CancelOldTaskEnable := TRUE;
              SalesQuoteEnable := TRUE;
              OptionSixEnable := TRUE;
              OptionFiveEnable := TRUE;
@@ -29,7 +29,7 @@
            END;
 
     OnOpenPage=BEGIN
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                  CreateStageList;
                  UpdateEditable;
                  IF Opp.GET("Opportunity No.") THEN
@@ -73,6 +73,7 @@
                                  ENU=&Sales Quote];
                       ToolTipML=[DEU=Erstellen Sie ein Verkaufsangebot auf Grundlage der Verkaufschance.;
                                  ENU=Create a sales quote based on the opportunity.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Enabled=SalesQuoteEnable;
                       InFooterBar=Yes;
@@ -171,12 +172,13 @@
                 SourceExpr="Estimated Close Date" }
 
     { 30  ;1   ;Field     ;
-                CaptionML=[DEU=Bestehende Aufgaben abschließen;
-                           ENU=Cancel Existing Open To-dos];
+                CaptionML=[DEU=Bestehende offene Aufgaben stornieren;
+                           ENU=Cancel Existing Open Tasks];
                 ToolTipML=[DEU=Gibt eine Aufgabe an, die in der Verkaufschance storniert werden soll.;
-                           ENU=Specifies a to-do is to be cancelled from the opportunity.];
+                           ENU=Specifies a task is to be cancelled from the opportunity.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Cancel Old To Do";
-                Enabled=CancelOldToDoEnable }
+                Enabled=CancelOldTaskEnable }
 
   }
   CODE
@@ -186,6 +188,7 @@
       Cont@1007 : Record 5050;
       SalesCycleStage@1008 : Record 5091;
       Opp@1023 : Record 5092;
+      ClientTypeManagement@1002 : Codeunit 4;
       SalesCycleStageEditable@19046319 : Boolean INDATASET;
       OptionOneEnable@19038483 : Boolean INDATASET;
       OptionTwoEnable@19021894 : Boolean INDATASET;
@@ -194,7 +197,7 @@
       OptionFourEnable@19026445 : Boolean INDATASET;
       OptionSixEnable@19042740 : Boolean INDATASET;
       SalesQuoteEnable@19040029 : Boolean INDATASET;
-      CancelOldToDoEnable@19073952 : Boolean INDATASET;
+      CancelOldTaskEnable@19073952 : Boolean INDATASET;
       Text666@19003950 : TextConst 'DEU=''%1'' ist keine gültige Auswahl.;ENU=%1 is not a valid selection.';
       IsOnMobile@1001 : Boolean;
 
@@ -224,45 +227,45 @@
 
     LOCAL PROCEDURE UpdateCntrls@4();
     VAR
-      ToDo@1000 : Record 5080;
+      Task@1000 : Record 5080;
     BEGIN
       CASE "Action Type" OF
         "Action Type"::First:
           BEGIN
             SalesCycleStageEditable := FALSE;
-            CancelOldToDoEnable := FALSE;
+            CancelOldTaskEnable := FALSE;
           END;
         "Action Type"::Next:
           BEGIN
             SalesCycleStageEditable := FALSE;
-            CancelOldToDoEnable := TRUE;
+            CancelOldTaskEnable := TRUE;
           END;
         "Action Type"::Previous:
           BEGIN
             SalesCycleStageEditable := FALSE;
-            CancelOldToDoEnable := TRUE;
+            CancelOldTaskEnable := TRUE;
           END;
         "Action Type"::Skip:
           BEGIN
             SalesCycleStageEditable := TRUE;
-            CancelOldToDoEnable := TRUE;
+            CancelOldTaskEnable := TRUE;
           END;
         "Action Type"::Update:
           BEGIN
             SalesCycleStageEditable := FALSE;
-            CancelOldToDoEnable := FALSE;
+            CancelOldTaskEnable := FALSE;
           END;
         "Action Type"::Jump:
           BEGIN
             SalesCycleStageEditable := TRUE;
-            CancelOldToDoEnable := TRUE;
+            CancelOldTaskEnable := TRUE;
           END;
       END;
-      ToDo.RESET;
-      ToDo.SETCURRENTKEY("Opportunity No.");
-      ToDo.SETRANGE("Opportunity No.","Opportunity No.");
-      IF ToDo.FINDFIRST THEN
-        CancelOldToDoEnable := TRUE;
+      Task.RESET;
+      Task.SETCURRENTKEY("Opportunity No.");
+      Task.SETRANGE("Opportunity No.","Opportunity No.");
+      IF Task.FINDFIRST THEN
+        CancelOldTaskEnable := TRUE;
       MODIFY;
     END;
 
@@ -319,9 +322,10 @@
       SalesCycleStage@1000 : Record 5091;
       SalesHeader@1001 : Record 36;
     BEGIN
-      IF SalesCycleStage.GET("Sales Cycle Code","Sales Cycle Stage") THEN
+      IF SalesCycleStage.GET("Sales Cycle Code","Sales Cycle Stage") THEN BEGIN
         "Estimated Close Date" := CALCDATE(SalesCycleStage."Date Formula","Date of Change");
-
+        "Chances of Success %" := SalesCycleStage."Chances of Success %";
+      END;
       IF SalesHeader.GET(SalesHeader."Document Type"::Quote,Opp."Sales Document No.") THEN
         "Estimated Value (LCY)" := GetSalesDocValue(SalesHeader);
 

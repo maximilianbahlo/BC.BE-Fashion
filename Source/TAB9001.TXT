@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,9 +26,13 @@
 
     OnDelete=VAR
                UserGroupAccessControl@1000 : Record 9002;
+               PermissionManager@1001 : Codeunit 9002;
              BEGIN
                UserGroupAccessControl.RemoveUserGroupMember("User Group Code","User Security ID","Company Name");
-               UpdateDefaultProfileOfUser("User Group Code");
+
+               // In SaaS the default profile comes from the plan and not from the user group
+               IF NOT PermissionManager.SoftwareAsAService THEN
+                 UpdateDefaultProfileOfUser("User Group Code");
              END;
 
     OnRename=BEGIN
@@ -78,6 +82,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE AddUsers@1(SelectedCompany@1002 : Text[30]);
     VAR
       User@1001 : Record 2000000120;
@@ -103,6 +108,7 @@
     VAR
       UserGroupAccessControl@1001 : Record 9002;
       UserGroupMember@1003 : Record 9001;
+      DefaultProfile@1004 : Record 2000000178;
       ConfPersonalizationMgt@1002 : Codeunit 9170;
     BEGIN
       IF ISNULLGUID("User Security ID") OR ("User Group Code" = '') THEN
@@ -115,7 +121,8 @@
       UserGroupMember.SETFILTER("User Group Code",'<>%1',xRec."User Group Code");
       IF NOT UserGroupMember.ISEMPTY THEN BEGIN
         // When there are more than two user groups assigned to this user, assign to him the default profile
-        CopyDefaultProfileToUser(ConfPersonalizationMgt.GetProfileHavingDefaultRoleCenter,TRUE);
+        ConfPersonalizationMgt.GetDefaultProfile(DefaultProfile);
+        CopyDefaultProfileToUser(DefaultProfile,TRUE);
         EXIT;
       END;
 
@@ -143,29 +150,34 @@
     LOCAL PROCEDURE CopyDefaultProfileFromUserGroupToUser@16(UserGroupCode@1003 : Code[20];Force@1000 : Boolean);
     VAR
       UserGroup@1001 : Record 9000;
+      DefaultProfile@1002 : Record 2000000178;
     BEGIN
       // Updates the user's personalization, if empty, with the current default profile
       IF NOT UserGroup.GET(UserGroupCode) THEN
         EXIT; // there is no default profile to add
-
-      CopyDefaultProfileToUser(UserGroup."Default Profile ID",Force);
+      IF DefaultProfile.GET(UserGroup."Default Profile Scope",UserGroup."Default Profile App ID",UserGroup."Default Profile ID") THEN
+        CopyDefaultProfileToUser(DefaultProfile,Force);
     END;
 
-    LOCAL PROCEDURE CopyDefaultProfileToUser@9(DefaultProfileID@1003 : Code[30];Force@1000 : Boolean);
+    LOCAL PROCEDURE CopyDefaultProfileToUser@9(DefaultProfile@1003 : Record 2000000178;Force@1000 : Boolean);
     VAR
       UserPersonalization@1002 : Record 2000000073;
     BEGIN
-      IF DefaultProfileID = '' THEN
+      IF DefaultProfile."Profile ID" = '' THEN
         EXIT;
       // Force = TRUE overwrites the current default profile
       IF NOT UserPersonalization.GET("User Security ID") THEN BEGIN
         UserPersonalization.INIT;
         UserPersonalization."User SID" := "User Security ID";
-        UserPersonalization."Profile ID" := DefaultProfileID;
+        UserPersonalization."Profile ID" := DefaultProfile."Profile ID";
+        UserPersonalization."App ID" := DefaultProfile."App ID";
+        UserPersonalization.Scope := DefaultProfile.Scope;
         UserPersonalization.INSERT(TRUE);
       END ELSE
         IF (UserPersonalization."Profile ID" = '') OR Force THEN BEGIN
-          UserPersonalization."Profile ID" := DefaultProfileID;
+          UserPersonalization."Profile ID" := DefaultProfile."Profile ID";
+          UserPersonalization."App ID" := DefaultProfile."App ID";
+          UserPersonalization.Scope := DefaultProfile.Scope;
           UserPersonalization.MODIFY(TRUE);
         END;
     END;

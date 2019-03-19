@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE DrillDown@7(VAR BusinessChartBuffer@1000 : Record 485;Period@1002 : Record 2000000007;OpportunityStatus@1003 : Option);
     VAR
       Opportunity@1005 : Record 5092;
@@ -38,7 +39,7 @@
       PAGE.RUN(PAGE::"Opportunity List",Opportunity);
     END;
 
-    LOCAL PROCEDURE GetOppCount@8(Period@1003 : Record 2000000007;SalesPersonCode@1001 : Code[10];OpportunityStatus@1002 : Option) : Integer;
+    LOCAL PROCEDURE GetOppCount@8(Period@1003 : Record 2000000007;SalesPersonCode@1001 : Code[20];OpportunityStatus@1002 : Option) : Integer;
     VAR
       Opportunity@1000 : Record 5092;
     BEGIN
@@ -56,11 +57,13 @@
       EXIT(Opportunity.COUNT);
     END;
 
+    [External]
     PROCEDURE SetDefaultOppStatus@5(VAR Opportunity@1000 : Record 5092);
     BEGIN
       Opportunity.Status := Opportunity.Status::Won;
     END;
 
+    [Internal]
     PROCEDURE SetDefaultPeriod@2(VAR Period@1000 : Record 2000000007);
     BEGIN
       Period."Period Type" := Period."Period Type"::Month;
@@ -68,6 +71,7 @@
       Period."Period End" := CALCDATE('<CM>',WORKDATE);
     END;
 
+    [Internal]
     PROCEDURE SetNextPeriod@4(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -85,6 +89,7 @@
       SetPeriodRange(Period);
     END;
 
+    [Internal]
     PROCEDURE SetPrevPeriod@6(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -102,6 +107,7 @@
       SetPeriodRange(Period);
     END;
 
+    [Internal]
     PROCEDURE SetPeriodRange@1(VAR Period@1000 : Record 2000000007);
     BEGIN
       CASE Period."Period Type" OF
@@ -133,6 +139,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateData@3(VAR BusinessChartBuffer@1000 : Record 485;Period@1006 : Record 2000000007;OpportunityStatus@1004 : Option);
     VAR
       SalespersonPurchaser@1001 : Record 13;

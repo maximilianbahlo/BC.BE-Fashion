@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -295,7 +295,7 @@
                   CaptionML=[DEU=Datumswechsel Formel;
                              ENU=Date Change Formula];
                   ToolTipML=[DEU=Gibt an, wie die Datumsangaben der kopierten Posten geändert werden. Verwenden Sie hierzu eine Datumsformel. Wenn Sie beispielsweise das Budget der letzten Woche in die laufende Woche kopieren möchten, verwenden Sie die Formel 1W (eine Woche).;
-                             ENU="Specifies how the dates on the entries that are copied are changed. Use a date formula; for example, to copy last week's budget to this week, use the formula 1W (one week)."];
+                             ENU="Specifies how the dates on the entries that are copied will be changed. Use a date formula; for example, to copy last week's budget to this week, use the formula 1W (one week)."];
                   OptionCaptionML=[DEU=Keine,Tag,Woche,Monat,Quartal,Jahr,Periode;
                                    ENU=None,Day,Week,Month,Quarter,Year,Period];
                   ApplicationArea=#Suite;
@@ -507,7 +507,8 @@
       TempGLBudgetEntry.DELETEALL;
     END;
 
-    PROCEDURE Initialize@1(FromSource2@1000 : Option;FromGLBudgetName2@1001 : Code[10];FromGLAccountNo2@1002 : Code[250];FromDate2@1003 : Text[30];ToGlBudgetName2@1004 : Code[10];ToGLAccountNo2@1005 : Code[20];ToBUCode2@1006 : Code[10];AmountAdjustFactor2@1007 : Decimal;RoundingMethod2@1008 : Code[10];DateAdjustExpression2@1009 : DateFormula;NoMessage2@1010 : Boolean);
+    [External]
+    PROCEDURE Initialize@1(FromSource2@1000 : Option;FromGLBudgetName2@1001 : Code[10];FromGLAccountNo2@1002 : Code[250];FromDate2@1003 : Text[30];ToGlBudgetName2@1004 : Code[10];ToGLAccountNo2@1005 : Code[20];ToBUCode2@1006 : Code[20];AmountAdjustFactor2@1007 : Decimal;RoundingMethod2@1008 : Code[10];DateAdjustExpression2@1009 : DateFormula;NoMessage2@1010 : Boolean);
     BEGIN
       FromSource := FromSource2;
       FromGLBudgetName := FromGLBudgetName2;
@@ -624,6 +625,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@7(FromSource2@1000 : Option;FromGLBudgetName2@1001 : Code[10];FromGLAccountNo2@1002 : Code[250];FromDate2@1003 : Text[30];FromClosingEntryFilter2@1011 : Option;DimensionText@1006 : Text[250];ToGlBudgetName2@1004 : Code[10];ToGLAccountNo2@1005 : Code[20];AmountAdjustFactor2@1007 : Decimal;RoundingMethod2@1008 : Code[10];DateAdjustExpression2@1009 : DateFormula;ToDateCompression2@1010 : Option);
     BEGIN
       FromSource := FromSource2;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,100 +54,132 @@
       NothingToApproveErr@1021 : TextConst 'DEU=Es gibt nichts zu genehmigen.;ENU=There is nothing to approve.';
 
     [Integration]
+    [External]
     PROCEDURE OnSendPurchaseDocForApproval@3(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendSalesDocForApproval@10(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendIncomingDocForApproval@191(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelPurchaseApprovalRequest@4(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelSalesApprovalRequest@34(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelIncomingDocApprovalRequest@100(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendCustomerForApproval@52(VAR Customer@1000 : Record 18);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendVendorForApproval@56(VAR Vendor@1000 : Record 23);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendItemForApproval@64(VAR Item@1000 : Record 27);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelCustomerApprovalRequest@51(VAR Customer@1000 : Record 18);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelVendorApprovalRequest@67(VAR Vendor@1000 : Record 23);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelItemApprovalRequest@69(VAR Item@1000 : Record 27);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendGeneralJournalBatchForApproval@62(VAR GenJournalBatch@1000 : Record 232);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelGeneralJournalBatchApprovalRequest@61(VAR GenJournalBatch@1000 : Record 232);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnSendGeneralJournalLineForApproval@65(VAR GenJournalLine@1000 : Record 81);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCancelGeneralJournalLineApprovalRequest@63(VAR GenJournalLine@1000 : Record 81);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnApproveApprovalRequest@68(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnRejectApprovalRequest@76(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnDelegateApprovalRequest@78(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
     END;
 
+    [Integration]
+    [External]
+    PROCEDURE OnRenameRecordInApprovalRequest@96(OldRecordId@1000 : RecordID;NewRecordId@1001 : RecordID);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    PROCEDURE OnDeleteRecordInApprovalRequest@97(RecordIDToApprove@1000 : RecordID);
+    BEGIN
+    END;
+
+    [External]
     PROCEDURE ApproveRecordApprovalRequest@48(RecordID@1000 : RecordID);
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -159,6 +191,7 @@
       ApproveApprovalRequests(ApprovalEntry);
     END;
 
+    [External]
     PROCEDURE ApproveGenJournalLineRequest@103(GenJournalLine@1000 : Record 81);
     VAR
       GenJournalBatch@1001 : Record 232;
@@ -172,6 +205,7 @@
         ApproveRecordApprovalRequest(GenJournalLine.RECORDID);
     END;
 
+    [External]
     PROCEDURE RejectRecordApprovalRequest@57(RecordID@1000 : RecordID);
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -183,6 +217,7 @@
       RejectApprovalRequests(ApprovalEntry);
     END;
 
+    [External]
     PROCEDURE RejectGenJournalLineRequest@104(GenJournalLine@1002 : Record 81);
     VAR
       GenJournalBatch@1001 : Record 232;
@@ -196,6 +231,7 @@
         RejectRecordApprovalRequest(GenJournalLine.RECORDID);
     END;
 
+    [External]
     PROCEDURE DelegateRecordApprovalRequest@58(RecordID@1000 : RecordID);
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -207,6 +243,7 @@
       DelegateApprovalRequests(ApprovalEntry);
     END;
 
+    [External]
     PROCEDURE DelegateGenJournalLineRequest@29(GenJournalLine@1000 : Record 81);
     VAR
       GenJournalBatch@1002 : Record 232;
@@ -220,6 +257,7 @@
         DelegateRecordApprovalRequest(GenJournalLine.RECORDID);
     END;
 
+    [External]
     PROCEDURE ApproveApprovalRequests@108(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
       IF ApprovalEntry.FINDSET(TRUE) THEN
@@ -228,6 +266,7 @@
         UNTIL ApprovalEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RejectApprovalRequests@28(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
       IF ApprovalEntry.FINDSET(TRUE) THEN
@@ -236,6 +275,7 @@
         UNTIL ApprovalEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DelegateApprovalRequests@27(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
       IF ApprovalEntry.FINDSET(TRUE) THEN BEGIN
@@ -273,6 +313,7 @@
       ApprovalEntry.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE DelegateSelectedApprovalRequest@1(VAR ApprovalEntry@1000 : Record 454;CheckCurrentUser@1001 : Boolean);
     BEGIN
       IF ApprovalEntry.Status <> ApprovalEntry.Status::Open THEN
@@ -309,6 +350,7 @@
       OnDelegateApprovalRequest(ApprovalEntry);
     END;
 
+    [External]
     PROCEDURE FindOpenApprovalEntryForCurrUser@43(VAR ApprovalEntry@1002 : Record 454;RecordID@1000 : RecordID) : Boolean;
     BEGIN
       ApprovalEntry.SETRANGE("Table ID",RecordID.TABLENO);
@@ -320,6 +362,7 @@
       EXIT(ApprovalEntry.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindApprovalEntryForCurrUser@101(VAR ApprovalEntry@1002 : Record 454;RecordID@1000 : RecordID) : Boolean;
     BEGIN
       ApprovalEntry.SETRANGE("Table ID",RecordID.TABLENO);
@@ -367,6 +410,7 @@
         MESSAGE(RecHasBeenApprovedMsg,FORMAT(RecId,0,1));
     END;
 
+    [External]
     PROCEDURE ApproveApprovalRequestsForRecord@186(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -384,6 +428,7 @@
         UNTIL ApprovalEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CancelApprovalRequestsForRecord@8(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -404,6 +449,7 @@
         UNTIL ApprovalEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RejectApprovalRequestsForRecord@7(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -419,7 +465,9 @@
           OldStatus := ApprovalEntry.Status;
           ApprovalEntry.VALIDATE(Status,ApprovalEntry.Status::Rejected);
           ApprovalEntry.MODIFY(TRUE);
-          IF OldStatus IN [ApprovalEntry.Status::Open,ApprovalEntry.Status::Approved] THEN
+          IF (OldStatus IN [ApprovalEntry.Status::Open,ApprovalEntry.Status::Approved]) AND
+             (ApprovalEntry."Approver ID" <> USERID)
+          THEN
             CreateApprovalEntryNotification(ApprovalEntry,WorkflowStepInstance);
         UNTIL ApprovalEntry.NEXT = 0;
         IF ApprovalEntry."Approver ID" <> ApprovalEntry."Sender ID" THEN BEGIN
@@ -429,6 +477,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SendApprovalRequestFromRecord@33(RecRef@1004 : RecordRef;WorkflowStepInstance@1002 : Record 1504);
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -459,6 +508,7 @@
         ERROR(NoApprovalRequestsFoundErr);
     END;
 
+    [External]
     PROCEDURE SendApprovalRequestFromApprovalEntry@41(ApprovalEntry@1000 : Record 454;WorkflowStepInstance@1002 : Record 1504);
     VAR
       ApprovalEntry2@1001 : Record 454;
@@ -485,6 +535,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateApprovalRequests@6(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       WorkflowStepArgument@1003 : Record 1523;
@@ -506,6 +557,7 @@
         InformUserOnStatusChange(RecRef,WorkflowStepInstance.ID);
     END;
 
+    [Internal]
     PROCEDURE CreateAndAutomaticallyApproveRequest@44(RecRef@1000 : RecordRef;WorkflowStepInstance@1001 : Record 1504);
     VAR
       ApprovalEntryArgument@1002 : Record 454;
@@ -763,6 +815,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CalcPurchaseDocAmount@24(PurchaseHeader@1002 : Record 38;VAR ApprovalAmount@1001 : Decimal;VAR ApprovalAmountLCY@1000 : Decimal);
     VAR
       TempPurchaseLine@1009 : TEMPORARY Record 39;
@@ -782,6 +835,7 @@
       ApprovalAmountLCY := TotalPurchaseLineLCY.Amount;
     END;
 
+    [Internal]
     PROCEDURE CalcSalesDocAmount@82(SalesHeader@1000 : Record 36;VAR ApprovalAmount@1001 : Decimal;VAR ApprovalAmountLCY@1002 : Decimal);
     VAR
       TempSalesLine@1009 : TEMPORARY Record 37;
@@ -870,16 +924,21 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateApprovalEntryNotification@50(ApprovalEntry@1000 : Record 454;WorkflowStepInstance@1001 : Record 1504);
     VAR
       WorkflowStepArgument@1002 : Record 1523;
       NotificationEntry@1003 : Record 1511;
+      UserSetup@1004 : Record 91;
     BEGIN
       IF NOT WorkflowStepArgument.GET(WorkflowStepInstance.Argument) THEN
         EXIT;
 
-      IF WorkflowStepArgument."Notification User ID" = '' THEN
+      IF WorkflowStepArgument."Notification User ID" = '' THEN BEGIN
+        IF NOT UserSetup.GET(ApprovalEntry."Approver ID") THEN
+          EXIT;
         WorkflowStepArgument.VALIDATE("Notification User ID",ApprovalEntry."Approver ID");
+      END;
 
       ApprovalEntry.RESET;
       NotificationEntry.CreateNew(
@@ -968,6 +1027,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE IsSufficientApprover@20(UserSetup@1001 : Record 91;ApprovalEntryArgument@1003 : Record 454) : Boolean;
     BEGIN
       CASE ApprovalEntryArgument."Table ID" OF
@@ -989,6 +1049,7 @@
       EXIT(SalesHeader.CheckAvailableCreditLimit);
     END;
 
+    [External]
     PROCEDURE PrePostApprovalCheckSales@38(VAR SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       IF (SalesHeader.Status = SalesHeader.Status::Open) AND IsSalesApprovalsWorkflowEnabled(SalesHeader) THEN
@@ -997,6 +1058,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE PrePostApprovalCheckPurch@39(VAR PurchaseHeader@1001 : Record 38) : Boolean;
     BEGIN
       IF (PurchaseHeader.Status = PurchaseHeader.Status::Open) AND IsPurchaseApprovalsWorkflowEnabled(PurchaseHeader) THEN
@@ -1005,21 +1067,25 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE IsIncomingDocApprovalsWorkflowEnabled@102(VAR IncomingDocument@1002 : Record 130) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(IncomingDocument,WorkflowEventHandling.RunWorkflowOnSendIncomingDocForApprovalCode));
     END;
 
+    [External]
     PROCEDURE IsPurchaseApprovalsWorkflowEnabled@59(VAR PurchaseHeader@1002 : Record 38) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(PurchaseHeader,WorkflowEventHandling.RunWorkflowOnSendPurchaseDocForApprovalCode));
     END;
 
+    [Internal]
     PROCEDURE IsSalesApprovalsWorkflowEnabled@17(VAR SalesHeader@1002 : Record 36) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(SalesHeader,WorkflowEventHandling.RunWorkflowOnSendSalesDocForApprovalCode));
     END;
 
+    [Internal]
     PROCEDURE IsOverdueNotificationsWorkflowEnabled@42() : Boolean;
     VAR
       ApprovalEntry@1000 : Record 454;
@@ -1029,18 +1095,21 @@
           WorkflowEventHandling.RunWorkflowOnSendOverdueNotificationsCode));
     END;
 
+    [Internal]
     PROCEDURE IsGeneralJournalBatchApprovalsWorkflowEnabled@70(VAR GenJournalBatch@1002 : Record 232) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(GenJournalBatch,
           WorkflowEventHandling.RunWorkflowOnSendGeneralJournalBatchForApprovalCode));
     END;
 
+    [Internal]
     PROCEDURE IsGeneralJournalLineApprovalsWorkflowEnabled@72(VAR GenJournalLine@1002 : Record 81) : Boolean;
     BEGIN
       EXIT(WorkflowManagement.CanExecuteWorkflow(GenJournalLine,
           WorkflowEventHandling.RunWorkflowOnSendGeneralJournalLineForApprovalCode));
     END;
 
+    [External]
     PROCEDURE CheckPurchaseApprovalPossible@77(VAR PurchaseHeader@1002 : Record 38) : Boolean;
     BEGIN
       IF NOT IsPurchaseApprovalsWorkflowEnabled(PurchaseHeader) THEN
@@ -1052,6 +1121,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CheckIncomingDocApprovalsWorkflowEnabled@192(VAR IncomingDocument@1002 : Record 130) : Boolean;
     BEGIN
       IF NOT IsIncomingDocApprovalsWorkflowEnabled(IncomingDocument) THEN
@@ -1060,6 +1130,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckSalesApprovalPossible@155(VAR SalesHeader@1002 : Record 36) : Boolean;
     BEGIN
       IF NOT IsSalesApprovalsWorkflowEnabled(SalesHeader) THEN
@@ -1071,6 +1142,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CheckCustomerApprovalsWorkflowEnabled@11(VAR Customer@1002 : Record 18) : Boolean;
     BEGIN
       IF NOT WorkflowManagement.CanExecuteWorkflow(Customer,WorkflowEventHandling.RunWorkflowOnSendCustomerForApprovalCode) THEN BEGIN
@@ -1081,6 +1153,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CheckVendorApprovalsWorkflowEnabled@83(VAR Vendor@1002 : Record 23) : Boolean;
     BEGIN
       IF NOT WorkflowManagement.CanExecuteWorkflow(Vendor,WorkflowEventHandling.RunWorkflowOnSendVendorForApprovalCode) THEN BEGIN
@@ -1091,6 +1164,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckItemApprovalsWorkflowEnabled@84(VAR Item@1002 : Record 27) : Boolean;
     BEGIN
       IF NOT WorkflowManagement.CanExecuteWorkflow(Item,WorkflowEventHandling.RunWorkflowOnSendItemForApprovalCode) THEN BEGIN
@@ -1101,6 +1175,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CheckGeneralJournalBatchApprovalsWorkflowEnabled@74(VAR GenJournalBatch@1002 : Record 232) : Boolean;
     BEGIN
       IF NOT
@@ -1112,6 +1187,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CheckGeneralJournalLineApprovalsWorkflowEnabled@73(VAR GenJournalLine@1002 : Record 81) : Boolean;
     BEGIN
       IF NOT
@@ -1123,13 +1199,24 @@
       EXIT(TRUE);
     END;
 
+    [External]
+    PROCEDURE DeleteApprovalEntry@35(Variant@1001 : Variant);
+    VAR
+      RecRef@1002 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Variant);
+      DeleteApprovalEntries(RecRef.RECORDID);
+    END;
+
     [EventSubscriber(Table,81,OnMoveGenJournalLine)]
+    [External]
     PROCEDURE PostApprovalEntriesMoveGenJournalLine@91(VAR Sender@1000 : Record 81;ToRecordID@1002 : RecordID);
     BEGIN
       PostApprovalEntries(Sender.RECORDID,ToRecordID,Sender."Document No.");
     END;
 
     [EventSubscriber(Table,81,OnAfterDeleteEvent)]
+    [External]
     PROCEDURE DeleteApprovalEntriesAfterDeleteGenJournalLine@94(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
     BEGIN
       IF NOT Rec.ISTEMPORARY THEN
@@ -1137,6 +1224,7 @@
     END;
 
     [EventSubscriber(Table,232,OnMoveGenJournalBatch)]
+    [External]
     PROCEDURE PostApprovalEntriesMoveGenJournalBatch@36(VAR Sender@1000 : Record 232;ToRecordID@1001 : RecordID);
     VAR
       RecordRestrictionMgt@1002 : Codeunit 1550;
@@ -1148,6 +1236,7 @@
     END;
 
     [EventSubscriber(Table,232,OnAfterDeleteEvent)]
+    [External]
     PROCEDURE DeleteApprovalEntriesAfterDeleteGenJournalBatch@98(VAR Rec@1000 : Record 232;RunTrigger@1001 : Boolean);
     BEGIN
       IF NOT Rec.ISTEMPORARY THEN
@@ -1155,6 +1244,7 @@
     END;
 
     [EventSubscriber(Table,18,OnAfterDeleteEvent)]
+    [External]
     PROCEDURE DeleteApprovalEntriesAfterDeleteCustomer@99(VAR Rec@1000 : Record 18;RunTrigger@1001 : Boolean);
     BEGIN
       IF NOT Rec.ISTEMPORARY THEN
@@ -1162,6 +1252,7 @@
     END;
 
     [EventSubscriber(Table,23,OnAfterDeleteEvent)]
+    [External]
     PROCEDURE DeleteApprovalEntriesAfterDeleteVendor@112(VAR Rec@1000 : Record 23;RunTrigger@1001 : Boolean);
     BEGIN
       IF NOT Rec.ISTEMPORARY THEN
@@ -1169,12 +1260,14 @@
     END;
 
     [EventSubscriber(Table,27,OnAfterDeleteEvent)]
+    [External]
     PROCEDURE DeleteApprovalEntriesAfterDeleteItem@109(VAR Rec@1000 : Record 27;RunTrigger@1001 : Boolean);
     BEGIN
       IF NOT Rec.ISTEMPORARY THEN
         DeleteApprovalEntries(Rec.RECORDID);
     END;
 
+    [External]
     PROCEDURE PostApprovalEntries@105(ApprovedRecordID@1003 : RecordID;PostedRecordID@1001 : RecordID;PostedDocNo@1002 : Code[20]) : Boolean;
     VAR
       ApprovalEntry@1000 : Record 454;
@@ -1221,6 +1314,7 @@
         UNTIL ApprovalCommentLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ShowPostedApprovalEntries@60(PostedRecordID@1000 : RecordID);
     VAR
       PostedApprovalEntry@1001 : Record 456;
@@ -1231,6 +1325,7 @@
       PAGE.RUN(PAGE::"Posted Approval Entries",PostedApprovalEntry);
     END;
 
+    [External]
     PROCEDURE DeletePostedApprovalEntries@40(PostedRecordID@1000 : RecordID);
     VAR
       PostedApprovalEntry@1003 : Record 456;
@@ -1250,6 +1345,7 @@
       PostedApprovalCommentLine.DELETEALL;
     END;
 
+    [External]
     PROCEDURE SetStatusToPendingApproval@47(VAR Variant@1000 : Variant);
     VAR
       SalesHeader@1002 : Record 36;
@@ -1286,6 +1382,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InformUserOnStatusChange@110(Variant@1001 : Variant;WorkflowInstanceId@1000 : GUID);
     VAR
       RecRef@1004 : RecordRef;
@@ -1302,6 +1399,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetApprovalComment@53(Variant@1000 : Variant);
     VAR
       BlankGUID@1001 : GUID;
@@ -1309,6 +1407,7 @@
       ShowApprovalComments(Variant,BlankGUID);
     END;
 
+    [External]
     PROCEDURE GetApprovalCommentForWorkflowStepInstanceID@30(Variant@1000 : Variant;WorkflowStepInstanceID@1001 : GUID);
     BEGIN
       ShowApprovalComments(Variant,WorkflowStepInstanceID);
@@ -1358,6 +1457,7 @@
       ApprovalComments.RUN;
     END;
 
+    [External]
     PROCEDURE HasOpenApprovalEntriesForCurrentUser@14(RecordID@1000 : RecordID) : Boolean;
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -1365,6 +1465,7 @@
       EXIT(FindOpenApprovalEntryForCurrUser(ApprovalEntry,RecordID));
     END;
 
+    [External]
     PROCEDURE HasOpenApprovalEntries@154(RecordID@1000 : RecordID) : Boolean;
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -1376,6 +1477,7 @@
       EXIT(NOT ApprovalEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE HasOpenOrPendingApprovalEntries@115(RecordID@1000 : RecordID) : Boolean;
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -1387,6 +1489,7 @@
       EXIT(NOT ApprovalEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE HasApprovalEntries@15(RecordID@1001 : RecordID) : Boolean;
     VAR
       ApprovalEntry@1000 : Record 454;
@@ -1407,6 +1510,7 @@
       EXIT(NOT ApprovalEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE HasAnyOpenJournalLineApprovalEntries@187(JournalTemplateName@1000 : Code[20];JournalBatchName@1003 : Code[20]) : Boolean;
     VAR
       GenJournalLine@1001 : Record 81;
@@ -1447,6 +1551,7 @@
       EXIT(FALSE)
     END;
 
+    [External]
     PROCEDURE TrySendJournalBatchApprovalRequest@54(VAR GenJournalLine@1000 : Record 81);
     VAR
       GenJournalBatch@1001 : Record 232;
@@ -1460,6 +1565,7 @@
       OnSendGeneralJournalBatchForApproval(GenJournalBatch);
     END;
 
+    [External]
     PROCEDURE TrySendJournalLineApprovalRequests@183(VAR GenJournalLine@1000 : Record 81);
     VAR
       LinesSent@1001 : Integer;
@@ -1487,23 +1593,31 @@
       END;
     END;
 
+    [External]
     PROCEDURE TryCancelJournalBatchApprovalRequest@189(VAR GenJournalLine@1000 : Record 81);
     VAR
       GenJournalBatch@1001 : Record 232;
+      WorkflowWebhookManagement@1002 : Codeunit 1543;
     BEGIN
       GetGeneralJournalBatch(GenJournalBatch,GenJournalLine);
       OnCancelGeneralJournalBatchApprovalRequest(GenJournalBatch);
+      WorkflowWebhookManagement.FindAndCancel(GenJournalBatch.RECORDID);
     END;
 
+    [External]
     PROCEDURE TryCancelJournalLineApprovalRequests@88(VAR GenJournalLine@1000 : Record 81);
+    VAR
+      WorkflowWebhookManagement@1001 : Codeunit 1543;
     BEGIN
       REPEAT
         IF HasOpenApprovalEntries(GenJournalLine.RECORDID) THEN
           OnCancelGeneralJournalLineApprovalRequest(GenJournalLine);
+        WorkflowWebhookManagement.FindAndCancel(GenJournalLine.RECORDID);
       UNTIL GenJournalLine.NEXT = 0;
       MESSAGE(ApprovalReqCanceledForSelectedLinesMsg);
     END;
 
+    [External]
     PROCEDURE ShowJournalApprovalEntries@55(VAR GenJournalLine@1000 : Record 81);
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -1523,6 +1637,8 @@
         GenJournalBatch.GET(GenJournalLine.GETFILTER("Journal Template Name"),GenJournalLine.GETFILTER("Journal Batch Name"));
     END;
 
+    [EventSubscriber(Codeunit,1535,OnRenameRecordInApprovalRequest)]
+    [External]
     PROCEDURE RenameApprovalEntries@79(OldRecordId@1000 : RecordID;NewRecordId@1001 : RecordID);
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -1541,6 +1657,8 @@
       ApprovalCommentLine.MODIFYALL("Record ID to Approve",NewRecordId,TRUE);
     END;
 
+    [EventSubscriber(Codeunit,1535,OnDeleteRecordInApprovalRequest)]
+    [External]
     PROCEDURE DeleteApprovalEntries@93(RecordIDToApprove@1000 : RecordID);
     VAR
       ApprovalEntry@1001 : Record 454;
@@ -1551,6 +1669,7 @@
       DeleteApprovalCommentLines(RecordIDToApprove);
     END;
 
+    [Internal]
     PROCEDURE DeleteApprovalCommentLines@92(RecordIDToApprove@1000 : RecordID);
     VAR
       ApprovalCommentLine@1001 : Record 455;
@@ -1560,6 +1679,7 @@
       ApprovalCommentLine.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE CopyApprovalEntryQuoteToOrder@66(FromRecID@1006 : RecordID;ToDocNo@1007 : Code[20];ToRecID@1008 : RecordID);
     VAR
       FromApprovalEntry@1000 : Record 454;
@@ -1616,6 +1736,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE OpenApprovalEntriesPage@75(RecId@1000 : RecordID);
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -1626,6 +1747,7 @@
       PAGE.RUNMODAL(PAGE::"Approval Entries",ApprovalEntry);
     END;
 
+    [External]
     PROCEDURE CanCancelApprovalForRecord@106(RecID@1000 : RecordID) : Boolean;
     VAR
       ApprovalEntry@1001 : Record 454;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       Text008@1003 : TextConst 'DEU=Sie müssen eine Aktivitätenvorlage mit einem Anhang verwenden.;ENU=You must select an interaction template with an attachment.';
       AttachmentTok@1004 : TextConst 'DEU=Dateianhang;ENU=Attachment';
 
+    [Internal]
     PROCEDURE InsertAttachment@14(AttachmentNo@1000 : Integer) : Integer;
     VAR
       Attachment@1001 : Record 5062;
@@ -42,6 +43,7 @@
       EXIT(Attachment."No.");
     END;
 
+    [Internal]
     PROCEDURE Send@1(VAR DeliverySorter@1000 : Record 5074);
     VAR
       TempDeliverySorterHtml@1014 : TEMPORARY Record 5074;
@@ -62,6 +64,7 @@
         DeliverEmailWithAttachment(TempDeliverySorterOther,InteractLogEntry);
     END;
 
+    [Internal]
     PROCEDURE SendUsingExchange@15(VAR DeliverySorter@1000 : Record 5074);
     VAR
       TempDeliverySorterHtml@1014 : TEMPORARY Record 5074;
@@ -128,6 +131,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE InteractionEMail@6(VAR InteractLogEntry@1000 : Record 5065) : Text[80];
     VAR
       Cont@1001 : Record 5050;
@@ -145,6 +149,7 @@
       EXIT(Cont."E-Mail");
     END;
 
+    [External]
     PROCEDURE InteractionFax@7(VAR InteractLogEntry@1000 : Record 5065) : Text[30];
     VAR
       Cont@1001 : Record 5050;
@@ -162,6 +167,7 @@
       EXIT(Cont."Fax No.");
     END;
 
+    [Internal]
     PROCEDURE GenerateHTMLContent@9(VAR Attachment@1001 : Record 5062;SegmentLine@1000 : Record 5077) : Boolean;
     BEGIN
       IF NOT Attachment.IsHTML THEN
@@ -173,6 +179,7 @@
       EXIT(GenerateHTMLReadyAttachmentFromCustomLayout(Attachment,SegmentLine));
     END;
 
+    [Internal]
     PROCEDURE LoadHTMLContent@3(VAR Attachment@1001 : Record 5062;SegmentLine@1000 : Record 5077) : Text;
     BEGIN
       IF NOT Attachment.IsHTML THEN
@@ -264,7 +271,7 @@
       IF PAGE.RUNMODAL(PAGE::"Office 365 Credentials",TempOfficeAdminCredentials) <> ACTION::LookupOK THEN
         ERROR('');
       WebCredentialsLogin := TempOfficeAdminCredentials.Email;
-      WebCredentials := WebCredentials.WebCredentials(WebCredentialsLogin,TempOfficeAdminCredentials.Password);
+      WebCredentials := WebCredentials.WebCredentials(WebCredentialsLogin,TempOfficeAdminCredentials.GetPassword);
       TempOfficeAdminCredentials.DELETE;
       ExchangeWebServicesServer.Initialize(
         WebCredentialsLogin,ExchangeWebServicesServer.ProdEndpoint,WebCredentials,FALSE);
@@ -525,9 +532,12 @@
               END;
             WordManagement.IsWordDocumentExtension(Attachment."File Extension") AND NOT
             ClientTypeManagement.IsCommonWebClientType:
-              BEGIN
+              IF WordManagement.CanRunWordApp THEN BEGIN
                 TempDeliverySorterWord := DeliverySorter;
                 TempDeliverySorterWord.INSERT;
+              END ELSE BEGIN
+                TempDeliverySorterOther := DeliverySorter;
+                TempDeliverySorterOther.INSERT;
               END;
             ELSE BEGIN
               TempDeliverySorterOther := DeliverySorter;

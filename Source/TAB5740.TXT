@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=10.12.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,FN10.06,BC,NOS,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,12 +16,6 @@
                END;
                InitRecord;
                VALIDATE("Shipment Date",WORKDATE);
-
-               // Fashion WHS...
-               "Creation From User" := USERID;
-               "Creation Date" := WORKDATE;
-               "Creation Time" := TIME;
-               // ...Fashion WHS
              END;
 
     OnDelete=VAR
@@ -70,37 +64,26 @@
                                                    OnValidate=VAR
                                                                 Location@1000 : Record 14;
                                                                 Confirmed@1001 : Boolean;
-                                                                TransferLine_LT@5079200 : Record 5741;
                                                               BEGIN
                                                                 TestStatusOpen;
-
-                                                                // Fashion...
-                                                                TransferLine_LT.RESET;
-                                                                TransferLine_LT.SETRANGE("Document No.","No.");
-                                                                IF NOT TransferLine_LT.ISEMPTY THEN
-                                                                  ERROR(Text5079200_G);
-                                                                // ...Fashion
-
-                                                                // Fashion WHS...
-                                                                Location.GET("Transfer-from Code");
-                                                                IF NOT Location."Bin Mandatory" THEN BEGIN
-                                                                // ...Fashion WHS
-
-                                                                  IF ("Transfer-from Code" = "Transfer-to Code") AND
-                                                                     ("Transfer-from Code" <> '')
-                                                                  THEN
-                                                                    ERROR(
-                                                                      Text001,
-                                                                      FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"),
-                                                                      TABLECAPTION,"No.");
-                                                                END;  // Fashion WHS
+                                                                IF ("Transfer-from Code" = "Transfer-to Code") AND
+                                                                   ("Transfer-from Code" <> '')
+                                                                THEN
+                                                                  ERROR(
+                                                                    Text001,
+                                                                    FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"),
+                                                                    TABLECAPTION,"No.");
                                                                 IF xRec."Transfer-from Code" <> "Transfer-from Code" THEN BEGIN
                                                                   IF HideValidationDialog OR
                                                                      (xRec."Transfer-from Code" = '')
                                                                   THEN
                                                                     Confirmed := TRUE
-                                                                  ELSE
-                                                                    Confirmed := CONFIRM(Text002,FALSE,FIELDCAPTION("Transfer-from Code"));
+                                                                  ELSE BEGIN
+                                                                    IF xRec.HasTransferLines THEN
+                                                                      Confirmed := CONFIRM(UpdateTransferFromCodeQst,FALSE)
+                                                                    ELSE
+                                                                      Confirmed := CONFIRM(Text002,FALSE,FIELDCAPTION("Transfer-from Code"));
+                                                                  END;
                                                                   IF Confirmed THEN BEGIN
                                                                     IF Location.GET("Transfer-from Code") THEN BEGIN
                                                                       "Transfer-from Name" := Location.Name;
@@ -112,40 +95,33 @@
                                                                       "Transfer-from County" := Location.County;
                                                                       "Trsf.-from Country/Region Code" := Location."Country/Region Code";
                                                                       "Transfer-from Contact" := Location.Contact;
-                                                                      "Outbound Whse. Handling Time" := Location."Outbound Whse. Handling Time";
-                                                                      TransferRoute.GetTransferRoute(
-                                                                        "Transfer-from Code","Transfer-to Code","In-Transit Code",
-                                                                        "Shipping Agent Code","Shipping Agent Service Code");
-                                                                      TransferRoute.GetShippingTime(
-                                                                        "Transfer-from Code","Transfer-to Code",
-                                                                        "Shipping Agent Code","Shipping Agent Service Code",
-                                                                        "Shipping Time");
-                                                                      TransferRoute.CalcReceiptDate(
-                                                                        "Shipment Date",
-                                                                        "Receipt Date",
-                                                                        "Shipping Time",
-                                                                        "Outbound Whse. Handling Time",
-                                                                        "Inbound Whse. Handling Time",
-                                                                        "Transfer-from Code",
-                                                                        "Transfer-to Code",
-                                                                        "Shipping Agent Code",
-                                                                        "Shipping Agent Service Code");
-
-                                                                      // Fashion BEDAV TK 02.09.2015 Ticket 254 ...
-                                                                      TransLine.SETRANGE("Document No.","No.");
-                                                                      IF NOT TransLine.ISEMPTY THEN BEGIN
-                                                                      // ...Fashion BEDAV TK 02.09.2015
-                                                                        TransLine.LOCKTABLE;
-                                                                        TransLine.SETRANGE("Document No.","No.");
-                                                                        IF TransLine.FINDSET THEN;
-                                                                      END;  // Fashion BEDAV TK 02.09.2015 Ticket 254
-                                                                      MODIFY;
+                                                                      IF NOT "Direct Transfer" THEN BEGIN
+                                                                        "Outbound Whse. Handling Time" := Location."Outbound Whse. Handling Time";
+                                                                        TransferRoute.GetTransferRoute(
+                                                                          "Transfer-from Code","Transfer-to Code","In-Transit Code",
+                                                                          "Shipping Agent Code","Shipping Agent Service Code");
+                                                                        TransferRoute.GetShippingTime(
+                                                                          "Transfer-from Code","Transfer-to Code",
+                                                                          "Shipping Agent Code","Shipping Agent Service Code",
+                                                                          "Shipping Time");
+                                                                        TransferRoute.CalcReceiptDate(
+                                                                          "Shipment Date",
+                                                                          "Receipt Date",
+                                                                          "Shipping Time",
+                                                                          "Outbound Whse. Handling Time",
+                                                                          "Inbound Whse. Handling Time",
+                                                                          "Transfer-from Code",
+                                                                          "Transfer-to Code",
+                                                                          "Shipping Agent Code",
+                                                                          "Shipping Agent Service Code");
+                                                                      END;
                                                                     END;
-                                                                    UpdateTransLines(FIELDNO("Transfer-from Code"));
-                                                                  END ELSE BEGIN
+                                                                    TransLine.LOCKTABLE;
+                                                                    TransLine.SETRANGE("Document No.","No.");
+                                                                    IF TransLine.FINDSET THEN
+                                                                      TransLine.DELETEALL(TRUE);
+                                                                  END ELSE
                                                                     "Transfer-from Code" := xRec."Transfer-from Code";
-                                                                    EXIT;
-                                                                  END;
                                                                 END;
                                                               END;
 
@@ -193,35 +169,17 @@
                                                    OnValidate=VAR
                                                                 Location@1000 : Record 14;
                                                                 Confirmed@1001 : Boolean;
-                                                                TransferLine_LT@5079200 : Record 5741;
                                                               BEGIN
                                                                 TestStatusOpen;
-
-                                                                // Fashion...
-                                                                TransferLine_LT.RESET;
-                                                                TransferLine_LT.SETRANGE("Document No.","No.");
-                                                                IF NOT TransferLine_LT.ISEMPTY THEN
-                                                                  ERROR(Text5079200_G);
-                                                                // ...Fashion
-
-                                                                // Fashion WHS...
-                                                                Location.GET("Transfer-to Code");
-                                                                IF NOT Location."Bin Mandatory" THEN BEGIN
-                                                                // ...Fashion WHS
-
-                                                                  IF ("Transfer-from Code" = "Transfer-to Code") AND
-                                                                     ("Transfer-to Code" <> '')
-                                                                  THEN
-                                                                    ERROR(
-                                                                      Text001,
-                                                                      FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"),
-                                                                      TABLECAPTION,"No.");
-                                                                END;  // Fashion WHS
-
+                                                                IF ("Transfer-from Code" = "Transfer-to Code") AND
+                                                                   ("Transfer-to Code" <> '')
+                                                                THEN
+                                                                  ERROR(
+                                                                    Text001,
+                                                                    FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"),
+                                                                    TABLECAPTION,"No.");
                                                                 IF xRec."Transfer-to Code" <> "Transfer-to Code" THEN BEGIN
-                                                                  IF HideValidationDialog OR
-                                                                     (xRec."Transfer-to Code" = '')
-                                                                  THEN
+                                                                  IF HideValidationDialog OR (xRec."Transfer-to Code" = '') THEN
                                                                     Confirmed := TRUE
                                                                   ELSE
                                                                     Confirmed := CONFIRM(Text002,FALSE,FIELDCAPTION("Transfer-to Code"));
@@ -236,37 +194,31 @@
                                                                       "Transfer-to County" := Location.County;
                                                                       "Trsf.-to Country/Region Code" := Location."Country/Region Code";
                                                                       "Transfer-to Contact" := Location.Contact;
-                                                                      "Inbound Whse. Handling Time" := Location."Inbound Whse. Handling Time";
-                                                                      TransferRoute.GetTransferRoute(
-                                                                        "Transfer-from Code","Transfer-to Code","In-Transit Code",
-                                                                        "Shipping Agent Code","Shipping Agent Service Code");
-                                                                      TransferRoute.GetShippingTime(
-                                                                        "Transfer-from Code","Transfer-to Code",
-                                                                        "Shipping Agent Code","Shipping Agent Service Code",
-                                                                        "Shipping Time");
-                                                                      TransferRoute.CalcReceiptDate(
-                                                                        "Shipment Date",
-                                                                        "Receipt Date",
-                                                                        "Shipping Time",
-                                                                        "Outbound Whse. Handling Time",
-                                                                        "Inbound Whse. Handling Time",
-                                                                        "Transfer-from Code",
-                                                                        "Transfer-to Code",
-                                                                        "Shipping Agent Code",
-                                                                        "Shipping Agent Service Code");
-
-                                                                      // Fashion BEDAV TK 02.09.2015 Ticket 254...
+                                                                      IF NOT "Direct Transfer" THEN BEGIN
+                                                                        "Inbound Whse. Handling Time" := Location."Inbound Whse. Handling Time";
+                                                                        TransferRoute.GetTransferRoute(
+                                                                          "Transfer-from Code","Transfer-to Code","In-Transit Code",
+                                                                          "Shipping Agent Code","Shipping Agent Service Code");
+                                                                        TransferRoute.GetShippingTime(
+                                                                          "Transfer-from Code","Transfer-to Code",
+                                                                          "Shipping Agent Code","Shipping Agent Service Code",
+                                                                          "Shipping Time");
+                                                                        TransferRoute.CalcReceiptDate(
+                                                                          "Shipment Date",
+                                                                          "Receipt Date",
+                                                                          "Shipping Time",
+                                                                          "Outbound Whse. Handling Time",
+                                                                          "Inbound Whse. Handling Time",
+                                                                          "Transfer-from Code",
+                                                                          "Transfer-to Code",
+                                                                          "Shipping Agent Code",
+                                                                          "Shipping Agent Service Code");
+                                                                      END;
+                                                                      TransLine.LOCKTABLE;
                                                                       TransLine.SETRANGE("Document No.","No.");
-                                                                      IF NOT TransLine.ISEMPTY THEN BEGIN
-                                                                      // ...Fashion BEDAV TK 02.09.2015
-                                                                        TransLine.LOCKTABLE;
-                                                                        TransLine.SETRANGE("Document No.","No.");
-                                                                        IF TransLine.FINDSET THEN;
-                                                                      END;  // Fashion BEDAV TK 02.09.2015 Ticket 254
-
-                                                                      MODIFY;
+                                                                      IF TransLine.FINDSET THEN;
                                                                     END;
-                                                                    UpdateTransLines(FIELDNO("Transfer-to Code"));
+                                                                    UpdateTransLines(Rec,FIELDNO("Transfer-to Code"));
                                                                   END ELSE BEGIN
                                                                     "Transfer-to Code" := xRec."Transfer-to Code";
                                                                     EXIT;
@@ -326,7 +278,7 @@
                                                                   "Transfer-to Code",
                                                                   "Shipping Agent Code",
                                                                   "Shipping Agent Service Code");
-                                                                UpdateTransLines(FIELDNO("Shipment Date"));
+                                                                UpdateTransLines(Rec,FIELDNO("Shipment Date"));
                                                               END;
 
                                                    CaptionML=[DEU=Warenausg.-Datum;
@@ -343,13 +295,13 @@
                                                                   "Transfer-to Code",
                                                                   "Shipping Agent Code",
                                                                   "Shipping Agent Service Code");
-                                                                UpdateTransLines(FIELDNO("Receipt Date"));
+                                                                UpdateTransLines(Rec,FIELDNO("Receipt Date"));
                                                               END;
 
                                                    CaptionML=[DEU=Wareneingangsdatum;
                                                               ENU=Receipt Date] }
     { 23  ;   ;Status              ;Option        ;OnValidate=BEGIN
-                                                                UpdateTransLines(FIELDNO(Status));
+                                                                UpdateTransLines(Rec,FIELDNO(Status));
                                                               END;
 
                                                    CaptionML=[DEU=Status;
@@ -381,22 +333,14 @@
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
     { 27  ;   ;In-Transit Code     ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(Yes));
-                                                   OnValidate=VAR
-                                                                "---FN WHS---"@5232650 : Integer;
-                                                                WHSGoodDataMgt_LC@5232651 : Codeunit 5232650;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 TestStatusOpen;
-
-                                                                // Fashion WHS...
-                                                                WHSGoodDataMgt_LC.TransferHeaderCheckLinesExist(Rec);
-                                                                // ...Fashion WHS
-
-                                                                UpdateTransLines(FIELDNO("In-Transit Code"));
+                                                                UpdateTransLines(Rec,FIELDNO("In-Transit Code"));
                                                               END;
 
                                                    CaptionML=[DEU=In Transit Code;
                                                               ENU=In-Transit Code] }
-    { 28  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 28  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 29  ;   ;Last Shipment No.   ;Code20        ;TableRelation="Transfer Shipment Header";
@@ -418,7 +362,7 @@
                                                                 TestStatusOpen;
                                                                 IF "Shipping Agent Code" <> xRec."Shipping Agent Code" THEN
                                                                   VALIDATE("Shipping Agent Service Code",'');
-                                                                UpdateTransLines(FIELDNO("Shipping Agent Code"));
+                                                                UpdateTransLines(Rec,FIELDNO("Shipping Agent Code"));
                                                               END;
 
                                                    AccessByPermission=TableData 5790=R;
@@ -442,7 +386,7 @@
                                                                   "Shipping Agent Code",
                                                                   "Shipping Agent Service Code");
 
-                                                                UpdateTransLines(FIELDNO("Shipping Agent Service Code"));
+                                                                UpdateTransLines(Rec,FIELDNO("Shipping Agent Service Code"));
                                                               END;
 
                                                    CaptionML=[DEU=Zustellertransportartencode;
@@ -460,7 +404,7 @@
                                                                   "Shipping Agent Code",
                                                                   "Shipping Agent Service Code");
 
-                                                                UpdateTransLines(FIELDNO("Shipping Time"));
+                                                                UpdateTransLines(Rec,FIELDNO("Shipping Time"));
                                                               END;
 
                                                    AccessByPermission=TableData 5790=R;
@@ -484,6 +428,18 @@
     { 64  ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
                                                    CaptionML=[DEU=Verfahren;
                                                               ENU=Transaction Specification] }
+    { 70  ;   ;Direct Transfer     ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Direct Transfer" THEN
+                                                                  VALIDATE("In-Transit Code",'');
+                                                                IF NOT "Direct Transfer" AND HasTransferLines THEN
+                                                                  VALIDATE("Direct Transfer",TRUE);
+
+                                                                MODIFY(TRUE);
+                                                                UpdateTransLines(Rec,FIELDNO("Direct Transfer"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Direkte Umlagerung;
+                                                              ENU=Direct Transfer] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    OnValidate=BEGIN
                                                                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
@@ -544,7 +500,7 @@
                                                                   "Shipping Agent Code",
                                                                   "Shipping Agent Service Code");
 
-                                                                UpdateTransLines(FIELDNO("Outbound Whse. Handling Time"));
+                                                                UpdateTransLines(Rec,FIELDNO("Outbound Whse. Handling Time"));
                                                               END;
 
                                                    CaptionML=[DEU=Ausgeh. Lagerdurchlaufzeit;
@@ -563,7 +519,7 @@
                                                                   "Shipping Agent Code",
                                                                   "Shipping Agent Service Code");
 
-                                                                UpdateTransLines(FIELDNO("Inbound Whse. Handling Time"));
+                                                                UpdateTransLines(Rec,FIELDNO("Inbound Whse. Handling Time"));
                                                               END;
 
                                                    CaptionML=[DEU=Eingeh. Lagerdurchlaufzeit;
@@ -571,119 +527,18 @@
     { 5796;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
+    { 8000;   ;Has Shipped Lines   ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Transfer Line" WHERE (Document No.=FIELD(No.),
+                                                                                            Quantity Shipped=FILTER(>0)));
+                                                   CaptionML=[DEU=Hat Geliefert-Zeilen;
+                                                              ENU=Has Shipped Lines] }
     { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
-    { 5232651;;Creation From User  ;Code50        ;CaptionML=[DEU=Erstellt von Benutzer;
-                                                              ENU=Created From User];
-                                                   Description=FN WHS }
-    { 5232652;;Creation Date       ;Date          ;CaptionML=[DEU=Errichtet am;
-                                                              ENU=Creation Date];
-                                                   Description=FN WHS }
-    { 5232653;;Creation Time       ;Time          ;CaptionML=[DEU=Errichtet um;
-                                                              ENU=Creation Time];
-                                                   Description=FN WHS }
-    { 5232654;;Picking Status      ;Option        ;CaptionML=[DEU=Scan Status;
-                                                              ENU=Picking Status];
-                                                   OptionCaptionML=[DEU=Bereit,In Übergabe,Eingelagert;
-                                                                    ENU=Ready,In Transit,Binned];
-                                                   OptionString=Ready,In Transit,Binned;
-                                                   Description=FN WHS }
-    { 5232655;;Completed           ;Boolean       ;CaptionML=[DEU=Abgeschlossen;
-                                                              ENU=Completed];
-                                                   Description=FN WHS }
-    { 5232656;;DontPostFashWhsePostingInC80;Boolean;
-                                                   CaptionML=[DEU=DontPostFashWhsePostingInC80;
-                                                              ENU=DontPostFashWhsePostingInC80];
-                                                   Description=FN WHS, NUR INTERN temp. füllen, analog Ship, Invoice Felder }
-    { 5232657;;Shipping No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
-                                                              ENU=Shipping No.];
-                                                   Description=FN WHS }
-    { 5232658;;Receiving No.       ;Code20        ;CaptionML=[DEU=Liefernr.;
-                                                              ENU=Receiving No.];
-                                                   Description=FN WHS }
-    { 5232659;;Quantity Received   ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Transfer Line"."Quantity Received" WHERE (Document No.=FIELD(No.),
-                                                                                                              Derived From Line No.=CONST(0)));
-                                                   CaptionML=[DEU=Bereits gelief. Menge;
-                                                              ENU=Quantity Received];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232660;;Outstanding Quantity;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Transfer Line"."Outstanding Quantity" WHERE (Document No.=FIELD(No.),
-                                                                                                                 Derived From Line No.=CONST(0)));
-                                                   CaptionML=[DEU=Restauftragsmenge;
-                                                              ENU=Outstanding Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232661;;Quantity Shipped    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Transfer Line"."Quantity Shipped" WHERE (Document No.=FIELD(No.),
-                                                                                                             Derived From Line No.=CONST(0)));
-                                                   CaptionML=[DEU=Menge geliefert;
-                                                              ENU=Quantity Shipped];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232662;;Quantity            ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Transfer Line".Quantity WHERE (Document No.=FIELD(No.),
-                                                                                                   Derived From Line No.=CONST(0)));
-                                                   CaptionML=[DEU=Menge;
-                                                              ENU=Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232663;;Transfer-from Zone Code;Code10     ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-from Code));
-                                                   CaptionML=[DEU=Umlag. von Zonencode;
-                                                              ENU=Transfer-from Zone Code];
-                                                   Description=FN WHS,wird durch Freigabe gefüllt }
-    { 5232664;;Transfer-to Zone Code;Code10       ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-to Code));
-                                                   CaptionML=[DEU=Umlag. an Zonencode;
-                                                              ENU=Transfer-to Zone Code];
-                                                   Description=FN WHS,wird durch Freigabe gefüllt }
-    { 5232665;;Sequence Scan-Form  ;Integer       ;CaptionML=[DEU=Reihenfolge für Scan-Form;
-                                                              ENU=Sequence Scan-Form];
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS }
-    { 5232666;;Ignore Transfer From Bin;Boolean   ;CaptionML=[DEU=Ignoriere Umlagerung von Stellplatz;
-                                                              ENU=Ignore Transfer From Bin];
-                                                   Description=FN WHS }
-    { 5232667;;Gen. Bus. Posting Group;Code10     ;OnValidate=BEGIN
-                                                                TESTFIELD(Status,Status::Open);
-                                                                UpdateTransLines(FIELDNO("Gen. Bus. Posting Group"));
-                                                              END;
-
-                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
-                                                              ENU=Gen. Bus. Posting Group];
-                                                   Description=FN BEDAV CZ 22.04.15 }
-    { 5232668;;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
-                                                   CaptionML=[DEU=Reklamationsgrundcode;
-                                                              ENU=Return Reason Code];
-                                                   Description=FN BEDAV 08.02.17 }
-    { 5407541;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BE.Commerce,NOS;
-                                                   Editable=No }
-    { 5407542;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN BE.Commerce,NOS;
-                                                   Editable=No }
-    { 5407543;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
   }
   KEYS
   {
     {    ;No.                                     ;Clustered=Yes }
-    {    ;Transfer-from Code,Transfer-to Code     ;MaintainSIFTIndex=No }
-    {    ;Source No.,Source Subtype,Transfer-from Code,Transfer-to Code,Status;
-                                                   MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -695,7 +550,7 @@
       Text000@1000 : TextConst 'DEU=Sie können einen %1 nicht umbenennen.;ENU=You cannot rename a %1.';
       Text001@1001 : TextConst 'DEU=%1 und %2 können in %3 %4 nicht identisch sein.;ENU=%1 and %2 cannot be the same in %3 %4.';
       Text002@1002 : TextConst 'DEU=Möchten Sie %1 ändern?;ENU=Do you want to change %1?';
-      Text003@1003 : TextConst 'DEU=Der Umlagerungsauftrag %1 wurde gelöscht.;ENU=The transfer order %1 has been deleted.';
+      TransferOrderPostedMsg1@1003 : TextConst '@@@="%1 = transfer order number e.g. Transfer order 1003 was successfully posted and is now deleted ";DEU=Umlagerungsauftrag %1 wurde erfolgreich gebucht und wird jetzt gelöscht.;ENU=Transfer order %1 was successfully posted and is now deleted.';
       TransferRoute@1004 : Record 5742;
       TransHeader@1005 : Record 5740;
       TransLine@1016 : Record 5741;
@@ -708,22 +563,17 @@
       HideValidationDialog@1013 : Boolean;
       HasInventorySetup@1012 : Boolean;
       CalledFromWhse@1015 : Boolean;
+      UpdateTransferFromCodeQst@1018 : TextConst 'DEU=Wenn Sie den Umlagerungsausgangsort ändern, werden die Auftragszeilen gelöscht.\\Möchten Sie fortfahren?;ENU=If you change the transfer-from location, the transfer order lines will be deleted.\\Do you want to continue?';
       Text007@1014 : TextConst 'DEU=Sie haben unter Umständen eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You may have changed a dimension.\\Do you want to update the lines?';
-      Text5079200_G@5079200 : TextConst 'DEU=Die Änderung kann nicht durchgeführt werden, da bereits Zeilen existieren.;ENU=The change is not possible, lines are existing.';
 
+    [External]
     PROCEDURE InitRecord@10();
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       IF "Posting Date" = 0D THEN
         VALIDATE("Posting Date",WORKDATE);
-
-      // Fashion BEDAV CZ 22.04.15 ...
-      FashionSetup_LT.GET;
-      "Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Group Tr.";
-      // ...Fashion BEDAV CZ 22.04.15
     END;
 
+    [External]
     PROCEDURE AssistEdit@1(OldTransHeader@1000 : Record 5740) : Boolean;
     BEGIN
       WITH TransHeader DO BEGIN
@@ -748,6 +598,7 @@
       EXIT(InvtSetup."Transfer Order Nos.");
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -775,114 +626,96 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateTransLines@15(FieldRef@1000 : Integer);
+    LOCAL PROCEDURE UpdateTransLines@15(TransferHeader@1002 : Record 5740;FieldRef@1000 : Integer);
     VAR
-      TransLine@1001 : Record 5741;
+      TransferLine@1001 : Record 5741;
     BEGIN
-      TransLine.SETRANGE("Document No.","No.");
-      TransLine.SETFILTER("Item No.",'<>%1','');
-      IF TransLine.FINDSET THEN BEGIN
-        TransLine.LOCKTABLE;
+      TransferLine.SETRANGE("Document No.","No.");
+      TransferLine.SETFILTER("Item No.",'<>%1','');
+      IF TransferLine.FINDSET THEN BEGIN
+        TransferLine.LOCKTABLE;
         REPEAT
           CASE FieldRef OF
             FIELDNO("In-Transit Code"):
-              TransLine.VALIDATE("In-Transit Code","In-Transit Code");
+              TransferLine.VALIDATE("In-Transit Code",TransferHeader."In-Transit Code");
             FIELDNO("Transfer-from Code"):
               BEGIN
-                TransLine.VALIDATE("Transfer-from Code","Transfer-from Code");
-                TransLine.VALIDATE("Shipping Agent Code","Shipping Agent Code");
-                TransLine.VALIDATE("Shipping Agent Service Code","Shipping Agent Service Code");
-                TransLine.VALIDATE("Shipment Date","Shipment Date");
-                TransLine.VALIDATE("Receipt Date","Receipt Date");
-                TransLine.VALIDATE("Shipping Time","Shipping Time");
+                TransferLine.VALIDATE("Transfer-from Code",TransferHeader."Transfer-from Code");
+                TransferLine.VALIDATE("Shipping Agent Code",TransferHeader."Shipping Agent Code");
+                TransferLine.VALIDATE("Shipping Agent Service Code",TransferHeader."Shipping Agent Service Code");
+                TransferLine.VALIDATE("Shipment Date",TransferHeader."Shipment Date");
+                TransferLine.VALIDATE("Receipt Date",TransferHeader."Receipt Date");
+                TransferLine.VALIDATE("Shipping Time",TransferHeader."Shipping Time");
               END;
             FIELDNO("Transfer-to Code"):
               BEGIN
-                TransLine.VALIDATE("Transfer-to Code","Transfer-to Code");
-                TransLine.VALIDATE("Shipping Agent Code","Shipping Agent Code");
-                TransLine.VALIDATE("Shipping Agent Service Code","Shipping Agent Service Code");
-                TransLine.VALIDATE("Shipment Date","Shipment Date");
-                TransLine.VALIDATE("Receipt Date","Receipt Date");
-                TransLine.VALIDATE("Shipping Time","Shipping Time");
+                TransferLine.VALIDATE("Transfer-to Code",TransferHeader."Transfer-to Code");
+                TransferLine.VALIDATE("Shipping Agent Code",TransferHeader."Shipping Agent Code");
+                TransferLine.VALIDATE("Shipping Agent Service Code",TransferHeader."Shipping Agent Service Code");
+                TransferLine.VALIDATE("Shipment Date",TransferHeader."Shipment Date");
+                TransferLine.VALIDATE("Receipt Date",TransferHeader."Receipt Date");
+                TransferLine.VALIDATE("Shipping Time",TransferHeader."Shipping Time");
               END;
             FIELDNO("Shipping Agent Code"):
               BEGIN
-                TransLine.VALIDATE("Shipping Agent Code","Shipping Agent Code");
-                TransLine.BlockDynamicTracking(TRUE);
-                TransLine.VALIDATE("Shipping Agent Service Code","Shipping Agent Service Code");
-                TransLine.VALIDATE("Shipment Date","Shipment Date");
-                TransLine.VALIDATE("Receipt Date","Receipt Date");
-                TransLine.VALIDATE("Shipping Time","Shipping Time");
-                TransLine.BlockDynamicTracking(FALSE);
-                TransLine.DateConflictCheck;
+                TransferLine.VALIDATE("Shipping Agent Code",TransferHeader."Shipping Agent Code");
+                TransferLine.BlockDynamicTracking(TRUE);
+                TransferLine.VALIDATE("Shipping Agent Service Code",TransferHeader."Shipping Agent Service Code");
+                TransferLine.VALIDATE("Shipment Date",TransferHeader."Shipment Date");
+                TransferLine.VALIDATE("Receipt Date",TransferHeader."Receipt Date");
+                TransferLine.VALIDATE("Shipping Time",TransferHeader."Shipping Time");
+                TransferLine.BlockDynamicTracking(FALSE);
+                TransferLine.DateConflictCheck;
               END;
             FIELDNO("Shipping Agent Service Code"):
               BEGIN
-                TransLine.BlockDynamicTracking(TRUE);
-                TransLine.VALIDATE("Shipping Agent Service Code","Shipping Agent Service Code");
-                TransLine.VALIDATE("Shipment Date","Shipment Date");
-                TransLine.VALIDATE("Receipt Date","Receipt Date");
-                TransLine.VALIDATE("Shipping Time","Shipping Time");
-                TransLine.BlockDynamicTracking(FALSE);
-                TransLine.DateConflictCheck;
+                TransferLine.BlockDynamicTracking(TRUE);
+                TransferLine.VALIDATE("Shipping Agent Service Code",TransferHeader."Shipping Agent Service Code");
+                TransferLine.VALIDATE("Shipment Date",TransferHeader."Shipment Date");
+                TransferLine.VALIDATE("Receipt Date",TransferHeader."Receipt Date");
+                TransferLine.VALIDATE("Shipping Time",TransferHeader."Shipping Time");
+                TransferLine.BlockDynamicTracking(FALSE);
+                TransferLine.DateConflictCheck;
               END;
             FIELDNO("Shipment Date"):
               BEGIN
-                TransLine.BlockDynamicTracking(TRUE);
-                TransLine.VALIDATE("Shipment Date","Shipment Date");
-                TransLine.VALIDATE("Receipt Date","Receipt Date");
-                TransLine.VALIDATE("Shipping Time","Shipping Time");
-                TransLine.BlockDynamicTracking(FALSE);
-                TransLine.DateConflictCheck;
+                TransferLine.BlockDynamicTracking(TRUE);
+                TransferLine.VALIDATE("Shipment Date",TransferHeader."Shipment Date");
+                TransferLine.VALIDATE("Receipt Date",TransferHeader."Receipt Date");
+                TransferLine.VALIDATE("Shipping Time",TransferHeader."Shipping Time");
+                TransferLine.BlockDynamicTracking(FALSE);
+                TransferLine.DateConflictCheck;
               END;
             FIELDNO("Receipt Date"),FIELDNO("Shipping Time"):
               BEGIN
-                TransLine.BlockDynamicTracking(TRUE);
-                TransLine.VALIDATE("Shipping Time","Shipping Time");
-                TransLine.VALIDATE("Receipt Date","Receipt Date");
-                TransLine.BlockDynamicTracking(FALSE);
-                TransLine.DateConflictCheck;
+                TransferLine.BlockDynamicTracking(TRUE);
+                TransferLine.VALIDATE("Shipping Time",TransferHeader."Shipping Time");
+                TransferLine.VALIDATE("Receipt Date",TransferHeader."Receipt Date");
+                TransferLine.BlockDynamicTracking(FALSE);
+                TransferLine.DateConflictCheck;
               END;
             FIELDNO("Outbound Whse. Handling Time"):
-              TransLine.VALIDATE("Outbound Whse. Handling Time","Outbound Whse. Handling Time");
+              TransferLine.VALIDATE("Outbound Whse. Handling Time",TransferHeader."Outbound Whse. Handling Time");
             FIELDNO("Inbound Whse. Handling Time"):
-              TransLine.VALIDATE("Inbound Whse. Handling Time","Inbound Whse. Handling Time");
+              TransferLine.VALIDATE("Inbound Whse. Handling Time",TransferHeader."Inbound Whse. Handling Time");
             FIELDNO(Status):
-              TransLine.VALIDATE(Status,Status);
-            // Fashion BEDAV CZ 22.04.15 ...
-            FIELDNO("Gen. Bus. Posting Group"):
-              TransLine.VALIDATE("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
-            // ... Fashion BEDAV CZ 22.04.15
-
+              TransferLine.VALIDATE(Status,TransferHeader.Status);
+            FIELDNO("Direct Transfer"):
+              BEGIN
+                TransferLine.VALIDATE("In-Transit Code",TransferHeader."In-Transit Code");
+                TransferLine.VALIDATE("Item No.",TransferLine."Item No.");
+              END;
           END;
-          TransLine.MODIFY(TRUE);
-        UNTIL TransLine.NEXT = 0;
+          TransferLine.MODIFY(TRUE);
+        UNTIL TransferLine.NEXT = 0;
       END;
     END;
 
-    PROCEDURE DeleteOneTransferOrder@4(VAR TransHeader2@1000 : Record 5740;VAR TransLine2@1001 : Record 5741) : Boolean;
-    VAR
-      ItemChargeAssgntPurch@1002 : Record 5805;
-      WhseRequest@1003 : Record 5765;
-      InvtCommentLine@1004 : Record 5748;
-      TransferHeader_LT@5079201 : Record 5740;
-      FashionSetup_LT@5079200 : Record 5079200;
-      No@1007 : Code[20];
-      DoNotDelete@1008 : Boolean;
+    [External]
+    PROCEDURE ShouldDeleteOneTransferOrder@11(VAR TransLine2@1000 : Record 5741) : Boolean;
     BEGIN
-      FashionSetup_LT.GET;  // Fashion
-
-      No := TransHeader2."No.";
       IF TransLine2.FIND('-') THEN
         REPEAT
-        // Fashion...
-        IF FashionSetup_LT."Complete Transfer Order" THEN BEGIN
-          IF (TransLine2."Quantity Shipped" <> TransLine2."Quantity Received") OR
-             (TransLine2."Qty. Shipped (Base)" <> TransLine2."Qty. Received (Base)")
-          THEN
-            DoNotDelete := TRUE;
-        END ELSE
-        // ...Fashion
           IF (TransLine2.Quantity <> TransLine2."Quantity Shipped") OR
              (TransLine2.Quantity <> TransLine2."Quantity Received") OR
              (TransLine2."Quantity (Base)" <> TransLine2."Qty. Shipped (Base)") OR
@@ -890,43 +723,43 @@
              (TransLine2."Quantity Shipped" <> TransLine2."Quantity Received") OR
              (TransLine2."Qty. Shipped (Base)" <> TransLine2."Qty. Received (Base)")
           THEN
-            DoNotDelete := TRUE;
-        UNTIL (TransLine2.NEXT = 0)
-              OR DoNotDelete;  // Fashion
+            EXIT(FALSE);
+        UNTIL TransLine2.NEXT = 0;
 
-      IF NOT DoNotDelete THEN BEGIN
-        WhseRequest.SETRANGE("Source Type",DATABASE::"Transfer Line");
-        WhseRequest.SETRANGE("Source No.",No);
-        IF NOT WhseRequest.ISEMPTY THEN
-          WhseRequest.DELETEALL(TRUE);
+      EXIT(TRUE);
+    END;
 
-        InvtCommentLine.SETRANGE("Document Type",InvtCommentLine."Document Type"::"Transfer Order");
-        InvtCommentLine.SETRANGE("No.",No);
-        InvtCommentLine.DELETEALL;
+    [External]
+    PROCEDURE DeleteOneTransferOrder@4(VAR TransHeader2@1000 : Record 5740;VAR TransLine2@1001 : Record 5741);
+    VAR
+      ItemChargeAssgntPurch@1002 : Record 5805;
+      WhseRequest@1003 : Record 5765;
+      InvtCommentLine@1004 : Record 5748;
+      No@1007 : Code[20];
+    BEGIN
+      No := TransHeader2."No.";
 
-        ItemChargeAssgntPurch.SETCURRENTKEY(
-          "Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
-        ItemChargeAssgntPurch.SETRANGE("Applies-to Doc. Type",ItemChargeAssgntPurch."Applies-to Doc. Type"::"Transfer Receipt");
-        ItemChargeAssgntPurch.SETRANGE("Applies-to Doc. No.",TransLine2."Document No.");
-        ItemChargeAssgntPurch.DELETEALL;
+      WhseRequest.SETRANGE("Source Type",DATABASE::"Transfer Line");
+      WhseRequest.SETRANGE("Source No.",No);
+      IF NOT WhseRequest.ISEMPTY THEN
+        WhseRequest.DELETEALL(TRUE);
 
-        IF TransLine2.FIND('-') THEN
-          TransLine2.DELETEALL;
+      InvtCommentLine.SETRANGE("Document Type",InvtCommentLine."Document Type"::"Transfer Order");
+      InvtCommentLine.SETRANGE("No.",No);
+      InvtCommentLine.DELETEALL;
 
-        // Fashion...
-        // instead of: TransHeader2.DELETE;
-        TransferHeader_LT.GET(TransHeader2."No.");
-        TransferHeader_LT.DELETE;
-        // ...Fashion
+      ItemChargeAssgntPurch.SETCURRENTKEY(
+        "Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
+      ItemChargeAssgntPurch.SETRANGE("Applies-to Doc. Type",ItemChargeAssgntPurch."Applies-to Doc. Type"::"Transfer Receipt");
+      ItemChargeAssgntPurch.SETRANGE("Applies-to Doc. No.",TransLine2."Document No.");
+      ItemChargeAssgntPurch.DELETEALL;
 
-        // Fashion commented out...
-        // IF NOT HideValidationDialog THEN
-        //  MESSAGE(Text003,No);
-        // ...Fashion
+      IF TransLine2.FIND('-') THEN
+        TransLine2.DELETEALL;
 
-        EXIT(TRUE);
-      END;
-      EXIT(FALSE);
+      TransHeader2.DELETE;
+      IF NOT HideValidationDialog THEN
+        MESSAGE(TransferOrderPostedMsg1,No);
     END;
 
     LOCAL PROCEDURE TestStatusOpen@37();
@@ -935,11 +768,13 @@
         TESTFIELD(Status,Status::Open);
     END;
 
+    [External]
     PROCEDURE CalledFromWarehouse@7300(CalledFromWhse2@1000 : Boolean);
     BEGIN
       CalledFromWhse := CalledFromWhse2;
     END;
 
+    [External]
     PROCEDURE CreateInvtPutAwayPick@29();
     VAR
       WhseRequest@1000 : Record 5765;
@@ -956,6 +791,7 @@
       REPORT.RUNMODAL(REPORT::"Create Invt Put-away/Pick/Mvmt",TRUE,FALSE,WhseRequest);
     END;
 
+    [External]
     PROCEDURE ShowDocDim@3();
     VAR
       OldDimSetID@1000 : Integer;
@@ -1017,25 +853,24 @@
           ShippedLineDimChangeConfirmed := TransLine.ConfirmShippedDimChange;
     END;
 
+    [External]
     PROCEDURE CheckBeforePost@7();
     BEGIN
       TESTFIELD("Transfer-from Code");
       TESTFIELD("Transfer-to Code");
+      IF "Transfer-from Code" = "Transfer-to Code" THEN
+        ERROR(
+          Text001,
+          FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"),
+          TABLECAPTION,"No.");
 
-      // Fashion WHS PSB...
-      // Standard auskommentiert
-      // IF "Transfer-from Code" = "Transfer-to Code" THEN
-      //  ERROR(
-      //    Text001,
-      //    FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"),
-      //    TABLECAPTION,"No.");
-      // ...Fashion WHS PSB
-
-      TESTFIELD("In-Transit Code");
+      IF NOT "Direct Transfer" THEN
+        TESTFIELD("In-Transit Code");
       TESTFIELD(Status,Status::Released);
       TESTFIELD("Posting Date");
     END;
 
+    [External]
     PROCEDURE CheckInvtPostingSetup@8();
     VAR
       InventoryPostingSetup@1000 : Record 5813;
@@ -1046,281 +881,26 @@
       InventoryPostingSetup.FINDFIRST;
     END;
 
-    PROCEDURE "###FASHION###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE PrintRecords_FN@5079201(ShowRequestPage_P@5079200 : Boolean);
+    PROCEDURE HasShippedItems@23() : Boolean;
     VAR
-      ReportSelection_LT@5079201 : Record 77;
+      TransferLine@1000 : Record 5741;
     BEGIN
-      // Fashion...
-      WITH TransHeader DO BEGIN
-        COPY(Rec);
-        ReportSelection_LT.SETRANGE(Usage,ReportSelection_LT.Usage::Inv1);
-        ReportSelection_LT.SETFILTER("Report ID",'<>0');
-        ReportSelection_LT.FIND('-');
-        REPEAT
-          REPORT.RUNMODAL(ReportSelection_LT."Report ID",ShowRequestPage_P,FALSE,TransHeader);
-        UNTIL ReportSelection_LT.NEXT = 0;
-      END;
-      // ...Fashion
+      TransferLine.SETRANGE("Document No.","No.");
+      TransferLine.SETFILTER("Item No.",'<>%1','');
+      TransferLine.SETFILTER("Quantity Shipped",'>%1',0);
+      EXIT(NOT TransferLine.ISEMPTY);
     END;
 
-    PROCEDURE GetLastScannInformation_FN@5079207(TransferHeader_PT@5079200 : Record 5740;EAN_P@5079209 : Code[20];VAR LastScanItemNo_P@5079201 : Code[20];VAR LastScanItemDescription_P@5079202 : Text[50];VAR LastScanSize_P@5079203 : Code[10];VAR LastScanColour_P@5079204 : Code[35];VAR LastScanColourText_P@5079205 : Text[50];VAR LastEAN_P@5079206 : Code[20];VAR QtyScannedLastSKU_P@5079207 : Decimal;VAR QtyTotalScanned_P@5079208 : Decimal);
+    PROCEDURE HasTransferLines@24() : Boolean;
     VAR
-      EAN_LT@5079210 : Record 5079220;
-      ColoursAssigned_LT@5079211 : Record 5079216;
-      TransferLine_LT@5079212 : Record 5741;
-      IdentCard_LT@5079217 : Record 5079201;
-      BarcodeScanMgt_LC@5079216 : Codeunit 5079472;
-      ItemNo_L@5079215 : Code[20];
-      VariantCode_L@5079214 : Code[10];
-      SourceTable_L@5079213 : Integer;
+      TransferLine@1000 : Record 5741;
     BEGIN
-      // Fashion...  Aufruf in Transfer Belegen wo gescannt werden kann
-      // BEDAV USC 27.10.15 LastScanColour_P Code10 => Code35
-      // beterna DAN 28.09.17..
-      SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P,ItemNo_L,VariantCode_L);
-      IF SourceTable_L = 0 THEN
-        EXIT;
-
-      CASE SourceTable_L OF
-        DATABASE::EAN:
-          BEGIN
-            EAN_LT.GET(EAN_P);
-            LastScanItemNo_P := EAN_LT."Item No.";
-            LastScanItemDescription_P := EAN_LT.Description;
-            LastScanSize_P := EAN_LT.Size;
-            LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
-            LastEAN_P := EAN_LT.Code;
-          END;
-        DATABASE::"Ident Card":
-          BEGIN
-            IdentCard_LT.GET(EAN_P);
-            LastScanItemNo_P := IdentCard_LT."Item No.";
-            LastScanItemDescription_P := IdentCard_LT.Description;
-            LastScanSize_P := IdentCard_LT.Size;
-            LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
-            LastEAN_P := IdentCard_LT."No.";
-          END;
-      END;
-
-      //ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
-      ColoursAssigned_LT.GET(LastScanItemNo_P,LastScanColour_P);
-      // ..beterna DAN 28.09.17
-      LastScanColourText_P:= ColoursAssigned_LT."Colour Description";
-
-      TransferLine_LT.RESET;
-      TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-      TransferLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
-      TransferLine_LT.CALCSUMS(Quantity);
-      QtyScannedLastSKU_P := TransferLine_LT.Quantity;
-
-      TransferLine_LT.SETRANGE("EAN-Code");
-      TransferLine_LT.CALCSUMS(Quantity);
-      QtyTotalScanned_P := TransferLine_LT.Quantity;
-      // ...Fashion
-    END;
-
-    PROCEDURE GetCompletlyInventory_FN@66026(TransferHeader_PT@66000 : Record 5740;Confirm_P@66007 : Boolean);
-    VAR
-      InventoryPerLocation_LQ@66001 : Query 5232711;
-      TransferLine_LT@66002 : Record 5741;
-      Text001_L@66003 : TextConst 'DEU=Es existieren bereits Zeilen!;ENU=There are exists allready lines!';
-      NextLineNo_L@66004 : Integer;
-      Window_L@66005 : Dialog;
-      Text002_L@66006 : TextConst 'DEU=Berechne Bestand;ENU=Calculate Inventory';
-      Text003_L@66008 : TextConst 'DEU=Wollen Sie den kompletten Bestand des Lagers %1 in einen Umlagerungsauftrag einfügen?\Fortfahren!;ENU=Do you want to paste the completly inventory of the Location %1 in to a  transfer order? \ Continue!';
-      Text004_L@66009 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
-      Text005_L@66010 : TextConst 'DEU=Bestand wurde eingefügt.;ENU=Finished.';
-    BEGIN
-      // Fashion...
-      // BEDAV SF 27.04.15
-      TransferHeader_PT.TESTFIELD("Transfer-from Code");
-
-      TransferLine_LT.RESET;
-      TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-      IF NOT TransferLine_LT.ISEMPTY THEN
-        ERROR(Text001_L);
-
-      IF Confirm_P THEN BEGIN
-        IF NOT CONFIRM(Text003_L,TRUE,TransferHeader_PT."Transfer-from Code") THEN
-          ERROR(Text004_L);
-      END;
-      CLEAR(InventoryPerLocation_LQ);
-      InventoryPerLocation_LQ.SETRANGE(Location_Filter,TransferHeader_PT."Transfer-from Code");
-      InventoryPerLocation_LQ.OPEN;
-      NextLineNo_L:= 10000;
-
-      IF GUIALLOWED THEN
-        Window_L.OPEN(Text002_L);
-
-      WHILE InventoryPerLocation_LQ.READ DO BEGIN
-        IF InventoryPerLocation_LQ.InventoryQty_Sum > 0 THEN BEGIN
-          TransferLine_LT.INIT;
-          TransferLine_LT."Document No." := TransferHeader_PT."No.";
-          TransferLine_LT."Line No." := NextLineNo_L;
-          TransferLine_LT.VALIDATE("Item No.", InventoryPerLocation_LQ.ItemNo);
-          TransferLine_LT.VALIDATE("Variant Code",InventoryPerLocation_LQ.VariantCode );
-          TransferLine_LT.VALIDATE(Quantity, InventoryPerLocation_LQ.InventoryQty_Sum);
-          TransferLine_LT.INSERT(TRUE);
-        END;
-
-        NextLineNo_L += 10000;
-      END;
-
-      IF GUIALLOWED THEN
-        Window_L.CLOSE;
-
-      IF Confirm_P THEN
-        MESSAGE(Text005_L);
-      // ...Fashion
-    END;
-
-    PROCEDURE GetAvailableQuantityWithItemFilter_FN@66037(TransferHeader_PT@66000 : Record 5740);
-    VAR
-      TransferLine_LT@66002 : Record 5741;
-      Text001_L@66003 : TextConst 'DEU=Es existieren bereits Zeilen!;ENU=There are exists allready lines!';
-      NextLineNo_L@66004 : Integer;
-      Text002_L@66006 : TextConst 'DEU=Berechne Verfügbarkeiten.;ENU=Calculate Inventory';
-      Text003_L@66008 : TextConst 'DEU=Wollen Sie den kompletten Verfügbaren Mengen des Lagers %1 in einen Umlagerungsauftrag einfügen?\Fortfahren!;ENU=Do you want to paste the completly inventory of the Location %1 in to a  transfer order? \ Continue!';
-      Text004_L@66009 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
-      Text005_L@66010 : TextConst 'DEU=Verfügbarkeiten wurden eingefügt.;ENU=Finished.';
-      SetItemFilter_LR@66001 : Report 5079300;
-      Item_LT@66011 : Record 27;
-      Text006_L@66012 : TextConst 'DEU=Bitte geben Sie einen Filter an.;ENU=Please, give minimum one Filter.';
-      ItemVariant_LT@66013 : Record 5401;
-      AvailabilityCalcMgt_LC@66014 : Codeunit 5079201;
-      AvailQty_L@66015 : Decimal;
-      DialogMgt_LC@66005 : Codeunit 5232540;
-    BEGIN
-      // Fashion...
-      // BEDAV SF 27.04.15
-      TransferHeader_PT.TESTFIELD("Transfer-from Code");
-
-      TransferLine_LT.RESET;
-      TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-      IF NOT TransferLine_LT.ISEMPTY THEN
-        ERROR(Text001_L);
-
-      IF NOT CONFIRM(Text003_L,TRUE,TransferHeader_PT."Transfer-from Code") THEN
-        ERROR(Text004_L);
-
-      NextLineNo_L:= 10000;
-
-      CLEAR(SetItemFilter_LR);
-      SetItemFilter_LR.RUNMODAL;
-      SetItemFilter_LR.GetItemFilters(Item_LT);
-      IF Item_LT.GETFILTERS = '' THEN
-        ERROR(Text006_L);
-
-      Item_LT.FINDSET;
-
-      CLEAR(DialogMgt_LC);
-      DialogMgt_LC.OpenDialog(Item_LT.COUNT,Text002_L);
-      REPEAT
-        DialogMgt_LC.UpdateDialog(50);
-        ItemVariant_LT.RESET;
-        ItemVariant_LT.SETRANGE("Item No.",Item_LT."No.");
-        IF ItemVariant_LT.FINDSET THEN BEGIN
-          REPEAT
-            CLEAR(AvailabilityCalcMgt_LC);
-            AvailQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT,WORKDATE,TransferHeader_PT."Transfer-from Code");
-            IF AvailQty_L > 0 THEN BEGIN
-              TransferLine_LT.INIT;
-              TransferLine_LT."Document No." := TransferHeader_PT."No.";
-              TransferLine_LT."Line No." := NextLineNo_L;
-              TransferLine_LT.VALIDATE("Item No.", ItemVariant_LT."Item No.");
-              TransferLine_LT.VALIDATE("Variant Code",ItemVariant_LT.Code);
-              TransferLine_LT.VALIDATE(Quantity, AvailQty_L);
-              TransferLine_LT.INSERT(TRUE);
-
-              NextLineNo_L += 10000;
-            END;
-          UNTIL ItemVariant_LT.NEXT = 0;
-        END;
-      UNTIL Item_LT.NEXT = 0;
-      DialogMgt_LC.CloseDialog;
-
-      MESSAGE(Text005_L);
-      // ...Fashion
-    END;
-
-    PROCEDURE InsertTransferLineFromItemNo2_FN@66044(VAR ItemNo_P@1140000 : Code[20];TransferHeader_PT@1140002 : Record 5740;OpenMatrix_P@62300 : Boolean);
-    VAR
-      TransferLine_LT@1140011 : Record 5741;
-      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge!;ENU=Cancelation not possible.';
-      Item_LT@1119402002 : Record 27;
-      NextLineNo_L@62302 : Integer;
-      TransferLineMatrix_LP@62303 : Page 5079368;
-    BEGIN
-      // Fashion...
-      // BEDAV SF 27.04.15
-      IF ItemNo_P = '' THEN
-        EXIT;
-
-      TransferHeader_PT.TESTFIELD(Status,TransferHeader_PT.Status::Open);
-
-      Item_LT.RESET;
-      Item_LT.SETCURRENTKEY("No. 2");
-      Item_LT.SETRANGE("No. 2",ItemNo_P);
-
-      IF Item_LT.ISEMPTY THEN BEGIN
-        IF NOT Item_LT.GET(ItemNo_P) THEN
-          EXIT;
-      END ELSE
-        Item_LT.FINDFIRST;
-
-      ItemNo_P := '';
-
-      TransferLine_LT.RESET;
-
-      TransferLine_LT.SETCURRENTKEY("Document No.","Line No.");
-      TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-      IF TransferLine_LT.FINDLAST THEN
-        NextLineNo_L := TransferLine_LT."Line No." + 10000
-      ELSE
-        NextLineNo_L := 10000;
-
-      TransferLine_LT.INIT;
-      TransferLine_LT."Document No."  := TransferHeader_PT."No.";
-      TransferLine_LT."Line No."      := NextLineNo_L;
-      TransferLine_LT.INSERT(TRUE);
-
-      TransferLine_LT.VALIDATE("Item No.",Item_LT."No.");
-      TransferLine_LT.GetSingleFashionAttributes_FN(TransferLine_LT);
-      TransferLine_LT.MODIFY;
-
-      IF OpenMatrix_P THEN BEGIN
-        COMMIT;
-        TransferLineMatrix_LP.SetTransferLine(TransferLine_LT);
-        TransferLineMatrix_LP.RUNMODAL;
-      END;
-      // ...Fashion
+      TransferLine.SETRANGE("Document No.","No.");
+      TransferLine.SETFILTER("Item No.",'<>%1','');
+      EXIT(NOT TransferLine.ISEMPTY);
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Transfer-from Code,Transfer-to Code
-                     From Replenishment Doc.-No.,Transfer-from Code,Transfer-to Code,Status  => Nachsortierung
-
-      Fashion BC (neue Felder 5407541..5407543)
-      Fashion NOS (Feld 5079250 umbenannt)
-      Fashion WHS
-
-      BEDAV USC 14.11.14 nur bei stellplatzgeführten Lagerorten muss keine Prüfung auf "Transfer-from Location" <> "Transfer-to Location" erfolgen
-      BEDAV SF 20.03.15 new fkt GetLastScannInformation
-      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe aus Fashion Setup
-      BEDAV SF 27.04.15 new fkt GetCompletlyInventory, GetAvailableQuantityWithItemFilter,InsertTransferLineFromItemNo2
-      BEDAV SF 28.04.15 Anp. 27.04.15
-      BEDAV TK 02.09.2015 Ticket 254
-      BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
-      FN BEDAV TJ 08.02.17 new field 5232668
-
-      BE.Terna FN FL 20.03.17 Feld 5232650 gelöscht und zugehörige Fkt. / Programmierungen auf FN Standard Feld 5407541f verschoben
-      beterna DAN 28.09.17 #1011 Anpassung Identnummern in GetLastScanInformation_FN
-    }
     END.
   }
 }

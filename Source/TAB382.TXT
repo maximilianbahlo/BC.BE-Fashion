@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
     { 21  ;   ;Bill-to/Pay-to CV No.;Code20       ;TableRelation=Customer;
                                                    CaptionML=[DEU=Rech./Zahl. an Deb.-/Kred.-Nr.;
                                                               ENU=Bill-to/Pay-to CV No.] }
-    { 22  ;   ;CV Posting Group    ;Code10        ;TableRelation="Customer Posting Group";
+    { 22  ;   ;CV Posting Group    ;Code20        ;TableRelation="Customer Posting Group";
                                                    CaptionML=[DEU=Deb.-/Kred.-Buchungsgruppe;
                                                               ENU=CV Posting Group] }
     { 23  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -72,7 +72,7 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 25  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 25  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 27  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
@@ -172,7 +172,7 @@
                                                               ENU=Calculate Interest] }
     { 65  ;   ;Closing Interest Calculated;Boolean;CaptionML=[DEU=Abschlusszinsen berechnet;
                                                               ENU=Closing Interest Calculated] }
-    { 66  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 66  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 67  ;   ;Closed by Currency Code;Code10     ;TableRelation=Currency;
@@ -225,9 +225,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5483207;;Installment         ;Boolean       ;CaptionML=[DEU=Ratenzahlung;
-                                                              ENU=Installment];
-                                                   Description=INS }
   }
   KEYS
   {
@@ -239,6 +236,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CopyFromCustLedgEntry@1(CustLedgEntry@1001 : Record 21);
     BEGIN
       TRANSFERFIELDS(CustLedgEntry);
@@ -248,8 +246,11 @@
       "Remaining Amt. (LCY)" := CustLedgEntry."Remaining Amt. (LCY)";
       "Original Amount" := CustLedgEntry."Original Amount";
       "Original Amt. (LCY)" := CustLedgEntry."Original Amt. (LCY)";
+
+      OnAfterCopyFromCustLedgerEntry(Rec,CustLedgEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromVendLedgEntry@4(VendLedgEntry@1000 : Record 25);
     BEGIN
       "Entry No." := VendLedgEntry."Entry No.";
@@ -312,8 +313,58 @@
       "Accepted Pmt. Disc. Tolerance" := VendLedgEntry."Accepted Pmt. Disc. Tolerance";
       "Amount to Apply" := VendLedgEntry."Amount to Apply";
       Prepayment := VendLedgEntry.Prepayment;
+
+      OnAfterCopyFromVendLedgerEntry(Rec,VendLedgEntry);
     END;
 
+    [External]
+    PROCEDURE CopyFromEmplLedgEntry@2(EmplLedgEntry@1000 : Record 5222);
+    BEGIN
+      "Entry No." := EmplLedgEntry."Entry No.";
+      "CV No." := EmplLedgEntry."Employee No.";
+      "Posting Date" := EmplLedgEntry."Posting Date";
+      "Document Type" := EmplLedgEntry."Document Type";
+      "Document No." := EmplLedgEntry."Document No.";
+      Description := EmplLedgEntry.Description;
+      "Currency Code" := EmplLedgEntry."Currency Code";
+      Amount := EmplLedgEntry.Amount;
+      "Remaining Amount" := EmplLedgEntry."Remaining Amount";
+      "Original Amount" := EmplLedgEntry."Original Amount";
+      "Original Amt. (LCY)" := EmplLedgEntry."Original Amt. (LCY)";
+      "Remaining Amt. (LCY)" := EmplLedgEntry."Remaining Amt. (LCY)";
+      "Amount (LCY)" := EmplLedgEntry."Amount (LCY)";
+      "CV Posting Group" := EmplLedgEntry."Employee Posting Group";
+      "Global Dimension 1 Code" := EmplLedgEntry."Global Dimension 1 Code";
+      "Global Dimension 2 Code" := EmplLedgEntry."Global Dimension 2 Code";
+      "Dimension Set ID" := EmplLedgEntry."Dimension Set ID";
+      "Salesperson Code" := EmplLedgEntry."Salespers./Purch. Code";
+      "User ID" := EmplLedgEntry."User ID";
+      "Applies-to Doc. Type" := EmplLedgEntry."Applies-to Doc. Type";
+      "Applies-to Doc. No." := EmplLedgEntry."Applies-to Doc. No.";
+      Open := EmplLedgEntry.Open;
+      Positive := EmplLedgEntry.Positive;
+      "Closed by Entry No." := EmplLedgEntry."Closed by Entry No.";
+      "Closed at Date" := EmplLedgEntry."Closed at Date";
+      "Closed by Amount" := EmplLedgEntry."Closed by Amount";
+      "Applies-to ID" := EmplLedgEntry."Applies-to ID";
+      "Journal Batch Name" := EmplLedgEntry."Journal Batch Name";
+      "Bal. Account Type" := EmplLedgEntry."Bal. Account Type";
+      "Bal. Account No." := EmplLedgEntry."Bal. Account No.";
+      "Transaction No." := EmplLedgEntry."Transaction No.";
+      "Closed by Amount (LCY)" := EmplLedgEntry."Closed by Amount (LCY)";
+      "Adjusted Currency Factor" := 1;
+      "Original Currency Factor" := 1;
+      "Debit Amount" := EmplLedgEntry."Debit Amount";
+      "Credit Amount" := EmplLedgEntry."Credit Amount";
+      "Debit Amount (LCY)" := EmplLedgEntry."Debit Amount (LCY)";
+      "Credit Amount (LCY)" := EmplLedgEntry."Credit Amount (LCY)";
+      "No. Series" := EmplLedgEntry."No. Series";
+      "Amount to Apply" := EmplLedgEntry."Amount to Apply";
+
+      OnAfterCopyFromEmplLedgerEntry(Rec,EmplLedgEntry);
+    END;
+
+    [Internal]
     PROCEDURE RecalculateAmounts@41(FromCurrencyCode@1002 : Code[10];ToCurrencyCode@1001 : Code[10];PostingDate@1000 : Date);
     VAR
       CurrExchRate@1004 : Record 330;
@@ -329,6 +380,7 @@
         CurrExchRate.ExchangeAmount("Amount to Apply",FromCurrencyCode,ToCurrencyCode,PostingDate);
     END;
 
+    [External]
     PROCEDURE SetClosedFields@5(EntryNo@1000 : Integer;PostingDate@1001 : Date;NewAmount@1002 : Decimal;AmountLCY@1003 : Decimal;CurrencyCode@1004 : Code[10];CurrencyAmount@1005 : Decimal);
     BEGIN
       "Closed by Entry No." := EntryNo;
@@ -339,17 +391,25 @@
       "Closed by Currency Amount" := CurrencyAmount;
     END;
 
+    [Integration]
+    [External]
+    LOCAL PROCEDURE OnAfterCopyFromCustLedgerEntry@8(VAR CVLedgerEntryBuffer@1000 : Record 382;CustLedgerEntry@1001 : Record 21);
     BEGIN
-    {
+    END;
 
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  01.11.08   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
+    [Integration]
+    [External]
+    LOCAL PROCEDURE OnAfterCopyFromVendLedgerEntry@9(VAR CVLedgerEntryBuffer@1000 : Record 382;VendorLedgerEntry@1001 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    [External]
+    LOCAL PROCEDURE OnAfterCopyFromEmplLedgerEntry@3(VAR CVLedgerEntryBuffer@1000 : Record 382;EmployeeLedgerEntry@1001 : Record 5222);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

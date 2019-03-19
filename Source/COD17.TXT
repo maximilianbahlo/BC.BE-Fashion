@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,OPP9.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       CannotReverseErr@1023 : TextConst 'DEU=Sie können die Transaktion nicht stornieren, weil sie bereits storniert ist.;ENU=You cannot reverse the transaction, because it has already been reversed.';
       DimCombBlockedErr@1027 : TextConst 'DEU=Die Kombination der im Sachposten %1 verwendeten Dimensionen ist gesperrt. %2.;ENU=The combination of dimensions used in general ledger entry %1 is blocked. %2.';
 
+    [Internal]
     PROCEDURE Reverse@72(VAR ReversalEntry@1002 : Record 179;VAR ReversalEntry2@1000 : Record 179);
     VAR
       SourceCodeSetup@1016 : Record 242;
@@ -54,6 +55,8 @@
       NextDtldVendLedgEntryEntryNo@1013 : Integer;
       TransactionKey@1001 : Integer;
     BEGIN
+      OnBeforeReverse(ReversalEntry,ReversalEntry2);
+
       SourceCodeSetup.GET;
       IF ReversalEntry2."Reversal Type" = ReversalEntry2."Reversal Type"::Register THEN
         GLReg2."No." := ReversalEntry2."G/L Register No.";
@@ -175,6 +178,7 @@
             "Reversed by Entry No." := GLEntry."Entry No.";
             Reversed := TRUE;
             MODIFY;
+            OnReverseGLEntryOnBeforeInsertGLEntry(GLEntry,GenJnlLine,GLEntry2);
             GenJnlPostLine.InsertGLEntry(GenJnlLine,GLEntry,FALSE);
 
             CASE TRUE OF
@@ -254,6 +258,7 @@
         CustLedgEntry."Reversed by Entry No." := "Entry No.";
         CustLedgEntry.Reversed := TRUE;
         CustLedgEntry.MODIFY;
+        OnReverseCustLedgEntryOnBeforeInsertCustLedgEntry(NewCustLedgEntry,CustLedgEntry);
         INSERT;
 
         IF NextDtldCustLedgEntryEntryNo = 0 THEN BEGIN
@@ -275,6 +280,7 @@
           NewDtldCustLedgEntry."Transaction No." := GenJnlPostLine.GetNextTransactionNo;
           NewDtldCustLedgEntry."Entry No." := NextDtldCustLedgEntryEntryNo;
           NextDtldCustLedgEntryEntryNo := NextDtldCustLedgEntryEntryNo + 1;
+          OnReverseCustLedgEntryOnBeforeInsertDtldCustLedgEntry(NewDtldCustLedgEntry,DtldCustLedgEntry);
           NewDtldCustLedgEntry.INSERT(TRUE);
         UNTIL DtldCustLedgEntry.NEXT = 0;
 
@@ -327,6 +333,7 @@
         VendLedgEntry."Reversed by Entry No." := "Entry No.";
         VendLedgEntry.Reversed := TRUE;
         VendLedgEntry.MODIFY;
+        OnReverseVendLedgEntryOnBeforeInsertVendLedgEntry(NewVendLedgEntry,VendLedgEntry);
         INSERT;
 
         IF NextDtldVendLedgEntryEntryNo = 0 THEN BEGIN
@@ -348,6 +355,7 @@
           NewDtldVendLedgEntry."Transaction No." := GenJnlPostLine.GetNextTransactionNo;
           NewDtldVendLedgEntry."Entry No." := NextDtldVendLedgEntryEntryNo;
           NextDtldVendLedgEntryEntryNo := NextDtldVendLedgEntryEntryNo + 1;
+          OnReverseVendLedgEntryOnBeforeInsertDtldVendLedgEntry(NewDtldVendLedgEntry,DtldVendLedgEntry);
           NewDtldVendLedgEntry.INSERT(TRUE);
         UNTIL DtldVendLedgEntry.NEXT = 0;
 
@@ -393,6 +401,7 @@
         BankAccLedgEntry."Reversed by Entry No." := "Entry No.";
         BankAccLedgEntry.Reversed := TRUE;
         BankAccLedgEntry.MODIFY;
+        OnReverseBankAccLedgEntryOnBeforeInsert(NewBankAccLedgEntry,BankAccLedgEntry);
         INSERT;
       END;
     END;
@@ -443,6 +452,7 @@
             VATEntry."Reversed by Entry No." := "Entry No.";
             VATEntry.Reversed := TRUE;
             VATEntry.MODIFY;
+            OnReverseVATEntryOnBeforeInsert(NewVATEntry,VATEntry);
             INSERT;
             GLEntryVATEntryLink.InsertLink(GLEntry."Entry No.","Entry No.");
             GenJnlPostLine.IncrNextVATEntryNo;
@@ -472,6 +482,7 @@
       NewDtldCustLedgEntry."Transaction No." := GenJnlPostLine.GetNextTransactionNo;
       NewDtldCustLedgEntry."Entry No." := NextDtldCustLedgEntryEntryNo;
       NextDtldCustLedgEntryEntryNo := NextDtldCustLedgEntryEntryNo + 1;
+      OnApplyCustLedgEntryByReversalOnBeforeInsertDtldCustLedgEntry(NewDtldCustLedgEntry,DtldCustLedgEntry2);
       NewDtldCustLedgEntry.INSERT(TRUE);
     END;
 
@@ -497,6 +508,7 @@
       NewDtldVendLedgEntry."Transaction No." := GenJnlPostLine.GetNextTransactionNo;
       NewDtldVendLedgEntry."Entry No." := NextDtldVendLedgEntryEntryNo;
       NextDtldVendLedgEntryEntryNo := NextDtldVendLedgEntryEntryNo + 1;
+      OnApplyVendLedgEntryByReversalOnBeforeInsertDtldVendLedgEntry(NewDtldVendLedgEntry,DtldVendLedgEntry2);
       NewDtldVendLedgEntry.INSERT(TRUE);
     END;
 
@@ -551,7 +563,7 @@
         UNTIL BankAccLedgEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE SetReversalDescription@2(RecVar@1000 : Variant;VAR Description@1002 : Text[50]);
+    PROCEDURE SetReversalDescription@2(RecVar@1000 : Variant;VAR Description@1002 : Text[50]);
     VAR
       ReversalEntry@1005 : Record 179;
     BEGIN
@@ -576,6 +588,8 @@
       CustLedgerEntry@1003 : Record 21;
       VendorLedgerEntry@1004 : Record 25;
       BankAccountLedgerEntry@1005 : Record 271;
+      FALedgerEntry@1006 : Record 5601;
+      MaintenanceLedgerEntry@1007 : Record 5625;
       RecRef@1008 : RecordRef;
     BEGIN
       RecRef.GETTABLE(RecVar);
@@ -604,6 +618,18 @@
             BankAccountLedgerEntry := RecVar;
             ReversalEntry.SETRANGE("Entry No.",BankAccountLedgerEntry."Entry No.");
           END;
+        DATABASE::"FA Ledger Entry":
+          BEGIN
+            ReversalEntry.SETRANGE("Entry Type",ReversalEntry."Entry Type"::"Fixed Asset");
+            FALedgerEntry := RecVar;
+            ReversalEntry.SETRANGE("Entry No.",FALedgerEntry."Entry No.");
+          END;
+        DATABASE::"Maintenance Ledger Entry":
+          BEGIN
+            ReversalEntry.SETRANGE("Entry Type",ReversalEntry."Entry Type"::Maintenance);
+            MaintenanceLedgerEntry := RecVar;
+            ReversalEntry.SETRANGE("Entry No.",MaintenanceLedgerEntry."Entry No.");
+          END;
       END;
     END;
 
@@ -627,16 +653,57 @@
       ReversalEntry.DELETEALL;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReverse@7(VAR ReversalEntry@1000 : Record 179;VAR ReversalEntry2@1001 : Record 179);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Function Extended Application
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnReverseGLEntryOnBeforeInsertGLEntry@8(VAR GLEntry@1001 : Record 17;GenJnlLine@1000 : Record 81;GLEntry2@1002 : Record 17);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseCustLedgEntryOnBeforeInsertCustLedgEntry@9(VAR NewCustLedgerEntry@1000 : Record 21;CustLedgerEntry@1002 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseVendLedgEntryOnBeforeInsertVendLedgEntry@10(VAR NewVendLedgEntry@1000 : Record 25;VendLedgEntry@1002 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseBankAccLedgEntryOnBeforeInsert@12(VAR NewBankAccLedgEntry@1002 : Record 271;BankAccLedgEntry@1001 : Record 271);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseCustLedgEntryOnBeforeInsertDtldCustLedgEntry@14(VAR NewDtldCustLedgEntry@1000 : Record 379;DtldCustLedgEntry@1001 : Record 379);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseVendLedgEntryOnBeforeInsertDtldVendLedgEntry@15(VAR NewDtldVendLedgEntry@1000 : Record 380;DtldVendLedgEntry@1001 : Record 380);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReverseVATEntryOnBeforeInsert@17(VAR NewVATEntry@1000 : Record 254;VATEntry@1001 : Record 254);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyCustLedgEntryByReversalOnBeforeInsertDtldCustLedgEntry@19(VAR NewDtldCustLedgEntry@1000 : Record 379;DtldCustLedgEntry@1001 : Record 379);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyVendLedgEntryByReversalOnBeforeInsertDtldVendLedgEntry@20(VAR NewDtldVendLedgEntry@1000 : Record 380;DtldVendLedgEntry@1001 : Record 380);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

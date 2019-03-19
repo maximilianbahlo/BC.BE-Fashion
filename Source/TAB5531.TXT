@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -155,6 +155,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateInventorys@1(VAR RunningInventory@1000 : Decimal;VAR RunningInventoryForecast@1003 : Decimal;VAR RunningInventorySuggestion@1004 : Decimal);
     BEGIN
       "Projected Inventory" :=

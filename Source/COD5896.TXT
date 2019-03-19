@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
     VAR
       Item@1000 : Record 27;
 
+    [External]
     PROCEDURE Calculate@5(SourceInvtAdjmtEntryOrder@1000 : Record 5896;VAR InvtAdjmtBuf@1001 : Record 5895);
     VAR
       ActInvtAdjmtEntryOrder@1002 : Record 5896;
@@ -32,6 +33,7 @@
       CalcOutputEntryCostAdjmts(SourceInvtAdjmtEntryOrder,OutputQty,ActInvtAdjmtEntryOrder,InvtAdjmtBuf);
     END;
 
+    [External]
     PROCEDURE CalcActualUsageCosts@2(SourceInvtAdjmtEntryOrder@1000 : Record 5896;OutputQty@1003 : Decimal;VAR InvtAdjmtEntryOrder@1001 : Record 5896);
     BEGIN
       InvtAdjmtEntryOrder := SourceInvtAdjmtEntryOrder;
@@ -297,6 +299,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcOutputQty@4(InvtAdjmtEntryOrder@1002 : Record 5896;OnlyInbounds@1000 : Boolean) OutputQty : Decimal;
     VAR
       ItemLedgEntry@1001 : Record 32;

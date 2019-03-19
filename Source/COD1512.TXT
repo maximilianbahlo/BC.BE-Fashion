@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
     VAR
       PaymentTxt@1000 : TextConst '@@@="%1 = Document Type (Eg. Invoice) %2 = Document No. (1201); Payment for Invoice 1201";DEU=Zahlung für %1 %2.;ENU=Payment for %1 %2.';
 
+    [External]
     PROCEDURE CreatePmtLine@1(WorkflowStepArgument@1005 : Record 1523);
     VAR
       GenJournalBatch@1013 : Record 232;
@@ -104,6 +105,7 @@
       GenJournalLine.INSERT;
     END;
 
+    [External]
     PROCEDURE GetDocumentNo@86(VAR GenJournalLine@1003 : Record 81;LastDocNo@1000 : Code[20]) : Code[20];
     VAR
       GenJournalBatch@1002 : Record 232;

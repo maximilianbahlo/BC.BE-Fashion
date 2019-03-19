@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -86,8 +86,6 @@
                       Name=Install;
                       CaptionML=[DEU=Installieren;
                                  ENU=Install];
-                      ToolTipML=[DEU=Installieren Sie die Erweiterung für den aktuellen Tenant.;
-                                 ENU=Install the extension for the current tenant.];
                       ApplicationArea=#Basic,#Suite;
                       Visible=InstallEnabled;
                       Enabled=Accepted;
@@ -124,8 +122,6 @@
                       Name=Uninstall;
                       CaptionML=[DEU=Deinstallieren;
                                  ENU=Uninstall];
-                      ToolTipML=[DEU=Entfernen Sie die Erweiterung aus dem aktuellen Tenant.;
-                                 ENU=Remove the extension from the current tenant.];
                       ApplicationArea=#Basic,#Suite;
                       Visible=IsInstalled;
                       InFooterBar=Yes;
@@ -179,8 +175,8 @@
 
     { 5   ;3   ;Field     ;
                 Name=In_Name;
-                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
-                           ENU=Specifies the name of the extension.];
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
@@ -188,8 +184,6 @@
                 Name=In_Des;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
-                ToolTipML=[DEU=Gibt die vollständige Beschreibung der Erweiterung an.;
-                           ENU=Specifies the full description of the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppDescription;
                 Editable=False;
@@ -199,22 +193,18 @@
                 Name=In_Ver;
                 CaptionML=[DEU=Version;
                            ENU=Version];
-                ToolTipML=[DEU=Gibt die Version der Erweiterung an.;
-                           ENU=Specifies the version of the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=VersionDisplay }
 
     { 6   ;3   ;Field     ;
                 Name=In_Pub;
-                ToolTipML=[DEU=Gibt die Person oder das Unternehmen an, das die Erweiterung erstellt hat.;
-                           ENU=Specifies the person or company that created the extension];
+                CaptionML=[DEU=Herausgeber;
+                           ENU=Publisher];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Publisher }
 
     { 14  ;3   ;Field     ;
                 Name=In_Url;
-                ToolTipML=[DEU=Gibt die Support-Website für die Erweiterung an.;
-                           ENU=Specifies the support site for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=UrlLbl;
                 Editable=FALSE;
@@ -226,8 +216,6 @@
 
     { 20  ;3   ;Field     ;
                 Name=In_Help;
-                ToolTipML=[DEU=Gibt die Hilfe-Website für die Erweiterung an.;
-                           ENU=Specifies the Help site for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=HelpLbl;
                 Editable=FALSE;
@@ -255,8 +243,8 @@
 
     { 29  ;3   ;Field     ;
                 Name=Un_Name;
-                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
-                           ENU=Specifies the name of the extension.];
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
@@ -264,8 +252,6 @@
                 Name=Un_Des;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
-                ToolTipML=[DEU=Gibt die vollständige Beschreibung der Erweiterung an.;
-                           ENU=Specifies the full description of the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppDescription;
                 Editable=False;
@@ -275,27 +261,28 @@
                 Name=Un_Ver;
                 CaptionML=[DEU=Version;
                            ENU=Version];
-                ToolTipML=[DEU=Gibt die Version der Erweiterung an.;
-                           ENU=Specifies the version of the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=VersionDisplay }
 
     { 10  ;3   ;Field     ;
                 Name=Un_Pub;
-                ToolTipML=[DEU=Gibt die Person oder das Unternehmen an, das die Erweiterung erstellt hat.;
-                           ENU=Specifies the person or company that created the extension];
+                CaptionML=[DEU=Herausgeber;
+                           ENU=Publisher];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Publisher }
 
     { 32  ;3   ;Field     ;
                 Name=Un_Terms;
-                ToolTipML=[DEU=Gibt die Nutzungsbedingungen für die Erweiterung an.;
-                           ENU=Specifies the terms of use for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TermsLbl;
                 Visible=Legal;
                 Editable=False;
-                OnDrillDown=BEGIN
+                OnDrillDown=VAR
+                              PermissionManager@1000 : Codeunit 9002;
+                            BEGIN
+                              IF NOT PermissionManager.SoftwareAsAService THEN
+                                IF EULA = OnPremEULALbl THEN
+                                  EULA := NewOnPremEULALbl;
                               HYPERLINK(EULA);
                             END;
 
@@ -303,13 +290,16 @@
 
     { 33  ;3   ;Field     ;
                 Name=Un_Privacy;
-                ToolTipML=[DEU=Gibt die Datenschutzinformationen für die Erweiterung an.;
-                           ENU=Specifies the privacy information for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=PrivacyLbl;
                 Visible=Legal;
                 Editable=False;
-                OnDrillDown=BEGIN
+                OnDrillDown=VAR
+                              PermissionManager@1000 : Codeunit 9002;
+                            BEGIN
+                              IF NOT PermissionManager.SoftwareAsAService THEN
+                                IF "Privacy Statement" = OnPremPrivacyLbl THEN
+                                  "Privacy Statement" := NewOnPremPrivacyLbl;
                               HYPERLINK("Privacy Statement");
                             END;
 
@@ -317,8 +307,6 @@
 
     { 9   ;3   ;Field     ;
                 Name=Un_Url;
-                ToolTipML=[DEU=Gibt die Support-Website für die Erweiterung an.;
-                           ENU=Specifies the support site for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=UrlLbl;
                 Editable=FALSE;
@@ -330,8 +318,6 @@
 
     { 8   ;3   ;Field     ;
                 Name=Un_Help;
-                ToolTipML=[DEU=Gibt die Hilfe-Website für die Erweiterung an.;
-                           ENU=Specifies the Help site for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=HelpLbl;
                 Editable=FALSE;
@@ -354,15 +340,15 @@
                 GroupType=Group }
 
     { 17  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
-                           ENU=Specifies the name of the extension.];
+                CaptionML=[DEU=Name;
+                           ENU=Name];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name;
                 Editable=FALSE }
 
     { 28  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Person oder das Unternehmen an, das die Erweiterung erstellt hat.;
-                           ENU=Specifies the person or company that created the extension];
+                CaptionML=[DEU=Herausgeber;
+                           ENU=Publisher];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Publisher;
                 Editable=FALSE }
@@ -371,15 +357,14 @@
                 Name=Language;
                 CaptionML=[DEU=Sprache;
                            ENU=Language];
-                ToolTipML=[DEU=Gibt die Sprache für die Installation der Erweiterung an.;
-                           ENU=Specifies the language to install the extension against.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LanguageName;
                 OnValidate=VAR
                              WinLanguagesTable@1000 : Record 2000000045;
                            BEGIN
                              WinLanguagesTable.SETRANGE(Name,LanguageName);
-                             WinLanguagesTable.SETFILTER("Globally Enabled",'Yes');
-                             WinLanguagesTable.SETFILTER("Localization Exist",'Yes');
+                             WinLanguagesTable.SETRANGE("Globally Enabled",TRUE);
+                             WinLanguagesTable.SETRANGE("Localization Exist",TRUE);
                              IF WinLanguagesTable.FINDFIRST THEN
                                LanguageID := WinLanguagesTable."Language ID"
                              ELSE
@@ -389,8 +374,8 @@
                 OnLookup=VAR
                            WinLanguagesTable@1001 : Record 2000000045;
                          BEGIN
-                           WinLanguagesTable.SETFILTER("Globally Enabled",'Yes');
-                           WinLanguagesTable.SETFILTER("Localization Exist",'Yes');
+                           WinLanguagesTable.SETRANGE("Globally Enabled",TRUE);
+                           WinLanguagesTable.SETRANGE("Localization Exist",TRUE);
                            IF PAGE.RUNMODAL(PAGE::"Windows Languages",WinLanguagesTable) = ACTION::LookupOK THEN BEGIN
                              LanguageID := WinLanguagesTable."Language ID";
                              LanguageName := WinLanguagesTable.Name;
@@ -404,8 +389,6 @@
 
     { 18  ;4   ;Field     ;
                 Name=Terms;
-                ToolTipML=[DEU=Gibt die Nutzungsbedingungen für die Erweiterung an.;
-                           ENU=Specifies the terms of use for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TermsLbl;
                 Editable=FALSE;
@@ -417,8 +400,6 @@
 
     { 19  ;4   ;Field     ;
                 Name=Privacy;
-                ToolTipML=[DEU=Gibt die Datenschutzinformationen für die Erweiterung an.;
-                           ENU=Specifies the privacy information for the extension.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=PrivacyLbl;
                 Editable=FALSE;
@@ -432,8 +413,6 @@
                 Name=Accepted;
                 CaptionML=[DEU=Ich akzeptiere die Bedingungen.;
                            ENU=I accept the terms and conditions];
-                ToolTipML=[DEU=Gibt an, ob Sie die Bedingungen akzeptieren.;
-                           ENU=Specifies if you accept the terms and conditions.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Accepted }
 
@@ -467,6 +446,10 @@
       UrlLbl@1026 : TextConst 'DEU=Website;ENU=Website';
       HelpLbl@1021 : TextConst 'DEU=Hilfe;ENU=Help';
       LanguageID@1023 : Integer;
+      OnPremEULALbl@1029 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?LinkId=724010";ENU="https://go.microsoft.com/fwlink/?LinkId=724010"';
+      OnPremPrivacyLbl@1028 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?LinkId=724009";ENU="https://go.microsoft.com/fwlink/?LinkId=724009"';
+      NewOnPremEULALbl@1030 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=862604";ENU="https://go.microsoft.com/fwlink/?linkid=862604"';
+      NewOnPremPrivacyLbl@1031 : TextConst '@@@={Locked};DEU="https://go.microsoft.com/fwlink/?linkid=862605";ENU="https://go.microsoft.com/fwlink/?linkid=862605"';
 
     LOCAL PROCEDURE SetNavAppRecord@1();
     VAR

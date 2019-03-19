@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ValidatePrinterName@2(VAR PrinterName@1000 : Text[250]);
     BEGIN
       IF PrinterName = '' THEN
@@ -68,6 +69,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE FindClosestMatchToClientDefaultPrinter@3(ReportID@1001 : Integer) : Text[250];
     VAR
       PrinterName@1000 : Text[250];

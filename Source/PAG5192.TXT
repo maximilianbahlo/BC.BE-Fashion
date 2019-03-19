@@ -1,0 +1,68 @@
+﻿OBJECT Page 5192 Contact Duplicate Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kontaktdublettendetails;
+               ENU=Contact Duplicate Details];
+    SourceTable=Table5113;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 CreateContactDuplicateDetails(NewContactNo,NewDuplicateContactNo);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Felds an, in dem das Duplikat gefunden wurde.;
+                           ENU=Specifies the name of the field where the duplicate was found.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Field Name" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert des Felds an, in dem das Duplikat gefunden wurde.;
+                           ENU=Specifies the value of the field where the duplicate was found.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Field Value" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert des Duplikats an, das gefunden wurde.;
+                           ENU=Specifies the value of the duplicate that was found.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Duplicate Field Value" }
+
+  }
+  CODE
+  {
+    VAR
+      NewContactNo@1000 : Code[20];
+      NewDuplicateContactNo@1001 : Code[20];
+
+    [External]
+    PROCEDURE SetContactNo@1(ContactNo@1000 : Code[20];DuplicateContactNo@1001 : Code[20]);
+    BEGIN
+      NewContactNo := ContactNo;
+      NewDuplicateContactNo := DuplicateContactNo;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

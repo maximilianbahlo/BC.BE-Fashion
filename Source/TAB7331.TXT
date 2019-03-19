@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -89,7 +89,7 @@
     { 5   ;   ;Assignment Time     ;Time          ;CaptionML=[DEU=Zuweisungszeit;
                                                               ENU=Assignment Time];
                                                    Editable=No }
-    { 6   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 6   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 7   ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
@@ -251,6 +251,7 @@
               Text002,ChangedFieldName,TABLECAPTION) + Text003);
     END;
 
+    [External]
     PROCEDURE AssistEdit@8(OldWhseInternalPutAwayHeader@1000 : Record 7331) : Boolean;
     BEGIN
       WhseSetup.GET;
@@ -268,6 +269,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDocumentStatus@15(LineNo@1003 : Integer) : Integer;
     VAR
       WhseInternalPutAwayLine@1001 : Record 7332;
@@ -305,6 +307,7 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE SetWhseLocationFilter@2();
     VAR
       WmsManagement@1000 : Codeunit 7302;
@@ -316,6 +319,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupInternalPutAwayHeader@1(VAR WhseInternalPutAwayHeader@1001 : Record 7331);
     BEGIN
       COMMIT;
@@ -331,6 +335,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupLocation@4(VAR WhseInternalPutAwayHeader@1001 : Record 7331);
     VAR
       Location@1000 : Record 14;
@@ -343,11 +348,13 @@
       Location.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE DeleteRelatedLines@9();
     VAR
       WhseInternalPutAwayLine@1003 : Record 7332;
@@ -370,6 +377,7 @@
         DATABASE::"Whse. Internal Put-away Line",0,"No.",'',0,0,'',FALSE);
     END;
 
+    [External]
     PROCEDURE CheckPutawayRequired@5(LocationCode@1000 : Code[10]);
     BEGIN
       IF LocationCode = '' THEN BEGIN

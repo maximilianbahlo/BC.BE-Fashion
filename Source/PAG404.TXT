@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -98,8 +98,8 @@
     { 14  ;3   ;Field     ;
                 CaptionML=[DEU=Betragtext 2;
                            ENU=Amount Text 2];
-                ToolTipML=[DEU=Gibt den Betrag in ausgedehnten Buchstaben an, der auf dem Scheck erscheint.;
-                           ENU=Specifies the amount in extended letters that will appear on the check.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil des Betrages in Buchstaben an, der auf dem Scheck erscheint.;
+                           ENU=Specifies an additional part of the amount in letters that will appear on the check.];
                 ApplicationArea=#Basic,#Suite;
                 CaptionClass=FORMAT(NumberText[2]) }
 
@@ -157,14 +157,17 @@
                 SourceExpr="Posting Date" }
 
     { 24  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 26  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 28  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
@@ -182,14 +185,17 @@
                 ShowCaption=No }
 
     { 25  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 27  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text002;
                 Visible=FALSE }
 
     { 29  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text002;
                 Visible=FALSE }
 

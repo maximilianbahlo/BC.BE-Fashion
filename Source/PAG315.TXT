@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177,OPP10.00;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,10 +15,11 @@
     DeleteAllowed=No;
     SourceTable=Table254;
     PageType=List;
-    OnOpenPage=BEGIN
-                 // gbedv DC -------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv DC -------------------------------------------------- END
+    OnOpenPage=VAR
+                 GeneralLedgerSetup@1000 : Record 98;
+               BEGIN
+                 IF GeneralLedgerSetup.GET THEN
+                   IsUnrealizedVATEnabled := GeneralLedgerSetup."Unrealized VAT";
                END;
 
     OnModifyRecord=BEGIN
@@ -35,8 +36,6 @@
 
     ActionList=ACTIONS
     {
-      { 5157810 ;0   ;ActionContainer;
-                      ActionContainerType=RelatedInformation }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;Action    ;
@@ -62,7 +61,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Image=AdjustEntries;
                       OnAction=VAR
-                                 VATEntry@1140000 : Record 254;
+                                 VATEntry@1140005 : Record 254;
                                BEGIN
                                  VATEntry.SetGLAccountNo(TRUE);
                                END;
@@ -120,14 +119,6 @@
                                  IncomingDocumentAttachment.NewAttachmentFromPostedDocument("Document No.","Posting Date");
                                END;
                                 }
-      { 5157805 ;1   ;Action    ;
-                      Name=ShowDimension;
-                      ShortCutKey=Shift+Ctrl+D;
-                      CaptionML=[DEU=Dimensionen;
-                                 ENU=Dimensions];
-                      Promoted=Yes;
-                      Image=Dimensions;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -139,32 +130,34 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die dem Posten zugewiesene Nummer an.;
-                           ENU=Specifies the number assigned to the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe an, die beim Buchen des MwSt.-Postens verwendet wurde.;
-                           ENU=Specifies the code for the general business posting group that was used when the VAT entry was posted.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, die beim Buchen des MwSt.-Postens verwendet wurde.;
-                           ENU=Specifies the code for the general product posting group that was used when the VAT entry was posted.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den MwSt.-Geschäftsbuchungsgruppencode an, der beim Buchen des Postens verwendet wurde.;
-                           ENU=Specifies the VAT business posting group code that was used when the entry was posted.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group" }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den MwSt.-Produktbuchungsgruppencode an, der beim Buchen des Postens verwendet wurde.;
-                           ENU=Specifies the VAT product posting group code that was used when the entry was posted.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group" }
 
@@ -175,8 +168,9 @@
                 SourceExpr="Posting Date" }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für diesen MwSt.-Posten diente.;
-                           ENU=Specifies the date on the document that provided the basis for this VAT entry.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
@@ -210,33 +204,65 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount }
 
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den nicht realisierten MwSt.-Betrag für diese Zeile an, wenn Sie "Unrealisierte MwSt." verwenden.;
+                           ENU=Specifies the unrealized VAT amount for this line if you use unrealized VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unrealized Amount";
+                Visible=IsUnrealizedVATEnabled }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die unrealisierte Bemessungsgrundlage für diese Zeile an, wenn Sie "Unrealisierte MwSt." verwenden.;
+                           ENU=Specifies the unrealized base amount if you use unrealized VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unrealized Base";
+                Visible=IsUnrealizedVATEnabled }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der für den MwSt.-Eintrag noch nicht realisiert ist.;
+                           ENU=Specifies the amount that remains unrealized in the VAT entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Remaining Unrealized Amount";
+                Visible=IsUnrealizedVATEnabled }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Basisbetrag an, der für den MwSt.-Eintrag noch nicht realisiert ist.;
+                           ENU=Specifies the amount of base that remains unrealized in the VAT entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Remaining Unrealized Base";
+                Visible=IsUnrealizedVATEnabled }
+
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
-                           ENU=Specifies the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und einem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
+                           ENU=Specifies the difference between the calculated VAT amount and a VAT amount that you have entered manually.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Difference";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, aus dem der MwSt.-Betrag berechnet wird, wenn Sie in einer zusätzlichen Berichtswährung buchen.;
                            ENU=Specifies the amount that the VAT amount is calculated from if you post in an additional reporting currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Additional-Currency Base";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag des MwSt.-Postens an. Der Betrag wird in der Berichtswährung angezeigt.;
                            ENU=Specifies the amount of the VAT entry. The amount is in the additional reporting currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Additional-Currency Amount";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt (in Berichtswährung) die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
-                           ENU=Specifies (in the additional reporting currency) the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
+                ToolTipML=[DEU=Gibt in Berichtswährung die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
+                           ENU=Specifies, in the additional reporting currency, the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Add.-Curr. VAT Difference";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Berechnungsart an, die beim Buchen dieses Postens verwendet wurde.;
-                           ENU=Specifies which VAT calculation type was used when this entry was posted.];
+                ToolTipML=[DEU=Legt fest, wie die Mehrwertsteuer für den Einkauf und Verkauf von Artikeln mit dieser Kombination aus MwSt.-Geschäfts- und MwSt.-Produktbuchungsgruppe berechnet werden soll.;
+                           ENU=Specifies how VAT will be calculated for purchases or sales of items with this particular combination of VAT business posting group and VAT product posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Calculation Type" }
 
@@ -249,23 +275,16 @@
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die USt-IdNr. des Debitors oder Kreditors an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the VAT registration number of the customer or vendor that the entry is linked to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Registration No.";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den "Verk. an/Eink. von Adresscode" an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the address code of the ship-to customer or order-from vendor that the entry is linked to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to/Order Address Code";
                 Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                SourceExpr="Global Dimension 1 Code" }
-
-    { 5157806;2;Field     ;
-                SourceExpr="Global Dimension 2 Code" }
-
-    { 5157808;2;Field     ;
-                SourceExpr="Invoice Entrance Date" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
@@ -274,8 +293,9 @@
                 SourceExpr="Country/Region Code" }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Posten Teil eines Dreiecksgeschäfts war.;
-                           ENU=Specifies whether the entry was part of a 3-party trade.];
+                ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
+                           ENU=Specifies if the transaction is related to trade with a third party within the EU.];
+                ApplicationArea=#Advanced;
                 SourceExpr="EU 3-Party Trade" }
 
     { 26  ;2   ;Field     ;
@@ -299,24 +319,28 @@
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion war.;
                            ENU=Specifies if the entry has been part of a reverse transaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Reversed;
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an. Wenn das Feld eine Nummer angibt, kann der Posten nicht wieder storniert werden.;
                            ENU=Specifies the number of the correcting entry. If the field Specifies a number, the entry cannot be reversed again.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reversed by Entry No.";
                 Visible=FALSE }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
                            ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reversed Entry No.";
                 Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob dieser MwSt.-Posten in den regelmäßigen MwSt.-Erklärungen als Dienstleistung angegeben werden soll.;
                            ENU=Specifies if this VAT entry is to be reported as a service in the periodic VAT reports.];
+                ApplicationArea=#Advanced;
                 SourceExpr="EU Service";
                 Visible=FALSE }
 
@@ -346,36 +370,9 @@
     VAR
       Navigate@1000 : Page 344;
       HasIncomingDocument@1001 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPplusEnabled@5157803 : Boolean INDATASET;
-
-    PROCEDURE "++++OPplus++++"@5157802();
-    BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157813();
-    VAR
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-    BEGIN
-      // gbedv DC -------------------------------------------------- BEGIN
-      OPplusEnabled := OPPLicenseInfo.IsBasics;
-      // gbedv DC -------------------------------------------------- END
-    END;
+      IsUnrealizedVATEnabled@1002 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      DC   01.11.08   Discount correction
-                      - New Fields added
-                      - New ActionButton added
-                      - New Function added
-                      - OnOpenPage changed
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -51,12 +51,18 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Codeunit 335;
                       Image=EditLines }
       { 6500    ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -69,6 +75,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -85,6 +92,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Fremdarbeit berechnen;
                                  ENU=Calculate Subcontracts];
+                      ToolTipML=[DEU=Die externen Arbeitsplatzgruppen berechnen, die von einem Zulieferer verwaltet werden.;
+                                 ENU=Calculate the external work centers that are managed by a supplier under contract.];
+                      ApplicationArea=#Manufacturing;
                       Image=Calculate;
                       OnAction=VAR
                                  CalculateSubContract@1001 : Report 99001015;
@@ -98,6 +108,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Ereignismeldung durchführen;
                                  ENU=Carry &Out Action Message];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um aus den Bestellvorschlägen tatsächliche Beschaffungsaufträge zu erstellen.;
+                                 ENU=Use a batch job to help you create actual supply orders from the order proposals.];
+                      ApplicationArea=#Manufacturing;
                       Image=CarryOutActionMessage;
                       OnAction=VAR
                                  MakePurchOrder@1001 : Report 493;
@@ -120,6 +133,7 @@
                            ENU=Name];
                 ToolTipML=[DEU=Gibt den Buch.-Blattnamen des Fremdarbeitenvorschlags an.;
                            ENU=Specifies the name of the journal batch of the subcontracting worksheet.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
                              ReqJnlManagement.CheckName(CurrentJnlBatchName,Rec);
@@ -139,6 +153,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Bestellvorschlagszeile an, die Sie erstellen.;
                            ENU=Specifies the type of requisition worksheet line you are creating.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type;
                 OnValidate=BEGIN
                              ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
@@ -146,8 +161,9 @@
                             }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Sachkontos oder Artikels an, die in der Zeile eingegeben wird.;
-                           ENU=Specifies the number of the general ledger account or item to be entered on the line.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No.";
                 OnValidate=BEGIN
                              ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
@@ -157,70 +173,83 @@
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die für die Zeile vorgeschlagene Ereignismeldung akzeptiert werden soll.;
                            ENU=Specifies whether to accept the action message proposed for the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Accept Action Message" }
 
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;
                            ENU=Specifies an action to take to rebalance the demand-supply situation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Action Message" }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Wert an, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Specifies a value when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Order No." }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Arbeitsgangnummer für diese Arbeitsgangzeile an.;
                            ENU=Specifies the operation number for this routing line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Operation No." }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Arbeitsgruppe in der Buch.-Blattzeile an.;
                            ENU=Specifies the work center number of the journal line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Work Center No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt beschreibenden Text für den Posten an.;
                            ENU=Specifies text that describes the entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzlichen Text an, der den Posten oder die Bemerkung über die Bestellvorschlagszeile beschreibt.;
                            ENU=Specifies additional text describing the entry, or a remark about the requisition worksheet line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Bestellvorschlagszeile verknüpft werden soll.;
-                           ENU=Specifies the dimension value code to be linked to the requisition worksheet line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Bestellvorschlagszeile verknüpft werden soll.;
-                           ENU=Specifies the dimension value code to be linked to the requisition worksheet line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die bestellten Artikel registriert werden.;
                            ENU=Specifies a code for an inventory location where the items that are being ordered will be registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels an.;
                            ENU=Specifies the number of units of the item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Quantity }
 
     { 35  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode an, der zum Ermitteln des VK-Preises verwendet wird.;
-                           ENU=Specifies the unit of measure code used to determine the unit price.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Artikel in der Bestellung liefern wird.;
                            ENU=Specifies the number of the vendor who will ship the items in the purchase order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Vendor No.";
                 OnValidate=BEGIN
                              ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
@@ -228,25 +257,29 @@
                             }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bestelladresscode an, der mit der Bestelladresse des jeweiligen Kreditors verknüpft ist.;
-                           ENU=Specifies the order address code linked to the relevant vendor's order address.];
+                ToolTipML=[DEU=Gibt die Bestelladresse des verknüpften Kreditors an.;
+                           ENU=Specifies the order address of the related vendor.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Order Address Code";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Artikelnummer des Kreditors für diesen Artikel an.;
-                           ENU=Specifies the vendor's item number for this item.];
+                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
+                           ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Vendor Item No." }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, für den die Artikel in der Einkaufszeile bestellt werden, wenn es sich um eine Direktlieferung handelt.;
-                           ENU=Specifies the number of the customer for whom the purchase line items will be ordered, if the line is a drop shipment.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Sell-to Customer No.";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Lief. an Code für den Debitor an, für den die Artikel in der Einkaufszeile bestellt werden, wenn es sich um eine Direktlieferung handelt.;
-                           ENU=Specifies the ship-to code for the customer for which the purchase line items will be ordered, if the line is a drop shipment.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ship-to Code";
                 Visible=FALSE }
 
@@ -254,6 +287,7 @@
                 AssistEdit=Yes;
                 ToolTipML=[DEU=Gibt den Währungscode für die Bestellvorschlagszeilen an.;
                            ENU=Specifies the currency code for the requisition lines.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Currency Code";
                 Visible=FALSE;
                 OnAssistEdit=VAR
@@ -268,36 +302,42 @@
                               }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den EK-Preis dieses Artikels an.;
-                           ENU=Specifies the direct unit cost of this item.];
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Direct Unit Cost" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rabattprozentsatz zum Berechnen des Einkaufszeilenrabatts an.;
                            ENU=Specifies the discount percentage used to calculate the purchase line discount.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Line Discount %";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Bestelldatum an, das für die Bestellvorschlagszeile gilt.;
                            ENU=Specifies the order date that will apply to the requisition worksheet line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Order Date";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Lieferdatum der Artikel an.;
                            ENU=Specifies the date when you can expect to receive the items.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Due Date" }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Artikel in der Zeile bestellt.;
                            ENU=Specifies the ID of the user who is ordering the items on the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Requester ID";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Artikel in der Zeile für den Einkauf genehmigt wurden.;
                            ENU=Specifies whether the items on the line have been approved for purchase.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Confirmed;
                 Visible=FALSE }
 
@@ -311,6 +351,9 @@
                            ENU=Description] }
 
     { 21  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Beschreibung des Arbeitsblatts an.;
+                           ENU=Specifies an additional part of the worksheet description.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description2;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -324,6 +367,7 @@
                            ENU=Buy-from Vendor Name];
                 ToolTipML=[DEU=Gibt den Namen des Kreditors an.;
                            ENU=Specifies the vendor's name.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=BuyFromVendorName;
                 Editable=FALSE }
 

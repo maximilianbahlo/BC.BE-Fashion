@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       GLContPriceAmount@1003 : Decimal;
       Text000@1053 : TextConst 'DEU=Budgetpreis,Verbrauchspreis,Fakturierbarer Preis,Fakt. Preis,EP Budget,EP Verbrauch,Fakturierbare Kosten,EP fakt.,DB Budget,DB Verbrauch,Fakturierbarer Gewinn,DB fakt.;ENU=Budget Price,Usage Price,Billable Price,Inv. Price,Budget Cost,Usage Cost,Billable Cost,Inv. Cost,Budget Profit,Usage Profit,Billable Profit,Inv. Profit';
 
+    [External]
     PROCEDURE ReportAnalysis@10(VAR Job2@1000 : Record 167;VAR JT@1001 : Record 1001;VAR Amt@1008 : ARRAY [8] OF Decimal;AmountField@1002 : ARRAY [8] OF ' ,SchPrice,UsagePrice,ContractPrice,InvoicedPrice,SchCost,UsageCost,ContractCost,InvoicedCost,SchProfit,UsageProfit,ContractProfit,InvoicedProfit';CurrencyField@1003 : ARRAY [8] OF 'LCY,FCY';JobLevel@1010 : Boolean);
     VAR
       PL@1004 : ARRAY [16] OF Decimal;
@@ -151,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReportSuggBilling@12(VAR Job2@1004 : Record 167;VAR JT@1003 : Record 1001;VAR Amt@1002 : ARRAY [8] OF Decimal;CurrencyField@1000 : ARRAY [8] OF 'LCY,FCY');
     VAR
       AmountField@1005 : ARRAY [8] OF ' ,SchPrice,UsagePrice,ContractPrice,InvoicedPrice,SchCost,UsageCost,ContractCost,InvoicedCost,SchProfit,UsageProfit,ContractProfit,InvoicedProfit';
@@ -164,6 +166,7 @@
       Amt[6] := Amt[2] - Amt[4];
     END;
 
+    [External]
     PROCEDURE RepJobCustomer@14(VAR Job2@1004 : Record 167;VAR Amt@1002 : ARRAY [8] OF Decimal);
     VAR
       JT@1000 : Record 1001;
@@ -186,6 +189,7 @@
         Amt[6] := ROUND(Amt[3] / Amt[4] * 100);
     END;
 
+    [External]
     PROCEDURE JobCalculateCommonFilters@8(VAR Job@1001 : Record 167);
     BEGIN
       CLEARALL;
@@ -199,6 +203,7 @@
       JobPlanningLine.SETFILTER("Planning Date",Job.GETFILTER("Planning Date Filter"));
     END;
 
+    [External]
     PROCEDURE JTCalculateCommonFilters@1(VAR JT2@1005 : Record 1001;VAR Job2@1001 : Record 167;UseJobFilter@1002 : Boolean);
     VAR
       JT@1000 : Record 1001;
@@ -229,6 +234,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateAmounts@5();
     BEGIN
       WITH JobLedgEntry DO BEGIN
@@ -324,6 +330,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetLCYCostAmounts@2(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
       Amt[1] := ResSchCostAmountLCY;
@@ -344,6 +351,7 @@
       Amt[16] := Amt[13] + Amt[14] + Amt[15];
     END;
 
+    [External]
     PROCEDURE GetCostAmounts@6(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
       Amt[1] := ResSchCostAmount;
@@ -364,6 +372,7 @@
       Amt[16] := Amt[13] + Amt[14] + Amt[15];
     END;
 
+    [External]
     PROCEDURE GetLCYPriceAmounts@4(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
       Amt[1] := ResSchPriceAmountLCY;
@@ -384,6 +393,7 @@
       Amt[16] := Amt[13] + Amt[14] + Amt[15];
     END;
 
+    [External]
     PROCEDURE GetPriceAmounts@7(VAR Amt@1000 : ARRAY [16] OF Decimal);
     BEGIN
       Amt[1] := ResSchPriceAmount;
@@ -404,6 +414,7 @@
       Amt[16] := Amt[13] + Amt[14] + Amt[15];
     END;
 
+    [External]
     PROCEDURE ShowPlanningLine@3(Showfield@1003 : Integer;JobType@1001 : ' ,Resource,Item,GL';Schedule@1000 : Boolean);
     VAR
       PlanningList@1002 : Page 1007;
@@ -426,6 +437,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowLedgEntry@9(Showfield@1003 : Integer;JobType@1001 : ' ,Resource,Item,GL';Usage@1000 : Boolean);
     VAR
       JobLedgEntryList@1002 : Page 92;
@@ -442,6 +454,7 @@
       JobLedgEntryList.RUN;
     END;
 
+    [External]
     PROCEDURE GetHeadLineText@11(AmountField@1002 : ARRAY [8] OF ' ,SchPrice,UsagePrice,BillablePrice,InvoicedPrice,SchCost,UsageCost,BillableCost,InvoicedCost,SchProfit,UsageProfit,BillableProfit,InvoicedProfit';CurrencyField@1001 : ARRAY [8] OF 'LCY,FCY';VAR HeadLineText@1000 : ARRAY [8] OF Text[50];Job@1004 : Record 167);
     VAR
       GLSetup@1005 : Record 98;

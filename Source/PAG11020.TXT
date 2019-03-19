@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00.00.17501;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -94,6 +94,8 @@
     { 1140002;2;Field     ;
                 CaptionML=[DEU=Elster-Zertifikat hochgeladen;
                            ENU=Elster Certificate Uploaded];
+                ToolTipML=[DEU=Gibt an, dass das Zertifikat hochgeladen wurde.;
+                           ENU=Specifies that the certificate has been uploaded.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=IsElsterCertUploaded;
                 Editable=FALSE }
@@ -101,6 +103,8 @@
     { 1140006;2;Field     ;
                 CaptionML=[DEU=PFX-Datei hochgeladen;
                            ENU=Pfx File Uploaded];
+                ToolTipML=[DEU=Gibt an, dass die Datei hochgeladen wurde.;
+                           ENU=Specifies that the file has been uploaded.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=IsPFXUploaded;
                 Editable=FALSE }

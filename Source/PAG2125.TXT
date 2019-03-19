@@ -1,0 +1,83 @@
+﻿OBJECT Page 2125 O365 Payment History Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zahlungshistorie;
+               ENU=Payment History];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2105;
+    DataCaptionExpr=FORMAT(Type);
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=MarkAsUnpaid;
+                      CaptionML=[DEU=Zahlungsregistrierung abbrechen;
+                                 ENU=Cancel payment registration];
+                      ToolTipML=[DEU=Diese Zahlungsregistrierung abbrechen.;
+                                 ENU=Cancel this payment registration.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 MarkPaymentAsUnpaid;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Group }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Postens an.;
+                           ENU=Specifies the type of the entry.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Type }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den erhaltenen Zahlungsbetrag an.;
+                           ENU=Specifies the payment received.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Amount }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Zahlung eingegangen ist.;
+                           ENU=Specifies the date the payment is received.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Date Received" }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE MarkPaymentAsUnpaid@2();
+    BEGIN
+      IF CancelPayment THEN
+        CurrPage.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

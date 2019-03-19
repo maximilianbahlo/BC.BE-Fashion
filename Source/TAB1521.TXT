@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE HasPredecessors@1() : Boolean;
     VAR
       WFEventResponseCombination@1000 : Record 1509;
@@ -52,6 +53,7 @@
       EXIT(NOT WFEventResponseCombination.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE MakeDependentOnAllEvents@2();
     VAR
       WorkflowEvent@1001 : Record 1520;
@@ -77,6 +79,7 @@
       WFEventResponseCombination.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE MakeIndependent@8();
     VAR
       WFEventResponseCombination@1002 : Record 1509;

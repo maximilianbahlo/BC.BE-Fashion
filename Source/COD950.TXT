@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,11 +19,12 @@
   {
     VAR
       Text001@1003 : TextConst 'DEU=Mo,Di,Mi,Do,Fr,Sa,So;ENU=Mon,Tue,Wed,Thu,Fri,Sat,Sun';
-      Text002@1001 : TextConst '@@@=User1 is already defined as Resources for Resource No. LIFT with type Machine.;DEU=%1 ist bereits als Benutzer-ID des Arbeitszeittabellenbesitzers für Ressourcennr. %2 mit Art %3 definiert.;ENU=%1 is already defined as Time Sheet Owner User ID for Resource No. %2 with type %3.';
-      Text003@1000 : TextConst '@@@=Time Sheet Header Archive 10 is not found.;DEU=Arbeitszeittabellenkopf %1 nicht gefunden.;ENU=Time Sheet Header %1 is not found.';
+      Text002@1001 : TextConst '@@@=User1 is already defined as Resources for Resource No. LIFT with type Machine.;DEU=%1 ist bereits als Benutzer-ID des Arbeitszeitnachweisbesitzers für Ressourcennr. %2 mit Art %3 definiert.;ENU=%1 is already defined as Time Sheet Owner User ID for Resource No. %2 with type %3.';
+      Text003@1000 : TextConst '@@@=Time Sheet Header Archive 10 is not found.;DEU=Arbeitszeitnachweiskopf %1 nicht gefunden.;ENU=Time Sheet Header %1 is not found.';
       Text004@1002 : TextConst '@@@=%1 - Quantity, %2 - Unit of measure. Example: Quantity cannot be greater than 8 HOUR.;DEU=darf nicht größer sein als %1 %2.;ENU=cannot be greater than %1 %2.';
-      Text005@1004 : TextConst '@@@=Time Sheet Header Archive 10 is not found.;DEU=Archiv für Arbeitszeittabellenkopf %1 nicht gefunden.;ENU=Time Sheet Header Archive %1 is not found.';
+      Text005@1004 : TextConst '@@@=Time Sheet Header Archive 10 is not found.;DEU=Archiv für Arbeitszeitnachweiskopf %1 nicht gefunden.;ENU=Time Sheet Header Archive %1 is not found.';
 
+    [External]
     PROCEDURE FilterTimeSheets@9(VAR TimeSheetHeader@1000 : Record 950;FieldNo@1001 : Integer);
     VAR
       UserSetup@1002 : Record 91;
@@ -41,6 +42,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckTimeSheetNo@8(VAR TimeSheetHeader@1002 : Record 950;TimeSheetNo@1000 : Code[20]);
     BEGIN
       TimeSheetHeader.SETRANGE("No.",TimeSheetNo);
@@ -48,6 +50,7 @@
         ERROR(Text003,TimeSheetNo);
     END;
 
+    [External]
     PROCEDURE SetTimeSheetNo@3(TimeSheetNo@1000 : Code[20];VAR TimeSheetLine@1001 : Record 951);
     BEGIN
       TimeSheetLine.FILTERGROUP(2);
@@ -56,6 +59,7 @@
       TimeSheetLine."Time Sheet No." := TimeSheetNo;
     END;
 
+    [External]
     PROCEDURE LookupOwnerTimeSheet@5(VAR TimeSheetNo@1001 : Code[20];VAR TimeSheetLine@1000 : Record 951;VAR TimeSheetHeader@1004 : Record 950);
     VAR
       TimeSheetList@1003 : Page 951;
@@ -74,6 +78,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupApproverTimeSheet@2(VAR TimeSheetNo@1001 : Code[20];VAR TimeSheetLine@1000 : Record 951;VAR TimeSheetHeader@1004 : Record 950);
     VAR
       ManagerTimeSheetList@1003 : Page 953;
@@ -92,6 +97,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FormatDate@10(Date@1000 : Date;DOWFormatType@1001 : 'Full,Short') : Text[30];
     BEGIN
       CASE DOWFormatType OF
@@ -102,6 +108,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckAccPeriod@1(Date@1000 : Date);
     VAR
       AccountingPeriod@1001 : Record 50;
@@ -111,6 +118,7 @@
       AccountingPeriod.TESTFIELD(Closed,FALSE);
     END;
 
+    [External]
     PROCEDURE CheckResourceTimeSheetOwner@13(TimeSheetOwnerUserID@1000 : Code[50];CurrResourceNo@1002 : Code[20]);
     VAR
       Resource@1001 : Record 156;
@@ -127,6 +135,7 @@
           Resource.Type);
     END;
 
+    [External]
     PROCEDURE CalcStatusFactBoxData@12(VAR TimeSheetHeader@1000 : Record 950;VAR OpenQty@1008 : Decimal;VAR SubmittedQty@1007 : Decimal;VAR RejectedQty@1006 : Decimal;VAR ApprovedQty@1003 : Decimal;VAR PostedQty@1002 : Decimal;VAR TotalQuantity@1001 : Decimal);
     VAR
       Status@1004 : 'Open,Submitted,Rejected,Approved,Posted';
@@ -148,6 +157,7 @@
       PostedQty := TimeSheetHeader."Posted Quantity";
     END;
 
+    [External]
     PROCEDURE CalcActSchedFactBoxData@33(TimeSheetHeader@1000 : Record 950;VAR DateDescription@1003 : ARRAY [7] OF Text[30];VAR DateQuantity@1002 : ARRAY [7] OF Text[30];VAR TotalQtyText@1007 : Text[30];VAR TotalPresenceQty@1001 : Decimal;VAR AbsenceQty@1006 : Decimal);
     VAR
       Resource@1008 : Record 156;
@@ -179,12 +189,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE FormatActualSched@34(ActualQty@1001 : Decimal;ScheduledQty@1000 : Decimal) : Text[30];
     BEGIN
       EXIT(
         FORMAT(ActualQty,0,'<Precision,2:2><Standard Format,0>') + '/' + FORMAT(ScheduledQty,0,'<Precision,2:2><Standard Format,0>'));
     END;
 
+    [External]
     PROCEDURE FilterTimeSheetsArchive@4(VAR TimeSheetHeaderArchive@1000 : Record 954;FieldNo@1001 : Integer);
     VAR
       UserSetup@1002 : Record 91;
@@ -202,6 +214,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckTimeSheetArchiveNo@14(VAR TimeSheetHeaderArchive@1002 : Record 954;TimeSheetNo@1000 : Code[20]);
     BEGIN
       TimeSheetHeaderArchive.SETRANGE("No.",TimeSheetNo);
@@ -209,6 +222,7 @@
         ERROR(Text005,TimeSheetNo);
     END;
 
+    [External]
     PROCEDURE SetTimeSheetArchiveNo@15(TimeSheetNo@1000 : Code[20];VAR TimeSheetLineArchive@1001 : Record 955);
     BEGIN
       TimeSheetLineArchive.FILTERGROUP(2);
@@ -217,6 +231,7 @@
       TimeSheetLineArchive."Time Sheet No." := TimeSheetNo;
     END;
 
+    [External]
     PROCEDURE LookupOwnerTimeSheetArchive@18(VAR TimeSheetNo@1001 : Code[20];VAR TimeSheetLineArchive@1000 : Record 955;VAR TimeSheetHeaderArchive@1004 : Record 954);
     VAR
       TimeSheetArchiveList@1002 : Page 960;
@@ -235,6 +250,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupApproverTimeSheetArchive@16(VAR TimeSheetNo@1001 : Code[20];VAR TimeSheetLineArchive@1000 : Record 955;VAR TimeSheetHeaderArchive@1004 : Record 954);
     VAR
       ManagerTimeSheetArcList@1003 : Page 962;
@@ -253,6 +269,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcSummaryArcFactBoxData@11(TimeSheetHeaderArchive@1000 : Record 954;VAR DateDescription@1003 : ARRAY [7] OF Text[30];VAR DateQuantity@1002 : ARRAY [7] OF Decimal;VAR TotalQuantity@1001 : Decimal;VAR AbsenceQuantity@1006 : Decimal);
     VAR
       Calendar@1005 : Record 2000000007;
@@ -277,6 +294,7 @@
       AbsenceQuantity := TimeSheetHeaderArchive.Quantity;
     END;
 
+    [External]
     PROCEDURE MoveTimeSheetToArchive@17(TimeSheetHeader@1000 : Record 950);
     VAR
       TimeSheetLine@1007 : Record 951;
@@ -324,6 +342,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyPrevTimeSheetLines@19(ToTimeSheetHeader@1000 : Record 950);
     VAR
       FromTimeSheetHeader@1002 : Record 950;
@@ -364,6 +383,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcPrevTimeSheetLines@39(ToTimeSheetHeader@1000 : Record 950) LinesQty : Integer;
     VAR
       TimeSheetHeader@1002 : Record 950;
@@ -379,6 +399,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateLinesFromJobPlanning@20(TimeSheetHeader@1000 : Record 950) CreatedLinesQty : Integer;
     VAR
       TimeSheetLine@1001 : Record 951;
@@ -405,6 +426,7 @@
         UNTIL TempJobPlanningLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CalcLinesFromJobPlanning@41(TimeSheetHeader@1000 : Record 950) : Integer;
     VAR
       TempJobPlanningLine@1004 : TEMPORARY Record 1003;
@@ -433,6 +455,7 @@
       JobPlanningLineBuffer.RESET;
     END;
 
+    [External]
     PROCEDURE FindTimeSheet@23(VAR TimeSheetHeader@1000 : Record 950;Which@1001 : 'Prev,Next') : Code[20];
     BEGIN
       TimeSheetHeader.RESET;
@@ -447,6 +470,7 @@
       EXIT(TimeSheetHeader."No.");
     END;
 
+    [External]
     PROCEDURE FindTimeSheetArchive@26(VAR TimeSheetHeaderArchive@1000 : Record 954;Which@1001 : 'Prev,Next') : Code[20];
     BEGIN
       TimeSheetHeaderArchive.RESET;
@@ -461,6 +485,7 @@
       EXIT(TimeSheetHeaderArchive."No.");
     END;
 
+    [External]
     PROCEDURE GetDateFilter@24(StartingDate@1001 : Date;EndingDate@1002 : Date) DateFilter : Text[30];
     BEGIN
       CASE TRUE OF
@@ -473,6 +498,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateServDocLinesFromTS@27(ServiceHeader@1000 : Record 5900);
     VAR
       TimeSheetLine@1001 : Record 951;
@@ -480,6 +506,7 @@
       CreateServLinesFromTS(ServiceHeader,TimeSheetLine,FALSE);
     END;
 
+    [External]
     PROCEDURE CreateServDocLinesFromTSLine@54(ServiceHeader@1000 : Record 5900;VAR TimeSheetLine@1001 : Record 951);
     BEGIN
       CreateServLinesFromTS(ServiceHeader,TimeSheetLine,TRUE);
@@ -495,6 +522,7 @@
       EXIT(ServiceItemLine."Service Item No.");
     END;
 
+    [External]
     PROCEDURE CreateTSLineFromServiceLine@29(ServiceLine@1000 : Record 5902;DocumentNo@1001 : Code[20];Chargeable@1002 : Boolean);
     BEGIN
       WITH ServiceLine DO
@@ -512,6 +540,7 @@
             -"Qty. to Ship");
     END;
 
+    [External]
     PROCEDURE CreateTSLineFromServiceShptLine@30(ServiceShipmentLine@1000 : Record 5991);
     BEGIN
       WITH ServiceShipmentLine DO
@@ -592,6 +621,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateTSLineFromAssemblyLine@32(AssemblyHeader@1000 : Record 900;AssemblyLine@1004 : Record 901;Qty@1001 : Decimal);
     BEGIN
       AssemblyLine.TESTFIELD(Type,AssemblyLine.Type::Resource);
@@ -610,6 +640,7 @@
           Qty);
     END;
 
+    [External]
     PROCEDURE CreateTSPostingEntry@7(TimeSheetDetail@1000 : Record 952;Qty@1001 : Decimal;PostingDate@1002 : Date;DocumentNo@1003 : Code[20];Desc@1005 : Text[50]);
     VAR
       TimeSheetPostingEntry@1004 : Record 958;
@@ -641,6 +672,7 @@
       EXIT(QtyToPost <= MaxAvailableQty);
     END;
 
+    [External]
     PROCEDURE CheckResJnlLine@31(ResJnlLine@1000 : Record 207);
     VAR
       MaxAvailableQty@1001 : Decimal;
@@ -659,6 +691,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckJobJnlLine@35(JobJnlLine@1000 : Record 210);
     VAR
       MaxAvailableQty@1001 : Decimal;
@@ -677,6 +710,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckServiceLine@37(ServiceLine@1000 : Record 5902);
     VAR
       MaxAvailableQty@1001 : Decimal;
@@ -695,6 +729,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateTimeAllocation@36(TimeSheetLine@1001 : Record 951;AllocatedQty@1000 : ARRAY [7] OF Decimal);
     VAR
       TimeSheetHeader@1005 : Record 950;
@@ -728,6 +763,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetActivityInfo@42(TimeSheetLine@1000 : Record 951;VAR ActivityCaption@1001 : Text[30];VAR ActivityID@1002 : Code[20];VAR ActivitySubCaption@1004 : Text[30];VAR ActivitySubID@1003 : Code[20]);
     BEGIN
       ActivitySubCaption := '';
@@ -761,6 +797,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ShowPostingEntries@43(TimeSheetNo@1002 : Code[20];TimeSheetLineNo@1003 : Integer);
     VAR
       TimeSheetPostingEntry@1000 : Record 958;
@@ -775,6 +812,7 @@
       TimeSheetPostingEntries.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE FindNearestTimeSheetStartDate@44(Date@1000 : Date) : Date;
     VAR
       ResourcesSetup@1001 : Record 314;

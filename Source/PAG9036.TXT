@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl genehmigter Bestellungen an.;
                            ENU=Specifies the number of approved purchase orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Approved Purchase Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -126,15 +127,15 @@
                 GroupType=CueGroup }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anforderung für bestimmte Belege, Karten oder Buch.-Blattzeilen an, die der Genehmiger genehmigen muss, bevor Sie fortfahren können.;
-                           ENU=Specifies request for certain documents, cards, or journal lines that your approver must approve before you can proceed.];
+                ToolTipML=[DEU=Gibt Anforderungen für bestimmte Belege, Karten oder Buch.-Blattzeilen an, die der Genehmiger genehmigen muss, bevor Sie fortfahren können.;
+                           ENU=Specifies requests for certain documents, cards, or journal lines that your approver must approve before you can proceed.];
                 ApplicationArea=#Suite;
                 SourceExpr="Requests Sent for Approval";
                 DrillDownPageID=Approval Entries }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anforderung für bestimmte Belege, Karten oder Buch.-Blattzeilen an, die Sie für andere Benutzer genehmigen müssen, bevor diese fortfahren können.;
-                           ENU=Specifies request for certain documents, cards, or journal lines that you must approve for other users before they can proceed.];
+                ToolTipML=[DEU=Gibt Anforderungen für bestimmte Belege, Karten oder Buch.-Blattzeilen an, die Sie für andere Benutzer genehmigen müssen, bevor diese fortfahren können.;
+                           ENU=Specifies requests for certain documents, cards, or journal lines that you must approve for other users before they can proceed.];
                 ApplicationArea=#Suite;
                 SourceExpr="Requests to Approve";
                 DrillDownPageID=Requests to Approve }
@@ -163,12 +164,27 @@
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
                            ENU=Payment Reconciliation Journals];
-                ToolTipML=[DEU=Legt Buch.-Blätter fest, in denen unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abgestimmt werden können.;
-                           ENU=Specifies journals where you can reconcile unpaid documents automatically with their related bank transactions by importing bank a bank statement feed or file.];
+                ToolTipML=[DEU=Gibt ein Fenster zum automatischen Abstimmen unbezahlter Belege mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei an. Im Zahlungsabstimmungsbuch.-Blatt werden bei eingehenden oder ausgehenden Zahlungen bei Ihrer Bank automatisch oder halbautomatisch die dazugehörenden offenen Debitorenposten oder Kreditorenposten ausgeglichen. Sämtliche offenen Bankposten, die zu den ausgeglichenen Debitoren- oder Kreditorenposten gehören, werden geschlossen, wenn Sie die Aktion "Zahlungen buchen und Bankkonto abstimmen" wählen. Das bedeutet, dass das Bankkonto bei Zahlungen, die Sie mit dem Buch.-Blatt buchen, automatisch abgestimmt wird.;
+                           ENU=Specifies a window to reconcile unpaid documents automatically with their related bank transactions by importing a bank statement feed or file. In the payment reconciliation journal, incoming or outgoing payments on your bank are automatically, or semi-automatically, applied to their related open customer or vendor ledger entries. Any open bank account ledger entries related to the applied customer or vendor ledger entries will be closed when you choose the Post Payments and Reconcile Bank Account action. This means that the bank account is automatically reconciled for payments that you post with the journal.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Non-Applied Payments";
                 Image=Cash;
                 DrillDownPageID=Pmt. Reconciliation Journals }
+
+    { 18  ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,10 +37,10 @@
                       ActionContainerType=ActionItems }
       { 9       ;1   ;Action    ;
                       Name=SetUpDefaultGLAccounts;
-                      CaptionML=[DEU=Standardkonten einrichten;
-                                 ENU=Set Up Default Accounts];
-                      ToolTipML=[DEU=Gibt an, wie verschiedene Aspekte von Kreditoren und Einkauf verwaltet werden sollen, z. B. wie Rabatte berechnet und gebucht werden und ob Rechnungen gerundet werden.;
-                                 ENU=Specifies how to manage certain aspects of purchases and payables, such as how to calculate and post discounts and whether to round invoices.];
+                      CaptionML=[DEU=Standardkonten für Nicht-Artikel-Positionen einrichten;
+                                 ENU=Set Up Default Accounts for Non-Item Lines];
+                      ToolTipML=[DEU=Richten Sie Soll- und Habenkonten ein, die standardmäßig in Einkaufsgutschriftzeilen eingefügt werden, beispielsweise wenn das Produkt in der Zeile für die Text-zu-Konto-Zuordnung nicht identifiziert werden kann.;
+                                 ENU=Set up debit and credit accounts that are inserted on purchase credit memo lines by default, for example, when the product on the line can not be identified for text-to-account mapping.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 460;
                       Promoted=Yes;

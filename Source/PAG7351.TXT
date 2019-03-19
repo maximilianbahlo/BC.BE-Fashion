@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -86,6 +89,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
                       Image=EditLines }
@@ -93,6 +99,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Lagerplatzposten;
                                  ENU=Warehouse Entries];
+                      ToolTipML=[DEU=Zeigt abgeschlossene Lageraktivitäten für den Beleg an.;
+                                 ENU=View completed warehouse activities related to the document.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7318;
                       RunPageView=SORTING(Item No.,Location Code,Variant Code);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -104,6 +113,9 @@
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -115,6 +127,9 @@
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
                                  ENU=Bin Contents];
+                      ToolTipML=[DEU=Zeigt Artikel am Lagerplatz an, wenn die ausgewählte Zeile einen Lagerplatzcode enthält.;
+                                 ENU=View items in the bin if the selected line contains a bin code.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7305;
                       RunPageView=SORTING(Location Code,Item No.,Variant Code);
                       RunPageLink=Location Code=FIELD(Location Code),
@@ -132,6 +147,9 @@
       { 5       ;2   ;Action    ;
                       CaptionML=[DEU=Bewegungsmenge autom. ausfüllen;
                                  ENU=Autofill Qty. to Handle];
+                      ToolTipML=[DEU=Die ausstehenden Mengen werden vom System im Feld "Bewegungsmge." angegeben.;
+                                 ENU=Have the system enter the outstanding quantity in the Qty. to Handle field.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=AutofillQtyToHandle;
                       PromotedCategory=Process;
@@ -145,6 +163,9 @@
       { 6       ;2   ;Action    ;
                       CaptionML=[DEU=Bewegungsmenge löschen;
                                  ENU=Delete Qty. to Handle];
+                      ToolTipML=[DEU="Der Wert im Feld ""Bewegungsmge."" wird vom System gelöscht. ";
+                                 ENU="Have the system clear the value in the Qty. To Handle field. "];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=DeleteQtyToHandle;
                       PromotedCategory=Process;
@@ -160,6 +181,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Lagerplatzauffüllung berechnen;
                                  ENU=Calculate Bin &Replenishment];
+                      ToolTipML=[DEU=Die Umlagerung von Artikeln aus Gebindelagerplätzen mit niedrigerer Lagerplatzpriorität in Lagerplätze mit hoher Lagerplatzpriorität in den Kommissionierungsbereichen berechnen.;
+                                 ENU=Calculate the movement of items from bulk storage bins with lower bin rankings to bins with a high bin ranking in the picking areas.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=CalculateBinReplenishment;
                       PromotedCategory=Process;
@@ -173,6 +197,7 @@
                                    "Worksheet Template Name",Name,"Location Code",
                                    Location."Allow Breakbulk",FALSE,FALSE);
 
+                                 BinContent.SETRANGE("Location Code",Location.Code);
                                  ReplenishBinContent.SETTABLEVIEW(BinContent);
                                  ReplenishBinContent.RUN;
                                  CLEAR(ReplenishBinContent);
@@ -183,6 +208,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Lagerplatzinhalt holen;
                                  ENU=Get Bin Content];
+                      ToolTipML=[DEU=Verwendet eine Funktion zum Erstellen von Umlagerungszeilen mit einzulagernden oder zu kommissionierenden Artikeln ausgehend vom tatsächlichen Inhalt am festgelegten Lagerplatz.;
+                                 ENU=Use a function to create transfer lines with items to put away or pick based on the actual content in the specified bin.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=GetBinContent;
                       PromotedCategory=Process;
@@ -202,6 +230,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Lagerplatzumlagerung erstellen;
                                  ENU=Create Movement];
+                      ToolTipML=[DEU=Die angegebenen Bestandsumlagerungsdokumente erstellen.;
+                                 ENU=Create the specified warehouse movement documents.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=CreateMovement;
@@ -236,6 +267,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Name;
                            ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Arbeitsblatts an, in dem Sie Lagerplatzumlagerungen von Artikeln im Lager planen.;
+                           ENU=Specifies the name of the worksheet in which you plan movements of inventory in the warehouse.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentWkshName;
                 OnValidate=BEGIN
                              CheckWhseWkshName(CurrentWkshName,CurrentLocationCode,Rec);
@@ -252,6 +286,9 @@
     { 9   ;1   ;Field     ;
                 CaptionML=[DEU=Lagerortcode;
                            ENU=Location Code];
+                ToolTipML=[DEU=Gibt den Lagerort an, zu dem Sie Bestand im Lager umlagern möchten.;
+                           ENU=Specifies the location where you plan to move inventory in the warehouse.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentLocationCode;
                 Editable=FALSE }
 
@@ -262,6 +299,7 @@
                            ENU=Specifies the method by which the movement worksheet lines are sorted.];
                 OptionCaptionML=[DEU=" ,Artikel,,Lagerplatz,Fälligkeitsdatum";
                                  ENU=" ,Item,,To Bin Code,Due Date"];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentSortingMethod;
                 OnValidate=BEGIN
                              CurrentSortingMethodOnAfterVal;
@@ -274,6 +312,7 @@
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, auf den sich die Zeile bezieht.;
                            ENU=Specifies the number of the item that the line concerns.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No.";
                 OnValidate=BEGIN
                              GetItem("Item No.",ItemDescription);
@@ -282,34 +321,40 @@
                             }
 
     { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variantennummer des Artikels in der Zeile an, wenn vorhanden.;
-                           ENU=Specifies the variant number of the item on the line, if any.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels in der Zeile an.;
                            ENU=Specifies the description of the item on the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zone an, aus der die Artikel entnommen werden sollen.;
-                           ENU=Indicates the zone from which the items should be taken.];
+                           ENU=Specifies the zone from which the items should be taken.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="From Zone Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, von dem die Artikel entnommen werden sollen.;
                            ENU=Specifies the code of the bin from which the items should be taken.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="From Bin Code" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, in der die Artikel eingelagert werden sollen.;
                            ENU=Specifies the code of the zone in which the items should be placed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Zone Code" }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem die Artikel eingelagert werden sollen.;
                            ENU=Specifies the code of the bin into which the items should be placed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Bin Code";
                 OnValidate=BEGIN
                              ToBinCodeOnAfterValidate;
@@ -319,6 +364,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Sie umlagern möchten.;
                            ENU=Specifies how many units of the item you want to move.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity;
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
@@ -328,23 +374,27 @@
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die bearbeitet werden soll.;
                            ENU=Specifies the quantity that should be handled in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die noch bewegt werden muss.;
                            ENU=Specifies the quantity that still needs to be handled.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Outstanding" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die noch bewegt werden muss.;
                            ENU=Specifies the quantity that still needs to be handled, expressed in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Outstanding (Base)";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Sie umlagern möchten.;
                            ENU=Specifies how many units of the item you want to move.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. to Handle";
                 OnValidate=BEGIN
                              QtytoHandleOnAfterValidate;
@@ -354,23 +404,27 @@
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die Sie bewegen möchten.;
                            ENU=Specifies the quantity you want to handle, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. to Handle (Base)";
                 Visible=FALSE }
 
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die bewegt und registriert wurde.;
                            ENU=Specifies the quantity that has been handled and registered.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Handled" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die bewegt und registriert wurde.;
                            ENU=Specifies the quantity that has been handled and registered, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Handled (Base)";
                 Visible=FALSE }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Zeile an.;
                            ENU=Specifies the due date of the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Due Date";
                 OnValidate=BEGIN
                              DueDateOnAfterValidate;
@@ -378,8 +432,9 @@
                             }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einheitencode des Artikels an, wenn dieser in dem Lagerplatz im Feld "Nach Lagerplatzcode" eingelagert wird.;
-                           ENU=Specifies the unit of measure code of the item when it is placed in the bin in the To Bin Code field.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 20  ;2   ;Field     ;
@@ -387,6 +442,7 @@
                            ENU=Available Qty. to Move];
                 ToolTipML=[DEU=Gibt unter Berücksichtigung anderer Lagerplatzumlagerungen für den Artikel an, wie viele Einheiten für die Umlagerung aus dem "Von Lagerplatz" verfügbar sind.;
                            ENU=Specifies how many item units are available to be moved from the From bin, taking into account other warehouse movements for the item.];
+                ApplicationArea=#Warehouse;
                 DecimalPlaces=0:5;
                 SourceExpr=ROUND(CheckAvailQtytoMove / ItemUOM."Qty. per Unit of Measure",0.00001);
                 Editable=FALSE }
@@ -401,6 +457,7 @@
                            ENU=Item Description] }
 
     { 23  ;4   ;Field     ;
+                ApplicationArea=#Warehouse;
                 SourceExpr=ItemDescription;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -409,6 +466,7 @@
                 ContainerType=FactBoxArea }
 
     { 8   ;1   ;Part      ;
+                ApplicationArea=#ItemTracking;
                 SubPageLink=Item No.=FIELD(Item No.),
                             Variant Code=FIELD(Variant Code),
                             Location Code=FIELD(Location Code);

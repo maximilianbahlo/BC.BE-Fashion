@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,8 +30,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -42,8 +42,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Wertposten;
                                  ENU=&Value Entries];
-                      ToolTipML=[DEU=Zeigt Beträge an, die sich auf einen Artikel beziehen. Wenn Sie Änderungen an einem Wert für Artikel im Bestand vornehmen, z. B. einen Auftrag buchen, wird mindestens ein Wertposten hinzugefügt.;
-                                 ENU=View amounts that relate to an item. Whenever you do something that changes a value for items in the inventory, like post an order, one or more value entries are added.];
+                      ToolTipML=[DEU=Zeigt die Historie der gebuchten Beträge an, die den Wert des Artikels beeinflussen. Wertposten werden für jede Transaktionen des Artikels erstellt.;
+                                 ENU=View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5802;
                       RunPageView=SORTING(Item Ledger Entry No.);
                       RunPageLink=Item Ledger Entry No.=FIELD(Entry No.);
@@ -67,8 +68,8 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=Reservierungsposten;
                                  ENU=Reservation Entries];
-                      ToolTipML=[DEU=Zeigt Informationen zu Reservierung und Artikelverfolgung an.;
-                                 ENU=View information about reservation and item tracking.];
+                      ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
+                                 ENU=View the entries for every reservation that is made, either manually or automatically.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ReservationLedger;
                       OnAction=BEGIN
@@ -86,7 +87,7 @@
                                  ENU=Order &Tracking];
                       ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
                                  ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#ItemTracking;
                       Image=OrderTracking;
                       OnAction=VAR
                                  TrackingForm@1001 : Page 99000822;
@@ -144,8 +145,9 @@
                 SourceExpr="Item No." }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für die Artikel an.;
-                           ENU=Specifies the variant code for the items.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -156,20 +158,23 @@
                 SourceExpr=Description }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the dimension value code that the entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the dimension value code that the entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the code for the location that the entry is linked to.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 20  ;2   ;Field     ;
@@ -197,8 +202,8 @@
                 Visible=TRUE }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die im Lager verbleibende Menge im Feld "Menge" an, wenn der Posten einen Zugang darstellt (einen Einkauf oder Zugang).;
-                           ENU=Specifies the quantity that remains in inventory in the Quantity field if the entry is an increase (a purchase or positive adjustment).];
+                ToolTipML=[DEU=Gibt die Menge der Artikel im Feld "Menge" an, die noch verarbeitet werden müssen.;
+                           ENU=Specifies the quantity in the Quantity field that remains to be processed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Quantity";
                 Visible=TRUE }
@@ -206,6 +211,7 @@
     { 117 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile reserviert wurden.;
                            ENU=Specifies how many units of the item on the line have been reserved.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 OnDrillDown=BEGIN
@@ -222,12 +228,14 @@
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge pro Artikeleinheit an.;
                            ENU=Specifies the quantity per item unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 80  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Artikel in der Zeile direkt an den Debitor geliefert wurden.;
-                           ENU=Specifies whether the items on the line have been shipped directly to the customer.];
+                ToolTipML=[DEU=Gibt an, ob der Kreditor die Artikel direkt an den Debitor liefert.;
+                           ENU=Specifies if your vendor ships the items directly to your customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Drop Shipment";
                 Visible=FALSE }
 
@@ -246,12 +254,13 @@
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Auftrags an, der den Posten erstellt hat.;
                            ENU=Specifies the number of the order that created the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Order No.";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer für den Posten an.;
-                           ENU=Specifies the entry number for the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 

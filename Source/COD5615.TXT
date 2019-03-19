@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       NoOfErrors@1002 : Integer;
       CallNo@1003 : Integer;
 
+    [External]
     PROCEDURE Calculate@1(FANo@1000 : Code[20];EndingDate1@1001 : Date;EndingDate2@1002 : Date;DeprBookCode@1003 : Code[10];VAR DeprAmount1@1004 : Decimal;VAR DeprAmount2@1005 : Decimal);
     VAR
       DeprBook@1006 : Record 5611;
@@ -79,6 +80,7 @@
         FADeprBook4."Depreciation Method");
     END;
 
+    [External]
     PROCEDURE CopyProjectedValueToBudget@7(FADeprBook@1000 : Record 5612;BudgetNameCode@1001 : Code[10];PostingDate@1007 : Date;DeprAmount@1002 : Decimal;Custom1Amount@1003 : Decimal;BalAccount@1004 : Boolean);
     VAR
       FA@1005 : Record 5600;
@@ -107,6 +109,7 @@
         CopyFAToBudget(FALedgEntry,BudgetNameCode,BalAccount,BudgetText);
     END;
 
+    [External]
     PROCEDURE CopyFAToBudget@3(FALedgEntry@1000 : Record 5601;BudgetNameCode@1001 : Code[10];BalAccount@1002 : Boolean;BudgetText@1008 : Text[150]);
     VAR
       BudgetName@1007 : Record 95;

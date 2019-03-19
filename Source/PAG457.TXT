@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie für diese Zeile an.;
                            ENU=Specifies the code for the number series to which this line applies.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Series Code";
                 Visible=FALSE }
 

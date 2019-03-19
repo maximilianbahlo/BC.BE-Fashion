@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,16 +27,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Synchronisierungseinheit an. Dieser Code wird aus dem Feld "Code" der Tabelle "Outlook-Synch.-Einheit" übernommen.;
                            ENU=Specifies the code of the synchronization entity. The program copies this code from the Code field of the Outlook Synch. Entity table.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Depend. Synch. Entity Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung der Einheit an, deren Code im Feld "Beschreibung" der Tabelle "Outlook-Synch.-Einheit" angegeben wurde.;
                            ENU=Specifies a brief description of the entity which code is specified in the Description field of the Outlook Synch. Entity table.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Filterausdruck an, der auf die Tabelle der Sammlung angewendet wird, die durch die Felder "Abhäng. Synch.-Einheitscode" und "Elementnr." definiert wurde. Diese Bedingung ist erforderlich, wenn sich das Suchfeld einer Sammlung auf mehrere verschiedene Tabellen bezieht (die bedingte Tabellenrelation).;
                            ENU=Specifies the filter expression which is applied to the collection's table defined by the Depend. Synch. Entity Code and Element No. fields. This condition is required when one collection search field relates to several different tables (the conditional table relation).];
+                ApplicationArea=#Advanced;
                 SourceExpr=Condition;
                 OnAssistEdit=BEGIN
                                IF ISNULLGUID("Record GUID") THEN
@@ -51,6 +54,7 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Filterausdruck an. Er wird zum Auswählen des Datensatzes aus der Tabelle verwendet, auf der die abhängige Synchronisierungseinheit basiert.;
                            ENU=Specifies a filter expression. It is used to select the record from the table on which Dependent Synch. Entity is based.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table Relation";
                 OnAssistEdit=BEGIN
                                IF ISNULLGUID("Record GUID") THEN
@@ -86,6 +90,7 @@
       OSynchEntityElement@1001 : Record 5301;
       OSynchSetupMgt@1000 : Codeunit 5300;
 
+    [External]
     PROCEDURE GetFormCaption@2() : Text[80];
     BEGIN
       EXIT(STRSUBSTNO('%1 %2 %3',OSynchEntityElement.TABLECAPTION,"Synch. Entity Code","Element No."));

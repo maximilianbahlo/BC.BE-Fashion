@@ -1,0 +1,304 @@
+﻿OBJECT Page 5483 Employee Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=employees;
+               ENU=employees];
+    SourceTable=Table5200;
+    DelayedInsert=Yes;
+    PageType=API;
+    EntitySetName=employees;
+    EntityName=employee;
+    OnOpenPage=VAR
+                 GraphMgtEmployee@1000 : Codeunit 5483;
+               BEGIN
+                 GraphMgtEmployee.UpdateIntegrationRecords(TRUE);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetCalculatedFields;
+                     END;
+
+    OnNewRecord=BEGIN
+                  ClearCalculatedFields;
+                END;
+
+    OnInsertRecord=VAR
+                     GraphMgtGeneralTools@1002 : Codeunit 5465;
+                     GraphMgtEmployee@1000 : Codeunit 5483;
+                     RecRef@1003 : RecordRef;
+                   BEGIN
+                     INSERT(TRUE);
+
+                     GraphMgtEmployee.ProcessComplexTypes(Rec,PostalAddressJSON);
+
+                     RecRef.GETTABLE(Rec);
+                     GraphMgtGeneralTools.ProcessNewRecordFromAPI(RecRef,TempFieldSet,CURRENTDATETIME);
+                     RecRef.SETTABLE(Rec);
+
+                     MODIFY(TRUE);
+                     SetCalculatedFields;
+                     EXIT(FALSE);
+                   END;
+
+    OnModifyRecord=VAR
+                     Employee@1000 : Record 5200;
+                     GraphMgtEmployee@1001 : Codeunit 5483;
+                     GraphMgtGeneralTools@1002 : Codeunit 5465;
+                   BEGIN
+                     IF xRec.Id <> Id THEN
+                       GraphMgtGeneralTools.ErrorIdImmutable;
+                     Employee.SETRANGE(Id,Id);
+                     Employee.FINDFIRST;
+
+                     GraphMgtEmployee.ProcessComplexTypes(Rec,PostalAddressJSON);
+
+                     IF "No." = Employee."No." THEN
+                       MODIFY(TRUE)
+                     ELSE BEGIN
+                       Employee.TRANSFERFIELDS(Rec,FALSE);
+                       Employee.RENAME("No.");
+                       TRANSFERFIELDS(Employee);
+                     END;
+
+                     SetCalculatedFields;
+                   END;
+
+    ODataKeyFields=Id;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=Id;
+                           ENU=Id];
+                ApplicationArea=#All;
+                SourceExpr=Id }
+
+    { 4   ;2   ;Field     ;
+                Name=number;
+                CaptionML=[@@@={Locked};
+                           DEU=Number;
+                           ENU=Number];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 19  ;2   ;Field     ;
+                Name=displayName;
+                CaptionML=[@@@={Locked};
+                           DEU=DisplayName;
+                           ENU=DisplayName];
+                ApplicationArea=#All;
+                SourceExpr=DisplayName;
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                Name=givenName;
+                CaptionML=[@@@={Locked};
+                           DEU=GivenName;
+                           ENU=GivenName];
+                ApplicationArea=#All;
+                SourceExpr="First Name";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("First Name"));
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                Name=middleName;
+                CaptionML=[@@@={Locked};
+                           DEU=MiddleName;
+                           ENU=MiddleName];
+                ApplicationArea=#All;
+                SourceExpr="Middle Name";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Middle Name"));
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                Name=surname;
+                CaptionML=[@@@={Locked};
+                           DEU=Surname;
+                           ENU=Surname];
+                ApplicationArea=#All;
+                SourceExpr="Last Name";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Last Name"));
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                Name=jobTitle;
+                CaptionML=[@@@={Locked};
+                           DEU=JobTitle;
+                           ENU=JobTitle];
+                ApplicationArea=#All;
+                SourceExpr="Job Title";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Job Title"));
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                Name=address;
+                CaptionML=[@@@={Locked};
+                           DEU=Address;
+                           ENU=Address];
+                ToolTipML=[DEU=Gibt die Adresse für den Mitarbeiter an.;
+                           ENU=Specifies the address for the employee.];
+                ApplicationArea=#All;
+                SourceExpr=PostalAddressJSON;
+                ODataEDMType=POSTALADDRESS }
+
+    { 9   ;2   ;Field     ;
+                Name=phoneNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=PhoneNumber;
+                           ENU=PhoneNumber];
+                ApplicationArea=#All;
+                SourceExpr="Phone No.";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Phone No."));
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                Name=mobilePhone;
+                CaptionML=[@@@={Locked};
+                           DEU=MobilePhone;
+                           ENU=MobilePhone];
+                ApplicationArea=#All;
+                SourceExpr="Mobile Phone No.";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Mobile Phone No."));
+                           END;
+                            }
+
+    { 11  ;2   ;Field     ;
+                Name=email;
+                CaptionML=[@@@={Locked};
+                           DEU=Email;
+                           ENU=Email];
+                ApplicationArea=#All;
+                SourceExpr="Company E-Mail";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Company E-Mail"));
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                Name=personalEmail;
+                CaptionML=[@@@={Locked};
+                           DEU=PersonalEmail;
+                           ENU=PersonalEmail];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("E-Mail"));
+                           END;
+                            }
+
+    { 13  ;2   ;Field     ;
+                Name=employmentDate;
+                CaptionML=[@@@={Locked};
+                           DEU=EmploymentDate;
+                           ENU=EmploymentDate];
+                ApplicationArea=#All;
+                SourceExpr="Employment Date" }
+
+    { 14  ;2   ;Field     ;
+                Name=terminationDate;
+                CaptionML=[@@@={Locked};
+                           DEU=TerminationDate;
+                           ENU=TerminationDate];
+                ApplicationArea=#All;
+                SourceExpr="Termination Date" }
+
+    { 20  ;2   ;Field     ;
+                Name=status;
+                CaptionML=[@@@={Locked};
+                           DEU=Status;
+                           ENU=Status];
+                ApplicationArea=#All;
+                SourceExpr=Status }
+
+    { 15  ;2   ;Field     ;
+                Name=birthDate;
+                CaptionML=[@@@={Locked};
+                           DEU=BirthDate;
+                           ENU=BirthDate];
+                ApplicationArea=#All;
+                SourceExpr="Birth Date" }
+
+    { 16  ;2   ;Field     ;
+                Name=picture;
+                CaptionML=[@@@={Locked};
+                           DEU=Picture;
+                           ENU=Picture];
+                ApplicationArea=#All;
+                SourceExpr=Picture;
+                Editable=FALSE }
+
+    { 17  ;2   ;Field     ;
+                Name=lastModifiedDateTime;
+                CaptionML=[@@@={Locked};
+                           DEU=LastModifiedDateTime;
+                           ENU=LastModifiedDateTime];
+                ApplicationArea=#All;
+                SourceExpr="Last Modified Date Time" }
+
+  }
+  CODE
+  {
+    VAR
+      TempFieldSet@1001 : TEMPORARY Record 2000000041;
+      PostalAddressJSON@1000 : Text;
+      DisplayName@1002 : Text;
+
+    LOCAL PROCEDURE SetCalculatedFields@6();
+    VAR
+      GraphMgtEmployee@1000 : Codeunit 5483;
+    BEGIN
+      PostalAddressJSON := GraphMgtEmployee.PostalAddressToJSON(Rec);
+      DisplayName := STRSUBSTNO('%1 %2',"First Name","Last Name");
+    END;
+
+    LOCAL PROCEDURE ClearCalculatedFields@10();
+    BEGIN
+      CLEAR(Id);
+      CLEAR(PostalAddressJSON);
+      TempFieldSet.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE RegisterFieldSet@11(FieldNo@1000 : Integer);
+    BEGIN
+      IF TempFieldSet.GET(DATABASE::Employee,FieldNo) THEN
+        EXIT;
+
+      TempFieldSet.INIT;
+      TempFieldSet.TableNo := DATABASE::Employee;
+      TempFieldSet.VALIDATE("No.",FieldNo);
+      TempFieldSet.INSERT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

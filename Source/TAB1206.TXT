@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,9 +24,9 @@
                                                               ENU=Entry No.] }
     { 3   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
-                                                   OptionCaptionML=[DEU=Debitor,Kreditor;
-                                                                    ENU=Customer,Vendor];
-                                                   OptionString=Customer,Vendor }
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor,Mitarbeiter;
+                                                                    ENU=Customer,Vendor,Employee];
+                                                   OptionString=Customer,Vendor,Employee }
     { 4   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
                                                                  ELSE IF (Account Type=CONST(Vendor)) Vendor;
                                                    CaptionML=[DEU=Kontonr.;
@@ -66,8 +66,10 @@
     VAR
       CustLedgerEntry@1000 : Record 21;
       VendLedgerEntry@1001 : Record 25;
+      EmployeeLedgerEntry@1002 : Record 5222;
 
-    PROCEDURE CreateNew@3(RegisterNo@1000 : Integer;EntryNo@1007 : Integer;GenJnlAccountType@1008 : Option;AccountNo@1001 : Code[20];LedgerEntryNo@1002 : Integer;TransferDate@1003 : Date;CurrencyCode@1004 : Code[10];TransferAmount@1005 : Decimal;TransActionID@1006 : Text[35];RecipientBankAccount@1010 : Code[10];MessageToRecipient@1011 : Text[140]);
+    [External]
+    PROCEDURE CreateNew@3(RegisterNo@1000 : Integer;EntryNo@1007 : Integer;GenJnlAccountType@1008 : Option;AccountNo@1001 : Code[20];LedgerEntryNo@1002 : Integer;TransferDate@1003 : Date;CurrencyCode@1004 : Code[10];TransferAmount@1005 : Decimal;TransActionID@1006 : Text[35];RecipientBankAccount@1010 : Code[20];MessageToRecipient@1011 : Text[140]);
     VAR
       GenJnlLine@1009 : Record 81;
     BEGIN
@@ -86,6 +88,8 @@
           "Account Type" := "Account Type"::Customer;
         GenJnlLine."Account Type"::Vendor:
           "Account Type" := "Account Type"::Vendor;
+        GenJnlLine."Account Type"::Employee:
+          "Account Type" := "Account Type"::Employee;
       END;
       "Account No." := AccountNo;
       "Applies-to Entry No." := LedgerEntryNo;
@@ -98,10 +102,12 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE CreditorName@1() : Text;
     VAR
       Customer@1000 : Record 18;
       Vendor@1001 : Record 23;
+      Employee@1002 : Record 5200;
     BEGIN
       IF "Account No." = '' THEN
         EXIT('');
@@ -116,14 +122,21 @@
             IF Vendor.GET("Account No.") THEN
               EXIT(Vendor.Name);
           END;
+        "Account Type"::Employee:
+          BEGIN
+            IF Employee.GET("Account No.") THEN
+              EXIT(Employee.FullName);
+          END;
       END;
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetRecipientIBANOrBankAccNo@4(GetIBAN@1002 : Boolean) : Text;
     VAR
       CustomerBankAccount@1000 : Record 287;
       VendorBankAccount@1001 : Record 288;
+      Employee@1003 : Record 5200;
     BEGIN
       IF "Account No." = '' THEN
         EXIT('');
@@ -142,6 +155,13 @@
               EXIT(VendorBankAccount.IBAN);
 
             EXIT(VendorBankAccount."Bank Account No.");
+          END;
+        "Account Type"::Employee:
+          IF Employee.GET("Account No.") THEN BEGIN
+            IF GetIBAN THEN
+              EXIT(Employee.IBAN);
+
+            EXIT(Employee."Bank Account No.");
           END;
       END;
 
@@ -173,9 +193,19 @@
                 CLEAR(VendLedgerEntry);
             CVLedgerEntryBuffer.CopyFromVendLedgEntry(VendLedgerEntry)
           END;
+        "Account Type"::Employee:
+          BEGIN
+            IF EmployeeLedgerEntry."Entry No." <> "Applies-to Entry No." THEN
+              IF EmployeeLedgerEntry.GET("Applies-to Entry No.") THEN
+                EmployeeLedgerEntry.CALCFIELDS(Amount,"Remaining Amount")
+              ELSE
+                CLEAR(EmployeeLedgerEntry);
+            CVLedgerEntryBuffer.CopyFromEmplLedgEntry(EmployeeLedgerEntry)
+          END;
       END;
     END;
 
+    [External]
     PROCEDURE AppliesToEntryDocumentNo@2() : Code[20];
     VAR
       CVLedgerEntryBuffer@1000 : Record 382;
@@ -184,6 +214,7 @@
       EXIT(CVLedgerEntryBuffer."Document No.");
     END;
 
+    [External]
     PROCEDURE AppliesToEntryDescription@14() : Text;
     VAR
       CVLedgerEntryBuffer@1000 : Record 382;
@@ -192,6 +223,7 @@
       EXIT(CVLedgerEntryBuffer.Description);
     END;
 
+    [External]
     PROCEDURE AppliesToEntryPostingDate@15() : Date;
     VAR
       CVLedgerEntryBuffer@1000 : Record 382;
@@ -200,6 +232,7 @@
       EXIT(CVLedgerEntryBuffer."Posting Date");
     END;
 
+    [External]
     PROCEDURE AppliesToEntryCurrencyCode@16() : Code[10];
     VAR
       CVLedgerEntryBuffer@1000 : Record 382;
@@ -208,6 +241,7 @@
       EXIT(CVLedgerEntryBuffer."Currency Code");
     END;
 
+    [External]
     PROCEDURE AppliesToEntryAmount@17() : Decimal;
     VAR
       CVLedgerEntryBuffer@1000 : Record 382;
@@ -216,6 +250,7 @@
       EXIT(CVLedgerEntryBuffer.Amount);
     END;
 
+    [External]
     PROCEDURE AppliesToEntryRemainingAmount@18() : Decimal;
     VAR
       CVLedgerEntryBuffer@1000 : Record 382;

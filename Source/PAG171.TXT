@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,16 +16,23 @@
     DelayedInsert=Yes;
     PageType=ListPart;
     AutoSplitKey=Yes;
+    OnInit=BEGIN
+             TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
+             IsFoundation := ApplicationAreaSetup.IsFoundationEnabled;
+           END;
+
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
+                       UpdateTypeText;
                      END;
 
     OnNewRecord=BEGIN
-                  IF DummyApplicationAreaSetup.IsAdvanced THEN
+                  IF ApplicationAreaSetup.IsAdvanced THEN
                     Type := xRec.Type;
 
-                  IF DummyApplicationAreaSetup.IsFoundationEnabled THEN
+                  IF ApplicationAreaSetup.IsFoundationEnabled THEN
                     Type := Type::Item;
+                  UpdateTypeText;
 
                   CLEAR(ShortcutDimCode);
                 END;
@@ -45,6 +52,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -64,8 +72,29 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Zeile für ein Sachkonto, einen Artikel, eine Ressource, eine Anlage oder einen Artikelzuschlag ist.;
                            ENU=Specifies whether the line is for a general ledger account, item, resource, fixed asset or item charge.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type;
                 OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                Name=FilteredTypeField;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                ToolTipML=[DEU=Gibt an, ob die Zeile für ein Sachkonto, einen Artikel, eine Anlage oder einen Artikelzuschlag ist.;
+                           ENU=Specifies whether the line is for a general ledger account, item, fixed asset or item charge.];
+                ApplicationArea=#Suite;
+                SourceExpr=TypeAsText;
+                TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Sales));
+                Visible=IsFoundation;
+                LookupPageID=Option Lookup List;
+                OnValidate=BEGIN
+                             IF TempOptionLookupBuffer.AutoCompleteOption(TypeAsText,TempOptionLookupBuffer."Lookup Type"::Sales) THEN
+                               VALIDATE(Type,TempOptionLookupBuffer.ID);
+                             TempOptionLookupBuffer.ValidateOption(TypeAsText);
+                             UpdateTypeText;
                              TypeOnAfterValidate;
                            END;
                             }
@@ -76,20 +105,20 @@
                 ApplicationArea=#Suite;
                 SourceExpr="No.";
                 OnValidate=BEGIN
-                             IF NOT DummyApplicationAreaSetup.IsFoundationEnabled THEN
+                             IF NOT ApplicationAreaSetup.IsFoundationEnabled THEN
                                EXIT;
 
                              IF "No." = xRec."No." THEN
                                EXIT;
 
-                             IF "No." <> '' THEN
-                               Type := Type::Item;
+                             UpdateTypeText;
                            END;
                             }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
-                           ENU=Specifies a variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -104,6 +133,7 @@
 
                              IF "No." = '' THEN
                                Type := Type::" ";
+                             UpdateTypeText;
                            END;
                             }
 
@@ -114,30 +144,35 @@
                 SourceExpr=Quantity }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode an, der verwendet werden soll, um den VK-Preis zu ermitteln.;
-                           ENU=Specifies the unit of measure code to use to determine the unit price.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Suite;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gilt nur für Zeilen der Art "Sachkonto" oder "Zu-/Abschlag (Artikel)".;
-                           ENU=Applies only to lines with the type G/L Account or Charge (Item).];
+                ToolTipML=[DEU=Gibt den Nettobetrag der Standardverkaufszeile an. Dieses Feld gilt nur für Zeilen vom Typ "Sachkonto und Zu-/Abschlag (Artikel)".;
+                           ENU=Specifies the net amount for the standard sales line. This field only applies to lines of type G/L Account and Charge (Item).];
+                ApplicationArea=#Suite;
                 SourceExpr="Amount Excl. VAT";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Zeile verknüpft ist.;
-                           ENU=Specifies the dimension value code that is linked to the line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Zeile verknüpft ist.;
-                           ENU=Specifies the dimension value code that is linked to the line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -150,6 +185,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -162,6 +198,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -174,6 +211,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -186,6 +224,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -198,6 +237,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -213,8 +253,11 @@
   CODE
   {
     VAR
-      DummyApplicationAreaSetup@1001 : Record 9178;
+      ApplicationAreaSetup@1001 : Record 9178;
+      TempOptionLookupBuffer@1004 : TEMPORARY Record 1670;
       ShortcutDimCode@1000 : ARRAY [8] OF Code[20];
+      TypeAsText@1011 : Text[30];
+      IsFoundation@1005 : Boolean;
 
     LOCAL PROCEDURE TypeOnAfterValidate@19069045();
     BEGIN
@@ -225,6 +268,14 @@
     BEGIN
       ValidateShortcutDimCode(FieldNumber,ShortcutDimCode);
       CurrPage.SAVERECORD;
+    END;
+
+    LOCAL PROCEDURE UpdateTypeText@10();
+    VAR
+      RecRef@1000 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      TypeAsText := TempOptionLookupBuffer.FormatOption(RecRef.FIELD(FIELDNO(Type)));
     END;
 
     BEGIN

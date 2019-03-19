@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Artikelkarte an, von der aus Sie das Fenster "Artikeleinheiten" geöffnet haben.;
                            ENU=Specifies the number of the item card from which you opened the Item Units of Measure window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No.";
                 Visible=FALSE }
 
@@ -58,30 +59,35 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Höhe einer Artikeleinheit an, gemessen in der Einheit im Feld "Code".;
                            ENU=Specifies the height of one item unit when measured in the unit of measure in the Code field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Height;
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Breite einer Artikeleinheit an, gemessen in der Einheit im Feld "Code".;
-                           ENU=Specifies the width of one item unit when measured in the unit of measure in the Code field.];
+                ToolTipML=[DEU=Gibt die Breite einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the width of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Width;
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit an, gemessen in der Einheit im Feld "Code".;
-                           ENU=Specifies the length of one item unit when measured in the unit of measure in the Code field.];
+                ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the length of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Length;
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Volumen einer Artikeleinheit in der Einheit im Feld "Code" an.;
                            ENU=Specifies the volume (cubage) of one item unit in the unit of measure in the Code field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Cubage;
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit in der Einheit im Feld "Code" an.;
-                           ENU=Specifies the weight of one item unit in the unit of measure in the Code field.];
+                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Weight;
                 Visible=FALSE }
 

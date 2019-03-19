@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -111,11 +111,17 @@
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Zeilen löschen bis;
                              ENU=Remove Lines to];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu welchem Vertragszeilen entfernt werden sollen. Die Stapelverarbeitung umfasst Vertragszeilen mit Vertragsablaufdaten an oder vor diesem Datum.;
+                             ENU=Specifies the date up to which you want to remove contract lines. The batch job includes contract lines with contract expiration dates on or before this date.];
+                  ApplicationArea=#Service;
                   SourceExpr=DelToDate }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Ursachencode;
                              ENU=Reason Code];
+                  ToolTipML=[DEU=Gibt den Ursachencode für das Entfernen von Zeilen aus dem Vertrag an. Um die bestehenden Ursachencodes anzuzeigen, wählen Sie das Feld "Filter" aus.;
+                             ENU=Specifies the reason code for the removal of lines from the contract. To see the existing reason codes, choose the Filter field.];
+                  ApplicationArea=#Service;
                   SourceExpr=ReasonCode;
                   OnValidate=BEGIN
                                ReasonCode2.GET(ReasonCode);
@@ -135,14 +141,20 @@
                   Name=Reason Code;
                   CaptionML=[DEU=Ursachencodebeschreibung;
                              ENU=Reason Code Description];
+                  ToolTipML=[DEU=Gibt eine Beschreibung des Ursachencodes an.;
+                             ENU=Specifies a description of the Reason Code.];
+                  ApplicationArea=#Service;
                   SourceExpr=ReasonCode2.Description;
                   Editable=FALSE }
 
       { 10  ;2   ;Field     ;
                   CaptionML=[DEU=Aktion;
                              ENU=Action];
+                  ToolTipML=[DEU=Gibt die gewünschte Aktion zur Entfernung von abgelaufenen Vertragsposten aus Serviceverträgen an.;
+                             ENU=Specifies the desired action relating to removing expired contract lines from service contracts.];
                   OptionCaptionML=[DEU=Zeilen löschen,Nur Drucken;
                                    ENU=Delete Lines,Print Only];
+                  ApplicationArea=#Service;
                   SourceExpr=DeleteLines }
 
     }

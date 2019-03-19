@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -152,6 +152,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Registriert am;
                              ENU=Registering Date];
+                  ToolTipML=[DEU=Gibt das Datum für die Registrierung dieser Stapelverarbeitung an. Das Programm trägt automatisch das Arbeitsdatum in dieses Feld ein, Sie können es jedoch ändern.;
+                             ENU=Specifies the date for registering this batch job. The program automatically enters the work date in this field, but you can change it.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=RegisteringDate;
                   OnValidate=BEGIN
                                ValidateRegisteringDate;
@@ -162,11 +165,17 @@
                   Name=WhseDocumentNo;
                   CaptionML=[DEU=Logistikbelegnr.;
                              ENU=Whse. Document No.];
+                  ToolTipML=[DEU=Gibt an, welche Belegnummer im Feld "Belegnummer" in den Buchungsblattzeilen eingegeben wird, die von der Stapelverarbeitung erstellt werden.;
+                             ENU=Specifies which document number will be entered in the Document No. field on the journal lines created by the batch job.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=NextDocNo }
 
       { 11  ;2   ;Field     ;
                   CaptionML=[DEU=Artikel nicht auf Lager;
                              ENU=Items Not on Inventory];
+                  ToolTipML=[DEU=Gibt an, ob Buch.-Blattzeilen für Artikel erstellt werden sollen, die nicht am Lager sind, also für Artikel, deren Wert im Feld "Menge (berechnet)" 0 ist.;
+                             ENU=Specifies if journal lines should be created for items that are not on inventory, that is, items where the value in the Qty. (Calculated) field is 0.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ZeroQty }
 
     }
@@ -196,6 +205,7 @@
       HideValidationDialog@1007 : Boolean;
       StockProposal@1010 : Boolean;
 
+    [External]
     PROCEDURE SetWhseJnlLine@1(VAR NewWhseJnlLine@1000 : Record 7311);
     BEGIN
       WhseJnlLine := NewWhseJnlLine;
@@ -215,6 +225,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertWhseJnlLine@6(BinContent@1005 : Record 7302);
     VAR
       WhseEntry@1000 : Record 7312;
@@ -295,6 +306,7 @@
             "Phys Invt Counting Period Code" := PhysInvtCountCode;
             "Phys Invt Counting Period Type" := CycleSourceType;
             INSERT(TRUE);
+            OnAfterWhseJnlLineInsert(WhseJnlLine);
           END;
           IF WhseEntry.FIND('+') THEN;
           WhseEntry.SETRANGE("Lot No.");
@@ -303,6 +315,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewRegisteringDate@1000 : Date;WhseDocNo@1001 : Code[20];ItemsNotOnInvt@1002 : Boolean);
     BEGIN
       RegisteringDate := NewRegisteringDate;
@@ -310,12 +323,14 @@
       ZeroQty := ItemsNotOnInvt;
     END;
 
+    [External]
     PROCEDURE InitializePhysInvtCount@7381(PhysInvtCountCode2@1000 : Code[10];CycleSourceType2@1001 : ' ,Item,SKU');
     BEGIN
       PhysInvtCountCode := PhysInvtCountCode2;
       CycleSourceType := CycleSourceType2;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@7380(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -332,6 +347,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetLocation@3(LocationCode@1000 : Code[10]);
     BEGIN
       IF Location.Code <> LocationCode THEN BEGIN
@@ -342,9 +358,15 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetProposalMode@5(NewValue@1000 : Boolean);
     BEGIN
       StockProposal := NewValue;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWhseJnlLineInsert@15(VAR WarehouseJournalLine@1000 : Record 7311);
+    BEGIN
     END;
 
     BEGIN

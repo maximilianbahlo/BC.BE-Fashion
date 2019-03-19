@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       BudgetTotalPriceTxt@1014 : TextConst 'DEU=Verkaufsbetrag Budget;ENU=Budget Total Price';
       PriceVarianceTxt@1013 : TextConst 'DEU=Preisabweichung;ENU=Price Variance';
 
+    [Internal]
     PROCEDURE CreateJobChart@1(VAR BusChartBuf@1000 : Record 485;VAR TempJob@1001 : TEMPORARY Record 167;ChartType@1002 : 'Point,,Bubble,Line,,StepLine,,,,,Column,StackedColumn,StackedColumn100,Area,,StackedArea,StackedArea100,Pie,Doughnut,,,Range,,,,Radar,,,,,,,,Funnel';JobChartType@1003 : 'Profitability,Actual to Budget Cost,Actual to Budget Price');
     BEGIN
       InitializeBusinessChart(BusChartBuf);
@@ -42,6 +43,7 @@
       SetJobChartValues(BusChartBuf,TempJob,JobChartType);
     END;
 
+    [External]
     PROCEDURE SetJobRangeByMyJob@10(VAR TempRangeJob@1000 : TEMPORARY Record 167);
     VAR
       MyJob@1001 : Record 9154;
@@ -61,6 +63,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DataPointClicked@7(VAR BusChartBuf@1000 : Record 485;VAR RangeJob@1001 : Record 167);
     BEGIN
       WITH BusChartBuf DO BEGIN
@@ -172,7 +175,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalculateJobRevenueAndCost@16(VAR RangeJob@1005 : Record 167;VAR JobRevenue@1001 : Decimal;VAR JobCost@1000 : Decimal);
+    PROCEDURE CalculateJobRevenueAndCost@16(VAR RangeJob@1005 : Record 167;VAR JobRevenue@1001 : Decimal;VAR JobCost@1000 : Decimal);
     BEGIN
       CLEAR(JobCalcStatistics);
       JobCalcStatistics.JobCalculateCommonFilters(RangeJob);
@@ -183,7 +186,7 @@
       JobCost := CL[8];
     END;
 
-    LOCAL PROCEDURE CalculateJobCosts@25(VAR RangeJob@1005 : Record 167;VAR ActualCost@1001 : Decimal;VAR BudgetCost@1000 : Decimal);
+    PROCEDURE CalculateJobCosts@25(VAR RangeJob@1005 : Record 167;VAR ActualCost@1001 : Decimal;VAR BudgetCost@1000 : Decimal);
     BEGIN
       CLEAR(JobCalcStatistics);
       JobCalcStatistics.JobCalculateCommonFilters(RangeJob);
@@ -194,7 +197,7 @@
       BudgetCost := CL[4];
     END;
 
-    LOCAL PROCEDURE CalculateJobPrices@26(VAR RangeJob@1005 : Record 167;VAR ActualPrice@1001 : Decimal;VAR BudgetPrice@1000 : Decimal);
+    PROCEDURE CalculateJobPrices@26(VAR RangeJob@1005 : Record 167;VAR ActualPrice@1001 : Decimal;VAR BudgetPrice@1000 : Decimal);
     BEGIN
       CLEAR(JobCalcStatistics);
       JobCalcStatistics.JobCalculateCommonFilters(RangeJob);

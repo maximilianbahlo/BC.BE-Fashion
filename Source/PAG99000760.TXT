@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -38,6 +38,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Kapa&zitätsposten;
                                  ENU=Capacity Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Kapazitätsposten des betreffenden Fertigungsauftrags an. Die Kapazität wird entweder als Zeit (Laufzeit, Stillstandzeit oder Rüstzeit) oder als Menge (Ausschussmenge oder fertig gestellte Menge) erfasst.;
+                                 ENU=View the capacity ledger entries of the involved production order. Capacity is recorded either as time (run time, stop time, or setup time) or as quantity (scrap quantity or output quantity).];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 5832;
                       RunPageView=SORTING(Type,No.,Work Shift Code,Item No.,Posting Date);
                       RunPageLink=Type=CONST(Machine Center),
@@ -47,6 +50,9 @@
       { 19      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000784;
                       RunPageView=WHERE(Table Name=CONST(Machine Center));
                       RunPageLink=No.=FIELD(No.);
@@ -54,17 +60,22 @@
       { 26      ;2   ;Action    ;
                       CaptionML=[DEU=&Auslastung;
                                  ENU=Lo&ad];
+                      ToolTipML=[DEU=Die Verfügbarkeit des Arbeitsplatzes oder der Arbeitsplatzgruppe anzeigen, einschließlich der Kapazität, der zugewiesenen Menge, der Verfügbarkeit nach Auftrag und der Auslastung der Gesamtkapazität.;
+                                 ENU=View the availability of the machine or work center, including its capacity, the allocated quantity, availability after orders, and the load in percent of its total capacity.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000889;
                       RunPageLink=No.=FIELD(No.),
                                   Work Shift Filter=FIELD(Work Shift Filter);
                       Promoted=Yes;
                       Image=WorkCenterLoad;
                       PromotedCategory=Process }
-      { 18      ;2   ;Separator  }
       { 11      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000762;
                       RunPageLink=No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter),
@@ -79,6 +90,9 @@
       { 68      ;2   ;Action    ;
                       CaptionML=[DEU=&Kalender;
                                  ENU=&Calendar];
+                      ToolTipML=[DEU=Öffnet den Betriebskalender, z. B. zum Anzeigen der Auslastung.;
+                                 ENU=Open the shop calendar, for example to see the load.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000770;
                       Promoted=Yes;
                       Image=MachineCenterCalendar;
@@ -86,6 +100,9 @@
       { 40      ;2   ;Action    ;
                       CaptionML=[DEU=&Fehlzeiten;
                                  ENU=A&bsence];
+                      ToolTipML=[DEU="Zeigt die Arbeitstage, die nicht verfügbar sind. ";
+                                 ENU="View which working days are not available. "];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000772;
                       RunPageLink=Capacity Type=CONST(Machine Center),
                                   No.=FIELD(No.),
@@ -96,6 +113,9 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=&Auftragsvorräte;
                                  ENU=Ta&sk List];
+                      ToolTipML=[DEU=Zeigt die Liste der Arbeitsgänge anzeigen, die für den Arbeitsplatz geplant sind.;
+                                 ENU=View the list of operations that are scheduled for the machine center.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000916;
                       RunPageView=SORTING(Type,No.)
                                   WHERE(Type=CONST(Machine Center),
@@ -115,8 +135,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Nummer der Arbeitsplatzgruppe fest.;
-                           ENU=Specifies the number of the machine center.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No.";
                 Importance=Promoted;
                 OnAssistEdit=BEGIN
@@ -128,12 +149,14 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Namen für den Arbeitsplatz an.;
                            ENU=Specifies a name for the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Name;
                 Importance=Promoted }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Arbeitsplatzgruppe an, der dieser Arbeitsplatz zugeordnet werden soll.;
                            ENU=Specifies the number of the work center to assign this machine center to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Work Center No.";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -142,18 +165,21 @@
                             }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Suchnamen für den Arbeitsplatz an.;
-                           ENU=Specifies the search name for the machine center.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Search Name" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Arbeitsplatz gesperrt ist.;
-                           ENU=Specifies whether the machine center account is blocked.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Blocked }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Arbeitsplatzkarte zuletzt geändert wurde.;
                            ENU=Specifies when the machine center card was last modified.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Last Date Modified" }
 
     { 1904784501;1;Group  ;
@@ -161,35 +187,41 @@
                            ENU=Posting] }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einkaufspreis des Arbeitsplatzes in einer Einheit an.;
-                           ENU=Specifies the direct unit cost of the machine center at one unit of measure.];
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewählten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Direct Unit Cost";
                 Importance=Promoted }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die indirekten Kosten für den Arbeitsplatz in Prozent an.;
-                           ENU=Specifies the indirect costs of the machine center in percent.];
+                ToolTipML=[DEU=Gibt den Prozentsatz der Kosten des Zentrums an, der indirekte Kosten, wie z. B. Wartung, enthält.;
+                           ENU=Specifies the percentage of the center's cost that includes indirect costs, such as machine maintenance.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Indirect Cost %" }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gemeinkostensatz dieses Arbeitsplatzes an.;
                            ENU=Specifies the overhead rate of this machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Overhead Rate" }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis in einer Einheit für den Arbeitsplatz an.;
-                           ENU=Specifies the unit cost at one unit of measure for the machine center.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit Cost" }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Methode an, die verwendet werden soll, um die fertig gestellte Menge des Artikels im Fertigungsprozess zu berechnen.;
-                           ENU=Specifies the method to use to calculate the output quantity of the item in the production process.];
+                ToolTipML=[DEU=Gibt an, wie der Verbrauch des Artikels (Komponente) berechnet und in Produktionsprozessen abgewickelt wird. Manuell: Geben Sie den Verbrauch manuell in das Verbrauchs Buch.-Blatt ein, und buchen Sie ihn. Vorwärts: Bucht den Verbrauch automatisch entsprechend den Fertigungsauftragskomponentenzeilen zu Beginn des ersten Arbeitsgangs. Rückwärts: Berechnet und bucht automatisch den Verbrauch entsprechend den Fertigungsauftragskomponentenzeilen am Ende des Fertigungsauftrags. Kommiss. + Vorwärts/Kommiss. + Rückwärts: Variationen mit Logistik.;
+                           ENU=Specifies how consumption of the item (component) is calculated and handled in production processes. Manual: Enter and post consumption in the consumption journal manually. Forward: Automatically posts consumption according to the production order component lines when the first operation starts. Backward: Automatically calculates and posts consumption according to the production order component lines when the production order is finished. Pick + Forward / Pick + Backward: Variations with warehousing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Flushing Method";
                 Importance=Promoted }
 
     { 37  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Produktbuchungsgruppe an.;
-                           ENU=Specifies a general product posting group.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Gen. Prod. Posting Group";
                 Importance=Promoted }
 
@@ -200,22 +232,26 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Kapazität der Arbeitsplatzgruppe fest.;
                            ENU=Specifies the capacity of the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Capacity;
                 Importance=Promoted }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Faktor der Effektivität (in Prozent) für diesen Arbeitsplatz an.;
                            ENU=Specifies the efficiency factor as a percentage of the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Efficiency }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Warteschlangenzeit des Arbeitsplatzes an.;
                            ENU=Specifies the queue time of the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Queue Time" }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Maßeinheitencode für die Warteschlangenzeit an.;
                            ENU=Specifies the queue time unit of measure code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Queue Time Unit of Meas. Code" }
 
     { 1906729701;1;Group  ;
@@ -225,49 +261,58 @@
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie lange es dauert, die Maschine einzurichten.;
                            ENU=Specifies how long it takes to set up the machine.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Setup Time";
                 Importance=Promoted }
 
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeit an, die ein Artikel nach dem Ende eines Arbeitsganges warten muss, bevor der Artikel zum nächsten Arbeitsgang transportiert werden kann.;
                            ENU=Specifies the time a job remains at the machine center after an operation is completed, until it is moved to the next operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Wait Time";
                 Importance=Promoted }
 
     { 85  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die für ein Produktionslos an dieser Maschine erforderliche Transportzeit an.;
                            ENU=Specifies the move time required for a production lot on this machine.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Move Time";
                 Importance=Promoted }
 
     { 87  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die fixe Ausschussmenge an.;
                            ENU=Specifies the fixed scrap quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Fixed Scrap Quantity" }
 
     { 89  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ausschuss in Prozent an.;
                            ENU=Specifies the scrap in percent.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap %" }
 
     { 94  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Weitergabemenge fest.;
                            ENU=Specifies the send-ahead quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Send-Ahead Quantity" }
 
     { 97  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die minimale Prozesszeit des Arbeitsplatzes an.;
                            ENU=Specifies the minimum process time of the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Minimum Process Time" }
 
     { 99  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die maximale Prozesszeit des Arbeitsplatzes an.;
                            ENU=Specifies the maximum process time of the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Maximum Process Time" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viel verfügbare Kapazität gleichzeitig für einen Arbeitsgang an diesem Arbeitsplatz geplant werden muss.;
                            ENU=Specifies how much available capacity must be concurrently planned for one operation at this machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Concurrent Capacities" }
 
     { 1907509201;1;Group  ;
@@ -277,6 +322,7 @@
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort an, an dem der Arbeitsplatz standardmäßig Vorgänge ausführt.;
                            ENU=Specifies the location where the machine center operates by default.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 OnValidate=BEGIN
                              UpdateEnabled;
@@ -286,18 +332,21 @@
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, der als standardmäßiger Off. Fert.-Ber.-Lagerpl. an der Arbeitsplatzgruppe fungiert.;
                            ENU=Specifies the bin that functions as the default open shop floor bin at the work center.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Open Shop Floor Bin Code";
                 Enabled=OpenShopFloorBinCodeEnable }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, wo für die Fertigung kommissionierte Komponenten standardmäßig platziert werden, bevor sie verbraucht werden können.;
                            ENU=Specifies the bin where components picked for production are placed by default before they can be consumed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To-Production Bin Code";
                 Enabled=ToProductionBinCodeEnable }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, wo fertige Endartikel standardmäßig entnommen werden, wenn der Vorgang Lageraktivität umfasst.;
                            ENU=Specifies the bin where finished end items are taken from by default when the process involves warehouse activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="From-Production Bin Code";
                 Enabled=FromProductionBinCodeEnable }
 

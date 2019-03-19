@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=&Aus Stückliste übernehmen;
                                  ENU=&Copy from BOM];
+                      ToolTipML=[DEU="Fügt die Serviceartikelkomponenten der Stückliste für den Serviceartikel ein. ";
+                                 ENU="Insert the service item components of the service item's bill of material. "];
+                      ApplicationArea=#Service;
                       Image=CopyFromBOM;
                       OnAction=BEGIN
                                  ServItem.GET("Parent Service Item No.");
@@ -43,6 +46,9 @@
                       Name=ThisLine;
                       CaptionML=[DEU=Diese Zeile;
                                  ENU=This Line];
+                      ToolTipML=[DEU=Die Liste der Serviceartikelkomponenten anzeigen oder bearbeiten, die für die ausgewählte Komponente ersetzt wurde.;
+                                 ENU=View or edit the list of service item components that have been replaced for the selected service item component.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5987;
                       RunPageView=SORTING(Active,Parent Service Item No.,From Line No.);
                       RunPageLink=Active=CONST(No),
@@ -53,6 +59,9 @@
                       Name=AllLines;
                       CaptionML=[DEU=Alle Zeilen;
                                  ENU=All Lines];
+                      ToolTipML=[DEU=Die Liste aller Serviceartikelkomponenten, die ersetzt wurden, anzeigen oder bearbeiten.;
+                                 ENU=View or edit the list of all service item components that have been replaced.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5987;
                       RunPageView=SORTING(Active,Parent Service Item No.,From Line No.);
                       RunPageLink=Active=CONST(No),
@@ -71,44 +80,52 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der die Komponente enthält.;
                            ENU=Specifies the number of the service item in which the component is included.];
+                ApplicationArea=#Service;
                 SourceExpr="Parent Service Item No.";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Zeile an.;
                            ENU=Specifies the number of the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Komponente verwendet wird.;
                            ENU=Specifies that the component is in use.];
+                ApplicationArea=#Service;
                 SourceExpr=Active;
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Komponentenart an.;
                            ENU=Specifies the component type.];
+                ApplicationArea=#Service;
                 SourceExpr=Type }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt auf Grundlage des Werts im Feld "Art" die Nummer eines Artikels oder eines Serviceartikels an.;
-                           ENU=Specifies the number of an item or a service item, based on the value in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode der Komponente an.;
-                           ENU=Specifies the variant code of the component.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Komponente an.;
                            ENU=Specifies a description of the component.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer der Komponente an.;
                            ENU=Specifies the serial number of the component.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 OnAssistEdit=BEGIN
                                AssistEditSerialNo;
@@ -118,17 +135,20 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Komponente installiert wurde.;
                            ENU=Specifies the date when the component was installed.];
+                ApplicationArea=#Service;
                 SourceExpr="Date Installed" }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer an, die der Komponente zugeordnet ist, sofern es sich um eine aktive Komponente des Serviceartikels handelt.;
                            ENU=Specifies the line number assigned to the component when it was an active component of the service item.];
+                ApplicationArea=#Service;
                 SourceExpr="From Line No.";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Komponente zuletzt geändert wurde.;
                            ENU=Specifies the date when the component was last modified.];
+                ApplicationArea=#Service;
                 SourceExpr="Last Date Modified";
                 Visible=FALSE }
 

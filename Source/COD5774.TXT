@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,16 +20,17 @@
       WhsePickRqst@1001 : Record 7325;
       ProdOrderComp@1002 : Record 5407;
 
-    PROCEDURE Release@1(ProdHeader@1000 : Record 5405);
+    [External]
+    PROCEDURE Release@1(ProdOrder@1000 : Record 5405);
     VAR
       LocationCode2@1001 : Code[10];
       CurrentSignFactor@1002 : Integer;
       OldSignFactor@1003 : Integer;
     BEGIN
-      IF ProdHeader.Status <> ProdHeader.Status::Released THEN
+      IF ProdOrder.Status <> ProdOrder.Status::Released THEN
         EXIT;
 
-      WITH ProdHeader DO BEGIN
+      WITH ProdOrder DO BEGIN
         ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No.","Location Code");
         ProdOrderComp.SETRANGE(Status,Status);
         ProdOrderComp.SETRANGE("Prod. Order No.","No.");
@@ -42,20 +43,20 @@
         ProdOrderComp.SETRANGE("Planning Level Code",0);
         ProdOrderComp.SETFILTER("Remaining Quantity",'<>0');
         IF ProdOrderComp.FIND('-') THEN
-          CreateWhseRqst(ProdOrderComp,ProdHeader);
+          CreateWhseRqst(ProdOrderComp,ProdOrder);
         REPEAT
           CurrentSignFactor := SignFactor(ProdOrderComp.Quantity);
           IF (ProdOrderComp."Location Code" <> LocationCode2) OR
              (CurrentSignFactor <> OldSignFactor)
           THEN
-            CreateWhseRqst(ProdOrderComp,ProdHeader);
+            CreateWhseRqst(ProdOrderComp,ProdOrder);
           LocationCode2 := ProdOrderComp."Location Code";
           OldSignFactor := CurrentSignFactor;
         UNTIL ProdOrderComp.NEXT = 0;
       END;
     END;
 
-    LOCAL PROCEDURE CreateWhseRqst@3(VAR ProdOrderComp@1000 : Record 5407;VAR ProdHeader@1001 : Record 5405);
+    LOCAL PROCEDURE CreateWhseRqst@3(VAR ProdOrderComp@1000 : Record 5407;VAR ProdOrder@1001 : Record 5405);
     VAR
       ProdOrderComp2@1002 : Record 5407;
     BEGIN
@@ -84,9 +85,10 @@
           WhsePickRqst."Location Code" := ProdOrderComp."Location Code";
           WhsePickRqst."Completely Picked" :=
             ProdOrderCompletelyPicked(
-              ProdOrderComp."Location Code",ProdHeader."No.",ProdHeader.Status,ProdOrderComp."Line No.");
+              ProdOrderComp."Location Code",ProdOrder."No.",ProdOrder.Status,ProdOrderComp."Line No.");
           IF WhsePickRqst."Completely Picked" AND (NOT ProdOrderComp."Completely Picked") THEN
             WhsePickRqst."Completely Picked" := FALSE;
+          OnBeforeCreateWhsePickRequest(WhsePickRqst,ProdOrderComp,ProdOrder);
           IF NOT WhsePickRqst.INSERT THEN
             WhsePickRqst.MODIFY;
         END
@@ -102,25 +104,27 @@
         WhseRqst."Source Subtype" := ProdOrderComp.Status;
         WhseRqst."Source Document" := WhseRqst."Source Document"::"Prod. Consumption";
         WhseRqst."Document Status" := WhseRqst."Document Status"::Released;
-        CASE ProdHeader."Source Type" OF
-          ProdHeader."Source Type"::Item:
+        CASE ProdOrder."Source Type" OF
+          ProdOrder."Source Type"::Item:
             WhseRqst."Destination Type" := WhseRqst."Destination Type"::Item;
-          ProdHeader."Source Type"::Family:
+          ProdOrder."Source Type"::Family:
             WhseRqst."Destination Type" := WhseRqst."Destination Type"::Family;
-          ProdHeader."Source Type"::"Sales Header":
+          ProdOrder."Source Type"::"Sales Header":
             WhseRqst."Destination Type" := WhseRqst."Destination Type"::"Sales Order";
         END;
-        WhseRqst."Destination No." := ProdHeader."Source No.";
+        WhseRqst."Destination No." := ProdOrder."Source No.";
         WhseRqst."Completely Handled" :=
-          ProdOrderCompletelyHandled(ProdHeader,ProdOrderComp."Location Code");
+          ProdOrderCompletelyHandled(ProdOrder,ProdOrderComp."Location Code");
+        OnBeforeCreateWhseRequest(WhseRqst,ProdOrderComp,ProdOrder);
         IF NOT WhseRqst.INSERT THEN
           WhseRqst.MODIFY;
       END;
     END;
 
+    [External]
     PROCEDURE ReleaseLine@2(VAR ProdOrderComp@1000 : Record 5407;VAR OldProdOrderComp@1001 : Record 5407);
     VAR
-      ProdHeader@1002 : Record 5405;
+      ProdOrder@1002 : Record 5405;
       WarehouseRequest@1003 : Record 5765;
       WhsePickRequest@1004 : Record 7325;
     BEGIN
@@ -148,7 +152,7 @@
                 WarehouseRequest.Type := WarehouseRequest.Type::Outbound
               ELSE
                 WarehouseRequest.Type := WarehouseRequest.Type::Inbound;
-              ProdHeader.GET(Status,"Prod. Order No.");
+              ProdOrder.GET(Status,"Prod. Order No.");
               WarehouseRequest.INIT;
               WarehouseRequest."Location Code" := "Location Code";
               WarehouseRequest."Source Type" := DATABASE::"Prod. Order Component";
@@ -156,15 +160,15 @@
               WarehouseRequest."Source Subtype" := Status;
               WarehouseRequest."Source Document" := WarehouseRequest."Source Document"::"Prod. Consumption";
               WarehouseRequest."Document Status" := WarehouseRequest."Document Status"::Released;
-              CASE ProdHeader."Source Type" OF
-                ProdHeader."Source Type"::Item:
+              CASE ProdOrder."Source Type" OF
+                ProdOrder."Source Type"::Item:
                   WarehouseRequest."Destination Type" := WarehouseRequest."Destination Type"::Item;
-                ProdHeader."Source Type"::Family:
+                ProdOrder."Source Type"::Family:
                   WarehouseRequest."Destination Type" := WarehouseRequest."Destination Type"::Family;
-                ProdHeader."Source Type"::"Sales Header":
+                ProdOrder."Source Type"::"Sales Header":
                   WarehouseRequest."Destination Type" := WarehouseRequest."Destination Type"::"Sales Order";
               END;
-              WarehouseRequest."Destination No." := ProdHeader."Source No.";
+              WarehouseRequest."Destination No." := ProdOrder."Source No.";
               IF NOT WarehouseRequest.INSERT THEN
                 WarehouseRequest.MODIFY;
             END;
@@ -177,6 +181,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteLine@4(ProdOrderComp@1000 : Record 5407);
     VAR
       ProdOrderComp2@1001 : Record 5407;
@@ -258,9 +263,10 @@
       END;
     END;
 
-    PROCEDURE FinishedDelete@6(VAR ProdHeader@1000 : Record 5405);
+    [External]
+    PROCEDURE FinishedDelete@6(VAR ProdOrder@1000 : Record 5405);
     BEGIN
-      WITH ProdHeader DO BEGIN
+      WITH ProdOrder DO BEGIN
         ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No.","Location Code");
         ProdOrderComp.SETRANGE(Status,Status);
         ProdOrderComp.SETRANGE("Prod. Order No.","No.");
@@ -320,6 +326,16 @@
       IF Quantity > 0 THEN
         EXIT(1);
       EXIT(-1);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseRequest@12(VAR WarehouseRequest@1000 : Record 5765;ProdOrderComp@1002 : Record 5407;ProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhsePickRequest@13(VAR WhsePickRequest@1000 : Record 7325;ProdOrderComp@1002 : Record 5407;ProdOrder@1001 : Record 5405);
+    BEGIN
     END;
 
     BEGIN

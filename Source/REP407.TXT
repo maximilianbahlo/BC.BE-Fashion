@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -312,7 +312,7 @@
                DataItemTableView=SORTING(Document No.,Line No.);
                OnPreDataItem=VAR
                                PurchCrMemoLine@1000 : Record 125;
-                               VATIdentifier@1001 : Code[10];
+                               VATIdentifier@1001 : Code[20];
                              BEGIN
                                VATAmountLine.DELETEALL;
                                MoreLines := FIND('+');
@@ -762,8 +762,8 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
-                  ToolTipML=[DEU=Gibt an, ob der Beleg interne Informationen anzeigt.;
-                             ENU=Specifies if the document shows internal information.];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowInternalInfo }
 
@@ -921,7 +921,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -10025,7 +10025,6 @@ Cstr(Fields!CompanyInfoEMail.Value)
               </Style>
             </Textbox>
             <Textbox Name="Textbox39">
-              <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den zusätzlichen Teil des Unternehmensnamens für die alternative Adresse an.;
                            ENU=Specifies the additional part of the company name for the alternate address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Company Name 2";
                 Visible=FALSE }
 
@@ -67,32 +68,37 @@
                 SourceExpr=Address }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den zusätzlichen Teil der alternativen Adresse an.;
-                           ENU=Specifies the additional part of the alternate address.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Address 2";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort der alternativen Adresse des Kontakts an.;
                            ENU=Specifies the city of the contact's alternate address.];
+                ApplicationArea=#Advanced;
                 SourceExpr=City;
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die PLZ der alternativen Adresse des Kontakts an.;
-                           ENU=Specifies the post code of the contact's alternate address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bundesregion für die alternative Adresse des Kontakts an.;
                            ENU=Specifies the county for the contact's alternate address.];
+                ApplicationArea=#Advanced;
                 SourceExpr=County;
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Landes/der Region für die alternative Adresse an.;
-                           ENU=Specifies the code of the country/region for the alternate address.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Country/Region Code";
                 Visible=FALSE }
 
@@ -105,12 +111,15 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Faxnummer für die alternative Adresse an.;
                            ENU=Specifies the fax number for the alternate address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fax No.";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse für den Kontakt an der alternativen Adresse an.;
                            ENU=Specifies the e-mail address for the contact at the alternate address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="E-Mail";
                 Visible=FALSE }
 

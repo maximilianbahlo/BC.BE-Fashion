@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -117,8 +117,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -154,7 +154,7 @@
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
-                           ENU=Specifies the entry's Posting Date.];
+                           ENU=Specifies the entry's posting date.];
                 ApplicationArea=#Suite;
                 SourceExpr="Posting Date" }
 
@@ -188,9 +188,23 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Amount }
 
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Suite;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Suite;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
+
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die laufende Nummer an, die dem Posten zugeordnet wurde.;
-                           ENU=Specifies the Entry No. that the program has given the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Suite;
                 SourceExpr="Entry No." }
 
@@ -589,10 +603,10 @@
       Navigate@1444 : Page 344;
       RunOnTempRec@1445 : Boolean;
       MATRIX_NoOfMatrixColumns@1448 : Integer;
-      MATRIX_CellData@1449 : ARRAY [32] OF Text[1024];
-      MATRIX_ColumnCaptions@1000 : ARRAY [32] OF Text[1024];
+      MATRIX_CellData@1449 : ARRAY [32] OF Text[80];
+      MATRIX_ColumnCaptions@1000 : ARRAY [32] OF Text[80];
       MATRIX_CurrentColumnOrdinal@1001 : Integer;
-      MATRIX_PKFirstCaptionInSet@1002 : Text[1024];
+      MATRIX_PKFirstCaptionInSet@1002 : Text;
       MATRIX_CurrSetLength@1003 : Integer;
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
@@ -662,7 +676,8 @@
       EXIT(MatrixRecord.NEXT(Steps));
     END;
 
-    PROCEDURE Load@1(NewMATRIX_Captions@1000 : ARRAY [32] OF Text[1024];PKFirstCaptionInSet@1001 : Text[1024];LengthOfCurrSet@1002 : Integer);
+    [External]
+    PROCEDURE Load@1(NewMATRIX_Captions@1000 : ARRAY [32] OF Text[80];PKFirstCaptionInSet@1001 : Text;LengthOfCurrSet@1002 : Integer);
     BEGIN
       COPYARRAY(MATRIX_ColumnCaptions,NewMATRIX_Captions,1);
       MATRIX_PKFirstCaptionInSet := PKFirstCaptionInSet;
@@ -679,6 +694,7 @@
       PAGE.RUNMODAL(PAGE::"Dimension Value List",DimVal);
     END;
 
+    [External]
     PROCEDURE SetTempGLEntry@3(VAR NewGLEntry@1000 : Record 17);
     BEGIN
       RunOnTempRec := TRUE;
@@ -690,6 +706,7 @@
         UNTIL NewGLEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@4();
     BEGIN
       Field1Visible := MATRIX_CurrSetLength >= 1;

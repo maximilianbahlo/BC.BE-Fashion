@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
                                                               ENU=Service Order Type] }
     { 18  ;   ;Automatic Credit Memos;Boolean     ;CaptionML=[DEU=Autom. Gutschriften;
                                                               ENU=Automatic Credit Memos] }
-    { 20  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 20  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -136,6 +136,7 @@
       Text000@1002 : TextConst 'DEU=Sie können kein Häkchen in dieses Feld setzen, da Sie keine Berechtigung für den Bereich der Serviceauftragsverwaltung haben.;ENU=You cannot checkmark this field because you do not have permissions for the Service Order Management Area.';
       Text001@1003 : TextConst 'DEU=Sie können entweder nur das Feld %1 oder das Feld %2 aktivieren.;ENU=You cannot select both %1 and %2 check boxes.';
 
+    [External]
     PROCEDURE AssistEdit@1(OldServContractTmplt@1000 : Record 5968) : Boolean;
     BEGIN
       WITH ServContractTmplt DO BEGIN

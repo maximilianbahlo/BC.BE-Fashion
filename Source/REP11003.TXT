@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -204,7 +204,7 @@
                SourceExpr=STRSUBSTNO(Text1140001,PeriodText) }
 
     { 1140006;1;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1140000;1;Column  ;AdjustText          ;
                SourceExpr=AdjustText }
@@ -352,6 +352,8 @@
                   Name=AdjustExchRateDifferences;
                   CaptionML=[DEU=Kursdiff. bereinigen;
                              ENU=Adjust Exch. Rate Differences];
+                  ToolTipML=[DEU=Gibt an, ob Sie möchten, dass im Bericht Wechselkursdifferenzen berücksichtigt werden. Wenn Sie dieses Kontrollkästchen aktivieren, werden Soll- und Habenbeträge um realisierte Gewinne und Verluste aufgrund von Wechselkursdifferenzen bereinigt. Warnung: Wenn Sie das Kontrollkästchen nicht aktivieren, bleiben Kursdifferenzen durch realisierte Gewinne und Verluste unberücksichtigt. Dadurch wird die Abstimmbarkeit mit den entsprechenden Forderungskonten erschwert.;
+                             ENU=Specifies if you want to include exchange rate differences in the report. If you select this check box, all debit and credit amounts will be corrected by the realized profit and loss due to the exchange rate differences. Warning: If you do not select the check box, all exchange rate differences of realized profit and loss will not be considered. This could lead to problems with reconciling with the corresponding receivables accounts.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=AdjustAmounts }
 
@@ -432,7 +434,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

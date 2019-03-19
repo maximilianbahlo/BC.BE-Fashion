@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,11 +18,15 @@
     SourceTableTemporary=Yes;
     OnOpenPage=VAR
                  Company@1000 : Record 2000000006;
+                 PermissionManager@1001 : Codeunit 9002;
                BEGIN
                  IncludeApplication := FALSE;
                  IncludeApplicationData := FALSE;
                  IncludeGlobalData := TRUE;
                  IncludeAllCompanies := TRUE;
+
+                 IncludeApplicationVisible := NOT PermissionManager.SoftwareAsAService;
+                 IncludeApplicationDataVisible := IncludeApplicationVisible;
 
                  IF Company.FINDSET THEN
                    REPEAT
@@ -107,16 +111,18 @@
                            ENU=Application Data];
                 ToolTipML=[DEU=Legt fest, dass die Daten, die die Anwendung in der Datenbank definieren, exportiert werden. Dies umfasst die Berechtigungen, die Berechtigungssätze, die Profile und die Formatvorlagen.;
                            ENU=Specifies that the data that defines the application in the database is exported. This includes the permissions, permission sets, profiles, and style sheets.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=IncludeApplicationData }
+                ApplicationArea=#Advanced;
+                SourceExpr=IncludeApplicationData;
+                Visible=IncludeApplicationDataVisible }
 
     { 5   ;3   ;Field     ;
                 CaptionML=[DEU=Applikation;
                            ENU=Application];
                 ToolTipML=[DEU=Legt fest, dass alle Anwendungsobjekte exportiert werden. Es sind keine Daten enthalten. Dies gleicht dem Exportieren aller Objekte in eine .fob-Datei.;
                            ENU=Specifies that all application objects are exported. Data is not included. This is similar to exporting all objects to an .fob file.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=IncludeApplication }
+                ApplicationArea=#Advanced;
+                SourceExpr=IncludeApplication;
+                Visible=IncludeApplicationVisible }
 
     { 8   ;2   ;Group     ;
                 GroupType=Repeater }
@@ -162,6 +168,8 @@
       IncludeAllCompanies@1005 : Boolean;
       Selected@1001 : Boolean;
       CompletedMsg@1008 : TextConst 'DEU=Die Daten wurden erfolgreich exportiert.;ENU=The data was exported successfully.';
+      IncludeApplicationVisible@1009 : Boolean;
+      IncludeApplicationDataVisible@1010 : Boolean;
 
     LOCAL PROCEDURE MarkAll@1();
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,43 +20,19 @@
   {
     VAR
       CorrectPostedInvoiceQst@1000 : TextConst 'DEU=Die gebuchte Verkaufsrechnung wird storniert, und eine neue Version der Verkaufsrechnung wird erstellt, damit Sie die Korrektur vornehmen können.\ \Möchten Sie fortfahren?;ENU=The posted sales invoice will be canceled, and a new version of the sales invoice will be created so that you can make the correction.\ \Do you want to continue?';
-      CorrectIfContainingJobQst@1003 : TextConst
-        'DEU=Die Verkaufsrechnung enthält mit einem Projekt zusammenhängende Zeilen. Die Projektinformationen in diesen Zeilen werden nicht in die neue Verkaufsrechnung übertragen, die bei Auswahl von "Korrigieren" erstellt wird.\\Um sicherzustellen, dass Projektinformationen in einer korrigierten Verkaufsrechnung verfügbar sind, müssen Sie zunächst die Aktion "Verkaufsgutschrift erstellen" für die Projektplanungszeile verwenden. Führen Sie anschließend die Aktion "Projektverkaufsrechnung erstellen" mit aktualisierten Projektplanungszeilen aus, um eine korrigierte Verkaufsrechnung zu erstellen.\\',
-        'ENU=The sales invoice contains lines that are related to a job. The job information on these lines will not be transferred to the new sales invoice that is created when you choose Correct.\\To ensure that job information is available on a corrected sales invoice, you must first use the Create Sales Credit Memo action on the job planning line, and then use the Create Job Sales Invoice action with updated job planning lines to create a new corrected sales invoice.\\';
 
+    [Internal]
     PROCEDURE CorrectInvoice@1(VAR SalesInvoiceHeader@1002 : Record 112) : Boolean;
     VAR
       SalesHeader@1001 : Record 36;
       CorrectPostedSalesInvoice@1000 : Codeunit 1303;
     BEGIN
       CorrectPostedSalesInvoice.TestCorrectInvoiceIsAllowed(SalesInvoiceHeader,FALSE);
-      IF CONFIRM(CreateConfirmQuestion(SalesInvoiceHeader)) THEN BEGIN
+      IF CONFIRM(CorrectPostedInvoiceQst) THEN BEGIN
         CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeader);
         PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
         EXIT(TRUE);
       END;
-
-      EXIT(FALSE);
-    END;
-
-    LOCAL PROCEDURE CreateConfirmQuestion@2(SalesInvoiceHeader@1002 : Record 112) : Text;
-    BEGIN
-      IF SalesLinesContainsJob(SalesInvoiceHeader) THEN
-        EXIT(CorrectIfContainingJobQst + CorrectPostedInvoiceQst);
-
-      EXIT(CorrectPostedInvoiceQst);
-    END;
-
-    LOCAL PROCEDURE SalesLinesContainsJob@30(SalesInvoiceHeader@1001 : Record 112) : Boolean;
-    VAR
-      SalesInvoiceLine@1002 : Record 113;
-    BEGIN
-      SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
-      IF SalesInvoiceLine.FIND('-') THEN
-        REPEAT
-          IF SalesInvoiceLine."Job No." <> '' THEN
-            EXIT(TRUE);
-        UNTIL SalesInvoiceLine.NEXT = 0;
 
       EXIT(FALSE);
     END;

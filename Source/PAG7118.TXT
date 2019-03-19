@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
                                  ENU=Set Up &Lines];
                       ToolTipML=[DEU=Öffnet die Liste der Analysezeilen, die für diese Art von Analysebericht vorhanden sind, z. B. zum Einrichten neuer Zeilen, aus denen Sie auswählen können.;
                                  ENU=Open the list of analysis lines that exist for this type of analysis report, for example to set up new lines that you can select from.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Image=SetupLines;
                       OnAction=BEGIN
                                  AnalysisReportMgt.OpenAnalysisLinesForm(Rec,CurrentLineTemplate);
@@ -82,6 +83,7 @@
                                  ENU=Set Up &Columns];
                       ToolTipML=[DEU=Öffnet die Liste der Analysespalten, die für diese Art von Analysebericht vorhanden sind, z. B. zum Einrichten neuer Spalten, aus denen Sie auswählen können.;
                                  ENU=Open the list of analysis columns that exist for this type of analysis report, for example to set up new columns that you can select from.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Image=SetupColumns;
                       OnAction=BEGIN
                                  AnalysisReportMgt.OpenAnalysisColumnsForm(Rec,CurrentColumnTemplate);
@@ -98,6 +100,7 @@
                                  ENU=Create New Document];
                       ToolTipML=[DEU=Öffnet den Analysebericht in einer neuen Excel-Arbeitsmappe. Dadurch wird eine Excel-Arbeitsmappe auf Ihrem Gerät erstellt.;
                                  ENU=Open the analysis report in a new Excel workbook. This creates an Excel workbook on your device.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ExportAnalysisRepToExcel@1000 : Report 7113;
@@ -111,6 +114,7 @@
                                  ENU=Update Existing Document];
                       ToolTipML=[DEU=Aktualisiert den Analysebericht in einer vorhandenen Excel-Arbeitsmappe. Geben Sie die Arbeitsmappe an, die Sie aktualisieren möchten.;
                                  ENU=Refresh the analysis report in an existing Excel workbook. You must specify the workbook that you want to update.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  ExportAnalysisRepToExcel@1000 : Report 7113;
@@ -129,6 +133,7 @@
                                  ENU=Print];
                       ToolTipML=[DEU=Druckt die Informationen im Fenster. Ein Druckanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Print the information in the window. A print request window opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Image=Print;
                       OnAction=VAR
                                  AnalysisReport@1006 : Report 7112;
@@ -160,6 +165,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt den tatsächlichen Analysebericht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the actual analysis report according to the selected filters and options.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -177,31 +183,33 @@
                                  PurchAnalysisMatrix.RUNMODAL;
                                END;
                                 }
-      { 7       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 Direction := Direction::Forward;
-                                 SetPointsAnalysisColumn;
-                               END;
-                                }
       { 6       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#PurchaseAnalysis;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  Direction := Direction::Backward;
+                                 SetPointsAnalysisColumn;
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#PurchaseAnalysis;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Direction := Direction::Forward;
                                  SetPointsAnalysisColumn;
                                END;
                                 }
@@ -221,6 +229,7 @@
                            ENU=Analysis Report Name];
                 ToolTipML=[DEU=Gibt den Namen des Analyseberichts an.;
                            ENU=Specifies the name of the analysis report.];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=CurrentReportName;
                 OnValidate=BEGIN
                              AnalysisReportMgt.CheckReportName(CurrentReportName,Rec);
@@ -241,6 +250,7 @@
                            ENU=Analysis Line Template];
                 ToolTipML=[DEU=Gibt die Zeilenvorlage für die Analyseansicht an.;
                            ENU=Specifies the line template that is used for the analysis view.];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=CurrentLineTemplate;
                 OnValidate=BEGIN
                              AnalysisReportMgt.CheckAnalysisLineTemplName(CurrentLineTemplate,Rec);
@@ -260,6 +270,7 @@
                            ENU=Analysis Column Template];
                 ToolTipML=[DEU=Gibt die Spaltenvorlage für die Analyseansicht an.;
                            ENU=Specifies the column template that is used for the analysis view.];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=CurrentColumnTemplate;
                 OnValidate=BEGIN
                              AnalysisReportMgt.GetColumnTemplate(GETRANGEMAX("Analysis Area"),CurrentColumnTemplate);
@@ -286,6 +297,7 @@
                            ENU=Specifies filters for what is shown in the analysis view.];
                 OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel";
                                  ENU=" ,Customer,Vendor,Item"];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=CurrentSourceTypeFilter;
                 OnValidate=BEGIN
                              SETRANGE("Source Type Filter",CurrentSourceTypeFilter);
@@ -300,6 +312,7 @@
                            ENU=Source No. Filter];
                 ToolTipML=[DEU=Gibt Filter für die anzuzeigenden Elemente in der Analyseansicht an.;
                            ENU=Specifies filters for what is shown in the analysis view.];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=CurrentSourceTypeNoFilter;
                 OnValidate=BEGIN
                              CurrentSourceTypeNoFilterOnAfterValidate;
@@ -322,6 +335,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -333,6 +347,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#PurchaseAnalysis;
                 SourceExpr=ColumnsSet }
 
   }
@@ -430,6 +445,7 @@
           EXIT(AnalysisReportName.Name + ' ' + AnalysisReportName.Description);
     END;
 
+    [External]
     PROCEDURE SetFilters@4();
     BEGIN
       AnalysisColumn.RESET;
@@ -523,6 +539,7 @@
       CLEAR(LastColumn);
     END;
 
+    [External]
     PROCEDURE SetReportName@10(NewReportName@1000 : Code[10]);
     BEGIN
       NewCurrentReportName := NewReportName;

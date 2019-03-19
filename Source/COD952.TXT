@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,10 @@
   {
     VAR
       TimeSheetMgt@1001 : Codeunit 950;
-      Text001@1002 : TextConst 'DEU=Arbeitszeittabellenressource;ENU=Time Sheet Resource';
+      Text001@1002 : TextConst 'DEU=Arbeitszeitnachweisressource;ENU=Time Sheet Resource';
       MeasureType@1003 : 'Open,Submitted,Rejected,Approved,Scheduled,Posted,Not Posted,Resource,Job,Service,Absence,Assembly Order';
 
+    [External]
     PROCEDURE OnOpenPage@2(VAR TimeSheetChartSetup@1000 : Record 959);
     BEGIN
       WITH TimeSheetChartSetup DO
@@ -29,6 +30,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE UpdateData@6(VAR BusChartBuf@1004 : Record 485);
     VAR
       TimeSheetChartSetup@1001 : Record 959;
@@ -61,6 +63,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE DrillDown@4(VAR BusChartBuf@1002 : Record 485);
     VAR
       TimeSheetChartSetup@1006 : Record 959;
@@ -149,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcAmount@10(TimeSheetChartSetup@1001 : Record 959;ResourceNo@1000 : Code[249];MType@1002 : Integer) : Decimal;
     VAR
       Resource@1003 : Record 156;
@@ -197,6 +201,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMeasureCaption@15(Type@1000 : Option) : Text;
     VAR
       TimeSheetChartSetup@1001 : Record 959;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
       Text006@1022 : TextConst 'DEU=Sie können für die %1 %2 keine Artikelverfolgung angeben.;ENU=You cannot define item tracking on %1 %2';
       DeleteItemTracking@1005 : Boolean;
 
+    [External]
     PROCEDURE CreateReservation@4(VAR ItemJnlLine@1000 : Record 83;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
     VAR
       ShipmentDate@1007 : Date;
@@ -81,6 +82,7 @@
       SetFromType := 0;
     END;
 
+    [External]
     PROCEDURE CreateReservationSetFrom@7(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -98,19 +100,16 @@
       END;
     END;
 
+    [External]
     PROCEDURE FilterReservFor@9(VAR FilterReservEntry@1000 : Record 337;ItemJnlLine@1001 : Record 83);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Item Journal Line");
-      FilterReservEntry.SETRANGE("Source Subtype",ItemJnlLine."Entry Type");
-      FilterReservEntry.SETRANGE("Source ID",ItemJnlLine."Journal Template Name");
-      FilterReservEntry.SETRANGE("Source Batch Name",ItemJnlLine."Journal Batch Name");
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",0);
-      FilterReservEntry.SETRANGE("Source Ref. No.",ItemJnlLine."Line No.");
-
-      FilterReservEntry.SETRANGE("Serial No.",ItemJnlLine."Serial No.");
-      FilterReservEntry.SETRANGE("Lot No.",ItemJnlLine."Lot No.");
+      FilterReservEntry.SetSourceFilter(
+        DATABASE::"Item Journal Line",ItemJnlLine."Entry Type",ItemJnlLine."Journal Template Name",ItemJnlLine."Line No.",FALSE);
+      FilterReservEntry.SetSourceFilter2(ItemJnlLine."Journal Batch Name",0);
+      FilterReservEntry.SetTrackingFilterFromItemJnlLine(ItemJnlLine);
     END;
 
+    [External]
     PROCEDURE Caption@27(ItemJnlLine@1001 : Record 83) CaptionText@1000 : Text[80];
     BEGIN
       CaptionText :=
@@ -119,6 +118,7 @@
           ItemJnlLine."Item No.");
     END;
 
+    [External]
     PROCEDURE FindReservEntry@1(ItemJnlLine@1000 : Record 83;VAR ReservEntry@1001 : Record 337) : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -127,18 +127,18 @@
       EXIT(ReservEntry.FINDLAST);
     END;
 
+    [External]
     PROCEDURE ReservEntryExist@11(ItemJnlLine@1000 : Record 83) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
       FilterReservFor(ReservEntry,ItemJnlLine);
-      ReservEntry.SETRANGE("Serial No."); // Ignore Serial No
-      ReservEntry.SETRANGE("Lot No."); // Ignore Lot No
-
+      ReservEntry.ClearTrackingFilter;
       EXIT(NOT ReservEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE VerifyChange@62(VAR NewItemJnlLine@1000 : Record 83;VAR OldItemJnlLine@1001 : Record 83);
     VAR
       ItemJnlLine@1005 : Record 83;
@@ -232,8 +232,7 @@
 
       IF HasError THEN BEGIN
         FindReservEntry(NewItemJnlLine,TempReservEntry);
-        TempReservEntry.SETRANGE("Serial No.");
-        TempReservEntry.SETRANGE("Lot No.");
+        TempReservEntry.ClearTrackingFilter;
 
         PointerChanged := (NewItemJnlLine."Item No." <> OldItemJnlLine."Item No.") OR
           (NewItemJnlLine."Entry Type" <> OldItemJnlLine."Entry Type");
@@ -254,6 +253,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@3(VAR NewItemJnlLine@1001 : Record 83;VAR OldItemJnlLine@1000 : Record 83);
     VAR
       ItemJnlLine@1002 : Record 83;
@@ -278,6 +278,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferItemJnlToItemLedgEntry@34(VAR ItemJnlLine@1000 : Record 83;VAR ItemLedgEntry@1001 : Record 32;TransferQty@1002 : Decimal;SkipInventory@1003 : Boolean) : Boolean;
     VAR
       OldReservEntry@1004 : Record 337;
@@ -339,6 +340,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE RenameLine@10(VAR NewItemJnlLine@1000 : Record 83;VAR OldItemJnlLine@1001 : Record 83);
     BEGIN
       ReservEngineMgt.RenamePointer(DATABASE::"Item Journal Line",
@@ -354,6 +356,7 @@
         NewItemJnlLine."Line No.");
     END;
 
+    [External]
     PROCEDURE DeleteLineConfirm@20(VAR ItemJnlLine@1000 : Record 83) : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
@@ -368,6 +371,7 @@
       EXIT(DeleteItemTracking);
     END;
 
+    [External]
     PROCEDURE DeleteLine@2(VAR ItemJnlLine@1000 : Record 83);
     BEGIN
       IF Blocked THEN
@@ -382,6 +386,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssignForPlanning@5(VAR ItemJnlLine@1000 : Record 83);
     VAR
       PlanningAssignment@1001 : Record 99000850;
@@ -394,11 +399,13 @@
         END;
     END;
 
+    [External]
     PROCEDURE Block@6(SetBlocked@1000 : Boolean);
     BEGIN
       Blocked := SetBlocked;
     END;
 
+    [External]
     PROCEDURE CallItemTracking@14(VAR ItemJnlLine@1000 : Record 83;IsReclass@1003 : Boolean);
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -409,8 +416,7 @@
       IF NOT ItemJnlLine.ItemPosting THEN BEGIN
         ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
         FilterReservFor(ReservEntry,ItemJnlLine);
-        ReservEntry.SETRANGE("Serial No.");
-        ReservEntry.SETRANGE("Lot No.");
+        ReservEntry.ClearTrackingFilter;
         IF ReservEntry.ISEMPTY THEN
           ERROR(Text006,ItemJnlLine.FIELDCAPTION("Operation No."),ItemJnlLine."Operation No.");
       END;
@@ -422,6 +428,7 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE RegisterBinContentItemTracking@1203(VAR ItemJournalLine@1003 : Record 83;VAR TempTrackingSpecification@1200 : TEMPORARY Record 336);
     VAR
       SourceTrackingSpecification@1202 : Record 336;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,11 +24,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Gebietscode an.;
                            ENU=Specifies a territory code.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Gebiets an.;
                            ENU=Specifies a description of the territory.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                                  WHERE(Number=CONST(1)) }
 
     { 57  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1   ;1   ;Column  ;CaptionWhseJnlBatFilter;
                SourceExpr="Warehouse Journal Batch".TABLECAPTION + ': ' + WhseJnlBatchFilter }
@@ -147,12 +147,18 @@
                   Name=ShowCalculatedQty;
                   CaptionML=[DEU=Menge (berechnet) anzeigen;
                              ENU=Show Qty. (Calculated)];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht die berechnete Mengen der Artikel anzeigen soll.;
+                             ENU=Specifies if you want the report to show the calculated quantity of the items.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ShowQtyCalculated }
 
       { 4   ;2   ;Field     ;
                   Name=ShowSerialLotNumber;
                   CaptionML=[DEU=Seriennr./Chargennr. anzeigen;
                              ENU=Show Serial/Lot Number];
+                  ToolTipML=[DEU=Gibt die Chargen- oder Seriennummern an, die sich in jedem Lagerplatz befinden, wenn der Artikel für die lagerspezifische Artikelverfolgung eingerichtet ist.;
+                             ENU=Specifies the lot or serial numbers that are stored in each bin, if the item is set up for warehouse-specific item tracking.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ShowLotSN }
 
     }
@@ -172,6 +178,7 @@
       WarehuseJnlLinRegDtCaptLbl@6329 : TextConst 'DEU=Registriert am;ENU=Registering Date';
       QtyPhysInventoryCaptionLbl@5566 : TextConst 'DEU=Menge (Inventur);ENU=Quantity (Physical Inventory)';
 
+    [External]
     PROCEDURE Initialize@1(ShowQtyCalculated2@1000 : Boolean);
     BEGIN
       ShowQtyCalculated := ShowQtyCalculated2;
@@ -183,7 +190,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

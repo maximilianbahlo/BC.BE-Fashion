@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                                                               ENU=Amount Including VAT];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 5   ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+    { 5   ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
     { 6   ;   ;Line Amount         ;Decimal       ;CaptionML=[DEU=Zeilenbetrag;
@@ -65,7 +65,7 @@
                                                                     ENU=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax];
                                                    OptionString=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax;
                                                    Editable=No }
-    { 10  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 10  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code];
                                                    Editable=No }
@@ -89,7 +89,7 @@
                                                               ENU=Positive] }
     { 17  ;   ;Includes Prepayment ;Boolean       ;CaptionML=[DEU=Einschließlich Vorauszahlung;
                                                               ENU=Includes Prepayment] }
-    { 18  ;   ;VAT Clause Code     ;Code10        ;TableRelation="VAT Clause";
+    { 18  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
     { 19  ;   ;Tax Category        ;Code10        ;CaptionML=[DEU=Steuerkategorie;
@@ -116,6 +116,7 @@
       GlobalsInitialized@1008 : Boolean;
       Text005@1009 : TextConst 'DEU="%1 darf nicht größer sein als %2 = %3.";ENU="%1 must not exceed %2 = %3."';
 
+    [External]
     PROCEDURE CheckVATDifference@11(NewCurrencyCode@1000 : Code[10];NewAllowVATDifference@1001 : Boolean);
     VAR
       GLSetup@1003 : Record 98;
@@ -142,19 +143,12 @@
       IF GlobalsInitialized THEN
         EXIT;
 
-      SetCurrency(NewCurrencyCode);
+      Currency.Initialize(NewCurrencyCode);
       AllowVATDifference := NewAllowVATDifference;
       GlobalsInitialized := TRUE;
     END;
 
-    LOCAL PROCEDURE SetCurrency@15(CurrencyCode@1000 : Code[10]);
-    BEGIN
-      IF CurrencyCode = '' THEN
-        Currency.InitRoundingPrecision
-      ELSE
-        Currency.GET(CurrencyCode);
-    END;
-
+    [External]
     PROCEDURE InsertLine@1();
     VAR
       VATAmountLine@1000 : Record 290;
@@ -180,7 +174,8 @@
       END;
     END;
 
-    PROCEDURE InsertNewLine@24(VATIdentifier@1000 : Code[10];VATCalcType@1001 : Option;TaxGroupCode@1002 : Code[10];UseTax@1005 : Boolean;TaxRate@1003 : Decimal;IsPositive@1004 : Boolean;IsPrepayment@1006 : Boolean);
+    [External]
+    PROCEDURE InsertNewLine@24(VATIdentifier@1000 : Code[20];VATCalcType@1001 : Option;TaxGroupCode@1002 : Code[20];UseTax@1005 : Boolean;TaxRate@1003 : Decimal;IsPositive@1004 : Boolean;IsPrepayment@1006 : Boolean);
     BEGIN
       INIT;
       "VAT Identifier" := VATIdentifier;
@@ -194,6 +189,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE GetLine@2(Number@1000 : Integer);
     BEGIN
       IF Number = 1 THEN
@@ -202,6 +198,7 @@
         NEXT;
     END;
 
+    [External]
     PROCEDURE VATAmountText@3() : Text[30];
     BEGIN
       IF COUNT = 1 THEN BEGIN
@@ -212,12 +209,13 @@
       EXIT(Text001);
     END;
 
+    [External]
     PROCEDURE GetTotalLineAmount@10(SubtractVAT@1000 : Boolean;CurrencyCode@1001 : Code[10]) : Decimal;
     VAR
       LineAmount@1002 : Decimal;
     BEGIN
       IF SubtractVAT THEN
-        SetCurrency(CurrencyCode);
+        Currency.Initialize(CurrencyCode);
 
       LineAmount := 0;
 
@@ -233,24 +231,27 @@
       EXIT(LineAmount);
     END;
 
+    [External]
     PROCEDURE GetTotalVATAmount@5() : Decimal;
     BEGIN
       CALCSUMS("VAT Amount");
       EXIT("VAT Amount");
     END;
 
+    [External]
     PROCEDURE GetTotalInvDiscAmount@9() : Decimal;
     BEGIN
       CALCSUMS("Invoice Discount Amount");
       EXIT("Invoice Discount Amount");
     END;
 
+    [External]
     PROCEDURE GetTotalInvDiscBaseAmount@6(SubtractVAT@1000 : Boolean;CurrencyCode@1001 : Code[10]) : Decimal;
     VAR
       InvDiscBaseAmount@1002 : Decimal;
     BEGIN
       IF SubtractVAT THEN
-        SetCurrency(CurrencyCode);
+        Currency.Initialize(CurrencyCode);
 
       InvDiscBaseAmount := 0;
 
@@ -266,23 +267,26 @@
       EXIT(InvDiscBaseAmount);
     END;
 
+    [External]
     PROCEDURE GetTotalVATBase@14() : Decimal;
     BEGIN
       CALCSUMS("VAT Base");
       EXIT("VAT Base");
     END;
 
+    [External]
     PROCEDURE GetTotalAmountInclVAT@17() : Decimal;
     BEGIN
       CALCSUMS("Amount Including VAT");
       EXIT("Amount Including VAT");
     END;
 
+    [External]
     PROCEDURE GetTotalVATDiscount@19(CurrencyCode@1001 : Code[10];NewPricesIncludingVAT@1000 : Boolean) : Decimal;
     VAR
       VATDiscount@1002 : Decimal;
     BEGIN
-      SetCurrency(CurrencyCode);
+      Currency.Initialize(CurrencyCode);
 
       VATDiscount := 0;
 
@@ -306,6 +310,7 @@
       EXIT(VATDiscount);
     END;
 
+    [External]
     PROCEDURE GetAnyLineModified@7() : Boolean;
     BEGIN
       IF FIND('-') THEN
@@ -316,6 +321,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SetInvoiceDiscountAmount@13(NewInvoiceDiscount@1000 : Decimal;NewCurrencyCode@1001 : Code[10];NewPricesIncludingVAT@1002 : Boolean;NewVATBaseDiscPct@1005 : Decimal);
     VAR
       TotalInvDiscBaseAmount@1003 : Decimal;
@@ -345,6 +351,7 @@
       UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetInvoiceDiscountPercent@16(NewInvoiceDiscountPct@1000 : Decimal;NewCurrencyCode@1001 : Code[10];NewPricesIncludingVAT@1002 : Boolean;CalcInvDiscPerVATID@1003 : Boolean;NewVATBaseDiscPct@1005 : Decimal);
     VAR
       NewRemainder@1004 : Decimal;
@@ -387,6 +394,7 @@
           Currency."Amount Rounding Precision",Currency.VATRoundingDirection));
     END;
 
+    [External]
     PROCEDURE CalcVATFields@23(NewCurrencyCode@1000 : Code[10];NewPricesIncludingVAT@1001 : Boolean;NewVATBaseDiscPct@1002 : Decimal);
     BEGIN
       InitGlobals(NewCurrencyCode,FALSE);
@@ -420,11 +428,13 @@
       EXIT(CurrencyExchangeRate.ExchangeAmtFCYToLCY(PostingDate,CurrencyCode,Value,CurrencyFactor));
     END;
 
+    [External]
     PROCEDURE GetBaseLCY@20(PostingDate@1003 : Date;CurrencyCode@1002 : Code[10];CurrencyFactor@1001 : Decimal) : Decimal;
     BEGIN
       EXIT(ROUND(CalcValueLCY("VAT Base",PostingDate,CurrencyCode,CurrencyFactor)));
     END;
 
+    [External]
     PROCEDURE GetAmountLCY@21(PostingDate@1000 : Date;CurrencyCode@1001 : Code[10];CurrencyFactor@1002 : Decimal) : Decimal;
     BEGIN
       EXIT(
@@ -432,6 +442,7 @@
         ROUND(CalcValueLCY("VAT Base",PostingDate,CurrencyCode,CurrencyFactor)));
     END;
 
+    [External]
     PROCEDURE DeductVATAmountLine@22(VAR VATAmountLineDeduct@1001 : Record 290);
     BEGIN
       IF FINDSET THEN
@@ -451,6 +462,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SumLine@25(LineAmount@1001 : Decimal;InvDiscAmount@1002 : Decimal;VATDifference@1004 : Decimal;AllowInvDisc@1003 : Boolean;Prepayment@1005 : Boolean);
     BEGIN
       "Line Amount" += LineAmount;
@@ -463,6 +475,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE UpdateLines@100(VAR TotalVATAmount@1010 : Decimal;Currency@1012 : Record 4;CurrencyFactor@1003 : Decimal;PricesIncludingVAT@1009 : Boolean;VATBaseDiscountPerc@1008 : Decimal;TaxAreaCode@1007 : Code[20];TaxLiable@1005 : Boolean;PostingDate@1004 : Date);
     VAR
       PrevVATAmountLine@1001 : Record 290;
@@ -586,6 +599,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CopyFromPurchInvLine@8(PurchInvLine@1000 : Record 123);
     BEGIN
       "VAT Identifier" := PurchInvLine."VAT Identifier";
@@ -606,6 +620,7 @@
       "VAT Difference" := PurchInvLine."VAT Difference";
     END;
 
+    [External]
     PROCEDURE CopyFromPurchCrMemoLine@26(PurchCrMemoLine@1000 : Record 125);
     BEGIN
       "VAT Identifier" := PurchCrMemoLine."VAT Identifier";
@@ -626,6 +641,7 @@
       "VAT Difference" := PurchCrMemoLine."VAT Difference";
     END;
 
+    [External]
     PROCEDURE CopyFromSalesInvLine@28(SalesInvLine@1000 : Record 113);
     BEGIN
       "VAT Identifier" := SalesInvLine."VAT Identifier";
@@ -645,6 +661,7 @@
       "VAT Difference" := SalesInvLine."VAT Difference";
     END;
 
+    [External]
     PROCEDURE CopyFromSalesCrMemoLine@27(SalesCrMemoLine@1000 : Record 115);
     BEGIN
       "VAT Identifier" := SalesCrMemoLine."VAT Identifier";
@@ -663,6 +680,7 @@
       "VAT Difference" := SalesCrMemoLine."VAT Difference";
     END;
 
+    [External]
     PROCEDURE CopyFromServInvLine@29(ServInvLine@1000 : Record 5993);
     BEGIN
       "VAT Identifier" := ServInvLine."VAT Identifier";
@@ -682,6 +700,7 @@
       "VAT Difference" := ServInvLine."VAT Difference";
     END;
 
+    [External]
     PROCEDURE CopyFromServCrMemoLine@30(ServCrMemoLine@1000 : Record 5995);
     BEGIN
       "VAT Identifier" := ServCrMemoLine."VAT Identifier";

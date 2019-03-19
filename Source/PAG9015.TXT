@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Rollencenter;
-               ENU=Role Center];
+    CaptionML=[@@@="{Dependency=Match,""ProfileDescription_PROJECTMANAGER""}";
+               DEU=Projekt-Manager;
+               ENU=Project Manager];
     PageType=RoleCenter;
     ActionList=ACTIONS
     {
@@ -19,8 +20,8 @@
                       Name=Jobs;
                       CaptionML=[DEU=Projekte;
                                  ENU=Jobs];
-                      ToolTipML=[DEU=Zeigt alle Projekte an.;
-                                 ENU=View all jobs.];
+                      ToolTipML=[DEU=Eine Projektaktivität definieren, indem eine in zwei Ebenen strukturierte Projektkarte mit integrierten Projektaufgaben und Projektplanzeilen erstellt wird. Mit einer Projektaufgabe können Sie Projektplanungszeilen einrichten und den Verbrauch für das Projekt buchen. Die Projektplanzeilen geben den genauen Verbrauch von Ressourcen, Artikeln und verschiedenen Aufwandssachposten an.;
+                                 ENU=Define a project activity by creating a job card with integrated job tasks and job planning lines, structured in two layers. The job task enables you to set up job planning lines and to post consumption to the job. The job planning lines specify the detailed use of resources, items, and various general ledger expenses.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 89;
                       Image=Job }
@@ -28,8 +29,8 @@
                       Name=JobsOnOrder;
                       CaptionML=[DEU=Öffnen;
                                  ENU=Open];
-                      ToolTipML=[DEU=Zeigt alle in Auftrag gegebenen Projekte an.;
-                                 ENU=View all jobs on order.];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 89;
                       RunPageView=WHERE(Status=FILTER(Open)) }
@@ -63,51 +64,51 @@
       { 36      ;1   ;Action    ;
                       CaptionML=[DEU=Projektaufgaben;
                                  ENU=Job Tasks];
-                      ToolTipML=[DEU=Zeigt alle Projektaufgaben an.;
-                                 ENU=View all job tasks.];
+                      ToolTipML=[DEU=Die verschiedenen Aufgaben für ein Projekt definieren. Sie müssen mindestens eine Projektaufgabe pro Projekt erstellen, da sich alle Buchungen auf eine Aufgabe beziehen. Die Definition von mindestens einer Projektaufgabe in Ihrem Projekt ermöglicht es Ihnen, Projektplanzeilen einzurichten und den Verbrauch für das Projekt zu buchen.;
+                                 ENU=Define the various tasks involved in a job. You must create at least one job task per job because all posting refers to a job task. Having at least one job task in your job enables you to set up job planning lines and to post consumption to the job.];
                       ApplicationArea=#Suite;
                       RunObject=Page 1004 }
       { 37      ;1   ;Action    ;
                       CaptionML=[DEU=Verkaufsrechnungen;
                                  ENU=Sales Invoices];
-                      ToolTipML=[DEU=Zeigt alle Verkaufsrechnungen an.;
-                                 ENU=View all sales invoices.];
+                      ToolTipML=[DEU=Ihre Verkäufe bei Debitoren registrieren und sie gemäß den Liefer- und Zahlungsbedingungen durch Senden eines Verkaufsrechnungsbelegs zur Zahlung auffordern. Beim Buchen einer Verkaufsrechnung wird die Lieferung registriert und ein offener Posten im Debitorenkonto erfasst, der bei Zahlungseingang geschlossen wird. Zur Verwaltung des Lieferprozesses verwenden Sie Verkaufsaufträge mit integrierten Verkaufsrechnungen.;
+                                 ENU=Register your sales to customers and invite them to pay according to the delivery and payment terms by sending them a sales invoice document. Posting a sales invoice registers shipment and records an open receivable entry on the customer's account, which will be closed when payment is received. To manage the shipment process, use sales orders, in which sales invoicing is integrated.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 9301;
                       Image=Invoice }
       { 38      ;1   ;Action    ;
                       CaptionML=[DEU=Verkaufsgutschriften;
                                  ENU=Sales Credit Memos];
-                      ToolTipML=[DEU=Zeigt alle Verkaufsgutschriften an.;
-                                 ENU=View all sales credit memos.];
+                      ToolTipML=[DEU=Die betroffenen Finanztransaktionen zurücksetzen, wenn Ihre Debitoren einen Einkauf oder eine Reklamation bzw. beschädigte Artikel stornieren möchten, die Sie an sie gesendet haben und eine Zahlung dafür erhalten haben. Um die richtigen Informationen einzubeziehen, können Sie die Verkaufsgutschrift aus der dazugehörenden gebuchten Verkaufsrechnung oder eine neue Verkaufsgutschrift mit kopierten Rechnungsinformationen erstellen. Falls Sie mehr Kontrolle über den Verkaufsreklamationsprozess benötigen, wie etwa Logistikbelege für die physische Abwicklung, verwenden Sie Verkaufsreklamationen mit integrierten Verkaufsgutschriften. Hinweis: Falls ein fehlerhafter Verkauf noch nicht bezahlt wurde, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
+                                 ENU=Revert the financial transactions involved when your customers want to cancel a purchase or return incorrect or damaged items that you sent to them and received payment for. To include the correct information, you can create the sales credit memo from the related posted sales invoice or you can create a new sales credit memo with copied invoice information. If you need more control of the sales return process, such as warehouse documents for the physical handling, use sales return orders, in which sales credit memos are integrated. Note: If an erroneous sale has not been paid yet, you can simply cancel the posted sales invoice to automatically revert the financial transaction.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 9302 }
       { 39      ;1   ;Action    ;
                       CaptionML=[DEU=Bestellungen;
                                  ENU=Purchase Orders];
-                      ToolTipML=[DEU=Zeigt alle Bestellungen an.;
-                                 ENU=View all purchase orders.];
+                      ToolTipML=[DEU=Einkaufsreklamationen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Bestellungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Bestellungen erlauben Teillieferungen und ermöglichen im Gegensatz zu Einkaufsrechnungen Direktlieferungen von Ihrem Kreditor an Ihren Debitor. Bestellungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
+                                 ENU=Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
                       ApplicationArea=#Suite;
                       RunObject=Page 9307 }
       { 40      ;1   ;Action    ;
                       CaptionML=[DEU=Einkaufsrechnungen;
                                  ENU=Purchase Invoices];
-                      ToolTipML=[DEU=Zeigt alle Einkaufsrechnungen an.;
-                                 ENU=View all purchase invoices.];
+                      ToolTipML=[DEU=Einkaufsrechnungen erstellen, um Verkaufsbelege widerzuspiegeln, die Kreditoren an Sie senden. Dies ermöglicht Ihnen das Erfassen der Kosten der Einkäufe und das Nachverfolgen der Verbindlichkeiten. Durch dynamisches Buchen von Rechnungen werden die Lagerebenen aktualisiert, sodass Sie Lagerkosten minimieren und besseren Debitorenservice bieten können. Einkaufsrechnungen können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden.;
+                                 ENU=Create purchase invoices to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase invoices dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase invoices can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.];
                       ApplicationArea=#Suite;
                       RunObject=Page 9308 }
       { 41      ;1   ;Action    ;
                       CaptionML=[DEU=Einkaufsgutschriften;
                                  ENU=Purchase Credit Memos];
-                      ToolTipML=[DEU=Zeigt alle Einkaufsgutschriften an.;
-                                 ENU=View all purchase credit memos.];
+                      ToolTipML=[DEU=Gutschriften erstellen, um Verkaufsgutschriften widerzuspiegeln, die Kreditoren für fehlerhafte oder beschädigte Artikel an Sie senden, die Sie bezahlt und dann an den Kreditor zurückgesendet haben. Falls Sie mehr Kontrolle über den Einkaufsreklamationsprozess benötigen, wie etwa Logistikbelege für die physische Abwicklung, verwenden Sie Einkaufsreklamationen mit integrierten Einkaufsgutschriften. Einkaufsgutschriften können von Ihren Kreditoren automatisch mithilfe der Funktion "Eingehende Belege" aus PDF- oder Bilddateien erstellt werden. Hinweis: Falls Sie einen fehlerhaften Einkauf noch nicht bezahlt haben, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
+                                 ENU=Create purchase credit memos to mirror sales credit memos that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. If you need more control of the purchase return process, such as warehouse documents for the physical handling, use purchase return orders, in which purchase credit memos are integrated. Purchase credit memos can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.];
                       ApplicationArea=#Suite;
                       RunObject=Page 9309 }
       { 42      ;1   ;Action    ;
                       CaptionML=[DEU=Ressourcen;
                                  ENU=Resources];
-                      ToolTipML=[DEU=Zeigt alle Ressourcen an.;
-                                 ENU=View all resources.];
+                      ToolTipML=[DEU=Projektaktivitäten Ihrer Ressourcen durch Einrichten von Kosten und Preisen verwalten. Die projektbezogenen Preise, Rabatte und Kostenfaktorregeln werden auf der entsprechenden Projektkarte eingerichtet. Die Kosten und Preise können für einzelne Ressourcen, für Ressourcengruppen oder für alle verfügbaren Ressourcen des Unternehmens angegeben werden. Wenn Ressourcen in einem Projekt verwendet oder verkauft werden, werden die festgelegten Preise und Kosten für das Projekt erfasst.;
+                                 ENU=Manage your resources' job activities by setting up their costs and prices. The job-related prices, discounts, and cost factor rules are set up on the respective job card. You can specify the costs and prices for individual resources, resource groups, or all available resources of the company. When resources are used or sold in a job, the specified prices and costs are recorded for the project.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 77 }
       { 43      ;1   ;Action    ;
@@ -120,32 +121,32 @@
       { 44      ;1   ;Action    ;
                       CaptionML=[DEU=Artikel;
                                  ENU=Items];
-                      ToolTipML=[DEU=Zeigt alle Artikel an.;
-                                 ENU=View all items.];
+                      ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
+                                 ENU=View or edit detailed information for the products that you trade in. The item card can be of type Inventory or Service to specify if the item is a physical unit or a labor time unit. Here you also define if items in inventory or on incoming orders are automatically reserved for outbound documents and whether order tracking links are created between demand and supply to reflect planning actions.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 31;
                       Image=Item }
       { 45      ;1   ;Action    ;
                       CaptionML=[DEU=Debitoren;
                                  ENU=Customers];
-                      ToolTipML=[DEU=Zeigt alle Debitoren an.;
-                                 ENU=View all customers.];
+                      ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
+                                 ENU=View or edit detailed information for the customers that you trade with. From each customer card, you can open related information, such as sales statistics and ongoing orders, and you can define special prices and line discounts that you grant if certain conditions are met.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 22;
                       Image=Customer }
       { 4       ;1   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise;
                                  ENU=Time Sheets];
-                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
-                                 ENU=View all time sheets.];
+                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
+                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 951 }
       { 11      ;1   ;Action    ;
                       Name=Page Manager Time Sheets;
-                      CaptionML=[DEU=Arbeitszeittabellen für Manager;
+                      CaptionML=[DEU=Arbeitszeitnachweise für Manager;
                                  ENU=Manager Time Sheets];
-                      ToolTipML=[DEU=Öffnet die Übersicht "Arbeitszeittabelle für Manager".;
-                                 ENU=Open the Manager Time Sheet list.];
+                      ToolTipML=[DEU=Die Liste Ihrer Arbeitszeitnachweise öffnen.;
+                                 ENU=Open the list of your time sheets.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 953 }
       { 1900000012;0 ;ActionContainer;
@@ -186,8 +187,8 @@
                       Name=ItemJournals;
                       CaptionML=[DEU=Artikel Buch.-Blätter;
                                  ENU=Item Journals];
-                      ToolTipML=[DEU=Zeigt alle Artikelbuchungsblätter an.;
-                                 ENU=View all item journals.];
+                      ToolTipML=[DEU=Artikeltransaktionen direkt in den Artikelposten buchen, um den Lagerbestand im Zusammenhang mit Einkäufen, Verkäufen und positiven oder negativen Abgänge ohne Belege zu regulieren. Sie können Gruppen von Artikel Buch.-Blattzeilen als Standard Buch.-Blätter speichern, damit Sie wiederkehrende Buchungen schnell ausführen können. Eine eingeschränkte Version der Artikel Buch.-Blatt-Funktion ist auf den Artikelkarten für die schnelle Anpassung der Lagermenge von Artikeln vorhanden.;
+                                 ENU=Post item transactions directly to the item ledger to adjust inventory in connection with purchases, sales, and positive or negative adjustments without using documents. You can save sets of item journal lines as standard journals so that you can perform recurring postings quickly. A condensed version of the item journal function exists on item cards for quick adjustment of an items inventory quantity.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 262;
                       RunPageView=WHERE(Template Type=CONST(Item),
@@ -229,52 +230,52 @@
       { 67      ;2   ;Action    ;
                       CaptionML=[DEU=Gebuchte Lieferungen;
                                  ENU=Posted Shipments];
-                      ToolTipML=[DEU=Zeigt alle gebuchten Verkaufslieferungen an.;
-                                 ENU=View all posted sales shipments.];
+                      ToolTipML=[DEU=Öffnet die Liste gebuchter Lieferungen.;
+                                 ENU=Open the list of posted shipments.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 142 }
       { 68      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Verkaufsrechnungen;
                                  ENU=Posted Sales Invoices];
-                      ToolTipML=[DEU=Zeigt alle gebuchten Verkaufsrechnungen an.;
-                                 ENU=View all posted sales invoices.];
+                      ToolTipML=[DEU=Öffnet die Liste der gebuchten Verkaufsrechnungen.;
+                                 ENU=Open the list of posted sales invoices.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 143;
                       Image=PostedOrder }
       { 69      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Verkaufsgutschriften;
                                  ENU=Posted Sales Credit Memos];
-                      ToolTipML=[DEU=Zeigt alle gebuchten Verkaufsgutschriften an.;
-                                 ENU=View all posted sales credit memos.];
+                      ToolTipML=[DEU=Öffnet die Liste gebuchter Verkaufsgutschriften.;
+                                 ENU=Open the list of posted sales credit memos.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 144;
                       Image=PostedOrder }
       { 70      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Einkaufslieferungen;
                                  ENU=Posted Purchase Receipts];
-                      ToolTipML=[DEU=Zeigt alle Einkaufslieferungen an.;
-                                 ENU=View all purchase receipts.];
+                      ToolTipML=[DEU=Öffnet die Liste der gebuchten Einkaufslieferungen.;
+                                 ENU=Open the list of posted purchase receipts.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 145 }
       { 71      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Einkaufsrechnungen;
                                  ENU=Posted Purchase Invoices];
-                      ToolTipML=[DEU=Zeigt alle gebuchten Einkaufsrechnungen an.;
-                                 ENU=View all posted purchase invoices.];
+                      ToolTipML=[DEU=Öffnet die Liste gebuchter Einkaufsgutschriften.;
+                                 ENU=Open the list of posted purchase credit memos.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 146 }
       { 72      ;2   ;Action    ;
                       CaptionML=[DEU=Geb. Einkaufsgutschriften;
                                  ENU=Posted Purchase Credit Memos];
-                      ToolTipML=[DEU=Zeigt alle gebuchten Einkaufsgutschriften an.;
-                                 ENU=View all posted purchase credit memos.];
+                      ToolTipML=[DEU=Öffnet die Liste gebuchter Einkaufsgutschriften.;
+                                 ENU=Open the list of posted purchase credit memos.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 147 }
       { 73      ;2   ;Action    ;
                       CaptionML=[DEU=Fibujournale;
                                  ENU=G/L Registers];
-                      ToolTipML=[DEU=Zeigt alle Sachkontenjournale an.;
-                                 ENU=View all G/L registers.];
+                      ToolTipML=[DEU=Zeigt Sachposten an.;
+                                 ENU=View posted G/L entries.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 116;
                       Image=GLRegisters }
@@ -297,25 +298,61 @@
       { 76      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcenjournale;
                                  ENU=Resource Registers];
-                      ToolTipML=[DEU=Zeigt alle Ressourcenjournale an.;
-                                 ENU=View all resource registers.];
+                      ToolTipML=[DEU=Zeigt eine Liste aller Ressourcenjournale. Jedes Mal, wenn ein Ressourcenposten gebucht wird, wird ein Journaleintrag erzeugt. Jeder Journaleintrag zeigt die erste und die letzte laufende Nummer der Posten. Sie können diese Angaben in einem Ressourcenjournal verwenden, um zu dokumentieren, wann Posten gebucht wurden.;
+                                 ENU=View a list of all the resource registers. Every time a resource entry is posted, a register is created. Every register shows the first and last entry numbers of its entries. You can use the information in a resource register to document when entries were posted.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 274;
                       Image=ResourceRegisters }
       { 85      ;1   ;ActionGroup;
                       CaptionML=[DEU=Self-Service;
                                  ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeittabellen und Zuweisungen.;
+                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
                                  ENU=Manage your time sheets and assignments.];
                       Image=HumanResources }
       { 82      ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise;
                                  ENU=Time Sheets];
-                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
-                                 ENU=View all time sheets.];
+                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
+                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
                       ApplicationArea=#Suite;
                       RunObject=Page 951;
                       Gesture=None }
+      { 80      ;2   ;Action    ;
+                      Name=Page Time Sheet List Open;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
+      { 79      ;2   ;Action    ;
+                      Name=Page Time Sheet List Submitted;
+                      CaptionML=[DEU=Übermittelt;
+                                 ENU=Submitted];
+                      ToolTipML=[DEU=Zeigt übermittelte Arbeitszeitnachweise an.;
+                                 ENU=View submitted time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
+      { 78      ;2   ;Action    ;
+                      Name=Page Time Sheet List Rejected;
+                      CaptionML=[DEU=Abgelehnt;
+                                 ENU=Rejected];
+                      ToolTipML=[DEU=Zeigt abgelehnte Arbeitszeitnachweise an.;
+                                 ENU=View rejected time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
+      { 17      ;2   ;Action    ;
+                      Name=Page Time Sheet List Approved;
+                      CaptionML=[DEU=Genehmigt;
+                                 ENU=Approved];
+                      ToolTipML=[DEU=Zeigt genehmigte Arbeitszeitnachweise an.;
+                                 ENU=View approved time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 58      ;1   ;ActionGroup;
@@ -407,8 +444,8 @@
       { 25      ;3   ;Action    ;
                       CaptionML=[DEU=Projekt - Plan&zeile;
                                  ENU=Job - Pla&nning Line];
-                      ToolTipML=[DEU=Zeigt den Bericht "Projektplanungszeile" an.;
-                                 ENU=View the Job Planning Line report.];
+                      ToolTipML=[DEU=Projektaufgaben definieren, um sämtliche Informationen aufzuzeichnen, die Sie für ein Projekt nachverfolgen möchten. Mit Planzeilen können Sie Informationen hinzufügen, z. B. welche Ressourcen erforderlich sind, oder erfassen, welche Artikel zur Durchführung des Projekts benötigt werden.;
+                                 ENU=Define job tasks to capture any information that you want to track for a job. You can use planning lines to add information such as what resources are required or to capture what items are needed to perform the job.];
                       ApplicationArea=#Jobs;
                       RunObject=Report 1006;
                       Image=Report }
@@ -445,37 +482,59 @@
                       ApplicationArea=#Jobs;
                       RunObject=Report 1014;
                       Image=Report }
+      { 84      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Abwesenheitsberichte;
+                                 ENU=Absence Reports];
+                      Image=ReferenceData }
+      { 83      ;3   ;Action    ;
+                      Name=Employee - Staff Absences;
+                      CaptionML=[DEU=Mitarbeiter - Personalabwesenheit;
+                                 ENU=Employee - Staff Absences];
+                      ToolTipML=[DEU=Zeigt den Mitarbeiter-Abwesenheitsbericht an.;
+                                 ENU=View the Staff Absences report.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Report 5204;
+                      Image=Report }
+      { 81      ;3   ;Action    ;
+                      Name=Employee - Absences by Causes;
+                      CaptionML=[DEU=Mitarbeiter - Abwesenheit nach Gründen;
+                                 ENU=Employee - Absences by Causes];
+                      ToolTipML=[DEU=Zeigt den Bericht zur Abwesenheit nach Gründen an.;
+                                 ENU=View the Absences by Causes report.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Report 5205;
+                      Image=Report }
       { 60      ;1   ;ActionGroup;
                       CaptionML=[DEU=Verwalten;
                                  ENU=Manage] }
       { 61      ;2   ;ActionGroup;
                       Name=Timesheet;
-                      CaptionML=[DEU=Arbeitszeittabelle;
+                      CaptionML=[DEU=Arbeitszeitnachweis;
                                  ENU=Time Sheet];
                       Image=Worksheets }
       { 65      ;3   ;Action    ;
                       Name=Create Time Sheets;
-                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                      CaptionML=[DEU=Arbeitszeitnachweise erstellen;
                                  ENU=Create Time Sheets];
-                      ToolTipML=[DEU=Erstellt neue Arbeitszeittabellen für ausgewählte Ressourcen.;
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeitnachweise für ausgewählte Ressourcen.;
                                  ENU=Create new time sheets for selected resources.];
                       ApplicationArea=#Jobs;
                       RunObject=Report 950;
                       Image=JobTimeSheet }
       { 66      ;3   ;Action    ;
                       Name=Manage Time Sheets;
-                      CaptionML=[DEU=Arbeitszeittabellen für Manager;
+                      CaptionML=[DEU=Arbeitszeitnachweise für Manager;
                                  ENU=Manager Time Sheets];
-                      ToolTipML=[DEU=Öffnet eine Liste von Arbeitszeittabellen nach Ressource.;
-                                 ENU=Open a list of time sheets by resource.];
+                      ToolTipML=[DEU=Die Liste Ihrer Arbeitszeitnachweise öffnen.;
+                                 ENU=Open the list of your time sheets.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 952;
                       Image=JobTimeSheet }
       { 1       ;3   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeittabelle für Manager nach Projekt;
+                      CaptionML=[DEU=Arbeitszeitnachweis für Manager nach Projekt;
                                  ENU=Manager Time Sheet by Job];
-                      ToolTipML=[DEU=Öffnet eine Liste von Arbeitszeittabellen nach Projekt.;
-                                 ENU=Open a list of time sheets by job.];
+                      ToolTipML=[DEU=Die Liste Ihrer Arbeitszeitnachweise nach Projekt öffnen.;
+                                 ENU=Open the list of your time sheets by job.];
                       ApplicationArea=#Jobs;
                       RunObject=Page 954;
                       Image=JobTimeSheet }
@@ -516,8 +575,8 @@
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Navi&gate;
                                  ENU=Navi&gate];
-                      ToolTipML=[DEU=Öffnet die Seite "Navigieren".;
-                                 ENU=Open the Navigate page.];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Suite;
                       RunObject=Page 344;
                       Image=Navigate }
@@ -572,6 +631,7 @@
                 PartType=Page }
 
     { 1907692008;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9150;
                 Visible=false;
                 Enabled=false;
@@ -579,21 +639,25 @@
                 PartType=Page }
 
     { 21  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
     { 1903012608;2;Part   ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9175;
                 Visible=false;
                 PartType=Page }
 
     { 31  ;2   ;Part      ;
+                ApplicationArea=#Advanced;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1901377608;2;Part   ;
+                ApplicationArea=#Advanced;
                 Visible=False;
                 PartType=System;
                 SystemPartID=MyNotes }

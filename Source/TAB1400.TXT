@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                                                    OptionString=[ ,Enabled,Disabled,Connected,Error] }
     { 10  ;   ;Page ID             ;Integer       ;CaptionML=[DEU=Seiten-ID;
                                                               ENU=Page ID] }
-    { 11  ;   ;Assisted Setup Page ID;Integer     ;CaptionML=[DEU=ID der Seite zur unterstützten Einrichtung;
+    { 11  ;   ;Assisted Setup Page ID;Integer     ;CaptionML=[DEU=ID der Seite zum unterstützten Setup;
                                                               ENU=Assisted Setup Page ID] }
   }
   KEYS
@@ -42,15 +42,18 @@
   {
 
     [Integration]
+    [External]
     PROCEDURE OnRegisterServiceConnection@1(VAR ServiceConnection@1000 : Record 1400);
     BEGIN
     END;
 
+    [External]
     PROCEDURE InsertServiceConnection@4(VAR ServiceConnection@1003 : Record 1400;RecordID@1000 : RecordID;ServiceName@1001 : Text;HostName@1006 : Text;PageID@1004 : Integer);
     BEGIN
       InsertServiceConnectionExtended(ServiceConnection,RecordID,ServiceName,HostName,PageID,0);
     END;
 
+    [External]
     PROCEDURE InsertServiceConnectionExtended@2(VAR ServiceConnection@1003 : Record 1400;RecordID@1000 : RecordID;ServiceName@1001 : Text;HostName@1006 : Text;PageID@1004 : Integer;AssistedSetupPageId@1002 : Integer);
     VAR
       ServiceConnectionOld@1005 : Record 1400;

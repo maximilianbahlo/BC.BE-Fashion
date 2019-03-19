@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellendiagramm - Einrichtung;
+    CaptionML=[DEU=Arbeitszeitnachweisdiagramm - Einrichtung;
                ENU=Time Sheet Chart Setup];
   }
   FIELDS
@@ -40,22 +40,26 @@
     VAR
       Text001@1000 : TextConst '@@@=Period: (date)..(date) | show by (Status or Posted) | updated (time).;DEU=Periode: %1..%2 | Anzeigen nach: %3 | Aktualisiert: %4.;ENU=Period: %1..%2 | Show by: %3 | Updated: %4.';
 
+    [External]
     PROCEDURE GetCurrentSelectionText@1() : Text[250];
     BEGIN
       EXIT(STRSUBSTNO(Text001,"Starting Date",GetEndingDate,"Show by",TIME));
     END;
 
+    [External]
     PROCEDURE SetStartingDate@2(StartingDate@1000 : Date);
     BEGIN
       "Starting Date" := StartingDate;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetEndingDate@4() : Date;
     BEGIN
       EXIT(CALCDATE('<1W>',"Starting Date") - 1);
     END;
 
+    [External]
     PROCEDURE FindPeriod@3(Which@1000 : 'Previous,Next');
     BEGIN
       CASE Which OF
@@ -67,12 +71,14 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetShowBy@5(ShowBy@1000 : Option);
     BEGIN
       "Show by" := ShowBy;
       MODIFY;
     END;
 
+    [External]
     PROCEDURE MeasureIndex2MeasureType@6(MeasureIndex@1000 : Integer) : Integer;
     BEGIN
       CASE "Show by" OF

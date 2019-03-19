@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -87,13 +87,13 @@
                                                                     BEGIN
                                                                       WorkCenter.GET("No.");
                                                                       WorkCenter.TESTFIELD(Blocked,FALSE);
-                                                                      WorkCenterTransferfields;
+                                                                      WorkCenterTransferFields;
                                                                     END;
                                                                   Type::"Machine Center":
                                                                     BEGIN
                                                                       MachineCenter.GET("No.");
                                                                       MachineCenter.TESTFIELD(Blocked,FALSE);
-                                                                      MachineCtrTransferfields;
+                                                                      MachineCtrTransferFields;
                                                                     END;
                                                                 END;
                                                               END;
@@ -341,7 +341,7 @@
       RtngComment.DELETEALL;
     END;
 
-    LOCAL PROCEDURE WorkCenterTransferfields@2();
+    LOCAL PROCEDURE WorkCenterTransferFields@2();
     BEGIN
       "Work Center No." := WorkCenter."No.";
       "Work Center Group Code" := WorkCenter."Work Center Group Code";
@@ -354,12 +354,14 @@
       IF "Move Time Unit of Meas. Code" = '' THEN
         "Move Time Unit of Meas. Code" := WorkCenter."Unit of Measure Code";
       Description := WorkCenter.Name;
+
+      OnAfterWorkCenterTransferFields(Rec,WorkCenter);
     END;
 
-    LOCAL PROCEDURE MachineCtrTransferfields@1();
+    LOCAL PROCEDURE MachineCtrTransferFields@1();
     BEGIN
       WorkCenter.GET(MachineCenter."Work Center No.");
-      WorkCenterTransferfields;
+      WorkCenterTransferFields;
 
       Description := MachineCenter.Name;
       "Setup Time" := MachineCenter."Setup Time";
@@ -377,13 +379,17 @@
       "Maximum Process Time" := MachineCenter."Maximum Process Time";
       "Concurrent Capacities" := MachineCenter."Concurrent Capacities";
       "Send-Ahead Quantity" := MachineCenter."Send-Ahead Quantity";
+
+      OnAfterMachineCtrTransferFields(Rec,WorkCenter,MachineCenter);
     END;
 
+    [External]
     PROCEDURE SetRecalcStatus@5();
     BEGIN
       Recalculate := TRUE;
     END;
 
+    [External]
     PROCEDURE CertifiedRoutingVersionExists@4(RtngHeaderNo@1000 : Code[20];CalculationDate@1003 : Date) : Boolean;
     VAR
       RtngHeader@1004 : Record 99000763;
@@ -403,6 +409,16 @@
       SETRANGE("Routing No.",RtngHeaderNo);
       SETRANGE("Version Code",RtngVersionCode);
       EXIT(FINDSET);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWorkCenterTransferFields@15(VAR RoutingLine@1000 : Record 99000764;WorkCenter@1001 : Record 99000754);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMachineCtrTransferFields@16(VAR RoutingLine@1000 : Record 99000764;WorkCenter@1001 : Record 99000754;MachineCenter@1002 : Record 99000758);
+    BEGIN
     END;
 
     BEGIN

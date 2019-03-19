@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -105,6 +105,9 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Protokolleinträge nur für gelöschte Belege löschen;
                              ENU=Delete Log Entries for Deleted Documents Only];
+                  ToolTipML=[DEU="Gibt an, ob die Stapelverarbeitung für Protokollposten nur die Belege verarbeiten soll, die bereits gelöscht wurden. ";
+                             ENU="Specifies if you want the batch job to process log entries only for the documents that have already been deleted. "];
+                  ApplicationArea=#Service;
                   SourceExpr=ProcessDeletedOnly }
 
     }

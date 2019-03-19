@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -196,6 +196,7 @@
         ERROR(Text005,TargetJobTask.TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE SetFromJobTask@3(SourceJobTask2@1000 : Record 1001);
     BEGIN
       SourceJobNo := SourceJobTask2."Job No.";
@@ -203,6 +204,7 @@
       SourceJobTaskNo := SourceJobTask2."Job Task No.";
     END;
 
+    [External]
     PROCEDURE SetToJobTask@4(TargetJobTask2@1000 : Record 1001);
     BEGIN
       TargetJobNo := TargetJobTask2."Job No.";

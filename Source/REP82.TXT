@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -214,31 +214,7 @@
                                 Window.CLOSE;
                                 LastBudgetRowNo := RowNo;
 
-                                RowNo := RowNo + 200; // Move way below the budget
-                                FOR i := 1 TO NoOfDimensions DO
-                                  IF i = BusUnitDimIndex THEN BEGIN
-                                    IF BusUnit.FINDSET THEN BEGIN
-                                      DimensionRange[1,i] := RowNo;
-                                      REPEAT
-                                        EnterCell(RowNo,1,BusUnit.Code,FALSE,FALSE,'',ExcelBuf."Cell Type"::Text);
-                                        RowNo := RowNo + 1;
-                                      UNTIL BusUnit.NEXT = 0;
-                                      DimensionRange[2,i] := RowNo - 1;
-                                    END;
-                                  END ELSE BEGIN
-                                    DimValue.SETRANGE("Dimension Code",ColumnDimCode[i]);
-                                    DimValue.SETFILTER("Dimension Value Type",'%1|%2',
-                                      DimValue."Dimension Value Type"::Standard,DimValue."Dimension Value Type"::"Begin-Total");
-                                    IF DimValue.FINDSET(FALSE,FALSE) THEN BEGIN
-                                      DimensionRange[1,i] := RowNo;
-                                      REPEAT
-                                        EnterCell(RowNo,1,DimValue.Code,FALSE,FALSE,'',ExcelBuf."Cell Type"::Text);
-                                        RowNo := RowNo + 1;
-                                      UNTIL DimValue.NEXT = 0;
-                                      DimensionRange[2,i] := RowNo - 1;
-                                    END;
-                                  END;
-
+                                EnterRangeOfValues(DimensionRange,BusUnit,DimValue);
                                 IF HasFormulaError THEN
                                   IF NOT CONFIRM(STRSUBSTNO(Text007,ExcelBuf.GetExcelReference(7))) THEN
                                     CurrReport.BREAK;
@@ -295,6 +271,10 @@
       SaveValues=Yes;
       OnOpenPage=BEGIN
                    ColumnDim := DimSelectionBuf.GetDimSelectionText(3,REPORT::"Export Budget to Excel",'');
+                   IF StartDate = 0D THEN
+                     StartDate := CALCDATE('<-CY+1D>',WORKDATE);
+                   IF (FORMAT(PeriodLength) = '') OR (FORMAT(PeriodLength) = '0D') THEN
+                     EVALUATE(PeriodLength,'<1M>');
                  END;
 
     }
@@ -308,6 +288,7 @@
                              ENU=Options] }
 
       { 1   ;2   ;Field     ;
+                  Name=StartDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Start Date];
                   ToolTipML=[DEU=Gibt das Datum an, ab dem für den Bericht oder die Stapelverarbeitung Informationen verarbeitet werden.;
@@ -316,6 +297,7 @@
                   SourceExpr=StartDate }
 
       { 5   ;2   ;Field     ;
+                  Name=NoOfPeriods;
                   CaptionML=[DEU=Anzahl Perioden;
                              ENU=No. of Periods];
                   ToolTipML=[DEU=Gibt an, wie viele Buchhaltungsperioden einbezogen werden sollen.;
@@ -324,14 +306,16 @@
                   SourceExpr=NoOfPeriods }
 
       { 3   ;2   ;Field     ;
+                  Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
-                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden an. Geben Sie für einen Monat z. B. "1M" ein.;
-                             ENU=Specifies the length of each period, for example, enter "1M" for one month.];
+                  ToolTipML=[DEU=Gibt die Periode an, für die Daten im Bericht angezeigt werden. Geben Sie z. B. "1M" für einen Monat, "30D" für 30 Tage, "3Q" für drei Quartale oder "5Y" für fünf Jahre ein.;
+                             ENU=Specifies the period for which data is shown in the report. For example, enter "1M" for one month, "30D" for thirty days, "3Q" for three quarters, or "5Y" for five years.];
                   ApplicationArea=#Suite;
                   SourceExpr=PeriodLength }
 
       { 7   ;2   ;Field     ;
+                  Name=ColumnDimensions;
                   CaptionML=[DEU=Spaltendimensionen;
                              ENU=Column Dimensions];
                   ToolTipML=[DEU=Legt Dimensionen fest, die für die Spalten gelten.;
@@ -345,6 +329,7 @@
                                 }
 
       { 10  ;2   ;Field     ;
+                  Name=IncludeTotalingFormulas;
                   CaptionML=[DEU=Summenformeln übernehmen;
                              ENU=Include Totaling Formulas];
                   ToolTipML=[DEU=Gibt an, wenn in Excel Summenformeln basierend auf den Summenfeldern im Fenster "Kontenplan" und für Dimensionswerte erstellt werden sollen.;
@@ -441,9 +426,16 @@
     END;
 
     LOCAL PROCEDURE EnterDimValue@7(ColDimIndex@1000 : Integer;DimValueCode@1001 : Code[20]);
+    VAR
+      DimFilter@1002 : Text;
     BEGIN
       IF ColumnDimCode[ColDimIndex] <> '' THEN BEGIN
         ColNo := ColNo + 1;
+        IF (DimValueCode = '') AND (ColDimIndex > BusUnitDimIndex) THEN BEGIN
+          DimFilter := GetGLBudgetEntryDimFilter(ColumnDimCode[ColDimIndex]);
+          IF GetDimValueCount(ColumnDimCode[ColDimIndex],DimFilter) = 1 THEN
+            DimValueCode := COPYSTR(DimFilter,1,MAXSTRLEN(DimValueCode));
+        END;
         EnterCell(RowNo,ColNo,DimValueCode,FALSE,FALSE,'',ExcelBuf."Cell Type"::Text);
       END;
     END;
@@ -482,6 +474,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetParameters@4(NewStartDate@1001 : Date;NewNoOfPeriods@1002 : Integer;NewPeriodLength@1003 : DateFormula;NewRoundingFactor@1000 : 'None,1,1000,1000000');
     BEGIN
       StartDate := NewStartDate;
@@ -490,11 +483,13 @@
       RoundingFactor := NewRoundingFactor;
     END;
 
+    [External]
     PROCEDURE SetFileNameSilent@9(NewFileName@1000 : Text);
     BEGIN
       ServerFileName := NewFileName;
     END;
 
+    [External]
     PROCEDURE SetTestMode@10(NewTestMode@1000 : Boolean);
     BEGIN
       TestMode := NewTestMode;
@@ -511,6 +506,76 @@
         (BudgetBuf1."Dimension Value Code 6" <> BudgetBuf2."Dimension Value Code 6") OR
         (BudgetBuf1."Dimension Value Code 7" <> BudgetBuf2."Dimension Value Code 7") OR
         (BudgetBuf1."Dimension Value Code 8" <> BudgetBuf2."Dimension Value Code 8"));
+    END;
+
+    LOCAL PROCEDURE GetGLBudgetEntryDimFilter@12(DimensionCode@1000 : Code[20]) : Text;
+    BEGIN
+      IF DimensionCode = '' THEN
+        EXIT;
+
+      CASE DimensionCode OF
+        GLSetup."Global Dimension 1 Code":
+          EXIT("G/L Budget Entry".GETFILTER("Global Dimension 1 Code"));
+        GLSetup."Global Dimension 2 Code":
+          EXIT("G/L Budget Entry".GETFILTER("Global Dimension 2 Code"));
+        GLBudgetName."Budget Dimension 1 Code":
+          EXIT("G/L Budget Entry".GETFILTER("Budget Dimension 1 Code"));
+        GLBudgetName."Budget Dimension 2 Code":
+          EXIT("G/L Budget Entry".GETFILTER("Budget Dimension 2 Code"));
+        GLBudgetName."Budget Dimension 3 Code":
+          EXIT("G/L Budget Entry".GETFILTER("Budget Dimension 3 Code"));
+        GLBudgetName."Budget Dimension 4 Code":
+          EXIT("G/L Budget Entry".GETFILTER("Budget Dimension 4 Code"));
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDimValueCount@15(DimCode@1001 : Code[20];DimFilter@1002 : Text) : Integer;
+    VAR
+      DimValue@1000 : Record 349;
+    BEGIN
+      DimValue.SETRANGE("Dimension Code",DimCode);
+      DimValue.SETFILTER("Dimension Value Type",'%1|%2',
+        DimValue."Dimension Value Type"::Standard,DimValue."Dimension Value Type"::"Begin-Total");
+      DimValue.SETFILTER(Code,DimFilter);
+      EXIT(DimValue.COUNT);
+    END;
+
+    LOCAL PROCEDURE EnterRangeOfValues@16(VAR DimensionRange@1002 : ARRAY [2,8] OF Integer;VAR BusUnit@1000 : Record 220;VAR DimValue@1001 : Record 349);
+    VAR
+      RecRef@1004 : RecordRef;
+      DimFilter@1003 : Text;
+    BEGIN
+      RowNo := RowNo + 200; // Move way below the budget
+      FOR i := 1 TO NoOfDimensions DO
+        IF i = BusUnitDimIndex THEN BEGIN
+          RecRef.GETTABLE(BusUnit);
+          EnterRange(BusUnit,DimensionRange,BusUnit.FIELDNO(Code));
+        END ELSE BEGIN
+          DimValue.SETRANGE("Dimension Code",ColumnDimCode[i]);
+          DimValue.SETFILTER("Dimension Value Type",'%1|%2',
+            DimValue."Dimension Value Type"::Standard,DimValue."Dimension Value Type"::"Begin-Total");
+          DimFilter := GetGLBudgetEntryDimFilter(ColumnDimCode[i]);
+          IF DimFilter <> '' THEN
+            DimValue.SETFILTER(Code,DimFilter);
+          EnterRange(DimValue,DimensionRange,DimValue.FIELDNO(Code));
+        END;
+    END;
+
+    LOCAL PROCEDURE EnterRange@18(RecVariant@1002 : Variant;VAR DimensionRange@1001 : ARRAY [2,8] OF Integer;FieldID@1000 : Integer);
+    VAR
+      RecRef@1003 : RecordRef;
+      FieldRef@1004 : FieldRef;
+    BEGIN
+      RecRef.GETTABLE(RecVariant);
+      IF RecRef.FINDSET THEN BEGIN
+        DimensionRange[1,i] := RowNo;
+        REPEAT
+          FieldRef := RecRef.FIELD(FieldID);
+          EnterCell(RowNo,1,FORMAT(FieldRef.VALUE),FALSE,FALSE,'',ExcelBuf."Cell Type"::Text);
+          RowNo := RowNo + 1;
+        UNTIL RecRef.NEXT = 0;
+        DimensionRange[2,i] := RowNo - 1;
+      END;
     END;
 
     BEGIN

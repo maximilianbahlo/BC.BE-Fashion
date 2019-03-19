@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       ParameterOnlyModified@1005 : Boolean;
       WasModified@1004 : Boolean;
 
+    [External]
     PROCEDURE SetFieldMapping@1(VAR TempIntegrationFieldMapping@1000 : TEMPORARY Record 5337);
     BEGIN
       IF TempParameterTempIntegrationFieldMapping.ISEMPTY THEN
@@ -30,6 +31,7 @@
       TempParameterTempIntegrationFieldMapping.COPY(TempIntegrationFieldMapping,TRUE);
     END;
 
+    [External]
     PROCEDURE SetParameters@4(VAR SourceRecordRef@1002 : RecordRef;VAR DestinationRecordRef@1001 : RecordRef;OnlyTransferModifiedFields@1003 : Boolean);
     BEGIN
       ParameterSourceRecordRef := SourceRecordRef;
@@ -37,6 +39,7 @@
       ParameterOnlyModified := OnlyTransferModifiedFields;
     END;
 
+    [External]
     PROCEDURE GetWasModified@8() : Boolean;
     BEGIN
       EXIT(WasModified);
@@ -136,6 +139,7 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnTransferFieldData@10(SourceFieldRef@1002 : FieldRef;DestinationFieldRef@1001 : FieldRef;VAR NewValue@1000 : Variant;VAR IsValueFound@1004 : Boolean;VAR NeedsConversion@1003 : Boolean);
     BEGIN
     END;

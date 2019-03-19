@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ENU=Sales - Quote];
     OnInitReport=BEGIN
                    GLSetup.GET;
+                   CompanyInfo.SETAUTOCALCFIELDS(Picture);
                    CompanyInfo.GET;
                    SalesSetup.GET;
                    CompanyInfo.VerifyAndSetPaymentInfo;
@@ -28,6 +29,7 @@
                 END;
 
     PreviewMode=PrintLayout;
+    DefaultLayout=Word;
     WordMergeDataItem=Header;
   }
   DATASET
@@ -38,6 +40,10 @@
                                  WHERE(Document Type=CONST(Quote));
                ReqFilterHeadingML=[DEU=Verkaufsangebot;
                                    ENU=Sales Quote];
+               OnPreDataItem=BEGIN
+                               FirstLineHasBeenOutput := FALSE;
+                             END;
+
                OnAfterGetRecord=VAR
                                   CurrencyExchangeRate@1000 : Record 330;
                                   ArchiveManagement@1001 : Codeunit 5063;
@@ -53,8 +59,9 @@
                                   Line.CalcVATAmountLines(0,Header,Line,VATAmountLine);
                                   Line.UpdateVATOnLines(0,Header,Line,VATAmountLine);
 
-                                  IF NOT CurrReport.PREVIEW THEN
-                                    CODEUNIT.RUN(CODEUNIT::"Sales-Printed",Header);
+                                  IF "Language Code" = '' THEN
+                                    IF IdentityManagement.IsInvAppId THEN
+                                      "Language Code" := Language.GetUserLanguage;
 
                                   CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
 
@@ -131,6 +138,12 @@
 
     { 4   ;1   ;Column  ;CompanyAddress6     ;
                SourceExpr=CompanyAddr[6] }
+
+    { 151 ;1   ;Column  ;CompanyAddress7     ;
+               SourceExpr=CompanyAddr[7] }
+
+    { 154 ;1   ;Column  ;CompanyAddress8     ;
+               SourceExpr=CompanyAddr[8] }
 
     { 65  ;1   ;Column  ;CompanyHomePage     ;
                SourceExpr=CompanyInfo."Home Page" }
@@ -324,6 +337,12 @@
     { 140 ;1   ;Column  ;DueDate_Lbl         ;
                SourceExpr=FIELDCAPTION("Due Date") }
 
+    { 146 ;1   ;Column  ;QuoteValidToDate    ;
+               SourceExpr=FORMAT("Quote Valid Until Date",0,4) }
+
+    { 144 ;1   ;Column  ;QuoteValidToDate_Lbl;
+               SourceExpr=QuoteValidToDateLbl }
+
     { 50  ;1   ;Column  ;DocumentNo          ;
                SourceExpr="No." }
 
@@ -377,6 +396,30 @@
 
     { 36  ;1   ;Column  ;EMail_Lbl           ;
                SourceExpr=EMailLbl }
+
+    { 131 ;1   ;Column  ;Estimate_Lbl        ;
+               SourceExpr=EstimateLbl }
+
+    { 150 ;1   ;Column  ;YourEstimate_Lbl    ;
+               SourceExpr=YourEstimateLbl }
+
+    { 132 ;1   ;Column  ;EstimateBody_Lbl    ;
+               SourceExpr=EstimateBodyLbl }
+
+    { 155 ;1   ;Column  ;From_Lbl            ;
+               SourceExpr=FromLbl }
+
+    { 156 ;1   ;Column  ;EstimateFor_Lbl     ;
+               SourceExpr=EstimateForLbl }
+
+    { 157 ;1   ;Column  ;Questions_Lbl       ;
+               SourceExpr=QuestionsLbl }
+
+    { 158 ;1   ;Column  ;Contact_Lbl         ;
+               SourceExpr=CompanyInfo.GetContactUsText }
+
+    { 159 ;1   ;Column  ;Thanks_Lbl          ;
+               SourceExpr=ThanksLbl }
 
     { 43  ;1   ;Column  ;HomePage_Lbl        ;
                SourceExpr=HomePageLbl }
@@ -449,7 +492,6 @@
                                TransHeaderAmount := 0;
                                PrevLineAmount := 0;
                                FirstLineHasBeenOutput := FALSE;
-                               CompanyInfo.CALCFIELDS(Picture);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -471,6 +513,8 @@
                                   TotalAmountVAT += "Amount Including VAT" - Amount;
                                   TotalAmountInclVAT += "Amount Including VAT";
                                   TotalPaymentDiscOnVAT += -("Line Amount" - "Inv. Discount Amount" - "Amount Including VAT");
+
+                                  FormatDocument.SetSalesLine(Line,FormattedQuantity,FormattedUnitPrice,FormattedVATPct);
 
                                   IF FirstLineHasBeenOutput THEN
                                     CLEAR(CompanyInfo.Picture);
@@ -535,7 +579,7 @@
                SourceExpr=PostedShipmentDateLbl }
 
     { 66  ;2   ;Column  ;Quantity_Line       ;
-               SourceExpr=Quantity }
+               SourceExpr=FormattedQuantity }
 
     { 127 ;2   ;Column  ;Quantity_Line_Lbl   ;
                SourceExpr=FIELDCAPTION(Quantity) }
@@ -544,7 +588,7 @@
                SourceExpr=FORMAT(Type) }
 
     { 88  ;2   ;Column  ;UnitPrice           ;
-               SourceExpr="Unit Price";
+               SourceExpr=FormattedUnitPrice;
                AutoFormatType=2;
                AutoFormatExpr="Currency Code" }
 
@@ -564,7 +608,7 @@
                SourceExpr=FIELDCAPTION("VAT Identifier") }
 
     { 164 ;2   ;Column  ;VATPct_Line         ;
-               SourceExpr="VAT %" }
+               SourceExpr=FormattedVATPct }
 
     { 165 ;2   ;Column  ;VATPct_Line_Lbl     ;
                SourceExpr=FIELDCAPTION("VAT %") }
@@ -573,6 +617,18 @@
                SourceExpr=TransHeaderAmount;
                AutoFormatType=1;
                AutoFormatExpr="Currency Code" }
+
+    { 300 ;2   ;Column  ;Unit_Lbl            ;
+               SourceExpr=UnitLbl }
+
+    { 235 ;2   ;Column  ;Qty_Lbl             ;
+               SourceExpr=QtyLbl }
+
+    { 236 ;2   ;Column  ;Price_Lbl           ;
+               SourceExpr=PriceLbl }
+
+    { 237 ;2   ;Column  ;PricePer_Lbl        ;
+               SourceExpr=PricePerLbl }
 
     { 32  ;1   ;DataItem;WorkDescriptionLines;
                DataItemTable=Table2000000026;
@@ -839,8 +895,8 @@
                   Name=ArchiveDocument;
                   CaptionML=[DEU=Beleg archivieren;
                              ENU=Archive Document];
-                  ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Drucken archiviert wird.;
-                             ENU=Specifies if the document is archived after you print it.];
+                  ToolTipML=[DEU=Gibt an, ob der Beleg nach dem Anzeigen der Vorschau oder nach dem Drucken archiviert wird.;
+                             ENU=Specifies if the document is archived after you preview or print it.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
@@ -858,6 +914,8 @@
   {
     VAR
       SalesConfirmationLbl@1004 : TextConst 'DEU=Verkaufsangebot;ENU=Sales Quote';
+      YourEstimateLbl@1097 : TextConst 'DEU=Ihre Schätzung;ENU=Your Estimate';
+      EstimateLbl@1060 : TextConst 'DEU=Schätzung;ENU=Estimate';
       SalespersonLbl@1003 : TextConst 'DEU=Vertriebsmitarbeiter;ENU=Sales person';
       CompanyInfoBankAccNoLbl@1045 : TextConst 'DEU=Kontonr.;ENU=Account No.';
       CompanyInfoBankNameLbl@1046 : TextConst 'DEU=Bank;ENU=Bank';
@@ -868,7 +926,7 @@
       HomePageLbl@1070 : TextConst 'DEU=Homepage;ENU=Home Page';
       InvDiscBaseAmtLbl@1071 : TextConst 'DEU=Rechnungsrab.-Bem.grundlage;ENU=Invoice Discount Base Amount';
       InvDiscountAmtLbl@1072 : TextConst 'DEU=Rechnungsrabatt;ENU=Invoice Discount';
-      InvNoLbl@1073 : TextConst 'DEU=Angebotsnr.;ENU=Quote No.';
+      InvNoLbl@1073 : TextConst 'DEU=Nr.;ENU=No.';
       LineAmtAfterInvDiscLbl@1074 : TextConst 'DEU=Skonto auf MwSt.;ENU=Payment Discount on VAT';
       LocalCurrencyLbl@1076 : TextConst 'DEU=Landeswährung;ENU=Local Currency';
       PageLbl@1077 : TextConst 'DEU=Seite;ENU=Page';
@@ -881,6 +939,7 @@
       ShptMethodDescLbl@1086 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       SubtotalLbl@1087 : TextConst 'DEU=Zw.summe;ENU=Subtotal';
       TotalLbl@1088 : TextConst 'DEU=Gesamt;ENU=Total';
+      UnitLbl@1066 : TextConst 'DEU=Einheit;ENU=Unit';
       VATAmtSpecificationLbl@1037 : TextConst 'DEU=MwSt.-Betrag - Spezifikation;ENU=VAT Amount Specification';
       VATAmtLbl@1091 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
       VATAmountLCYLbl@1027 : TextConst 'DEU=MwSt.-Betrag (MW);ENU=VAT Amount (LCY)';
@@ -904,6 +963,7 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1058 : Codeunit 368;
       SegManagement@1020 : Codeunit 5051;
+      IdentityManagement@1036 : Codeunit 9801;
       PostedShipmentDate@1044 : Date;
       WorkDescriptionLine@1001 : Text;
       CustAddr@1021 : ARRAY [8] OF Text[50];
@@ -914,6 +974,9 @@
       TotalExclVATText@1029 : Text[50];
       TotalInclVATText@1030 : Text[50];
       LineDiscountPctText@1005 : Text;
+      FormattedVATPct@1082 : Text;
+      FormattedUnitPrice@1080 : Text;
+      FormattedQuantity@1075 : Text;
       MoreLines@1031 : Boolean;
       ShowWorkDescription@1006 : Boolean;
       CopyText@1034 : Text[30];
@@ -940,10 +1003,19 @@
       PrevLineAmount@1033 : Decimal;
       NoFilterSetErr@1043 : TextConst 'DEU=Sie müssen mindestens einen Filter angeben, um zu verhindern, dass versehentlich alle Belege gedruckt werden.;ENU=You must specify one or more filters to avoid accidently printing all documents.';
       PmtDiscText@1051 : Text;
+      FromLbl@1103 : TextConst 'DEU=Von;ENU=From';
+      EstimateForLbl@1102 : TextConst 'DEU=Schätzung für;ENU=Estimate for';
+      QuestionsLbl@1099 : TextConst 'DEU=Fragen?;ENU=Questions?';
+      ThanksLbl@1098 : TextConst 'DEU=Danke!;ENU=Thank You!';
       GreetingLbl@1057 : TextConst 'DEU=Hallo;ENU=Hello';
       ClosingLbl@1056 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Sincerely';
       PmtDiscTxt@1055 : TextConst '@@@="%1 = Discount Due Date %2 = value of Payment Discount % ";DEU=Falls die Zahlung vor dem %1 eingeht, haben Sie Anspruch auf 2 % Skonto.;ENU=If we receive the payment before %1, you are eligible for a 2% payment discount.';
       BodyLbl@1054 : TextConst 'DEU=Vielen Dank für Ihre Anfrage. Ihr Angebot ist an diese Nachricht angehängt.;ENU=Thank you for your business. Your quote is attached to this message.';
+      EstimateBodyLbl@1067 : TextConst 'DEU=Anbei erhalten Sie unsere zugesagte Schätzung. Einzelheiten finden Sie in der beigefügten Schätzung.;ENU=As promised, here''s our estimate. Please see the attached estimate for details.';
+      QuoteValidToDateLbl@1069 : TextConst 'DEU=Gültig bis;ENU=Valid until';
+      QtyLbl@1092 : TextConst '@@@=Short form of Quantity;DEU=Menge;ENU=Qty';
+      PriceLbl@1090 : TextConst 'DEU=Preis;ENU=Price';
+      PricePerLbl@1083 : TextConst 'DEU=Preis pro;ENU=Price per';
 
     LOCAL PROCEDURE InitLogInteraction@1();
     BEGIN
@@ -963,7 +1035,7 @@
     LOCAL PROCEDURE FormatDocumentFields@2(SalesHeader@1000 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
-        FormatDocument.SetTotalLabels("Currency Code",TotalText,TotalInclVATText,TotalExclVATText);
+        FormatDocument.SetTotalLabels(GetCurrencySymbol,TotalText,TotalInclVATText,TotalExclVATText);
         FormatDocument.SetSalesPerson(SalespersonPurchaser,"Salesperson Code",SalesPersonText);
         FormatDocument.SetPaymentTerms(PaymentTerms,"Payment Terms Code","Language Code");
         FormatDocument.SetPaymentMethod(PaymentMethod,"Payment Method Code");
@@ -996,7 +1068,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1004,6 +1076,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>b23244e3-9790-4712-be0f-6041ac5f0e69</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -1395,9 +1468,6 @@
         <Field Name="Quantity_Line">
           <DataField>Quantity_Line</DataField>
         </Field>
-        <Field Name="Quantity_LineFormat">
-          <DataField>Quantity_LineFormat</DataField>
-        </Field>
         <Field Name="Quantity_Line_Lbl">
           <DataField>Quantity_Line_Lbl</DataField>
         </Field>
@@ -1406,9 +1476,6 @@
         </Field>
         <Field Name="UnitPrice">
           <DataField>UnitPrice</DataField>
-        </Field>
-        <Field Name="UnitPriceFormat">
-          <DataField>UnitPriceFormat</DataField>
         </Field>
         <Field Name="UnitPrice_Lbl">
           <DataField>UnitPrice_Lbl</DataField>
@@ -1427,9 +1494,6 @@
         </Field>
         <Field Name="VATPct_Line">
           <DataField>VATPct_Line</DataField>
-        </Field>
-        <Field Name="VATPct_LineFormat">
-          <DataField>VATPct_LineFormat</DataField>
         </Field>
         <Field Name="VATPct_Line_Lbl">
           <DataField>VATPct_Line_Lbl</DataField>
@@ -1682,7 +1746,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerPostalBarCode.Value</Value>
+                                                    <Value>=Fields!CustomerPostalBarCode.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>14pt</FontSize>
@@ -1721,7 +1785,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocumentTitle_Lbl.Value</Value>
+                                                    <Value>=Fields!DocumentTitle_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>14pt</FontSize>
@@ -1761,7 +1825,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1803,7 +1867,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress1.Value</Value>
+                                                    <Value>=Fields!CustomerAddress1.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1836,7 +1900,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1866,7 +1930,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyAddress1.Value</Value>
+                                                    <Value>=Fields!CompanyAddress1.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1906,7 +1970,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress2.Value</Value>
+                                                    <Value>=Fields!CustomerAddress2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1939,7 +2003,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1969,7 +2033,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyAddress2.Value</Value>
+                                                    <Value>=Fields!CompanyAddress2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2008,7 +2072,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress3.Value</Value>
+                                                    <Value>=Fields!CustomerAddress3.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2040,7 +2104,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2069,7 +2133,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyAddress3.Value</Value>
+                                                    <Value>=Fields!CompanyAddress3.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2108,7 +2172,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress4.Value</Value>
+                                                    <Value>=Fields!CustomerAddress4.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2141,7 +2205,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2170,7 +2234,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyAddress4.Value</Value>
+                                                    <Value>=Fields!CompanyAddress4.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2210,7 +2274,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress5.Value</Value>
+                                                    <Value>=Fields!CustomerAddress5.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2243,7 +2307,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2273,7 +2337,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyAddress5.Value</Value>
+                                                    <Value>=Fields!CompanyAddress5.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2313,7 +2377,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress6.Value</Value>
+                                                    <Value>=Fields!CustomerAddress6.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2346,7 +2410,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2376,7 +2440,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyAddress6.Value</Value>
+                                                    <Value>=Fields!CompanyAddress6.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2416,7 +2480,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress7.Value</Value>
+                                                    <Value>=Fields!CustomerAddress7.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2449,7 +2513,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2479,7 +2543,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyLegalOffice_Lbl.Value</Value>
+                                                    <Value>=Fields!CompanyLegalOffice_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2510,7 +2574,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyLegalOffice.Value</Value>
+                                                    <Value>=Fields!CompanyLegalOffice.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2548,7 +2612,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CustomerAddress8.Value</Value>
+                                                    <Value>=Fields!CustomerAddress8.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2581,7 +2645,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2611,7 +2675,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SalesPersonBlank_Lbl.Value</Value>
+                                                    <Value>=Fields!SalesPersonBlank_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2642,7 +2706,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SalesPersonName.Value</Value>
+                                                    <Value>=Fields!SalesPersonName.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2680,7 +2744,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!YourReference__Lbl.Value</Value>
+                                                    <Value>=Fields!YourReference__Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2711,7 +2775,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!YourReference.Value</Value>
+                                                    <Value>=Fields!YourReference.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2744,7 +2808,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2774,7 +2838,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!EMail_Lbl.Value</Value>
+                                                    <Value>=Fields!EMail_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2807,7 +2871,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyEMail.Value</Value>
+                                                    <Value>=Fields!CompanyEMail.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2845,7 +2909,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!BilltoCustomerNo_Lbl.Value</Value>
+                                                    <Value>=Fields!BilltoCustomerNo_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2876,7 +2940,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!BilltoCustumerNo.Value</Value>
+                                                    <Value>=Fields!BilltoCustumerNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2909,7 +2973,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2940,7 +3004,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!HomePage_Lbl.Value</Value>
+                                                    <Value>=Fields!HomePage_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -2973,7 +3037,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyHomePage.Value</Value>
+                                                    <Value>=Fields!CompanyHomePage.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3011,7 +3075,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATRegistrationNo_Lbl.Value</Value>
+                                                    <Value>=Fields!VATRegistrationNo_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3042,7 +3106,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATRegistrationNo.Value</Value>
+                                                    <Value>=Fields!VATRegistrationNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3075,7 +3139,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3106,7 +3170,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyPhoneNo_Lbl.Value</Value>
+                                                    <Value>=Fields!CompanyPhoneNo_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3137,7 +3201,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyPhoneNo.Value</Value>
+                                                    <Value>=Fields!CompanyPhoneNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3175,7 +3239,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GlobalLocationNumber_Lbl.Value</Value>
+                                                    <Value>=Fields!GlobalLocationNumber_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3206,7 +3270,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!GlobalLocationNumber.Value</Value>
+                                                    <Value>=Fields!GlobalLocationNumber.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3239,7 +3303,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3270,7 +3334,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyRegistrationNumber_Lbl.Value</Value>
+                                                    <Value>=Fields!CompanyRegistrationNumber_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3304,7 +3368,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyRegistrationNumber.Value</Value>
+                                                    <Value>=Fields!CompanyRegistrationNumber.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3342,7 +3406,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocumentNo_Lbl.Value</Value>
+                                                    <Value>=Fields!DocumentNo_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3373,7 +3437,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocumentNo.Value</Value>
+                                                    <Value>=Fields!DocumentNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3406,7 +3470,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3437,7 +3501,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyBankName.Value</Value>
+                                                    <Value>=Fields!CompanyBankName.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3468,21 +3532,21 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyBankBranchNo.Value</Value>
+                                                    <Value>=Fields!CompanyBankBranchNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                     </Style>
                                                   </TextRun>
                                                   <TextRun>
-                                                    <Value xml:space="preserve" EvaluationMode="Auto"> </Value>
+                                                    <Value xml:space="preserve"> </Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                     </Style>
                                                   </TextRun>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyBankAccountNo.Value</Value>
+                                                    <Value>=Fields!CompanyBankAccountNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3520,7 +3584,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocumentDate_Lbl.Value</Value>
+                                                    <Value>=Fields!DocumentDate_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3550,7 +3614,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocumentDate.Value</Value>
+                                                    <Value>=Fields!DocumentDate.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3582,7 +3646,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3613,7 +3677,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyGiroNo_Lbl.Value</Value>
+                                                    <Value>=Fields!CompanyGiroNo_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3644,7 +3708,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyGiroNo.Value</Value>
+                                                    <Value>=Fields!CompanyGiroNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3682,7 +3746,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DueDate_Lbl.Value</Value>
+                                                    <Value>=Fields!DueDate_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3712,7 +3776,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DueDate.Value</Value>
+                                                    <Value>=Fields!DueDate.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3744,7 +3808,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3775,7 +3839,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyIBAN_Lbl.Value</Value>
+                                                    <Value>=Fields!CompanyIBAN_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3806,7 +3870,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyIBAN.Value</Value>
+                                                    <Value>=Fields!CompanyIBAN.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3844,7 +3908,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PaymentTermsDescription_Lbl.Value</Value>
+                                                    <Value>=Fields!PaymentTermsDescription_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3874,7 +3938,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PaymentTermsDescription.Value</Value>
+                                                    <Value>=Fields!PaymentTermsDescription.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3906,7 +3970,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3936,7 +4000,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanySWIFT_Lbl.Value</Value>
+                                                    <Value>=Fields!CompanySWIFT_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3969,7 +4033,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanySWIFT.Value</Value>
+                                                    <Value>=Fields!CompanySWIFT.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4007,7 +4071,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PaymentMethodDescription_Lbl.Value</Value>
+                                                    <Value>=Fields!PaymentMethodDescription_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4037,7 +4101,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PaymentMethodDescription.Value</Value>
+                                                    <Value>=Fields!PaymentMethodDescription.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4069,7 +4133,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4100,7 +4164,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4133,7 +4197,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4171,7 +4235,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!LegalEntityType_Lbl.Value</Value>
+                                                    <Value>=Fields!LegalEntityType_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4201,7 +4265,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!LegalEntityType.Value</Value>
+                                                    <Value>=Fields!LegalEntityType.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4233,7 +4297,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4264,7 +4328,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4297,7 +4361,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4335,7 +4399,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipmentMethodDescription_Lbl.Value</Value>
+                                                    <Value>=Fields!ShipmentMethodDescription_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4365,7 +4429,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipmentMethodDescription.Value</Value>
+                                                    <Value>=Fields!ShipmentMethodDescription.Value</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4397,7 +4461,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4428,7 +4492,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4461,7 +4525,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4593,7 +4657,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ItemNo_Line_Lbl.Value</Value>
+                                                    <Value>=Fields!ItemNo_Line_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4628,7 +4692,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_Line_Lbl.Value</Value>
+                                                    <Value>=Fields!Description_Line_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4663,7 +4727,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Quantity_Line_Lbl.Value</Value>
+                                                    <Value>=Fields!Quantity_Line_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4700,7 +4764,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!UnitOfMeasure_Lbl.Value</Value>
+                                                    <Value>=Fields!UnitOfMeasure_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4735,7 +4799,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!UnitPrice_Lbl.Value</Value>
+                                                    <Value>=Fields!UnitPrice_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4772,7 +4836,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4807,7 +4871,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATPct_Line_Lbl.Value</Value>
+                                                    <Value>=Fields!VATPct_Line_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4844,7 +4908,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!LineAmount_Line_Lbl.Value</Value>
+                                                    <Value>=Fields!LineAmount_Line_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4886,7 +4950,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4917,7 +4981,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_Line.Value</Value>
+                                                    <Value>=Fields!Description_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4952,7 +5016,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4983,7 +5047,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5014,7 +5078,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5050,7 +5114,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ItemNo_Line.Value</Value>
+                                                    <Value>=Fields!ItemNo_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5081,7 +5145,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_Line.Value</Value>
+                                                    <Value>=Fields!Description_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5112,7 +5176,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Quantity_Line.Value</Value>
+                                                    <Value>=Fields!Quantity_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5145,7 +5209,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!UnitOfMeasure.Value</Value>
+                                                    <Value>=Fields!UnitOfMeasure.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5176,11 +5240,10 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!UnitPrice.Value</Value>
+                                                    <Value>=Fields!UnitPrice.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!UnitPriceFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -5210,7 +5273,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!LineDiscountPercentText_Line.Value</Value>
+                                                    <Value>=Fields!LineDiscountPercentText_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5243,11 +5306,10 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATPct_Line.Value</Value>
+                                                    <Value>=Fields!VATPct_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!VATPct_LineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -5275,7 +5337,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!LineAmount_Line.Value</Value>
+                                                    <Value>=Fields!LineAmount_Line.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5410,7 +5472,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmountSpecification_Lbl.Value</Value>
+                                                    <Value>=Fields!VATAmountSpecification_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5444,7 +5506,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5477,7 +5539,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5510,7 +5572,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5543,7 +5605,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5581,7 +5643,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATIdentifier_Lbl.Value</Value>
+                                                    <Value>=Fields!VATIdentifier_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5618,7 +5680,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATPercentage_Lbl.Value</Value>
+                                                    <Value>=Fields!VATPercentage_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5657,7 +5719,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATBase_Lbl.Value</Value>
+                                                    <Value>=Fields!VATBase_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5697,7 +5759,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmount_Lbl.Value</Value>
+                                                    <Value>=Fields!VATAmount_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5737,7 +5799,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATBaseLCY_VATAmountLine_Lbl.Value</Value>
+                                                    <Value>=Fields!VATBaseLCY_VATAmountLine_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5777,7 +5839,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmountLCY_VATAmountLine_Lbl.Value</Value>
+                                                    <Value>=Fields!VATAmountLCY_VATAmountLine_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5822,7 +5884,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATIdentifier_VatAmountLine.Value</Value>
+                                                    <Value>=Fields!VATIdentifier_VatAmountLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5853,7 +5915,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATPct_VatAmountLine.Value</Value>
+                                                    <Value>=Fields!VATPct_VatAmountLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5884,7 +5946,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATBase_VatAmountLine.Value</Value>
+                                                    <Value>=Fields!VATBase_VatAmountLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5918,7 +5980,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmount_VatAmountLine.Value</Value>
+                                                    <Value>=Fields!VATAmount_VatAmountLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5952,7 +6014,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATBaseLCY_VATAmountLine.Value</Value>
+                                                    <Value>=Fields!VATBaseLCY_VATAmountLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5986,7 +6048,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmountLCY_VATAmountLine.Value</Value>
+                                                    <Value>=Fields!VATAmountLCY_VATAmountLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6025,7 +6087,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6056,7 +6118,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6087,7 +6149,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Sum(Fields!VATBase_VatAmountLine.Value)</Value>
+                                                    <Value>=Sum(Fields!VATBase_VatAmountLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6127,7 +6189,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Sum(Fields!VATAmount_VatAmountLine.Value)</Value>
+                                                    <Value>=Sum(Fields!VATAmount_VatAmountLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6167,7 +6229,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Sum(Fields!VATBaseLCY_VATAmountLine.Value)</Value>
+                                                    <Value>=Sum(Fields!VATBaseLCY_VATAmountLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6207,7 +6269,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Sum(Fields!VATAmountLCY_VATAmountLine.Value)</Value>
+                                                    <Value>=Sum(Fields!VATAmountLCY_VATAmountLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6331,7 +6393,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!ShipToAddress_Lbl.Value)</Value>
+                                                    <Value>=First(Fields!ShipToAddress_Lbl.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6373,7 +6435,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SelltoCustomerNo_Lbl.Value</Value>
+                                                    <Value>=Fields!SelltoCustomerNo_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6407,7 +6469,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!SelltoCustomerNo.Value)</Value>
+                                                    <Value>=First(Fields!SelltoCustomerNo.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6445,7 +6507,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6484,7 +6546,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress1.Value</Value>
+                                                    <Value>=Fields!ShipToAddress1.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6525,7 +6587,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress2.Value</Value>
+                                                    <Value>=Fields!ShipToAddress2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6566,7 +6628,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress3.Value</Value>
+                                                    <Value>=Fields!ShipToAddress3.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6606,7 +6668,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress4.Value</Value>
+                                                    <Value>=Fields!ShipToAddress4.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6647,7 +6709,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress5.Value</Value>
+                                                    <Value>=Fields!ShipToAddress5.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6688,7 +6750,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress6.Value</Value>
+                                                    <Value>=Fields!ShipToAddress6.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6729,7 +6791,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress7.Value</Value>
+                                                    <Value>=Fields!ShipToAddress7.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6770,7 +6832,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddress8.Value</Value>
+                                                    <Value>=Fields!ShipToAddress8.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6901,7 +6963,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Subtotal_Lbl.Value</Value>
+                                                    <Value>=Fields!Subtotal_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6936,7 +6998,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalSubTotal.Value)</Value>
+                                                    <Value>=Last(Fields!TotalSubTotal.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6976,7 +7038,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!InvoiceDiscountAmount_Lbl.Value</Value>
+                                                    <Value>=Fields!InvoiceDiscountAmount_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7010,7 +7072,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalInvoiceDiscountAmount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalInvoiceDiscountAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7049,7 +7111,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalExcludingVATText.Value)</Value>
+                                                    <Value>=Last(Fields!TotalExcludingVATText.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7084,7 +7146,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalSubTotalMinusInvoiceDiscount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalSubTotalMinusInvoiceDiscount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7124,7 +7186,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmount_Lbl.Value</Value>
+                                                    <Value>=Fields!VATAmount_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7158,7 +7220,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalVATAmount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalVATAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7197,7 +7259,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalIncludingVATText.Value)</Value>
+                                                    <Value>=Last(Fields!TotalIncludingVATText.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7232,7 +7294,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalAmountIncludingVAT.Value)</Value>
+                                                    <Value>=Last(Fields!TotalAmountIncludingVAT.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7274,7 +7336,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7306,7 +7368,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7338,7 +7400,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7370,7 +7432,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7411,7 +7473,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!VATAmount_Lbl.Value</Value>
+                                                    <Value>=Fields!VATAmount_Lbl.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7445,7 +7507,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalVATAmount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalVATAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7484,7 +7546,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalExcludingVATText.Value)</Value>
+                                                    <Value>=Last(Fields!TotalExcludingVATText.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7519,7 +7581,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalNetAmount.Value)</Value>
+                                                    <Value>=Last(Fields!TotalNetAmount.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7611,7 +7673,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!CompanyLegalStatement.Value</Value>
+                                      <Value>=Fields!CompanyLegalStatement.Value</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -7657,7 +7719,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!WorkDescriptionLine.Value</Value>
+                                                    <Value>=Fields!WorkDescriptionLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -7915,7 +7977,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=First(Fields!Page_Lbl.Value, "DataSet_Result")</Value>
+                      <Value>=First(Fields!Page_Lbl.Value, "DataSet_Result")</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7923,7 +7985,7 @@
                       </Style>
                     </TextRun>
                     <TextRun>
-                      <Value xml:space="preserve" EvaluationMode="Auto"> </Value>
+                      <Value xml:space="preserve"> </Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7931,7 +7993,7 @@
                       </Style>
                     </TextRun>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!PageNumber</Value>
+                      <Value>=Globals!PageNumber</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7939,7 +8001,7 @@
                       </Style>
                     </TextRun>
                     <TextRun>
-                      <Value EvaluationMode="Auto"> / </Value>
+                      <Value> / </Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7947,7 +8009,7 @@
                       </Style>
                     </TextRun>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!TotalPages</Value>
+                      <Value>=Globals!TotalPages</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -8061,7 +8123,7 @@ End Function
     7C2Qv8c05NFSWRxcjjsbz4xmnfVy9dnU3jsoXUkRk9APiAcik7wSRUxe0seLW+JpZIKzWgqISQearJLzs+UT1AzNIV1WrfYMi9AxKRHbe0p1VkLDtC9bEKaTS9UwNKUqaMuyNw==
     VgCNgmBB1ZyDJHuc3prHRK250U+7Fv7CLfO8yuBBZtsGBB6RoCUwDsowMlUAGs5dHfqGiNDj+uGlSwNFLbVmqhu+mawMHcp/WjZTTj1p7Goz1dFJX9vkb1zKg+BC4tzAgFjHEg==
     ufSQS4Ep29QwmRghmwunJrKtRtm8GrXRhO9PKK0QmsiayX+7sf44C7cDknhwS0bIGonTTL4l5+ujr60zuXap/wGbZ0A0u3mWwwy0JhGcfpFak7hyurN+xTAgNgt3p78M9rfEaQ==
-    BmjOzhbWruzB0QTde6WTLwAAAP//AwBQSwMEFAAGAAgAj3TsSD93bMqPEQAAldgAABEAAAB3b3JkL2RvY3VtZW50LnhtbO1dWXPbSnb+KyrmYZ502fuiGnkK61xXfD0a27mTVA==
+    BmjOzhbWruzB0QTde6WTLwAAAP//AwBQSwMEFAAGAAgASYeaSj93bMqPEQAAldgAABEAAAB3b3JkL2RvY3VtZW50LnhtbO1dWXPbSnb+KyrmYZ502fuiGnkK61xXfD0a27mTVA==
     KuWCSUhiTBIsAJKsm8ovy0N+Uv5CDjaSAEEKJCEJsPhCYutG9+nzna1PN/7vf/73z3/5MZue3fthNAnmlwP8Cxqc+fNRMJ7Mby4Hd/H1uRqcRbE3H3vTYO5fDh79aPCXd39+uA==
     GAeju5k/j8+ggnl08bAYXQ5u43hxMRxGo1t/5kW/zCajMIiC6/iXUTAbBtfXk5E/fAjC8ZAgjNKjRRiM/CiCt1ne/N6LBnl1ox/NahuH3gMUTipkw9GtF8b+j6KO2WaLgoU/hw==
     m9dBOPNiOA1vhjMv/H63OIc6F148+TaZTuJHqA6JopoA6BDOL/IqzpfNSIpcZM3I/4oSYZP3ZkXsnIrpG4ehP4U2BPPodrJYkmJ2aG1w87ao5H5XJ+5n08FyGDE7bhztbERWFQ==
@@ -8106,7 +8168,7 @@ End Function
     n+MwWFXz9Kf2MhMx+3s/H03vElfld+NLkvnVRqREC6oYQW87UpIRuXRWpfWzOlb7cMuwXOwZoilJwefZ4aorAN6L2i24fc0lQfyulvteIOjTurTKPN31nrSRFiowR1jxt72BXg==
     jbzapHavJVYP9t7rjjCr32Gv4yJuk2GfMQaWfzPvqY8abl8svDkk331/8XH5BccoGxAo6V3HPhCn+Kz3stvRHyshlt+J/rCiysXqoGTdhEf9ESBwe/OTyfaK13ebioxP/rUf+g==
     85G/4uSsV4OzEAQrsMz7cfFZs+sAhFOjEoX43faO9NNwa88vNyzY9oqNAsslnTef/8hFAtYo9W9u0+UBVGdQH0PppTa4AWQmdQaLywEX6dMpJJZnmchYniaf0Utjkal8yHqzvA==
-    mbV1eXpzF6enRVdAykQrobL6OFw8iaf+1U12Agop+SBc8qrJ3L+axCNoPRVLEZSNa3r4LRg/pgdQ5i751PC7/wdQSwMEFAAGAAgAj3TsSBc+5re/BwAAayUAABAAAAB3b3JkLw==
+    mbV1eXpzF6enRVdAykQrobL6OFw8iaf+1U12Agop+SBc8qrJ3L+axCNoPRVLEZSNa3r4LRg/pgdQ5i751PC7/wdQSwMEFAAGAAgASYeaShc+5re/BwAAayUAABAAAAB3b3JkLw==
     aGVhZGVyMi54bWztWm1z6rgV/ise98POdIZry9jYMJfsgIHczCYpJeluZ9rOHWELcK9teSRBkt3ZX9YP/Un9Cz2SLQMBskCSfWn3A1hv5znv0kHmP//698evH7PUWBHGE5p3TQ==
     9ME2DZJHNE7yeddcilkjMA0ucB7jlOakaz4Rbn598fGhs4iZAbQ57+CuuRCi6FgWjxYkw/wDLUgOczPKMiygy+ZWzPADYGap5dh2y8pwkpsVfZFEZyAAlVgyokEwcndAsiRilA==
     05n4ENHMorNZEhENAyDI3hLjodgVYy/CA2VxSS5bBaMR4RwgQ5yvMNdw0ePJ8rhWtMBMkEeNkR1lmAyzL8uiAZgFFsk0SRPxpGykYSh4kuWdCqJRiyFJOqUY1UNTsGP4liQDGg==
@@ -8127,7 +8189,7 @@ End Function
     CC0Zqm/yJ4oSLV+BR6TOsgOmqPxlP/dXaS+9SJIYclcgbKLe/q/IhPDke/VqSioNC0u/7bF7PcQYfVhAVvPaHZv4VXdLwGmaFKMkTSUL2TZYh2RTAgJDpCPFGQL5mouqVRr8Bw==
     J+jZdtvpN0LPDhuu7Q8bvbbrN3x76Lu2G8COEP4oqSE9llxGHE4HRfIGfzMpf2aWyimJ9FPJaJVaSGGheCEiWsjmDBScgLEqonrG2raA7HE4O4zpww2NSfWyUAI8zlgmnyCW8Q==
     qNg/aSFKq7yY5dYaoGBcXBKaGbIBNgahFAO8AvGrtXqNHM+pFK3kk+bbI1Y5ZGmxqyZ81NxGlmz2yxQt9z+1O9bbYl24HL4JqaoF+WD6PeBPFAFnljQ7VcoiZhf/BVBLAwQUAA==
-    BgAIAI907Eh0nrYUSQQAAGkNAAAQAAAAd29yZC9mb290ZXIxLnhtbKVX227bOBD9FUP70CeHoiLZllGniC2nCXpBNi7aBRaLgpFoWwhFEiR9y2K/rA/9pP2FHV0oy5d0E+cl1g==
+    BgAIAEmHmkp0nrYUSQQAAGkNAAAQAAAAd29yZC9mb290ZXIxLnhtbKVX227bOBD9FUP70CeHoiLZllGniC2nCXpBNi7aBRaLgpFoWwhFEiR9y2K/rA/9pP2FHV0oy5d0E+cl1g==
     cGbODM/MkMy/P36+fbfOWGtJlU4FHzj4zHValMciSfls4CzMtN1zWtoQnhAmOB04G6qddxdvV/2pUS3w5bq/kvHAmRsj+wjpeE4zos+yNFZCi6k5i0WGxHSaxhSthEqQ52K3+A==
     kkrEVGsINCJ8SbRTwcXr56EliqzAOQf0UTwnytC1xcgOMxKSclBOhcqIAVHNUEbUw0K2AVMSk96nLDUbgHM7FkYABYr3K4h2nUbu0i/TqH6sh3pO3NIlEvEio9wUEZGiDHIQXA==
     z1NZU5GdigbKuQVZ/moTy4w5dRmx/7o6RmVFtoDPSb8qY8bKzH+NiN1nVCSHqD2ek8JuTJtJRlK+DXwSNQ1ycfAyAO8AoKPpyyCCCgLpTbYdjZWcva7K75VYyC1a+jq0G/5QYw==
@@ -8138,7 +8200,7 @@ End Function
     tv0Ta9/GXic474Zh1+okg16fCwZBczER8S28lKx9Nzx3g2DsdsOr0McdPOxEw04w7OJLPHY7UWg3tI9CDBmmPH8kApJUFCbkE5ESZDiBy8OYa3fwJr+rt3d0suEEJN3mZAkPHg==
     KZTR6MnNoTd5ddbwNJsPHARwfSDjG8zpXeH5R8bynfyJ/yp0Ja9WOkovKIvpN0LRG1i6iQbO352wNxqPO1478gO/7XeDoD3sdf02HuHOZeQCDWHvH1sYujYVIXUrwMeYJ7eqtA==
     AGkkuIFgBfdPz8Ht4dJdRKdkwczegMgyjty5XD6LCZxhxcsINRpSP1oD3Ks0+nGk9xZtg6IafG+KA/88xOfOCzrdXBxlvJih0q4MZ7mrSULVcKFynovxtofMDoVlZjjCo7G3cw==
-    vrjQvfhqh9c9qwavlfGTvF4J6D71JKneMVK9o6TWu4X/ky7+A1BLAwQUAAYACACPdOxIfGYI9LMFAAAGHgAAEAAAAHdvcmQvaGVhZGVyMS54bWztWOtu2zYUfhVD+1FggKuLKQ==
+    vrjQvfhqh9c9qwavlfGTvF4J6D71JKneMVK9o6TWu4X/ky7+A1BLAwQUAAYACABJh5pKfGYI9LMFAAAGHgAAEAAAAHdvcmQvaGVhZGVyMS54bWztWOtu2zYUfhVD+1FggKuLKQ==
     +YI6hS3ZaYAm85KsGbANBS3RtlZJFEj6kg57sv3YI+0VdiiJ8r21HadDsf6xeDsfz+0jj/nPX3+/er2Io8qMMB7SpK2ZLw2tQhKfBmEybmtTMao2tAoXOAlwRBPS1h4J115fvA==
     mrcmAauAbMJb89RvaxMh0pauc39CYsxfxqHPKKcj8dKnsU5Ho9An+pyyQLcM08haKaM+4Rw2cnEyw1wr4PzFYWgBw3MQloBI9yeYCbJQGPG2RjQlCUyOKIuxgC4b6zFmH6ZpFQ==
     MFMswmEYheIR4AxHwVBwAUtaBUS1VEOKtHI1io+SYIfsm4t41J/GJBHZjjojEehAEz4J09IV8aloMDlRILNPGTGLI60Mo4meFkcvj8gS8BD1izDGUa75pxFN44CISIhS4hAV1g==
@@ -8153,7 +8215,7 @@ End Function
     dWuGVTeR43kN1PzaaSud+h8Rd18ynJe+PQi4i46j7/40XZJYOu5ZaLxdnJ+TsaUlw8OK5U/wcoDHZ6p8q8CmZgOIadsHkbLfdyzbq1t23UWo10HdrmN6TdMCstqG1+t8raRUHg==
     fVZC5iueyKr9t0zOEmXJs1Sin9l8T325WWAeBapI4/L182AUBfKUqJSt+8ysIRnLd0j9zLuFCRfsXsZ2t4mDzmWvUvn1+0qH4WHoZ83r3u1lr//D7XXnPvNAifFlPMFJipm6uA==
     tzaU2JZR79ZqO7Dlm8hAJszmEWx+wUiSZW4ev9e+OOn/g1y8+elapuPdt3x8xnzMiwd9+VyX/578aLen9ijeBXfUHsXivbVHfr+VD77yxs8eX6EOR2Yx/LuvVmdTB5Qpa2bLDw==
-    U2+dO/4QmZ7p9iztMyauD53bxFVj5JN2+WdEvR3wjy7fGNxr9CRgF/8CUEsDBBQABgAIAI907EhU4y818QUAAAcqAAAQAAAAd29yZC9mb290ZXIyLnhtbO1a227bOBD9FUP70A==
+    U2+dO/4QmZ7p9iztMyauD53bxFVj5JN2+WdEvR3wjy7fGNxr9CRgF/8CUEsDBBQABgAIAEmHmkpU4y818QUAAAcqAAAQAAAAd29yZC9mb290ZXIyLnhtbO1a227bOBD9FUP70A==
     J1eirJuNuoVtOU3QtPDGRbvAYlEwMm0LlUiBpB27i/2yfdhP2l/Y0YWyHDupb9umTV5i8TKHw5k5w6GUf//+58WrRRzV5oSLkNG2hp4bWo3QgI1COmlrMzmue1pNSExHOGKUtA==
     tSUR2quXL25aY8lrIEtF6yYJ2tpUyqSl6yKYkhiL53EYcCbYWD4PWKyz8TgMiH7D+Eg3DWRkTwlnARECFuphOsdCK+CCxW5oI45vQDgFtPRgirkkC4URb2rEEkJhcMx4jCU0+Q==
     RI8x/zxL6oCZYBleh1EolwBnOAqGgQk4bRUQ9VKNVKSVq1H8KAm+y7q5iM+CWUyozFbUOYlAB0bFNExKU8SHosHgVIHM79vEPI600o3IOs6Pfu6RFeAu6hdujKNc8/sRkbGDRw==
@@ -8169,7 +8231,7 @@ End Function
     wF0Lgb1LharpYFuy2Iui5ywmAzwhJ6SkZdgOMh81JatWfaLgg6Bg1SXfl3JFMhhM4SJ3urPQszzXMJC7W+36sxJv07ZP9HsQ9Nt0zPclYf8tDqNTcc92PbfheA33UXOvNOnDpg==
     3HFvM35ulpYuPDk577665rfpH+Xqeny6QMhzkNuwm/ajzhZ3GfhhJ497MsHX4nhQCeMDMsE7NkxwkH0uXCP86V5Obbhi+/upE5fBqi4/AbGMZrOJTGQ5T8Ra2fWJT9+LT8oD3w==
     hEZFYX08i0zDarieWb4hf9QkKqz6xKE9OXQIXQpbfxO2ZHXu8VxppK9cDLvx9P1B2fRhM+W0V78fiVyZc/amVnFpy/+dYYsJfNNCvn2PCfbZ7xmDYOTqkrrxxVZdgde+2Jpr+w==
-    VTYqtzYG7f8DUEsDBBQABgAIAI907EiQJgpL7gEAAOUGAAARAAAAd29yZC9lbmRub3Rlcy54bWzFlEtu2zAQhq8icG+TSh23ECwHaFwU2QXJCRiKsoiIQ4KkLPtsXfRIvUJHTw==
+    VTYqtzYG7f8DUEsDBBQABgAIAEmHmkqQJgpL7gEAAOUGAAARAAAAd29yZC9lbmRub3Rlcy54bWzFlEtu2zAQhq8icG+TSh23ECwHaFwU2QXJCRiKsoiIQ4KkLPtsXfRIvUJHTw==
     O01gyPGiG1EkZ775h0POn1+/V3d7XUY76bwykJJ4zkgkQZhMwTYlVchn30jkA4eMlwZkSg7Sk7v1qk4kZGCC9BECwCe1FSkpQrAJpV4UUnM/10o4400e5sJoavJcCUlr4zJ6ww==
     Ytb+WWeE9B6j3XPYcU96nNhPo2WO1+jcABdUFNwFuR8Y+r0iYyXgZm6c5gGnbks1d6+VnSHT8qBeVKnCAXFsOWAMnoODpEfMRhmNS9LJ6IfBw02J27lsjKi0hNBGpE6WqMGALw==
     lB2PQn+WhpvFANmdS2KnSzKWMV5cV8dNV5EjcIr8voy67JSfJ8ZsQkUaxOgxRcLbmIMSzRUcA3/qaE4ON769DHDzDrD08jLEbY+g/qCPT6O22+uq/NOZyh5p6jraA7yOLLgswQ==
@@ -8177,7 +8239,7 @@ End Function
     W54Hib0GWzZdr+ho0FkNSvo911m03171RwkIA0FB1Xah53+TYf8plw9Fncvr+O/XfwFQSwMEFAAGAAgAAAAhAMfO8qi5AAAAIQEAABsAAAB3b3JkL19yZWxzL2hlYWRlcjIueA==
     bWwucmVsc4zPwQrCMAwG4LvgO5TcXTcPIrLOiwheRR8gttlWXNPSVtG3t+BFwYPHJPzfT9rtw03iTjFZzwqaqgZBrL2xPCg4n/aLNYiUkQ1OnknBkxJsu/msPdKEuYTSaEMSRQ==
     4aRgzDlspEx6JIep8oG4XHofHeYyxkEG1FccSC7reiXjpwHdlykORkE8mAbE6RnoH9v3vdW08/rmiPOPCmld6S4gxoGyAkfG4nvZVBfLILtWfj3WvQAAAP//AwBQSwMEFAAGAA==
-    CACPdOxIUVUige4BAADrBgAAEgAAAHdvcmQvZm9vdG5vdGVzLnhtbMWUS27bMBCGryJwb5NKHbcQLAdoXBTZBckJGIqyiIgcgqQs+2xd9Ei9QkdPK01g2PGiG1EkZ775h0POnw==
+    CABJh5pKUVUige4BAADrBgAAEgAAAHdvcmQvZm9vdG5vdGVzLnhtbMWUS27bMBCGryJwb5NKHbcQLAdoXBTZBckJGIqyiIgcgqQs+2xd9Ei9QkdPK01g2PGiG1EkZ775h0POnw==
     X79Xd3tdRjvpvAKTknjOSCSNgEyZbUqqkM++kcgHbjJegpEpOUhP7tarOskBgoEgfYQE45PaipQUIdiEUi8KqbmfayUceMjDXICmkOdKSFqDy+gNi1n7Zx0I6T2Gu+dmxz3pcQ==
     Yn8eLXO8RucGuKCi4C7I/cDQ7xWBlQY3c3CaB5y6LdXcvVZ2hkzLg3pRpQoHxLHlgAE8CGeSHjEbZTQuSSejHwYPd07czmUDotLShDYidbJEDWB8oex4FPqzNNwsBsjuVBI7XQ==
     krGM8eK6Om66ihyB58jvy6jLTvlpYszOqEiDGD3OkfA25qBEc2WOgT91NJPDjW8vA9y8Ayy9vAxx2yOoP+jj06jt9roq/3RQ2SNNXUd7MK8jy1yWYH9bpjfYXyfmueAWn7IWyQ==
@@ -8395,73 +8457,74 @@ End Function
     0vhYnzjZINEaqFULJ1p3Ca2zbtc6KyQA3lk3PU9zZc6YdDYCaSWcBVv6CV5m6CiisDxlcaebP4D5dYBsBFiAvA4xHxAJHLV8pUSL/FtlrOPbBkl4JYJdkQimy+Fnki43XGN4zQ==
     G7V1KgZabizIFGMH3hSUZWzD5riGd8amYaVJSBQ1dyADpE9kvVxyrZrjSYVOAfSBVnlRn/QDdyq01odAVRjYw5YV9Inhk202tFfSgs5QWK3PShbOik86KNOzwoIiIqfPuI9VIg==
     cs45eGbSOzBy4kVpCeSH7Miz1dy84UjGFujEHP0IzkyvcsRF7rWOZKu/HVmjcns3m44cuX/fkZ5zuSPDbJDvqqr9mxMS5uJ/TcgqtJw9/TMhGbv9MvIj3v6DEzJsYPkbAAD//w==
-    AwBQSwMEFAAGAAgAAAAhAGrjcBJyCgAAiGEAABMAKABjdXN0b21YbWwvaXRlbTEueG1sIKIkACigIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALRd224URxDt5w==
-    SPkHi3dCuKOIGPkCxBIYB0wIT5ZZX0AYjHZtgn8+SVW3h77VtdcIgXenT51zuqanp7t21vz378PwKHwLn8JJWAlfw2GYh0X4EE7D5/B7uBZuhl/Cr/BzBVo+hxkcP4DWz+E4tg==
-    noezcBSuA+oevHsUVsPDsB32gecNIOeAfQlxX+Lrs/B3VNmBdny3cqn6GfQS1xxe/wbHPoDOHGIW8PcIkNeB5wLa9i/bFnAE330NNwCX+Rfw/hX83IfWg6hyEPbgyD6oHELrXg==
-    +BNUTgFxCMib4Tb07A68uga+fw4/gaMV8P8HtO5DJGYiH09t66B/An/OgGUDuBbx1aeI3YZXe+FZeAftq2bkQ9C3s+puzos42kWJ4NRrllp1I3r7ErN8EdYgUwfxLCzgz01Ayw==
-    7aioMdj1bil6t1Q9ZLDr3Vb0bqt6yGDXu6Po3VH1kMGud1fRu6vqIYNd756id0/VQwZJbz3+/AhRszh7ncO7s8txbUX2HiTWMTf5GvdGeNxxMwkdvw5Zxlez8F7MWIvjHfWMIw==
-    PrRccXi7L1+e8I6H8yXnZ2rn9TODR0/LQ4vT9W39Lu9RT+Hugffq1gOF6fVpJq82lwcJa/Niy8fj8Bxe4V20dZBber0ySmKfvFBXYNnWK9SRVg0umxRG1rRl74/47jCuC4+Jqw==
-    qG3vNXsGSW8LRv0a+Gt1puM9f46w8HL5a9t5HVvenkFPjwOubV/AKvkoroz77NGoXptj8zvg+i+jrY68uUn7AVzx4wjB+yDvq8dKrihm2dMpRJ7CKMWdzQfAp11W74fGUV44Rg==
-    yccO3OMQdUjOKHVrr9lG25W4cUGjNGXbONiJowb3M7hevKGgca96DBF4F8D1wJTP7bgfehfSjtAf0/fFprSsVy7jntgx77az8yq8gTnvSdjtHOaWXr+MsrFzeegRkpqtT3/BDA==
-    vivkqL/i9IjelUVlOZdczuyRI679OdYyqufPly1rbuyZ0Pr9BfC1Ynlk4q5RLUtdU6JqNjIiqWgsHtVUuZERuipVvZHwqX4jI3RVqoYj4VMVR0boqlQlR8KnWo6M0FWpeo6ETw==
-    FR0ZoatSVR0Jf19VvW9QRRaP6gNV9YFBFVlk1bS+w9XmSdyxz+MVjxXqXp/HUk4k5trTJhyfxTt8WutOc84uvP8WcO2rIVBfZ5FVN+P9At1xLZRKjrKx53lUQ0hq3Gzc4tP9hw==
-    OkqxU3crCsP3ob0zydGy0m7cdeCnK7xej6FUKaZW+xxayxFQvk+cNUKKL/1Sx3s+zleu42REfwz5KGTL9S3WIHGVgJWMl5faa3CV5mvEgkp6FrbawVNwdQrecEbA/eUsxlC7Ew==
-    KxKd2FnH3OR8eiM87riz1tafMo5rQVU+qmbfAhdfAZvqH5tx5TwLU1V/DTim15nBH4OORpQ8XvEOs4jjz+9ZitW9y8p1H3KF53HE4byEd6gLuFPhrCK3oxeNwaOXXdpwuj7fbw==
-    /Fy/ztFa/Pwdx76c39Ll8iypD1fhpu1hurZP4jpoHldg+JlPuXPSMcmdzlRr91c5NSdocwG2X3y/Zz6Hn2exKnYAOcDVJD438QHO8jR7JRVPxOTCp7KcyzonI5Ejrm05xvvkHA==
-    3i2MGdbwvVNdYRl/XG6tcX6/fF4Rh9frIl6/M8Ccw9lJTxOligi61FHJk4XN76DMlx1tdbRMbt7G1rT+9+Gt7kqF2l9+hqqeeadZmp+BRyPR87gq534njt1FM07l9toJzWDRWw==
-    h2O4Ev+oKvdI3gPFanGTnziQ23ll7pmFV3BMepoNFWVE0tRYfKplzm1Iiws+5+/jnDjNmaU63ZLUuCiZ3XKH9sdQjvxrAT8DnyvfemAZZboPu4Cqa3e9Vx5TepKYrNpYcZdaZQ==
-    vb5ez2Oxyi61ykp9jZ7HYmVdapWV+ro8j8VqutQqK/W1eB6LFXSpVVbq6+88FqvmUqus1NfceSxWyqVWWamvs/NYrI5LrbJSX1tH7Gn453vMl5BWQHVc0tRxk7qFkfaRnpP/KA==
-    zts6rvShMbY+zmHewbta+hSgnNHolqTFRdXseEZaRH8MGSlkzZXWqHQFh29DbilS03gVsGYyg+ylJ5ByZVBS16NoXxY1yvFU32o9tcezah9B8W4EXF2ek9xUW+anIzWN8j4otQ==
-    0jr8XTRht+B6TGuBlN+6pqtjsqrMRGmnlTPuXjCqrfLomKwtM1HaL4P0nIiOydoyk1e77b8Fa/PC5eNtvNLmMfYo5hGziLlcFdpQU4q0auwVviwoWbdkqx1M++P6eGorZ5v0+Q==
-    EF2lmBh8eHTsVVjWY87CWJzfM5333rtUBaLyq+NbrxaFZT3S+bXH+T1L+eV3blN/NQT60Vn8ytm1FWlxIuViC/D49PE0403e6eOoxkVYubMbuZ3XkvpDfeZTupTbUVNj8Gpmtw==
-    NpzuwdL/zVDXNes7PpURa0Tpz64y6hQ/KcBnDPyO+0i7c0qV70F7JdDHS3X92sFvGWNNFq9m/OS1RPNtqCFFenTyKNMxsq40Xqcd71Rh65+U0RDl7p1n8SlP+dIxmjqf+d244g==
-    xG+ul98WL6943OdqmLTv1Zko/Yu4Uyxd9scSf4/s+V5DC555/KYN1klxb4irTkTzbcgvRXp08tnWMbKuNG6mqPxpWNbLx0r+Emnh6/vRt9H8km951zmdVwtK38Pyo8QSl3vhQQ==
-    W13pOdqBXNZzP3283E+3EVbutq9cO69F96e827QtcnVvimrrjZ7YVSMOXVoZR73Uzwb6Y+wepacQrRx9lTed9XI2l3KyFezP30nMV8OT1vBX4+hH9TVfP1fLd3V9l2YsWYF+Zg==
-    cfy8e/n0HPgd/ugcWMfDKO/V50QaHxOm5cIVKp1fbwS/X5VUlneaez0aOeJcyjXu6nAtya9CcHa3oNCZjY1bZ9jPhA+f1yHLnGsfQ7tGGjnPo4oW78/CRnirzFojUbRvi9rVuA==
-    lvJujx7thX4O8ueP+vi2YLNTG/MyvtrcemJ8Pu15tI9je0TvdZnxa+fg8jsybkdUfTtfffx647Td8Mi49jK152A0frwv+vmYdtP6GdCR/R59JMt6LFcz8GTSo9LuZK1X7sP4iQ==
-    8/SbNfPTOQsxCyXvnoHBh0f/XgXZ45MY+ynmEau+B27XIwxtP8Zc9D2jqxMWrtFI7Mm4at8DzARmZB1+nhjz4I9B1yNKvN/XAX/jLM5oJ9+vQLvzkeiyD2Pq7czgjcBvGabxOg==
-    Bzz1beKEwwzj7+/NmPYIqveongmf9Uq/6QqfGshI+jiychE999OAnx1gj1os14L8fFSvsANXOH6+lOoFGUkfR3Yuoj1z+pkon8Skd565vZyZtgL3zSofHl16FSSP3DM6ufd2bA==
-    7U1nlnxxvaF8adjal86s+bLVMluHtqjeq1VNcr0dxzXnrm+tXVDRklr9LcfW9Qv4tx/71pjamV1J8puewc7vS19tW63fR3p0nsfxh0/cyudZ8mPlkH3bnUj9o65N+hq0XWv9Cg==
-    u2TuW2sNKtqnlna6smbCaMoTk0+fyieP0jx4cl7v9Xv9up1SbhnaO23Gl3dRbOn/1wA8av2/EFbD/wAAAP//AwBQSwMEFAAGAAgAAAAhAJN21kkYAQAAQAIAAB0AAAB3b3JkLw==
-    Z2xvc3Nhcnkvd2ViU2V0dGluZ3MueG1slNHBSgMxEAbgu+A7hNzbbIstsnRbEKl4EUF9gDSdbYOZTMikbuvTO65VES/tLZNkPuZnZos9BvUGmT3FRo+GlVYQHa193DT65Xk5uA==
-    1oqLjWsbKEKjD8B6Mb+8mHV1B6snKEV+shIlco2u0dtSUm0Muy2g5SEliPLYUkZbpMwbgza/7tLAESZb/MoHXw5mXFVTfWTyKQq1rXdwS26HEEvfbzIEESny1if+1rpTtI7yOg==
-    ZXLALHkwfHloffxhRlf/IPQuE1NbhhLmOFFPSfuo6k8YfoHJecD4HzBlOI+YHAnDB4S9Vujq+02kbFdBJImkZCrVw3ouK6VUPPp3WFK+ydQxZPN5bUOg7vHhTgrzZ+/zDwAAAA==
-    //8DAFBLAwQUAAYACAAAACEAlED3pdMBAAA8BQAAGwAAAHdvcmQvZ2xvc3NhcnkvZm9udFRhYmxlLnhtbLySb2vbMBDG3w/2HYTeN5adP21NnZJlDQzGXpTuAyiKbItZktEpcQ==
-    8+13kp1szJQmFGaDkJ+7++n0+B4eX3VDDtKBsqag6YRRIo2wO2Wqgv582dzcUQKemx1vrJEFPUqgj8vPnx66vLTGA8F6A7kWBa29b/MkAVFLzWFiW2kwWFqnucdPVyWau1/79g==
-    Rljdcq+2qlH+mGSMLeiAcZdQbFkqIb9asdfS+FifONkg0RqoVQsnWncJrbNu1zorJADeWTc9T3Nlzph0NgJpJZwFW/oJXmboKKKwPGVxp5s/gPl1gGwEWIC8DjEfEAkctXylRA==
-    i/xbZazj2wZJeCWCXZEIpsvhZ5IuN1xjeM0btXUqBlpuLMgUYwfeFJRlbMPmuIZ3xqZhpUlIFDV3IAOkT2S9XHKtmuNJhU4B9IFWeVGf9AN3KrTWh0BVGNjDlhX0ieGTbTa0Vw==
-    0oLOUFitz0oWzopPOijTs8KCIiKnz7iPVSJyzjl4ZtI7MHLiRWkJ5IfsyLPV3LzhSMYW6MQc/QjOTK9yxEXutY5kq78dWaNyezebjhy5f9+RnnO5I8NskO+qqv2bExLm4n9NyA==
-    KrScPf0zIRm7/TLyI97+gxMybGD5GwAA//8DAFBLAwQUAAYACACOdOxIQunoXukBAABhBAAAEAAIAWRvY1Byb3BzL2FwcC54bWwgogQBKKAAAQAAAAAAAAAAAAAAAAAAAAAAAA==
+    AwBQSwMEFAAGAAgASYeaSvnrOpQRCwAAwGcAABMAKABjdXN0b21YbWwvaXRlbTEueG1sIKIkACigIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMVd224cNxLl8w==
+    AvsPRt6zju7CQjuBZMeOAVuRLcVZPwmKNHYE64aZUWL9/O4WyWnxUvceAQsh0QxZdc5hNZtNFtnyf/+zF34M38J1uArPwp9hGmZhHi7DbbgJ/wrfhbXwj/AD/H4GNTfhHMovoA==
+    9iZ8SbX3YRE+h+/Bahu+/Rgm4e/hb2EvHIYzwPoNrGdg/wF879LnRfh3YjqC+vjt2ZL5Bjgz3gw+/xPKLoFrBj5z+O8zWH4POA9Qd7asm0PJTWJ5DnYFfw7fj+H3GdReJJaLcA==
+    CiVnwDKF2tPwHlhuwWIKlmthA1q3CZ++W2p/Bj974WeoPQPPGI1SnusOgP8KfhaA8gKw5unTdbI9hE+n4W34HeonZss94Lej6mruKz9aRW3BsbcoLeuLpO0uRfkh7EOkLtJVmA==
+    w88aWMv1kVFDsPOtK3zrKt+6i29D4dtQ+TZcfJsK36bKt+ni21L4tlS+LRfftsK3rfJtu/h2FL4dlW/Hxber8O2qfLsK30H6/RW8ztMIfQ/fFsv71mqJNUio49SUMczr4VHHjQ==
+    lLT/AUT5LD3Z/hAj1tvxijDiGB1arDh7uy5fnA7Tk3fK6hnqef6C4OHT4tDb6fy2dtfP4NfwdJwRfYOywfw0kpebi4Nka9Nii8dP4R18uiQUlBrMV3tJ6IMW6g6s6zBD62nl4A==
+    oknZyJy26P28nMvFee8X4i7q6zEnRpD43kCv3wd9Pc9QjvGLhwWXi19fz/PY4vYWWvolzd1/gVXA5zTzx9GjrTA3h+ZXwLVftrYq8sYmr3fiiuY6rdIWgi5sK6mikGVNt+B5Cw==
+    vfQ2rSIXy5Uk1kPbUVo4REnHETzjotWUHFHaWszZe9uZuH5BW2nMtn5wlHrNIq2dp1D/XLH/kK7uZXoOzNLVzRE9TCu+35drXr8Pbo2NaVWtXMw9vuO0267PcfgNRr1X4QQpLA==
+    NZi/9rKhc3HAFhKbrU0fYQw/EWKE7zndA6uysKymkouZ3XOMan+MtYjq8fNFyxobeyS0dt+kJ00cx1peXD7wUB4Y9w50tIh1yYDVWvUobTaOynbJFplFQ/Gwrqus6wZWKu8l2Q==
+    b6isGwZWKvsl2W+qrJsGVioHJtlvqaxbBlYqEybZb6us2wZWKh8m2e+orDsGViorJtnvqqy7BlYqN9ba55njIs1nYy5glu74i+U6wmpLKZGQW00vofx8mVGP49Yw5pzA929pVg==
+    rVlEfh1FZn25nMtjtqGGYileNvQyjmoWEhs3Gvf2+blGlVLo1FOQsuHb0D/xZG+Z6SStZ67EmGEbipVC6rnvobbuAfX3jNlaSP61Xqoc43G6SoaoWOCyiEdZ9ljzNM+6RpxcTQ==
+    xuW8ZPSDdK8/CCy9BcWGUWTWV+G2WXnI9RRjj9DzfUsZ4jiDi3mmD0uvfUAp44zFKnNb0FoFr1Ju7bpS2JdEZGzVoryGsluoiWPz23S3cOtPq2VktaOOU1Na4/XwqONi1ucYiw==
+    HVcTWXmvFv0NqPgTbHOO62VaG5Wdm33AGD4XBL9PVDSGyaM1PuvnqRf7NUu+unaZuW1DyeL9lOziEyLOFR5gzhDHd7k+atEQPHxFpc1O5+fbfZkyaHWM9tMZktj35fjWKldHyQ==
+    bXgKNX0L8719lWakszQXjvt6D41+zSar05FabnyXU2OCNhbE+ofH2cs7+L1Imc8LiME0xWAGsbh7HL0mbo9BhY9lNZVtTMZ4jlFti/FJ6m/X4G+LsGaPleoMq+jjYmv18+vl4w==
+    Olver/N0/56Dzf3jqbic85qYrLImC5pfQR0vu7VV0Sqx+ZRq80rMZ29VVzO0+t6nNcn88RrPq5bwdZFX8sQc+XzhxzSyXoK6EygpKyvNYuCTUXysbTstlhYVXAzKecv2CTc8DQ==
+    +SfdWM+9dO5zLCun/ijk87DteCDXt0poBAvfAZTlkysaM7bkNVCoFjXl9I5czzNz53+OoUw6+TpRLTKnhuJjrWNus7So4GP+R3r2DM+mmp2uyWycl4xumQn5fShF/jmXH4GPlQ==
+    b961CjPdhjhSttlqrJW3qTVJSFbuNZF1TeHDO1S87brItK4w4V0p3nZDZNpQmPBOFG+7KTJtKkx494m33RKZthQmvOPE226LTNsKE95l4m13RKYdhQnvLPG2uyLTrsKEd5OO0w==
+    CPDXo8/dcqbZ+k2MdgO7BZHWkd+p+SqO27pdrUND7HXcw7izSLPC+JSvRzS6JnNxXi36yTJX/LUZ4ajSiEpb94iYE5dlNE1dXl3QuTe+LmJLnhrHccp2ncP1yOcDz4jnzxgvWg==
+    l4WNUjxkJntNfXlhxR4U7os0X70nsam6gk97ahxzkWWu8PD9MNu+SbvDOZcZ49tm43WbwiojUdx5Ln6+9Orzc7pN4ZaRKG75DJftbJj/NJjnJJbvxNf4M16f0p02E3YdNYvIrw==
+    o9CsUfHndPVynnda8eG6monytHKcEq2TrGTeU7aVwzq/Lc919RiXdyXprNaA4LOPir0Mq2osURjn59dMxx1rl7KGVHx1+16rhWFVjXR87X5+zVJ8+RXo0F7NIp/J0FD8zEW11Q==
+    0qJEisWbkN9IGMbZQTtdnndVaQ8rdr27K9XzXFJ7qD3CWqVcz+0yyu2UPeR9ULrdVkReS5+fbecZVESsHrU+O8tYpcPJFr9i7GlXTrHyLejvBLq8ZtfvnbI3Q+0+0XtMUr8oVg==
+    uaUUalvTYvdemOF9WDR73e33vAOyYHfDB4z7tAodzifUMeLrht0VztPDU+vXbGReqZ19fhTvAWkWVJZV3knSmYd46TYaOx/5k5DfnJ43fxekHucmBpucY9CRKP5y4mVQicsyPg==
+    tsR4v0LNZZOD6EsiFrbikeLbi+9Si+Yhv4c2EepqdMrTw4PbwNvIvJZ2lrFlQpTV+LWlBQ+3gx45JU/MI+cKhh5isdIzD3x/s/hZsyB4NPOhc+qOwvAmURuVvrzOgvQeVmycdQ==
+    oet5Lm4F/JxRs6dkeQevPu/s8Z0Y7aJKK+JYLe1ZXL+PXaN06teKgbP9OC8rr1ns510l5KfB8Z7A/X+0tV7PPSXe07VdXv/6zwiPv+5evLGnmJ+yH3gZrP1hLO7Tx8SfT/iY5g==
+    unR8vR78el9iWV2plpfQPccol2IdV8VxLsnPQuLobrGKymxo3DzDfiV89twOpu9a+xD6OdKY6zyW0aL9bXgRPimj1hgvWreF7WlUS3G3e49thX4Nyq6x3r8tttR+9Jh+bfHuYw==
+    6/Hx6bTH0d6P7R5Y6yr9147BxXdMvx3D6lv56v3X66ethsf0ay+SbR3v6e/jFWjrcf0K6JZ4jT4myrovlzPwRNLD0q9krXfuXvPXnsuZqrkYhfYZrSP47PudWAuDrDG/Q51PXQ==
+    xPzxhVv1GIS+HeNU2Hd4dayxntIO8JgWvAr57wHFt+mvjHHw++T3zv1MvN6Yzc17AFePd6Bd+Rjvug3j2PuRwesR3+rN/XX2uGdJxWj4ywjFpi+J7NgKI8UTevmvB8ZTF8WSLg==
+    j6icB8Z+nfYOpqn/trZcTX5Tn/OidkGvw+IxX1As6fK8A0p74FyxdiX2mitK700N9ZazLhOnfXsu18YgaeTOOJXW221bbTqypItrDaVLs2116ciaLlsus1do88JarWyS6sPUrw==
+    OXW4tlVBeUts7VvFvepf4P+471t9WmV2JklvPotfvk+EupYfe3p43qX+F89Jy9dZ0mPFkHXblUjto+5N+h603Wt4hj0Ra1sOytvHlle6Mme20ZgHJB8/FU/eStPgiXm71sf8bQ==
+    PcXcI/RPWvopGmvwvzST88C2fz9nEv4HUEsDBBQABgAIAAAAIQCTdtZJGAEAAEACAAAdAAAAd29yZC9nbG9zc2FyeS93ZWJTZXR0aW5ncy54bWyU0cFKAzEQBuC74DuE3Ntsiw==
+    LbJ0WxCpeBFBfYA0nW2DmUzIpG7r0zuuVREv7S2TZD7mZ2aLPQb1Bpk9xUaPhpVWEB2tfdw0+uV5ObjWiouNaxsoQqMPwHoxv7yYdXUHqycoRX6yEiVyja7R21JSbQy7LaDlIQ==
+    JYjy2FJGW6TMG4M2v+7SwBEmW/zKB18OZlxVU31k8ikKta13cEtuhxBL328yBBEp8tYn/ta6U7SO8jplcsAseTB8eWh9/GFGV/8g9C4TU1uGEuY4UU9J+6jqTxh+gcl5wPgfMA==
+    ZTiPmBwJwweEvVbo6vtNpGxXQSSJpGQq1cN6LiulVDz6d1hSvsnUMWTzeW1DoO7x4U4K82fv8w8AAAD//wMAUEsDBBQABgAIAAAAIQCUQPel0wEAADwFAAAbAAAAd29yZC9nbA==
+    b3NzYXJ5L2ZvbnRUYWJsZS54bWy8km9r2zAQxt8P9h2E3jeWnT9tTZ2SZQ0Mxl6U7gMoimyLWZLRKXHz7XeSnWzMlCYUZoOQn7v76fT4Hh5fdUMO0oGypqDphFEijbA7ZaqC/g==
+    fNnc3FECnpsdb6yRBT1KoI/Lz58eury0xgPBegO5FgWtvW/zJAFRS81hYltpMFhap7nHT1clmrtf+/ZGWN1yr7aqUf6YZIwt6IBxl1BsWSohv1qx19L4WJ842SDRGqhVCydadw==
+    Ca2zbtc6KyQA3lk3PU9zZc6YdDYCaSWcBVv6CV5m6CiisDxlcaebP4D5dYBsBFiAvA4xHxAJHLV8pUSL/FtlrOPbBkl4JYJdkQimy+Fnki43XGN4zRu1dSoGWm4syBRjB94UlA==
+    ZWzD5riGd8amYaVJSBQ1dyADpE9kvVxyrZrjSYVOAfSBVnlRn/QDdyq01odAVRjYw5YV9Inhk202tFfSgs5QWK3PShbOik86KNOzwoIiIqfPuI9VInLOOXhm0jswcuJFaQnkhw==
+    7Miz1dy84UjGFujEHP0IzkyvcsRF7rWOZKu/HVmjcns3m44cuX/fkZ5zuSPDbJDvqqr9mxMS5uJ/TcgqtJw9/TMhGbv9MvIj3v6DEzJsYPkbAAD//wMAUEsDBBQABgAIAI507A==
+    SELp6F7pAQAAYQQAABAACAFkb2NQcm9wcy9hcHAueG1sIKIEASigAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
     AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
-    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
-    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACdVMFu2zAM/RVD98ZOWxRDkLgY2sMOG1ogWXtmZToWakuCxATJfm2HfdJ+YZTkuMqCXZYT+fj09Cgy/v3z1w==
-    8v4w9MUenVdGr8R8VokCtTSN0tuV2FF79UkUnkA30BuNK3FEL+7rJdjFszMWHSn0BWtov9jTSnREdlGWXnY4gJ8xQ3OxNW4A4tRtS9O2SuKjkbsBNZXXVXVXNkYGNf+yOVrWHw==
-    9cD+rx4eCHWDzZWdPIroeYOD7YGwXisOVKuwKdbQcwsngVlj6LAsc248aAj6jRqwrlJxyuNTwBb9WElxQF+Na3w9v7mNeMoC/tCBA0n85uORDAj1z5atSSCeSP1NSWe8aal4ig==
-    fRZBJh7KWeEUN7BGuXOKjqNsjgTGV6UnlylO3h1sHdiOrY4NTECoryW/zwO/Y91C7zFSPrDA+IIQ1uUZVGhgT4s9SjKueAOPYaArsQenQBNvkvrB6bVItITGuLeeXL1R1PMNUw==
-    HsOclsfqNhhOwTmxnDzU0e65wTC9cI9/arlV+oflaOBkeC4ykxf+spv+Eg6zNYMFfUzlKUkTePff7cY8hh37eNtz/HxfXhV1awsSLzcnK8WpcQEb3oB8ahMWp8Ztuj5cxiJ6iw==
-    Tca8rI17+ZI+FPX8blbx77SIJzjtz/Sfq/8AUEsBAi0AFAAGAAgAAAAhACzXFA3dAQAALwwAABMAAAAAAAAAAAAAAAAAAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAA==
-    BgAIAAAAIQAekRq37wAAAE4CAAALAAAAAAAAAAAAAAAAABYEAABfcmVscy8ucmVsc1BLAQItABQABgAIAAAAIQBU+GRCYwEAAO4HAAAcAAAAAAAAAAAAAAAAADYHAAB3b3JkLw==
-    X3JlbHMvZG9jdW1lbnQueG1sLnJlbHNQSwECLQAUAAYACACPdOxIP3dsyo8RAACV2AAAEQAAAAAAAAAAAAAAAADbCQAAd29yZC9kb2N1bWVudC54bWxQSwECLQAUAAYACACOdA==
-    7EgXPua3vwcAAGslAAAQAAAAAAAAAAAAAAAAAJkbAAB3b3JkL2hlYWRlcjIueG1sUEsBAi0AFAAGAAgAjnTsSHSethRJBAAAaQ0AABAAAAAAAAAAAAAAAAAAhiMAAHdvcmQvZg==
-    b290ZXIxLnhtbFBLAQItABQABgAIAI507Eh8Zgj0swUAAAYeAAAQAAAAAAAAAAAAAAAAAP0nAAB3b3JkL2hlYWRlcjEueG1sUEsBAi0AFAAGAAgAjnTsSFTjLzXxBQAAByoAAA==
-    EAAAAAAAAAAAAAAAAADeLQAAd29yZC9mb290ZXIyLnhtbFBLAQItABQABgAIAI507EiQJgpL7gEAAOUGAAARAAAAAAAAAAAAAAAAAP0zAAB3b3JkL2VuZG5vdGVzLnhtbFBLAQ==
-    Ai0AFAAGAAgAAAAhAMfO8qi5AAAAIQEAABsAAAAAAAAAAAAAAAAAGjYAAHdvcmQvX3JlbHMvaGVhZGVyMi54bWwucmVsc1BLAQItABQABgAIAI507EhRVSKB7gEAAOsGAAASAA==
-    AAAAAAAAAAAAAAAADDcAAHdvcmQvZm9vdG5vdGVzLnhtbFBLAQItABQABgAIAAAAIQCqUiXfIwYAAIsaAAAVAAAAAAAAAAAAAAAAACo5AAB3b3JkL3RoZW1lL3RoZW1lMS54bQ==
-    bFBLAQItAAoAAAAAAAAAIQAyUn61CgAAAAoAAAAVAAAAAAAAAAAAAAAAAIA/AAB3b3JkL21lZGlhL2ltYWdlMS5iaW5QSwECLQAUAAYACAAAACEAnenSYLcMAACfdAAAGgAAAA==
-    AAAAAAAAAAAAAL0/AAB3b3JkL2dsb3NzYXJ5L2RvY3VtZW50LnhtbFBLAQItABQABgAIAAAAIQDSdzsz9QAAAHUBAAAcAAAAAAAAAAAAAAAAAKxMAAB3b3JkL19yZWxzL3NldA==
-    dGluZ3MueG1sLnJlbHNQSwECLQAUAAYACAAAACEApEfKA4UDAAAHCgAAGgAAAAAAAAAAAAAAAADbTQAAd29yZC9nbG9zc2FyeS9zZXR0aW5ncy54bWxQSwECLQAUAAYACAAAAA==
-    IQCD0LXl5gAAAK0CAAAlAAAAAAAAAAAAAAAAAJhRAAB3b3JkL2dsb3NzYXJ5L19yZWxzL2RvY3VtZW50LnhtbC5yZWxzUEsBAi0AFAAGAAgAAAAhAImNNwzQCAAAkiEAABEAAA==
-    AAAAAAAAAAAAAADBUgAAd29yZC9zZXR0aW5ncy54bWxQSwECLQAUAAYACAAAACEAtOCUGeAAAABVAQAAGAAAAAAAAAAAAAAAAADAWwAAY3VzdG9tWG1sL2l0ZW1Qcm9wczIueA==
-    bWxQSwECLQAUAAYACAAAACEADq16zwABAABQAQAAGAAAAAAAAAAAAAAAAAD+XAAAY3VzdG9tWG1sL2l0ZW1Qcm9wczEueG1sUEsBAi0AFAAGAAgAAAAhAHqocnTFAAAAMgEAAA==
-    EwAAAAAAAAAAAAAAAABcXgAAY3VzdG9tWG1sL2l0ZW0yLnhtbFBLAQItABQABgAIAAAAIQBcliciwgAAACgBAAAeAAAAAAAAAAAAAAAAAHpfAABjdXN0b21YbWwvX3JlbHMvaQ==
-    dGVtMi54bWwucmVsc1BLAQItABQABgAIAAAAIQB0Pzl6wgAAACgBAAAeAAAAAAAAAAAAAAAAAIBhAABjdXN0b21YbWwvX3JlbHMvaXRlbTEueG1sLnJlbHNQSwECLQAUAAYACA==
-    AAAAIQDrK/TI6RMAABajAAAYAAAAAAAAAAAAAAAAAIZjAAB3b3JkL2dsb3NzYXJ5L3N0eWxlcy54bWxQSwECLQAUAAYACACOdOxIKQDwpDsBAABIAgAAEQAAAAAAAAAAAAAAAA==
-    AKV3AABkb2NQcm9wcy9jb3JlLnhtbFBLAQItABQABgAIAAAAIQBtp+Jgow4AAAGMAAAPAAAAAAAAAAAAAAAAABd6AAB3b3JkL3N0eWxlcy54bWxQSwECLQAUAAYACAAAACEAsQ==
-    P7hiIgEAAE4CAAAUAAAAAAAAAAAAAAAAAOeIAAB3b3JkL3dlYlNldHRpbmdzLnhtbFBLAQItABQABgAIAAAAIQCUQPel0wEAADwFAAASAAAAAAAAAAAAAAAAADuKAAB3b3JkLw==
-    Zm9udFRhYmxlLnhtbFBLAQItABQABgAIAAAAIQBq43AScgoAAIhhAAATAAAAAAAAAAAAAAAAAD6MAABjdXN0b21YbWwvaXRlbTEueG1sUEsBAi0AFAAGAAgAAAAhAJN21kkYAQ==
-    AABAAgAAHQAAAAAAAAAAAAAAAAAJlwAAd29yZC9nbG9zc2FyeS93ZWJTZXR0aW5ncy54bWxQSwECLQAUAAYACAAAACEAlED3pdMBAAA8BQAAGwAAAAAAAAAAAAAAAABcmAAAdw==
-    b3JkL2dsb3NzYXJ5L2ZvbnRUYWJsZS54bWxQSwECLQAUAAYACACOdOxIQunoXukBAABhBAAAEAAAAAAAAAAAAAAAAABomgAAZG9jUHJvcHMvYXBwLnhtbFBLBQYAAAAAIAAgAA==
-    cQgAAIedAAAAAA==
+    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJ1UwQ==
+    btswDP0VQ/fGTlsUQ5C4GNrDDhtaIFl7ZmU6FmpLgsQEyX5th33SfmGU5LjKgl2WE/n49PQoMv7989fy/jD0xR6dV0avxHxWiQK1NI3S25XYUXv1SRSeQDfQG40rcUQv7usl2A==
+    xbMzFh0p9AVraL/Y00p0RHZRll52OICfMUNzsTVuAOLUbUvTtkrio5G7ATWV11V1VzZGBjX/sjla1h/1wP6vHh4IdYPNlZ08iuh5g4PtgbBeKw5Uq7Ap1tBzCyeBWWPosCxzbg==
+    PGgI+o0asK5SccrjU8AW/VhJcUBfjWt8Pb+5jXjKAv7QgQNJ/ObjkQwI9c+WrUkgnkj9TUlnvGmpeIp9FkEmHspZ4RQ3sEa5c4qOo2yOBMZXpSeXKU7eHWwd2I6tjg1MQKivJQ==
+    v88Dv2PdQu8xUj6wwPiCENblGVRoYE+LPUoyrngDj2GgK7EHp0ATb5L6wem1SLSExri3nly9UdTzDVMew5yWx+o2GE7BObGcPNTR7rnBML1wj39quVX6h+Vo4GR4LjKTF/6ymw==
+    /hIOszWDBX1M5SlJE3j33+3GPIYd+3jbc/x8X14VdWsLEi83JyvFqXEBG96AfGoTFqfGbbo+XMYieotNxrysjXv5kj4U9fxuVvHvtIgnOO3P9J+r/wBQSwECLQAUAAYACAAAAA==
+    IQAs1xQN3QEAAC8MAAATAAAAAAAAAAAAAAAAAAAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAi0AFAAGAAgAAAAhAB6RGrfvAAAATgIAAAsAAAAAAAAAAAAAAAAAFgQAAF9yZQ==
+    bHMvLnJlbHNQSwECLQAUAAYACAAAACEAVPhkQmMBAADuBwAAHAAAAAAAAAAAAAAAAAA2BwAAd29yZC9fcmVscy9kb2N1bWVudC54bWwucmVsc1BLAQItABQABgAIAI907Eg/dw==
+    bMqPEQAAldgAABEAAAAAAAAAAAAAAAAA2wkAAHdvcmQvZG9jdW1lbnQueG1sUEsBAi0AFAAGAAgAjnTsSBc+5re/BwAAayUAABAAAAAAAAAAAAAAAAAAmRsAAHdvcmQvaGVhZA==
+    ZXIyLnhtbFBLAQItABQABgAIAI507Eh0nrYUSQQAAGkNAAAQAAAAAAAAAAAAAAAAAIYjAAB3b3JkL2Zvb3RlcjEueG1sUEsBAi0AFAAGAAgAjnTsSHxmCPSzBQAABh4AABAAAA==
+    AAAAAAAAAAAAAAD9JwAAd29yZC9oZWFkZXIxLnhtbFBLAQItABQABgAIAI507EhU4y818QUAAAcqAAAQAAAAAAAAAAAAAAAAAN4tAAB3b3JkL2Zvb3RlcjIueG1sUEsBAi0AFA==
+    AAYACACOdOxIkCYKS+4BAADlBgAAEQAAAAAAAAAAAAAAAAD9MwAAd29yZC9lbmRub3Rlcy54bWxQSwECLQAUAAYACAAAACEAx87yqLkAAAAhAQAAGwAAAAAAAAAAAAAAAAAaNg==
+    AAB3b3JkL19yZWxzL2hlYWRlcjIueG1sLnJlbHNQSwECLQAUAAYACACOdOxIUVUige4BAADrBgAAEgAAAAAAAAAAAAAAAAAMNwAAd29yZC9mb290bm90ZXMueG1sUEsBAi0AFA==
+    AAYACAAAACEAqlIl3yMGAACLGgAAFQAAAAAAAAAAAAAAAAAqOQAAd29yZC90aGVtZS90aGVtZTEueG1sUEsBAi0ACgAAAAAAAAAhADJSfrUKAAAACgAAABUAAAAAAAAAAAAAAA==
+    AACAPwAAd29yZC9tZWRpYS9pbWFnZTEuYmluUEsBAi0AFAAGAAgAAAAhAJ3p0mC3DAAAn3QAABoAAAAAAAAAAAAAAAAAvT8AAHdvcmQvZ2xvc3NhcnkvZG9jdW1lbnQueG1sUA==
+    SwECLQAUAAYACAAAACEA0nc7M/UAAAB1AQAAHAAAAAAAAAAAAAAAAACsTAAAd29yZC9fcmVscy9zZXR0aW5ncy54bWwucmVsc1BLAQItABQABgAIAAAAIQCkR8oDhQMAAAcKAA==
+    ABoAAAAAAAAAAAAAAAAA200AAHdvcmQvZ2xvc3Nhcnkvc2V0dGluZ3MueG1sUEsBAi0AFAAGAAgAAAAhAIPQteXmAAAArQIAACUAAAAAAAAAAAAAAAAAmFEAAHdvcmQvZ2xvcw==
+    c2FyeS9fcmVscy9kb2N1bWVudC54bWwucmVsc1BLAQItABQABgAIAAAAIQCJjTcM0AgAAJIhAAARAAAAAAAAAAAAAAAAAMFSAAB3b3JkL3NldHRpbmdzLnhtbFBLAQItABQABg==
+    AAgAAAAhALTglBngAAAAVQEAABgAAAAAAAAAAAAAAAAAwFsAAGN1c3RvbVhtbC9pdGVtUHJvcHMyLnhtbFBLAQItABQABgAIAAAAIQAOrXrPAAEAAFABAAAYAAAAAAAAAAAAAA==
+    AAAA/lwAAGN1c3RvbVhtbC9pdGVtUHJvcHMxLnhtbFBLAQItABQABgAIAAAAIQB6qHJ0xQAAADIBAAATAAAAAAAAAAAAAAAAAFxeAABjdXN0b21YbWwvaXRlbTIueG1sUEsBAg==
+    LQAUAAYACAAAACEAXJYnIsIAAAAoAQAAHgAAAAAAAAAAAAAAAAB6XwAAY3VzdG9tWG1sL19yZWxzL2l0ZW0yLnhtbC5yZWxzUEsBAi0AFAAGAAgAAAAhAHQ/OXrCAAAAKAEAAA==
+    HgAAAAAAAAAAAAAAAACAYQAAY3VzdG9tWG1sL19yZWxzL2l0ZW0xLnhtbC5yZWxzUEsBAi0AFAAGAAgAAAAhAOsr9MjpEwAAFqMAABgAAAAAAAAAAAAAAAAAhmMAAHdvcmQvZw==
+    bG9zc2FyeS9zdHlsZXMueG1sUEsBAi0AFAAGAAgAjnTsSCkA8KQ7AQAASAIAABEAAAAAAAAAAAAAAAAApXcAAGRvY1Byb3BzL2NvcmUueG1sUEsBAi0AFAAGAAgAAAAhAG2n4g==
+    YKMOAAABjAAADwAAAAAAAAAAAAAAAAAXegAAd29yZC9zdHlsZXMueG1sUEsBAi0AFAAGAAgAAAAhALE/uGIiAQAATgIAABQAAAAAAAAAAAAAAAAA54gAAHdvcmQvd2ViU2V0dA==
+    aW5ncy54bWxQSwECLQAUAAYACAAAACEAlED3pdMBAAA8BQAAEgAAAAAAAAAAAAAAAAA7igAAd29yZC9mb250VGFibGUueG1sUEsBAi0AFAAGAAgASYeaSvnrOpQRCwAAwGcAAA==
+    EwAAAAAAAAAAAAAAAAA+jAAAY3VzdG9tWG1sL2l0ZW0xLnhtbFBLAQItABQABgAIAAAAIQCTdtZJGAEAAEACAAAdAAAAAAAAAAAAAAAAAKiXAAB3b3JkL2dsb3NzYXJ5L3dlYg==
+    U2V0dGluZ3MueG1sUEsBAi0AFAAGAAgAAAAhAJRA96XTAQAAPAUAABsAAAAAAAAAAAAAAAAA+5gAAHdvcmQvZ2xvc3NhcnkvZm9udFRhYmxlLnhtbFBLAQItABQABgAIAI507A==
+    SELp6F7pAQAAYQQAABAAAAAAAAAAAAAAAAAAB5sAAGRvY1Byb3BzL2FwcC54bWxQSwUGAAAAACAAIABxCAAAJp4AAAAA
     END_OF_WORDLAYOUT
   }
 }

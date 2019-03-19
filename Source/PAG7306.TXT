@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,31 +25,37 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Code für die Lagerplatzart an.;
                            ENU=Specifies a unique code for the bin type.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Lagerplatzart an.;
                            ENU=Specifies a description of the bin type.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Lagerplatz für Artikel verwendet wird, die gerade erst im Lager eingetroffen sind.;
                            ENU=Specifies to use the bin for items that have just arrived at the warehouse.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Receive }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Lagerplatz für Artikel verwendet wird, die zur Auslieferung aus dem Lager anstehen.;
                            ENU=Specifies to use the bin for items that are about to be shipped out of the warehouse.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Ship }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Lagerplatz für Artikel verwendet wird, die eingelagert werden, wie Lieferungen und interne Einlagerungsanforderungen.;
                            ENU=Specifies to use the bin for items that are being put away, such as receipts and internal put-always.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Put Away" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Lagerplatz für Artikel verwendet wird, die für den Warenausgang, für interne Kommissionierungen und für die Produktion kommissioniert werden können.;
                            ENU=Specifies to use the bin for items that can be picked for shipment, internal picks, and production.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Pick }
 
     { 1900000007;0;Container;

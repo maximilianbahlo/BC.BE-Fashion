@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       ServHeader@1003 : Record 5900;
       SalesPriceCalcMgt@1002 : Codeunit 7000;
 
+    [External]
     PROCEDURE CalcAvailability@18(VAR ServLine@1000 : Record 5902) : Decimal;
     VAR
       AvailableToPromise@1001 : Codeunit 5790;
@@ -51,6 +52,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfSubstitutions@20(VAR ServLine@1000 : Record 5902) : Integer;
     BEGIN
       IF GetItem(ServLine) THEN BEGIN
@@ -59,6 +61,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfSalesPrices@19(VAR ServLine@1000 : Record 5902) : Integer;
     BEGIN
       IF GetItem(ServLine) THEN BEGIN
@@ -67,6 +70,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfSalesLineDisc@22(VAR ServLine@1001 : Record 5902) : Integer;
     BEGIN
       IF GetItem(ServLine) THEN BEGIN
@@ -95,6 +99,7 @@
         ServHeader.GET(ServLine."Document Type",ServLine."Document No.");
     END;
 
+    [External]
     PROCEDURE CalcNoOfServItemComponents@27(VAR ServItemLine@1000 : Record 5901) : Integer;
     VAR
       ServItem@1002 : Record 5940;
@@ -108,6 +113,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfTroubleshootings@26(VAR ServItemLine@1000 : Record 5901) : Integer;
     VAR
       ServItem@1002 : Record 5940;
@@ -129,6 +135,7 @@
       EXIT(TroubleshootingSetup.COUNT);
     END;
 
+    [External]
     PROCEDURE CalcNoOfSkilledResources@25(VAR ServItemLine@1001 : Record 5901) : Integer;
     VAR
       ServItem@1003 : Record 5940;
@@ -148,6 +155,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowServItemComponents@28(VAR ServItemLine@1000 : Record 5901);
     VAR
       ServItem@1002 : Record 5940;
@@ -161,6 +169,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowTroubleshootings@29(VAR ServItemLine@1000 : Record 5901);
     VAR
       ServItem@1002 : Record 5940;
@@ -174,6 +183,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowSkilledResources@30(VAR ServItemLine@1000 : Record 5901);
     VAR
       ServItem@1002 : Record 5940;

@@ -1,0 +1,265 @@
+﻿OBJECT Page 5237 Employee Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5222=m;
+    CaptionML=[DEU=Mitarbeiterposten;
+               ENU=Employee Ledger Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5222;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 22      ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 21      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Ausgegliche&ne Posten;
+                                 ENU=Applied E&ntries];
+                      ToolTipML=[DEU=Zeigt die Posten an, die auf diesen Datensatz angewendet wurden.;
+                                 ENU=View the ledger entries that have been applied to this record.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 63;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      Scope=Repeater }
+      { 17      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#BasicHR;
+                      Image=Dimensions;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 15      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Detaillierte &Posten;
+                                 ENU=Detailed &Ledger Entries];
+                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung aller gebuchten Posten und Korrekturen eines bestimmten Mitarbeiterpostens an;
+                                 ENU=View a summary of the all posted entries and adjustments related to a specific employee ledger entry];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 5238;
+                      RunPageView=SORTING(Employee Ledger Entry No.,Posting Date);
+                      RunPageLink=Employee Ledger Entry No.=FIELD(Entry No.),
+                                  Employee No.=FIELD(Employee No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      Scope=Repeater }
+      { 30      ;2   ;Action    ;
+                      Name=Navigate;
+                      CaptionML=[DEU=&Navigieren;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Suchen Sie alle Einträge und Belege, die für die Belegnummer und das Buchungsdatum in dem ausgewählten Eintrag oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#BasicHR;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@1000 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 14      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 12      ;2   ;Action    ;
+                      Name=ActionApplyEntries;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Posten ausgleichen;
+                                 ENU=Apply Entries];
+                      ToolTipML=[DEU=Wählt einen oder mehrere Posten aus, auf die dieser Datensatz angewendet werden soll, damit die entsprechenden gebuchten Belege als bezahlt oder erstattet abgeschlossen werden.;
+                                 ENU=Select one or more ledger entries that you want to apply this record to so that the related posted documents are closed as paid or refunded.];
+                      ApplicationArea=#BasicHR;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 EmployeeLedgerEntry@1001 : Record 5222;
+                                 EmplEntryApplyPostedEntries@1000 : Codeunit 224;
+                               BEGIN
+                                 EmployeeLedgerEntry.COPY(Rec);
+                                 EmplEntryApplyPostedEntries.ApplyEmplEntryFormEntry(EmployeeLedgerEntry);
+                                 Rec := EmployeeLedgerEntry;
+                                 GET("Entry No.");
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 9       ;2   ;Separator  }
+      { 8       ;2   ;Action    ;
+                      Name=UnapplyEntries;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Ausgleich aufheben;
+                                 ENU=Unapply Entries];
+                      ToolTipML=[DEU=Hebt die Auswahl eines oder mehrerer Posten auf, auf die dieser Datensatz nicht angewendet werden soll.;
+                                 ENU=Unselect one or more ledger entries that you want to unapply this record.];
+                      ApplicationArea=#BasicHR;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UnApply;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 EmplEntryApplyPostedEntries@1000 : Codeunit 224;
+                               BEGIN
+                                 EmplEntryApplyPostedEntries.UnApplyEmplLedgEntry("Entry No.");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt das Buchungsdatum des Mitarbeiterpostens an.;
+                           ENU=Specifies the employee entry's posting date.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Posting Date" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, zu der der Mitarbeiterposten gehört.;
+                           ENU=Specifies the document type that the employee entry belongs to.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Document Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die Belegnummer des Mitarbeiterpostens an.;
+                           ENU=Specifies the employee entry's document number.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Document No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Mitarbeiters an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the number of the employee that the entry is linked to.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Employee No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die in die Zahlungsdatei exportierte Meldung an, wenn Sie die Funktion "Zahlungen in Datei exportieren" im Fenster "Zahlungsausgangs Buch.-Blatt" verwenden.;
+                           ENU=Specifies the message exported to the payment file when you use the Export Payments to File function in the Payment Journal window.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Message to Recipient" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Mitarbeiterpostens an.;
+                           ENU=Specifies a description of the employee entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=Description }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zahlungsmethode an, die zum Leisten der Zahlung verwendet wurde, durch die der Posten erstellt wurde.;
+                           ENU=Specifies the payment method that was used to make the payment that resulted in the entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Payment Method Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des ursprünglichen Postens an.;
+                           ENU=Specifies the amount of the original entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Original Amount" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag (in MW) an, aus dem sich der Posten ursprünglich zusammensetzte.;
+                           ENU=Specifies the amount that the entry originally consisted of, in LCY.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Original Amt. (LCY)";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens an.;
+                           ENU=Specifies the amount of the entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=Amount }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag an, der ausgeglichen werden muss, bevor der Posten selbst vollständig ausgeglichen ist.;
+                           ENU=Specifies the amount that remains to be applied to before the entry is totally applied to.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Remaining Amount" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag an, der ausgeglichen werden muss, bevor der Posten selbst vollständig ausgeglichen ist.;
+                           ENU=Specifies the amount that remains to be applied to before the entry is totally applied to.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Remaining Amt. (LCY)" }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des für den Posten verwendeten Gegenkontos an.;
+                           ENU=Specifies the type of balancing account that is used for the entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Bal. Account Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, das für den Posten verwendet wird.;
+                           ENU=Specifies the number of the balancing account that is used for the entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Bal. Account No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der im Posten enthaltene Betrag vollständig bezahlt wurde oder noch ein Restbetrag zum Ausgleich aussteht.;
+                           ENU=Specifies whether the amount on the entry has been fully paid or there is still a remaining amount that must be applied to.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=Open }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer an, die dem Posten zugeordnet ist.;
+                           ENU=Specifies the entry number that is assigned to the entry.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Entry No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateBufferWithComp@1(CompATOSalesBuffer@1000 : Record 915;ProfitPct@1001 : Decimal;IsTotal@1002 : Boolean);
     BEGIN
       INIT;
@@ -75,6 +76,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE UpdateBufferWithItemLedgEntry@2(ItemLedgEntry@1000 : Record 32;IsTotal@1001 : Boolean);
     BEGIN
       ItemLedgEntry.CALCFIELDS("Cost Amount (Expected)","Cost Amount (Actual)","Sales Amount (Actual)","Sales Amount (Expected)");

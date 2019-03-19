@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,8 +12,10 @@
                ENU=Activities];
     SourceTable=Table9063;
     PageType=CardPart;
-    OnOpenPage=BEGIN
-                 IsWebMobile := CURRENTCLIENTTYPE IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
+    OnOpenPage=VAR
+                 BookingSync@1000 : Record 6702;
+               BEGIN
+                 IsWebMobile := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
                  RESET;
                  IF NOT GET THEN BEGIN
                    INIT;
@@ -22,7 +24,12 @@
 
                  SETFILTER("Due Date Filter",'<>%1&%2..%3',0D,WORKDATE,WORKDATE + 7);
                  SETFILTER("Overdue Date Filter",'<>%1&..%2',0D,WORKDATE - 1);
+                 ShowBookings := BookingSync.IsSetup;
                END;
+
+    OnAfterGetRecord=BEGIN
+                       CalculateCueFieldValues;
+                     END;
 
     ActionList=ACTIONS
     {
@@ -70,6 +77,13 @@
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contacts - Persons";
                 DrillDownPageID=Contact List }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Kontakte mit Dubletten an.;
+                           ENU=Specifies contacts that have duplicates.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contacts - Duplicates";
+                DrillDownPageID=Contact Duplicates }
 
     { 13  ;1   ;Group     ;
                 CaptionML=[DEU=Verkaufschancen;
@@ -127,6 +141,26 @@
                 SourceExpr="Open Sales Orders";
                 DrillDownPageID=Sales Order List }
 
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Marketingkampagnen aktiv sind.;
+                           ENU=Specifies marketing campaigns that are active.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Active Campaigns";
+                DrillDownPageID=Campaign List }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt nicht fakturierte Buchungen an.;
+                           ENU=Specifies non-invoiced bookings.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Uninvoiced Bookings";
+                Visible=ShowBookings;
+                OnDrillDown=VAR
+                              BookingManager@1000 : Codeunit 6721;
+                            BEGIN
+                              BookingManager.InvoiceBookingItems;
+                            END;
+                             }
+
     { 15  ;1   ;Group     ;
                 CaptionML=[DEU=Neu;
                            ENU=New];
@@ -164,6 +198,16 @@
                                   RunObject=Page 5091;
                                   Image=TileNew;
                                   RunPageMode=Create }
+                  { 18      ;    ;Action    ;
+                                  Name=NewCampaign;
+                                  CaptionML=[DEU=Neue Kampagne;
+                                             ENU=New Campaign];
+                                  ToolTipML=[DEU=Erstellen Sie eine neue Kampagne.;
+                                             ENU=Create a new campaign.];
+                                  ApplicationArea=#RelationshipMgmt;
+                                  RunObject=Page 5086;
+                                  Image=TileNew;
+                                  RunPageMode=Create }
                 }
                  }
 
@@ -171,7 +215,17 @@
   CODE
   {
     VAR
+      ClientTypeManagement@1077 : Codeunit 4;
       IsWebMobile@1000 : Boolean;
+      ShowBookings@1001 : Boolean;
+
+    LOCAL PROCEDURE CalculateCueFieldValues@6();
+    VAR
+      ActivitiesMgt@1000 : Codeunit 1311;
+    BEGIN
+      IF FIELDACTIVE("Uninvoiced Bookings") THEN
+        "Uninvoiced Bookings" := ActivitiesMgt.CalcUninvoicedBookings;
+    END;
 
     BEGIN
     END.

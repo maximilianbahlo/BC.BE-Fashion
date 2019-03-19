@@ -1,15 +1,15 @@
-﻿OBJECT Page 5196 To-do Interaction Languages
+﻿OBJECT Page 5196 Task Interaction Languages
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Aufgabensprachen;
-               ENU=To-do Interaction Languages];
+    CaptionML=[DEU=Aufgabenaktivitätensprachen;
+               ENU=Task Interaction Languages];
     SourceTable=Table5196;
     PageType=List;
     OnFindRecord=VAR
@@ -17,8 +17,8 @@
                  BEGIN
                    RecordsFound := FIND(Which);
                    CurrPage.EDITABLE := ("To-do No." <> '');
-                   IF Todo.GET("To-do No.") THEN
-                     CurrPage.EDITABLE := NOT Todo.Closed;
+                   IF Task.GET("To-do No.") THEN
+                     CurrPage.EDITABLE := NOT Task.Closed;
 
                    EXIT(RecordsFound);
                  END;
@@ -36,11 +36,12 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Öffnen;
                                  ENU=Open];
-                      ToolTipML=[DEU=Öffnet den Dateianhang.;
-                                 ENU=Open the attachment.];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Advanced;
                       Image=Edit;
                       OnAction=BEGIN
-                                 OpenAttachment(("To-do No." = '') OR Todo.Closed);
+                                 OpenAttachment(("To-do No." = '') OR Task.Closed);
                                END;
                                 }
       { 14      ;2   ;Action    ;
@@ -49,9 +50,10 @@
                                  ENU=Create];
                       ToolTipML=[DEU=Erstellt einen Dateianhang.;
                                  ENU=Create an attachment.];
+                      ApplicationArea=#Advanced;
                       Image=New;
                       OnAction=BEGIN
-                                 CreateAttachment(("To-do No." = '') OR Todo.Closed);
+                                 CreateAttachment(("To-do No." = '') OR Task.Closed);
                                END;
                                 }
       { 15      ;2   ;Action    ;
@@ -60,6 +62,7 @@
                                  ENU=Copy &from];
                       ToolTipML=[DEU=Kopiert aus einem Dateianhang.;
                                  ENU=Copy from an attachment.];
+                      ApplicationArea=#Advanced;
                       Image=Copy;
                       OnAction=BEGIN
                                  CopyFromAttachment;
@@ -71,6 +74,7 @@
                                  ENU=Import];
                       ToolTipML=[DEU=Importiert einen Dateianhang.;
                                  ENU=Import an attachment.];
+                      ApplicationArea=#Advanced;
                       Image=Import;
                       OnAction=BEGIN
                                  ImportAttachment;
@@ -82,6 +86,7 @@
                                  ENU=E&xport];
                       ToolTipML=[DEU=Exportiert einen Dateianhang.;
                                  ENU=Export an attachment.];
+                      ApplicationArea=#Advanced;
                       Image=Export;
                       OnAction=BEGIN
                                  ExportAttachment;
@@ -93,6 +98,7 @@
                                  ENU=Remove];
                       ToolTipML=[DEU=Entfernt einen Dateianhang.;
                                  ENU=Remove an attachment.];
+                      ApplicationArea=#Advanced;
                       Image=Cancel;
                       OnAction=BEGIN
                                  RemoveAttachment(TRUE);
@@ -109,25 +115,30 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Sprachcode für die Aktivitätenvorlage an.;
-                           ENU=Specifies the language code for the interaction template.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Language Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Aktivitätenvorlage an, die Sie für die Aufgabe ausgewählt haben.;
-                           ENU=Specifies the description of the interaction template that you have chosen for the to-do.];
+                           ENU=Specifies the description of the interaction template that you have chosen for the task.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
                 AssistEdit=Yes;
                 CaptionML=[DEU=Dateianhang;
                            ENU=Attachment];
+                ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the linked attachment is inherited or unique.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Attachment No." > 0;
                 OnAssistEdit=BEGIN
                                IF "Attachment No." = 0 THEN
-                                 CreateAttachment(("To-do No." = '') OR Todo.Closed)
+                                 CreateAttachment(("To-do No." = '') OR Task.Closed)
                                ELSE
-                                 OpenAttachment(("To-do No." = '') OR Todo.Closed);
+                                 OpenAttachment(("To-do No." = '') OR Task.Closed);
                                CurrPage.UPDATE;
                              END;
                               }
@@ -149,7 +160,7 @@
   CODE
   {
     VAR
-      Todo@1000 : Record 5080;
+      Task@1000 : Record 5080;
 
     BEGIN
     END.

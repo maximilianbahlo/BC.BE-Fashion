@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,8 +22,8 @@
                       Name=Setup;
                       CaptionML=[DEU=Kreditoren & Einkauf Einr.;
                                  ENU=Purchases & Payables Setup];
-                      ToolTipML=[DEU=Zeigen Sie Unternehmensrichtlinien für die Fakturierung von Einkäufen und Reklamationen an und bieten Sie Aktionen zum Einrichten von in Kreditoren und Einkauf verwendeten Codes und Werten an.;
-                                 ENU=View company policies for purchase invoicing and returns and offers actions to set up codes and values that you use in purchases and payables.];
+                      ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Richtlinien für die Fakturierung von Einkäufen und Reklamationen, ob etwa Kreditorenrechnungsnummern angezeigt und wie Einkaufsrabatte gebucht werden sollen. Richten Sie Ihre Nummernserie zum Erstellen von Kreditoren und verschiedenen Einkaufsbelegen ein.;
+                                 ENU=Define your general policies for purchase invoicing and returns, such as whether to require vendor invoice numbers and how to post purchase discounts. Set up your number series for creating vendors and different purchase documents.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 460;
                       Promoted=Yes;
@@ -67,7 +67,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie an, die zum Zuweisen von Nummern zu neuen Einkaufsreklamationen verwendet wird.;
                            ENU=Specifies the number series that is used to assign numbers to new purchase return orders.];
-                ApplicationArea=#All;
+                ApplicationArea=#PurchReturnOrder;
                 SourceExpr="Return Order Nos.";
                 Visible=ReturnOrderNosVisible }
 
@@ -96,6 +96,7 @@
       InvoiceNosVisible@1004 : Boolean;
       CreditMemoNosVisible@1005 : Boolean;
 
+    [External]
     PROCEDURE SetFieldsVisibility@1(DocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order');
     BEGIN
       QuoteNosVisible := (DocType = DocType::Quote);

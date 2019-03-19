@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetPeriod@1(Which@1000 : ' ,Next,Previous');
     VAR
       BusinessChartBuffer@1001 : Record 485;
@@ -57,6 +58,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetPeriodLength@7(PeriodLength@1000 : Option);
     BEGIN
       GET(USERID);

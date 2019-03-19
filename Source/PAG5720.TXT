@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,9 @@
       { 14      ;1   ;Action    ;
                       CaptionML=[DEU=B&edingung;
                                  ENU=&Condition];
+                      ToolTipML=[DEU=Legen Sie eine Bedingung für den Artikelersatz fest, die nur Informationszwecken dient und sich nicht auf den Artikelersatz auswirkt.;
+                                 ENU=Specify a condition for the item substitution, which is for information only and does not affect the item substitution.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5719;
                       RunPageLink=Type=FIELD(Type),
                                   No.=FIELD(No.),
@@ -61,6 +64,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Bedingung für diesen Ersatz vorhanden ist.;
                            ENU=Specifies that a condition exists for this substitution.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Condition }
 
     { 1900000007;0;Container;

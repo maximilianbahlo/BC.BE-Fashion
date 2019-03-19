@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,9 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU="%1 %2 = %3 in %4 %5 = %6";ENU="%1 %2 = %3 in %4 %5 = %6"';
+      DeprBookCodeErr@1001 : TextConst '@@@="%1=value for code, e.g. COMAPNY";DEU=" im AfA Buchcode %1";ENU=" in depreciation book code %1"';
 
+    [External]
     PROCEDURE DeprDays@1(StartingDate@1000 : Date;EndingDate@1001 : Date;Year365Days@1008 : Boolean) : Integer;
     VAR
       StartingDay@1002 : Integer;
@@ -51,6 +53,7 @@
         360 * (EndingYear - StartingYear));
     END;
 
+    [External]
     PROCEDURE ToMorrow@3(ThisDate@1000 : Date;Year365Days@1001 : Boolean) : Date;
     BEGIN
       IF Year365Days THEN
@@ -61,6 +64,7 @@
       EXIT(ThisDate);
     END;
 
+    [External]
     PROCEDURE Yesterday@4(ThisDate@1000 : Date;Year365Days@1001 : Boolean) : Date;
     BEGIN
       IF Year365Days THEN
@@ -73,6 +77,7 @@
       EXIT(ThisDate);
     END;
 
+    [External]
     PROCEDURE SetFAFilter@21(VAR FALedgEntry@1000 : Record 5601;FANo@1001 : Code[20];DeprBookCode@1002 : Code[10];FAPostingTypeOrder@1003 : Boolean);
     BEGIN
       WITH FALedgEntry DO BEGIN
@@ -90,6 +95,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcEntryAmounts@18(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];StartingDate@1002 : Date;EndingDate@1003 : Date;VAR EntryAmounts@1004 : ARRAY [4] OF Decimal);
     VAR
       FALedgEntry@1005 : Record 5601;
@@ -149,6 +155,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UseDeprStartingDate@6(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10]) : Boolean;
     VAR
       FALedgEntry@1002 : Record 5601;
@@ -167,6 +174,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetFirstDeprDate@5(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];Year365Days@1006 : Boolean) : Date;
     VAR
       FALedgEntry@1002 : Record 5601;
@@ -196,6 +204,7 @@
       EXIT(LocalDate);
     END;
 
+    [External]
     PROCEDURE GetMinusBookValue@17(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];StartingDate@1002 : Date;EndingDate@1003 : Date) : Decimal;
     VAR
       EntryAmounts@1004 : ARRAY [4] OF Decimal;
@@ -221,6 +230,7 @@
       EXIT(MaxDepr);
     END;
 
+    [External]
     PROCEDURE AdjustDepr@11(DeprBookCode@1000 : Code[10];VAR Depreciation@1001 : Decimal;BookValue@1002 : Decimal;SalvageValue@1003 : Decimal;EndingBookValue@1004 : Decimal;FinalRoundingAmount@1005 : Decimal);
     VAR
       DeprBook@1006 : Record 5611;
@@ -244,6 +254,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AdjustCustom1@19(DeprBookCode@1000 : Code[10];VAR DeprAmount@1001 : Decimal;VAR Custom1Amount@1002 : Decimal;BookValue@1003 : Decimal;SalvageValue@1004 : Decimal;EndingBookValue@1005 : Decimal;FinalRoundingAmount@1006 : Decimal);
     VAR
       DeprBook@1007 : Record 5611;
@@ -288,6 +299,7 @@
         Custom1Amount := 0;
     END;
 
+    [External]
     PROCEDURE GetSign@9(BookValue@1000 : Decimal;DeprBasis@1001 : Decimal;SalvageValue@1002 : Decimal;MinusBookValue@1003 : Decimal) : Integer;
     BEGIN
       IF (SalvageValue <= 0) AND (DeprBasis >= 0) AND
@@ -301,6 +313,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetCustom1Sign@8(BookValue@1000 : Decimal;AcquisitionCost@1001 : Decimal;Custom1@1002 : Decimal;SalvageValue@1003 : Decimal;MinusBookValue@1004 : Decimal) : Integer;
     BEGIN
       IF (SalvageValue <= 0) AND (AcquisitionCost >= 0) AND
@@ -314,6 +327,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetNewSigns@14(VAR BookValue@1000 : Decimal;VAR DeprBasis@1001 : Decimal;VAR SalvageValue@1002 : Decimal;VAR MinusBookValue@1003 : Decimal);
     BEGIN
       BookValue := -BookValue;
@@ -322,6 +336,7 @@
       MinusBookValue := -MinusBookValue;
     END;
 
+    [External]
     PROCEDURE GetNewCustom1Signs@15(VAR BookValue@1000 : Decimal;VAR AcquisitionCost@1001 : Decimal;VAR Custom1@1002 : Decimal;VAR SalvageValue@1003 : Decimal;VAR MinusBookValue@1004 : Decimal);
     BEGIN
       BookValue := -BookValue;
@@ -331,6 +346,7 @@
       MinusBookValue := -MinusBookValue;
     END;
 
+    [External]
     PROCEDURE CalcRounding@10(DeprBookCode@1000 : Code[10];DeprAmount@1001 : Decimal) : Decimal;
     VAR
       DeprBook@1002 : Record 5611;
@@ -344,6 +360,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateDeprInPeriod@12(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];EndingDate@1002 : Date;CalculatedDepr@1003 : Decimal;Sign@1004 : Integer;VAR NewBookValue@1005 : Decimal;VAR DeprBasis@1006 : Decimal;VAR SalvageValue@1007 : Decimal;VAR MinusBookValue@1008 : Decimal);
     VAR
       FALedgEntry@1009 : Record 5601;
@@ -373,6 +390,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDeprPeriod@13(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];UntilDate@1002 : Date;VAR StartingDate@1003 : Date;VAR EndingDate@1004 : Date;VAR NumberOfDays@1005 : Integer;Year365Days@1009 : Boolean);
     VAR
       FALedgEntry@1006 : Record 5601;
@@ -421,6 +439,7 @@
       NumberOfDays := DeprDays(StartingDate,EndingDate,Year365Days);
     END;
 
+    [External]
     PROCEDURE DeprInFiscalYear@7(FANo@1000 : Code[20];DeprBookCode@1001 : Code[10];StartingDate@1002 : Date) : Decimal;
     VAR
       FALedgEntry@1003 : Record 5601;
@@ -447,6 +466,7 @@
       EXIT(LocalAmount);
     END;
 
+    [External]
     PROCEDURE GetPartOfCalculation@2(Type@1000 : 'IncludeInDeprCalc,IncludeInGainLoss,DepreciationType,ReverseType';PostingType@1001 : 'Write-Down,Appreciation,Custom 1,Custom 2';DeprBookCode@1002 : Code[10]) : Boolean;
     VAR
       FAPostingTypeSetup@1003 : Record 5604;
@@ -496,6 +516,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FAName@22(VAR FA@1000 : Record 5600;DeprBookCode@1001 : Code[10]) : Text[200];
     VAR
       DeprBook@1002 : Record 5611;
@@ -508,6 +529,15 @@
           Text000,
           FA.TABLECAPTION,FA.FIELDCAPTION("No."),FA."No.",
           DeprBook.TABLECAPTION,DeprBook.FIELDCAPTION(Code),DeprBookCode));
+    END;
+
+    [External]
+    PROCEDURE FADeprBookName@30(DeprBookCode@1000 : Code[10]) : Text[200];
+    BEGIN
+      IF DeprBookCode = '' THEN
+        EXIT('');
+
+      EXIT(STRSUBSTNO(DeprBookCodeErr,DeprBookCode));
     END;
 
     LOCAL PROCEDURE DeprDays365@27(StartingDate@1000 : Date;EndingDate@1001 : Date) : Integer;

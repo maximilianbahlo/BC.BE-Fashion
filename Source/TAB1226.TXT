@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -298,7 +298,9 @@
     VAR
       TempPaymentExportRemittanceText@1001 : TEMPORARY Record 1229;
       PreserveNonLatinCharacters@1004 : Boolean;
+      EmployeeMustHaveBankAccountNoErr@1000 : TextConst '@@@=Employee name;DEU=Sie müssen eine Bankkontonummer oder eine IBAN für Mitarbeiter %1 angeben.;ENU=You must specify either Bank Account No. or IBAN for employee %1.';
 
+    [External]
     PROCEDURE InitData@1(VAR GenJnlLine@1000 : Record 81);
     BEGIN
       RESET;
@@ -308,6 +310,7 @@
       "Currency Code" := GenJnlLine."Currency Code";
     END;
 
+    [External]
     PROCEDURE AddRemittanceText@3(NewText@1000 : Text[140]);
     BEGIN
       IF NewText = '' THEN
@@ -322,6 +325,7 @@
       TempPaymentExportRemittanceText.INSERT;
     END;
 
+    [External]
     PROCEDURE GetRemittanceTexts@5(VAR PaymentExportRemittanceText@1000 : Record 1229);
     BEGIN
       IF TempPaymentExportRemittanceText.FINDSET THEN
@@ -331,6 +335,7 @@
         UNTIL TempPaymentExportRemittanceText.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AddGenJnlLineErrorText@8(GenJnlLine@1001 : Record 81;NewText@1000 : Text);
     BEGIN
       GenJnlLine.InsertPaymentFileError(NewText);
@@ -343,11 +348,13 @@
       EXIT(StringConversionManagement.WindowsToASCII(Text));
     END;
 
+    [External]
     PROCEDURE SetPreserveNonLatinCharacters@15(NewPreserveNonLatinCharacters@1000 : Boolean);
     BEGIN
       PreserveNonLatinCharacters := NewPreserveNonLatinCharacters;
     END;
 
+    [External]
     PROCEDURE GetPreserveNonLatinCharacters@17() : Boolean;
     BEGIN
       EXIT(PreserveNonLatinCharacters);
@@ -362,6 +369,7 @@
       RecRef.SETTABLE(Rec);
     END;
 
+    [External]
     PROCEDURE CompanyInformationConvertToLatin@20(VAR CompanyInformation@1000 : Record 79);
     VAR
       RecRef@1001 : RecordRef;
@@ -385,6 +393,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCustomerAsRecipient@2(VAR Customer@1000 : Record 18;VAR CustomerBankAccount@1001 : Record 287);
     BEGIN
       "Recipient Name" := Customer.Name;
@@ -406,6 +415,7 @@
       "Recipient Bank Clearing Code" := CustomerBankAccount."Bank Clearing Code";
     END;
 
+    [External]
     PROCEDURE SetVendorAsRecipient@10(VAR Vendor@1000 : Record 23;VAR VendorBankAccount@1001 : Record 288);
     BEGIN
       "Recipient Name" := Vendor.Name;
@@ -427,6 +437,22 @@
       "Recipient Bank Clearing Code" := VendorBankAccount."Bank Clearing Code";
     END;
 
+    [External]
+    PROCEDURE SetEmployeeAsRecipient@12(VAR Employee@1000 : Record 5200);
+    BEGIN
+      "Recipient Name" := COPYSTR(Employee.FullName,1,MAXSTRLEN("Recipient Name"));
+      "Recipient Address" := Employee.Address;
+      "Recipient City" := COPYSTR(Employee.City,1,35);
+      "Recipient County" := Employee.County;
+      "Recipient Post Code" := Employee."Post Code";
+      "Recipient Country/Region Code" := Employee."Country/Region Code";
+      "Recipient Email Address" := Employee."E-Mail";
+      IF Employee.GetBankAccountNo = '' THEN
+        ERROR(EmployeeMustHaveBankAccountNoErr,Employee.FullName);
+      "Recipient Bank Acc. No." := COPYSTR(Employee.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
+    END;
+
+    [External]
     PROCEDURE SetBankAsSenderBank@11(BankAccount@1000 : Record 270);
     BEGIN
       "Sender Bank Name - Data Conv." := BankAccount."Bank Name - Data Conversion";
@@ -442,6 +468,7 @@
       "Sender Bank Clearing Code" := BankAccount."Bank Clearing Code";
     END;
 
+    [External]
     PROCEDURE SetCreditorIdentifier@6(BankAccount@1000 : Record 270);
     BEGIN
       BankAccount.TESTFIELD("Creditor No.");
@@ -449,6 +476,7 @@
       "Transit No." := BankAccount."Transit No.";
     END;
 
+    [External]
     PROCEDURE SetCreditTransferIDs@7(MessageID@1000 : Code[20]);
     BEGIN
       "Message ID" := MessageID;
@@ -456,6 +484,7 @@
       "End-to-End ID" := "Payment Information ID";
     END;
 
+    [External]
     PROCEDURE IsFieldBlank@4(FieldID@1003 : Integer) : Boolean;
     VAR
       RecRef@1005 : RecordRef;

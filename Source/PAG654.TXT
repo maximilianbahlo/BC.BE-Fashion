@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,8 @@
                       Name=Comments;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=ShowRecCommentsEnabled;

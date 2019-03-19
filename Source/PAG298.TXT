@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der den alternativen EK-Preis anbietet.;
                            ENU=Specifies the number of the vendor who offers the alternate direct unit cost.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor No.";
                 Visible=FALSE }
 
@@ -65,8 +66,9 @@
                 SourceExpr="Item No." }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
-                           ENU=Specifies a variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -78,7 +80,7 @@
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
-                           ENU=Specifies a date formula for the amount of time that it takes to replenish the item.];
+                           ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
                 ApplicationArea=#Suite;
                 SourceExpr="Lead Time Calculation" }
 

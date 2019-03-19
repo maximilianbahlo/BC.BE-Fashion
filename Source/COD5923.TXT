@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
             ApprovalsMgmt@1003 : Codeunit 1535;
             RecordLinkManagement@1004 : Codeunit 447;
           BEGIN
+            OnBeforeRun(Rec);
+
             NewServHeader := Rec;
 
             ServMgtSetup.GET;
@@ -182,6 +184,7 @@
       EXIT(ServMgtSetup."Service Order Nos.");
     END;
 
+    [External]
     PROCEDURE ReturnOrderNo@1() : Code[20];
     BEGIN
       EXIT(NewServHeader."No.");
@@ -193,6 +196,11 @@
       ServiceHeaderOrder."Document Date" := ServiceHeaderQuote."Document Date";
       ServiceHeaderOrder."Location Code" := ServiceHeaderQuote."Location Code";
       ServiceHeaderOrder.MODIFY;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRun@2(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,OPP10.00,FN10.05,EDI;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,22 +25,23 @@
 
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
+                 PermissionManager@1001 : Codeunit 9002;
                BEGIN
                  SetDocNoVisible;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
+                 IsSaaS := PermissionManager.SoftwareAsAService;
 
                  IF UserMgt.GetPurchasesFilter <> '' THEN BEGIN
                    FILTERGROUP(2);
                    SETRANGE("Responsibility Center",UserMgt.GetPurchasesFilter);
                    FILTERGROUP(0);
                  END;
+                 IF ("No." <> '') AND ("Buy-from Vendor No." = '') THEN
+                   DocumentIsPosted := (NOT GET("Document Type","No."));
                END;
 
     OnAfterGetRecord=BEGIN
-                       // Fashion...
-                       IF "No." <> xRec."No." THEN
-                         Cancel_G := FALSE;
-                       // ...Fashion
+                       CalculateCurrentShippingOption;
                      END;
 
     OnNewRecord=BEGIN
@@ -75,25 +76,6 @@
                       CaptionML=[DEU=&Gutschrift;
                                  ENU=&Credit Memo];
                       Image=CreditMemo }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 49      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -101,6 +83,7 @@
                                  ENU=Statistics];
                       ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -115,19 +98,20 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Kreditor;
                                  ENU=Vendor];
-                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den Kreditor auf dem Einkaufsbeleg an, oder bearbeiten Sie sie.;
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Kreditor auf dem Einkaufsbeleg an, oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit detailed information about the vendor on the purchase document.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 26;
                       RunPageLink=No.=FIELD(Buy-from Vendor No.);
+                      Enabled="Buy-from Vendor No." <> '';
                       Image=Vendor }
       { 105     ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Enabled="No." <> '';
                       Image=Dimensions;
@@ -146,15 +130,17 @@
                       ApplicationArea=#Suite;
                       Image=Approvals;
                       OnAction=VAR
-                                 ApprovalEntries@1001 : Page 658;
+                                 WorkflowsEntriesBuffer@1001 : Record 832;
                                BEGIN
-                                 ApprovalEntries.Setfilters(DATABASE::"Purchase Header","Document Type","No.");
-                                 ApprovalEntries.RUN;
+                                 WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RECORDID,DATABASE::"Purchase Header","Document Type","No.");
                                END;
                                 }
       { 51      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 66;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.),
@@ -222,8 +208,8 @@
                       Name=Comment;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Visible=OpenApprovalEntriesExistForCurrUser;
@@ -244,6 +230,9 @@
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=&Freigeben;
                                  ENU=Re&lease];
+                      ToolTipML=[DEU=Gibt den Beleg für die nächste Stufe der Verarbeitung frei. Wenn ein Beleg freigegeben wird, wird er in alle Verfügbarkeitsberechnungen ab dem erwarteten Eingangsdatum der Artikel einbezogen. Sie müssen den Beleg erneut öffnen, bevor Sie an Ihm Änderungen vornehmen können.;
+                                 ENU=Release the document to the next stage of processing. When a document is released, it will be included in all availability calculations from the expected receipt date of the items. You must reopen the document before you can make changes to it.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=ReleaseDoc;
                       PromotedCategory=Process;
@@ -278,6 +267,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Std.-Kre&d.-Einkaufscodes holen;
                                  ENU=Get St&d. Vend. Purchase Codes];
+                      ToolTipML=[DEU=Zeigt eine Liste der Standardeinkaufszeilen an, die dem Kreditor zugewiesen wurden, damit sie für wiederkehrende Einkäufe verwendet werden können.;
+                                 ENU=View a list of the standard purchase lines that have been assigned to the vendor to be used for recurring purchases.];
+                      ApplicationArea=#Advanced;
                       Image=VendorCode;
                       OnAction=VAR
                                  StdVendPurchCode@1000 : Record 175;
@@ -316,34 +308,6 @@
                                  CODEUNIT.RUN(CODEUNIT::"Purchase Header Apply",Rec);
                                END;
                                 }
-      { 5079208 ;2   ;Action    ;
-                      CaptionML=[DEU=Rücklieferscheine holen;
-                                 ENU=Get Return Shipments];
-                      Promoted=Yes;
-                      Image=GetOrder;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 // Fashion BEDAV USC 28.01.15...
-                                 CurrPage.PurchLines.PAGE.GetReturnShipmentHeaders(Rec);
-                                 CurrPage.UPDATE(FALSE);
-                                 // ...Fashion BEDAV USC 28.01.15
-                               END;
-                                }
-      { 5079206 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT SLSRPT Posten holen;
-                                 ENU=Get OUT SLSRPT Entries];
-                      Promoted=Yes;
-                      Image=GetEntries;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ConsignmentMgt_LC@5079200 : Codeunit 5407705;
-                               BEGIN
-                                 // Fashion BEDAV CZ 26.04.16...
-                                 CLEAR(ConsignmentMgt_LC);
-                                 ConsignmentMgt_LC.StartCalcSlsrptEntries(Rec);
-                                 // ...Fashion
-                               END;
-                                }
       { 129     ;2   ;Separator  }
       { 143     ;2   ;Action    ;
                       Name=GetPostedDocumentLinesToReverse;
@@ -352,6 +316,7 @@
                                  ENU=Get Posted Doc&ument Lines to Reverse];
                       ToolTipML=[DEU=Kopieren Sie eine oder mehrere gebuchte EK-Belegzeilen, um den ursprünglichen Auftrag zu stornieren.;
                                  ENU=Copy one or more posted purchase document lines in order to reverse the original order.];
+                      ApplicationArea=#Advanced;
                       Image=ReverseLines;
                       OnAction=BEGIN
                                  GetPstdDocLinesToRevere;
@@ -361,6 +326,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Beleg kopieren;
                                  ENU=Copy Document];
+                      ToolTipML=[DEU=Kopiert Belegzeilen und Kopfinformationen aus einem anderen Verkaufsbeleg in diesen Beleg. Sie können eine gebuchte Verkaufsrechnung in eine neue Verkaufsrechnung kopieren, um schnell einen ähnlichen Beleg zu erstellen.;
+                                 ENU=Copy document lines and header information from another sales document to this document. You can copy a posted sales invoice into a new sales invoice to quickly create a similar document.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=CopyDocument;
                       PromotedCategory=Process;
@@ -376,6 +344,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Negative Zeilen übertragen;
                                  ENU=Move Negative Lines];
+                      ToolTipML=[DEU=Bereitet das Erstellen eines Wiederbeschaffungsauftrags in einem Verkaufsreklamationsvorgang vor.;
+                                 ENU=Prepare to create a replacement sales order in a sales return process.];
+                      ApplicationArea=#Advanced;
                       Image=MoveNegativeLines;
                       OnAction=BEGIN
                                  CLEAR(MoveNegPurchLines);
@@ -441,8 +412,8 @@
                       Name=RemoveIncomingDoc;
                       CaptionML=[DEU=Eingehenden Beleg entfernen;
                                  ENU=Remove Incoming Document];
-                      ToolTipML=[DEU=Entfernen Sie einen externen Beleg, der manuell oder automatisch erfasst und einem Beleg oder Posten als Datei angehängt wurde.;
-                                 ENU=Remove an external document that has been recorded, manually or automatically, and attached as a file to a document or ledger entry.];
+                      ToolTipML=[DEU=Entfernt alle eingehende Belegdatensätze und Dateianhänge.;
+                                 ENU=Remove any incoming document records and file attachments.];
                       ApplicationArea=#Basic,#Suite;
                       Enabled=HasIncomingDocument;
                       Image=RemoveLine;
@@ -463,11 +434,11 @@
                       Name=SendApprovalRequest;
                       CaptionML=[DEU=&Genehmigungsanforderung senden;
                                  ENU=Send A&pproval Request];
-                      ToolTipML=[DEU=Sendet eine Genehmigungsanforderung.;
-                                 ENU=Send an approval request.];
-                      ApplicationArea=#Suite;
+                      ToolTipML=[DEU=Fordert eine Genehmigung für den Beleg an.;
+                                 ENU=Request approval of the document.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Enabled=NOT OpenApprovalEntriesExist;
+                      Enabled=NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                       PromotedIsBig=Yes;
                       Image=SendApprovalRequest;
                       PromotedCategory=Category5;
@@ -485,20 +456,59 @@
                                  ENU=Cancel Approval Re&quest];
                       ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
                                  ENU=Cancel the approval request.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Enabled=CanCancelApprovalForRecord;
+                      Enabled=CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                       PromotedIsBig=Yes;
                       Image=CancelApprovalRequest;
                       PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
+                                 WorkflowWebhookMgt@1000 : Codeunit 1543;
                                BEGIN
                                  ApprovalsMgmt.OnCancelPurchaseApprovalRequest(Rec);
+                                 WorkflowWebhookMgt.FindAndCancel(RECORDID);
                                END;
                                 }
       { 144     ;2   ;Separator  }
+      { 61      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Flow;
+                                 ENU=Flow];
+                      Image=Flow }
+      { 62      ;3   ;Action    ;
+                      Name=CreateFlow;
+                      CaptionML=[DEU=Workflow erstellen;
+                                 ENU=Create a Flow];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Workflow aus einer Liste passender Workflow-Vorlagen.;
+                                 ENU=Create a new Flow from a list of relevant Flow templates.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaaS;
+                      Image=Flow;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 FlowServiceManagement@1000 : Codeunit 6400;
+                                 FlowTemplateSelector@1001 : Page 6400;
+                               BEGIN
+                                 // Opens page 6400 where the user can use filtered templates to create new flows.
+                                 FlowTemplateSelector.SetSearchText(FlowServiceManagement.GetPurchasingTemplateFilter);
+                                 FlowTemplateSelector.RUN;
+                               END;
+                                }
+      { 64      ;3   ;Action    ;
+                      Name=SeeFlows;
+                      CaptionML=[DEU=Meine Workflows anzeigen;
+                                 ENU=See my Flows];
+                      ToolTipML=[DEU=Erstellte Workflows anzeigen und konfigurieren.;
+                                 ENU=View and configure Flows that you created.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 6401;
+                      Promoted=Yes;
+                      Image=Flow;
+                      PromotedCategory=Category5;
+                      PromotedOnly=Yes }
       { 57      ;1   ;ActionGroup;
                       CaptionML=[DEU=Bu&chung;
                                  ENU=P&osting];
@@ -508,7 +518,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -540,6 +550,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Advanced;
                       Image=TestReport;
                       OnAction=BEGIN
                                  ReportPrint.PrintPurchHeader(Rec);
@@ -550,7 +561,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -586,8 +597,8 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Einkaufsbelegs an. Dieses Feld wird nur dann angezeigt, wenn Sie keine Nummernserie für die Art des Einkaufsbelegs eingerichtet haben oder wenn das Feld "Manuelle Nr." für die Nummernserie ausgewählt ist.;
-                           ENU=Specifies the number of the purchase document. The field is only visible if you have not set up a number series for the type of purchase document, or if the Manual Nos. field is selected for the number series.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Importance=Additional;
@@ -598,11 +609,26 @@
                              END;
                               }
 
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Kreditorennr.;
+                           ENU=Vendor No.];
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Produkte liefert.;
+                           ENU=Specifies the number of the vendor who delivers the products.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr="Buy-from Vendor No.";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             OnAfterValidateBuyFromVendorNo(Rec,xRec);
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
     { 6   ;2   ;Field     ;
-                CaptionML=[DEU=Kreditor;
-                           ENU=Vendor];
-                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel liefert.;
-                           ENU=Specifies the name of the vendor who sends the items.];
+                CaptionML=[DEU=Kreditorenname;
+                           ENU=Vendor Name];
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Produkte liefert.;
+                           ENU=Specifies the name of the vendor who delivers the products.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Buy-from Vendor Name";
                 Importance=Promoted;
@@ -612,9 +638,7 @@
                              IF "No." = '' THEN
                                InitRecord;
 
-                             IF GETFILTER("Buy-from Vendor No.") = xRec."Buy-from Vendor No." THEN
-                               IF "Buy-from Vendor No." <> xRec."Buy-from Vendor No." THEN
-                                 SETRANGE("Buy-from Vendor No.");
+                             OnAfterValidateBuyFromVendorNo(Rec,xRec);
 
                              IF ApplicationAreaSetup.IsFoundationEnabled THEN
                                PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
@@ -649,7 +673,7 @@
                 Importance=Additional }
 
     { 68  ;3   ;Field     ;
-                CaptionML=[DEU=PLZ-Code;
+                CaptionML=[DEU=PLZ;
                            ENU=Post Code];
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
@@ -660,8 +684,8 @@
     { 67  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
-                ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel liefert.;
-                           ENU=Specifies the city of the vendor who ships the items.];
+                ToolTipML=[DEU=Gibt den Ort des Kreditors auf dem Einkaufsbeleg an.;
+                           ENU=Specifies the city of the vendor on the purchase document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Buy-from City";
                 Importance=Additional;
@@ -683,7 +707,8 @@
                 ToolTipML=[DEU=Gibt den Namen der Person an, an die Sie sich bezüglich der Lieferung des Artikels von diesem Kreditor wenden.;
                            ENU=Specifies the name of the person to contact about shipment of the item from this vendor.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Buy-from Contact" }
+                SourceExpr="Buy-from Contact";
+                Editable="Buy-from Vendor No." <> '' }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Buchung des Einkaufsbelegs erfasst wird.;
@@ -694,8 +719,8 @@
                 QuickEntry=FALSE }
 
     { 39  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor den Einkaufsbeleg erstellt hat.;
-                           ENU=Specifies the date on which the vendor created the purchase document.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Importance=Additional;
@@ -723,21 +748,16 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des eingehenden Belegs an, für den dieser Einkaufsbeleg erstellt wird.;
                            ENU=Specifies the number of the incoming document that this purchase document is created for.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Incoming Document Entry No.";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für die Gutschrift verwendet, die Sie in diesem Einkaufsgutschriftskopf erstellen.;
-                           ENU=Specifies the number that the vendor uses for the credit memo you are creating in this purchase credit memo header.];
+                ToolTipML=[DEU=Gibt die Belegnummer des vom Kreditor erhaltenen Originalbelegs an. Sie können entscheiden, ob die Belegnummer für die Buchung erforderlich oder optional ist. Standardmäßig ist sie erforderlich, damit sich dieser Beleg auf das Original bezieht. Optionale Belegnummern verkürzen den Buchungsvorgang um einen Schritt. Wenn Sie die ursprüngliche Rechnung beispielsweise als PDF anhängen, müssen Sie die Belegnummer nicht unbedingt eingeben. Wenn Sie angeben möchten, ob Belegnummern erforderlich sind, wählen Sie im Fenster "Kreditoren & Einkauf Einr." das Feld "Ext. Belegnr. erforderlich" aus, oder löschen Sie es.;
+                           ENU=Specifies the document number of the original document you received from the vendor. You can require the document number for posting, or let it be optional. By default, it's required, so that this document references the original. Making document numbers optional removes a step from the posting process. For example, if you attach the original invoice as a PDF, you might not need to enter the document number. To specify whether document numbers are required, in the Purchases & Payables Setup window, select or clear the Ext. Doc. No. Mandatory field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Cr. Memo No.";
                 ShowMandatory=VendorCreditMemoNoMandatory }
-
-    { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bestelladresscode an, der mit der Bestelladresse des jeweiligen Kreditors verknüpft ist.;
-                           ENU=Specifies the order address code linked to the relevant vendor's order address.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Order Address Code" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Einkäufer dem Kreditor zugewiesen ist.;
@@ -753,25 +773,28 @@
     { 1102601000;2;Field  ;
                 ToolTipML=[DEU=Gibt die Kampagnennummer an, mit der der Beleg verknüpft ist.;
                            ENU=Specifies the campaign number the document is linked to.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No.";
                 Importance=Additional }
 
     { 107 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit an, die dem Benutzer, Mandanten oder Kreditor zugeordnet ist.;
-                           ENU=Specifies the code of the responsibility center that is associated with the user, company, or vendor.];
+                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsibility Center";
                 Importance=Additional }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Assigned User ID";
                 Importance=Additional;
                 QuickEntry=FALSE }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Status von Aufgabenwarteschlangenposten an, die die Buchung von Bestellungen verarbeiten.;
-                           ENU=Specifies the status of a job queue entry that handles the posting of purchase orders.];
+                ToolTipML=[DEU=Gibt den Status von Aufgabenwarteschlangenposten an, die die Buchung von Einkaufsgutschriften verarbeiten.;
+                           ENU=Specifies the status of a job queue entry that handles the posting of purchase credit memos.];
                 ApplicationArea=#All;
                 SourceExpr="Job Queue Status";
                 Importance=Additional;
@@ -780,9 +803,9 @@
     { 101 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the record is open, is waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Suite;
                 SourceExpr=Status;
-                Importance=Promoted;
+                Importance=Additional;
                 QuickEntry=FALSE }
 
     { 46  ;1   ;Part      ;
@@ -825,8 +848,8 @@
                               }
 
     { 110 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der VK-Preis in der Zeile mit oder ohne MwSt. angezeigt werden soll.;
-                           ENU=Specifies whether the unit price on the line should be displayed including or excluding VAT.];
+                ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
+                           ENU=Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Prices Including VAT";
                 OnValidate=BEGIN
@@ -835,8 +858,8 @@
                             }
 
     { 141 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des Kreditors an, um Transaktionen für diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
-                           ENU=Specifies the vendor's VAT specification to link transactions made for this vendor with the appropriate general ledger account according to the VAT posting setup.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group";
                 OnValidate=VAR
@@ -848,24 +871,21 @@
                             }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
                 Importance=Promoted }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer für den Transaktionstyp für Intrastat-Berichte an.;
-                           ENU=Specifies the number for the transaction type, for the purpose of reporting to Intrastat.];
+                ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
+                           ENU=Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transaction Type" }
 
     { 76  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 OnValidate=BEGIN
@@ -874,8 +894,8 @@
                             }
 
     { 78  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 OnValidate=BEGIN
@@ -884,14 +904,14 @@
                             }
 
     { 94  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Skontosatz an, der Ihnen gewährt wird, wenn Sie den Einkauf am oder vor dem Datum im Feld "Skontodatum" bezahlen.;
-                           ENU=Specifies the payment discount percent that will be given if you pay for the purchase on or before the date in the Pmt. Discount Date field.];
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
+                           ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Discount %" }
 
     { 139 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Rechnung spätestens bezahlen können, um noch Skonto zu erhalten.;
-                           ENU=Specifies the last date on which you can pay the invoice and still receive a payment discount.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewährt wird.;
+                           ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Discount Date";
                 Importance=Additional }
@@ -899,6 +919,7 @@
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
                            ENU=Specifies a code for the location where you want the items to be placed when they are received.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Importance=Additional }
 
@@ -906,6 +927,31 @@
                 CaptionML=[DEU=Lieferung und Zahlung;
                            ENU=Shipping and Payment];
                 GroupType=Group }
+
+    { 71  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 70  ;3   ;Field     ;
+                CaptionML=[DEU=Lief. an;
+                           ENU=Ship-to];
+                ToolTipML=[DEU=Gibt die Adresse an, an die die Produkte im Einkaufsbeleg geliefert werden. Standard (Mandantenadresse): Identisch mit der Mandantenadresse, die im Fenster "Firmendaten" angegeben ist. Lagerort: Ein alternativer Lagerort des Unternehmens. Benutzerdefinierte Adresse: In den Feldern unten festgelegte Lieferadresse.;
+                           ENU=Specifies the address that the products on the purchase document are shipped to. Default (Company Address): The same as the company address specified in the Company Information window. Location: One of the company's location addresses. Custom Address: Any ship-to address that you specify in the fields below.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShipToOptions;
+                OnValidate=BEGIN
+                             ValidateShippingOption;
+                           END;
+                            }
+
+    { 69  ;2   ;Group     ;
+                Visible=ShipToOptions = ShipToOptions::"Alternate Vendor Address";
+                GroupType=Group }
+
+    { 72  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bestelladresse des verknüpften Kreditors an.;
+                           ENU=Specifies the order address of the related vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Order Address Code" }
 
     { 48  ;2   ;Group     ;
                 CaptionML=[DEU=Lief. an;
@@ -918,7 +964,9 @@
                 ToolTipML=[DEU=Gibt den Namen des Mandanten unter der Adresse an, an die die Artikel in der Bestellung geliefert werden sollen.;
                            ENU=Specifies the name of the company at the address to which you want the items in the purchase order to be shipped.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Name" }
+                SourceExpr="Ship-to Name";
+                Importance=Additional;
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 34  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse;
@@ -926,7 +974,9 @@
                 ToolTipML=[DEU=Gibt die Adresse an, an die die Artikel in der Bestellung geliefert werden sollen.;
                            ENU=Specifies the address that you want the items in the purchase order to be shipped to.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Address" }
+                SourceExpr="Ship-to Address";
+                Importance=Additional;
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 36  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -934,7 +984,9 @@
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Address 2" }
+                SourceExpr="Ship-to Address 2";
+                Importance=Additional;
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 83  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ-Code;
@@ -942,15 +994,19 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Post Code" }
+                SourceExpr="Ship-to Post Code";
+                Importance=Additional;
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 38  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
-                ToolTipML=[DEU=Gibt den Ort an, an die die Artikel in der Bestellung geliefert werden.;
-                           ENU=Specifies the city the items in the purchase order will be shipped to.];
+                ToolTipML=[DEU=Gibt den Ort des Kreditors auf dem Einkaufsbeleg an.;
+                           ENU=Specifies the city of the vendor on the purchase document.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to City" }
+                SourceExpr="Ship-to City";
+                Importance=Additional;
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 40  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -958,7 +1014,9 @@
                 ToolTipML=[DEU=Gibt den Namen einer Kontaktperson für die Adresse an, an die die Artikel in der Bestellung geliefert werden sollen.;
                            ENU=Specifies the name of a contact person for the address where the items in the purchase order should be shipped.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Ship-to Contact" }
+                SourceExpr="Ship-to Contact";
+                Importance=Additional;
+                Editable=ShipToOptions = ShipToOptions::"Custom Address" }
 
     { 55  ;2   ;Group     ;
                 CaptionML=[DEU=Zahlung an;
@@ -1017,8 +1075,8 @@
     { 28  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
-                ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Rechnung schickt.;
-                           ENU=Specifies the city of the vendor sending the invoice.];
+                ToolTipML=[DEU=Gibt den Ort des Kreditors auf dem Einkaufsbeleg an.;
+                           ENU=Specifies the city of the vendor on the purchase document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pay-to City";
                 Importance=Additional }
@@ -1045,23 +1103,27 @@
                            ENU=Foreign Trade] }
 
     { 89  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt im Einkaufskopf einen Code für das Verfahren an.;
-                           ENU=Specifies a code for the purchase header's transaction specification here.];
+                ToolTipML=[DEU=Gibt eine Spezifikation für die Transaktion des Belegs für INTRASTAT-Berichte an.;
+                           ENU=Specifies a specification of the document's transaction, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transaction Specification" }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für den Verkehrszweig an, der mit diesem Einkaufskopf verwendet werden soll.;
-                           ENU=Specifies the code for the transport method to be used with this purchase header.];
+                ToolTipML=[DEU=Gibt den Verkehrszweig für INTRASTAT-Berichte an.;
+                           ENU=Specifies the transport method, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transport Method" }
 
     { 85  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Entladehafens an, an dem die Artikel in Ihr Land/Ihre Region kommen.;
-                           ENU=Specifies the code of the port of entry where the items pass into your country/region.];
+                ToolTipML=[DEU=Gibt den Code des Entladehafens zur Meldung an Intrastat an, an dem die Artikel in Ihr Land/Ihre Region kommen.;
+                           ENU=Specifies the code of the port of entry where the items pass into your country/region, for reporting to Intrastat.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry Point" }
 
     { 87  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Bestimmungsregion der Adresse des Kreditors an.;
-                           ENU=Specifies the code for the area of the vendor's address.];
+                ToolTipML=[DEU=Gibt das Gebiet der Debitor- oder Kreditoradresse für INTRASTAT-Berichte an.;
+                           ENU=Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Area }
 
     { 1904409301;1;Group  ;
@@ -1086,58 +1148,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to ID" }
 
-    { 5079202;1;Group     ;
-                CaptionML=[DEU=Artikel;
-                           ENU=Item] }
-
-    { 5079203;2;Field     ;
-                Name=ScanField;
-                CaptionML=[DEU=Scannen;
-                           ENU=Scan];
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             PurchLine_LT@5079201 : Record 39;
-                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
-                           BEGIN
-                             // Fashion...
-                             CLEAR(PurchLine_LT);
-                             MODIFY(TRUE);
-                             BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G,Rec,Cancel_G,'');
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-                             BarcodeGOnAfterValidate;
-                             CurrPage.PingPong.Ping(0);
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079201;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079313;2;Field     ;
-                Name=FocusHandler }
-
-    { 5079312;2;Field     ;
-                Name=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079200;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page5232583;
-                ProviderID=46;
-                PartType=Page }
-
-    { 5079205;1;Part      ;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page9090;
-                ProviderID=46;
-                PartType=Page }
 
     { 15  ;1   ;Part      ;
                 ApplicationArea=#All;
@@ -1150,27 +1162,32 @@
 
     { 1906354007;1;Part   ;
                 Name=ApprovalFactBox;
+                ApplicationArea=#Advanced;
                 PagePartID=Page9092;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1901138007;1;Part   ;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(Buy-from Vendor No.);
                 PagePartID=Page9093;
                 Visible=FALSE;
                 PartType=Page }
 
     { 1904651607;1;Part   ;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(Pay-to Vendor No.);
                 PagePartID=Page9094;
                 PartType=Page }
 
     { 1903435607;1;Part   ;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(Buy-from Vendor No.);
                 PagePartID=Page9095;
                 PartType=Page }
 
     { 1906949207;1;Part   ;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(Pay-to Vendor No.);
                 PagePartID=Page9096;
                 Visible=FALSE;
@@ -1178,12 +1195,14 @@
 
     { 29  ;1   ;Part      ;
                 Name=IncomingDocAttachFactBox;
+                ApplicationArea=#Advanced;
                 PagePartID=Page193;
                 Visible=NOT IsOfficeAddin;
                 PartType=Page;
                 ShowFilter=No }
 
     { 5   ;1   ;Part      ;
+                ApplicationArea=#Advanced;
                 SubPageLink=Document Type=FIELD(Document Type),
                             Document No.=FIELD(Document No.),
                             Line No.=FIELD(Line No.);
@@ -1221,9 +1240,8 @@
       UserMgt@1004 : Codeunit 5700;
       PurchCalcDiscByType@1007 : Codeunit 66;
       LinesInstructionMgt@1017 : Codeunit 1320;
-      Barcode_G@5079200 : Code[20];
-      Cancel_G@5079201 : Boolean;
       ChangeExchangeRate@1001 : Page 511;
+      ShipToOptions@1022 : 'Default (Vendor Address),Alternate Vendor Address,Custom Address';
       JobQueueVisible@1000 : Boolean INDATASET;
       JobQueueUsed@1019 : Boolean INDATASET;
       HasIncomingDocument@1010 : Boolean;
@@ -1237,7 +1255,9 @@
       DocumentIsPosted@1018 : Boolean;
       OpenPostedPurchCrMemoQst@1013 : TextConst 'DEU=Die Gutschrift wurde gebucht und archiviert.\\Möchten Sie die gebuchte Gutschrift aus der Liste "Geb. Einkaufsgutschriften" öffnen?;ENU=The credit memo has been posted and archived.\\Do you want to open the posted credit memo from the Posted Purchase Credit Memos window?';
       CreateIncomingDocumentEnabled@1016 : Boolean;
-      PurchaseHeaderExtended_GT@5079202 : Record 5232545;
+      CanRequestApprovalForFlow@1020 : Boolean;
+      CanCancelApprovalForFlow@1021 : Boolean;
+      IsSaaS@1023 : Boolean;
 
     LOCAL PROCEDURE Post@4(PostingCodeunitID@1000 : Integer);
     VAR
@@ -1245,15 +1265,17 @@
       PurchCrMemoHdr@1002 : Record 124;
       ApplicationAreaSetup@1003 : Record 9178;
       InstructionMgt@1004 : Codeunit 1330;
+      IsScheduledPosting@1005 : Boolean;
     BEGIN
       IF ApplicationAreaSetup.IsFoundationEnabled THEN
         LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
 
       SendToPosting(PostingCodeunitID);
 
-      DocumentIsPosted := NOT PurchaseHeader.GET("Document Type","No.");
+      IsScheduledPosting := "Job Queue Status" = "Job Queue Status"::"Scheduled for Posting";
+      DocumentIsPosted := (NOT PurchaseHeader.GET("Document Type","No.")) OR IsScheduledPosting;
 
-      IF "Job Queue Status" = "Job Queue Status"::"Scheduled for Posting" THEN
+      IF IsScheduledPosting THEN
         CurrPage.CLOSE;
       CurrPage.UPDATE(FALSE);
 
@@ -1310,17 +1332,10 @@
       VendorCreditMemoNoMandatory := PurchasesPayablesSetup."Ext. Doc. No. Mandatory"
     END;
 
-    LOCAL PROCEDURE BarcodeGOnAfterValidate@5079200();
-    BEGIN
-      // Fashion...
-      CurrPage.UPDATE(FALSE);
-      CurrPage.PurchLines.PAGE.FindLastRecord_FN;
-      // ...Fashion
-    END;
-
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
       ApprovalsMgmt@1002 : Codeunit 1535;
+      WorkflowWebhookMgt@1000 : Codeunit 1543;
     BEGIN
       JobQueueVisible := "Job Queue Status" = "Job Queue Status"::"Scheduled for Posting";
       HasIncomingDocument := "Incoming Document Entry No." <> 0;
@@ -1331,6 +1346,8 @@
       OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
 
       CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
+
+      WorkflowWebhookMgt.GetCanRequestAndCanCancel(RECORDID,CanRequestApprovalForFlow,CanCancelApprovalForFlow);
     END;
 
     LOCAL PROCEDURE ShowPostedConfirmationMessage@13();
@@ -1344,40 +1361,32 @@
           PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHdr);
     END;
 
-    EVENT PingPong@-5079201::AddInReady@2();
+    LOCAL PROCEDURE ValidateShippingOption@7();
     BEGIN
+      CASE ShipToOptions OF
+        ShipToOptions::"Default (Vendor Address)":
+          BEGIN
+            VALIDATE("Order Address Code",'');
+            VALIDATE("Buy-from Vendor No.");
+          END;
+        ShipToOptions::"Alternate Vendor Address":
+          VALIDATE("Order Address Code",'');
+      END
     END;
 
-    EVENT PingPong@-5079202::Pong@3();
+    LOCAL PROCEDURE CalculateCurrentShippingOption@8();
     BEGIN
+      CASE TRUE OF
+        "Order Address Code" <> '':
+          ShipToOptions := ShipToOptions::"Alternate Vendor Address";
+        BuyFromAddressEqualsShipToAddress:
+          ShipToOptions := ShipToOptions::"Default (Vendor Address)";
+        ELSE
+          ShipToOptions := ShipToOptions::"Custom Address";
+      END;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-
-      Fashion
-
-      BEDAV USC 28.01.15 Rücklieferbelege holen anstatt Rücklieferzeilen holen --> Kennzeichen "vollständig fakturiert" als Filterbare Spalte analog Lieferzeilen holen --> analog auf der EK-Lieferzeile in der EK-REchnung --> Lieferzeilen holen
-      BEDAV SF 20.03.15 Scannfeld
-      BEDAV CZ 26.04.16 Action "OUT SLSRPT Posten holen"
-      beterna USC 05.05.2017 PurchaseHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

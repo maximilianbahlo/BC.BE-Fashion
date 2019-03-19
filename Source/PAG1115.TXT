@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -54,52 +54,100 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kostenbudgets an, zu dem der Posten gehört.;
+                           ENU=Specifies the name of the cost budget that the entry belongs to.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Budget Name";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des Kostenbudgetpostens an.;
+                           ENU=Specifies the date of the cost budget entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Date }
 
     { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Untertyp der Kostenstelle an. Dies ist ein Informationsfeld und wird nicht für andere Zwecke verwendet. Wählen Sie das Feld, um die Kostenunterart auszuwählen.;
+                           ENU=Specifies the subtype of the cost center. This is an information field and is not used for any other purposes. Choose the field to select the cost subtype.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Type No." }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kostenstellencode an. Der Code dient als Standardwert für die Kostenbuchung, der zu einem späteren Zeitpunkt im Kosten-Buch.-Blatt erfasst wird.;
+                           ENU=Specifies the cost center code. The code serves as a default value for cost posting that is captured later in the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Center Code" }
 
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kostenträgercode an. Der Code dient als Standardwert für die Kostenbuchung, der zu einem späteren Zeitpunkt im Kosten-Buch.-Blatt erfasst wird.;
+                           ENU=Specifies the cost object code. The code serves as a default value for cost posting that is captured later in the cost journal.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Object Code" }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag der Kostenbudgetposten an.;
+                           ENU=Specifies the amount of the cost budget entries.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Amount }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Kostenbudgetpostens an.;
+                           ENU=Specifies a description of the cost budget entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Belegs an.;
+                           ENU=Specifies the number of the related document.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Document No." }
 
     { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den vom System für den Kostenbudgetposten erstellten Posten an.;
+                           ENU=Specifies the entry created by the system for the cost budget entry.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="System-Created Entry" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Source Code" }
 
     { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Verteilungsschlüssels an, aus dem der Kostenbudgetposten stammt.;
+                           ENU=Specifies the ID of the allocation key that the cost budget entry comes from.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Allocation ID" }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Kostenposten vollständig zugeteilt wurde.;
+                           ENU=Specifies whether the cost entry has been allocated.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Allocated }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welches Kosten-Buch.-Blatt verwendet wurde, um das Kostenbudget zuzuweisen.;
+                           ENU=Specifies which cost journal was used to allocate the cost budget.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Allocated with Journal No." }
 
     { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung für die Verteilungsebene und die Anteile an.;
+                           ENU=Specifies the description that explains the allocation level and shares.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Allocation Description" }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Benutzer an, der die letzte Änderung am Kostenbudget vorgenommen hat.;
+                           ENU=Specifies the user who made the last change to the cost budget.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Last Modified By User" }
 
     { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Entry No." }
 
   }
@@ -109,11 +157,13 @@
       CostBudgetName@1000 : Record 1110;
       CurrRegNo@1002 : Integer;
 
+    [External]
     PROCEDURE SetCurrRegNo@7(RegNo@1000 : Integer);
     BEGIN
       CurrRegNo := RegNo;
     END;
 
+    [External]
     PROCEDURE GetCurrRegNo@5() : Integer;
     BEGIN
       EXIT(CurrRegNo);

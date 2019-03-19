@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,8 +39,9 @@
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Vertragsnr.;
                            ENU=Contract No.];
-                ToolTipML=[DEU=Legt fakturierbare DB für die Projektaufgabe in der lokalen Währung fest, die mit Artikeln in Verbindung steht.;
+                ToolTipML=[DEU=Legt fakturierbare Gewinne für die Projektaufgabe in der lokalen Währung fest, die mit Artikeln in Verbindung steht.;
                            ENU=Specifies billable profits for the job task that are related to items, expressed in the local currency.];
+                ApplicationArea=#Service;
                 SourceExpr=ContractNo;
                 OnValidate=BEGIN
                              CLEAR(ServContract);
@@ -73,6 +74,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Debitors im Servicevertrag an.;
                            ENU=Specifies the name of the customer in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Name;
                 Editable=FALSE }
 
@@ -87,6 +89,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                  ENU=Day,Week,Month,Quarter,Year,Period];
+                ApplicationArea=#Service;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              IF PeriodType = PeriodType::Period THEN
@@ -111,6 +114,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
+                ApplicationArea=#Service;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              IF AmountType = AmountType::"Balance at Date" THEN
@@ -122,7 +126,9 @@
 
     { 3   ;1   ;Part      ;
                 Name=TrendLines;
-                PagePartID=Page6061 }
+                ApplicationArea=#Service;
+                PagePartID=Page6061;
+                PartType=Page }
 
   }
   CODE

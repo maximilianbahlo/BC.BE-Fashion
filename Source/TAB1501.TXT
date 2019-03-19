@@ -2,29 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Permissions=TableData 1502=rimd,
                 TableData 1504=rm;
     DataCaptionFields=Code,Description;
-    OnDelete=VAR
-               WorkflowStepInstance@1000 : Record 1504;
-             BEGIN
-               IF Enabled THEN
-                 ERROR(CannotDeleteEnabledWorkflowErr);
-
-               WorkflowStepInstance.SETRANGE("Workflow Code",Code);
-               WorkflowStepInstance.SETRANGE(Status,WorkflowStepInstance.Status::Inactive,WorkflowStepInstance.Status::Active);
-               IF NOT WorkflowStepInstance.ISEMPTY THEN
-                 ERROR(CannotDeleteWorkflowWithActiveInstancesErr);
-
-               IF Template THEN
-                 ERROR(CannotDeleteWorkflowTemplatesErr);
-
+    OnDelete=BEGIN
+               CanDelete(TRUE);
                DeleteWorkflowSteps;
              END;
 
@@ -132,6 +120,7 @@
       WorkflowMustRevertValuesErr@1019 : TextConst 'DEU=Der Workflow enthält keine Antwort, um die geänderten Feldwerte zurückzusetzen und zu speichern.;ENU=The workflow does not contain a response to revert and save the changed field values.';
       CannotDeleteWorkflowTemplatesErr@1020 : TextConst 'DEU=Sie können Workflowvorlagen nicht löschen.;ENU=You cannot delete a workflow template.';
 
+    [External]
     PROCEDURE CreateInstance@24(VAR WorkflowStepInstance@1003 : Record 1504);
     VAR
       NextWorkflowStepQueue@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Queue";
@@ -323,7 +312,7 @@
       EXIT(WorkflowStepInstance.FINDFIRST);
     END;
 
-    LOCAL PROCEDURE FindLastResponseWorkflowStepInstanceBeforeEvent@34(VAR WorkflowStepInstance@1000 : Record 1504;InstanceID@1003 : GUID;WorkflowCode@1002 : Code[20]);
+    LOCAL PROCEDURE FindLastResponseWorkflowStepInstanceBeforeEvent@35(VAR WorkflowStepInstance@1000 : Record 1504;InstanceID@1003 : GUID;WorkflowCode@1002 : Code[20]);
     VAR
       NextWorkflowStepInstance@1001 : Record 1504;
       IsLastStep@1004 : Boolean;
@@ -647,6 +636,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckEditingIsAllowed@6();
     BEGIN
       IF Template THEN
@@ -665,6 +655,7 @@
         ERROR(WorkflowExistsAsTemplateErr);
     END;
 
+    [External]
     PROCEDURE LookupOtherWorkflowCode@7(VAR LookupCode@1001 : Code[20]) : Boolean;
     VAR
       Workflow@1000 : Record 1501;
@@ -677,6 +668,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertAfterFunctionName@18(FunctionName@1001 : Code[128];NewFunctionName@1003 : Code[128];NewEntryPoint@1004 : Boolean;NewType@1005 : Option);
     VAR
       WorkflowStep@1000 : Record 1502;
@@ -696,6 +688,7 @@
         UNTIL WorkflowStep.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ExportToBlob@31(VAR TempBlob@1000 : Record 99008535);
     VAR
       OutStream@1001 : OutStream;
@@ -705,6 +698,7 @@
       XMLPORT.EXPORT(XMLPORT::"Import / Export Workflow",OutStream,Rec);
     END;
 
+    [Internal]
     PROCEDURE ImportFromBlob@32(VAR TempBlob@1000 : Record 99008535);
     VAR
       ImportExportWorkflow@1002 : XMLport 1501;
@@ -715,6 +709,32 @@
       ImportExportWorkflow.InitWorkflow(Code);
       ImportExportWorkflow.SETTABLEVIEW(Rec);
       ImportExportWorkflow.IMPORT;
+    END;
+
+    PROCEDURE CanDelete@33(ThrowErrors@1000 : Boolean) : Boolean;
+    VAR
+      WorkflowStepInstance@1001 : Record 1504;
+    BEGIN
+      IF Enabled THEN
+        EXIT(ThrowOrReturnFalse(ThrowErrors,CannotDeleteEnabledWorkflowErr));
+
+      WorkflowStepInstance.SETRANGE("Workflow Code",Code);
+      WorkflowStepInstance.SETRANGE(Status,WorkflowStepInstance.Status::Inactive,WorkflowStepInstance.Status::Active);
+      IF NOT WorkflowStepInstance.ISEMPTY THEN
+        EXIT(ThrowOrReturnFalse(ThrowErrors,CannotDeleteWorkflowWithActiveInstancesErr));
+
+      IF Template THEN
+        EXIT(ThrowOrReturnFalse(ThrowErrors,CannotDeleteWorkflowTemplatesErr));
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE ThrowOrReturnFalse@34(ShouldThrow@1000 : Boolean;Message@1001 : Text) : Boolean;
+    BEGIN
+      IF ShouldThrow THEN
+        ERROR(Message);
+
+      EXIT(FALSE);
     END;
 
     BEGIN

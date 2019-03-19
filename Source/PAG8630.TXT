@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -86,8 +86,8 @@
                 SourceExpr=Status }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Microsoft Dynamics NAV-Benutzers an, der für den Konfigurationsvorschlag verantwortlich ist.;
-                           ENU=Specifies the ID of the Microsoft Dynamics NAV user who is responsible for the configuration worksheet.];
+                ToolTipML=[DEU=Gibt die ID des Dynamics NAV-Benutzers an, der für den Konfigurationsvorschlag verantwortlich ist.;
+                           ENU=Specifies the ID of the Dynamics NAV user who is responsible for the configuration worksheet.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Responsible ID" }
 

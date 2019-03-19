@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
                SourceExpr=STRSUBSTNO(Text000,FORMAT(GETRANGEMAX("Date Filter"))) }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 16  ;1   ;Column  ;VendFilter          ;
                SourceExpr=VendFilter }
@@ -302,16 +302,25 @@
                   Name=ShowAmountsInLCY;
                   CaptionML=[DEU=Beträge in MW anzeigen;
                              ENU=Show Amounts in LCY];
+                  ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in MW angezeigt werden. Wird das Kontrollkästchen nicht aktiviert, werden die Beträge in Fremdwährungen angezeigt.;
+                             ENU=Specifies if amounts in the report are displayed in LCY. If you leave the check box blank, amounts are shown in foreign currencies.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintAmountInLCY }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Neue Seite pro Kreditor;
                              ENU=New Page per Vendor];
+                  ToolTipML=[DEU=Gibt an, dass der Saldo jedes Kreditors auf einer getrennten Seite gedruckt werden soll, wenn zwei oder mehr Kreditoren für diesen Bericht ausgewählt sind.;
+                             ENU=Specifies that you want to print each vendor balance on a separate page, if you have chosen two or more vendors to be included in the report.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintOnePrPage }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Posten mit Ausgl. aufgehoben einbez.;
                              ENU=Include Unapplied Entries];
+                  ToolTipML=[DEU=Gibt an, ob nicht ausgeglichene Posten im Bericht enthalten sind.;
+                             ENU=Specifies if unapplied entries are included in the report.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintUnappliedEntries }
 
     }
@@ -434,7 +443,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -6760,6 +6769,39 @@
       <Prompt>EntryNo_VendLedgEntry3Caption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>5</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>PhoneNo_VendorCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>DocType_VendLedgEntry3Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>DocNo_VendLedgEntry3Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>Desc_VendLedgEntry3Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>EntryNo_VendLedgEntry3Caption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

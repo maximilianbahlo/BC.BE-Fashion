@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -123,6 +123,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=CF-Konten einfügen;
                                  ENU=Insert CF Accounts];
+                      ToolTipML=[DEU=Markiert die Cashflowkonten aus dem Cashflow-Kontenplan und kopiert diese in die Kontenschemazeilen.;
+                                 ENU=Mark the cash flow accounts from the chart of cash flow accounts and copy them to account schedule lines.];
+                      ApplicationArea=#Advanced;
                       Image=InsertAccount;
                       OnAction=VAR
                                  AccSchedLine@1001 : Record 85;
@@ -137,6 +140,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Kostenarten einfügen;
                                  ENU=Insert Cost Types];
+                      ToolTipML=[DEU=Fügt Kostenarten ein, um die Art der Kosten zu analysieren, woher sie stammen und wer sie übernehmen muss.;
+                                 ENU=Insert cost types to analyze what the costs are, where the costs come from, and who should bear the costs.];
+                      ApplicationArea=#CostAccounting;
                       Image=InsertAccount;
                       OnAction=VAR
                                  AccSchedLine@1001 : Record 85;
@@ -210,8 +216,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Kontenschemazeile an.;
-                           ENU=Specifies a number for the account schedule line.];
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position identifiziert.;
+                           ENU=Specifies a number that identifies the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row No." }
 
@@ -224,14 +230,14 @@
                 StyleExpr=Bold }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Zusammenzählungsart für die Kontenschemazeile an. Die Art bestimmt, welche Konten innerhalb des Zusammenzählungsintervalls, das Sie im Feld "Zusammenzählung" angeben, zusammengezählt werden.;
-                           ENU=Specifies the totaling type for the account schedule line. The type determines which accounts within the totaling interval you specify in the Totaling field will be totaled.];
+                ToolTipML=[DEU="Gibt die Zusammenzählungsart für die Kontenschemazeile an. Die Art bestimmt, welche Konten innerhalb des Zusammenzählungsintervalls, das Sie im Feld ""Zusammenzählung"" angeben, zusammengezählt werden. ";
+                           ENU="Specifies the totaling type for the account schedule line. The type determines which accounts within the totaling interval you specify in the Totaling field will be totaled. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Totaling Type" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welche Konten in dieser Zeile zusammengezählt werden.;
-                           ENU=Specifies which accounts will be totaled on this line.];
+                ToolTipML=[DEU=Gibt ein Kontointervall oder eine Liste von Kontonummern an. Die Posten des Kontos werden zu einem Gesamtsaldo zusammengezählt. Wie Posten zusammengezählt werden, hängt vom Wert im Feld "Kontoart" ab.;
+                           ENU=Specifies an account interval or a list of account numbers. The entries of the account will be totaled to give a total balance. How entries are totaled depends on the value in the Account Type field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Totaling }
 
@@ -355,6 +361,7 @@
       CurrentSchedName@1001 : Code[10];
       DimCaptionsInitialized@1003 : Boolean;
 
+    [External]
     PROCEDURE SetAccSchedName@1(NewAccSchedName@1000 : Code[10]);
     BEGIN
       CurrentSchedName := NewAccSchedName;
@@ -367,6 +374,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SetupAccSchedLine@3(VAR AccSchedLine@1000 : Record 85);
     BEGIN
       AccSchedLine := Rec;

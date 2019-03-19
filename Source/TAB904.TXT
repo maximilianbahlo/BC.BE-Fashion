@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,11 +68,13 @@
       Text007@1008 : TextConst 'DEU=Für ''%2'' ist ein Element vom Typ ''%1'' vorhanden. \\Wenn Sie einen anderen Wert vom Typ ''%3'' erfassen und buchen möchten, verwenden Sie hierzu das Feld ''%4'' des zugehörigen Elements vom Typ ''%1''.;ENU=A %1 exists for the %2. \\If you want to record and post a different %3, then you must do this in the %4 field on the related %1.';
       Text008@1009 : TextConst '@@@="Key Value, say: %1=Line No. %2=10000";DEU=%1 %2;ENU=%1 %2';
 
+    [External]
     PROCEDURE UpdateAsmFromSalesLine@1(VAR NewSalesLine@1000 : Record 37);
     BEGIN
       UpdateAsm(NewSalesLine,AsmExistsForSalesLine(NewSalesLine));
     END;
 
+    [External]
     PROCEDURE UpdateAsmFromSalesLineATOExist@79(VAR NewSalesLine@1000 : Record 37);
     BEGIN
       UpdateAsm(NewSalesLine,TRUE);
@@ -126,8 +128,11 @@
       AsmHeader."Shortcut Dimension 1 Code" := NewSalesLine."Shortcut Dimension 1 Code";
       AsmHeader."Shortcut Dimension 2 Code" := NewSalesLine."Shortcut Dimension 2 Code";
       AsmHeader.MODIFY(TRUE);
+
+      OnAfterUpdateAsm(AsmHeader);
     END;
 
+    [External]
     PROCEDURE UpdateAsmDimFromSalesLine@25(SalesLine@1001 : Record 37);
     VAR
       Window@1000 : Dialog;
@@ -144,6 +149,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateQtyToAsmFromSalesLine@36(SalesLine@1000 : Record 37);
     VAR
       Window@1001 : Dialog;
@@ -156,6 +162,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateQtyToAsmFromWhseShptLine@51(WhseShptLine@1000 : Record 7321);
     VAR
       Window@1001 : Dialog;
@@ -168,6 +175,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateQtyToAsmFromInvtPickLine@57(InvtPickWhseActivityLine@1000 : Record 5767);
     VAR
       WhseActivityLine@1003 : Record 5767;
@@ -200,6 +208,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE UpdateAsmBinCodeFromSalesLine@41(SalesLine@1001 : Record 37);
     VAR
       Window@1000 : Dialog;
@@ -212,6 +221,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateAsmBinCodeFromWhseShptLine@55(WhseShptLine@1000 : Record 7321);
     VAR
       Window@1001 : Dialog;
@@ -224,6 +234,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateAsmBinCodeFromInvtPickLine@60(InvtPickWhseActivityLine@1000 : Record 5767);
     VAR
       Window@1001 : Dialog;
@@ -244,6 +255,7 @@
       AsmHeader.SuspendStatusCheck(FALSE);
     END;
 
+    [External]
     PROCEDURE DeleteAsmFromSalesLine@2(SalesLine@1000 : Record 37);
     BEGIN
       IF AsmExistsForSalesLine(SalesLine) THEN BEGIN
@@ -258,6 +270,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertAsmHeader@9(VAR AsmHeader@1006 : Record 900;NewDocType@1000 : Option;NewDocNo@1001 : Code[20]);
     BEGIN
       AsmHeader.INIT;
@@ -319,6 +332,7 @@
       AsmHeader.ShowDueDateBeforeWorkDateMsg;
     END;
 
+    [External]
     PROCEDURE MakeAsmOrderLinkedToSalesOrderLine@28(FromSalesLine@1000 : Record 37;ToSalesOrderLine@1001 : Record 37);
     VAR
       ToAsmOrderHeader@1002 : Record 900;
@@ -457,6 +471,7 @@
       AsmHeader.VALIDATE("Planning Flexibility",AsmHeader."Planning Flexibility"::None);
     END;
 
+    [External]
     PROCEDURE ReserveAsmToSale@10(VAR SalesLine@1003 : Record 37;QtyToReserve@1001 : Decimal;QtyToReserveBase@1004 : Decimal);
     VAR
       ReservEntry@1000 : Record 337;
@@ -471,13 +486,11 @@
 
         AsmHeaderReserve.SetBinding(ReservEntry.Binding::"Order-to-Order");
         AsmHeaderReserve.SetDisallowCancellation(TRUE);
-        TrackingSpecification.InitTrackingSpecification(
+        TrackingSpecification.InitTrackingSpecification2(
           DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",'',0,SalesLine."Line No.",
-          AsmHeader."Variant Code",AsmHeader."Location Code",'','',
-          AsmHeader."Qty. per Unit of Measure");
+          AsmHeader."Variant Code",AsmHeader."Location Code",AsmHeader."Qty. per Unit of Measure");
         AsmHeaderReserve.CreateReservationSetFrom(TrackingSpecification);
-        AsmHeaderReserve.CreateReservation(
-          AsmHeader,AsmHeader.Description,AsmHeader."Due Date",QtyToReserve,QtyToReserveBase,'','');
+        AsmHeaderReserve.CreateReservation2(AsmHeader,AsmHeader.Description,AsmHeader."Due Date",QtyToReserve,QtyToReserveBase);
 
         IF SalesLine.Reserve = SalesLine.Reserve::Never THEN
           SalesLine.Reserve := SalesLine.Reserve::Optional;
@@ -528,18 +541,13 @@
       ItemTrackingCodeRec@1002 : Record 6502;
       TrackingSpecification@1005 : Record 336;
       ReservEngineMgt@1003 : Codeunit 99000831;
-      ReservMgt@1004 : Codeunit 99000845;
       QtyToAdd@1006 : Decimal;
     BEGIN
-      ReservMgt.SetPointerFilter(ReservEntry);
-      ReservEntry.SETRANGE("Serial No.",ReservEntry."Serial No.");
-      ReservEntry.SETRANGE("Lot No.",ReservEntry."Lot No.");
+      ReservEntry.SetPointerFilter;
+      ReservEntry.SetTrackingFilterFromReservEntry(ReservEntry);
 
       TrackingSpecification.TRANSFERFIELDS(ReservEntry);
-      TrackingSpecification."Serial No." := '';
-      TrackingSpecification."Lot No." := '';
-      TrackingSpecification."Warranty Date" := 0D;
-      TrackingSpecification."Expiration Date" := 0D;
+      TrackingSpecification.SetTracking('','',0D,0D);
 
       ItemTrackingCodeRec.GET(ItemTrackingCode);
       ReservEngineMgt.AddItemTrackingToTempRecSet(
@@ -634,6 +642,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RollUpPrice@22(SalesHeader@1005 : Record 36;VAR SalesLine@1000 : Record 37);
     VAR
       AsmLine@1001 : Record 901;
@@ -711,6 +720,7 @@
       SalesLine.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE RollUpCost@23(VAR SalesLine@1000 : Record 37);
     VAR
       AsmLine@1006 : Record 901;
@@ -736,6 +746,7 @@
       SalesLine.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowAsm@11(SalesLine@1000 : Record 37);
     BEGIN
       SalesLine.TESTFIELD("Qty. to Asm. to Order (Base)");
@@ -752,6 +763,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowAsmToOrderLines@17(SalesLine@1000 : Record 37);
     VAR
       AsmLine@1001 : Record 901;
@@ -766,6 +778,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowSales@13(AssemblyHeader@1000 : Record 900);
     VAR
       SalesHeader@1001 : Record 36;
@@ -783,6 +796,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SalesLineCheckAvailShowWarning@24(SalesLine@1000 : Record 37;VAR TempAsmHeader@1004 : TEMPORARY Record 900;VAR TempAsmLine@1001 : TEMPORARY Record 901) : Boolean;
     VAR
       AsmLine@1003 : Record 901;
@@ -809,6 +823,7 @@
       EXIT(TransAvailBOMCompToAsmLines(TempAsmHeader,TempAsmLine));
     END;
 
+    [Internal]
     PROCEDURE ATOCopyCheckAvailShowWarning@29(FromAsmHeader@1001 : Record 900;SalesLine@1005 : Record 37;VAR TempAsmHeader@1000 : TEMPORARY Record 900;VAR TempAsmLine@1003 : TEMPORARY Record 901;Recalculate@1004 : Boolean) : Boolean;
     VAR
       SalesSetup@1009 : Record 311;
@@ -830,6 +845,7 @@
       EXIT(TransAvailBOMCompToAsmLines(TempAsmHeader,TempAsmLine));
     END;
 
+    [Internal]
     PROCEDURE PstdATOCopyCheckAvailShowWarn@42(FromPostedAsmHeader@1001 : Record 910;SalesLine@1005 : Record 37;VAR TempAsmHeader@1000 : TEMPORARY Record 900;VAR TempAsmLine@1003 : TEMPORARY Record 901;Recalculate@1004 : Boolean) : Boolean;
     VAR
       SalesSetup@1009 : Record 311;
@@ -973,6 +989,7 @@
       AsmLine.InitRemainingQty;
     END;
 
+    [External]
     PROCEDURE AsmExistsForSalesLine@14(SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       RESET;
@@ -984,6 +1001,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE AsmExistsForWhseShptLine@58(WhseShptLine@1000 : Record 7321) : Boolean;
     VAR
       SalesLine@1001 : Record 37;
@@ -1054,6 +1072,7 @@
       EXIT(GetMax(SalesLine."Qty. to Ship" - UnshippedNonATOQty,0));
     END;
 
+    [External]
     PROCEDURE CheckQtyToAsm@47(AssemblyHeader@1000 : Record 900);
     VAR
       SalesLine@1001 : Record 37;
@@ -1089,6 +1108,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitQtyToAsm@48(AssemblyHeader@1000 : Record 900;VAR QtyToAsm@1002 : Decimal;VAR QtyToAsmBase@1003 : Decimal);
     VAR
       SalesLine@1001 : Record 37;
@@ -1184,6 +1204,7 @@
       EXIT(STRSUBSTNO(Text008,STRSUBSTNO(Text008,ActTypeText,NoText),LineNoText));
     END;
 
+    [External]
     PROCEDURE ShowAsmOrders@61(SalesHeader@1000 : Record 36);
     VAR
       AssembleToOrderLink@1002 : Record 904;
@@ -1218,6 +1239,11 @@
         REPEAT
           AsmHeader.AutoReserveAsmLine(AssemblyLine);
         UNTIL AssemblyLine.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateAsm@71(AsmHeader@1000 : Record 900);
+    BEGIN
     END;
 
     BEGIN

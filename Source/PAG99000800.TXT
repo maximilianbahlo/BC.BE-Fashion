@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,16 +27,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Versionscode der Fertigungsstückliste an.;
                            ENU=Specifies the version code of the production BOM.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Version Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Fertigungsstücklistenversion an.;
                            ENU=Specifies a description for the production BOM version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum für diese Fertigungsstücklistenversion an.;
                            ENU=Specifies the starting date for this production BOM version.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date";
                 OnValidate=BEGIN
                              StartingDateOnAfterValidate;
@@ -46,6 +49,7 @@
     { 1102601000;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Fertigungsstücklistenversion zuletzt geändert wurde.;
                            ENU=Specifies when the production BOM version card was last modified.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Last Date Modified";
                 Visible=FALSE }
 

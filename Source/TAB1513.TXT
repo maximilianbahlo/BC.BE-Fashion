@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,6 +104,7 @@
     VAR
       NotifyNowDescriptionTxt@1000 : TextConst 'DEU=Sofortbenachrichtigungsprojekt;ENU=Instant Notification Job';
 
+    [External]
     PROCEDURE NewRecord@4(NewUserID@1000 : Code[50];NewNotificationType@1001 : Option);
     BEGIN
       INIT;
@@ -238,6 +239,7 @@
       EXIT(CREATEDATETIME(CALCDATE(STRSUBSTNO('<+WD%1>',NextWeekDay),CurrentDate),ScheduledTime));
     END;
 
+    [External]
     PROCEDURE CalculateExecutionTime@18(DateTime@1001 : DateTime) : DateTime;
     BEGIN
       CASE Recurrence OF
@@ -266,6 +268,7 @@
         ScheduleForLater
     END;
 
+    [External]
     PROCEDURE ScheduleNotification@7(NotificationEntry@1000 : Record 1511);
     BEGIN
       // Try to get a schedule if none exist use the default record values

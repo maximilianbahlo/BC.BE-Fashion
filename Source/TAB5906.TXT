@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -65,6 +65,7 @@
     VAR
       ServCommentLine@1000 : Record 5906;
 
+    [External]
     PROCEDURE SetUpNewLine@1();
     BEGIN
       ServCommentLine.RESET;

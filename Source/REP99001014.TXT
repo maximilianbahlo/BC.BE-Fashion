@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,13 +61,19 @@
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Berechnen;
                              ENU=Calculate];
+                  ToolTipML=[DEU=Gibt an, ob der Einstandspreis nur basierend auf dem übergeordneten Artikel oder auf Grundlage der Stücklistenposten des Artikels berechnet werden soll.;
+                             ENU=Specifies whether you want to calculate the unit cost based on the top item alone or based on a roll-up of the item's BOM levels.];
                   OptionCaptionML=[DEU=Eine Ebene,Alle Ebenen;
                                    ENU=One Level,All Levels];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalcMethod }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Reservierungen aktualisieren;
                              ENU=Update Reservations];
+                  ToolTipML=[DEU=Gibt an, ob der neu berechnete Einstandspreis in allen Belegzeilen eingegeben werden soll, wo der Artikel reserviert ist.;
+                             ENU=Specifies whether you want to enter the recalculated unit cost on all document lines where the item is reserved.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=UpdateReservations }
 
     }
@@ -82,6 +88,7 @@
       CalcMethod@1001 : 'One Level,All Levels';
       UpdateReservations@1002 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewCalcMethod@1000 : Option;NewUpdateReservations@1001 : Boolean);
     BEGIN
       CalcMethod := NewCalcMethod;

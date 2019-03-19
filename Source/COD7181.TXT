@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       PurchHeader@1003 : Record 38;
       PurchPriceCalcMgt@1002 : Codeunit 7010;
 
+    [External]
     PROCEDURE CalcAvailability@18(VAR PurchLine@1000 : Record 39) : Decimal;
     VAR
       AvailableToPromise@1001 : Codeunit 5790;
@@ -51,6 +52,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfPurchasePrices@19(VAR PurchLine@1102628000 : Record 39) : Integer;
     BEGIN
       IF GetItem(PurchLine) THEN BEGIN
@@ -59,6 +61,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfPurchLineDisc@22(VAR PurchLine@1102628000 : Record 39) : Integer;
     BEGIN
       IF GetItem(PurchLine) THEN BEGIN

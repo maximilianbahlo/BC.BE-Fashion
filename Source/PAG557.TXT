@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.05.03;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW13.70;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,9 +23,15 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Dimension an, auf der die Analyseansicht basiert.;
+                           ENU=Specifies the dimension that the analysis view is based on.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension Code" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswert an, auf dem die Analyseansicht basiert.;
+                           ENU=Specifies the dimension value that the analysis view is based on.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension Value Filter" }
 
     { 1900000007;0;Container;

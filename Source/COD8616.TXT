@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       HideDialog@1035 : Boolean;
       Text023@1005 : TextConst 'DEU=Tabellen werden verarbeitet...;ENU=Processing tables';
 
+    [Internal]
     PROCEDURE CopyDataDialog@3(NewCompanyName@1000 : Text[30];VAR ConfigLine@1001 : Record 8622);
     VAR
       ConfirmTableText@1002 : Text[250];
@@ -82,6 +83,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE TransferContents@6(TableID@1000 : Integer;NewCompanyName@1001 : Text[30];CopyTable@1002 : Boolean) : Boolean;
     BEGIN
       TempFieldRec.DELETEALL;
@@ -152,6 +154,7 @@
       IF TempFieldRec.INSERT THEN;
     END;
 
+    [External]
     PROCEDURE FindPage@9(TableID@1000 : Integer) : Integer;
     BEGIN
       CASE TableID OF
@@ -622,6 +625,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetConfigTables@36(VAR AllObj@1004 : Record 2000000038;IncludeWithDataOnly@1006 : Boolean;IncludeRelatedTables@1007 : Boolean;IncludeDimensionTables@1008 : Boolean;IncludeLicensedTablesOnly@1010 : Boolean;IncludeReferringTable@1012 : Boolean);
     VAR
       TempInt@1013 : TEMPORARY Record 2000000026;
@@ -716,6 +720,7 @@
         UNTIL Field.NEXT = 0;
     END;
 
+    [External]
     LOCAL PROCEDURE CheckTable@22(TableID@1000 : Integer) : Boolean;
     BEGIN
       EXIT(IsNormalTable(TableID) AND TableIsInAllowedRange(TableID) AND NOT TableIsExtension(TableID));
@@ -733,6 +738,7 @@
       InsertTempInt(TempInt,DATABASE::"Default Dimension Priority",IncludeLicensedTablesOnly);
     END;
 
+    [External]
     PROCEDURE IsDefaultDimTable@16(TableID@1000 : Integer) : Boolean;
     BEGIN
       CASE TableID OF
@@ -760,6 +766,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE IsDimSetIDTable@17(TableID@1000 : Integer) : Boolean;
     VAR
       RecRef@1001 : RecordRef;
@@ -777,21 +784,7 @@
         (ConfigValidateMgt.GetRelationTableID(TableID,FieldID) = DATABASE::"Dimension Value"));
     END;
 
-    LOCAL PROCEDURE TableIsInAllowedRange@7(TableID@1000 : Integer) : Boolean;
-    BEGIN
-      IF (TableID <= 99000999) OR (TableID IN [2000000004,2000000005]) THEN // This condition duplicates table relation of ConfigLine."Table ID" field to prevent runtime errors
-        EXIT(TRUE);
-      EXIT(FALSE);
-    END;
-
-    LOCAL PROCEDURE IsNormalTable@1(TableID@1000 : Integer) : Boolean;
-    VAR
-      TableMetadata@1001 : Record 2000000136;
-    BEGIN
-      IF TableMetadata.GET(TableID) THEN
-        EXIT(TableMetadata.TableType = TableMetadata.TableType::Normal);
-    END;
-
+    [External]
     LOCAL PROCEDURE TableIsExtension@19(TableID@1000 : Integer) : Boolean;
     VAR
       NAVAppObjectMetadata@1001 : Record 2000000150;
@@ -808,6 +801,23 @@
       EXIT(Object.ISEMPTY);
     END;
 
+    [External]
+    LOCAL PROCEDURE TableIsInAllowedRange@7(TableID@1000 : Integer) : Boolean;
+    BEGIN
+      IF (TableID <= 99000999) OR (TableID IN [2000000004,2000000005]) THEN // This condition duplicates table relation of ConfigLine."Table ID" field to prevent runtime errors
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE IsNormalTable@1(TableID@1000 : Integer) : Boolean;
+    VAR
+      TableMetadata@1001 : Record 2000000136;
+    BEGIN
+      IF TableMetadata.GET(TableID) THEN
+        EXIT(TableMetadata.TableType = TableMetadata.TableType::Normal);
+    END;
+
+    [External]
     PROCEDURE IsSystemTable@15(TableID@1000 : Integer) : Boolean;
     BEGIN
       IF (TableID > 2000000000) AND NOT (TableID IN [DATABASE::"Permission Set",DATABASE::Permission]) THEN
@@ -816,6 +826,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE AssignParentLineNos@13();
     VAR
       ConfigLine@1000 : Record 8622;
@@ -852,6 +863,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MakeTableFilter@14(VAR ConfigLine@1000 : Record 8622;Export@1002 : Boolean) Filter : Text;
     VAR
       AddDimTables@1001 : Boolean;
@@ -872,6 +884,7 @@
       EXIT(Filter);
     END;
 
+    [External]
     PROCEDURE SetHideDialog@5(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
@@ -896,6 +909,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DimensionFieldID@20() : Integer;
     BEGIN
       EXIT(999999900);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -110,11 +110,17 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum des ersten Tags für die Periode an, für die Buchungsblattzeilen erstellt werden sollen.;
+                             ENU=Specifies the date of the first day for the period for which you want to create journal lines.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=StartingDate }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Datum für den letzten Tag der Periode an, für die Sie Buch.-Bl.-Zeilen einfügen möchten.;
+                             ENU=Specifies the date of the last day for the period for which you want to create journal lines.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EndingDate }
 
     }
@@ -137,11 +143,13 @@
       EndingDate@1000 : Date;
       DateFilter@1002 : Text[30];
 
+    [External]
     PROCEDURE SetResJnlLine@1(NewResJnlLine@1000 : Record 207);
     BEGIN
       ResJnlLine := NewResJnlLine;
     END;
 
+    [External]
     PROCEDURE InitParameters@2(NewResJnlLine@1000 : Record 207;NewResourceNoFilter@1003 : Code[250];NewStartingDate@1001 : Date;NewEndingDate@1002 : Date);
     BEGIN
       ResJnlLine := NewResJnlLine;

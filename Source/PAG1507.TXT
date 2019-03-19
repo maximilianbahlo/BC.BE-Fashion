@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,9 +70,9 @@
     VAR
       MatrixManagement@1001 : Codeunit 9200;
       SetWanted@1002 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
-      ColumnSetResponses@1008 : Text[1024];
-      MATRIX_ColumnCaptions_Responses@1006 : ARRAY [12] OF Text[1024];
-      PKFirstRecInCurrSetResponses@1009 : Text[1024];
+      ColumnSetResponses@1008 : Text;
+      MATRIX_ColumnCaptions_Responses@1006 : ARRAY [12] OF Text[80];
+      PKFirstRecInCurrSetResponses@1009 : Text;
       ColumnSetLengthResponses@1007 : Integer;
 
     LOCAL PROCEDURE SetColumns@1(SetWanted@1000 : Option);

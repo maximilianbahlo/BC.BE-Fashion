@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -39,8 +39,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Customer),
                                   No.=FIELD(No.);
@@ -72,6 +73,7 @@
                 SourceExpr="Phone No." }
 
     { 1   ;1   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
                            ENU=Specifies the customer's email address.];
                 ApplicationArea=#Basic,#Suite;
@@ -104,8 +106,8 @@
                              }
 
     { 5   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code an, der die Zahlungsbedingungen angibt, die Sie vom Debitor einfordern.;
-                           ENU=Specifies a code that indicates the payment terms that you require of the customer.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code" }
 
@@ -127,6 +129,7 @@
       PAGE.RUN(PAGE::"Customer Card",Rec);
     END;
 
+    [External]
     PROCEDURE SetCustomerNoVisibility@1(Visible@1000 : Boolean);
     BEGIN
       ShowCustomerNo := Visible;

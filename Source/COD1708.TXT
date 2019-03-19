@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE ExportPositivePay@1(DataExchEntryCodeDetail@1001 : Integer;DataExchEntryCodeFooter@1000 : Integer;Filename@1003 : Text;DataExchEntryCodeFooterArray@1011 : ARRAY [100] OF Integer);
     VAR
       DataExchFooter@1004 : Record 1220;
@@ -65,6 +66,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CleanUpPositivePayWorkTables@2(DataExchEntryCodeHeaderArray@1005 : ARRAY [100] OF Integer;DataExchEntryCodeDetailArray@1004 : ARRAY [100] OF Integer;DataExchEntryCodeFooterArray@1003 : ARRAY [100] OF Integer);
     VAR
       PositivePayHeader@1009 : Record 1240;

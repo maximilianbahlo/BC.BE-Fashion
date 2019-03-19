@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       CompanyBankAccountTxt@1002 : TextConst 'DEU=Unternehm.bankkonto;ENU=CompanyBankAccount';
       XPAYMENTTxt@1001 : TextConst '@@@=Payment;DEU=ZAHLUNG;ENU=PAYMENT';
       XPmtRegTxt@1000 : TextConst '@@@=Payment Registration;DEU=ZAHL.REG.;ENU=PMT REG';
+      CompanyBankAccountPostGroupTxt@1003 : TextConst '@@@=Same as Bank Account Posting Group;DEU=BETRIEB;ENU=OPERATING';
 
     LOCAL PROCEDURE UpdateGeneralJournalBatch@5(BankAccount@1000 : Record 270;JournalTemplateName@1001 : Code[10];JournalBatchName@1002 : Code[10]);
     VAR
@@ -31,7 +32,8 @@
           END;
     END;
 
-    PROCEDURE UpdateCompanyBankAccount@1(VAR CompanyInformation@1000 : Record 79;BankAccountPostingGroup@1002 : Code[10];VAR BankAccount@1003 : Record 270);
+    [External]
+    PROCEDURE UpdateCompanyBankAccount@1(VAR CompanyInformation@1000 : Record 79;BankAccountPostingGroup@1002 : Code[20];VAR BankAccount@1003 : Record 270);
     BEGIN
       // create or update existing company bank account with the information entered by the user
       // update general journal payment batches to point to the company bank account (unless a bank account is already specified in them)
@@ -61,7 +63,10 @@
       PaymentRegistrationSetup.MODIFY;
     END;
 
-    LOCAL PROCEDURE UpdateBankAccount@3(VAR BankAccount@1001 : Record 270;CompanyInformation@1000 : Record 79;BankAccountPostingGroup@1002 : Code[10]);
+    LOCAL PROCEDURE UpdateBankAccount@3(VAR BankAccount@1001 : Record 270;CompanyInformation@1000 : Record 79;BankAccountPostingGroup@1002 : Code[20]);
+    VAR
+      BankAccPostingGroup@1004 : Record 277;
+      IsCompanyBankAcc@1003 : Boolean;
     BEGIN
       IF BankAccount."No." = '' THEN
         BankAccount."No." := CompanyBankAccountTxt;
@@ -71,24 +76,30 @@
           BankAccount.INIT;
           BankAccount."No." := CompanyBankAccountTxt;
           BankAccount.INSERT;
+
+          IsCompanyBankAcc := TRUE;
         END;
         BankAccount.VALIDATE(Name,"Bank Name");
         BankAccount.VALIDATE("Bank Branch No.","Bank Branch No.");
         BankAccount.VALIDATE("Bank Account No.","Bank Account No.");
         BankAccount.VALIDATE("SWIFT Code","SWIFT Code");
         BankAccount.VALIDATE(IBAN,IBAN);
-        IF BankAccountPostingGroup <> '' THEN
-          BankAccount.VALIDATE("Bank Acc. Posting Group",BankAccountPostingGroup);
+        IF (BankAccountPostingGroup = '') AND IsCompanyBankAcc THEN
+          BankAccountPostingGroup := CompanyBankAccountPostGroupTxt;
+        IF BankAccPostingGroup.GET(BankAccountPostingGroup) THEN
+          BankAccount.VALIDATE("Bank Acc. Posting Group",BankAccPostingGroup.Code);
         BankAccount.MODIFY;
       END;
     END;
 
+    [External]
     PROCEDURE GetCompanyBankAccount@6() : Code[20];
     BEGIN
       EXIT(CompanyBankAccountTxt);
     END;
 
-    PROCEDURE GetCompanyBankAccountPostingGroup@4() : Code[10];
+    [External]
+    PROCEDURE GetCompanyBankAccountPostingGroup@4() : Code[20];
     VAR
       BankAccount@1000 : Record 270;
     BEGIN
@@ -97,12 +108,27 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE IsDemoCompany@11() : Boolean;
     VAR
       CompanyInformation@1000 : Record 79;
     BEGIN
-      CompanyInformation.GET;
+      IF CompanyInformation.GET THEN;
       EXIT(CompanyInformation."Demo Company");
+    END;
+
+    [EventSubscriber(Table,79,OnAfterModifyEvent)]
+    [External]
+    PROCEDURE SetCompanyDisplayNameOnCompanyInformationModify@7(VAR Rec@1000 : Record 79;VAR xRec@1001 : Record 79;RunTrigger@1002 : Boolean);
+    VAR
+      Company@1003 : Record 2000000006;
+    BEGIN
+      Company.LOCKTABLE;
+      IF Company.GET(COMPANYNAME) THEN
+        IF Company."Display Name" <> Rec.Name THEN BEGIN
+          Company.VALIDATE("Display Name",Rec.Name);
+          Company.MODIFY(TRUE);
+        END;
     END;
 
     BEGIN

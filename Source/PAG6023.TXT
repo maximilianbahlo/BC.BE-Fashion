@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -34,17 +34,20 @@
                            ENU=Skilled];
                 ToolTipML=[DEU=Gibt an, dass Qualifikationen erforderlich sind, um den Serviceartikel, die Serviceartikelgruppe oder den Artikel zu warten, falls Sie das Fenster "Qualif. Ressourcenübersicht" geöffnet haben.;
                            ENU=Specifies that there are skills required to service the service item, service item group or item, if you have opened the Skilled Resource List window.];
+                ApplicationArea=#Service;
                 SourceExpr=Qualified;
                 Editable=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Ressource an.;
-                           ENU=Specifies a number for the resource.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Ressource an.;
                            ENU=Specifies a description of the resource.];
+                ApplicationArea=#Service;
                 SourceExpr=Name }
 
     { 1900000007;0;Container;
@@ -70,6 +73,7 @@
       ResourceSkillNo@1005 : Code[20];
       Description@1006 : Text[50];
 
+    [External]
     PROCEDURE Initialize@3(Type2@1000 : 'Resource,Service Item Group,Item,Service Item';No2@1001 : Code[20];Description2@1002 : Text[50]);
     BEGIN
       ResourceSkillType := Type2;

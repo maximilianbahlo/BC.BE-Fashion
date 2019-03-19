@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -12,6 +12,10 @@
                ENU=Employee Card];
     SourceTable=Table5200;
     PageType=Card;
+    OnOpenPage=BEGIN
+                 SetNoFieldVisible;
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -23,6 +27,9 @@
       { 81      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5222;
                       RunPageLink=Table Name=CONST(Employee),
                                   No.=FIELD(No.);
@@ -33,6 +40,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5200),
                                   No.=FIELD(No.);
@@ -40,43 +48,64 @@
       { 76      ;2   ;Action    ;
                       CaptionML=[DEU=Bi&ld;
                                  ENU=&Picture];
+                      ToolTipML=[DEU=Zeigt ein Bild des Mitarbeiters oder beispielsweise das Unternehmenslogo an oder fügt es hinzu.;
+                                 ENU=View or add a picture of the employee or, for example, the company's logo.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5202;
                       RunPageLink=No.=FIELD(No.);
                       Image=Picture }
       { 75      ;2   ;Action    ;
                       Name=AlternativeAddresses;
-                      CaptionML=[DEU=Al&ternative Adressen;
-                                 ENU=&Alternative Addresses];
+                      CaptionML=[DEU=&Alternative Adressen;
+                                 ENU=&Alternate Addresses];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der Adressen, die für den Mitarbeiter registriert sind.;
+                                 ENU=Open the list of addresses that are registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5204;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Addresses }
       { 83      ;2   ;Action    ;
                       CaptionML=[DEU=V&erwandte;
                                  ENU=&Relatives];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der Verwandten, die für den Mitarbeiter registriert sind.;
+                                 ENU=Open the list of relatives that are registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5209;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Relatives }
       { 84      ;2   ;Action    ;
                       CaptionML=[DEU=&Personalaustattung Zuordnung;
                                  ENU=Mi&sc. Article Information];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der Personalausstattung, die für den Mitarbeiter registriert ist.;
+                                 ENU=Open the list of miscellaneous articles that are registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5219;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Filed }
       { 88      ;2   ;Action    ;
                       CaptionML=[DEU=&Vertrauliche Information;
                                  ENU=&Confidential Information];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der vertraulichen Informationen, die für den Mitarbeiter registriert sind.;
+                                 ENU=Open the list of any confidential information that is registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5221;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Lock }
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=&Qualifikationen;
                                  ENU=Q&ualifications];
+                      ToolTipML=[DEU=Öffnen Sie die Liste der Qualifikationen, die für den Mitarbeiter registriert sind.;
+                                 ENU=Open the list of qualifications that are registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5206;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Certificate }
       { 87      ;2   ;Action    ;
                       CaptionML=[DEU=&Abwesenheiten;
                                  ENU=A&bsences];
+                      ToolTipML=[DEU=Abwesenheitsinformationen für den Mitarbeiter anzeigen.;
+                                 ENU=View absence information for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5211;
                       RunPageLink=Employee No.=FIELD(No.);
                       Image=Absence }
@@ -84,6 +113,9 @@
       { 95      ;2   ;Action    ;
                       CaptionML=[DEU=A&bwesenheiten nach Kategorien;
                                  ENU=Absences by Ca&tegories];
+                      ToolTipML=[DEU=Kategorisierte Abwesenheitsinformationen für den Mitarbeiter anzeigen.;
+                                 ENU=View categorized absence information for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5226;
                       RunPageLink=No.=FIELD(No.),
                                   Employee No. Filter=FIELD(No.);
@@ -91,22 +123,34 @@
       { 70      ;2   ;Action    ;
                       CaptionML=[DEU=Personala&usstattung Matrix;
                                  ENU=Misc. Articles &Overview];
+                      ToolTipML=[DEU=Personalausstattung anzeigen, die für den Mitarbeiter registriert ist.;
+                                 ENU=View miscellaneous articles that are registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5228;
                       Image=FiledOverview }
       { 71      ;2   ;Action    ;
                       CaptionML=[DEU=Vertraulich Zu&ordnung Matrix;
                                  ENU=Co&nfidential Info. Overview];
+                      ToolTipML=[DEU=Vertrauliche Informationen anzeigen, die für den Mitarbeiter registriert sind.;
+                                 ENU=View confidential information that is registered for the employee.];
+                      ApplicationArea=#BasicHR;
                       RunObject=Page 5229;
                       Image=ConfidentialOverview }
       { 61      ;2   ;Separator  }
-      { 62      ;2   ;Action    ;
-                      CaptionML=[DEU=Online Map;
-                                 ENU=Online Map];
-                      Image=Map;
-                      OnAction=BEGIN
-                                 DisplayMap;
-                               END;
-                                }
+      { 27      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Pos&ten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 5237;
+                      RunPageView=SORTING(Employee No.)
+                                  ORDER(Descending);
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=VendorLedger;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -119,143 +163,199 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
-                           ENU=Specifies a number for the employee.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Promoted;
+                Importance=Additional;
+                Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
-                               IF AssistEdit(xRec) THEN
-                                 CurrPage.UPDATE;
+                               AssistEdit;
                              END;
                               }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Titel des Mitarbeiters an.;
-                           ENU=Specifies the employee's job title.];
-                SourceExpr="Job Title";
-                Importance=Promoted }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Vornamen des Mitarbeiters an.;
                            ENU=Specifies the employee's first name.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="First Name";
-                Importance=Promoted }
+                Importance=Promoted;
+                ShowMandatory=TRUE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zweiten Vornamen des Mitarbeiters an.;
+                           ENU=Specifies the employee's middle name.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Middle Name" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Nachnamen des Mitarbeiters an.;
                            ENU=Specifies the employee's last name.];
-                SourceExpr="Last Name" }
+                ApplicationArea=#BasicHR;
+                SourceExpr="Last Name";
+                ShowMandatory=TRUE }
 
-    { 6   ;2   ;Field     ;
-                CaptionML=[DEU=Vorname 2/Initialen;
-                           ENU=Middle Name/Initials];
-                ToolTipML=[DEU=Gibt den zweiten Vornamen des Mitarbeiters an.;
-                           ENU=Specifies the employee's middle name.];
-                SourceExpr="Middle Name" }
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Titel des Mitarbeiters an.;
+                           ENU=Specifies the employee's job title.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Job Title";
+                Importance=Promoted }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Initialen des Mitarbeiters an.;
                            ENU=Specifies the employee's initials.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Initials }
 
-    { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Adresse des Mitarbeiters an.;
-                           ENU=Specifies the employee's address.];
-                SourceExpr=Address }
-
-    { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine weitere Zeile der Adresse an.;
-                           ENU=Specifies another line of the address.];
-                SourceExpr="Address 2" }
-
-    { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
-                SourceExpr="Post Code" }
-
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
-                           ENU=Specifies the city of the address.];
-                SourceExpr=City }
-
-    { 82  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode an.;
-                           ENU=Specifies the country/region code.];
-                SourceExpr="Country/Region Code" }
-
-    { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Telefonnummer des Mitarbeiters an.;
-                           ENU=Specifies the employee's telephone number.];
-                SourceExpr="Phone No.";
-                Importance=Promoted }
-
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Suchnamen für den Mitarbeiter an.;
-                           ENU=Specifies a search name for the employee.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Search Name" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Geschlecht des Mitarbeiters an.;
                            ENU=Specifies the employee's gender.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Gender }
-
-    { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Tag an, an dem dieser Posten zuletzt geändert wurde.;
-                           ENU=Specifies the last day this entry was modified.];
-                SourceExpr="Last Date Modified";
-                Importance=Promoted }
-
-    { 1902768601;1;Group  ;
-                CaptionML=[DEU=Kommunikation;
-                           ENU=Communication] }
-
-    { 72  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Durchwahl des Mitarbeiters an.;
-                           ENU=Specifies the employee's telephone extension.];
-                SourceExpr=Extension;
-                Importance=Promoted }
-
-    { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Mobiltelefonnummer des Mitarbeiters an.;
-                           ENU=Specifies the employee's mobile telephone number.];
-                SourceExpr="Mobile Phone No.";
-                Importance=Promoted }
-
-    { 93  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Pagernummer des Mitarbeiters an.;
-                           ENU=Specifies the employee's pager number.];
-                SourceExpr=Pager }
 
     { 74  ;2   ;Field     ;
                 Name=Phone No.2;
+                CaptionML=[DEU=Unternehmenstelefonnummer;
+                           ENU=Company Phone No.];
                 ToolTipML=[DEU=Gibt die Telefonnummer des Mitarbeiters an.;
                            ENU=Specifies the employee's telephone number.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Phone No." }
 
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Mitarbeiters an.;
-                           ENU=Specifies the employee's email address.];
+    { 48  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Gibt die geschäftliche E-Mail-Adresse des Mitarbeiters an.;
+                           ENU=Specifies the employee's email address at the company.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Company E-Mail" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann dieser Datensatz zuletzt geändert wurde.;
+                           ENU=Specifies when this record was last modified.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Last Date Modified";
+                Importance=Additional }
+
+    { 1902768601;1;Group  ;
+                CaptionML=[DEU=Adresse und Kontakt;
+                           ENU=Address & Contact];
+                GroupType=Group }
+
+    { 13  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 14  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Mitarbeiters an.;
+                           ENU=Specifies the employee's address.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=Address }
+
+    { 16  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Address 2" }
+
+    { 20  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Post Code" }
+
+    { 18  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=City }
+
+    { 82  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Country/Region Code" }
+
+    { 5   ;3   ;Field     ;
+                Name=ShowMap;
+                ToolTipML=[DEU=Gibt die Adresse des Mitarbeiters auf Ihrer bevorzugten Onlinekarte an.;
+                           ENU=Specifies the employee's address on your preferred online map.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=ShowMapLbl;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              CurrPage.UPDATE(TRUE);
+                              DisplayMap;
+                            END;
+
+                ShowCaption=No }
+
+    { 7   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 26  ;3   ;Field     ;
+                CaptionML=[DEU=Private Telefonnummer;
+                           ENU=Private Phone No.];
+                ToolTipML=[DEU=Gibt die private Telefonnummer des Mitarbeiters an.;
+                           ENU=Specifies the employee's private telephone number.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Mobile Phone No.";
+                Importance=Promoted }
+
+    { 93  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Pagernummer des Mitarbeiters an.;
+                           ENU=Specifies the employee's pager number.];
+                ApplicationArea=#Advanced;
+                SourceExpr=Pager }
+
+    { 72  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Durchwahl des Mitarbeiters an.;
+                           ENU=Specifies the employee's telephone extension.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=Extension;
+                Importance=Promoted }
+
+    { 24  ;3   ;Field     ;
+                CaptionML=[DEU=Durchwahlnr.;
+                           ENU=Direct Phone No.];
+                ToolTipML=[DEU=Gibt die Telefonnummer des Mitarbeiters an.;
+                           ENU=Specifies the employee's telephone number.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Phone No.";
+                Importance=Promoted }
+
+    { 28  ;3   ;Field     ;
+                CaptionML=[DEU=Private E-Mail-Adresse;
+                           ENU=Private Email];
+                ToolTipML=[DEU=Gibt die private E-Mail-Adresse des Mitarbeiters an.;
+                           ENU=Specifies the employee's private email address.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="E-Mail";
                 Importance=Promoted }
 
-    { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die geschäftliche E-Mail-Adresse des Mitarbeiters an.;
-                           ENU=Specifies the employee's email address at the company.];
-                SourceExpr="Company E-Mail" }
-
-    { 32  ;2   ;Field     ;
+    { 32  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für einen alternative Adresse an.;
                            ENU=Specifies a code for an alternate address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Alt. Address Code" }
 
-    { 34  ;2   ;Field     ;
+    { 34  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum an, ab dem die alternative Adresse gültig ist.;
                            ENU=Specifies the starting date when the alternate address is valid.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Alt. Address Start Date" }
 
-    { 36  ;2   ;Field     ;
+    { 36  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den letzten Tag an, an dem die alternative Adresse gültig ist.;
                            ENU=Specifies the last day when the alternate address is valid.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Alt. Address End Date" }
 
     { 1900121501;1;Group  ;
@@ -265,53 +365,63 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, seit dem der Mitarbeiter für das Unternehmen tätig ist.;
                            ENU=Specifies the date when the employee began to work for the company.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Employment Date";
                 Importance=Promoted }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Beschäftigungsstatus des Mitarbeiters an.;
                            ENU=Specifies the employment status of the employee.];
+                ApplicationArea=#BasicHR;
                 SourceExpr=Status;
                 Importance=Promoted }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, seit dem der Mitarbeiter inaktiv ist (z. B. aufgrund einer Behinderung oder eines Mutterschaftsurlaubs).;
                            ENU=Specifies the date when the employee became inactive, due to disability or maternity leave, for example.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Inactive Date" }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Grund der Inaktivität des Mitarbeiters an.;
                            ENU=Specifies a code for the cause of inactivity by the employee.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cause of Inactivity Code" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Beschäftigung des Mitarbeiters beendet wurde (z. B. aufgrund von Pensionierung oder Kündigung).;
                            ENU=Specifies the date when the employee was terminated, due to retirement or dismissal, for example.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Termination Date" }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Beschäftigungsendecode für den Mitarbeiter mit dem Status "Beendet" an.;
                            ENU=Specifies a termination code for the employee who has been terminated.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Grounds for Term. Code" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Arbeitsvertragscode für den Mitarbeiter an.;
                            ENU=Specifies the employment contract code for the employee.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Emplymt. Contract Code" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Statistikgruppencode an, der dem Mitarbeiter zu Statistikzwecken zugewiesen wird.;
                            ENU=Specifies a statistics group code to assign to the employee for statistical purposes.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Statistics Group Code" }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Ressourcennummer für den Mitarbeiter an, wenn der Mitarbeiter eine Ressource in der Ressourcenplanung ist.;
-                           ENU=Specifies a resource number for the employee, if the employee is a resource in Resources Planning.];
+                ToolTipML=[DEU=Gibt eine Ressourcennummer für den Mitarbeiter an.;
+                           ENU=Specifies a resource number for the employee.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Resource No." }
 
     { 77  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Ein- oder Verkäufercode für den Mitarbeiter an, wenn der Mitarbeiter Ein- oder Verkäufer im Unternehmen ist.;
-                           ENU=Specifies a salesperson or purchaser code for the employee, if the employee is a salesperson or purchaser in the company.];
+                ToolTipML=[DEU=Gibt einen Verkäufer- oder Einkäufercode für den Mitarbeiter an.;
+                           ENU=Specifies a salesperson or purchaser code for the employee.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Salespers./Purch. Code" }
 
     { 1901160401;1;Group  ;
@@ -321,30 +431,70 @@
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Geburtsdatum des Mitarbeiters an.;
                            ENU=Specifies the employee's date of birth.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Birth Date";
                 Importance=Promoted }
 
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Sozialversicherungsnummer des Mitarbeiters an.;
-                           ENU=Specifies the Social Security number of the employee.];
+                           ENU=Specifies the social security number of the employee.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Social Security No.";
                 Importance=Promoted }
 
     { 89  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gewerkschaftsmitgliedscode des Mitarbeiters an.;
                            ENU=Specifies the employee's labor union membership code.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Union Code" }
 
     { 91  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gewerkschaftsmitgliedsnummer des Mitarbeiters an.;
                            ENU=Specifies the employee's labor union membership number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Union Membership No." }
+
+    { 9   ;1   ;Group     ;
+                CaptionML=[DEU=Zahlungen;
+                           ENU=Payments];
+                GroupType=Group }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Mitarbeitertyp an, um Geschäftstransaktionen für den Mitarbeiter mit dem entsprechenden Konto in der Finanzbuchhaltung zu verknüpfen.;
+                           ENU=Specifies the employee's type to link business transactions made for the employee with the appropriate account in the general ledger.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Employee Posting Group";
+                LookupPageID=Employee Posting Groups }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Zahlungen von Posten für diesen Mitarbeiter ausgeglichen werden.;
+                           ENU=Specifies how to apply payments to entries for this employee.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Application Method" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bankleitzahl an.;
+                           ENU=Specifies a number of the bank branch.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Bank Branch No." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die die Bank für das Bankkonto verwendet.;
+                           ENU=Specifies the number used by the bank for the bank account.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Bank Account No." }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die internationale Bankkontonummer des Bankkontos an.;
+                           ENU=Specifies the bank account's international bank account number.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=IBAN }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 3   ;1   ;Part      ;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#BasicHR;
                 SubPageLink=No.=FIELD(No.);
                 PagePartID=Page5202;
                 PartType=Page }
@@ -362,6 +512,16 @@
   }
   CODE
   {
+    VAR
+      ShowMapLbl@1000 : TextConst 'DEU=Auf Karte anzeigen;ENU=Show on Map';
+      NoFieldVisible@1001 : Boolean;
+
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      NoFieldVisible := DocumentNoVisibility.EmployeeNoIsVisible;
+    END;
 
     BEGIN
     END.

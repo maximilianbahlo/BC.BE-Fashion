@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(5714),
                                   No.=FIELD(Code);
@@ -42,36 +43,69 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an.;
+                           ENU=Specifies the responsibility center code.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit der Zuständigkeitseinheit verbundene Adresse an.;
+                           ENU=Specifies the address associated with the responsibility center.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Address }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Address 2" }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Post Code" }
 
     { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem sich die Zuständigkeitseinheit befindet.;
+                           ENU=Specifies the city where the responsibility center is located.];
+                ApplicationArea=#Advanced;
                 SourceExpr=City }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Country/Region Code" }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt den Namen der Person an, die Sie normalerweise kontaktieren. ";
+                           ENU="Specifies the name of the person you regularly contact. "];
+                ApplicationArea=#Advanced;
                 SourceExpr=Contact }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Standort der Zuständigkeitseinheit an.;
+                           ENU=Specifies the location of the responsibility center.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code" }
 
     { 1902768601;1;Group  ;
@@ -79,15 +113,28 @@
                            ENU=Communication] }
 
     { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer der Zuständigkeitseinheit an.;
+                           ENU=Specifies the responsibility center's phone number.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Phone No." }
 
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer der Zuständigkeitseinheit an.;
+                           ENU=Specifies the fax number of the responsibility center.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fax No." }
 
     { 28  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse der Zuständigkeitseinheit an.;
+                           ENU=Specifies the email address of the responsibility center.];
+                ApplicationArea=#Advanced;
                 SourceExpr="E-Mail" }
 
     { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt der Website der Zuständigkeitseinheit an.;
+                           ENU=Specifies the responsibility center's web site.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Home Page" }
 
     { 1900000007;0;Container;

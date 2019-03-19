@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -116,42 +116,49 @@
       Text001@1001 : TextConst '@@@="%1=Account Schdule Line_Description %2=Column Layout_Coulmn Header";DEU=%1 %2;ENU=%1 %2';
       Text002@1000 : TextConst 'DEU=Sie können %1 nicht auf %2 festlegen.;ENU=You cannot set %1 to %2.';
 
+    [External]
     PROCEDURE SetAccScheduleName@10(AccSchedName@1000 : Code[10]);
     BEGIN
       VALIDATE("Account Schedule Name",AccSchedName);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetColumnLayoutName@11(ColumnLayoutName@1000 : Code[10]);
     BEGIN
       VALIDATE("Column Layout Name",ColumnLayoutName);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetShowPer@12(ShowPer@1000 : Option);
     BEGIN
       VALIDATE("Base X-Axis on",ShowPer);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetPeriodLength@7(PeriodLength@1000 : Option);
     BEGIN
       "Period Length" := PeriodLength;
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetLastViewed@17();
     BEGIN
       VALIDATE("Last Viewed",TRUE);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetLinkToLines@5(VAR AccSchedChartSetupLine@1000 : Record 763);
     BEGIN
       AccSchedChartSetupLine.SETRANGE("User ID","User ID");
       AccSchedChartSetupLine.SETRANGE(Name,Name);
     END;
 
+    [External]
     PROCEDURE SetLinkToMeasureLines@3(VAR AccSchedChartSetupLine@1000 : Record 763);
     BEGIN
       SetLinkToLines(AccSchedChartSetupLine);
@@ -165,6 +172,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetLinkToDimensionLines@14(VAR AccSchedChartSetupLine@1000 : Record 763);
     BEGIN
       SetLinkToLines(AccSchedChartSetupLine);
@@ -181,6 +189,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RefreshLines@1(Force@1002 : Boolean);
     VAR
       AccSchedChartSetupLine@1000 : Record 763;
@@ -206,12 +215,14 @@
         UNTIL TempAccSchedChartSetupLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FilterAccSchedLines@6(VAR AccScheduleLine@1000 : Record 85);
     BEGIN
       AccScheduleLine.SETRANGE("Schedule Name","Account Schedule Name");
       AccScheduleLine.SETFILTER(Description,'<>%1','');
     END;
 
+    [External]
     PROCEDURE FilterColumnLayout@8(VAR ColumnLayout@1000 : Record 334);
     BEGIN
       ColumnLayout.SETRANGE("Column Layout Name","Column Layout Name");
@@ -316,6 +327,7 @@
         SetDimensionChartTypesToDefault(TempAccSchedChartSetupLine2);
     END;
 
+    [External]
     PROCEDURE SetMeasureChartTypesToDefault@15(VAR AccSchedChartSetupLine@1000 : Record 763);
     VAR
       BusinessChartBuffer@1003 : Record 485;
@@ -338,6 +350,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDimensionChartTypesToDefault@16(VAR AccSchedChartSetupLine@1000 : Record 763);
     BEGIN
       AccSchedChartSetupLine.RESET;

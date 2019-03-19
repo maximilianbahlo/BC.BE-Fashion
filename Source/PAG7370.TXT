@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,9 @@
       { 16      ;2   ;Action    ;
                       CaptionML=[DEU=Namen;
                                  ENU=Names];
+                      ToolTipML=[DEU=Die Liste der verfügbaren Vorlagennamen anzeigen.;
+                                 ENU=View the list of available template names.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7369;
                       RunPageLink=Worksheet Template Name=FIELD(Name);
                       Image=Description }
@@ -39,29 +42,34 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Vorschlagsvorlage für die Lagerplatzerstellung an, die Sie erstellen.;
                            ENU=Specifies the name of the bin creation worksheet template you are creating.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Logistikvorschlagsvorlage an, die Sie erstellen.;
                            ENU=Specifies a description of the warehouse worksheet template you are creating.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Lagerplatzerstellung an, die mit dieser Logistikvorschlagsvorlage verwendet werden soll.;
                            ENU=Specifies which type of bin creation will be used with this warehouse worksheet template.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Type }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fensters an, das für den Logistikvorschlag verwendet werden soll.;
-                           ENU=Specifies the number of the window used by the program for the warehouse worksheet.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
 
     { 13  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen der in der Seiten-ID eingegebenen Seite an.;
-                           ENU=Specifies the name of the page entered in the Page ID.];
+                ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
+                           ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Page Caption";
                 Visible=FALSE }
 

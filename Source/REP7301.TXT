@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 1   ;2   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;2   ;Column  ;WhseActivHeaderCaption;
                SourceExpr="Warehouse Activity Header".TABLECAPTION + ': ' + MovementFilter }
@@ -338,6 +338,9 @@
                   Name=SetBreakbulkFilter;
                   CaptionML=[DEU=Gebindeanbruchsfilter verw.;
                              ENU=Set Breakbulk Filter];
+                  ToolTipML=[DEU=Gibt an, ob die Zwischenzeilen nicht angezeigt werden sollen, die vom Programm erstellt werden, wenn die Maßeinheit in den Umlagerungsanweisungen geändert wird.;
+                             ENU=Specifies if you do not want to view the intermediate lines the program creates, when it changes the unit of measure in movement instructions.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BreakbulkFilter;
                   Editable=BreakbulkEditable }
 
@@ -345,6 +348,9 @@
                   Name=SumUpLines;
                   CaptionML=[DEU=Zeilen zusammenzählen;
                              ENU=Sum up Lines];
+                  ToolTipML=[DEU=Gibt an, ob das Programm die Zeilen für jeden Artikel zusammenrechnen soll, z. B. mehrere Umlagerungszeilen, die aus verschiedenen Herkunftsbelegen stammen, die denselben Artikel und dieselben Lagerplätze betreffen.;
+                             ENU=Specifies if you want the program to sum up the lines for each item, for example, several movement lines originating from different source documents that concern the same item and bins.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SumUpLines;
                   Editable=SumUpLinesEditable }
 
@@ -352,6 +358,9 @@
                   Name=ShowSlNoLotNo;
                   CaptionML=[DEU=Seriennr./Chargennr. anzeigen;
                              ENU=Show Serial/Lot Number];
+                  ToolTipML=[DEU=Gibt an, ob Sie Informationen zur Chargen- und Seriennummer für jede Zeile bei Artikeln anzeigen möchten, die die Artikelverfolgung verwenden.;
+                             ENU=Specifies if you want to show lot and serial number information for each line with items that use item tracking.];
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=ShowLotSN }
 
     }
@@ -401,11 +410,13 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE SetBreakbulkFilter@1(BreakbulkFilter2@1000 : Boolean);
     BEGIN
       BreakbulkFilter := BreakbulkFilter2;
     END;
 
+    [External]
     PROCEDURE SetInventory@4(SetHideOptions@1000 : Boolean);
     BEGIN
       HideOptions := SetHideOptions;
@@ -417,7 +428,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -12169,6 +12180,54 @@ and Fields!No1_WhseActivHeader.Value=previous(Last(Fields!No1_WhseActivHeader.Va
       <Prompt>SerialNo_WhseActivLine2Caption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>8</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>SortMethod_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>AssignedUserID_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>No1_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>LocCode_WhseActivHeaderCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>SourceDoc_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>SerialNo_WhseActivLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>LotNo_WhseActivLine2Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>SerialNo_WhseActivLine2Caption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

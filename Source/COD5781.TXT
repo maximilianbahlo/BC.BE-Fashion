@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SalesHeaderVerifyChange@1(VAR NewSalesHeader@1000 : Record 36;VAR OldSalesHeader@1001 : Record 36);
     VAR
       SalesLine@1002 : Record 37;
@@ -39,6 +40,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServiceHeaderVerifyChange@3(VAR NewServiceHeader@1000 : Record 5900;VAR OldServiceHeader@1001 : Record 5900);
     VAR
       ServiceLine@1002 : Record 5902;
@@ -63,6 +65,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransHeaderVerifyChange@2(VAR NewTransHeader@1000 : Record 5740;VAR OldTransHeader@1001 : Record 5740);
     VAR
       TransLine@1002 : Record 5741;
@@ -93,25 +96,15 @@
       WhseWkshLine@1007 : Record 7326;
     BEGIN
       WhseShptLine.RESET;
-      WhseShptLine.SETRANGE("Source Type",SourceType);
-      WhseShptLine.SETRANGE("Source Subtype",SourceSubType);
-      WhseShptLine.SETRANGE("Source No.",SourceNo);
-      WhseShptLine.SETRANGE("Source Line No.",SourceLineNo);
+      WhseShptLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,FALSE);
       WhseShptLine.MODIFYALL("Shipping Advice",ShipAdvice);
 
       WhseActivLine.RESET;
-      WhseActivLine.SETRANGE("Source Type",SourceType);
-      WhseActivLine.SETRANGE("Source Subtype",SourceSubType);
-      WhseActivLine.SETRANGE("Source No.",SourceNo);
-      WhseActivLine.SETRANGE("Source Line No.",SourceLineNo);
-      WhseActivLine.SETRANGE("Source Subline No.",SourceSublineNo);
+      WhseActivLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSublineNo,FALSE);
       WhseActivLine.MODIFYALL("Shipping Advice",ShipAdvice);
 
       WhseWkshLine.RESET;
-      WhseWkshLine.SETRANGE("Source Type",SourceType);
-      WhseWkshLine.SETRANGE("Source Subtype",SourceSubType);
-      WhseWkshLine.SETRANGE("Source No.",SourceNo);
-      WhseWkshLine.SETRANGE("Source Line No.",SourceLineNo);
+      WhseWkshLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,FALSE);
       WhseWkshLine.MODIFYALL("Shipping Advice",ShipAdvice);
     END;
 

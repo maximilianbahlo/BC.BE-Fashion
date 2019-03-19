@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,7 +61,7 @@
                ReqFilterFields=No.,Global Dimension 1 Filter,Global Dimension 2 Filter }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 8   ;1   ;Column  ;ItemBudgetFilter    ;
                SourceExpr=ItemBudgetFilter }
@@ -211,7 +211,7 @@
                              ENU=Specifies the application area of the item budget entry. Sales: The budget was set up in Sales & Receivables. Purchase: The budget was set up in Purchases & Payables.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf;
                                    ENU=Sales,Purchase];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=AnalysisAreaSelection }
 
       { 4   ;2   ;Field     ;
@@ -220,7 +220,7 @@
                              ENU=Item Budget Filter];
                   ToolTipML=[DEU=Legt die Artikelbudgets fest, für die Budgetzahlen angezeigt werden.;
                              ENU=Specifies the item budget(s) for which budget figures are shown.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ItemBudgetFilter;
                   TableRelation="Item Budget Name".Name }
 
@@ -232,7 +232,7 @@
                              ENU=Specifies if the item budget shows sales amounts, cost amounts, or quantities.];
                   OptionCaptionML=[DEU=Verkaufsbetrag,Einstandsbetrag,Menge;
                                    ENU=Sales Amount,Cost Amount,Quantity];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=ValueType }
 
       { 1   ;2   ;Field     ;
@@ -241,16 +241,16 @@
                              ENU=Starting Date];
                   ToolTipML=[DEU=Gibt das Datum an, ab dem für den Bericht oder die Stapelverarbeitung Informationen verarbeitet werden.;
                              ENU=Specifies the date from which the report or batch job processes information.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=PeriodStartDate[1] }
 
       { 2   ;2   ;Field     ;
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
-                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden an. Geben Sie für einen Monat z. B. "1M" ein.;
-                             ENU=Specifies the length of each period, for example, enter "1M" for one month.];
-                  ApplicationArea=#Suite;
+                  ToolTipML=[DEU=Gibt die Periode an, für die Daten im Bericht angezeigt werden. Geben Sie z. B. "1M" für einen Monat, "30D" für 30 Tage, "3Q" für drei Quartale oder "5Y" für fünf Jahre ein.;
+                             ENU=Specifies the period for which data is shown in the report. For example, enter "1M" for one month, "30D" for thirty days, "3Q" for three quarters, or "5Y" for five years.];
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=PeriodLength }
 
       { 3   ;2   ;Field     ;
@@ -259,7 +259,7 @@
                              ENU=Amounts in whole 1000s];
                   ToolTipML=[DEU=Gibt an, ob die Beträge im Bericht in ganzen 1000ern angezeigt werden.;
                              ENU=Specifies if the amounts in the report are shown in whole 1000s.];
-                  ApplicationArea=#Suite;
+                  ApplicationArea=#ItemBudget;
                   SourceExpr=InThousands }
 
     }
@@ -294,7 +294,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1498,6 +1498,19 @@
       <Prompt>No_ItemCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No_ItemCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -66,7 +66,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 6   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;USERID              ;
                SourceExpr=USERID }
@@ -229,6 +229,8 @@
                   Name=BalanceToDate;
                   CaptionML=[DEU=Posten per;
                              ENU=Balance to Date];
+                  ToolTipML=[DEU=Gibt das Datum der vorläufigen Bilanz an.;
+                             ENU=Specifies the provisional balance report date.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToDate }
 
@@ -237,6 +239,8 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Mit Buchungsblatt 1;
                              ENU=With Journal 1];
+                  ToolTipML=[DEU=Gibt den Namen des ersten Buch.-Blattnamens an.;
+                             ENU=Specifies the first journal batch name.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=JourName1;
                   OnLookup=BEGIN
@@ -249,6 +253,8 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Mit Buchungsblatt 2;
                              ENU=With Journal 2];
+                  ToolTipML=[DEU=Gibt den Namen des zweiten Buch.-Blattnamens an.;
+                             ENU=Specifies the second journal batch name.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=JourName2;
                   OnLookup=BEGIN
@@ -261,6 +267,8 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Mit Buchungsblatt 3;
                              ENU=With Journal 3];
+                  ToolTipML=[DEU=Gibt den Namen des dritten Buch.-Blattnamens an.;
+                             ENU=Specifies the third journal batch name.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=JourName3;
                   OnLookup=BEGIN
@@ -357,7 +365,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -4243,7 +4251,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!ToDateCaption1.Value</Value>
+                      <Value>=ReportItems!ToDateCaption1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4265,7 +4273,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!JourNameFilterCaption1.Value</Value>
+                      <Value>=ReportItems!JourNameFilterCaption1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4288,7 +4296,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!GlAccFilterCaption1.Value</Value>
+                      <Value>=ReportItems!GlAccFilterCaption1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4311,7 +4319,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!CurrReport_PAGENOCaption1.Value</Value>
+                      <Value>=ReportItems!CurrReport_PAGENOCaption1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4338,7 +4346,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!Provisional_Trial_BalanceCaption1.Value</Value>
+                      <Value>=ReportItems!Provisional_Trial_BalanceCaption1.Value</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <FontWeight>Bold</FontWeight>
@@ -4361,7 +4369,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!ToDate1.Value</Value>
+                      <Value>=ReportItems!ToDate1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4387,7 +4395,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!JourNameFilter1.Value</Value>
+                      <Value>=ReportItems!JourNameFilter1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4414,7 +4422,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!GlAccFilter1.Value</Value>
+                      <Value>=ReportItems!GlAccFilter1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4440,7 +4448,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!COMPANYNAME1.Value</Value>
+                      <Value>=ReportItems!COMPANYNAME1.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4462,7 +4470,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Format(Globals!ExecutionTime)</Value>
+                      <Value>=Format(Globals!ExecutionTime)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>g</Format>
@@ -4493,7 +4501,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=User!UserID</Value>
+                      <Value>=User!UserID</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -4523,7 +4531,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!PageNumber</Value>
+                      <Value>=Globals!PageNumber</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>

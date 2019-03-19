@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
             SalesShptHeader."Shipping Agent Code" := "Shipping Agent Code";
             SalesShptHeader."Shipping Agent Service Code" := "Shipping Agent Service Code";
             SalesShptHeader."Package Tracking No." := "Package Tracking No.";
+            OnBeforeSalesShptHeaderModify(SalesShptHeader,Rec);
+            SalesShptHeader.TESTFIELD("No.","No.");
             SalesShptHeader.MODIFY;
             Rec := SalesShptHeader;
           END;
@@ -26,6 +28,11 @@
   {
     VAR
       SalesShptHeader@1000 : Record 110;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesShptHeaderModify@1(VAR SalesShptHeader@1000 : Record 110;FromSalesShptHeader@1001 : Record 110);
+    BEGIN
+    END;
 
     BEGIN
     END.

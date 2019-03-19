@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -111,14 +111,14 @@
       Text021@1021 : TextConst 'DEU=Budget;ENU=Budget';
       TempInfoExcelBuf@1036 : TEMPORARY Record 370;
       FileManagement@1045 : Codeunit 419;
-      XlWrkBkWriter@1022 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
-      XlWrkBkReader@1023 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
-      XlWrkShtWriter@1024 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
-      XlWrkShtReader@1043 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
+      XlWrkBkWriter@1022 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      XlWrkBkReader@1023 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
+      XlWrkShtWriter@1024 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      XlWrkShtReader@1043 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
       XlApp@1044 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.ApplicationClass" RUNONCLIENT;
       XlWrkBk@1051 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.Workbook" RUNONCLIENT;
       XlWrkSht@1009 : DotNet "'Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Excel.Worksheet" RUNONCLIENT;
-      XlHelper@1052 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Excel.ExcelHelper" RUNONCLIENT;
+      XlHelper@1052 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Excel.ExcelHelper" RUNONCLIENT;
       ActiveSheetName@1049 : Text[250];
       RangeStartXlRow@1034 : Text[30];
       RangeStartXlCol@1033 : Text[30];
@@ -141,6 +141,13 @@
       SavingDocumentMsg@1010 : TextConst 'DEU=Das folgende Dokument wird gespeichert: %1.;ENU=Saving the following document: %1.';
       ExcelFileExtensionTok@1012 : TextConst '@@@={Locked};DEU=.xlsx;ENU=.xlsx';
 
+    [External]
+    PROCEDURE CreateNewBook@42(SheetName@1000 : Text[250]);
+    BEGIN
+      CreateBook('',SheetName);
+    END;
+
+    [Internal]
     PROCEDURE CreateBook@1(FileName@1001 : Text;SheetName@1000 : Text[250]);
     BEGIN
       IF SheetName = '' THEN
@@ -185,11 +192,13 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateBook@5(FileName@1000 : Text;SheetName@1001 : Text[250]);
     BEGIN
       UpdateBookExcel(FileName,SheetName,TRUE);
     END;
 
+    [Internal]
     PROCEDURE UpdateBookExcel@48(FileName@1001 : Text;SheetName@1000 : Text[250];PreserveDataOnUpdate@1002 : Boolean);
     BEGIN
       IF FileName = '' THEN
@@ -213,6 +222,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CloseBook@30();
     BEGIN
       IF NOT ISNULL(XlWrkBkWriter) THEN BEGIN
@@ -229,6 +239,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE WriteSheet@37(ReportHeader@1001 : Text;CompanyName2@1002 : Text;UserID2@1003 : Text);
     VAR
       ExcelBufferDialogMgt@1009 : Codeunit 5370;
@@ -292,7 +303,7 @@
 
     LOCAL PROCEDURE WriteCellValue@28(ExcelBuffer@1000 : Record 370);
     VAR
-      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
+      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
     BEGIN
       WITH ExcelBuffer DO BEGIN
         GetCellDecorator(Bold,Italic,Underline,"Double Underline",Decorator);
@@ -314,7 +325,7 @@
 
     LOCAL PROCEDURE WriteCellFormula@38(ExcelBuffer@1000 : Record 370);
     VAR
-      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
+      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
     BEGIN
       WITH ExcelBuffer DO BEGIN
         GetCellDecorator(Bold,Italic,Underline,"Double Underline",Decorator);
@@ -323,7 +334,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetCellDecorator@33(IsBold@1000 : Boolean;IsItalic@1001 : Boolean;IsUnderlined@1002 : Boolean;IsDoubleUnderlined@1004 : Boolean;VAR Decorator@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator");
+    LOCAL PROCEDURE GetCellDecorator@33(IsBold@1000 : Boolean;IsItalic@1001 : Boolean;IsUnderlined@1002 : Boolean;IsDoubleUnderlined@1004 : Boolean;VAR Decorator@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator");
     BEGIN
       IF IsBold AND IsItalic THEN BEGIN
         IF IsDoubleUnderlined THEN BEGIN
@@ -383,6 +394,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateRangeName@9(RangeName@1000 : Text[30];FromColumnNo@1001 : Integer;FromRowNo@1002 : Integer);
     VAR
       TempExcelBuf@1005 : TEMPORARY Record 370;
@@ -401,6 +413,7 @@
         GetExcelReference(4) + TempExcelBuf.xlColID + GetExcelReference(4) + ToxlRowID);
     END;
 
+    [Internal]
     PROCEDURE GiveUserControl@3();
     BEGIN
       IF NOT ISNULL(XlApp) THEN BEGIN
@@ -410,10 +423,11 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReadSheet@4();
     VAR
       ExcelBufferDialogMgt@1003 : Codeunit 5370;
-      CellData@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
+      CellData@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
       Enumerator@1001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
       RowCount@1009 : Integer;
       LastUpdate@1004 : DateTime;
@@ -485,6 +499,7 @@
       "Cell Value as Text" := FORMAT(ROUND(Decimal,0.000001),0,1);
     END;
 
+    [External]
     PROCEDURE SelectSheetsName@6(FileName@1000 : Text) : Text[250];
     VAR
       TempNameValueBuffer@1009 : TEMPORARY Record 823;
@@ -525,6 +540,7 @@
       EXIT(SelectedSheetName);
     END;
 
+    [External]
     PROCEDURE GetExcelReference@10(Which@1000 : Integer) : Text[250];
     BEGIN
       CASE Which OF
@@ -564,6 +580,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ExportBudgetFilterToFormula@11(VAR ExcelBuf@1000 : Record 370) : Boolean;
     VAR
       TempExcelBufFormula@1001 : TEMPORARY Record 370;
@@ -638,6 +655,7 @@
       EXIT(HasFormulaError);
     END;
 
+    [External]
     PROCEDURE AddToFormula@12(Text@1001 : Text[30]) : Boolean;
     VAR
       Overflow@1002 : Boolean;
@@ -658,11 +676,13 @@
       EXIT(Overflow);
     END;
 
+    [External]
     PROCEDURE GetFormula@13() : Text[1000];
     BEGIN
       EXIT(Formula + Formula2 + Formula3 + Formula4);
     END;
 
+    [External]
     PROCEDURE SetFormula@22(LongFormula@1000 : Text[1000]);
     BEGIN
       ClearFormula;
@@ -678,6 +698,7 @@
         Formula4 := COPYSTR(LongFormula,MAXSTRLEN(Formula) + MAXSTRLEN(Formula2) + MAXSTRLEN(Formula3) + 1,MAXSTRLEN(Formula4));
     END;
 
+    [External]
     PROCEDURE ClearFormula@18();
     BEGIN
       Formula := '';
@@ -686,12 +707,14 @@
       Formula4 := '';
     END;
 
+    [External]
     PROCEDURE NewRow@14();
     BEGIN
       CurrentRow := CurrentRow + 1;
       CurrentCol := 0;
     END;
 
+    [External]
     PROCEDURE AddColumn@16(Value@1000 : Variant;IsFormula@1001 : Boolean;CommentText@1002 : Text[1000];IsBold@1003 : Boolean;IsItalics@1004 : Boolean;IsUnderline@1005 : Boolean;NumFormat@1006 : Text[30];CellType@1007 : Option);
     BEGIN
       IF CurrentRow < 1 THEN
@@ -714,6 +737,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE StartRange@19();
     VAR
       DummyExcelBuf@1000 : Record 370;
@@ -725,6 +749,7 @@
       RangeStartXlCol := DummyExcelBuf.xlColID;
     END;
 
+    [External]
     PROCEDURE EndRange@23();
     VAR
       DummyExcelBuf@1000 : Record 370;
@@ -736,6 +761,7 @@
       RangeEndXlCol := DummyExcelBuf.xlColID;
     END;
 
+    [External]
     PROCEDURE CreateRange@45(RangeName@1000 : Text[250]);
     BEGIN
       XlWrkShtWriter.AddRange(
@@ -745,29 +771,34 @@
         GetExcelReference(4) + RangeEndXlCol + GetExcelReference(4) + RangeEndXlRow);
     END;
 
+    [Internal]
     PROCEDURE AutoFit@20(RangeName@1000 : Text[50]);
     BEGIN
       IF NOT ISNULL(XlWrkBk) THEN
         XlHelper.AutoFitRangeColumns(XlWrkBk,ActiveSheetName,RangeName);
     END;
 
+    [Internal]
     PROCEDURE BorderAround@39(RangeName@1000 : Text[50]);
     BEGIN
       IF NOT ISNULL(XlWrkBk) THEN
         XlHelper.BorderAroundRange(XlWrkBk,ActiveSheetName,RangeName,1);
     END;
 
+    [External]
     PROCEDURE ClearNewRow@26();
     BEGIN
       CurrentRow := 0;
       CurrentCol := 0;
     END;
 
+    [External]
     PROCEDURE SetUseInfoSheet@25();
     BEGIN
       UseInfoSheet := TRUE;
     END;
 
+    [External]
     PROCEDURE AddInfoColumn@24(Value@1006 : Variant;IsFormula@1005 : Boolean;IsBold@1003 : Boolean;IsItalics@1002 : Boolean;IsUnderline@1001 : Boolean;NumFormat@1000 : Text[30];CellType@1007 : Option);
     BEGIN
       IF CurrentRow < 1 THEN
@@ -789,6 +820,7 @@
       TempInfoExcelBuf.INSERT;
     END;
 
+    [External]
     PROCEDURE UTgetGlobalValue@35(globalVariable@1001 : Text[30];VAR value@1000 : Variant);
     BEGIN
       CASE globalVariable OF
@@ -813,12 +845,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCurrent@27(NewCurrentRow@1000 : Integer;NewCurrentCol@1001 : Integer);
     BEGIN
       CurrentRow := NewCurrentRow;
       CurrentCol := NewCurrentCol;
     END;
 
+    [Internal]
     PROCEDURE CreateValidationRule@17(Range@1000 : Code[20]);
     BEGIN
       XlWrkShtWriter.AddRangeDataValidation(
@@ -828,6 +862,7 @@
         GetExcelReference(4) + RangeEndXlCol + GetExcelReference(4) + RangeEndXlRow);
     END;
 
+    [Internal]
     PROCEDURE QuitExcel@29();
     BEGIN
       // Close and clear the OpenXml book
@@ -848,6 +883,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenExcel@31();
     VAR
       FileNameClient@1000 : Text;
@@ -867,6 +903,7 @@
       PostOpenExcel;
     END;
 
+    [Internal]
     PROCEDURE DownloadAndOpenExcel@34();
     VAR
       ClientFilename@1000 : Text;
@@ -884,6 +921,7 @@
       OverwriteAndOpenExistingExcel(ClientFilename);
     END;
 
+    [Internal]
     PROCEDURE OverwriteAndOpenExistingExcel@15(FileName@1000 : Text);
     BEGIN
       IF FileName = '' THEN
@@ -967,6 +1005,7 @@
       XlHelper.ActivateSheet(XlWrkBk,ActiveSheetName);
     END;
 
+    [Internal]
     PROCEDURE CreateBookAndOpenExcel@32(FileName@1004 : Text;SheetName@1000 : Text[250];ReportHeader@1003 : Text;CompanyName2@1002 : Text;UserID2@1001 : Text);
     BEGIN
       CreateBook(FileName,SheetName);
@@ -1000,11 +1039,13 @@
       EXIT(FileManagement.StripNotsupportChrInFileName(FriendlyName) + ExcelFileExtensionTok);
     END;
 
+    [External]
     PROCEDURE SetFriendlyFilename@41(Name@1000 : Text);
     BEGIN
       FriendlyName := Name;
     END;
 
+    [External]
     PROCEDURE ConvertDateTimeDecimalToDateTime@43(DateTimeAsOADate@1000 : Decimal) : DateTime;
     VAR
       DotNetDateTime@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";

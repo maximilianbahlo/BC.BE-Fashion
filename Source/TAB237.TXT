@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,7 @@
 
                                                    CaptionML=[DEU=Ursachencode;
                                                               ENU=Reason Code] }
-    { 5   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 5   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "No. Series" <> '' THEN BEGIN
                                                                   JobJnlTemplate.GET("Journal Template Name");
@@ -69,7 +69,7 @@
 
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
-    { 6   ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 6   ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF ("Posting No. Series" = "No. Series") AND ("Posting No. Series" <> '') THEN
                                                                   FIELDERROR("Posting No. Series",STRSUBSTNO(Text001,"Posting No. Series"));
@@ -102,6 +102,7 @@
       JobJnlTemplate@1002 : Record 209;
       JobJnlLine@1003 : Record 210;
 
+    [External]
     PROCEDURE SetupNewBatch@3();
     BEGIN
       JobJnlTemplate.GET("Journal Template Name");

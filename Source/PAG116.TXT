@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -103,6 +103,9 @@
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=Artikelpostenrelation;
                                  ENU=Item Ledger Relation];
+                      ToolTipML=[DEU=Zeigt die Verknüpfung zwischen den Sachposten und den Wertposten an.;
+                                 ENU=View the link between the general ledger entries and the value entries.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5823;
                       RunPageView=SORTING(G/L Register No.);
                       RunPageLink=G/L Register No.=FIELD(No.);
@@ -171,7 +174,7 @@
                       ApplicationArea=#Suite;
                       RunObject=Report 3;
                       Promoted=Yes;
-                      Image=GLRegisters;
+                      Image=Report;
                       PromotedCategory=Report }
     }
   }
@@ -196,8 +199,8 @@
                 SourceExpr="Creation Date" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Posten gebucht und das Fibujournal erstellt hat.;
-                           ENU=Specifies the ID of the user who posted the entries and created the general ledger register.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
@@ -208,7 +211,7 @@
                 SourceExpr="Source Code" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Fibu Buch.-Blattes an, aus dem die Posten gebucht wurden.;
+                ToolTipML=[DEU=Gibt den Namen des Fibu Buch.-Blatts an, aus dem die Posten gebucht wurden.;
                            ENU=Specifies the name of the general journal that the entries were posted from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Journal Batch Name" }
@@ -216,6 +219,7 @@
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Journal im Fenster "Posten stornieren" storniert (rückgängig gemacht) wurde.;
                            ENU=Specifies if the register has been reversed (undone) from the Reverse Entries window.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Reversed;
                 Visible=FALSE }
 

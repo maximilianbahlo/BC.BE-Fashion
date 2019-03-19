@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CreateNew@1(NextStepId@1004 : Integer;WorkflowStepInstance@1001 : Record 1504;WorkflowTableRelation@1002 : Record 1505;RecRef@1003 : RecordRef);
     VAR
       FieldRef@1000 : FieldRef;
@@ -71,6 +72,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE UpdateRelationValue@2(RecRef@1000 : RecordRef);
     VAR
       FieldRef@1001 : FieldRef;

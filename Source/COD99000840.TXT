@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       SetFromLotNo@1019 : Code[20];
       SetFromQtyPerUOM@1020 : Decimal;
 
+    [External]
     PROCEDURE CreateReservation@1(PlanningComponent@1000 : Record 99000829;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
     VAR
       ShipmentDate@1007 : Date;
@@ -78,6 +79,12 @@
       SetFromType := 0;
     END;
 
+    LOCAL PROCEDURE CreateBindingReservation@11(PlanningComponent@1000 : Record 99000829;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
+    BEGIN
+      CreateReservation(PlanningComponent,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
+    END;
+
+    [External]
     PROCEDURE CreateReservationSetFrom@4(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -95,21 +102,21 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetBinding@8(Binding@1000 : ' ,Order-to-Order');
     BEGIN
       CreateReservEntry.SetBinding(Binding);
     END;
 
+    [External]
     PROCEDURE FilterReservFor@12(VAR FilterReservEntry@1000 : Record 337;PlanningComponent@1001 : Record 99000829);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Planning Component");
-      FilterReservEntry.SETRANGE("Source Subtype",0);
-      FilterReservEntry.SETRANGE("Source ID",PlanningComponent."Worksheet Template Name");
-      FilterReservEntry.SETRANGE("Source Batch Name",PlanningComponent."Worksheet Batch Name");
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",PlanningComponent."Worksheet Line No.");
-      FilterReservEntry.SETRANGE("Source Ref. No.",PlanningComponent."Line No.");
+      FilterReservEntry.SetSourceFilter(
+        DATABASE::"Planning Component",0,PlanningComponent."Worksheet Template Name",PlanningComponent."Line No.",FALSE);
+      FilterReservEntry.SetSourceFilter2(PlanningComponent."Worksheet Batch Name",PlanningComponent."Worksheet Line No.");
     END;
 
+    [External]
     PROCEDURE Caption@30(PlanningComponent@1001 : Record 99000829) CaptionText@1000 : Text[80];
     VAR
       ReqLine@1002 : Record 246;
@@ -126,6 +133,7 @@
           ReqLine."No.");
     END;
 
+    [External]
     PROCEDURE FindReservEntry@5(PlanningComponent@1000 : Record 99000829;VAR ReservEntry@1001 : Record 337) : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -133,6 +141,7 @@
       EXIT(ReservEntry.FINDLAST);
     END;
 
+    [External]
     PROCEDURE VerifyChange@59(VAR NewPlanningComponent@1000 : Record 99000829;VAR OldPlanningComponent@1001 : Record 99000829);
     VAR
       PlanningComponent@1005 : Record 99000829;
@@ -212,6 +221,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@2(VAR NewPlanningComponent@1000 : Record 99000829;VAR OldPlanningComponent@1001 : Record 99000829);
     VAR
       PlanningComponent@1002 : Record 99000829;
@@ -244,15 +254,16 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferPlanningCompToPOComp@31(VAR OldPlanningComponent@1000 : Record 99000829;VAR NewProdOrderComp@1001 : Record 5407;TransferQty@1002 : Decimal;TransferAll@1003 : Boolean);
     VAR
       OldReservEntry@1004 : Record 337;
     BEGIN
       IF NOT FindReservEntry(OldPlanningComponent,OldReservEntry) THEN
         EXIT;
-      NewProdOrderComp.TESTFIELD("Item No.",OldPlanningComponent."Item No.");
-      NewProdOrderComp.TESTFIELD("Variant Code",OldPlanningComponent."Variant Code");
-      NewProdOrderComp.TESTFIELD("Location Code",OldPlanningComponent."Location Code");
+
+      NewProdOrderComp.TestItemFields(
+        OldPlanningComponent."Item No.",OldPlanningComponent."Variant Code",OldPlanningComponent."Location Code");
 
       TransferReservations(
         OldPlanningComponent,OldReservEntry,TransferAll,TransferQty,NewProdOrderComp."Qty. per Unit of Measure",
@@ -260,16 +271,16 @@
         '',NewProdOrderComp."Prod. Order Line No.",NewProdOrderComp."Line No.");
     END;
 
+    [External]
     PROCEDURE TransferPlanningCompToAsmLine@16(VAR OldPlanningComponent@1000 : Record 99000829;VAR NewAsmLine@1001 : Record 901;TransferQty@1002 : Decimal;TransferAll@1003 : Boolean);
     VAR
       OldReservEntry@1004 : Record 337;
     BEGIN
       IF NOT FindReservEntry(OldPlanningComponent,OldReservEntry) THEN
         EXIT;
-      NewAsmLine.TESTFIELD(Type,NewAsmLine.Type::Item);
-      NewAsmLine.TESTFIELD("No.",OldPlanningComponent."Item No.");
-      NewAsmLine.TESTFIELD("Variant Code",OldPlanningComponent."Variant Code");
-      NewAsmLine.TESTFIELD("Location Code",OldPlanningComponent."Location Code");
+
+      NewAsmLine.TestItemFields(
+        OldPlanningComponent."Item No.",OldPlanningComponent."Variant Code",OldPlanningComponent."Location Code");
 
       TransferReservations(
         OldPlanningComponent,OldReservEntry,TransferAll,TransferQty,NewAsmLine."Qty. per Unit of Measure",
@@ -289,17 +300,11 @@
         OldReservEntry.TESTFIELD("Qty. per Unit of Measure",QtyPerUOM);
 
         REPEAT
-          OldReservEntry.TESTFIELD("Item No.",OldPlanningComponent."Item No.");
-          OldReservEntry.TESTFIELD("Variant Code",OldPlanningComponent."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",OldPlanningComponent."Location Code");
+          OldReservEntry.TestItemFields(
+            OldPlanningComponent."Item No.",OldPlanningComponent."Variant Code",OldPlanningComponent."Location Code");
 
           NewReservEntry := OldReservEntry;
-          NewReservEntry."Source Type" := SrcType;
-          NewReservEntry."Source Subtype" := SrcSubtype;
-          NewReservEntry."Source ID" := SrcID;
-          NewReservEntry."Source Batch Name" := SrcBatchName;
-          NewReservEntry."Source Prod. Order Line" := SrcProdOrderLine;
-          NewReservEntry."Source Ref. No." := SrcRefNo;
+          NewReservEntry.SetSource(SrcType,SrcSubtype,SrcID,SrcRefNo,SrcBatchName,SrcProdOrderLine);
           NewReservEntry.MODIFY;
         UNTIL OldReservEntry.NEXT = 0;
       END ELSE
@@ -310,18 +315,17 @@
 
           IF OldReservEntry.FINDSET THEN
             REPEAT
-              OldReservEntry.TESTFIELD("Item No.",OldPlanningComponent."Item No.");
-              OldReservEntry.TESTFIELD("Variant Code",OldPlanningComponent."Variant Code");
-              OldReservEntry.TESTFIELD("Location Code",OldPlanningComponent."Location Code");
+              OldReservEntry.TestItemFields(
+                OldPlanningComponent."Item No.",OldPlanningComponent."Variant Code",OldPlanningComponent."Location Code");
 
               TransferQty :=
                 CreateReservEntry.TransferReservEntry(
-                  SrcType,SrcSubtype,SrcID,SrcBatchName,SrcProdOrderLine,SrcRefNo,
-                  QtyPerUOM,OldReservEntry,TransferQty);
+                  SrcType,SrcSubtype,SrcID,SrcBatchName,SrcProdOrderLine,SrcRefNo,QtyPerUOM,OldReservEntry,TransferQty);
             UNTIL (OldReservEntry.NEXT = 0) OR (TransferQty = 0);
         END;
     END;
 
+    [External]
     PROCEDURE DeleteLine@3(VAR PlanningComponent@1000 : Record 99000829);
     BEGIN
       IF Blocked THEN
@@ -336,6 +340,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateDerivedTracking@9(VAR PlanningComponent@1000 : Record 99000829);
     VAR
       ReservEntry@1001 : Record 337;
@@ -349,13 +354,14 @@
         SETFILTER("Shipment Date",'<>%1',PlanningComponent."Due Date");
         CASE PlanningComponent."Ref. Order Type" OF
           PlanningComponent."Ref. Order Type"::"Prod. Order":
-            SETRANGE("Source Type",DATABASE::"Prod. Order Component");
+            SetSourceFilter(
+              DATABASE::"Prod. Order Component",PlanningComponent."Ref. Order Status",
+              PlanningComponent."Ref. Order No.",PlanningComponent."Line No.",FALSE);
           PlanningComponent."Ref. Order Type"::Assembly:
-            SETRANGE("Source Type",DATABASE::"Assembly Line");
+            SetSourceFilter(
+              DATABASE::"Assembly Line",PlanningComponent."Ref. Order Status",
+              PlanningComponent."Ref. Order No.",PlanningComponent."Line No.",FALSE);
         END;
-        SETRANGE("Source Subtype",PlanningComponent."Ref. Order Status");
-        SETRANGE("Source ID",PlanningComponent."Ref. Order No.");
-        SETRANGE("Source Ref. No.",PlanningComponent."Line No.");
         SETRANGE("Source Prod. Order Line",PlanningComponent."Ref. Order Line No.");
         IF FINDSET THEN
           REPEAT
@@ -381,11 +387,13 @@
           PlanningAssignment.ChkAssignOne("Item No.","Variant Code","Location Code","Due Date");
     END;
 
+    [External]
     PROCEDURE Block@6(SetBlocked@1000 : Boolean);
     BEGIN
       Blocked := SetBlocked;
     END;
 
+    [External]
     PROCEDURE CallItemTracking@14(VAR PlanningComponent@1003 : Record 99000829);
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -396,19 +404,19 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE BindToRequisition@10(PlanningComp@1000 : Record 99000829;ReqLine@1001 : Record 246;ReservQty@1002 : Decimal;ReservQtyBase@1003 : Decimal);
     VAR
       TrackingSpecification@1004 : Record 336;
       ReservationEntry@1005 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Requisition Line",0,
         ReqLine."Worksheet Template Name",ReqLine."Journal Batch Name",0,ReqLine."Line No.",
-        ReqLine."Variant Code",ReqLine."Location Code",'','',ReqLine."Qty. per Unit of Measure");
+        ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        PlanningComp,ReqLine.Description,ReqLine."Ending Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(PlanningComp,ReqLine.Description,ReqLine."Ending Date",ReservQty,ReservQtyBase);
     END;
 
     BEGIN

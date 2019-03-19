@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=10.12.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN10.06;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
       Text001@1022 : TextConst 'DEU=Für die Artikelnr. %1 ist kein Ersatzartikel mit der angegebenen Variante vorhanden.;ENU=An Item Substitution with the specified variant does not exist for Item No. ''%1''.';
       Text002@1025 : TextConst 'DEU=Für Artikelnr. ''%1'' ist kein Ersatzartikel vorhanden.;ENU=An Item Substitution does not exist for Item No. ''%1''';
 
+    [Internal]
     PROCEDURE ItemSubstGet@3(VAR SalesLine@1000 : Record 37);
     VAR
       SalesLineReserve@1001 : Codeunit 99000832;
@@ -106,9 +107,7 @@
           TempSalesLine.CreateDim(
             DimMgt.TypeToTableID3(TempSalesLine.Type),TempSalesLine."No.",
             DATABASE::Job,TempSalesLine."Job No.",
-            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center"
-            ,DATABASE::Location,TempSalesLine."Location Code"  // Fashion beterna USC 27.12.17
-            );
+            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center");
 
           COMMIT;
           IF ItemCheckAvail.SalesLineCheck(TempSalesLine) THEN
@@ -197,6 +196,7 @@
         UNTIL ItemSubstitution.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ItemServiceSubstGet@4(VAR ServInvLine2@1000 : Record 5902);
     VAR
       ServiceLineReserve@1001 : Codeunit 99000842;
@@ -364,6 +364,7 @@
       SetupDataIsPresent := TRUE;
     END;
 
+    [External]
     PROCEDURE GetCompSubst@8(VAR ProdOrderComp@1001 : Record 5407);
     BEGIN
       IF NOT PrepareSubstList(
@@ -383,6 +384,7 @@
         UpdateComponent(ProdOrderComp,TempItemSubstitution."Substitute No.",TempItemSubstitution."Substitute Variant Code");
     END;
 
+    [External]
     PROCEDURE UpdateComponent@12(VAR ProdOrderComp@1000 : Record 5407;SubstItemNo@1002 : Code[20];SubstVariantCode@1003 : Code[10]);
     VAR
       TempProdOrderComp@1001 : TEMPORARY Record 5407;
@@ -420,6 +422,7 @@
       ProdOrderComp := TempProdOrderComp;
     END;
 
+    [External]
     PROCEDURE PrepareSubstList@9(ItemNo@1003 : Code[20];VariantCode@1002 : Code[10];LocationCode@1001 : Code[10];DemandDate@1000 : Date;CalcATP@1004 : Boolean) : Boolean;
     BEGIN
       Item.GET(ItemNo);
@@ -495,6 +498,7 @@
         UNTIL ItemSubstitution.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetTempItemSubstList@10(VAR TempItemSubstitutionList@1000 : TEMPORARY Record 5715);
     BEGIN
       TempItemSubstitutionList.DELETEALL;
@@ -507,6 +511,7 @@
         UNTIL TempItemSubstitution.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ErrorMessage@2(ItemNo@1001 : Code[20];VariantCode@1000 : Code[10]);
     BEGIN
       IF VariantCode <> '' THEN
@@ -515,6 +520,7 @@
       ERROR(Text002,ItemNo);
     END;
 
+    [Internal]
     PROCEDURE ItemAssemblySubstGet@13(VAR AssemblyLine@1000 : Record 901);
     VAR
       TempAssemblyLine@1001 : TEMPORARY Record 901;
@@ -589,9 +595,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

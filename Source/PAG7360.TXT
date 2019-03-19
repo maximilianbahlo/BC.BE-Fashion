@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Logistikbeleg anzeigen;
                                  ENU=Show Whse. Document];
+                      ToolTipML=[DEU=Den zugehörigen laufenden Logistikbeleg anzeigen.;
+                                 ENU=View the related ongoing warehouse document.];
+                      ApplicationArea=#Warehouse;
                       Image=ViewOrder;
                       OnAction=VAR
                                  WhseInternalPickHeader@1000 : Record 7333;
@@ -46,109 +49,129 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode der internen Kommissionierzeile an.;
                            ENU=Specifies the code of the location of the internal pick line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den "Nach Zonencode" der Zone an, in der Artikel nach der Kommissionierung abgelegt werden sollen.;
                            ENU=Specifies the To Zone Code of the zone where items should be placed once they are picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Zone Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem die Artikel nach der Kommissionierung abgelegt werden sollen.;
                            ENU=Specifies the code of the bin into which the items should be placed when they are picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Bin Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
                            ENU=Specifies the shelf number of the item for informational use.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shelf No.";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der kommissioniert werden soll.;
                            ENU=Specifies the number of the item that should be picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant number of the item in the line.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code" }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels in der Zeile an.;
                            ENU=Specifies the description of the item in the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine zweite Beschreibung des Artikels in der Zeile an.;
                            ENU=Specifies a second description of the item on the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die kommissioniert werden soll.;
                            ENU=Specifies the quantity that should be picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die kommissioniert werden soll.;
                            ENU=Specifies the quantity that should be picked, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die noch bewegt werden muss.;
                            ENU=Specifies the quantity that still needs to be handled.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Outstanding" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die noch bewegt werden muss.;
                            ENU=Specifies the quantity that still needs to be handled, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Outstanding (Base)";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Zeile an, die als kommissioniert registriert wurde.;
                            ENU=Specifies the quantity of the line that is registered as picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Picked" }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Zeile in der Basiseinheit an, die als kommissioniert registriert wurde.;
                            ENU=Specifies the quantity of the line that is registered as picked, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. Picked (Base)";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode der Zeile an.;
-                           ENU=Specifies the unit of measure code of the line.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Basiseinheiten an, die der Einheit des Artikels in dieser Zeile entsprechen.;
                            ENU=Specifies the number of base units of measure, that are in the unit of measure, specified for the item on the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Status "Leer", "Teilweise kommissioniert" oder "Komplett kommissioniert" lautet.;
                            ENU=Specifies if the status is Blank, Partially Picked, or Completely Picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Status }
 
     { 58  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Zeile an.;
-                           ENU=Specifies the due date of the line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Lageraktivität abgeschlossen sein muss.;
+                           ENU=Specifies the date when the warehouse activity must be completed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Due Date" }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer an.;
-                           ENU=Specifies the document number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Zeile an.;
                            ENU=Specifies the number of the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Line No." }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Basiskalenders im Posten an.;
                            ENU=Specifies the code of the base calendar in the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Base Calendar Code";
                 Visible=FALSE }
 
@@ -33,28 +34,33 @@
                            ENU=Recurring System];
                 ToolTipML=[DEU=Gibt ein Datum oder einen bestimmten Tag als wiederkehrenden freien Tag an.;
                            ENU=Specifies a date or day as a recurring nonworking day.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Recurring System" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das zu ändernde Datum an, das dem Basiskalender in diesem Posten zugeordnet ist.;
                            ENU=Specifies the date to change associated with the base calendar in this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wochentag an, der diesem Änderungsposten zugeordnet ist.;
                            ENU=Specifies the day of the week associated with this change entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Day }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Änderung in diesem Posten an.;
                            ENU=Specifies a description of the change in this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 21  ;2   ;Field     ;
                 CaptionML=[DEU=Frei;
                            ENU=Nonworking];
-                ToolTipML=[DEU=Wählt das Feld aus, wenn Sie einen Eintrag im Fenster "Basiskalenderänderungen" vornehmen.;
-                           ENU=Selects the field when you make an entry in the Base Calendar Changes window.];
+                ToolTipML=[DEU=Gibt an, dass dieser Tag kein Arbeitstag ist.;
+                           ENU=Specifies that the day is not a working day.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Nonworking }
 
     { 1900000007;0;Container;

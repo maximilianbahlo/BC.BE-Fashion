@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       WIPAmount@1017 : Decimal;
       RecognizedAllocationPercentage@1016 : Decimal;
 
+    [Internal]
     PROCEDURE JobCalcWIP@8(VAR Job@1000 : Record 167;WIPPostingDate2@1007 : Date;DocNo2@1009 : Code[20]);
     VAR
       JobTask@1002 : Record 1001;
@@ -114,6 +115,7 @@
       CreateWIPEntries(Job."No.");
     END;
 
+    [External]
     PROCEDURE DeleteWIP@2(Job@1000 : Record 167);
     VAR
       JobTask@1001 : Record 1001;
@@ -487,56 +489,46 @@
       CASE BufferType OF
         BufferType::"Applied Costs":
           BEGIN
-            JobPostingGroup.TESTFIELD("Job Costs Applied Account");
-            JobPostingGroup.TESTFIELD("WIP Costs Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Applied Costs";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Job Costs Applied Account";
-            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup."WIP Costs Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetJobCostsAppliedAccount;
+            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup.GetWIPCostsAccount;
             TempJobWIPBuffer[1]."WIP Entry Amount" := GetAppliedCostsWIPEntryAmount(JobTask,JobWIPMethod,AppliedAccrued);
           END;
         BufferType::"Applied Sales":
           BEGIN
-            JobPostingGroup.TESTFIELD("Job Sales Applied Account");
-            JobPostingGroup.TESTFIELD("WIP Invoiced Sales Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Applied Sales";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Job Sales Applied Account";
-            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup."WIP Invoiced Sales Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetJobSalesAppliedAccount;
+            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup.GetWIPInvoicedSalesAccount;
             TempJobWIPBuffer[1]."WIP Entry Amount" := GetAppliedSalesWIPEntryAmount(JobTask,JobWIPMethod,AppliedAccrued);
           END;
         BufferType::"Recognized Costs":
           BEGIN
-            JobPostingGroup.TESTFIELD("Recognized Costs Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Recognized Costs";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Recognized Costs Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetRecognizedCostsAccount;
             TempJobWIPBuffer[1]."Bal. G/L Account No." := GetRecognizedCostsBalGLAccountNo(Job,JobPostingGroup);
             TempJobWIPBuffer[1]."Job Complete" := JobComplete;
             TempJobWIPBuffer[1]."WIP Entry Amount" := JobTask."Recognized Costs Amount";
           END;
         BufferType::"Recognized Sales":
           BEGIN
-            JobPostingGroup.TESTFIELD("Recognized Sales Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Recognized Sales";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Recognized Sales Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetRecognizedSalesAccount;
             TempJobWIPBuffer[1]."Bal. G/L Account No." := GetRecognizedSalesBalGLAccountNo(Job,JobPostingGroup,JobWIPMethod);
             TempJobWIPBuffer[1]."Job Complete" := JobComplete;
             TempJobWIPBuffer[1]."WIP Entry Amount" := -JobTask."Recognized Sales Amount";
           END;
         BufferType::"Accrued Costs":
           BEGIN
-            JobPostingGroup.TESTFIELD("Job Costs Adjustment Account");
-            JobPostingGroup.TESTFIELD("WIP Accrued Costs Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Accrued Costs";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Job Costs Adjustment Account";
-            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup."WIP Accrued Costs Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetJobCostsAdjustmentAccount;
+            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup.GetWIPAccruedCostsAccount;
             TempJobWIPBuffer[1]."WIP Entry Amount" := GetAccruedCostsWIPEntryAmount(JobTask,JobWIPMethod);
           END;
         BufferType::"Accrued Sales":
           BEGIN
-            JobPostingGroup.TESTFIELD("Job Sales Adjustment Account");
-            JobPostingGroup.TESTFIELD("WIP Accrued Sales Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Accrued Sales";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Job Sales Adjustment Account";
-            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup."WIP Accrued Sales Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetJobSalesAdjustmentAccount;
+            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup.GetWIPAccruedSalesAccount;
             TempJobWIPBuffer[1]."WIP Entry Amount" := GetAccruedSalesWIPEntryAmount(JobTask,JobWIPMethod);
           END;
       END;
@@ -587,33 +579,21 @@
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Applied Costs";
             CASE JobLedgerEntry.Type OF
               JobLedgerEntry.Type::Item:
-                BEGIN
-                  JobPostingGroup.TESTFIELD("Item Costs Applied Account");
-                  TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Item Costs Applied Account";
-                END;
+                TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetItemCostsAppliedAccount;
               JobLedgerEntry.Type::Resource:
-                BEGIN
-                  JobPostingGroup.TESTFIELD("Resource Costs Applied Account");
-                  TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Resource Costs Applied Account";
-                END;
+                TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetResourceCostsAppliedAccount;
               JobLedgerEntry.Type::"G/L Account":
-                BEGIN
-                  JobPostingGroup.TESTFIELD("G/L Costs Applied Account");
-                  TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."G/L Costs Applied Account";
-                END;
+                TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetGLCostsAppliedAccount;
             END;
-            JobPostingGroup.TESTFIELD("WIP Costs Account");
-            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup."WIP Costs Account";
+            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup.GetWIPCostsAccount;
             TempJobWIPBuffer[1]."WIP Entry Amount" := -JobLedgerEntry."Total Cost (LCY)";
             JobLedgerEntry."Amt. to Post to G/L" := JobLedgerEntry."Total Cost (LCY)" - JobLedgerEntry."Amt. Posted to G/L";
           END;
         BufferType::"Applied Sales":
           BEGIN
-            JobPostingGroup.TESTFIELD("Job Sales Applied Account");
-            JobPostingGroup.TESTFIELD("WIP Invoiced Sales Account");
             TempJobWIPBuffer[1].Type := TempJobWIPBuffer[1].Type::"Applied Sales";
-            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup."Job Sales Applied Account";
-            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup."WIP Invoiced Sales Account";
+            TempJobWIPBuffer[1]."G/L Account No." := JobPostingGroup.GetJobSalesAppliedAccount;
+            TempJobWIPBuffer[1]."Bal. G/L Account No." := JobPostingGroup.GetWIPInvoicedSalesAccount;
             TempJobWIPBuffer[1]."WIP Entry Amount" := -JobLedgerEntry."Line Amount (LCY)";
             JobLedgerEntry."Amt. to Post to G/L" := JobLedgerEntry."Line Amount (LCY)" - JobLedgerEntry."Amt. Posted to G/L";
           END;
@@ -716,6 +696,7 @@
         UNTIL TempJobWIPBuffer[1].NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE CalcGLWIP@3(JobNo@1000 : Code[20];JustReverse@1001 : Boolean;DocNo@1007 : Code[20];PostingDate@1008 : Date;NewPostDate@1012 : Boolean);
     VAR
       SourceCodeSetup@1009 : Record 242;
@@ -922,6 +903,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReOpenJob@13(JobNo@1000 : Code[20]);
     VAR
       Job@1002 : Record 167;
@@ -936,13 +918,10 @@
 
     LOCAL PROCEDURE GetRecognizedCostsBalGLAccountNo@47(Job@1002 : Record 167;JobPostingGroup@1000 : Record 208) : Code[20];
     BEGIN
-      IF NOT JobComplete OR (Job."WIP Posting Method" = Job."WIP Posting Method"::"Per Job Ledger Entry") THEN BEGIN
-        JobPostingGroup.TESTFIELD("WIP Costs Account");
-        EXIT(JobPostingGroup."WIP Costs Account");
-      END;
+      IF NOT JobComplete OR (Job."WIP Posting Method" = Job."WIP Posting Method"::"Per Job Ledger Entry") THEN
+        EXIT(JobPostingGroup.GetWIPCostsAccount);
 
-      JobPostingGroup.TESTFIELD("Job Costs Applied Account");
-      EXIT(JobPostingGroup."Job Costs Applied Account");
+      EXIT(JobPostingGroup.GetJobCostsAppliedAccount);
     END;
 
     LOCAL PROCEDURE GetRecognizedSalesBalGLAccountNo@4(Job@1000 : Record 167;JobPostingGroup@1001 : Record 208;JobWIPMethod@1002 : Record 1006) : Code[20];
@@ -950,19 +929,11 @@
       CASE TRUE OF
         NOT JobComplete AND
         (JobWIPMethod."Recognized Sales" = JobWIPMethod."Recognized Sales"::"Percentage of Completion"):
-          BEGIN
-            JobPostingGroup.TESTFIELD("WIP Accrued Sales Account");
-            EXIT(JobPostingGroup."WIP Accrued Sales Account");
-          END;
+          EXIT(JobPostingGroup.GetWIPAccruedSalesAccount);
         NOT JobComplete OR (Job."WIP Posting Method" = Job."WIP Posting Method"::"Per Job Ledger Entry"):
-          BEGIN
-            JobPostingGroup.TESTFIELD("WIP Invoiced Sales Account");
-            EXIT(JobPostingGroup."WIP Invoiced Sales Account");
-          END;
-        ELSE BEGIN
-          JobPostingGroup.TESTFIELD("Job Sales Applied Account");
-          EXIT(JobPostingGroup."Job Sales Applied Account");
-        END;
+          EXIT(JobPostingGroup.GetWIPInvoicedSalesAccount);
+        ELSE
+          EXIT(JobPostingGroup.GetJobSalesAppliedAccount);
       END;
     END;
 

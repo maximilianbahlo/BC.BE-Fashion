@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -107,6 +107,7 @@
                            ENU=Amount];
                 ToolTipML=[DEU=Gibt den Nettobetrag aller Zeilen im Verkaufsbeleg an.;
                            ENU=Specifies the net amount of all the lines in the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustAmount + InvDiscAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code" }
@@ -116,6 +117,7 @@
                            ENU=Inv. Discount Amount];
                 ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag für den Verkaufsbeleg an.;
                            ENU=Specifies the invoice discount amount for the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvDiscAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code" }
@@ -125,6 +127,7 @@
                            ENU=Total];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag des Verkaufsbelegs ohne Mehrwertsteuer an. Eventuelle Rechnungsrabatte wurden bereits abgezogen.;
                            ENU=Specifies the total amount, less any invoice discount amount, and excluding VAT for the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CustAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code" }
@@ -134,6 +137,7 @@
                            ENU=VAT Amount];
                 ToolTipML=[DEU=Gibt den gesamten MwSt.-Betrag an, der sich aus allen Zeilen des Verkaufsbelegs ergibt.;
                            ENU=Specifies the total VAT amount that has been calculated for all the lines in the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=VATAmount;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code";
@@ -144,6 +148,7 @@
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) an, der für alle Positionen im Verkaufsbeleg in das Debitorenkonto gebucht wird.;
                            ENU=Specifies the total amount, including VAT, that will be posted to the customer's account for all the lines in the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AmountInclVAT;
                 AutoFormatType=1;
                 AutoFormatExpr="Currency Code" }
@@ -153,6 +158,7 @@
                            ENU=Sales (LCY)];
                 ToolTipML=[DEU=Gibt Ihren gesamten Verkaufsumsatz im Geschäftsjahr an.;
                            ENU=Specifies your total sales turnover in the fiscal year.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AmountLCY;
                 AutoFormatType=1 }
 
@@ -161,6 +167,7 @@
                            ENU=Original Profit (LCY)];
                 ToolTipML=[DEU=Gibt den ursprünglichen Gewinn an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original profit that was associated with the sales when they were originally posted.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=ProfitLCY;
                 AutoFormatType=1 }
 
@@ -169,6 +176,7 @@
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
                            ENU=Specifies the profit, taking into consideration changes in the purchase prices of the goods.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=AdjProfitLCY;
                 AutoFormatType=1 }
 
@@ -177,6 +185,7 @@
                            ENU=Original Profit %];
                 ToolTipML=[DEU=Gibt den ursprünglichen Prozentsatz des Gewinns an, der bei der ursprünglichen Buchung mit dem Verkauf verknüpft war.;
                            ENU=Specifies the original percentage of profit that was associated with the sales when they were originally posted.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitPct }
 
@@ -185,6 +194,7 @@
                            ENU=Adjusted Profit %];
                 ToolTipML=[DEU=Gibt den Prozentsatz des Gewinns für alle Verkäufe an, einschließlich der Änderungen an den Einkaufspreisen der Waren.;
                            ENU=Specifies the percentage of profit for all sales, including changes that occurred in the purchase prices of the goods.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=1:1;
                 SourceExpr=AdjProfitPct }
 
@@ -193,6 +203,7 @@
                            ENU=Quantity];
                 ToolTipML=[DEU=Gibt die Gesamtmenge der Sachposten, der Artikel und/oder der Ressourcen im Verkaufsbeleg an.;
                            ENU=Specifies the total quantity of G/L account entries, items and/or resources in the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=LineQty }
 
@@ -201,6 +212,7 @@
                            ENU=Parcels];
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Pakete des Verkaufsbelegs an.;
                            ENU=Specifies the total number of parcels in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalParcels }
 
@@ -209,6 +221,7 @@
                            ENU=Net Weight];
                 ToolTipML=[DEU=Gibt das Gesamtnettogewicht der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total net weight of the items in the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalNetWeight }
 
@@ -217,6 +230,7 @@
                            ENU=Gross Weight];
                 ToolTipML=[DEU=Gibt das Gesamtbruttogewicht der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total gross weight of the items in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalGrossWeight }
 
@@ -225,6 +239,7 @@
                            ENU=Volume];
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel des Verkaufsbelegs an.;
                            ENU=Specifies the total volume of the items in the sales document.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalVolume }
 
@@ -233,18 +248,25 @@
                            ENU=Original Cost (LCY)];
                 ToolTipML=[DEU=Gibt die Gesamtkosten der Sachposten, der Artikel und/oder der Ressourcen im Verkaufsbeleg in MW an.;
                            ENU=Specifies the total cost, in LCY, of the G/L account entries, items and/or resources in the sales document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CostLCY;
                 AutoFormatType=1 }
 
     { 36  ;2   ;Field     ;
                 CaptionML=[DEU=Lagerwert reguliert (MW);
                            ENU=Adjusted Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag in Mandantenwährung der Artikel in der gebuchten Verkaufsgutschrift an, der hinsichtlich sämtlicher Änderungen am ursprünglichen Einstandsbetrag für diese Artikel korrigiert wurde.;
+                           ENU=Specifies the total cost, in LCY, of the items in the posted sales credit memo, adjusted for any changes in the original costs of these items.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAdjCostLCY;
                 AutoFormatType=1 }
 
     { 44  ;2   ;Field     ;
                 CaptionML=[DEU=Kostenregulierungsbetrag (MW);
                            ENU=Cost Adjmt. Amount (LCY)];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem ursprünglichen Einstandsbetrag und dem gesamten regulierten Lagerwert der Artikel in der gebuchten Verkaufsgutschrift an.;
+                           ENU=Specifies the difference between the original cost and the total adjusted cost of the items in the posted sales credit memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalAdjCostLCY - CostLCY;
                 AutoFormatType=1;
                 OnLookup=BEGIN
@@ -254,8 +276,10 @@
 
     { 18  ;1   ;Part      ;
                 Name=Subform;
+                ApplicationArea=#Basic,#Suite;
                 PagePartID=Page576;
-                Editable=FALSE }
+                Editable=FALSE;
+                PartType=Page }
 
     { 1903289601;1;Group  ;
                 CaptionML=[DEU=Debitor;
@@ -266,12 +290,16 @@
                            ENU=Balance (LCY)];
                 ToolTipML=[DEU=Gibt den Saldo auf dem Konto des Debitors in MW an.;
                            ENU=Specifies the balance in LCY on the customer's account.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Balance (LCY)";
                 AutoFormatType=1 }
 
     { 21  ;2   ;Field     ;
                 CaptionML=[DEU=Kreditlimit (MW);
                            ENU=Credit Limit (LCY)];
+                ToolTipML=[DEU=Gibt das Kreditlimit (in MW) für den Debitor an, für den diese Verkaufsgutschrift erstellt und gebucht wurde.;
+                           ENU=Specifies the credit limit in LCY of the customer who you created and posted this sales credit memo for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Cust."Credit Limit (LCY)";
                 AutoFormatType=1 }
 
@@ -281,6 +309,7 @@
                            ENU=Expended % of Credit Limit (LCY)];
                 ToolTipML=[DEU=Gibt den erweiterten Prozentsatz des Kreditlimits in MW an.;
                            ENU=Specifies the expended percentage of the credit limit in (LCY).];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=CreditLimitLCYExpendedPct }
 
   }

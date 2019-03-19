@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       OldLocationCode@1003 : Code[10];
       First@1004 : Boolean;
 
+    [External]
     PROCEDURE Release@1(PurchHeader@1000 : Record 38);
     VAR
       WhseType@1002 : 'Inbound,Outbound';
@@ -46,18 +47,14 @@
         IF PurchLine.FIND('-') THEN BEGIN
           First := TRUE;
           REPEAT
-            IF (("Document Type" = "Document Type"::Order) AND
-                (PurchLine.Quantity >= 0)) OR
-               (("Document Type" = "Document Type"::"Return Order") AND
-                (PurchLine.Quantity < 0))
+            IF (("Document Type" = "Document Type"::Order) AND (PurchLine.Quantity >= 0)) OR
+               (("Document Type" = "Document Type"::"Return Order") AND (PurchLine.Quantity < 0))
             THEN
               WhseType := WhseType::Inbound
             ELSE
               WhseType := WhseType::Outbound;
-            IF First OR (PurchLine."Location Code" <> OldLocationCode) OR
-               (WhseType <> OldWhseType)
-            THEN
-              CreateWhseRqst(PurchHeader,WhseType);
+            IF First OR (PurchLine."Location Code" <> OldLocationCode) OR (WhseType <> OldWhseType) THEN
+              CreateWhseRqst(PurchHeader,PurchLine,WhseType);
             First := FALSE;
             OldLocationCode := PurchLine."Location Code";
             OldWhseType := WhseType;
@@ -70,6 +67,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Reopen@2(PurchHeader@1000 : Record 38);
     BEGIN
       WITH PurchHeader DO BEGIN
@@ -86,7 +84,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateWhseRqst@3(VAR PurchHeader@1000 : Record 38;WhseType@1002 : 'Inbound,Outbound');
+    LOCAL PROCEDURE CreateWhseRqst@3(VAR PurchHeader@1000 : Record 38;VAR PurchLine@1003 : Record 39;WhseType@1002 : 'Inbound,Outbound');
     VAR
       PurchLine2@1001 : Record 39;
     BEGIN
@@ -113,9 +111,6 @@
         WhseRqst."Destination Type" := WhseRqst."Destination Type"::Vendor;
         WhseRqst."Destination No." := PurchHeader."Buy-from Vendor No.";
         WhseRqst."External Document No." := PurchHeader."Vendor Shipment No.";
-
-        WhseRqst."Currency Code" := PurchHeader."Currency Code";   // Fashion
-
         IF WhseType = WhseType::Inbound THEN
           WhseRqst."Expected Receipt Date" := PurchHeader."Expected Receipt Date"
         ELSE
@@ -123,6 +118,7 @@
         PurchHeader.SETRANGE("Location Filter",PurchLine."Location Code");
         PurchHeader.CALCFIELDS("Completely Received");
         WhseRqst."Completely Handled" := PurchHeader."Completely Received";
+        OnBeforeCreateWhseRequest(WhseRqst,PurchHeader,PurchLine);
         IF NOT WhseRqst.INSERT THEN
           WhseRqst.MODIFY;
       END;
@@ -139,6 +135,11 @@
         SETRANGE("Source No.",PurchaseHeader."No.");
         SETRANGE("Document Status",DocumentStatus);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseRequest@5(VAR WhseRqst@1000 : Record 5765;PurchHeader@1001 : Record 38;PurchLine@1002 : Record 39);
+    BEGIN
     END;
 
     BEGIN

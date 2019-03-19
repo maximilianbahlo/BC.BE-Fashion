@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,OPP11.00,FN10.05,FDOC;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Kreditorenübersicht;
-               ENU=Vendor List];
+    CaptionML=[DEU=Kreditoren;
+               ENU=Vendors];
     SourceTable=Table23;
     PageType=List;
     CardPageID=Vendor Card;
@@ -22,18 +22,24 @@
            END;
 
     OnOpenPage=BEGIN
+                 // Contextual Power BI FactBox: filtering available reports, setting context, loading Power BI related user settings
+                 CurrPage."Power BI Report FactBox".PAGE.SetNameFilter(CurrPage.CAPTION);
+                 CurrPage."Power BI Report FactBox".PAGE.SetContext(CurrPage.OBJECTID(FALSE));
+                 PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,CurrPage.OBJECTID(FALSE));
+
                  ResyncVisible := ReadSoftOCRMasterDataSync.IsSyncEnabled;
                END;
-
-    OnAfterGetRecord=BEGIN
-                       SetSocialListeningFactboxVisibility
-                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            SetSocialListeningFactboxVisibility;
                            OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
 
                            CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
+
+                           WorkflowWebhookManagement.GetCanRequestAndCanCancel(RECORDID,CanRequestApprovalForFlow,CanCancelApprovalForFlow);
+
+                           // Contextual Power BI FactBox: send data to filter the report in the FactBox
+                           CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",FALSE);
                          END;
 
     ActionList=ACTIONS
@@ -44,25 +50,6 @@
                       CaptionML=[DEU=&Kreditor;
                                  ENU=Ven&dor];
                       Image=Vendor }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 44      ;2   ;ActionGroup;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -100,6 +87,9 @@
       { 54      ;2   ;Action    ;
                       CaptionML=[DEU=Bankkonten;
                                  ENU=Bank Accounts];
+                      ToolTipML=[DEU=Öffnet die Liste der Bankkonten des Kreditoren;
+                                 ENU=Open the list of the vendor's bank accounts];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 426;
                       RunPageLink=Vendor No.=FIELD(No.);
                       Image=BankAccount }
@@ -107,6 +97,9 @@
                       AccessByPermission=TableData 5050=R;
                       CaptionML=[DEU=Ko&ntakt;
                                  ENU=C&ontact];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über die Kontaktperson beim Kreditor an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit detailed information about the contact person at the vendor.];
+                      ApplicationArea=#Advanced;
                       Image=ContactPerson;
                       OnAction=BEGIN
                                  ShowContact;
@@ -117,12 +110,18 @@
                       Name=OrderAddresses;
                       CaptionML=[DEU=Bestell&adressen;
                                  ENU=Order &Addresses];
+                      ToolTipML=[DEU=Zeigt alternative Adressen für den Kreditor an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit alternate addresses for the vendor.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 369;
                       RunPageLink=Vendor No.=FIELD(No.);
                       Image=Addresses }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Vendor),
                                   No.=FIELD(No.);
@@ -130,6 +129,8 @@
       { 62      ;2   ;Action    ;
                       CaptionML=[DEU=Re&ferenzen;
                                  ENU=Cross Re&ferences];
+                      ToolTipML=[DEU=Richtet eine eigene Benutzereinrichtung des Debitors oder Kreditors für den ausgewählten Artikel ein. Querverweise auf die Artikelnummer des Debitors bedeuten, dass ihre Artikelnummer automatisch anstelle der von Ihnen verwendeten Nummer auf den Verkaufsbelegen angezeigt wird.;
+                                 ENU=Set up a customer's or vendor's own identification of the selected item. Cross-references to the customer's item number means that the item number is automatically shown on sales documents instead of the number that you use.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5723;
                       RunPageView=SORTING(Cross-Reference Type,Cross-Reference Type No.);
@@ -155,18 +156,6 @@
                                  ApprovalsMgmt.OpenApprovalEntriesPage(RECORDID);
                                END;
                                 }
-      { 5079214 ;2   ;Action    ;
-                      CaptionML=[DEU=Agenturen;
-                                 ENU=Agencies];
-                      RunObject=Page 5407792;
-                      RunPageLink=Vendor No.=FIELD(No.);
-                      Image=CalculateRemainingUsage }
-      { 5079213 ;2   ;Action    ;
-                      CaptionML=[DEU=Werke;
-                                 ENU=Factories];
-                      RunObject=Page 5407793;
-                      RunPageLink=Vendor No.=FIELD(No.);
-                      Image=Production }
       { 23      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Einkauf;
                                  ENU=&Purchases];
@@ -174,6 +163,9 @@
       { 66      ;2   ;Action    ;
                       CaptionML=[DEU=Artikel;
                                  ENU=Items];
+                      ToolTipML=[DEU=Öffnet die Liste der Artikel, mit denen Sie handeln.;
+                                 ENU=Open the list of items that you trade in.];
+                      ApplicationArea=#Planning;
                       RunObject=Page 297;
                       RunPageView=SORTING(Vendor No.);
                       RunPageLink=Vendor No.=FIELD(No.);
@@ -181,8 +173,9 @@
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=&Rechnungsrabatte;
                                  ENU=Invoice &Discounts];
-                      ToolTipML=[DEU=Zeigen Sie Bedingungen für Rechnungsrabatte und Servicegebühren für den Kreditor an, oder richten Sie sie ein.;
-                                 ENU=View or set up conditions for invoice discounts and service charges for the vendor.];
+                      ToolTipML=[DEU=Richtet verschiedene Rabatte ein, die auf Rechnungen für den Debitor angewendet werden. Ein Rechnungsrabatt wird dem Debitor automatisch gewährt, wenn die Summe auf einer Verkaufsrechnung einen bestimmten Betrag überschreitet.;
+                                 ENU=Set up different discounts that are applied to invoices for the customer. An invoice discount is automatically granted to the customer when the total on a sales invoice exceeds a certain amount.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 28;
                       RunPageLink=Code=FIELD(Invoice Disc. Code);
                       Image=CalculateInvoiceDiscount }
@@ -191,6 +184,7 @@
                                  ENU=Prices];
                       ToolTipML=[DEU=Zeigt oder richtet verschiedene Preise für Artikel ein, die Sie vom Kreditor kaufen. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie etwa Kreditor, Menge oder Enddatum.;
                                  ENU=View or set up different prices for items that you buy from the vendor. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7012;
                       RunPageView=SORTING(Vendor No.);
                       RunPageLink=Vendor No.=FIELD(No.);
@@ -198,8 +192,9 @@
       { 64      ;2   ;Action    ;
                       CaptionML=[DEU=Zeilenrabatte;
                                  ENU=Line Discounts];
-                      ToolTipML=[DEU=Zeigen Sie Einkaufszeilenrabatte an, oder richten Sie sie ein.;
-                                 ENU=View or set up purchase line discounts.];
+                      ToolTipML=[DEU=Zeigt verschiedene Rabatte für Artikel an, die Sie vom Kreditor kaufen, oder richtet diese ein. Ein Artikelrabatt wird automatisch zu Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie etwa Kreditor, Menge oder Enddatum.;
+                                 ENU=View or set up different discounts for items that you buy from the vendor. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 7014;
                       RunPageView=SORTING(Vendor No.);
                       RunPageLink=Vendor No.=FIELD(No.);
@@ -207,6 +202,9 @@
       { 70      ;2   ;Action    ;
                       CaptionML=[DEU=&Vorauszahlungsprozentsätze;
                                  ENU=Prepa&yment Percentages];
+                      ToolTipML=[DEU="Zeigt die Prozentsätze des Preises an, oder ermöglicht deren Bearbeitung, die als Vorauszahlung beglichen werden können. ";
+                                 ENU="View or edit the percentages of the price that can be paid as a prepayment. "];
+                      ApplicationArea=#Prepayments;
                       RunObject=Page 665;
                       RunPageView=SORTING(Vendor No.);
                       RunPageLink=Vendor No.=FIELD(No.);
@@ -214,6 +212,9 @@
       { 67      ;2   ;Action    ;
                       CaptionML=[DEU=S&td.-Kreditoreinkaufscodes;
                                  ENU=S&td. Vend. Purchase Codes];
+                      ToolTipML=[DEU=Zeigt wiederkehrende Einkaufszeilen für den Kreditor an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit recurring purchase lines for the vendor.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 178;
                       RunPageLink=Vendor No.=FIELD(No.);
                       Image=CodesList }
@@ -222,6 +223,7 @@
                                  ENU=Mapping Text to Account];
                       ToolTipML=[DEU=Seitenzuordnung Text zu Konto;
                                  ENU=Page mapping text to account];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 1254;
                       RunPageLink=Vendor No.=FIELD(No.);
                       Image=MapAccounts }
@@ -232,6 +234,9 @@
       { 26      ;2   ;Action    ;
                       CaptionML=[DEU=Anfragen;
                                  ENU=Quotes];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsangebote an.;
+                                 ENU=View a list of ongoing sales quotes.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9306;
                       RunPageView=SORTING(Document Type,Buy-from Vendor No.);
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
@@ -239,6 +244,9 @@
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=Bestellungen;
                                  ENU=Orders];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Bestellungen für den Kreditor an.;
+                                 ENU=View a list of ongoing purchase orders for the vendor.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9307;
                       RunPageView=SORTING(Document Type,Buy-from Vendor No.);
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
@@ -246,6 +254,9 @@
       { 63      ;2   ;Action    ;
                       CaptionML=[DEU=Reklamationen;
                                  ENU=Return Orders];
+                      ToolTipML=[DEU=Öffnet eine Liste laufender Reklamationen.;
+                                 ENU=Open the list of ongoing return orders.];
+                      ApplicationArea=#PurchReturnOrder;
                       RunObject=Page 9311;
                       RunPageView=SORTING(Document Type,Buy-from Vendor No.);
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
@@ -253,6 +264,9 @@
       { 58      ;2   ;Action    ;
                       CaptionML=[DEU=Rahmenbestellungen;
                                  ENU=Blanket Orders];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Rahmenaufträge.;
+                                 ENU=Open the list of ongoing blanket orders.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9310;
                       RunPageView=SORTING(Document Type,Buy-from Vendor No.);
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
@@ -267,6 +281,7 @@
                                  ENU=Ledger E&ntries];
                       ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
                                  ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 29;
                       RunPageView=SORTING(Vendor No.)
                                   ORDER(Descending);
@@ -278,6 +293,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 152;
                       RunPageLink=No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter),
@@ -289,6 +307,9 @@
       { 21      ;2   ;Action    ;
                       CaptionML=[DEU=Einkauf;
                                  ENU=Purchases];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Kreditorenposten an. Das Zeitintervall wird im Feld "Anzeigen nach" ausgewählt. Die Spalte "Periode" links beinhaltet eine Reihe von Datumsangaben, die durch das ausgewählte Zeitintervall bestimmt werden.;
+                                 ENU=Shows a summary of vendor ledger entries. You select the time interval in the View by field. The Period column on the left contains a series of dates that are determined by the time interval you have selected.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 156;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -297,6 +318,9 @@
       { 19      ;2   ;Action    ;
                       CaptionML=[DEU=Buchungsstatistik;
                                  ENU=Entry Statistics];
+                      ToolTipML=[DEU=Zeigt Postenstatistiken für den Datensatz an.;
+                                 ENU=View entry statistics for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 303;
                       RunPageLink=No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter),
@@ -306,6 +330,9 @@
       { 57      ;2   ;Action    ;
                       CaptionML=[DEU=Statistik nach &Währungen;
                                  ENU=Statistics by C&urrencies];
+                      ToolTipML=[DEU=Zeigt Statistiken für Kreditoren an, die mehrere Währungen verwenden.;
+                                 ENU=View statistics for vendors that use multiple currencies.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 487;
                       RunPageLink=Vendor Filter=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -315,6 +342,9 @@
       { 6500    ;2   ;Action    ;
                       CaptionML=[DEU=Artikel&verfolgungsposten;
                                  ENU=Item &Tracking Entries];
+                      ToolTipML=[DEU=Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.;
+                                 ENU=View serial or lot numbers that are assigned to items.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLedger;
                       OnAction=VAR
                                  ItemTrackingDocMgt@1001 : Codeunit 6503;
@@ -328,6 +358,9 @@
                       Name=NewBlanketPurchaseOrder;
                       CaptionML=[DEU=Rahmenbestellung;
                                  ENU=Blanket Purchase Order];
+                      ToolTipML=[DEU=Erstellt eine neue Rahmenbestellung für den Kreditor.;
+                                 ENU=Create a new blanket purchase order for the vendor.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 509;
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
                       Image=BlanketOrder;
@@ -336,6 +369,9 @@
                       Name=NewPurchaseQuote;
                       CaptionML=[DEU=Einkaufsanfrage;
                                  ENU=Purchase Quote];
+                      ToolTipML=[DEU=Erstellt eine neue Einkaufsanfrage für den Kreditor.;
+                                 ENU=Create a new purchase quote for the vendor.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 49;
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
                       Image=Quote;
@@ -347,25 +383,13 @@
                       ToolTipML=[DEU=Erstellt eine neue Einkaufsrechnung für Artikel oder Dienste.;
                                  ENU=Create a new purchase invoice for items or services.];
                       ApplicationArea=#Basic,#Suite;
-                      Description=FN RunObject entfernt #983;
+                      RunObject=Page 51;
+                      RunPageLink=Buy-from Vendor No.=FIELD(No.);
                       Promoted=Yes;
                       Image=NewPurchaseInvoice;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
-                      RunPageMode=Create;
-                      OnAction=VAR
-                                 PurchaseHeader@5079200 : Record 38;
-                               BEGIN
-                                 // beterna TK 03.08.17  - #983 ...
-                                 PurchaseHeader.INIT;
-                                 PurchaseHeader.VALIDATE("Document Type",PurchaseHeader."Document Type"::Invoice);
-                                 PurchaseHeader.INSERT(TRUE);
-                                 PurchaseHeader.VALIDATE("Buy-from Vendor No.","No.");
-                                 PurchaseHeader.MODIFY(TRUE);
-                                 PAGE.RUN(PAGE::"Fashion Purchase Invoice",PurchaseHeader); // beterna TK 03.08.17  - #983 statt PAGE::"Purchase Invoice"
-                                 // ... beterna TK 03.08.17  - #983
-                               END;
-                                }
+                      RunPageMode=Create }
       { 1907375405;1 ;Action    ;
                       Name=NewPurchaseOrder;
                       CaptionML=[DEU=Bestellung;
@@ -373,25 +397,13 @@
                       ToolTipML=[DEU=Erstellt eine neue Bestellung.;
                                  ENU=Create a new purchase order.];
                       ApplicationArea=#Suite;
-                      Description=FN RunObject entfernt #983;
+                      RunObject=Page 50;
+                      RunPageLink=Buy-from Vendor No.=FIELD(No.);
                       Promoted=Yes;
                       Image=Document;
                       PromotedCategory=Category4;
                       PromotedOnly=Yes;
-                      RunPageMode=Create;
-                      OnAction=VAR
-                                 PurchaseHeader@5079200 : Record 38;
-                               BEGIN
-                                 // beterna TK 03.08.17  - #983 ...
-                                 PurchaseHeader.INIT;
-                                 PurchaseHeader.VALIDATE("Document Type",PurchaseHeader."Document Type"::Order);
-                                 PurchaseHeader.INSERT(TRUE);
-                                 PurchaseHeader.VALIDATE("Buy-from Vendor No.","No.");
-                                 PurchaseHeader.MODIFY(TRUE);
-                                 PAGE.RUN(PAGE::"Fashion Purchase Order",PurchaseHeader); // beterna TK 03.08.17  - #983 statt PAGE::"Purchase Order"
-                                 // ... beterna TK 03.08.17  - #983
-                               END;
-                                }
+                      RunPageMode=Create }
       { 1905024805;1 ;Action    ;
                       Name=NewPurchaseCrMemo;
                       CaptionML=[DEU=Einkaufsgutschrift;
@@ -410,50 +422,15 @@
                       Name=NewPurchaseReturnOrder;
                       CaptionML=[DEU=Einkaufsreklamation;
                                  ENU=Purchase Return Order];
+                      ToolTipML=[DEU=Erstellt eine neue Einkaufsreklamation für den Kreditor.;
+                                 ENU=Create a new purchase return order for the vendor.];
+                      ApplicationArea=#PurchReturnOrder;
                       RunObject=Page 6640;
                       RunPageLink=Buy-from Vendor No.=FIELD(No.);
                       Image=ReturnOrder;
                       RunPageMode=Create }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079204 ;1   ;ActionGroup;
-                      Name=<Action1117300019>;
-                      CaptionML=[DEU=Information;
-                                 ENU=Information];
-                      Description=FN;
-                      ActionContainerType=NewDocumentItems }
-      { 5079203 ;2   ;Action    ;
-                      Name=<Action1117300020>;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Ein&kaufsbestellungsstatistik;
-                                 ENU=Pu&rchase Order Statistic];
-                      Description=FN;
-                      RunObject=Page 5232538;
-                      RunPageLink=Buy-from Vendor No. Filter=FIELD(No.);
-                      Promoted=Yes;
-                      Image=Statistics;
-                      PromotedCategory=Category4 }
-      { 5079202 ;2   ;Action    ;
-                      Name=<Action1117300021>;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Bestellzeilen Auswahl;
-                                 ENU=Purchase Lines Selection];
-                      Description=FN;
-                      RunObject=Page 5232542;
-                      RunPageLink=Buy-from Vendor No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=GetLines;
-                      PromotedCategory=Category4 }
-      { 5079201 ;2   ;Action    ;
-                      Name=<Action1117300022>;
-                      CaptionML=[DEU=Bestandsanzeige Matrix;
-                                 ENU=Inventory Information Matrix];
-                      Description=FN;
-                      RunObject=Page 5079316;
-                      RunPageLink=Vendor Filter=FIELD(No.);
-                      Promoted=Yes;
-                      Image=ItemTrackingLines;
-                      PromotedCategory=Category4 }
       { 30      ;1   ;ActionGroup;
                       CaptionML=[DEU=Genehmigungsanforderung;
                                  ENU=Request Approval];
@@ -462,9 +439,10 @@
                       Name=SendApprovalRequest;
                       CaptionML=[DEU=&Genehmigungsanforderung senden;
                                  ENU=Send A&pproval Request];
-                      ToolTipML=[DEU=Sendet eine Genehmigungsanforderung.;
-                                 ENU=Send an approval request.];
-                      Enabled=NOT OpenApprovalEntriesExist;
+                      ToolTipML=[DEU=Fordert die Genehmigung zum Ändern des Datensatzes an.;
+                                 ENU=Request approval to change the record.];
+                      ApplicationArea=#Advanced;
+                      Enabled=NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                       Image=SendApprovalRequest;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
@@ -479,17 +457,22 @@
                                  ENU=Cancel Approval Re&quest];
                       ToolTipML=[DEU=Storniert die Genehmigungsanforderung.;
                                  ENU=Cancel the approval request.];
-                      Enabled=CanCancelApprovalForRecord;
+                      ApplicationArea=#Advanced;
+                      Enabled=CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                       Image=CancelApprovalRequest;
                       OnAction=VAR
                                  ApprovalsMgmt@1001 : Codeunit 1535;
                                BEGIN
                                  ApprovalsMgmt.OnCancelVendorApprovalRequest(Rec);
+                                 WorkflowWebhookManagement.FindAndCancel(RECORDID);
                                END;
                                 }
       { 1902327104;1 ;Action    ;
                       CaptionML=[DEU=Zahlungsausgangs Buch.-Blatt;
                                  ENU=Payment Journal];
+                      ToolTipML=[DEU=Zeigt das Zahlung Buch.-Blatt an, oder ermöglicht dessen Bearbeitung, in dem Sie Zahlungen an Kreditoren erfassen können.;
+                                 ENU=View or edit the payment journal where you can register payments to vendors.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 256;
                       Promoted=Yes;
                       Image=PaymentJournal;
@@ -497,10 +480,53 @@
       { 1906371704;1 ;Action    ;
                       CaptionML=[DEU=Einkaufs Buch.-Blatt;
                                  ENU=Purchase Journal];
+                      ToolTipML=[DEU="Bucht jegliche Kauftransaktion für den Kreditor. ";
+                                 ENU="Post any purchase transaction for the vendor. "];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 254;
                       Promoted=Yes;
                       Image=Journals;
                       PromotedCategory=Process }
+      { 48      ;1   ;Action    ;
+                      Name=ApplyTemplate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Vorlage anwenden;
+                                 ENU=Apply Template];
+                      ToolTipML=[DEU=Wenden Sie eine Vorlage zum Aktualisieren einer oder mehrerer Einheiten mit Ihren Standardeinstellungen für einen bestimmten Einheitentyp an.;
+                                 ENU=Apply a template to update one or more entities with your standard settings for a certain type of entity.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyTemplate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Vendor@1000 : Record 23;
+                                 MiniVendorTemplate@1001 : Record 1303;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Vendor);
+                                 MiniVendorTemplate.UpdateVendorsFromTemplate(Vendor);
+                               END;
+                                }
+      { 46      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bildschirm;
+                                 ENU=Display] }
+      { 42      ;2   ;Action    ;
+                      Name=ReportFactBoxVisibility;
+                      CaptionML=[DEU=Power BI-Berichte anzeigen/ausblenden;
+                                 ENU=Show/Hide Power BI Reports];
+                      ToolTipML=[DEU=Wählt aus, ob die Power BI-Infobox angezeigt wird oder nicht.;
+                                 ENU=Select if the Power BI FactBox is visible or not.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Report;
+                      OnAction=BEGIN
+                                 IF PowerBIVisible THEN
+                                   PowerBIVisible := FALSE
+                                 ELSE
+                                   PowerBIVisible := TRUE;
+                                 // save visibility value into the table
+                                 CurrPage."Power BI Report FactBox".PAGE.SetFactBoxVisibility(PowerBIVisible);
+                               END;
+                                }
       { 50      ;1   ;ActionGroup;
                       CaptionML=[DEU=OCR;
                                  ENU=OCR] }
@@ -528,11 +554,17 @@
       { 1900518506;2 ;Action    ;
                       CaptionML=[DEU=Kreditor - Liste;
                                  ENU=Vendor - List];
+                      ToolTipML=[DEU=Zeigt verschiedene Arten von grundlegenden Informationen für Kreditoren an, wie z. B. Kreditorenbuchungsgruppe, Rabatt, Zahlungsinformationen, Priorität, die Standardwährung des Kreditors sowie den aktuellen Saldo des Kreditors (in MW). Der Bericht kann z. B. verwendet werden, um die Informationen in der Tabelle "Kreditor" zu verwalten.;
+                                 ENU=View various kinds of basic information for vendors, such as vendor posting group, discount and payment information, priority level and the vendor's default currency, and the vendor's current balance (in LCY). The report can be used, for example, to maintain the information in the Vendor table.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 301;
                       Image=Report }
       { 1906328906;2 ;Action    ;
                       CaptionML=[DEU=Kreditorenjournal;
                                  ENU=Vendor Register];
+                      ToolTipML=[DEU=Zeigt Kreditorenposten an, die in Verbindung mit einem Fibu Buch.-Blatt gebucht wurden. Die Posten werden aufgeteilt und entsprechend Fibu Buch.-Blättern sortiert. Mithilfe eines Filters können Sie genau die Posten in den Journalen auswählen, die Sie sehen müssen. Der Bericht kann verwendet werden, um den Inhalt der verschiedenen Journale für interne oder externe Buchprüfungen zu dokumentieren.;
+                                 ENU=View vendor ledger entries that have been posted in connection with a general ledger register. The entries are divided into, and sorted according to, G/L registers. By using a filter, you can select exactly the entries in the registers that you need to see. The report can be used to document the contents of the various registers for internal or external audits.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 303;
                       Image=Report }
       { 1906643406;2 ;Action    ;
@@ -546,13 +578,16 @@
       { 1905916106;2 ;Action    ;
                       CaptionML=[DEU=Kreditor - Etiketten;
                                  ENU=Vendor - Labels];
+                      ToolTipML=[DEU=Zeigt Adressetikette mit den Namen und Adressen der Kreditoren an.;
+                                 ENU=View mailing labels with the vendors' names and addresses.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 310;
                       Image=Report }
       { 1900497106;2 ;Action    ;
                       CaptionML=[DEU=Kreditor - Top 10 Liste;
                                  ENU=Vendor - Top 10 List];
-                      ToolTipML=[DEU=Zeigt eine Liste der wichtigsten Kreditoren nach Salden oder Einkäufen an.;
-                                 ENU=View a list of the top vendors by balances or purchases.];
+                      ToolTipML=[DEU=Zeigt eine Liste der Kreditoren, von denen Sie am meisten kaufen und denen Sie am meisten schulden.;
+                                 ENU=View a list of the vendors from whom you purchase the most or to whom you owe the most.];
                       ApplicationArea=#Suite;
                       RunObject=Report 311;
                       Image=Report }
@@ -563,11 +598,17 @@
       { 1906294906;2 ;Action    ;
                       CaptionML=[DEU=Kreditor - Bestellungsübers.;
                                  ENU=Vendor - Order Summary];
+                      ToolTipML=[DEU=Zeigt die Bestellungsübersicht (d. h. die noch nicht angelieferte Menge) für jeden Kreditor in drei Perioden von jeweils 30 Tagen ab einem ausgewählten Datum an. Es gibt außerdem Spalten mit den Bestellungen vor und nach den drei Perioden und eine Spalte mit der Gesamtbestellsumme jedes Kreditors. Der Bericht kann zur Analyse des erwarteten Einkaufsvolumens eines Unternehmens verwendet werden.;
+                                 ENU=View the order detail (the quantity not yet received) for each vendor in three periods of 30 days each, starting from a selected date. There are also columns with orders before and after the three periods and a column with the total order detail for each vendor. The report can be used to analyze a company's expected purchase volume.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 307;
                       Image=Report }
       { 1904076306;2 ;Action    ;
                       CaptionML=[DEU=Kreditor - Bestellungen;
                                  ENU=Vendor - Order Detail];
+                      ToolTipML=[DEU=Zeigt eine Liste der Artikel an, die bei den einzelnen Kreditoren zwar bestellt wurden, die aber noch nicht geliefert wurden. Die Bestellbeträge werden nach Kreditoren und für die gesamte Liste zusammengefasst. Sie können den Bericht z. B. verwenden, um einen Überblick über die kurzfristigen Einkäufe zu erhalten oder mögliche Lieferprobleme zu untersuchen.;
+                                 ENU=View a list of items that have been ordered, but not yet received, from each vendor. The order amounts are totaled for each vendor and for the entire list. The report can be used, for example, to obtain an overview of purchases over the short term or to analyze possible receipt problems.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 308;
                       Image=Report }
       { 7       ;1   ;ActionGroup;
@@ -615,6 +656,7 @@
                                  ENU=Vendor - Summary Aging];
                       ToolTipML=[DEU=Zeigen Sie eine Übersicht über die Verbindlichkeiten gegenüber den einzelnen Kreditoren an, aufgeteilt in drei Zeiträume, drucken oder speichern Sie sie.;
                                  ENU=View, print, or save a summary of the payables owed to each vendor, divided into three time periods.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 305;
                       Image=Report }
       { 1905388206;2 ;Action    ;
@@ -630,13 +672,14 @@
                                  ENU=Vendor - Balance to Date];
                       ToolTipML=[DEU=Zeigen Sie ausführliche Posten per für ausgewählte Kreditoren an, drucken oder speichern Sie sie.;
                                  ENU=View, print, or save a detail balance to date for selected vendors.];
+                      ApplicationArea=#Advanced;
                       RunObject=Report 321;
                       Image=Report }
       { 1906387606;2 ;Action    ;
                       CaptionML=[DEU=Kreditor - Saldenliste;
                                  ENU=Vendor - Trial Balance];
-                      ToolTipML=[DEU=Zeigt eine ausführliche Bilanz für ausgewählte Kreditoren an.;
-                                 ENU=View a detail balance for selected vendors.];
+                      ToolTipML=[DEU=Zeigt den Anfangs- und Endsaldo für Kreditoren mit Posten innerhalb einer angegebenen Periode. Der Bericht kann verwendet werden, um zu überprüfen, ob der Saldo der Kreditorenbuchungsgruppe mit dem Saldo des entsprechenden Sachkontos an einem bestimmten Datum übereinstimmt.;
+                                 ENU=View the beginning and ending balance for vendors with entries within a specified period. The report can be used to verify that the balance for a vendor posting group is equal to the balance on the corresponding general ledger account on a certain date.];
                       ApplicationArea=#Suite;
                       RunObject=Report 329;
                       Image=Report }
@@ -648,22 +691,6 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Report 304;
                       Image=Report }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=&Externe Dokumente;
-                                 ENU=&External Procedures];
-                      Promoted=Yes;
-                      Image=ExternalDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 RecordRef_LRR@5079200 : RecordRef;
-                                 FashionDocumentMgt_LC@5079201 : Codeunit 5232724;
-                               BEGIN
-                                 //Fashion FDOC ...
-                                 RecordRef_LRR.GETTABLE(Rec);
-                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                                 // ...Fashion FDOC
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -672,12 +699,11 @@
                 ContainerType=ContentArea }
 
     { 1   ;1   ;Group     ;
-                GroupType=Repeater;
-                FreezeColumnID=Name }
+                GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditors an. Das Feld wird entweder automatisch aus einer definierten Nummernserie gefüllt, oder Sie geben die Nummer manuell ein, da Sie den manuellen Eintrag in der Einrichtung der Nummernserie aktiviert haben.;
-                           ENU=Specifies the number of the vendor. The field is either filled automatically from a defined number series, or you enter the number manually because you have enabled manual number entry in the number-series setup.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
@@ -687,17 +713,16 @@
                 ApplicationArea=#All;
                 SourceExpr=Name }
 
-    { 5079212;2;Field     ;
-                SourceExpr="Vendor Type" }
-
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an, die diesen Kreditor standardmäßig verwaltet.;
-                           ENU=Specifies the code for the responsibility center that will administer this vendor by default.];
+                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsibility Center" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, an den Artikel vom Kreditor standardmäßig geliefert werden müssen.;
                            ENU=Specifies the warehouse location where items from the vendor must be received by default.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 29  ;2   ;Field     ;
@@ -706,9 +731,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr=City }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
@@ -731,8 +753,9 @@
                 Visible=FALSE }
 
     { 68  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den IC-Partnercode des Kreditors an, sofern es sich bei dem Kreditor um einen Ihrer Intercompanypartner handelt.;
-                           ENU=Specifies the vendor's IC partner code, if the vendor is one of your intercompany partners.];
+                ToolTipML=[DEU=Legt den IC-Partnercode des Kreditors fest.;
+                           ENU=Specifies the vendor's intercompany partner code.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC Partner Code";
                 Visible=FALSE }
 
@@ -743,8 +766,8 @@
                 SourceExpr=Contact }
 
     { 37  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code an, um den Einkäufer anzugeben, der normalerweise das Konto dieses Kreditors bearbeitet.;
-                           ENU=Specifies a code to specify the purchaser who normally handles this vendor's account.];
+                ToolTipML=[DEU=Gibt an, welcher Einkäufer dem Kreditor zugewiesen ist.;
+                           ENU=Specifies which purchaser is assigned to the vendor.];
                 ApplicationArea=#Suite;
                 SourceExpr="Purchaser Code";
                 Visible=FALSE }
@@ -764,33 +787,25 @@
                 Visible=FALSE }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des Kreditors an, um Transaktionen für diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
-                           ENU=Specifies the vendor's VAT specification to link transactions made for this vendor with the appropriate general ledger account according to the VAT posting setup.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code an, der die Zahlungsbedingungen angibt, die der Kreditor üblicherweise einfordert.;
-                           ENU=Specifies a code that indicates the payment terms that the vendor usually requires.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
-    { 5079208;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie der Kreditor Zinsen berechnet.;
-                           ENU=Specifies how the vendor calculates finance charges.];
+                ToolTipML=[DEU=Gibt den Code für die betreffenden Zinsen bei Zahlungsverzug an.;
+                           ENU=Specifies the code for the involved finance charges in case of late payment.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fin. Charge Terms Code";
                 Visible=FALSE }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode an, der standardmäßig eingefügt wird, wenn Sie Einkaufsbelege oder Buch.-Blattzeilen für den Kreditor erstellen.;
@@ -800,21 +815,21 @@
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Sprache auf Ausdrucken für diesen Kreditor an.;
-                           ENU=Specifies the language on printouts for this vendor.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language Code";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Suchbegriff an.;
-                           ENU=Specifies a search name.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Search Name" }
 
     { 1102601000;2;Field  ;
-                ToolTipML=[DEU=Gibt an, welche Transaktionen mit dem Kreditor nicht gebucht werden können.;
-                           ENU=Specifies which transactions with the vendor that cannot be posted.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Blocked;
                 Visible=FALSE }
@@ -837,37 +852,30 @@
                 Name=Location Code2;
                 ToolTipML=[DEU=Gibt den Lagerort an, an den Artikel vom Kreditor standardmäßig geliefert werden müssen.;
                            ENU=Specifies the warehouse location where items from the vendor must be received by default.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 1102601008;2;Field  ;
-                ToolTipML=[DEU=Gibt an, wie der Kreditor Artikel an Sie liefern muss.;
-                           ENU=Specifies how the vendor must ship items to you.];
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipment Method Code";
                 Visible=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
     { 1102601010;2;Field  ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
-                           ENU=Specifies a date formula for the amount of time that it takes to replenish the item.];
+                           ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Lead Time Calculation";
                 Visible=FALSE }
 
     { 1102601012;2;Field  ;
-                ToolTipML=[DEU=Gibt den Code für den anpassbaren Kalender des Kreditors an.;
-                           ENU=Specifies the code for the vendor's customizable calendar.];
+                ToolTipML=[DEU=Gibt einen anpassbaren Kalender zur Lieferungsplanung an, der die Arbeitstage und die Feiertage des Kreditors enthält.;
+                           ENU=Specifies a customizable calendar for delivery planning that holds the vendor's working days and holidays.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Base Calendar Code";
                 Visible=FALSE }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Shipping Agent Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Shipping Agent Name" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtwert Ihrer abgeschlossenen Einkäufe vom Kreditor im laufenden Geschäftsjahr an. Er wird aus den Beträgen ohne MwSt. für alle abgeschlossenen Einkaufsrechnungen und Gutschriften berechnet.;
@@ -892,6 +900,15 @@
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
+    { 40  ;1   ;Part      ;
+                Name=Power BI Report FactBox;
+                CaptionML=[DEU=Power BI-Berichte;
+                           ENU=Power BI Reports];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page6306;
+                Visible=PowerBIVisible;
+                PartType=Page }
+
     { 14  ;1   ;Part      ;
                 ApplicationArea=#All;
                 SubPageLink=Source Type=CONST(Vendor),
@@ -911,6 +928,7 @@
 
     { 1901138007;1;Part   ;
                 Name=VendorDetailsFactBox;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(No.),
                             Currency Filter=FIELD(Currency Filter),
                             Date Filter=FIELD(Date Filter),
@@ -922,6 +940,7 @@
 
     { 1904651607;1;Part   ;
                 Name=VendorStatisticsFactBox;
+                ApplicationArea=#Advanced;
                 SubPageLink=No.=FIELD(No.),
                             Currency Filter=FIELD(Currency Filter),
                             Date Filter=FIELD(Date Filter),
@@ -965,14 +984,21 @@
   CODE
   {
     VAR
-      ApprovalsMgmt@1003 : Codeunit 1535;
+      PowerBIUserConfiguration@1005 : Record 6304;
+      SetPowerBIUserConfig@1006 : Codeunit 6305;
+      ApprovalsMgmt@1004 : Codeunit 1535;
       ReadSoftOCRMasterDataSync@1009 : Codeunit 884;
-      SocialListeningSetupVisible@1001 : Boolean INDATASET;
-      SocialListeningVisible@1000 : Boolean INDATASET;
-      OpenApprovalEntriesExist@1002 : Boolean;
-      CanCancelApprovalForRecord@1004 : Boolean;
+      WorkflowWebhookManagement@1012 : Codeunit 1543;
+      SocialListeningSetupVisible@1003 : Boolean INDATASET;
+      SocialListeningVisible@1002 : Boolean INDATASET;
+      OpenApprovalEntriesExist@1001 : Boolean;
+      CanCancelApprovalForRecord@1000 : Boolean;
+      PowerBIVisible@1007 : Boolean;
       ResyncVisible@1008 : Boolean;
+      CanRequestApprovalForFlow@1010 : Boolean;
+      CanCancelApprovalForFlow@1011 : Boolean;
 
+    [External]
     PROCEDURE GetSelectionFilter@3() : Text;
     VAR
       Vend@1001 : Record 23;
@@ -982,6 +1008,7 @@
       EXIT(SelectionFilterManagement.GetSelectionFilterForVendor(Vend));
     END;
 
+    [External]
     PROCEDURE SetSelection@1(VAR Vend@1000 : Record 23);
     BEGIN
       CurrPage.SETSELECTIONFILTER(Vend);
@@ -1003,20 +1030,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      beterna FD 09.03.17  - #867 Kreditorenart eingeblendet
-      beterna TK 03.08.17  - #983 Anlage einer Einkaufsbestellung aus Kreditor Karte oder Liste geht nicht
-                           - Code aus NAV 2018 CTP 11 nachgezogen
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

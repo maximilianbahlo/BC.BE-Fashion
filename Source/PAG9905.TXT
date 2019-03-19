@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -115,8 +115,8 @@
     { 2   ;1   ;Field     ;
                 CaptionML=[DEU=Verschlüsselung aktiviert;
                            ENU=Encryption Enabled];
-                ToolTipML=[DEU=Gibt an, ob ein Verschlüsselungsschlüssel vorhanden und unter Microsoft Dynamics NAV Server aktiviert ist.;
-                           ENU=Specifies if an encryption key exists and is enabled on the Microsoft Dynamics NAV Server.];
+                ToolTipML=[DEU=Gibt an, ob ein Verschlüsselungsschlüssel vorhanden und unter Dynamics NAV Server aktiviert ist.;
+                           ENU=Specifies if an encryption key exists and is enabled on the Dynamics NAV Server.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=EncryptionEnabledState;
                 Editable=FALSE }
@@ -124,8 +124,8 @@
     { 3   ;1   ;Field     ;
                 CaptionML=[DEU=Verschlüsselungsschlüssel ist vorhanden;
                            ENU=Encryption Key Exists];
-                ToolTipML=[DEU=Gibt an, ob ein Verschlüsselungsschlüssel unter Microsoft Dynamics NAV Server vorhanden ist.;
-                           ENU=Specifies if an encryption key exists on the Microsoft Dynamics NAV Server.];
+                ToolTipML=[DEU=Gibt an, ob ein Verschlüsselungsschlüssel unter Dynamics NAV Server vorhanden ist.;
+                           ENU=Specifies if an encryption key exists on the Dynamics NAV Server.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=EncryptionKeyExistsState }
 

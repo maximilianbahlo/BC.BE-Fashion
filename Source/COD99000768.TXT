@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       Text001@1001 : TextConst 'DEU=%1 in %2 %3 darf nicht %4 sein;ENU=%1 on %2 %3 must not be %4';
       Text002@1002 : TextConst 'DEU=%1 in %2 %3 %4 darf nicht %5 sein;ENU=%1 on %2 %3 %4 must not be %5';
 
+    [External]
     PROCEDURE CopyBOM@1(BOMHeaderNo@1000 : Code[20];FromVersionCode@1001 : Code[20];CurrentBOMHeader@1002 : Record 99000771;ToVersionCode@1003 : Code[20]);
     VAR
       FromProdBOMComponent@1004 : Record 99000772;
@@ -64,14 +65,12 @@
 
       FromProdBOMComponent.SETRANGE("Production BOM No.",BOMHeaderNo);
       FromProdBOMComponent.SETRANGE("Version Code",FromVersionCode);
-      FromProdBOMComponent.SETRANGE("Base BOM",TRUE);  // Fashion
 
       IF FromProdBOMComponent.FIND('-') THEN
         REPEAT
           ToProdBOMComponent := FromProdBOMComponent;
           ToProdBOMComponent."Production BOM No." := CurrentBOMHeader."No.";
           ToProdBOMComponent."Version Code" := ToVersionCode;
-          ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
           ToProdBOMComponent.INSERT;
         UNTIL FromProdBOMComponent.NEXT = 0;
 
@@ -83,11 +82,11 @@
           ToProdBOMCompComment := FromProdBOMCompComment;
           ToProdBOMCompComment."Production BOM No." := CurrentBOMHeader."No.";
           ToProdBOMCompComment."Version Code" := ToVersionCode;
-          ToProdBOMComponent."Model No." := CurrentBOMHeader."Model No.";  // Fashion
           ToProdBOMCompComment.INSERT;
         UNTIL FromProdBOMCompComment.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CopyFromVersion@2(VAR ProdBOMVersionList2@1000 : Record 99000779);
     VAR
       ProdBOMHeader@1001 : Record 99000771;

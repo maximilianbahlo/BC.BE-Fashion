@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetTableSyncSetup@6(TableId@1000 : Integer;UpgradeTableId@1001 : Integer;TableUpgradeMode@1002 : 'Check,Copy,Move,Force');
     VAR
       TableSynchSetup@1003 : Record 2000000135;

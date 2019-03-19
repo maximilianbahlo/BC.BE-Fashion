@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateTotal@1(CurrencyCode@1000 : Code[10];Amount@1001 : Decimal;AmountLCY@1002 : Decimal;VAR Counter@1003 : Integer);
     BEGIN
       IF GET(CurrencyCode) THEN BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,17 @@
       JobQueueEntry@1001 : Record 472;
     BEGIN
       JobQueueEntry.SETFILTER(Status,'<>%1&<>%2',JobQueueEntry.Status::"On Hold",JobQueueEntry.Status::Finished);
+      JobQueueEntry.SETRANGE("Recurring Job",TRUE);
       IF JobQueueEntry.FINDSET(TRUE) THEN
         REPEAT
           IF JobShouldBeRescheduled(JobQueueEntry) THEN
+            JobQueueEntry.Restart;
+        UNTIL JobQueueEntry.NEXT = 0;
+
+      JobQueueEntry.FilterInactiveOnHoldEntries;
+      IF JobQueueEntry.FINDSET(TRUE) THEN
+        REPEAT
+          IF JobQueueEntry.DoesJobNeedToBeRun THEN
             JobQueueEntry.Restart;
         UNTIL JobQueueEntry.NEXT = 0;
     END;
@@ -45,19 +53,19 @@
     VAR
       JobQueueEntry@1001 : Record 472;
       User@1000 : Record 2000000120;
-      s@1002 : Integer;
     BEGIN
       IF NOT GUIALLOWED THEN
+        EXIT;
+      IF NOT (JobQueueEntry.WRITEPERMISSION AND JobQueueEntry.READPERMISSION) THEN
+        EXIT;
+      IF NOT TASKSCHEDULER.CANCREATETASK THEN
         EXIT;
       IF NOT User.GET(USERSECURITYID) THEN
         EXIT;
       IF User."License Type" = User."License Type"::"Limited User" THEN
         EXIT;
-      IF NOT (JobQueueEntry.WRITEPERMISSION AND JobQueueEntry.READPERMISSION) THEN
-        EXIT;
 
-      s := 0;
-      IF STARTSESSION(s,CODEUNIT::"Job Queue User Handler") THEN;
+      TASKSCHEDULER.CREATETASK(CODEUNIT::"Job Queue User Handler",0,TRUE,COMPANYNAME,CURRENTDATETIME + 15000); // Add 15s
     END;
 
     BEGIN

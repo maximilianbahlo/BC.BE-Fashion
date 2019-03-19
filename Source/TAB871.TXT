@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,13 +51,13 @@
     VAR
       SocialListeningMgt@1001 : Codeunit 871;
 
+    [External]
     PROCEDURE FindSearchTopic@1(SourceType@1000 : Option;SourceNo@1001 : Code[20]) : Boolean;
     BEGIN
-      SETRANGE("Source Type",SourceType);
-      SETRANGE("Source No.",SourceNo);
-      EXIT(FINDFIRST);
+      EXIT(GET(SourceType,SourceNo))
     END;
 
+    [External]
     PROCEDURE GetCaption@3() : Text;
     VAR
       Cust@1000 : Record 18;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       { 1102601002;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Posted Invt. Pick),
                                   Type=CONST(" "),
@@ -35,6 +38,9 @@
       { 1102601003;1 ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -53,33 +59,39 @@
                 GroupType=Repeater }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der gebuchten Kommissionierung an.;
-                           ENU=Specifies the posted inventory pick number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum der Lagerkommissionierung an.;
                            ENU=Specifies the posting date from the inventory pick.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Posting Date" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des gebuchten Herkunftsbelegs an, auf dem die Lagerkommissionierung basiert.;
-                           ENU=Specifies the number of the posted source document that the inventory pick is based upon.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lagerkommissioniernummer an, aus der die Kommissionierung gebucht wurde.;
                            ENU=Specifies the inventory pick number from which the pick was posted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Invt Pick No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die gebuchte Kommissionierung erfolgt ist.;
                            ENU=Specifies the location code for where the posted inventory pick occurred.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, falls dem gebuchten Lagerkommissionierkopf eine Nummer zugewiesen wurde.;
-                           ENU=Specifies the number series code used if a number was assigned to the posted inventory pick header.];
+                ToolTipML=[DEU=Gibt die Nummernserie an, aus der Posten- oder Datensatznummern neuen Posten oder Datensätze zugewiesen werden.;
+                           ENU=Specifies the number series from which entry or record numbers are assigned to new entries or records.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. Series" }
 
     { 1900000007;0;Container;

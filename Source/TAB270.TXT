@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,OPP11.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -152,7 +152,7 @@
                                                               ENU=Min. Balance];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 21  ;   ;Bank Acc. Posting Group;Code10     ;TableRelation="Bank Account Posting Group";
+    { 21  ;   ;Bank Acc. Posting Group;Code20     ;TableRelation="Bank Account Posting Group";
                                                    CaptionML=[DEU=Bankkontobuchungsgruppe;
                                                               ENU=Bank Acc. Posting Group] }
     { 22  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
@@ -183,7 +183,7 @@
                                                               ENU=Language Code] }
     { 26  ;   ;Statistics Group    ;Integer       ;CaptionML=[DEU=Statistikgruppe;
                                                               ENU=Statistics Group] }
-    { 29  ;   ;Our Contact Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 29  ;   ;Our Contact Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Unser Kontaktcode;
                                                               ENU=Our Contact Code] }
     { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
@@ -359,21 +359,21 @@
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 101 ;   ;Bank Branch No.     ;Text20        ;OnLookup=BEGIN
-                                                              // gbedv PMT -------------------------------------------------- BEGIN
-                                                              OPPTriggerMgt.OnLookupBBranchSwiftCode(Rec,FALSE,xRec,CurrFieldNo);
-                                                              // gbedv PMT -------------------------------------------------- END
-                                                            END;
-
-                                                   CaptionML=[DEU=BLZ;
+    { 101 ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
                                                               ENU=Bank Branch No.] }
-    { 102 ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 102 ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 103 ;   ;Home Page           ;Text80        ;ExtendedDatatype=URL;
                                                    CaptionML=[DEU=Homepage;
                                                               ENU=Home Page] }
-    { 107 ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 107 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -394,21 +394,15 @@
 
                                                    CaptionML=[DEU=IBAN;
                                                               ENU=IBAN] }
-    { 111 ;   ;SWIFT Code          ;Code20        ;OnLookup=BEGIN
-                                                              // gbedv PMT -------------------------------------------------- BEGIN
-                                                              OPPTriggerMgt.OnLookupBBranchSwiftCode(Rec,TRUE,xRec,CurrFieldNo);
-                                                              // gbedv PMT -------------------------------------------------- END
-                                                            END;
-
-                                                   CaptionML=[DEU=SWIFT-Code;
+    { 111 ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
                                                               ENU=SWIFT Code] }
     { 113 ;   ;Bank Statement Import Format;Code20;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Import));
                                                    CaptionML=[DEU=Format Bankauszugimport;
                                                               ENU=Bank Statement Import Format] }
-    { 115 ;   ;Credit Transfer Msg. Nos.;Code10   ;TableRelation="No. Series";
+    { 115 ;   ;Credit Transfer Msg. Nos.;Code20   ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Kreditübertragung Nachr.-IDs;
                                                               ENU=Credit Transfer Msg. Nos.] }
-    { 116 ;   ;Direct Debit Msg. Nos.;Code10      ;TableRelation="No. Series";
+    { 116 ;   ;Direct Debit Msg. Nos.;Code20      ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Lastschrift Nachr.-IDs;
                                                               ENU=Direct Debit Msg. Nos.] }
     { 117 ;   ;SEPA Direct Debit Exp. Format;Code20;
@@ -425,12 +419,7 @@
 
                                                    CaptionML=[DEU=Bankauszugszeile Servicedatensatz-ID;
                                                               ENU=Bank Stmt. Service Record ID] }
-    { 123 ;   ;Transaction Import Timespan;Integer;OnValidate=BEGIN
-                                                                IF NOT ("Transaction Import Timespan" IN [0..9999]) THEN
-                                                                  ERROR(TransactionImportTimespanMustBePositiveErr);
-                                                              END;
-
-                                                   CaptionML=[DEU=Zeitspanne für Transaktionsimport;
+    { 123 ;   ;Transaction Import Timespan;Integer;CaptionML=[DEU=Zeitspanne für Transaktionsimport;
                                                               ENU=Transaction Import Timespan] }
     { 124 ;   ;Automatic Stmt. Import Enabled;Boolean;
                                                    OnValidate=BEGIN
@@ -490,96 +479,6 @@
     { 1260;   ;Positive Pay Export Code;Code20    ;TableRelation="Bank Export/Import Setup".Code WHERE (Direction=CONST(Export-Positive Pay));
                                                    CaptionML=[DEU=Positive Pay-Exportcode;
                                                               ENU=Positive Pay Export Code] }
-    { 5157892;;Total Payment Amount;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Payment Proposal Head"."Total Amount" WHERE (Gen. Journal Template=FIELD(Journal Template Filter),
-                                                                                                                 Gen. Journal Batch=FIELD(Journal Batch Filter),
-                                                                                                                 Bal. Account No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Zahlungssumme;
-                                                              ENU=Total Payment Amount];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157893;;Journal Template Filter;Code10     ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Buch.-Blattvorlage Filter;
-                                                              ENU=Gen. Journal Template Filter];
-                                                   Description=PMT }
-    { 5157894;;Journal Batch Filter;Code10        ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Buch.-Blattname Filter;
-                                                              ENU=Journal Batch Filter];
-                                                   Description=PMT }
-    { 5157895;;OPp AZV Cust. No.   ;Code10        ;CaptionML=[DEU=Kundennummer;
-                                                              ENU=Customer No.];
-                                                   Description=AZV }
-    { 5157896;;Account To Charge   ;Code20        ;TableRelation="Bank Account";
-                                                   CaptionML=[DEU=Abw. Gebührenkonto;
-                                                              ENU=Charge To Acc. No.];
-                                                   Description=PMT }
-    { 5157897;;Payment File Path   ;Text250       ;CaptionML=[DEU=Ausgabepfad Zahlungsdatei;
-                                                              ENU=Pmt. File Path];
-                                                   Description=PMT }
-    { 5157898;;Payment File Prefix ;Code10        ;CaptionML=[DEU=Präfix Name Zahlungsdatei;
-                                                              ENU=Pmt. File Prefix];
-                                                   Description=PMT }
-    { 5157899;;MT103 Address       ;Code30        ;CaptionML=[DEU=MT103 Empfänger;
-                                                              ENU=MT103 Address];
-                                                   Description=PMT }
-    { 5157900;;MT101 Address       ;Code30        ;CaptionML=[DEU=MT101 Empfänger;
-                                                              ENU=MT101 Address];
-                                                   Description=PMT }
-    { 5157901;;SepaCCT             ;Boolean       ;CaptionML=[DEU=SEPA: CCT Format erstellen;
-                                                              ENU=SEPA: create CCT format];
-                                                   Description=PMT }
-    { 5157902;;PIP Amount          ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("PIP Entry"."Bank Amount" WHERE (Bank Account No.=FIELD(No.),
-                                                                                                    Open=CONST(Yes)));
-                                                   CaptionML=[DEU=Zahlbetrag im Transit;
-                                                              ENU=Payment in Process Amount];
-                                                   Description=PMT;
-                                                   Editable=No;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5157903;;PIP Amount (LCY)    ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("PIP Entry"."Amount (LCY)" WHERE (Bank Account No.=FIELD(No.),
-                                                                                                     Open=CONST(Yes)));
-                                                   CaptionML=[DEU=Zahlbetrag (MW) im Transit;
-                                                              ENU=Payment in Process Amount (LCY)];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157904;;Alt. Creditor Identifier;Code38    ;CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
-                                                              ENU=Alt. Creditor Identifier];
-                                                   Description=PMT }
-    { 5157905;;Clearing Sender ID  ;Code50        ;CaptionML=[DEU=Clearing Absender ID;
-                                                              ENU=Clearing Sender ID];
-                                                   Description=PMT }
-    { 5157906;;Report ID for Check ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
-                                                   CaptionML=[DEU=Scheck Report ID;
-                                                              ENU=Check Report ID];
-                                                   Description=PMT }
-    { 5157907;;Split Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Betrag für Aufteilung (MW);
-                                                              ENU=Split Amount (LCY)];
-                                                   Description=PMT;
-                                                   Editable=Yes }
-    { 5157908;;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
-                                                              ENU=Priority];
-                                                   MinValue=1;
-                                                   Description=PMT }
-    { 5157910;;Supplemental Branch Code;Code10    ;CaptionML=[DEU=Zusätzliche Filialnr.;
-                                                              ENU=Supplemental Branch Code];
-                                                   Description=PMT }
-    { 5157911;;Payment Provider Code Output;Code20;TableRelation="Payment Provider" WHERE (Type=FILTER(SEPA));
-                                                   CaptionML=[DEU=Zahlungsprovider Code Ausgang;
-                                                              ENU=Payment Provider Code Output];
-                                                   Description=PMT }
-    { 5157960;;EDI Sender ID       ;Code35        ;CaptionML=[DEU=EDI-Absenderkennung;
-                                                              ENU=EDI Sender ID];
-                                                   Description=PMT AT }
-    { 5157961;;EDI Recipient ID    ;Code35        ;CaptionML=[DEU=EDI-Bankrechnerkennung;
-                                                              ENU=EDI Recipient ID];
-                                                   Description=PMT AT }
-    { 5157962;;EDI Sender Name     ;Text35        ;CaptionML=[DEU=EDI-Absendername;
-                                                              ENU=EDI Sender Name];
-                                                   Description=PMT AT }
-    { 5157963;;EDI Account ID      ;Code30        ;CaptionML=[DEU=EDI-Kontonummer;
-                                                              ENU=EDI Account No.];
-                                                   Description=PMT AT }
   }
   KEYS
   {
@@ -588,7 +487,6 @@
     {    ;Bank Acc. Posting Group                  }
     {    ;Currency Code                            }
     {    ;Country/Region Code                      }
-    {    ;Priority                                 }
   }
   FIELDGROUPS
   {
@@ -617,17 +515,14 @@
       DataExchNotSetErr@1016 : TextConst 'DEU=Das Feld für den Datenaustauschcode muss ausgefüllt werden.;ENU=The Data Exchange Code field must be filled.';
       BankStmtScheduledDownloadDescTxt@1018 : TextConst '@@@=%1 - Bank Account name;DEU=%1 Bankauszugsimport;ENU=%1 Bank Statement Import';
       JobQEntriesCreatedQst@1019 : TextConst 'DEU=Ein Aufgabenwarteschlangeposten für den Import von Bankauszügen wurde erstellt.\\Möchten Sie das Fenster ''Aufgabenwarteschlangenposten'' öffnen?;ENU=A job queue entry for import of bank statements has been created.\\Do you want to open the Job Queue Entry window?';
-      TransactionImportTimespanMustBePositiveErr@1020 : TextConst 'DEU=Der Wert im Feld ''Anzahl der inbegriffenen Tage'' muss eine positive Zahl unter 9999 sein.;ENU=The value in the Number of Days Included field must be a positive number not greater than 9999.';
+      TransactionImportTimespanMustBePositiveErr@1020 : TextConst 'DEU=Der Wert im Feld "Anzahl der inbegriffenen Tage" muss eine positive Zahl unter 9999 sein.;ENU=The value in the Number of Days Included field must be a positive number not greater than 9999.';
       MFANotSupportedErr@1021 : TextConst 'DEU=Der automatische Bankeinzugsimport kann nicht eingerichtet werden, weil die gewählte Bank eine mehrstufige Authentifizierung verlangt.;ENU=Cannot setup automatic bank statement import because the selected bank requires multi-factor authentication.';
       BankAccNotLinkedErr@1023 : TextConst 'DEU=Dieses Bankkonto ist nicht mit einem Onlinebankkonto verknüpft.;ENU=This bank account is not linked to an online bank account.';
       AutoLogonNotPossibleErr@1024 : TextConst 'DEU=Die automatische Anmeldung ist für dieses Bankkonto nicht möglich.;ENU=Automatic logon is not possible for this bank account.';
       CancelTxt@1017 : TextConst 'DEU=Abbrechen;ENU=Cancel';
       OnlineFeedStatementStatus@1022 : 'Not Linked,Linked,Linked and Auto. Bank Statement Enabled';
-      Text5157892@5157803 : TextConst 'DEU=Sie haben das Feld %1 geändert. Möchten Sie auch die Bankkontonummer ändern?;ENU=You changed the field %1. Do you want to change the bank account information too?';
-      OPPLicenseInfo@5157809 : Codeunit 5158000;
-      "+++OPplus+++"@5157807 : Integer;
-      OPPTriggerMgt@5157805 : Codeunit 5158001;
 
+    [External]
     PROCEDURE AssistEdit@2(OldBankAcc@1000 : Record 270) : Boolean;
     BEGIN
       WITH BankAcc DO BEGIN
@@ -644,6 +539,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
@@ -651,6 +547,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE ShowContact@1();
     VAR
       ContBusRel@1000 : Record 5054;
@@ -675,11 +572,13 @@
       PAGE.RUN(PAGE::"Contact List",Cont);
     END;
 
+    [External]
     PROCEDURE SetInsertFromContact@3(FromContact@1000 : Boolean);
     BEGIN
       InsertFromContact := FromContact;
     END;
 
+    [External]
     PROCEDURE GetPaymentExportCodeunitID@6() : Integer;
     VAR
       BankExportImportSetup@1000 : Record 1200;
@@ -688,6 +587,7 @@
       EXIT(BankExportImportSetup."Processing Codeunit ID");
     END;
 
+    [External]
     PROCEDURE GetPaymentExportXMLPortID@4() : Integer;
     VAR
       BankExportImportSetup@1000 : Record 1200;
@@ -697,6 +597,7 @@
       EXIT(BankExportImportSetup."Processing XMLport ID");
     END;
 
+    [External]
     PROCEDURE GetDDExportCodeunitID@11() : Integer;
     VAR
       BankExportImportSetup@1000 : Record 1200;
@@ -706,6 +607,7 @@
       EXIT(BankExportImportSetup."Processing Codeunit ID");
     END;
 
+    [External]
     PROCEDURE GetDDExportXMLPortID@9() : Integer;
     VAR
       BankExportImportSetup@1000 : Record 1200;
@@ -715,18 +617,21 @@
       EXIT(BankExportImportSetup."Processing XMLport ID");
     END;
 
+    [External]
     PROCEDURE GetBankExportImportSetup@8(VAR BankExportImportSetup@1001 : Record 1200);
     BEGIN
       TESTFIELD("Payment Export Format");
       BankExportImportSetup.GET("Payment Export Format");
     END;
 
+    [External]
     PROCEDURE GetDDExportImportSetup@12(VAR BankExportImportSetup@1001 : Record 1200);
     BEGIN
       TESTFIELD("SEPA Direct Debit Exp. Format");
       BankExportImportSetup.GET("SEPA Direct Debit Exp. Format");
     END;
 
+    [External]
     PROCEDURE GetCreditTransferMessageNo@5() : Code[20];
     VAR
       NoSeriesManagement@1000 : Codeunit 396;
@@ -735,6 +640,7 @@
       EXIT(NoSeriesManagement.GetNextNo("Credit Transfer Msg. Nos.",TODAY,TRUE));
     END;
 
+    [External]
     PROCEDURE GetDirectDebitMessageNo@10() : Code[20];
     VAR
       NoSeriesManagement@1000 : Codeunit 396;
@@ -743,6 +649,7 @@
       EXIT(NoSeriesManagement.GetNextNo("Direct Debit Msg. Nos.",TODAY,TRUE));
     END;
 
+    [Internal]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -754,6 +661,7 @@
         MESSAGE(Text004);
     END;
 
+    [External]
     PROCEDURE GetDataExchDef@13(VAR DataExchDef@1000 : Record 1222);
     VAR
       BankExportImportSetup@1001 : Record 1200;
@@ -776,6 +684,7 @@
       DataExchDef.TESTFIELD(Type,DataExchDef.Type::"Bank Statement Import");
     END;
 
+    [External]
     PROCEDURE GetBankAccountNoWithCheck@14() AccountNo : Text;
     BEGIN
       AccountNo := GetBankAccountNo;
@@ -783,6 +692,7 @@
         ERROR(BankAccIdentifierIsEmptyErr,FIELDCAPTION("Bank Account No."),FIELDCAPTION(IBAN));
     END;
 
+    [External]
     PROCEDURE GetBankAccountNo@15() : Text;
     BEGIN
       IF IBAN <> '' THEN
@@ -792,6 +702,7 @@
         EXIT("Bank Account No.");
     END;
 
+    [External]
     PROCEDURE IsInLocalCurrency@16() : Boolean;
     VAR
       GeneralLedgerSetup@1000 : Record 98;
@@ -803,6 +714,7 @@
       EXIT("Currency Code" = GeneralLedgerSetup.GetCurrencyCode(''));
     END;
 
+    [External]
     PROCEDURE GetPosPayExportCodeunitID@17() : Integer;
     VAR
       BankExportImportSetup@1000 : Record 1200;
@@ -812,6 +724,7 @@
       EXIT(BankExportImportSetup."Processing Codeunit ID");
     END;
 
+    [External]
     PROCEDURE IsLinkedToBankStatementServiceProvider@27() : Boolean;
     VAR
       IsBankAccountLinked@1000 : Boolean;
@@ -820,6 +733,7 @@
       EXIT(IsBankAccountLinked);
     END;
 
+    [External]
     PROCEDURE StatementProvidersExist@37() : Boolean;
     VAR
       TempNameValueBuffer@1000 : TEMPORARY Record 823;
@@ -828,6 +742,7 @@
       EXIT(NOT TempNameValueBuffer.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE LinkStatementProvider@32(VAR BankAccount@1001 : Record 270);
     VAR
       StatementProvider@1000 : Text;
@@ -838,6 +753,7 @@
         OnLinkStatementProviderEvent(BankAccount,StatementProvider);
     END;
 
+    [External]
     PROCEDURE SimpleLinkStatementProvider@39(VAR OnlineBankAccLink@1001 : Record 777);
     VAR
       StatementProvider@1000 : Text;
@@ -848,6 +764,7 @@
         OnSimpleLinkStatementProviderEvent(OnlineBankAccLink,StatementProvider);
     END;
 
+    [External]
     PROCEDURE UnlinkStatementProvider@31();
     VAR
       Handled@1000 : Boolean;
@@ -855,6 +772,7 @@
       OnUnlinkStatementProviderEvent(Rec,Handled);
     END;
 
+    [External]
     PROCEDURE UpdateBankAccountLinking@35();
     VAR
       StatementProvider@1000 : Text;
@@ -865,6 +783,7 @@
         OnUpdateBankAccountLinkingEvent(Rec,StatementProvider);
     END;
 
+    [External]
     PROCEDURE GetUnlinkedBankAccounts@30(VAR TempUnlinkedBankAccount@1000 : TEMPORARY Record 270);
     VAR
       BankAccount@1001 : Record 270;
@@ -878,6 +797,7 @@
         UNTIL BankAccount.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetLinkedBankAccounts@33(VAR TempUnlinkedBankAccount@1000 : TEMPORARY Record 270);
     VAR
       BankAccount@1001 : Record 270;
@@ -921,6 +841,7 @@
       EXIT(TempNameValueBuffer.Name);
     END;
 
+    [External]
     PROCEDURE IsAutoLogonPossible@28() : Boolean;
     VAR
       AutoLogonPossible@1000 : Boolean;
@@ -960,6 +881,7 @@
         JobQueueEntry.DELETEALL;
     END;
 
+    [External]
     PROCEDURE CreateNewAccount@42(OnlineBankAccLink@1000 : Record 777);
     BEGIN
       INIT;
@@ -985,6 +907,7 @@
       JobQueueEntry.SETRANGE("Record ID to Process",RECORDID);
     END;
 
+    [External]
     PROCEDURE GetOnlineFeedStatementStatus@44(VAR OnlineFeedStatus@1000 : Option;VAR Linked@1001 : Boolean);
     BEGIN
       Linked := FALSE;
@@ -1006,87 +929,69 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnCheckLinkedToStatementProviderEvent@22(VAR BankAccount@1000 : Record 270;VAR IsLinked@1002 : Boolean);
     BEGIN
       // The subscriber of this event should answer whether the bank account is linked to a bank statement provider service
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnCheckAutoLogonPossibleEvent@23(VAR BankAccount@1000 : Record 270;VAR AutoLogonPossible@1001 : Boolean);
     BEGIN
       // The subscriber of this event should answer whether the bank account can be logged on to without multi-factor authentication
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnUnlinkStatementProviderEvent@24(VAR BankAccount@1000 : Record 270;VAR Handled@1002 : Boolean);
     BEGIN
       // The subscriber of this event should unlink the bank account from a bank statement provider service
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnMarkAccountLinkedEvent@41(VAR OnlineBankAccLink@1000 : Record 777;VAR BankAccount@1001 : Record 270);
     BEGIN
       // The subscriber of this event should Mark the account linked to a bank statement provider service
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnSimpleLinkStatementProviderEvent@40(VAR OnlineBankAccLink@1000 : Record 777;VAR StatementProvider@1002 : Text);
     BEGIN
       // The subscriber of this event should link the bank account to a bank statement provider service
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnLinkStatementProviderEvent@25(VAR BankAccount@1000 : Record 270;VAR StatementProvider@1002 : Text);
     BEGIN
       // The subscriber of this event should link the bank account to a bank statement provider service
     END;
 
     [Integration(TRUE)]
+    [External]
     LOCAL PROCEDURE OnGetDataExchangeDefinitionEvent@26(VAR DataExchDefCodeResponse@1001 : Code[20];VAR Handled@1000 : Boolean);
     BEGIN
       // This event should retrieve the data exchange definition format for processing the online feeds
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnUpdateBankAccountLinkingEvent@34(VAR BankAccount@1000 : Record 270;VAR StatementProvider@1001 : Text);
     BEGIN
       // This event should handle updating of the single or multiple bank accounts
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnGetStatementProvidersEvent@36(VAR TempNameValueBuffer@1002 : TEMPORARY Record 823);
     BEGIN
       // The subscriber of this event should insert a unique identifier (Name) and friendly name of the provider (Value)
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE CreateIBANSWIFT@5157803();
-    VAR
-      PmtTools@5157802 : Codeunit 5157892;
-    BEGIN
-      // gbedv PMT -------------------------------------------------- BEGIN
-      PmtTools.CreateIBANSWIFT(IBAN,"SWIFT Code","Country/Region Code","Bank Branch No.","Bank Account No.");
-      MODIFY(TRUE);
-      // gbedv PMT -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - Lookup Bank Branch No.
-                      - New Fields added
-      AZV  13.01.10   OPplus DTAZV
-      AT   01.11.09   OPplus Payment AT
-      -----------------------------------------------------
-    }
     END.
   }
 }

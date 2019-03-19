@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP11.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,25 +29,6 @@
                       CaptionML=[DEU=&Konto;
                                  ENU=A&ccount];
                       Image=ChartOfAccounts }
-      { 5157804 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 23      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
@@ -63,8 +44,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(G/L Account),
                                   No.=FIELD(No.);
@@ -73,8 +55,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(15),
@@ -83,8 +65,8 @@
       { 132     ;2   ;Action    ;
                       CaptionML=[DEU=&Textbausteine;
                                  ENU=E&xtended Texts];
-                      ToolTipML=[DEU=Richten Sie einen zusätzlichen Text für die Beschreibung des ausgewählten Artikels ein. Erweiterter Text kann im Feld "Beschreibung" in Belegzeilen für den Artikel eingefügt werden.;
-                                 ENU=Set up additional text for the description of the selected item. Extended text can be inserted under the Description field on document lines for the item.];
+                      ToolTipML=[DEU=Zeigt zusätzliche Informationen über ein Sachkonto an. Diese ergänzen das Beschreibungsfeld.;
+                                 ENU=View additional information about a general ledger account, this supplements the Description field.];
                       ApplicationArea=#Suite;
                       RunObject=Page 391;
                       RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
@@ -112,38 +94,6 @@
                                  CalcGLAccWhereUsed.CheckGLAcc("No.");
                                END;
                                 }
-      { 5157802 ;2   ;Action    ;
-                      CaptionML=[DEU=Posten inkl. &Restbetrag;
-                                 ENU=Entries incl. &Rem. Amount];
-                      RunObject=Page 5157858;
-                      RunPageView=SORTING(G/L Account No.,Posting Date);
-                      RunPageLink=G/L Account No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=OverdueEntries;
-                      PromotedCategory=Process }
-      { 5157803 ;2   ;Action    ;
-                      CaptionML=[DEU=Offene Sachposten;
-                                 ENU=Open G/L Accounts];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=LedgerEntries;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OpenGLAccounts@5157802 : Page 5157860;
-                                 GLAcc@5157803 : Record 15;
-                               BEGIN
-                                 // gbedv GLOE ------------------------------------------------ BEGIN
-                                 CLEAR(OpenGLAccounts);
-                                 GLAcc.SETRANGE("No.","No.");
-                                 GLAcc.SETRANGE("Build Open Entries",TRUE);
-                                 IF GLAcc.FINDFIRST THEN;
-                                 GLAcc.RESET;
-
-                                 OpenGLAccounts.SETRECORD(GLAcc);
-                                 OpenGLAccounts.RUN;
-                                 // gbedv GLOE ------------------------------------------------ END
-                               END;
-                                }
       { 118     ;1   ;ActionGroup;
                       CaptionML=[DEU=&Saldo;
                                  ENU=&Balance];
@@ -165,8 +115,8 @@
       { 126     ;2   ;Action    ;
                       CaptionML=[DEU=&Saldo;
                                  ENU=G/L &Balance];
-                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung der Soll- und Habensalden für alle Konten im Kontenplan für die ausgewählte Zeitperiode an, in der Sie blättern können.;
-                                 ENU=View a scrollable summary of the debit and credit balances for all the accounts in the chart of accounts, for the time period that you select.];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Soll- und Habensalden für alle Konten im Kontenplan für die ausgewählte Zeitperiode an.;
+                                 ENU=View a summary of the debit and credit balances for all the accounts in the chart of accounts, for the time period that you select.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 414;
                       RunPageOnRec=Yes;
@@ -228,8 +178,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nr. des Sachkontos an, das Sie einrichten.;
-                           ENU=Specifies the No. of the G/L Account you are setting up.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 Style=Strong;
@@ -256,8 +206,8 @@
                 SourceExpr="Account Category" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Zweck des Kontos an. Neu erstellten Konten wird automatisch die Kontoart "Buchen" zugewiesen, die Sie jedoch manuell ändern können.;
-                           ENU=Specifies the purpose of the account. Newly created accounts are automatically assigned the Posting account type, but you can change this.];
+                ToolTipML=[DEU=Gibt den Zweck des Kontos an. Summe: Wird verwendet, um eine Reihe von Salden für Konten aus unterschiedlichen Kontengruppen zu addieren. Um "Summe" verwenden zu können, lassen Sie dieses Feld leer. Von-Summe: Markiert den Beginn einer Reihe von zu addierenden Konten, die mit "Bis-Summe" endet. Bis-Summe: Die Summe einer Reihe von Konten, der mit dem in "Von-Summe" angegebeneen Konto beginnt. Die Summe wird im Feld "Zusammenzählung" definiert.;
+                           ENU=Specifies the purpose of the account. Total: Used to total a series of balances on accounts from many different account groupings. To use Total, leave this field blank. Begin-Total: A marker for the beginning of a series of accounts to be totaled that ends with an End-Total account. End-Total: A total of a series of accounts that starts with the preceding Begin-Total account. The total is defined in the Totaling field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Account Type" }
 
@@ -268,26 +218,28 @@
                 SourceExpr="Gen. Posting Type" }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die für den Posten gilt.;
-                           ENU=Specifies the general business posting group that applies to the entry.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Bus. Posting Group" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code einer Produktbuchungsgruppe an.;
-                           ENU=Specifies a general product posting group code.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Gen. Prod. Posting Group" }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine MwSt.-Geschäftsbuchungsgruppe an.;
-                           ENU=Specifies a VAT Bus. Posting Group.];
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des beteiligten Debitors oder Kreditors an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Bus. Posting Group";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen MwSt.-Produktbuchungsgruppencode an.;
-                           ENU=Specifies a VAT Prod. Posting Group code.];
+                ToolTipML=[DEU=Gibt die MwSt.-Angabe des beteiligten Artikels bzw. der Ressource an, um Transaktionen für diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE }
 
@@ -315,6 +267,7 @@
                 ContainerType=FactBoxArea }
 
     { 1905532107;1;Part   ;
+                ApplicationArea=#Dimensions;
                 SubPageLink=Table ID=CONST(15),
                             No.=FIELD(No.);
                 PagePartID=Page9083;
@@ -338,11 +291,13 @@
       Emphasize@19018670 : Boolean INDATASET;
       NameIndent@19079073 : Integer INDATASET;
 
+    [External]
     PROCEDURE SetSelection@1(VAR GLAcc@1000 : Record 15);
     BEGIN
       CurrPage.SETSELECTIONFILTER(GLAcc);
     END;
 
+    [External]
     PROCEDURE GetSelectionFilter@3() : Text;
     VAR
       GLAcc@1001 : Record 15;
@@ -359,15 +314,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  25.09.14   - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

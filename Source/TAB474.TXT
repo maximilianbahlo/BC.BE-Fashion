@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN7.04,NOT;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
                                                    OptionCaptionML=[DEU=Erfolg,In Bearbeitung,Fehler;
                                                                     ENU=Success,In Process,Error];
                                                    OptionString=Success,In Process,Error }
-    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 10  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 11  ;   ;Error Message       ;Text250       ;CaptionML=[DEU=Fehlermeldung;
                                                               ENU=Error Message] }
@@ -60,20 +60,6 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Aufgabenwarteschlange - Kategoriencode;
                                                               ENU=Job Queue Category Code] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
-                                                              ENU=Error Notification sent];
-                                                   Description=FN NOT }
-    { 5079303;;Success Notification sent;Boolean  ;CaptionML=[DEU=Erfolgsmeldung gesendet;
-                                                              ENU=Success Notification sent];
-                                                   Description=FN NOT }
   }
   KEYS
   {
@@ -92,6 +78,7 @@
       Text003@1002 : TextConst 'DEU=Als Fehler gekennzeichnet von %1.;ENU=Marked as Error by %1.';
       Text004@1003 : TextConst 'DEU=Nur Posten mit dem Status ''In Bearbeitung'' können als Fehler gekennzeichnet werden.;ENU=Only entries with status In Progress can be marked as Error.';
 
+    [External]
     PROCEDURE GetErrorMessage@1() : Text;
     VAR
       TextMgt@1000 : Codeunit 41;
@@ -99,6 +86,7 @@
       EXIT(TextMgt.GetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4"));
     END;
 
+    [External]
     PROCEDURE SetErrorMessage@2(ErrorText@1000 : Text);
     VAR
       TextMgt@1001 : Codeunit 41;
@@ -106,6 +94,7 @@
       TextMgt.SetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4",ErrorText);
     END;
 
+    [External]
     PROCEDURE DeleteEntries@3(DaysOld@1000 : Integer);
     BEGIN
       IF NOT CONFIRM(Text002) THEN
@@ -117,6 +106,7 @@
       SETRANGE(Status);
     END;
 
+    [External]
     PROCEDURE ShowErrorMessage@8();
     VAR
       e@1000 : Text;
@@ -127,6 +117,7 @@
       MESSAGE(e);
     END;
 
+    [External]
     PROCEDURE MarkAsError@4();
     VAR
       JobQueueEntry@1003 : Record 472;
@@ -145,6 +136,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE Duration@5() : Duration;
     BEGIN
       IF ("Start Date/Time" = 0DT) OR ("End Date/Time" = 0DT) THEN
@@ -153,9 +145,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-    }
     END.
   }
 }

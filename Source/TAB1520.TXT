@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
     VAR
       EventConditionsCaptionTxt@1000 : TextConst '@@@="%1 = Event description";DEU=Ereignisbedingungen - %1;ENU=Event Conditions - %1';
 
+    [Internal]
     PROCEDURE RunRequestPage@3(VAR ReturnFilters@1002 : Text;Filters@1001 : Text) : Boolean;
     BEGIN
       IF "Request Page ID" > 0 THEN
@@ -98,6 +99,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE CreateDefaultRequestPageFilters@6() : Text;
     VAR
       TableMetadata@1005 : Record 2000000136;
@@ -113,6 +115,7 @@
       EXIT(RequestPageParametersHelper.GetViewFromDynamicRequestPage(FilterPageBuilder,"Dynamic Req. Page Entity Name","Table ID"));
     END;
 
+    [External]
     PROCEDURE HasPredecessors@1() : Boolean;
     VAR
       WFEventResponseCombination@1000 : Record 1509;
@@ -122,6 +125,7 @@
       EXIT(NOT WFEventResponseCombination.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE MakeDependentOnAllEvents@2();
     VAR
       WorkflowEvent@1001 : Record 1520;
@@ -147,6 +151,7 @@
       WFEventResponseCombination.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE MakeIndependent@8();
     VAR
       WFEventResponseCombination@1002 : Record 1509;

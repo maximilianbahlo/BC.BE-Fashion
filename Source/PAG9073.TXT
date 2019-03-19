@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                  END;
                  SETFILTER("Due Date Filter",'<=%1',WORKDATE);
                  SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
                END;
 
     OnAfterGetRecord=BEGIN
@@ -90,6 +91,7 @@
                                              ENU=New Purchase Order];
                                   ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
                                              ENU=Purchase goods or services from a vendor.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 50;
                                   RunPageMode=Create }
                 }
@@ -98,6 +100,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl freigegebener Bestellungen an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of released purchase orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Released Purchase Orders";
                 DrillDownPageID=Purchase Order List }
 
@@ -169,7 +172,7 @@
                   { 33      ;0   ;Action    ;
                                   CaptionML=[DEU=Bankkontoabstimmung bearbeiten;
                                              ENU=Edit Bank Acc. Reconciliation];
-                                  ToolTipML=[DEU=Stimmt Banktransaktionen mit Bankposten ob, um sicherzustellen, dass Ihr Bankkonto in Dynamics NAV Ihre tatsächliche Liquidität anzeigt.;
+                                  ToolTipML=[DEU=Banktransaktionen mit Bankposten abstimmen, um sicherzustellen, dass Ihr Bankkonto in Dynamics NAV die tatsächliche Liquidität anzeigt.;
                                              ENU=Reconcile bank transactions with bank account ledger entries to ensure that your bank account in Dynamics NAV reflects your actual liquidity.];
                                   ApplicationArea=#Basic,#Suite;
                                   RunObject=Page 379 }
@@ -189,6 +192,21 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendors - Payment on Hold";
                 DrillDownPageID=Vendor List }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

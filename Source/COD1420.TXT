@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -121,6 +121,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DocExchStatusDrillDown@58(DocRecVariant@1000 : Variant);
     VAR
       DataTypeManagement@1002 : Codeunit 701;
@@ -176,7 +177,8 @@
                                 DATABASE::"Service Invoice Header",DATABASE::"Service Cr.Memo Header"]);
     END;
 
-    [Business]
+    [Integration]
+    [External]
     PROCEDURE OnDocExchStatusDrillDown@55(VAR DocRecRef@1000 : RecordRef;VAR Handled@1001 : Boolean);
     BEGIN
     END;

@@ -1,15 +1,15 @@
-﻿OBJECT Page 5097 Create To-do
+﻿OBJECT Page 5097 Create Task
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Aufgabe erstellen;
-               ENU=Create To-do];
+               ENU=Create Task];
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -32,11 +32,11 @@
              WizardOpportunityDescriptionEd := TRUE;
              WizardCampaignDescriptionEdita := TRUE;
              WizardContactNameEditable := TRUE;
-             TeamTodoEditable := TRUE;
+             TeamTaskEditable := TRUE;
            END;
 
     OnOpenPage=BEGIN
-                 IsOnMobile := CURRENTCLIENTTYPE = CLIENTTYPE::Phone;
+                 IsOnMobile := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
 
                  WizardContactNameEditable := FALSE;
                  WizardCampaignDescriptionEdita := FALSE;
@@ -44,7 +44,7 @@
 
                  IF SalesPurchPerson.GET(GETFILTER("Salesperson Code")) THEN BEGIN
                    SalespersonCodeEditable := FALSE;
-                   TeamTodoEditable := FALSE;
+                   TeamTaskEditable := FALSE;
                  END;
 
                  IF "Segment Description" <> '' THEN
@@ -72,7 +72,8 @@
                       CaptionML=[DEU=B&eenden;
                                  ENU=&Finish];
                       ToolTipML=[DEU=Beendet die Aufgabe.;
-                                 ENU=Finish the to-do.];
+                                 ENU=Finish the task.];
+                      ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Visible=IsOnMobile;
                       InFooterBar=Yes;
@@ -97,7 +98,9 @@
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
-                           ENU=Specifies the type of the To-do.];
+                           ENU=Specifies the type of the Task.];
+                OptionCaptionML=[DEU=" ,,Telefonanruf";
+                                 ENU=" ,,Phone Call"];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Type;
                 OnValidate=BEGIN
@@ -122,7 +125,7 @@
                                    END;
                                  GetAttendee(AttendeeTemp);
                                  CurrPage.AttendeeSubform.PAGE.SetAttendee(AttendeeTemp);
-                                 CurrPage.AttendeeSubform.PAGE.SetTodoFilter(SalespersonFilter,ContactFilter);
+                                 CurrPage.AttendeeSubform.PAGE.SetTaskFilter(SalespersonFilter,ContactFilter);
                                  CurrPage.AttendeeSubform.PAGE.UpdateForm;
                                END ELSE BEGIN
                                  ClearDefaultAttendeeInfo;
@@ -139,7 +142,7 @@
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Aufgabe an.;
-                           ENU=Specifies the description of the To-do.];
+                           ENU=Specifies the description of the Task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Description }
 
@@ -148,7 +151,7 @@
                 CaptionML=[DEU=Ganztägiges Ereignis;
                            ENU=All Day Event];
                 ToolTipML=[DEU=Gibt an, dass es sich bei der Aufgabe des Typs "Besprechung" um ein ganztägiges Ereignis handelt, d. h. eine Aktion, die mindestens 24 Stunden dauert.;
-                           ENU=Specifies that the To-do of the Meeting type is an all-day event, which is an activity that lasts 24 hours or longer.];
+                           ENU=Specifies that the Task of the Meeting type is an all-day event, which is an activity that lasts 24 hours or longer.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="All Day Event";
                 Enabled=AllDayEventEnable;
@@ -161,7 +164,7 @@
                 CaptionML=[DEU=Startdatum;
                            ENU=Start Date];
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe beginnen soll. Es gibt bestimmte Regeln für die Eingabe von Datumsangaben. Diese finden Sie unter "Vorgehensweise: Eingeben von Datums- und Uhrzeitwerten".;
-                           ENU=Specifies the date when the To-do should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
+                           ENU=Specifies the date when the Task should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Date }
 
@@ -170,7 +173,7 @@
                 CaptionML=[DEU=Startzeit;
                            ENU=Start Time];
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aufgabe des Typs "Besprechung" beginnen soll.;
-                           ENU=Specifies the time when the To-do of the Meeting type should be started.];
+                           ENU=Specifies the time when the Task of the Meeting type should be started.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Start Time";
                 Enabled=StartTimeEnable }
@@ -179,7 +182,7 @@
                 CaptionML=[DEU=Dauer;
                            ENU=Duration];
                 ToolTipML=[DEU=Gibt die Dauer der Aufgabe des Typs "Besprechung" an.;
-                           ENU=Specifies the duration of the To-do of the Meeting type.];
+                           ENU=Specifies the duration of the Task of the Meeting type.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Duration;
                 Enabled=DurationEnable }
@@ -189,7 +192,7 @@
                 CaptionML=[DEU=Enddatum;
                            ENU=Ending Date];
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe enden soll. Es gibt bestimmte Regeln für die Eingabe von Datumsangaben. Diese finden Sie unter "Vorgehensweise: Eingeben von Datums- und Uhrzeitwerten".;
-                           ENU=Specifies the date of when the To-do should end. There are certain rules for how dates should be entered. For more information, see How to: Enter Dates and Times.];
+                           ENU=Specifies the date of when the Task should end. There are certain rules for how dates should be entered. For more information, see How to: Enter Dates and Times.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Ending Date" }
 
@@ -198,20 +201,20 @@
                 CaptionML=[DEU=Endzeit;
                            ENU=Ending Time];
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aufgabe des Typs "Besprechung" enden soll.;
-                           ENU=Specifies the time of when the To-do of the Meeting type should end.];
+                           ENU=Specifies the time of when the Task of the Meeting type should end.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Ending Time";
                 Enabled=EndingTimeEnable }
 
     { 29  ;2   ;Field     ;
-                Name=TeamTodo;
+                Name=TeamTask;
                 CaptionML=[DEU=Teamaufgabe;
-                           ENU=Team To-do];
+                           ENU=Team Task];
                 ToolTipML=[DEU=Gibt an, ob die Aufgabe teamweit durchgeführt werden soll. Aktivieren Sie das Kontrollkästchen, um anzugeben, dass die Aufgabe für das gesamte Team gilt.;
-                           ENU=Specifies if the To-do is meant to be done team-wide. Select the check box to specify that the To-do applies to the entire Team.];
+                           ENU=Specifies if the Task is meant to be done team-wide. Select the check box to specify that the Task applies to the entire Team.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Team To-do";
-                Editable=TeamTodoEditable;
+                Editable=TeamTaskEditable;
                 OnValidate=BEGIN
                              IF NOT "Team To-do" THEN BEGIN
                                "Team Code" := '';
@@ -252,7 +255,7 @@
                 CaptionML=[DEU=Verkäufer;
                            ENU=Salesperson];
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the Salesperson assigned to the To-do.];
+                           ENU=Specifies the code of the Salesperson assigned to the Task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Salesperson Code";
                 Enabled=SalespersonCodeEnable;
@@ -262,7 +265,7 @@
                 CaptionML=[DEU=Team;
                            ENU=Team];
                 ToolTipML=[DEU=Gibt den Code des Teams an, dem die Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the Team to which the To-do is assigned.];
+                           ENU=Specifies the code of the Team to which the Task is assigned.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Team Code";
                 Enabled="Team To-do" OR NOT IsMeeting;
@@ -283,7 +286,8 @@
                 CaptionML=[DEU=Kampagne;
                            ENU=Campaign];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Kampagne für die Aufgabe an. Die Beschreibung wird von der Kampagnenkarte übernommen.;
-                           ENU=Specifies a description of the campaign that is related to the to-do. The description is copied from the campaign card.];
+                           ENU=Specifies a description of the campaign that is related to the task. The description is copied from the campaign card.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Wizard Campaign Description";
                 TableRelation=Campaign;
                 Importance=Additional;
@@ -306,7 +310,7 @@
                 CaptionML=[DEU=Verkaufschance;
                            ENU=Opportunity];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Verkaufschance für die Aufgabe an. Die Beschreibung wird von der Kampagnenkarte übernommen.;
-                           ENU=Specifies a description of the Opportunity that is related to the To-do. The description is copied from the Campaign card.];
+                           ENU=Specifies a description of the Opportunity that is related to the Task. The description is copied from the Campaign card.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Wizard Opportunity Description";
                 TableRelation=Opportunity;
@@ -329,9 +333,9 @@
                 Name=SegmentDesc;
                 Lookup=No;
                 CaptionML=[DEU=Aufgaben für Segmentkontakte erstellen;
-                           ENU=Create To-dos for Segment Contacts];
+                           ENU=Create Tasks for Segment Contacts];
                 ToolTipML=[DEU=Gibt eine Beschreibung des Segments für die Aufgabe an. Die Beschreibung wird von der Segmentkarte übernommen.;
-                           ENU=Specifies a description of the Segment related to the To-do. The description is copied from the Segment Card.];
+                           ENU=Specifies a description of the Segment related to the Task. The description is copied from the Segment Card.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Segment Description";
                 TableRelation="Segment Header";
@@ -354,7 +358,7 @@
                 CaptionML=[DEU=Priorität;
                            ENU=Priority];
                 ToolTipML=[DEU=Gibt die Priorität der Aufgabe an. Es sind drei Optionen verfügbar:;
-                           ENU=Specifies the priority of the To-do. There are three options:];
+                           ENU=Specifies the priority of the Task. There are three options:];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Priority;
                 Importance=Additional }
@@ -367,7 +371,7 @@
                            ENU=Specifies the Location where the Meeting will take place.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Location;
-                Importance=Additional;
+                Importance=Promoted;
                 Enabled=LocationEnable }
 
     { 20  ;1   ;Group     ;
@@ -394,7 +398,7 @@
                 CaptionML=[DEU=Einladungen nach Abschluss senden;
                            ENU=Send Invitation(s) on Finish];
                 ToolTipML=[DEU=Gibt an, ob die Besprechungseinladungsaufgabe bei Abschluss des Assistenten "Aufgabe erstellen" gesendet wird.;
-                           ENU=Specifies if the meeting invitation to-do will be sent when the Create To-do wizard is finished.];
+                           ENU=Specifies if the meeting invitation task will be sent when the Create Task wizard is finished.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Send on finish" }
 
@@ -413,8 +417,8 @@
                             }
 
     { 14  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den Sprachcode für die Aktivitätenvorlage an.;
-                           ENU=Specifies the Language Code for the Interaction Template.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Language Code";
                 Enabled=LanguageCodeEnable;
@@ -432,6 +436,8 @@
                 AssistEdit=Yes;
                 CaptionML=[DEU=Dateianhang;
                            ENU=Attachment];
+                ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the linked attachment is inherited or unique.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Attachment No." > 0;
                 Enabled=AttachmentEnable;
@@ -449,9 +455,9 @@
 
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Wiederkehrende Aufgabe;
-                           ENU=Recurring To-do];
-                ToolTipML=[DEU=Zeigt an, dass die Aufgabe regelmäßig ansteht.;
-                           ENU=Specifies that the To-do occurs periodically.];
+                           ENU=Recurring Task];
+                ToolTipML=[DEU=Gibt an, dass die Aufgabe regelmäßig ansteht.;
+                           ENU=Specifies that the Task occurs periodically.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Recurring;
                 OnValidate=BEGIN
@@ -463,7 +469,7 @@
                 CaptionML=[DEU=Wiederholungsrate;
                            ENU=Recurring Date Interval];
                 ToolTipML=[DEU=Gibt die Datumsformel an, mit der eine wiederkehrende Aufgabe automatisch einem Verkäufer oder Team zugewiesen wird.;
-                           ENU=Specifies the date formula to assign automatically a recurring To-do to a Salesperson or Team.];
+                           ENU=Specifies the date formula to assign automatically a recurring Task to a Salesperson or Team.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Recurring Date Interval";
                 Enabled=RecurringDateIntervalEnable }
@@ -472,7 +478,7 @@
                 CaptionML=[DEU=Ab Datum berechnen;
                            ENU=Calculate from Date];
                 ToolTipML=[DEU=Gibt das Datum an, das zur Berechnung des Datums verwendet wird, an dem die nächste Aufgabe abgeschlossen sein soll.;
-                           ENU=Specifies the date to use to calculate the date on which the next To-do should be completed.];
+                           ENU=Specifies the date to use to calculate the date on which the next Task should be completed.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Calc. Due Date From";
                 Enabled=CalcDueDateFromEnable }
@@ -490,9 +496,10 @@
       Opp@1008 : Record 5092;
       SegHeader@1009 : Record 5076;
       AttendeeTemp@1012 : TEMPORARY Record 5199;
+      ClientTypeManagement@1003 : Codeunit 4;
       SalespersonFilter@1026 : Code[10];
       ContactFilter@1030 : Code[20];
-      TeamTodoEditable@19073246 : Boolean INDATASET;
+      TeamTaskEditable@19073246 : Boolean INDATASET;
       WizardContactNameEditable@19024232 : Boolean INDATASET;
       WizardCampaignDescriptionEdita@19073396 : Boolean INDATASET;
       WizardOpportunityDescriptionEd@19027967 : Boolean INDATASET;

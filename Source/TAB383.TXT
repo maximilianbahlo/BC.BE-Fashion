@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -95,10 +95,10 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 24  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 24  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 25  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 25  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 26  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
@@ -106,15 +106,15 @@
                                                               ENU=Tax Area Code] }
     { 27  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 28  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 28  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
     { 29  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 30  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 30  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 31  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 31  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 32  ;   ;Additional-Currency Amount;Decimal ;CaptionML=[DEU=Betrag (BW);
@@ -146,20 +146,6 @@
                                                    CaptionML=[DEU=Steuerzuständigkeitscode;
                                                               ENU=Tax Jurisdiction Code];
                                                    Editable=No }
-    { 5157802;;VAT Entry Global Dim. 1;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 1;
-                                                              ENU=VAT Entry Global Dim. 1];
-                                                   Description=DC }
-    { 5157803;;VAT Entry Global Dim. 2;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 2;
-                                                              ENU=VAT Entry Global Dim. 2];
-                                                   Description=DC }
-    { 5157804;;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
-                                                              ENU=VAT Entry No.];
-                                                   Description=DC }
-    { 5157805;;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
-                                                   CaptionML=[DEU=Dimensionssatz-ID;
-                                                              ENU=Dimension Set ID];
-                                                   Description=DC;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -188,10 +174,8 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5157802 : Integer;
-      FinanceTools@5157803 : Codeunit 5158000;
 
+    [External]
     PROCEDURE InsertDtldCVLedgEntry@53(VAR DtldCVLedgEntryBuf@1000 : Record 383;VAR CVLedgEntryBuf@1001 : Record 382;InsertZeroAmout@1004 : Boolean);
     VAR
       NewDtldCVLedgEntryBuf@1002 : Record 383;
@@ -241,15 +225,6 @@
       DtldCVLedgEntryBuf.SETRANGE(
         "Tax Jurisdiction Code",NewDtldCVLedgEntryBuf."Tax Jurisdiction Code");
 
-      // gbedv DC -------------------------------------------------- BEGIN
-      IF FinanceTools.GetPostAtOnce THEN BEGIN
-        NewDtldCVLedgEntryBuf."Entry No." := NextDtldBufferEntryNo;
-        NextDtldBufferEntryNo := NextDtldBufferEntryNo + 1;
-        DtldCVLedgEntryBuf := NewDtldCVLedgEntryBuf;
-        DtldCVLedgEntryBuf.INSERT;
-        FinanceTools.SetPostAtOnce(FALSE);
-      END ELSE
-      // gbedv DC -------------------------------------------------- END
       IF DtldCVLedgEntryBuf.FINDFIRST THEN BEGIN
         DtldCVLedgEntryBuf.Amount := DtldCVLedgEntryBuf.Amount + NewDtldCVLedgEntryBuf.Amount;
         DtldCVLedgEntryBuf."Amount (LCY)" :=
@@ -279,6 +254,7 @@
       DtldCVLedgEntryBuf.RESET;
     END;
 
+    [External]
     PROCEDURE CopyPostingGroupsFromVATEntry@1(VATEntry@1000 : Record 254);
     BEGIN
       "Gen. Posting Type" := VATEntry.Type;
@@ -292,6 +268,7 @@
       "Use Tax" := VATEntry."Use Tax";
     END;
 
+    [External]
     PROCEDURE CopyFromGenJnlLine@2(GenJnlLine@1000 : Record 81);
     BEGIN
       "Entry Type" := "Entry Type"::"Initial Entry";
@@ -308,8 +285,10 @@
       "Initial Entry Global Dim. 1" := GenJnlLine."Shortcut Dimension 1 Code";
       "Initial Entry Global Dim. 2" := GenJnlLine."Shortcut Dimension 2 Code";
       "Initial Document Type" := GenJnlLine."Document Type";
+      OnAfterCopyFromGenJnlLine(Rec,GenJnlLine);
     END;
 
+    [External]
     PROCEDURE InitFromGenJnlLine@7(GenJnlLine@1001 : Record 81);
     BEGIN
       INIT;
@@ -319,6 +298,7 @@
       "User ID" := USERID;
     END;
 
+    [External]
     PROCEDURE CopyFromCVLedgEntryBuf@20(CVLedgEntryBuf@1001 : Record 382);
     BEGIN
       "CV Ledger Entry No." := CVLedgEntryBuf."Entry No.";
@@ -330,6 +310,7 @@
       "Initial Document Type" := CVLedgEntryBuf."Document Type";
     END;
 
+    [External]
     PROCEDURE InitDtldCVLedgEntryBuf@26(GenJnlLine@1000 : Record 81;VAR CVLedgEntryBuf@1001 : Record 382;VAR DtldCVLedgEntryBuf@1002 : Record 383;EntryType@1009 : Option;AmountFCY@1003 : Decimal;AmountLCY@1004 : Decimal;AmountAddCurr@1005 : Decimal;AppliedEntryNo@1006 : Integer;RemainingPmtDiscPossible@1007 : Decimal;MaxPaymentTolerance@1008 : Decimal);
     BEGIN
       WITH DtldCVLedgEntryBuf DO BEGIN
@@ -346,6 +327,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindVATEntry@3(VAR VATEntry@1000 : Record 254;TransactionNo@1001 : Integer);
     BEGIN
       VATEntry.RESET;
@@ -356,16 +338,12 @@
       VATEntry.FINDFIRST;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromGenJnlLine@1001(VAR DtldCVLedgEntryBuffer@1000 : Record 383;GenJnlLine@1001 : Record 81);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      DC   15.10.13   Dimension Correction
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

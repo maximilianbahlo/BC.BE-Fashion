@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -125,13 +125,26 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5       ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Suite;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
                                 }
     }
@@ -170,16 +183,16 @@
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Budgetposten verknüpft ist.;
-                           ENU=Specifies the dimension value code that the budget entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=GlobalDimension1CodeVisible;
                 Enabled=GlobalDimension1CodeEnable }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Budgetposten verknüpft ist.;
-                           ENU=Specifies the dimension value code that the budget entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=GlobalDimension2CodeVisible;
@@ -220,6 +233,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Konzernmandanten an, mit dem der Budgetposten verknüpft ist.;
                            ENU=Specifies the code for the business unit that the budget entry is linked to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Business Unit Code";
                 Visible=FALSE }
 
@@ -230,11 +244,18 @@
                 SourceExpr=Amount }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer der Budgetzeile an.;
-                           ENU=Specifies the budget line's entry number.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Suite;
                 SourceExpr="Entry No.";
                 Editable=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -255,6 +276,7 @@
     VAR
       GLSetup@1000 : Record 98;
       GLBudgetName@1001 : Record 95;
+      DimensionSetIDFilter@1002 : Page 481;
       LowestModifiedEntryNo@1004 : Integer;
       GlobalDimension1CodeVisible@19028123 : Boolean INDATASET;
       GlobalDimension2CodeVisible@19054752 : Boolean INDATASET;
@@ -268,7 +290,7 @@
       BudgetDimension2CodeEnable@19071456 : Boolean INDATASET;
       BudgetDimension3CodeEnable@19074873 : Boolean INDATASET;
       BudgetDimension4CodeEnable@19060014 : Boolean INDATASET;
-      IsEditable@1002 : Boolean;
+      IsEditable@1003 : Boolean;
 
     LOCAL PROCEDURE GetFirstGLAcc@3(GLAccFilter@1000 : Text[250]) : Code[20];
     VAR

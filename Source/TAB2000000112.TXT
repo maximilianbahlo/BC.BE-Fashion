@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -35,6 +35,9 @@
                                                    OptionCaptionML=[DEU=Gestartet,Angehalten,Abgestürzt;
                                                                     ENU=Started,Stopped,Crashed];
                                                    OptionString=Started,Stopped,Crashed }
+    { 9   ;   ;Last Tenant Config Version;BigInteger;
+                                                   CaptionML=[DEU=Letzte Tenant-Konfigurationsversion;
+                                                              ENU=Last Tenant Config Version] }
   }
   KEYS
   {

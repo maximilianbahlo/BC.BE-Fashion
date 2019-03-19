@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,9 @@
                   Name=ProductionForecastName;
                   CaptionML=[DEU=Absatzplanungsname;
                              ENU=Production Forecast Name];
+                  ToolTipML=[DEU=Gibt den Namen der Absatzplanung an, in den die Posten kopiert werden sollen. Bevor Sie einen Absatzplanungsnamen auswählen können, muss dieser im Fenster "Absatzplanungsnamen" eingerichtet sein. Dieses öffnen Sie, indem Sie auf das Feld klicken.;
+                             ENU=Specifies the name of the production forecast to which you want to copy the entries. Before you can select a production forecast name, it must be set up in the Production Forecast Names window, which you open by clicking the field.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=ToProdForecastEntry."Production Forecast Name";
                   TableRelation="Production Forecast Name" }
 
@@ -88,6 +91,9 @@
                   Name=ItemNo;
                   CaptionML=[DEU=Artikelnr.;
                              ENU=Item No.];
+                  ToolTipML=[DEU=Gibt die Nummer des Artikels an, zu dem Posten kopiert werden sollen. Um die vorhandenen Artikelnummern anzuzeigen, klicken Sie auf das Feld.;
+                             ENU=Specifies the number of the item to which you want to copy the entries. To see the existing item numbers, click the field.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=ToProdForecastEntry."Item No.";
                   TableRelation=Item }
 
@@ -95,6 +101,9 @@
                   Name=LocationCode;
                   CaptionML=[DEU=Lagerortcode;
                              ENU=Location Code];
+                  ToolTipML=[DEU=Gibt einen Lagerort für die Absatzplanung an, zu der Sie Posten kopieren.;
+                             ENU=Specifies a location for the production forecast to which you are copying entries.];
+                  ApplicationArea=#Location;
                   SourceExpr=ToProdForecastEntry."Location Code";
                   TableRelation=Location }
 
@@ -102,12 +111,18 @@
                   Name=ComponentForecast;
                   CaptionML=[DEU=Komponentenabsatzplanung;
                              ENU=Component Forecast];
+                  ToolTipML=[DEU=Gibt an, ob der Posten für einen Komponentenartikel ist. Lassen Sie das Feld leer, wenn der Posten für Verkaufsartikel ist.;
+                             ENU=Specifies whether the entry is for a component item. Leave the field blank if the entry is for a sales item.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=ToProdForecastEntry."Component Forecast" }
 
       { 6   ;2   ;Field     ;
                   Name=DateChangeFormula;
                   CaptionML=[DEU=Datumswechsel Formel;
                              ENU=Date Change Formula];
+                  ToolTipML=[DEU=Gibt an, wie die Datumsangaben der kopierten Posten geändert werden. Verwenden Sie hierzu eine Datumsformel. Wenn Sie beispielsweise die Planung der letzten Woche in die laufende Woche kopieren möchten, verwenden Sie die Formel 1W (eine Woche).;
+                             ENU="Specifies how the dates on the entries that are copied will be changed. Use a date formula; for example, to copy last week's forecast to this week, use the formula 1W (one week)."];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=ChangeDateExpression }
 
     }

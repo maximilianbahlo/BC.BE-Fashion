@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,15 +25,15 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, für den Sie Buchungsarten einrichten möchten.;
-                           ENU=Specifies the code for the depreciation book for which you set up posting types.];
+                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das der Posten gebucht wird, wenn Sie im Feld "Art" für diesen Posten "Anlage" ausgewählt haben.;
+                           ENU=Specifies the code for the depreciation book to which the line will be posted if you have selected Fixed Asset in the Type field for this line.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depreciation Book Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anlagenbuchungsart an, die für die Einstellungen in dieser Zeile gültig ist.;
-                           ENU=Specifies the FA posting type for which the settings on the line are valid.];
+                ToolTipML=[DEU=Gibt die Buchungsart an, wenn Feld "Kontoart" den Eintrag "Anlage" enthält.;
+                           ENU=Specifies the posting type, if Account Type field contains Fixed Asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 

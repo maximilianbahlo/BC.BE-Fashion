@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,51 +24,61 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Arbeitszeitvorlage an.;
                            ENU=Specifies a code for the work-hour template.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeitvorlage an.;
                            ENU=Specifies a description of the work-hour template.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Montag an.;
                            ENU=Specifies the number of work-hours on Monday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Monday }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Dienstag an.;
                            ENU=Specifies the number of work-hours on Tuesday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Tuesday }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Mittwoch an.;
                            ENU=Specifies the number of work-hours on Wednesday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Wednesday }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Donnerstag an.;
                            ENU=Specifies the number of work-hours on Thursday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Thursday }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Freitag an.;
                            ENU=Specifies the number of work-hours on Friday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Friday }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Samstag an.;
                            ENU=Specifies the number of work-hours on Saturday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Saturday }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Arbeitsstunden am Sonntag an.;
                            ENU=Specifies the number of work-hours on Sunday.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Sunday }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtanzahl der Stunden pro Woche für diese Arbeitszeitvorlage an.;
                            ENU=Specifies the total number of work-hours per week for the work-hour template.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Total per Week" }
 
     { 1900000007;0;Container;

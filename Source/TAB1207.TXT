@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,6 +62,7 @@
     VAR
       CloseQst@1000 : TextConst 'DEU=Falls Sie die Sammlung schließen, können Sie die Zahlungen in der Sammlung nicht registrieren. Möchten Sie die Sammlung dennoch schließen?;ENU=If you close the collection, you will not be able to register the payments from the collection. Do you want to close the collection anyway?';
 
+    [External]
     PROCEDURE CreateNew@1(NewIdentifier@1000 : Code[20];NewBankAccountNo@1001 : Code[20];PartnerType@1002 : Option);
     BEGIN
       RESET;
@@ -78,6 +79,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE CloseCollection@2();
     VAR
       DirectDebitCollectionEntry@1000 : Record 1208;
@@ -98,6 +100,7 @@
       DirectDebitCollectionEntry.MODIFYALL(Status,DirectDebitCollectionEntry.Status::Rejected);
     END;
 
+    [Internal]
     PROCEDURE Export@5();
     VAR
       DirectDebitCollectionEntry@1000 : Record 1208;
@@ -107,6 +110,7 @@
         DirectDebitCollectionEntry.ExportSEPA;
     END;
 
+    [External]
     PROCEDURE HasPaymentFileErrors@4() : Boolean;
     VAR
       GenJnlLine@1000 : Record 81;
@@ -115,6 +119,7 @@
       EXIT(GenJnlLine.HasPaymentFileErrorsInBatch);
     END;
 
+    [External]
     PROCEDURE SetStatus@3(NewStatus@1000 : Option);
     BEGIN
       LOCKTABLE;
@@ -123,6 +128,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE DeletePaymentFileErrors@6();
     VAR
       DirectDebitCollectionEntry@1000 : Record 1208;

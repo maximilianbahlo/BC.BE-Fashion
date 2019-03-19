@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
 
                  SetRespCenterFilter;
                  SETRANGE("Date Filter",0D,WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
                END;
 
   }
@@ -39,21 +40,33 @@
                   { 4       ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Serviceauftrag;
                                              ENU=New Service Order];
+                                  ToolTipML=[DEU="Einen Auftrag für bestimmte Servicearbeiten erstellen, die am Artikel eines Debitors auszuführen sind. ";
+                                             ENU="Create an order for specific service work to be performed on a customer's item. "];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 5900;
                                   Image=Document;
                                   RunPageMode=Create }
                   { 1       ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Serviceartikel;
                                              ENU=New Service Item];
+                                  ToolTipML=[DEU=Einen Artikel einrichten, der den Computer eines Kunden darstellt, der von Ihnen gewartet wird.;
+                                             ENU=Set up an item that represents a customer's machine that you perform service on.];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 5980;
                                   RunPageMode=Create }
                   { 3       ;0   ;Action    ;
                                   CaptionML=[DEU=Einsatzplanung bearbeiten;
                                              ENU=Edit Dispatch Board];
+                                  ToolTipML=[DEU=Das Servicereaktionsdatum, die Reaktionszeit, Priorität, Auftrags-, Debitoren- und Vertragsnummer, den Servicegebietscode, die Anzahl der Zuordnungen und das Auftragsdatum anzeigen oder bearbeiten.;
+                                             ENU=View or edit the service response date, response time, priority, order number, customer number, contract number, service zone code, number of allocations, and order date.];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 6000 }
                   { 11      ;0   ;Action    ;
                                   CaptionML=[DEU=Serviceaufgaben bearbeiten;
                                              ENU=Edit Service Tasks];
+                                  ToolTipML=[DEU=Informationen zu Serviceartikel in Serviceaufträgen anzeigen oder bearbeiten, z. B. den Reparaturstatus, die Reaktionszeit und den Servicelagerfachcode.;
+                                             ENU=View or edit information on service items in service orders, for example, repair status, response time and service shelf number.];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 5915 }
                 }
                  }
@@ -61,18 +74,21 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Serviceaufträgen in Bearbeitung an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of in process service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Orders - in Process";
                 DrillDownPageID=Service Orders }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl fertig gestellter Serviceaufträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the finished service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Orders - Finished";
                 DrillDownPageID=Service Orders }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl inaktiver Serviceaufträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inactive service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Orders - Inactive";
                 DrillDownPageID=Service Orders }
 
@@ -85,11 +101,17 @@
                   { 16      ;0   ;Action    ;
                                   CaptionML=[DEU=Neues Serviceangebot;
                                              ENU=New Service Quote];
+                                  ToolTipML=[DEU="Einen Auftrag für ein Angebot für bestimmte Servicearbeiten erstellen, die am Artikel eines Debitors auszuführen sind. ";
+                                             ENU="Create an to offer to a customer to perform specific service work on a customer's item. "];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 5964;
                                   RunPageMode=Create }
                   { 17      ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Serviceauftrag;
                                              ENU=New Service Order];
+                                  ToolTipML=[DEU="Einen Auftrag für bestimmte Servicearbeiten erstellen, die am Artikel eines Debitors auszuführen sind. ";
+                                             ENU="Create an order for specific service work to be performed on a customer's item. "];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 5900;
                                   Image=Document;
                                   RunPageMode=Create }
@@ -99,6 +121,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl offener Serviceangebote an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of open service quotes that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Open Service Quotes";
                 DrillDownPageID=Service Quotes }
 
@@ -111,11 +134,17 @@
                   { 25      ;0   ;Action    ;
                                   CaptionML=[DEU=Neues Servicevertragsangebot;
                                              ENU=New Service Contract Quote];
+                                  ToolTipML=[DEU="Vereinbarung mit einem Debitor zur Ausführung von Servicearbeiten am Artikel des Kunden anbieten. ";
+                                             ENU="Offer an agreement with a customer to perform service on the customer's item. "];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 6053;
                                   RunPageMode=Create }
                   { 26      ;0   ;Action    ;
                                   CaptionML=[DEU=Neuer Servicevertrag;
                                              ENU=New Service Contract];
+                                  ToolTipML=[DEU="Vereinbarung mit einem Debitor zur Ausführung von Servicearbeiten am Artikel des Kunden erstellen. ";
+                                             ENU="Create an agreement with a customer to perform service on the customer's item. "];
+                                  ApplicationArea=#Service;
                                   RunObject=Page 6050;
                                   RunPageMode=Create }
                 }
@@ -124,14 +153,31 @@
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl offener Servicevertragsangebote an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of open service contract quotes that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Open Service Contract Quotes";
                 DrillDownPageID=Service Contract Quotes }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl ablaufender Serviceverträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of service contracts set to expire that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Contracts to Expire";
                 DrillDownPageID=Service Contracts }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

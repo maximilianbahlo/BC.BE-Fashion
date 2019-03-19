@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846,NAVDE11.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,14 +26,25 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigt oder ändert detaillierte Informationen über den MwSt.-Bericht.;
-                                 ENU=View or change detailed information about the VAT report.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Basic,#Suite;
                       Image=EditLines;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"VAT Report",Rec);
                                END;
                                 }
+      { 3       ;1   ;Action    ;
+                      Name=Report Setup;
+                      CaptionML=[DEU=Berichtseinrichtung;
+                                 ENU=Report Setup];
+                      ToolTipML=[DEU=Gibt die Einrichtung an, die für die Übermittlung des MwSt.-Berichtes verwendet wird.;
+                                 ENU=Specifies the setup that will be used for the VAT reports submission.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 743;
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=Setup }
     }
   }
   CONTROLS
@@ -45,8 +56,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die eindeutige Nummer für den MwSt.-Bericht an.;
-                           ENU=Specifies the unique number for the VAT report.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 

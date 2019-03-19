@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,FN7.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,8 @@
     VAR
       Text000@1000 : TextConst 'DEU=Der Herkunftsbeleg wurde nicht angegeben.;ENU=The Source Document is not defined.';
 
-    PROCEDURE GetSourceDocument@2(SourceType@1001 : Integer;SourceSubtype@1002 : '0,1,2,3,4,5,6,7,8,9,10') : Integer;
+    [External]
+    PROCEDURE GetSourceDocument@2(SourceType@1001 : Integer;SourceSubtype@1002 : Integer) : Integer;
     VAR
       SourceDocument@1000 : ',S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv. Order,Job Jnl.,Assembly Consumption,Assembly Order';
     BEGIN
@@ -74,16 +75,11 @@
           END;
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
-
-        // Fashion...
-        DATABASE::"Advice Line":
-          EXIT(SourceDocument::"Outb. Transfer");
-        // ...Fashion
-
       END;
       ERROR(Text000);
     END;
 
+    [External]
     PROCEDURE GetSourceType@1(WhseWkshLine@1000 : Record 7326) SourceType : Integer;
     BEGIN
       WITH WhseWkshLine DO
@@ -103,7 +99,8 @@
         END;
     END;
 
-    PROCEDURE GetOutboundDocLineQtyOtsdg@3(SourceType@1006 : Integer;SourceSubType@1005 : '0,1,2,3,4,5,6,7,8,9,10';SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;VAR QtyOutstanding@1000 : Decimal;VAR QtyBaseOutstanding@1001 : Decimal);
+    [External]
+    PROCEDURE GetOutboundDocLineQtyOtsdg@3(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;VAR QtyOutstanding@1000 : Decimal;VAR QtyBaseOutstanding@1001 : Decimal);
     VAR
       WhseShptLine@1009 : Record 7321;
     BEGIN
@@ -124,7 +121,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetSrcDocLineQtyOutstanding@7(SourceType@1006 : Integer;SourceSubType@1005 : '0,1,2,3,4,5,6,7,8,9,10';SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;VAR QtyOutstanding@1001 : Decimal;VAR QtyBaseOutstanding@1000 : Decimal);
+    LOCAL PROCEDURE GetSrcDocLineQtyOutstanding@7(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;VAR QtyOutstanding@1001 : Decimal;VAR QtyBaseOutstanding@1000 : Decimal);
     VAR
       SalesLine@1008 : Record 37;
       PurchaseLine@1009 : Record 39;

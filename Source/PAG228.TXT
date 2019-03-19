@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,8 +31,8 @@
                       Name=ShowMatrix;
                       CaptionML=[DEU=Matrix anzeigen;
                                  ENU=Show Matrix];
-                      ToolTipML=[DEU=Öffnet das Matrixfenster, um die festgelegten Werte anzuzeigen.;
-                                 ENU=Open the matrix window to see the specifies values.];
+                      ToolTipML=[DEU=Öffnet das Matrixfenster, um die Daten entsprechend den festgelegten Werten anzuzeigen.;
+                                 ENU=Open the matrix window to see data according to the specified values.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -49,20 +49,6 @@
                                  ResGrpPerJobFormWithMatrix.RUNMODAL;
                                END;
                                 }
-      { 9       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      ApplicationArea=#Jobs;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 SetColumns(SetWanted::Next);
-                               END;
-                                }
       { 8       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
@@ -75,6 +61,20 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  SetColumns(SetWanted::Previous);
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted::Next);
                                END;
                                 }
     }
@@ -166,6 +166,7 @@
       DateFilter := ResRec2.GETFILTER("Date Filter");
     END;
 
+    [Internal]
     PROCEDURE SetColumns@7(SetWanted@1001 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

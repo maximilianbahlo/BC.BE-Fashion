@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,9 +13,13 @@
     OnPreReport=VAR
                   AccSchedName@1000 : Record 84;
                   SelectedDim@1001 : Record 369;
+                  AnalysisView@1002 : Record 363;
                 BEGIN
                   IF AnalysisViewCode = '' THEN
                     ERROR(Text000);
+
+                  AnalysisView.GET(AnalysisViewCode);
+                  CODEUNIT.RUN(CODEUNIT::"Update Analysis View",AnalysisView);
 
                   GetAccountSource;
 
@@ -178,7 +182,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 28  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 30  ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -710,6 +714,7 @@
                    IF GLSetup."Additional Reporting Currency" = '' THEN
                      UseAmtsInAddCurr := FALSE;
 
+                   TransferValues;
                    UpdateColumnDim;
                    GetAccountSource;
                  END;
@@ -729,6 +734,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Analyseansichtscode;
                              ENU=Analysis View Code];
+                  ToolTipML=[DEU=Gibt den Code der Analyseansicht an, zu der der Filter gehört.;
+                             ENU=Specifies the code for the analysis view that the filter belongs to.];
+                  ApplicationArea=#Suite;
                   SourceExpr=AnalysisViewCode;
                   TableRelation="Analysis View".Code;
                   OnValidate=BEGIN
@@ -750,6 +758,9 @@
                   Name=IncludeDimensions;
                   CaptionML=[DEU=Dimensionen einbeziehen;
                              ENU=Include Dimensions];
+                  ToolTipML=[DEU=Gibt ein Feld an, das automatisch ausgefüllt wird, wenn Sie das Feld "Analyseansichtscode" auswählen.;
+                             ENU=Specifies a field that is automatically filled in, when you select the Analysis View Code field.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -768,6 +779,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Spaltenlayoutname;
                              ENU=Column Layout Name];
+                  ToolTipML=[DEU=Legt den Namen des Spaltenlayouts fest, das in dem Fenster verwendet werden soll.;
+                             ENU=Specifies the name of the column layout that you want to use in the window.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ColumnLayoutName;
                   TableRelation="Column Layout Name".Name;
                   OnValidate=BEGIN
@@ -784,6 +798,9 @@
                   Name=DtFilter;
                   CaptionML=[DEU=Datumsfilter;
                              ENU=Date Filter];
+                  ToolTipML=[DEU=Gibt einen Filter an, mit dem die Posten nach Datum gefiltert werden. Sie können ein bestimmtes Datum oder ein Zeitintervall eingeben.;
+                             ENU=Specifies a filter, that will filter entries by date. You can enter a particular date or a time interval.];
+                  ApplicationArea=#Suite;
                   SourceExpr=DateFilter;
                   OnValidate=VAR
                                ApplicationManagement@1001 : Codeunit 1;
@@ -799,6 +816,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Finanzbudgetname;
                              ENU=G/L Budget Name];
+                  ToolTipML=[DEU=Gibt das Budget an, auf dem der Bericht basiert. Dieses Feld wird verwendet, wenn Sie im Feld "Spaltenlayout" ein Spaltenlayout gewählt haben, das Budgetposten umfasst.;
+                             ENU=Specifies the budget that the report is based on. This field is used if you have specified a column layout in the Column Layout Name field that includes budget figures.];
+                  ApplicationArea=#Suite;
                   SourceExpr=GLBudgetName;
                   TableRelation="G/L Budget Name" }
 
@@ -806,6 +826,9 @@
                   Name=CashFlowForecastNo;
                   CaptionML=[DEU=Cashflowplanungsnr.;
                              ENU=Cash Flow Forecast No.];
+                  ToolTipML=[DEU="Gibt die Cashflowplanungsanzahl an, auf der der Bericht basiert, wenn Sie den Analyseansichtscode für Cashflow eingegeben haben. ";
+                             ENU="Specifies the cash flow forecast number that the report is based on, when you have entered the Analysis View Code for cash flow. "];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CashFlowForecastNo;
                   TableRelation="Cash Flow Forecast";
                   Editable=CashFlowEditable }
@@ -814,6 +837,9 @@
                   Name=PrintEmptyLines;
                   CaptionML=[DEU=Leere Zeilen drucken;
                              ENU=Print Empty Lines];
+                  ToolTipML=[DEU=Gibt an, ob Dimensionen oder Dimensionswerte mit einem Nullsaldo in den Bericht einbezogen werden sollen.;
+                             ENU=Specifies if you want the report to include dimensions and dimension values that have a balance equal to zero.];
+                  ApplicationArea=#Suite;
                   SourceExpr=PrintEmptyLines;
                   MultiLine=Yes }
 
@@ -821,6 +847,9 @@
                   Name=ShowAmountsInAddRepCurrency;
                   CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                              ENU=Show Amounts in Add. Reporting Currency];
+                  ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
+                             ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
 
@@ -1367,13 +1396,48 @@
       END;
     END;
 
+    LOCAL PROCEDURE TransferValues@8();
+    VAR
+      AnalysisView@1000 : Record 363;
+      ColumnLayoutNameRec@1001 : Record 333;
+    BEGIN
+      IF AnalysisViewCode <> '' THEN
+        IF NOT AnalysisView.GET(AnalysisViewCode) THEN
+          AnalysisViewCode := '';
+
+      IF AnalysisViewCode = '' THEN
+        IF AnalysisView.FINDFIRST THEN
+          AnalysisViewCode := AnalysisView.Code;
+
+      AnalysisView.SetSkipConfirmationDialogue;
+      IF AnalysisViewCode <> '' THEN BEGIN
+        IF AnalysisView."Dimension 1 Code" = '' THEN
+          AnalysisView.VALIDATE("Dimension 1 Code",GLSetup."Global Dimension 1 Code");
+        IF AnalysisView."Dimension 2 Code" = '' THEN
+          AnalysisView.VALIDATE("Dimension 2 Code",GLSetup."Global Dimension 2 Code");
+        AnalysisView.MODIFY;
+
+        GetAccountSource;
+        IF AccountSource = AccountSource::"G/L Account" THEN
+          DimSelectionBuf.SetDimSelectionLevelGLAccAutoSet(3,REPORT::"Dimensions - Total",AnalysisViewCode,ColumnDim);
+      END;
+
+      IF ColumnLayoutName <> '' THEN
+        IF NOT ColumnLayoutNameRec.GET(AnalysisViewCode) THEN
+          ColumnLayoutName := '';
+
+      IF ColumnLayoutName = '' THEN
+        IF ColumnLayoutNameRec.FINDFIRST THEN
+          ColumnLayoutName := ColumnLayoutNameRec.Name;
+    END;
+
     BEGIN
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

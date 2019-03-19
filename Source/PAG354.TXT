@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,11 +43,17 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum der in der Zeile definierten Periode entsprechend dem Lagerbestandsumsatz im Geschäftsjahr bis Datum an.;
+                           ENU=Specifies the start date of the period defined on the line, related to year-to-date inventory turnover.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Start" }
 
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen der in der Zeile definierten Periode entsprechend des Lagerbestandsumsatzes im Geschäftsjahr bis Datum an.;
+                           ENU=Specifies the name of the period defined on the line, related to year-to-date inventory turnover.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -55,6 +61,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Einkauf (Menge);
                            ENU=Purchases (Qty.)];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels eingekauft wurden. Die Anwendung berechnet und aktualisiert den Inhalt des Feldes automatisch, wobei das Feld "Fakturierte Menge" in der Tabelle "Artikelposten" für die Posten des Typs "Einkauf" verwendet wird.;
+                           ENU=Specifies how many units of the item have been purchased. The program automatically calculates and updates the contents of the field, using the Invoiced Quantity field in the Item Ledger Entry table for those entries of the Purchase type.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Purchases (Qty.)";
                 OnDrillDown=BEGIN
@@ -67,6 +76,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Einkauf (MW);
                            ENU=Purchases (LCY)];
+                ToolTipML=[DEU=Gibt den gesamten Einkaufsbetrag in MW für den gekauften Artikel an. Die Anwendung berechnet und aktualisiert den Inhalt dieses Feldes mithilfe des Feldes "Verkaufsbetrag (tatsächl.)" in der Tabelle "Wertposten" für alle als Einkäufe gebuchten Posten automatisch.;
+                           ENU=Specifies the total purchase amount, in LCY, of the item that has been purchased. The program automatically calculates and updates the contents of the field, using the Sales Amount (Actual) field in the Value Entry table for those entries that have been posted as purchases.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Item."Purchases (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -79,6 +91,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Verkauf (Menge);
                            ENU=Sales (Qty.)];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels verkauft wurden. Die Anwendung berechnet und aktualisiert den Inhalt des Feldes automatisch, wobei das Feld "Fakturierte Menge" in der Tabelle "Artikelposten" für die Posten des Typs "Verkauf" verwendet wird.;
+                           ENU=Specifies how many units of the item have been sold. The program automatically calculates and updates the contents of the field, using the Invoiced Quantity field in the Item Ledger Entry table for those entries of the Sales type.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=Item."Sales (Qty.)";
                 OnDrillDown=BEGIN
@@ -91,6 +106,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Verkauf (MW);
                            ENU=Sales (LCY)];
+                ToolTipML=[DEU=Gibt den gesamten Verkaufsbetrag in MW für den verkauften Artikel an. Die Anwendung berechnet und aktualisiert den Inhalt dieses Feld mithilfe des Feldes "Verkaufsbetrag (tatsächl.)" in der Tabelle "Wertposten" für alle als Verkäufe gebuchten Posten automatisch.;
+                           ENU=Specifies the sales amount, in LCY, of the item that has been sold. The program automatically calculates and updates the contents of the field, using the Sales Amount (Actual) field in the Value Entry table for those entries that have been posted as sales.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Item."Sales (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -107,6 +125,7 @@
       PeriodType@1003 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       AmountType@1004 : 'Net Change,Balance at Date';
 
+    [External]
     PROCEDURE Set@1(VAR NewItem@1000 : Record 27;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       Item.COPY(NewItem);

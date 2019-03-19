@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
                                                 IF PurchLine.HASLINKS THEN
                                                   PurchLine.DELETELINKS;
 
+                                                OnBeforePurchLineDelete(PurchLine);
                                                 PurchLine.DELETE;
                                               END ELSE
                                                 AllLinesDeleted := FALSE;
@@ -155,6 +156,11 @@
           MODIFY;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchLineDelete@1002(VAR PurchLine@1000 : Record 39);
+    BEGIN
     END;
 
     BEGIN

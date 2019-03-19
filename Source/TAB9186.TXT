@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -57,12 +57,14 @@
     VAR
       TextMemoToBeTruncatedMsg@1000 : TextConst 'DEU=Die Länge des von Ihnen eingegebenen Texts beträgt %1. Die maximale Länge beträgt %2. Der Text wurde auf diese Länge gekürzt.;ENU=The length of the text that you entered is %1. The maximum length is %2. The text has been truncated to this length.';
 
+    [External]
     PROCEDURE GetMemo@2(CodeIn@1002 : Code[10];LanguageCode@1000 : Code[10]) : Text;
     BEGIN
       IF GET(CodeIn,LanguageCode) THEN
         EXIT(GetMemoText)
     END;
 
+    [External]
     PROCEDURE SetMemo@3(CodeIn@1003 : Code[10];LanguageCode@1000 : Code[10];MemoIn@1001 : Text);
     BEGIN
       IF GET(CodeIn,LanguageCode) THEN BEGIN
@@ -76,11 +78,13 @@
       END
     END;
 
+    [External]
     PROCEDURE GetMemoText@1() : Text;
     BEGIN
       EXIT(Memo1 + Memo2 + Memo3 + Memo4 + Memo5 + Memo6 + Memo7 + Memo8 + Memo9 + Memo10)
     END;
 
+    [External]
     PROCEDURE SetMemoText@5(MemoIn@1000 : Text);
     BEGIN
       IF STRLEN(MemoIn) > GetMaxMemoLength THEN BEGIN

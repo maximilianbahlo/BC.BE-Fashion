@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
       DeleteItemTracking@1026 : Boolean;
       ItemTrkgAlreadyOverruled@1025 : Boolean;
 
+    [External]
     PROCEDURE CreateReservation@1(SalesLine@1000 : Record 37;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20]);
     VAR
       ShipmentDate@1007 : Date;
@@ -89,6 +90,12 @@
       SetFromType := 0;
     END;
 
+    LOCAL PROCEDURE CreateBindingReservation@32(SalesLine@1000 : Record 37;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal);
+    BEGIN
+      CreateReservation(SalesLine,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
+    END;
+
+    [External]
     PROCEDURE CreateReservationSetFrom@7(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -106,26 +113,27 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetBinding@8(Binding@1000 : ' ,Order-to-Order');
     BEGIN
       CreateReservEntry.SetBinding(Binding);
     END;
 
+    [External]
     PROCEDURE SetDisallowCancellation@24(DisallowCancellation@1000 : Boolean);
     BEGIN
       CreateReservEntry.SetDisallowCancellation(DisallowCancellation);
     END;
 
+    [External]
     PROCEDURE FilterReservFor@12(VAR FilterReservEntry@1000 : Record 337;SalesLine@1001 : Record 37);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Sales Line");
-      FilterReservEntry.SETRANGE("Source Subtype",SalesLine."Document Type");
-      FilterReservEntry.SETRANGE("Source ID",SalesLine."Document No.");
-      FilterReservEntry.SETRANGE("Source Batch Name",'');
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",0);
-      FilterReservEntry.SETRANGE("Source Ref. No.",SalesLine."Line No.");
+      FilterReservEntry.SetSourceFilter(
+        DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",FALSE);
+      FilterReservEntry.SetSourceFilter2('',0);
     END;
 
+    [External]
     PROCEDURE ReservQuantity@21(SalesLine@1001 : Record 37;VAR QtyToReserve@1002 : Decimal;VAR QtyToReserveBase@1003 : Decimal);
     BEGIN
       CASE SalesLine."Document Type" OF
@@ -146,12 +154,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE Caption@30(SalesLine@1001 : Record 37) CaptionText@1000 : Text[80];
     BEGIN
       CaptionText :=
         STRSUBSTNO('%1 %2 %3',SalesLine."Document Type",SalesLine."Document No.",SalesLine."No.");
     END;
 
+    [External]
     PROCEDURE FindReservEntry@4(SalesLine@1000 : Record 37;VAR ReservEntry@1001 : Record 337) : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -159,6 +169,7 @@
       EXIT(ReservEntry.FINDLAST);
     END;
 
+    [External]
     PROCEDURE ReservEntryExist@17(SalesLine@1000 : Record 37) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
@@ -168,6 +179,7 @@
       EXIT(NOT ReservEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE VerifyChange@59(VAR NewSalesLine@1000 : Record 37;VAR OldSalesLine@1001 : Record 37);
     VAR
       SalesLine@1005 : Record 37;
@@ -203,6 +215,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@2(VAR NewSalesLine@1000 : Record 37;VAR OldSalesLine@1001 : Record 37);
     VAR
       SalesLine@1002 : Record 37;
@@ -236,6 +249,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferSalesLineToItemJnlLine@35(VAR SalesLine@1000 : Record 37;VAR ItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal;VAR CheckApplFromItemEntry@1004 : Boolean;OnlyILEReservations@1005 : Boolean) : Decimal;
     VAR
       OldReservEntry@1003 : Record 337;
@@ -256,15 +270,12 @@
           CreateReservEntry.SetNewSerialLotNo(ItemJnlLine."Serial No.",ItemJnlLine."Lot No.");
           CreateReservEntry.SetOverruleItemTracking(NOT ItemTrkgAlreadyOverruled);
           // Try to match against Item Tracking on the sales order line:
-          OldReservEntry.SETRANGE("Serial No.",ItemJnlLine."Serial No.");
-          OldReservEntry.SETRANGE("Lot No.",ItemJnlLine."Lot No.");
+          OldReservEntry.SetTrackingFilterFromItemJnlLine(ItemJnlLine);
           IF OldReservEntry.ISEMPTY THEN
             EXIT(TransferQty);
         END;
 
-      ItemJnlLine.TESTFIELD("Item No.",SalesLine."No.");
-      ItemJnlLine.TESTFIELD("Variant Code",SalesLine."Variant Code");
-      ItemJnlLine.TESTFIELD("Location Code",SalesLine."Location Code");
+      ItemJnlLine.TestItemFields(SalesLine."No.",SalesLine."Variant Code",SalesLine."Location Code");
 
       IF TransferQty = 0 THEN
         EXIT;
@@ -274,9 +285,7 @@
 
       IF ReservEngineMgt.InitRecordSet(OldReservEntry) THEN BEGIN
         REPEAT
-          OldReservEntry.TESTFIELD("Item No.",SalesLine."No.");
-          OldReservEntry.TESTFIELD("Variant Code",SalesLine."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",SalesLine."Location Code");
+          OldReservEntry.TestItemFields(SalesLine."No.",SalesLine."Variant Code",SalesLine."Location Code");
 
           IF ItemJnlLine."Assemble to Order" THEN
             OldReservEntry."Appl.-to Item Entry" :=
@@ -306,6 +315,7 @@
       EXIT(TransferQty);
     END;
 
+    [External]
     PROCEDURE TransferSaleLineToSalesLine@31(VAR OldSalesLine@1000 : Record 37;VAR NewSalesLine@1001 : Record 37;TransferQty@1002 : Decimal);
     VAR
       OldReservEntry@1003 : Record 337;
@@ -317,9 +327,7 @@
 
       OldReservEntry.Lock;
 
-      NewSalesLine.TESTFIELD("No.",OldSalesLine."No.");
-      NewSalesLine.TESTFIELD("Variant Code",OldSalesLine."Variant Code");
-      NewSalesLine.TESTFIELD("Location Code",OldSalesLine."Location Code");
+      NewSalesLine.TestItemFields(OldSalesLine."No.",OldSalesLine."Variant Code",OldSalesLine."Location Code");
 
       FOR Status := Status::Reservation TO Status::Prospect DO BEGIN
         IF TransferQty = 0 THEN
@@ -327,9 +335,7 @@
         OldReservEntry.SETRANGE("Reservation Status",Status);
         IF OldReservEntry.FINDSET THEN
           REPEAT
-            OldReservEntry.TESTFIELD("Item No.",OldSalesLine."No.");
-            OldReservEntry.TESTFIELD("Variant Code",OldSalesLine."Variant Code");
-            OldReservEntry.TESTFIELD("Location Code",OldSalesLine."Location Code");
+            OldReservEntry.TestItemFields(OldSalesLine."No.",OldSalesLine."Variant Code",OldSalesLine."Location Code");
             IF (OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Prospect) AND
                (OldSalesLine."Document Type" IN [OldSalesLine."Document Type"::Quote,
                                                  OldSalesLine."Document Type"::"Blanket Order"])
@@ -344,6 +350,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteLineConfirm@20(VAR SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       WITH SalesLine DO BEGIN
@@ -358,6 +365,7 @@
       EXIT(DeleteItemTracking);
     END;
 
+    [External]
     PROCEDURE DeleteLine@3(VAR SalesLine@1000 : Record 37);
     BEGIN
       WITH SalesLine DO BEGIN
@@ -371,6 +379,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssignForPlanning@5(VAR SalesLine@1000 : Record 37);
     VAR
       PlanningAssignment@1001 : Record 99000850;
@@ -385,6 +394,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CallItemTracking@6(VAR SalesLine@1000 : Record 37);
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -408,11 +418,13 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE CallItemTracking2@13(VAR SalesLine@1000 : Record 37;SecondSourceQuantityArray@1001 : ARRAY [3] OF Decimal);
     BEGIN
       CallItemTrackingSecondSource(SalesLine,SecondSourceQuantityArray,FALSE);
     END;
 
+    [External]
     PROCEDURE CallItemTrackingSecondSource@26(VAR SalesLine@1001 : Record 37;SecondSourceQuantityArray@1000 : ARRAY [3] OF Decimal;AsmToOrder@1004 : Boolean);
     VAR
       TrackingSpecification@1003 : Record 336;
@@ -427,6 +439,7 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE RetrieveInvoiceSpecification@9(VAR SalesLine@1002 : Record 37;VAR TempInvoicingSpecification@1001 : TEMPORARY Record 336) OK@1003 : Boolean;
     VAR
       SourceSpecification@1000 : Record 336;
@@ -474,17 +487,14 @@
       OK := TempInvoicingSpecification.FINDFIRST;
     END;
 
+    [External]
     PROCEDURE DeleteInvoiceSpecFromHeader@14(VAR SalesHeader@1002 : Record 36);
     VAR
       TrackingSpecification@1001 : Record 336;
     BEGIN
-      TrackingSpecification.SETCURRENTKEY("Source ID","Source Type",
-        "Source Subtype","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-      TrackingSpecification.SETRANGE("Source Type",DATABASE::"Sales Line");
-      TrackingSpecification.SETRANGE("Source Subtype",SalesHeader."Document Type");
-      TrackingSpecification.SETRANGE("Source ID",SalesHeader."No.");
-      TrackingSpecification.SETRANGE("Source Batch Name",'');
-      TrackingSpecification.SETRANGE("Source Prod. Order Line",0);
+      TrackingSpecification.SetSourceFilter(
+        DATABASE::"Sales Line",SalesHeader."Document Type",SalesHeader."No.",-1,FALSE);
+      TrackingSpecification.SetSourceFilter2('',0);
       TrackingSpecification.DELETEALL;
     END;
 
@@ -492,47 +502,44 @@
     VAR
       TrackingSpecification@1001 : Record 336;
     BEGIN
-      TrackingSpecification.SETCURRENTKEY("Source ID","Source Type",
-        "Source Subtype","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-      TrackingSpecification.SETRANGE("Source ID",SalesLine."Document No.");
-      TrackingSpecification.SETRANGE("Source Type",DATABASE::"Sales Line");
-      TrackingSpecification.SETRANGE("Source Subtype",SalesLine."Document Type");
-      TrackingSpecification.SETRANGE("Source Batch Name",'');
-      TrackingSpecification.SETRANGE("Source Prod. Order Line",0);
-      TrackingSpecification.SETRANGE("Source Ref. No.",SalesLine."Line No.");
+      TrackingSpecification.SetSourceFilter(
+        DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",FALSE);
+      TrackingSpecification.SetSourceFilter2('',0);
       TrackingSpecification.DELETEALL;
     END;
 
+    [External]
     PROCEDURE UpdateItemTrackingAfterPosting@11(SalesHeader@1000 : Record 36);
     VAR
       ReservEntry@1003 : Record 337;
       CreateReservEntry@1001 : Codeunit 99000830;
     BEGIN
       // Used for updating Quantity to Handle and Quantity to Invoice after posting
-      ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
-      ReservEntry.SETRANGE("Source Type",DATABASE::"Sales Line");
-      ReservEntry.SETRANGE("Source Subtype",SalesHeader."Document Type");
-      ReservEntry.SETRANGE("Source ID",SalesHeader."No.");
-      ReservEntry.SETRANGE("Source Batch Name",'');
-      ReservEntry.SETRANGE("Source Prod. Order Line",0);
+      ReservEntry.RESET;
+      ReservEntry.SetSourceFilter(DATABASE::"Sales Line",SalesHeader."Document Type",SalesHeader."No.",-1,TRUE);
+      ReservEntry.SetSourceFilter2('',0);
       CreateReservEntry.UpdateItemTrackingAfterPosting(ReservEntry);
     END;
 
+    [External]
     PROCEDURE SetApplySpecificItemTracking@15(ApplySpecific@1000 : Boolean);
     BEGIN
       ApplySpecificItemTracking := ApplySpecific;
     END;
 
+    [External]
     PROCEDURE SetOverruleItemTracking@18(Overrule@1000 : Boolean);
     BEGIN
       OverruleItemTracking := Overrule;
     END;
 
+    [External]
     PROCEDURE Block@22(SetBlocked@1000 : Boolean);
     BEGIN
       Blocked := SetBlocked;
     END;
 
+    [External]
     PROCEDURE SetItemTrkgAlreadyOverruled@23(HasBeenOverruled@1000 : Boolean);
     BEGIN
       ItemTrkgAlreadyOverruled := HasBeenOverruled;
@@ -544,46 +551,43 @@
       NewReservEntry@1000 : Record 337;
     BEGIN
       WITH WhseShptLine DO BEGIN
+        SetSourceFilter(DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",FALSE);
         SETRANGE(Status,Status::"Partially Picked");
-        SETRANGE("Source Type",DATABASE::"Sales Line");
-        SETRANGE("Source Subtype",SalesLine."Document Type");
-        SETRANGE("Source No.",SalesLine."Document No.");
-        SETRANGE("Source Line No.",SalesLine."Line No.");
-
         EXIT(FINDFIRST AND NewReservEntry.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive) AND
           (OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Reservation) AND
           (NewReservEntry."Source Type" <> DATABASE::"Item Ledger Entry") AND ("Qty. Picked (Base)" >= TransferQty));
       END;
     END;
 
+    [External]
     PROCEDURE BindToPurchase@10(SalesLine@1000 : Record 37;PurchLine@1001 : Record 39;ReservQty@1002 : Decimal;ReservQtyBase@1003 : Decimal);
     VAR
       TrackingSpecification@1004 : Record 336;
       ReservationEntry@1005 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Purchase Line",PurchLine."Document Type",PurchLine."Document No.",'',0,PurchLine."Line No.",
-        PurchLine."Variant Code",PurchLine."Location Code",'','',PurchLine."Qty. per Unit of Measure");
+        PurchLine."Variant Code",PurchLine."Location Code",PurchLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        SalesLine,PurchLine.Description,PurchLine."Expected Receipt Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(SalesLine,PurchLine.Description,PurchLine."Expected Receipt Date",ReservQty,ReservQtyBase);
     END;
 
+    [External]
     PROCEDURE BindToProdOrder@16(SalesLine@1003 : Record 37;ProdOrderLine@1002 : Record 5406;ReservQty@1001 : Decimal;ReservQtyBase@1000 : Decimal);
     VAR
       TrackingSpecification@1005 : Record 336;
       ReservationEntry@1004 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",'',ProdOrderLine."Line No.",0,
-        ProdOrderLine."Variant Code",ProdOrderLine."Location Code",'','',ProdOrderLine."Qty. per Unit of Measure");
+        ProdOrderLine."Variant Code",ProdOrderLine."Location Code",ProdOrderLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        SalesLine,ProdOrderLine.Description,ProdOrderLine."Ending Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(SalesLine,ProdOrderLine.Description,ProdOrderLine."Ending Date",ReservQty,ReservQtyBase);
     END;
 
+    [External]
     PROCEDURE BindToRequisition@27(SalesLine@1003 : Record 37;ReqLine@1002 : Record 246;ReservQty@1001 : Decimal;ReservQtyBase@1000 : Decimal);
     VAR
       TrackingSpecification@1005 : Record 336;
@@ -592,44 +596,43 @@
       IF SalesLine.Reserve = SalesLine.Reserve::Never THEN
         EXIT;
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Requisition Line",
         0,ReqLine."Worksheet Template Name",ReqLine."Journal Batch Name",0,ReqLine."Line No.",
-        ReqLine."Variant Code",ReqLine."Location Code",'','',ReqLine."Qty. per Unit of Measure");
+        ReqLine."Variant Code",ReqLine."Location Code",ReqLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        SalesLine,ReqLine.Description,ReqLine."Due Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(SalesLine,ReqLine.Description,ReqLine."Due Date",ReservQty,ReservQtyBase);
     END;
 
+    [External]
     PROCEDURE BindToAssembly@28(SalesLine@1003 : Record 37;AsmHeader@1002 : Record 900;ReservQty@1001 : Decimal;ReservQtyBase@1000 : Decimal);
     VAR
       TrackingSpecification@1005 : Record 336;
       ReservationEntry@1004 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Assembly Header",AsmHeader."Document Type",AsmHeader."No.",'',0,0,
-        AsmHeader."Variant Code",AsmHeader."Location Code",'','',AsmHeader."Qty. per Unit of Measure");
+        AsmHeader."Variant Code",AsmHeader."Location Code",AsmHeader."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        SalesLine,AsmHeader.Description,AsmHeader."Due Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(SalesLine,AsmHeader.Description,AsmHeader."Due Date",ReservQty,ReservQtyBase);
     END;
 
+    [External]
     PROCEDURE BindToTransfer@29(SalesLine@1003 : Record 37;TransLine@1002 : Record 5741;ReservQty@1001 : Decimal;ReservQtyBase@1000 : Decimal);
     VAR
       TrackingSpecification@1005 : Record 336;
       ReservationEntry@1004 : Record 337;
     BEGIN
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Transfer Line",1,TransLine."Document No.",'',0,TransLine."Line No.",
-        TransLine."Variant Code",TransLine."Transfer-to Code",'','',TransLine."Qty. per Unit of Measure");
+        TransLine."Variant Code",TransLine."Transfer-to Code",TransLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
-      CreateReservation(
-        SalesLine,TransLine.Description,TransLine."Receipt Date",ReservQty,ReservQtyBase,'','');
+      CreateBindingReservation(SalesLine,TransLine.Description,TransLine."Receipt Date",ReservQty,ReservQtyBase);
     END;
 
-    LOCAL PROCEDURE CheckItemNo@32(VAR SalesLine@1000 : Record 37) : Boolean;
+    LOCAL PROCEDURE CheckItemNo@33(VAR SalesLine@1000 : Record 37) : Boolean;
     VAR
       ReservationEntry@1001 : Record 337;
     BEGIN

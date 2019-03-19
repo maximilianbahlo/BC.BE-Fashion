@@ -1,0 +1,1084 @@
+﻿OBJECT Page 6410 Workflow - Vendor Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=workflowVendors;
+               ENU=workflowVendors];
+    SourceTable=Table23;
+    DelayedInsert=Yes;
+    PageType=List;
+    ODataKeyFields=Id;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=number;
+                CaptionML=[@@@={Locked};
+                           DEU=No.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                Name=name;
+                CaptionML=[@@@={Locked};
+                           DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5   ;2   ;Field     ;
+                Name=searchName;
+                CaptionML=[@@@={Locked};
+                           DEU=Search Name;
+                           ENU=Search Name];
+                ApplicationArea=#All;
+                SourceExpr="Search Name" }
+
+    { 6   ;2   ;Field     ;
+                Name=name2;
+                CaptionML=[@@@={Locked};
+                           DEU=Name 2;
+                           ENU=Name 2];
+                ApplicationArea=#All;
+                SourceExpr="Name 2" }
+
+    { 7   ;2   ;Field     ;
+                Name=address;
+                CaptionML=[@@@={Locked};
+                           DEU=Address;
+                           ENU=Address];
+                ApplicationArea=#All;
+                SourceExpr=Address }
+
+    { 8   ;2   ;Field     ;
+                Name=address2;
+                CaptionML=[@@@={Locked};
+                           DEU=Address 2;
+                           ENU=Address 2];
+                ApplicationArea=#All;
+                SourceExpr="Address 2" }
+
+    { 9   ;2   ;Field     ;
+                Name=city;
+                CaptionML=[@@@={Locked};
+                           DEU=City;
+                           ENU=City];
+                ApplicationArea=#All;
+                SourceExpr=City }
+
+    { 10  ;2   ;Field     ;
+                Name=contact;
+                CaptionML=[@@@={Locked};
+                           DEU=Contact;
+                           ENU=Contact];
+                ApplicationArea=#All;
+                SourceExpr=Contact }
+
+    { 11  ;2   ;Field     ;
+                Name=phoneNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Phone No.;
+                           ENU=Phone No.];
+                ApplicationArea=#All;
+                SourceExpr="Phone No." }
+
+    { 12  ;2   ;Field     ;
+                Name=telexNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Telex No.;
+                           ENU=Telex No.];
+                ApplicationArea=#All;
+                SourceExpr="Telex No." }
+
+    { 13  ;2   ;Field     ;
+                Name=ourAccountNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Our Account No.;
+                           ENU=Our Account No.];
+                ApplicationArea=#All;
+                SourceExpr="Our Account No." }
+
+    { 14  ;2   ;Field     ;
+                Name=territoryCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Territory Code;
+                           ENU=Territory Code];
+                ApplicationArea=#All;
+                SourceExpr="Territory Code" }
+
+    { 15  ;2   ;Field     ;
+                Name=globalDimension1Code;
+                CaptionML=[@@@={Locked};
+                           DEU=Global Dimension 1 Code;
+                           ENU=Global Dimension 1 Code];
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 16  ;2   ;Field     ;
+                Name=globalDimension2Code;
+                CaptionML=[@@@={Locked};
+                           DEU=Global Dimension 2 Code;
+                           ENU=Global Dimension 2 Code];
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 17  ;2   ;Field     ;
+                Name=budgetedAmount;
+                CaptionML=[@@@={Locked};
+                           DEU=Budgeted Amount;
+                           ENU=Budgeted Amount];
+                ApplicationArea=#All;
+                SourceExpr="Budgeted Amount" }
+
+    { 18  ;2   ;Field     ;
+                Name=vendorPostingGroup;
+                CaptionML=[@@@={Locked};
+                           DEU=Vendor Posting Group;
+                           ENU=Vendor Posting Group];
+                ApplicationArea=#All;
+                SourceExpr="Vendor Posting Group" }
+
+    { 19  ;2   ;Field     ;
+                Name=currencyCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Currency Code;
+                           ENU=Currency Code];
+                ApplicationArea=#All;
+                SourceExpr="Currency Code" }
+
+    { 20  ;2   ;Field     ;
+                Name=languageCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Language Code;
+                           ENU=Language Code];
+                ApplicationArea=#All;
+                SourceExpr="Language Code" }
+
+    { 21  ;2   ;Field     ;
+                Name=statisticsGroup;
+                CaptionML=[@@@={Locked};
+                           DEU=Statistics Group;
+                           ENU=Statistics Group];
+                ApplicationArea=#All;
+                SourceExpr="Statistics Group" }
+
+    { 22  ;2   ;Field     ;
+                Name=paymentTermsCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Payment Terms Code;
+                           ENU=Payment Terms Code];
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Code" }
+
+    { 23  ;2   ;Field     ;
+                Name=finChargeTermsCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Fin. Charge Terms Code;
+                           ENU=Fin. Charge Terms Code];
+                ApplicationArea=#All;
+                SourceExpr="Fin. Charge Terms Code" }
+
+    { 24  ;2   ;Field     ;
+                Name=purchaserCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Purchaser Code;
+                           ENU=Purchaser Code];
+                ApplicationArea=#All;
+                SourceExpr="Purchaser Code" }
+
+    { 25  ;2   ;Field     ;
+                Name=shipmentMethodCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Shipment Method Code;
+                           ENU=Shipment Method Code];
+                ApplicationArea=#All;
+                SourceExpr="Shipment Method Code" }
+
+    { 26  ;2   ;Field     ;
+                Name=shippingAgentCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Shipping Agent Code;
+                           ENU=Shipping Agent Code];
+                ApplicationArea=#All;
+                SourceExpr="Shipping Agent Code" }
+
+    { 27  ;2   ;Field     ;
+                Name=invoiceDiscCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Invoice Disc. Code;
+                           ENU=Invoice Disc. Code];
+                ApplicationArea=#All;
+                SourceExpr="Invoice Disc. Code" }
+
+    { 28  ;2   ;Field     ;
+                Name=countryRegionCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Country/Region Code;
+                           ENU=Country/Region Code];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code" }
+
+    { 29  ;2   ;Field     ;
+                Name=comment;
+                CaptionML=[@@@={Locked};
+                           DEU=Comment;
+                           ENU=Comment];
+                ApplicationArea=#All;
+                SourceExpr=Comment }
+
+    { 30  ;2   ;Field     ;
+                Name=blocked;
+                CaptionML=[@@@={Locked};
+                           DEU=Blocked;
+                           ENU=Blocked];
+                ApplicationArea=#All;
+                SourceExpr=Blocked }
+
+    { 31  ;2   ;Field     ;
+                Name=payToVendorNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to Vendor No.;
+                           ENU=Pay-to Vendor No.];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to Vendor No." }
+
+    { 32  ;2   ;Field     ;
+                Name=priority;
+                CaptionML=[@@@={Locked};
+                           DEU=Priority;
+                           ENU=Priority];
+                ApplicationArea=#All;
+                SourceExpr=Priority }
+
+    { 33  ;2   ;Field     ;
+                Name=paymentMethodCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Payment Method Code;
+                           ENU=Payment Method Code];
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 34  ;2   ;Field     ;
+                Name=lastModifiedDateTime;
+                CaptionML=[@@@={Locked};
+                           DEU=Last Modified Date Time;
+                           ENU=Last Modified Date Time];
+                ApplicationArea=#All;
+                SourceExpr="Last Modified Date Time" }
+
+    { 35  ;2   ;Field     ;
+                Name=lastDateModified;
+                CaptionML=[@@@={Locked};
+                           DEU=Last Date Modified;
+                           ENU=Last Date Modified];
+                ApplicationArea=#All;
+                SourceExpr="Last Date Modified" }
+
+    { 36  ;2   ;Field     ;
+                Name=dateFilter;
+                CaptionML=[@@@={Locked};
+                           DEU=Date Filter;
+                           ENU=Date Filter];
+                ApplicationArea=#All;
+                SourceExpr="Date Filter" }
+
+    { 37  ;2   ;Field     ;
+                Name=globalDimension1Filter;
+                CaptionML=[@@@={Locked};
+                           DEU=Global Dimension 1 Filter;
+                           ENU=Global Dimension 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Filter" }
+
+    { 38  ;2   ;Field     ;
+                Name=globalDimension2Filter;
+                CaptionML=[@@@={Locked};
+                           DEU=Global Dimension 2 Filter;
+                           ENU=Global Dimension 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Filter" }
+
+    { 39  ;2   ;Field     ;
+                Name=balance;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance;
+                           ENU=Balance];
+                ApplicationArea=#All;
+                SourceExpr=Balance }
+
+    { 40  ;2   ;Field     ;
+                Name=balanceLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance (LCY);
+                           ENU=Balance (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Balance (LCY)" }
+
+    { 41  ;2   ;Field     ;
+                Name=netChange;
+                CaptionML=[@@@={Locked};
+                           DEU=Net Change;
+                           ENU=Net Change];
+                ApplicationArea=#All;
+                SourceExpr="Net Change" }
+
+    { 42  ;2   ;Field     ;
+                Name=netChangeLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Net Change (LCY);
+                           ENU=Net Change (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Net Change (LCY)" }
+
+    { 43  ;2   ;Field     ;
+                Name=purchasesLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Purchases (LCY);
+                           ENU=Purchases (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Purchases (LCY)" }
+
+    { 44  ;2   ;Field     ;
+                Name=invDiscountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Inv. Discounts (LCY);
+                           ENU=Inv. Discounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Inv. Discounts (LCY)" }
+
+    { 45  ;2   ;Field     ;
+                Name=pmtDiscountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Pmt. Discounts (LCY);
+                           ENU=Pmt. Discounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discounts (LCY)" }
+
+    { 46  ;2   ;Field     ;
+                Name=balanceDue;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance Due;
+                           ENU=Balance Due];
+                ApplicationArea=#All;
+                SourceExpr="Balance Due" }
+
+    { 47  ;2   ;Field     ;
+                Name=balanceDueLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance Due (LCY);
+                           ENU=Balance Due (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Balance Due (LCY)" }
+
+    { 48  ;2   ;Field     ;
+                Name=payments;
+                CaptionML=[@@@={Locked};
+                           DEU=Payments;
+                           ENU=Payments];
+                ApplicationArea=#All;
+                SourceExpr=Payments }
+
+    { 49  ;2   ;Field     ;
+                Name=invoiceAmounts;
+                CaptionML=[@@@={Locked};
+                           DEU=Invoice Amounts;
+                           ENU=Invoice Amounts];
+                ApplicationArea=#All;
+                SourceExpr="Invoice Amounts" }
+
+    { 50  ;2   ;Field     ;
+                Name=crMemoAmounts;
+                CaptionML=[@@@={Locked};
+                           DEU=Cr. Memo Amounts;
+                           ENU=Cr. Memo Amounts];
+                ApplicationArea=#All;
+                SourceExpr="Cr. Memo Amounts" }
+
+    { 51  ;2   ;Field     ;
+                Name=financeChargeMemoAmounts;
+                CaptionML=[@@@={Locked};
+                           DEU=Finance Charge Memo Amounts;
+                           ENU=Finance Charge Memo Amounts];
+                ApplicationArea=#All;
+                SourceExpr="Finance Charge Memo Amounts" }
+
+    { 52  ;2   ;Field     ;
+                Name=paymentsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Payments (LCY);
+                           ENU=Payments (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Payments (LCY)" }
+
+    { 53  ;2   ;Field     ;
+                Name=invAmountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Inv. Amounts (LCY);
+                           ENU=Inv. Amounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Inv. Amounts (LCY)" }
+
+    { 54  ;2   ;Field     ;
+                Name=crMemoAmountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Cr. Memo Amounts (LCY);
+                           ENU=Cr. Memo Amounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Cr. Memo Amounts (LCY)" }
+
+    { 55  ;2   ;Field     ;
+                Name=finChargeMemoAmountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Fin. Charge Memo Amounts (LCY);
+                           ENU=Fin. Charge Memo Amounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Fin. Charge Memo Amounts (LCY)" }
+
+    { 56  ;2   ;Field     ;
+                Name=outstandingOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=Outstanding Orders;
+                           ENU=Outstanding Orders];
+                ApplicationArea=#All;
+                SourceExpr="Outstanding Orders" }
+
+    { 57  ;2   ;Field     ;
+                Name=amtRcdNotInvoiced;
+                CaptionML=[@@@={Locked};
+                           DEU=Amt. Rcd. Not Invoiced;
+                           ENU=Amt. Rcd. Not Invoiced];
+                ApplicationArea=#All;
+                SourceExpr="Amt. Rcd. Not Invoiced" }
+
+    { 58  ;2   ;Field     ;
+                Name=applicationMethod;
+                CaptionML=[@@@={Locked};
+                           DEU=Application Method;
+                           ENU=Application Method];
+                ApplicationArea=#All;
+                SourceExpr="Application Method" }
+
+    { 59  ;2   ;Field     ;
+                Name=pricesIncludingVat;
+                CaptionML=[@@@={Locked};
+                           DEU=Prices Including VAT;
+                           ENU=Prices Including VAT];
+                ApplicationArea=#All;
+                SourceExpr="Prices Including VAT" }
+
+    { 60  ;2   ;Field     ;
+                Name=faxNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Fax No.;
+                           ENU=Fax No.];
+                ApplicationArea=#All;
+                SourceExpr="Fax No." }
+
+    { 61  ;2   ;Field     ;
+                Name=telexAnswerBack;
+                CaptionML=[@@@={Locked};
+                           DEU=Telex Answer Back;
+                           ENU=Telex Answer Back];
+                ApplicationArea=#All;
+                SourceExpr="Telex Answer Back" }
+
+    { 62  ;2   ;Field     ;
+                Name=vatRegistrationNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=VAT Registration No.;
+                           ENU=VAT Registration No.];
+                ApplicationArea=#All;
+                SourceExpr="VAT Registration No." }
+
+    { 63  ;2   ;Field     ;
+                Name=genBusPostingGroup;
+                CaptionML=[@@@={Locked};
+                           DEU=Gen. Bus. Posting Group;
+                           ENU=Gen. Bus. Posting Group];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 64  ;2   ;Field     ;
+                Name=picture;
+                CaptionML=[@@@={Locked};
+                           DEU=Picture;
+                           ENU=Picture];
+                ApplicationArea=#All;
+                SourceExpr=Picture }
+
+    { 65  ;2   ;Field     ;
+                Name=gln;
+                CaptionML=[@@@={Locked};
+                           DEU=GLN;
+                           ENU=GLN];
+                ApplicationArea=#All;
+                SourceExpr=GLN }
+
+    { 66  ;2   ;Field     ;
+                Name=postCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Post Code;
+                           ENU=Post Code];
+                ApplicationArea=#All;
+                SourceExpr="Post Code" }
+
+    { 67  ;2   ;Field     ;
+                Name=county;
+                CaptionML=[@@@={Locked};
+                           DEU=County;
+                           ENU=County];
+                ApplicationArea=#All;
+                SourceExpr=County }
+
+    { 68  ;2   ;Field     ;
+                Name=debitAmount;
+                CaptionML=[@@@={Locked};
+                           DEU=Debit Amount;
+                           ENU=Debit Amount];
+                ApplicationArea=#All;
+                SourceExpr="Debit Amount" }
+
+    { 69  ;2   ;Field     ;
+                Name=creditAmount;
+                CaptionML=[@@@={Locked};
+                           DEU=Credit Amount;
+                           ENU=Credit Amount];
+                ApplicationArea=#All;
+                SourceExpr="Credit Amount" }
+
+    { 70  ;2   ;Field     ;
+                Name=debitAmountLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Debit Amount (LCY);
+                           ENU=Debit Amount (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Debit Amount (LCY)" }
+
+    { 71  ;2   ;Field     ;
+                Name=creditAmountLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Credit Amount (LCY);
+                           ENU=Credit Amount (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Credit Amount (LCY)" }
+
+    { 72  ;2   ;Field     ;
+                Name=eMail;
+                CaptionML=[@@@={Locked};
+                           DEU=E-Mail;
+                           ENU=E-Mail];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail" }
+
+    { 73  ;2   ;Field     ;
+                Name=homePage;
+                CaptionML=[@@@={Locked};
+                           DEU=Home Page;
+                           ENU=Home Page];
+                ApplicationArea=#All;
+                SourceExpr="Home Page" }
+
+    { 74  ;2   ;Field     ;
+                Name=reminderAmounts;
+                CaptionML=[@@@={Locked};
+                           DEU=Reminder Amounts;
+                           ENU=Reminder Amounts];
+                ApplicationArea=#All;
+                SourceExpr="Reminder Amounts" }
+
+    { 75  ;2   ;Field     ;
+                Name=reminderAmountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Reminder Amounts (LCY);
+                           ENU=Reminder Amounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Reminder Amounts (LCY)" }
+
+    { 76  ;2   ;Field     ;
+                Name=numberSeries;
+                CaptionML=[@@@={Locked};
+                           DEU=No. Series;
+                           ENU=No. Series];
+                ApplicationArea=#All;
+                SourceExpr="No. Series" }
+
+    { 77  ;2   ;Field     ;
+                Name=taxAreaCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Tax Area Code;
+                           ENU=Tax Area Code];
+                ApplicationArea=#All;
+                SourceExpr="Tax Area Code" }
+
+    { 78  ;2   ;Field     ;
+                Name=taxLiable;
+                CaptionML=[@@@={Locked};
+                           DEU=Tax Liable;
+                           ENU=Tax Liable];
+                ApplicationArea=#All;
+                SourceExpr="Tax Liable" }
+
+    { 79  ;2   ;Field     ;
+                Name=vatBusPostingGroup;
+                CaptionML=[@@@={Locked};
+                           DEU=VAT Bus. Posting Group;
+                           ENU=VAT Bus. Posting Group];
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 80  ;2   ;Field     ;
+                Name=currencyFilter;
+                CaptionML=[@@@={Locked};
+                           DEU=Currency Filter;
+                           ENU=Currency Filter];
+                ApplicationArea=#All;
+                SourceExpr="Currency Filter" }
+
+    { 81  ;2   ;Field     ;
+                Name=outstandingOrdersLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Outstanding Orders (LCY);
+                           ENU=Outstanding Orders (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Outstanding Orders (LCY)" }
+
+    { 82  ;2   ;Field     ;
+                Name=amtRcdNotInvoicedLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Amt. Rcd. Not Invoiced (LCY);
+                           ENU=Amt. Rcd. Not Invoiced (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Amt. Rcd. Not Invoiced (LCY)" }
+
+    { 83  ;2   ;Field     ;
+                Name=blockPaymentTolerance;
+                CaptionML=[@@@={Locked};
+                           DEU=Block Payment Tolerance;
+                           ENU=Block Payment Tolerance];
+                ApplicationArea=#All;
+                SourceExpr="Block Payment Tolerance" }
+
+    { 84  ;2   ;Field     ;
+                Name=pmtDiscToleranceLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Pmt. Disc. Tolerance (LCY);
+                           ENU=Pmt. Disc. Tolerance (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Disc. Tolerance (LCY)" }
+
+    { 85  ;2   ;Field     ;
+                Name=pmtToleranceLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Pmt. Tolerance (LCY);
+                           ENU=Pmt. Tolerance (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Tolerance (LCY)" }
+
+    { 86  ;2   ;Field     ;
+                Name=icPartnerCode;
+                CaptionML=[@@@={Locked};
+                           DEU=IC Partner Code;
+                           ENU=IC Partner Code];
+                ApplicationArea=#All;
+                SourceExpr="IC Partner Code" }
+
+    { 87  ;2   ;Field     ;
+                Name=refunds;
+                CaptionML=[@@@={Locked};
+                           DEU=Refunds;
+                           ENU=Refunds];
+                ApplicationArea=#All;
+                SourceExpr=Refunds }
+
+    { 88  ;2   ;Field     ;
+                Name=refundsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Refunds (LCY);
+                           ENU=Refunds (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Refunds (LCY)" }
+
+    { 89  ;2   ;Field     ;
+                Name=otherAmounts;
+                CaptionML=[@@@={Locked};
+                           DEU=Other Amounts;
+                           ENU=Other Amounts];
+                ApplicationArea=#All;
+                SourceExpr="Other Amounts" }
+
+    { 90  ;2   ;Field     ;
+                Name=otherAmountsLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Other Amounts (LCY);
+                           ENU=Other Amounts (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Other Amounts (LCY)" }
+
+    { 91  ;2   ;Field     ;
+                Name=prepaymentPercent;
+                CaptionML=[@@@={Locked};
+                           DEU=Prepayment %;
+                           ENU=Prepayment %];
+                ApplicationArea=#All;
+                SourceExpr="Prepayment %" }
+
+    { 92  ;2   ;Field     ;
+                Name=outstandingInvoices;
+                CaptionML=[@@@={Locked};
+                           DEU=Outstanding Invoices;
+                           ENU=Outstanding Invoices];
+                ApplicationArea=#All;
+                SourceExpr="Outstanding Invoices" }
+
+    { 93  ;2   ;Field     ;
+                Name=outstandingInvoicesLcy;
+                CaptionML=[@@@={Locked};
+                           DEU=Outstanding Invoices (LCY);
+                           ENU=Outstanding Invoices (LCY)];
+                ApplicationArea=#All;
+                SourceExpr="Outstanding Invoices (LCY)" }
+
+    { 94  ;2   ;Field     ;
+                Name=payToNumberOfArchivedDoc;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. Of Archived Doc.;
+                           ENU=Pay-to No. Of Archived Doc.];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. Of Archived Doc." }
+
+    { 95  ;2   ;Field     ;
+                Name=buyFromNumberOfArchivedDoc;
+                CaptionML=[@@@={Locked};
+                           DEU=Buy-from No. Of Archived Doc.;
+                           ENU=Buy-from No. Of Archived Doc.];
+                ApplicationArea=#All;
+                SourceExpr="Buy-from No. Of Archived Doc." }
+
+    { 96  ;2   ;Field     ;
+                Name=partnerType;
+                CaptionML=[@@@={Locked};
+                           DEU=Partner Type;
+                           ENU=Partner Type];
+                ApplicationArea=#All;
+                SourceExpr="Partner Type" }
+
+    { 97  ;2   ;Field     ;
+                Name=image;
+                CaptionML=[@@@={Locked};
+                           DEU=Image;
+                           ENU=Image];
+                ApplicationArea=#All;
+                SourceExpr=Image }
+
+    { 98  ;2   ;Field     ;
+                Name=creditorNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Creditor No.;
+                           ENU=Creditor No.];
+                ApplicationArea=#All;
+                SourceExpr="Creditor No." }
+
+    { 99  ;2   ;Field     ;
+                Name=preferredBankAccountCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Preferred Bank Account Code;
+                           ENU=Preferred Bank Account Code];
+                ApplicationArea=#All;
+                SourceExpr="Preferred Bank Account Code" }
+
+    { 100 ;2   ;Field     ;
+                Name=cashFlowPaymentTermsCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Cash Flow Payment Terms Code;
+                           ENU=Cash Flow Payment Terms Code];
+                ApplicationArea=#All;
+                SourceExpr="Cash Flow Payment Terms Code" }
+
+    { 101 ;2   ;Field     ;
+                Name=primaryContactNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Primary Contact No.;
+                           ENU=Primary Contact No.];
+                ApplicationArea=#All;
+                SourceExpr="Primary Contact No." }
+
+    { 102 ;2   ;Field     ;
+                Name=responsibilityCenter;
+                CaptionML=[@@@={Locked};
+                           DEU=Responsibility Center;
+                           ENU=Responsibility Center];
+                ApplicationArea=#All;
+                SourceExpr="Responsibility Center" }
+
+    { 103 ;2   ;Field     ;
+                Name=locationCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Location Code;
+                           ENU=Location Code];
+                ApplicationArea=#All;
+                SourceExpr="Location Code" }
+
+    { 104 ;2   ;Field     ;
+                Name=leadTimeCalculation;
+                CaptionML=[@@@={Locked};
+                           DEU=Lead Time Calculation;
+                           ENU=Lead Time Calculation];
+                ApplicationArea=#All;
+                SourceExpr="Lead Time Calculation" }
+
+    { 105 ;2   ;Field     ;
+                Name=numberOfPstdReceipts;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Pstd. Receipts;
+                           ENU=No. of Pstd. Receipts];
+                ApplicationArea=#All;
+                SourceExpr="No. of Pstd. Receipts" }
+
+    { 106 ;2   ;Field     ;
+                Name=numberOfPstdInvoices;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Pstd. Invoices;
+                           ENU=No. of Pstd. Invoices];
+                ApplicationArea=#All;
+                SourceExpr="No. of Pstd. Invoices" }
+
+    { 107 ;2   ;Field     ;
+                Name=numberOfPstdReturnShipments;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Pstd. Return Shipments;
+                           ENU=No. of Pstd. Return Shipments];
+                ApplicationArea=#All;
+                SourceExpr="No. of Pstd. Return Shipments" }
+
+    { 108 ;2   ;Field     ;
+                Name=numberOfPstdCreditMemos;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Pstd. Credit Memos;
+                           ENU=No. of Pstd. Credit Memos];
+                ApplicationArea=#All;
+                SourceExpr="No. of Pstd. Credit Memos" }
+
+    { 109 ;2   ;Field     ;
+                Name=payToNumberOfOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Orders;
+                           ENU=Pay-to No. of Orders];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Orders" }
+
+    { 110 ;2   ;Field     ;
+                Name=payToNumberOfInvoices;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Invoices;
+                           ENU=Pay-to No. of Invoices];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Invoices" }
+
+    { 111 ;2   ;Field     ;
+                Name=payToNumberOfReturnOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Return Orders;
+                           ENU=Pay-to No. of Return Orders];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Return Orders" }
+
+    { 112 ;2   ;Field     ;
+                Name=payToNumberOfCreditMemos;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Credit Memos;
+                           ENU=Pay-to No. of Credit Memos];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Credit Memos" }
+
+    { 113 ;2   ;Field     ;
+                Name=payToNumberOfPstdReceipts;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Pstd. Receipts;
+                           ENU=Pay-to No. of Pstd. Receipts];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Pstd. Receipts" }
+
+    { 114 ;2   ;Field     ;
+                Name=payToNumberOfPstdInvoices;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Pstd. Invoices;
+                           ENU=Pay-to No. of Pstd. Invoices];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Pstd. Invoices" }
+
+    { 115 ;2   ;Field     ;
+                Name=payToNumberOfPstdReturnS;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Pstd. Return S.;
+                           ENU=Pay-to No. of Pstd. Return S.];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Pstd. Return S." }
+
+    { 116 ;2   ;Field     ;
+                Name=payToNumberOfPstdCrMemos;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Pstd. Cr. Memos;
+                           ENU=Pay-to No. of Pstd. Cr. Memos];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Pstd. Cr. Memos" }
+
+    { 117 ;2   ;Field     ;
+                Name=numberOfQuotes;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Quotes;
+                           ENU=No. of Quotes];
+                ApplicationArea=#All;
+                SourceExpr="No. of Quotes" }
+
+    { 118 ;2   ;Field     ;
+                Name=numberOfBlanketOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Blanket Orders;
+                           ENU=No. of Blanket Orders];
+                ApplicationArea=#All;
+                SourceExpr="No. of Blanket Orders" }
+
+    { 119 ;2   ;Field     ;
+                Name=numberOfOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Orders;
+                           ENU=No. of Orders];
+                ApplicationArea=#All;
+                SourceExpr="No. of Orders" }
+
+    { 120 ;2   ;Field     ;
+                Name=numberOfInvoices;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Invoices;
+                           ENU=No. of Invoices];
+                ApplicationArea=#All;
+                SourceExpr="No. of Invoices" }
+
+    { 121 ;2   ;Field     ;
+                Name=numberOfReturnOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Return Orders;
+                           ENU=No. of Return Orders];
+                ApplicationArea=#All;
+                SourceExpr="No. of Return Orders" }
+
+    { 122 ;2   ;Field     ;
+                Name=numberOfCreditMemos;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Credit Memos;
+                           ENU=No. of Credit Memos];
+                ApplicationArea=#All;
+                SourceExpr="No. of Credit Memos" }
+
+    { 123 ;2   ;Field     ;
+                Name=numberOfOrderAddresses;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Order Addresses;
+                           ENU=No. of Order Addresses];
+                ApplicationArea=#All;
+                SourceExpr="No. of Order Addresses" }
+
+    { 124 ;2   ;Field     ;
+                Name=payToNumberOfQuotes;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Quotes;
+                           ENU=Pay-to No. of Quotes];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Quotes" }
+
+    { 125 ;2   ;Field     ;
+                Name=payToNumberOfBlanketOrders;
+                CaptionML=[@@@={Locked};
+                           DEU=Pay-to No. of Blanket Orders;
+                           ENU=Pay-to No. of Blanket Orders];
+                ApplicationArea=#All;
+                SourceExpr="Pay-to No. of Blanket Orders" }
+
+    { 126 ;2   ;Field     ;
+                Name=numberOfIncomingDocuments;
+                CaptionML=[@@@={Locked};
+                           DEU=No. of Incoming Documents;
+                           ENU=No. of Incoming Documents];
+                ApplicationArea=#All;
+                SourceExpr="No. of Incoming Documents" }
+
+    { 127 ;2   ;Field     ;
+                Name=baseCalendarCode;
+                CaptionML=[@@@={Locked};
+                           DEU=Base Calendar Code;
+                           ENU=Base Calendar Code];
+                ApplicationArea=#All;
+                SourceExpr="Base Calendar Code" }
+
+    { 128 ;2   ;Field     ;
+                Name=documentSendingProfile;
+                CaptionML=[@@@={Locked};
+                           DEU=Document Sending Profile;
+                           ENU=Document Sending Profile];
+                ApplicationArea=#All;
+                SourceExpr="Document Sending Profile" }
+
+    { 129 ;2   ;Field     ;
+                Name=validateEuVatRegNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Validate EU Vat Reg. No.;
+                           ENU=Validate EU Vat Reg. No.];
+                ApplicationArea=#All;
+                SourceExpr="Validate EU Vat Reg. No." }
+
+    { 130 ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=Id;
+                           ENU=Id];
+                ApplicationArea=#All;
+                SourceExpr=Id }
+
+    { 131 ;2   ;Field     ;
+                Name=currencyId;
+                CaptionML=[@@@={Locked};
+                           DEU=Currency Id;
+                           ENU=Currency Id];
+                ApplicationArea=#All;
+                SourceExpr="Currency Id" }
+
+    { 132 ;2   ;Field     ;
+                Name=paymentTermsId;
+                CaptionML=[@@@={Locked};
+                           DEU=Payment Terms Id;
+                           ENU=Payment Terms Id];
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Id" }
+
+    { 133 ;2   ;Field     ;
+                Name=paymentMethodId;
+                CaptionML=[@@@={Locked};
+                           DEU=Payment Method Id;
+                           ENU=Payment Method Id];
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Id" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

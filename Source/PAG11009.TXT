@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,8 @@
     { 1140001;2;Field     ;
                 CaptionML=[DEU=Feldnr.;
                            ENU=Field No.];
+                ToolTipML=[DEU=Gibt die Nummer des Felds an, das die zu exportierenden Daten enthält.;
+                           ENU=Specifies the number of field that holds the data to be exported.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 StyleExpr=ClassColumnStyle }
@@ -41,6 +43,8 @@
     { 1140003;2;Field     ;
                 CaptionML=[DEU=Feldname;
                            ENU=Field Name];
+                ToolTipML=[DEU=Gibt den Namen des Felds an, das die zu exportierenden Daten enthält.;
+                           ENU=Specifies the name of field that holds the data to be exported.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Caption";
                 StyleExpr=ClassColumnStyle }
@@ -48,6 +52,8 @@
     { 1140005;2;Field     ;
                 CaptionML=[DEU=Typ;
                            ENU=Type];
+                ToolTipML=[DEU=Gibt die Art an.;
+                           ENU=Specifies the type.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type;
                 StyleExpr=ClassColumnStyle }
@@ -55,6 +61,8 @@
     { 1140002;2;Field     ;
                 CaptionML=[DEU=Klasse;
                            ENU=Class];
+                ToolTipML=[DEU=Gibt die Klasse des Felds an.;
+                           ENU=Specifies the class of the field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Class;
                 StyleExpr=ClassColumnStyle }

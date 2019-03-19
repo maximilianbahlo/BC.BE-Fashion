@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -76,7 +76,7 @@
     { 5   ;   ;Assignment Time     ;Time          ;CaptionML=[DEU=Zuweisungszeit;
                                                               ENU=Assignment Time];
                                                    Editable=No }
-    { 6   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 6   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 7   ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
@@ -182,6 +182,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssistEdit@8() : Boolean;
     BEGIN
       InvtSetup.GET;
@@ -202,23 +203,24 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE OpenInternalMovementHeader@2(VAR InternalMovementHeader@1001 : Record 7346);
     VAR
       WhseEmployee@1003 : Record 7301;
       CurrentLocationCode@1006 : Code[10];
     BEGIN
-      IF WmsManagement.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        WhseEmployee.SETRANGE("Location Code",InternalMovementHeader."Location Code");
-        IF NOT WhseEmployee.ISEMPTY THEN
-          CurrentLocationCode := InternalMovementHeader."Location Code"
-        ELSE
-          CurrentLocationCode := GetDefaultOrFirstAllowedLocation;
-        InternalMovementHeader.FILTERGROUP := 2;
-        InternalMovementHeader.SETRANGE("Location Code",CurrentLocationCode);
-        InternalMovementHeader.FILTERGROUP := 0;
-      END;  // Fashion BEDAV CLI 06.04.16
+      WhseEmployee.SETRANGE("Location Code",InternalMovementHeader."Location Code");
+      IF NOT WhseEmployee.ISEMPTY THEN
+        CurrentLocationCode := InternalMovementHeader."Location Code"
+      ELSE
+        CurrentLocationCode := GetDefaultOrFirstAllowedLocation;
+
+      InternalMovementHeader.FILTERGROUP := 2;
+      InternalMovementHeader.SETRANGE("Location Code",CurrentLocationCode);
+      InternalMovementHeader.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE LookupInternalMovementHeader@1(VAR InternalMovementHeader@1001 : Record 7346);
     BEGIN
       COMMIT;
@@ -246,6 +248,7 @@
         DATABASE::"Internal Movement Line",0,"No.",'',0,0,'',FALSE);
     END;
 
+    [External]
     PROCEDURE CheckLocationSettings@5(LocationCode@1000 : Code[10]);
     BEGIN
       GetLocation(LocationCode);
@@ -253,40 +256,39 @@
       Location.TESTFIELD("Bin Mandatory",TRUE);
     END;
 
-    LOCAL PROCEDURE ReviseLocationSettings@4(LocationCode@1000 : Code[10]) : Boolean;
+    LOCAL PROCEDURE GetDefaultOrFirstAllowedLocation@16() LocationCode : Code[10];
     VAR
-      LocationToRevise@1001 : Record 14;
+      WhseEmployeesatLocations@1001 : Query 7301;
     BEGIN
-      LocationToRevise.GET(LocationCode);
-      EXIT(NOT LocationToRevise."Directed Put-away and Pick" AND LocationToRevise."Bin Mandatory");
-    END;
+      WhseEmployeesatLocations.SETRANGE(User_ID,USERID);
+      WhseEmployeesatLocations.SETRANGE(Bin_Mandatory,TRUE);
+      WhseEmployeesatLocations.SETRANGE(Directed_Put_away_and_Pick,FALSE);
 
-    LOCAL PROCEDURE GetDefaultOrFirstAllowedLocation@16() : Code[10];
-    VAR
-      WhseEmployee@1000 : Record 7301;
-    BEGIN
-      WhseEmployee.SETRANGE("User ID",USERID);
-      WhseEmployee.SETRANGE(Default,TRUE);
-      IF WhseEmployee.FINDFIRST THEN
-        IF ReviseLocationSettings(WhseEmployee."Location Code") THEN
-          EXIT(WhseEmployee."Location Code");
+      WhseEmployeesatLocations.SETRANGE(Default,TRUE);
+      IF GetFirstLocationCodeFromLocationsofWhseEmployee(LocationCode,WhseEmployeesatLocations) THEN
+        EXIT(LocationCode);
 
-      WhseEmployee.SETRANGE(Default,FALSE);
-      IF WhseEmployee.FINDSET THEN
-        REPEAT
-          IF ReviseLocationSettings(WhseEmployee."Location Code") THEN
-            EXIT(WhseEmployee."Location Code");
-        UNTIL WhseEmployee.NEXT = 0;
+      WhseEmployeesatLocations.SETRANGE(Default);
+      IF GetFirstLocationCodeFromLocationsofWhseEmployee(LocationCode,WhseEmployeesatLocations) THEN
+        EXIT(LocationCode);
 
       ERROR(NoAllowedLocationsErr);
     END;
 
+    LOCAL PROCEDURE GetFirstLocationCodeFromLocationsofWhseEmployee@24(VAR LocationCode@1001 : Code[10];VAR WhseEmployeesatLocations@1000 : Query 7301) : Boolean;
     BEGIN
-    {
-      Fashion
+      WhseEmployeesatLocations.TOPNUMBEROFROWS(1);
+      IF WhseEmployeesatLocations.OPEN THEN
+        IF WhseEmployeesatLocations.READ THEN BEGIN
+          LocationCode := WhseEmployeesatLocations.Code;
+          WhseEmployeesatLocations.CLOSE;
+          EXIT(TRUE);
+        END;
 
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    }
+      EXIT(FALSE);
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
                                  ENU=Reverse Lines and Columns];
                       ToolTipML=[DEU=Ändert die Anzeige der Matrix durch Umkehren der Werte in den Feldern "Zeilenansicht" und "Spaltenansicht".;
                                  ENU=Change the display of the matrix by inverting the values in the Show as Lines and Show as Columns fields.];
+                      ApplicationArea=#Dimensions;
                       Image=Undo;
                       OnAction=VAR
                                  TempDimCode@1001 : Text[30];
@@ -104,6 +105,7 @@
                                  ENU=&Show Matrix];
                       ToolTipML=[DEU=Zeigt den tatsächlichen Analysebericht entsprechend den ausgewählten Filtern und Optionen an.;
                                  ENU=View the actual analysis report according to the selected filters and options.];
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -119,6 +121,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -133,6 +136,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -157,6 +161,7 @@
                            ENU=Analysis View Code];
                 ToolTipML=[DEU=Gibt den Code der Analyseansicht an, zu der der Filter gehört.;
                            ENU=Specifies the code for the analysis view that the filter belongs to.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=CurrentItemAnalysisViewCode;
                 OnValidate=BEGIN
                              ItemAnalysisMgt.CheckAnalysisView(CurrentAnalysisArea,CurrentItemAnalysisViewCode,ItemAnalysisView);
@@ -179,6 +184,7 @@
                            ENU=Show as Lines];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Zeilen anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as lines in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=LineDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -213,6 +219,7 @@
                            ENU=Show as Columns];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Spalten anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as columns in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=ColumnDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -246,6 +253,7 @@
                            ENU=Specifies how data is shown in the analysis view.];
                 OptionCaptionML=[DEU=Verkaufsbetrag,Lagerverbrauchsbetrag,Menge;
                                  ENU=Sales Amount,COGS Amount,Quantity];
+                ApplicationArea=#Dimensions;
                 SourceExpr=ValueType }
 
     { 1907524401;1;Group  ;
@@ -257,6 +265,7 @@
                            ENU=Date Filter];
                 ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
                            ENU=Specifies the dates that will be used to filter the amounts in the window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
                              ApplicationManagement@1002 : Codeunit 1;
@@ -275,6 +284,7 @@
                            ENU=Item Filter];
                 ToolTipML=[DEU=Legt einen Filter zum Angeben der Artikel fest, für die Werte im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter to specify the items for which values will be shown in the matrix window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=ItemFilter;
                 OnValidate=BEGIN
                              MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Initial);
@@ -295,6 +305,9 @@
     { 13  ;2   ;Field     ;
                 CaptionML=[DEU=Lagerortfilter;
                            ENU=Location Filter];
+                ToolTipML=[DEU=Gibt den Filter an, mit dem Verkaufsposten analysiert werden sollen.;
+                           ENU=Specifies the filter through which you want to analyze sales entries.];
+                ApplicationArea=#Location;
                 SourceExpr=LocationFilter;
                 OnValidate=BEGIN
                              LocationFilterOnAfterValidate;
@@ -316,6 +329,7 @@
                            ENU=Budget Filter];
                 ToolTipML=[DEU=Gibt das Budget an, für das Informationen in der Matrix angezeigt werden.;
                            ENU=Specifies the budget that information in the matrix is shown for.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=BudgetFilter;
                 OnValidate=BEGIN
                              MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Initial);
@@ -341,6 +355,7 @@
                            ENU=Dimension 1 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 1 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 1 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Dim1Filter;
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(1,ItemAnalysisView);
                 Enabled=Dim1FilterEnable;
@@ -361,6 +376,7 @@
                            ENU=Dimension 2 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 2 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 2 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Dim2Filter;
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(2,ItemAnalysisView);
                 Enabled=Dim2FilterEnable;
@@ -381,6 +397,7 @@
                            ENU=Dimension 3 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 3 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 3 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=Dim3Filter;
                 CaptionClass=ItemAnalysisMgt.GetCaptionClass(3,ItemAnalysisView);
                 Enabled=Dim3FilterEnable;
@@ -406,6 +423,7 @@
                            ENU=Specifies if the selected value is shown in the window.];
                 OptionCaptionML=[DEU=Tatsächliche Beträge,Budgetierte Beträge,Abweichung,Abweichung %,Index %;
                                  ENU=Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%];
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowActualBudget }
 
     { 18  ;2   ;Field     ;
@@ -415,6 +433,7 @@
                            ENU=Specifies the factor that is used to round the amounts.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
+                ApplicationArea=#Dimensions;
                 SourceExpr=RoundingFactor }
 
     { 4   ;2   ;Field     ;
@@ -422,6 +441,7 @@
                            ENU=Show Column Name];
                 ToolTipML=[DEU=Gibt an, dass die Spaltennamen im Matrixfenster angezeigt werden.;
                            ENU=Specifies that the names of columns are shown in the matrix window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowColumnName;
                 OnValidate=BEGIN
                              ShowColumnNameOnAfterValidate;
@@ -433,6 +453,7 @@
                            ENU=Show Opposite Sign];
                 ToolTipML=[DEU=Gibt an, ob Sollbeträge als negative Beträge mit Minuszeichen und Habenbeträge als positive Beträge im Matrixfenster angezeigt werden.;
                            ENU=Specifies whether to show debits as negative amounts (with minus signs) and credits as positive amounts in the matrix window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShowOppositeSign;
                 MultiLine=Yes }
 
@@ -447,6 +468,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#Dimensions;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -460,6 +482,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Dimensions;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
 
@@ -486,7 +509,7 @@
       LineDimCode@1020 : Text[30];
       ColumnDimCode@1019 : Text[30];
       InternalDateFilter@1014 : Text[30];
-      MatrixColumnCaptions@1022 : ARRAY [32] OF Text[1024];
+      MatrixColumnCaptions@1022 : ARRAY [32] OF Text[80];
       PeriodInitialized@1015 : Boolean;
       ShowColumnName@1029 : Boolean;
       ShowOppositeSign@1030 : Boolean;
@@ -499,10 +522,10 @@
       FirstColumnDate@1035 : Date;
       LastColumnDate@1032 : Date;
       NoOfColumns@1047 : Integer;
-      MATRIX_PKFirstRecInCurrSet@1046 : Text[100];
+      MATRIX_PKFirstRecInCurrSet@1046 : Text;
       MATRIX_CurrSetLength@1048 : Integer;
-      MATRIX_CaptionRange@1049 : Text[100];
-      MATRIX_CodeRange@1023 : Text[100];
+      MATRIX_CaptionRange@1049 : Text;
+      MATRIX_CodeRange@1023 : Text[250];
       MATRIX_SetWanted@1051 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
       NewItemAnalysisCode@1036 : Code[10];
       Dim1FilterEnable@19054192 : Boolean INDATASET;
@@ -688,6 +711,7 @@
       SalesAnalysisByDimMatrix.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE SetCurrentAnalysisViewCode@7(NewAnalysisViewCode@1000 : Code[10]);
     BEGIN
       NewItemAnalysisCode := NewAnalysisViewCode;

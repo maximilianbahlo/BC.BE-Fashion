@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
       { 5       ;1   ;Action    ;
                       CaptionML=[DEU=&Stufen;
                                  ENU=&Levels];
+                      ToolTipML=[DEU=Zeigt die Mahnstufen an, mit denen definiert wird, wann Mahnungen erzeugt werden können, welche Gebühren anfallen sollen und welche Texte enthalten sein sollen.;
+                                 ENU=View the reminder levels that are used to define when reminders can be created and what charges and texts they must include.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 432;
                       RunPageLink=Reminder Terms Code=FIELD(Code);
                       Promoted=Yes;
@@ -28,6 +31,9 @@
                       Name=Translation;
                       CaptionML=[DEU=Übersetzung;
                                  ENU=Translation];
+                      ToolTipML=[DEU=Zeigt den Mahnungstext in allen beliebigen anderen Sprache an, die für Mahnungen eingerichtet werden.;
+                                 ENU=View the reminder text in any other languages that are set up for reminders.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 1052;
                       RunPageLink=Reminder Terms Code=FIELD(Code);
                       Image=Translation }
@@ -44,48 +50,62 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zur Identifizierung der Mahnmethoden an.;
                            ENU=Specifies a code to identify this set of reminder terms.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Mahnmethoden an.;
                            ENU=Specifies a description of the reminder terms.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die maximale Anzahl von Mahnungen an, die für eine Rechnung erstellt werden kann.;
                            ENU=Specifies the maximum number of reminders that can be created for an invoice.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Max. No. of Reminders" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Zinsen in der Mahnung auf die Sach- und Debitorenkonten gebucht werden sollen.;
                            ENU=Specifies whether or not any interest listed on the reminder should be posted to the general ledger and customer accounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Interest" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die zusätzliche Gebühr in der Mahnung auf die Sach- und Debitorenkonten gebucht werden soll.;
                            ENU=Specifies whether or not any additional fee listed on the reminder should be posted to the general ledger and customer accounts.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Additional Fee" }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob auf der Zinsrechnung aufgeführte Gebühren bei deren Registrierung auf die Sach- und die Debitorenkonten gebucht werden sollen.;
+                           ENU=Specifies whether or not any additional fee listed on the finance charge memo should be posted to the general ledger and customer accounts when the memo is issued.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Add. Fee per Line" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Minimalbetrag fest, für den eine Mahnung erstellt wird.;
                            ENU=Specifies the minimum amount for which a reminder will be created.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Minimum Amount (LCY)" }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Mahnung sämtliche Hinweise zu Positionsgebühren hinzugefügt werden.;
+                           ENU=Specifies that any notes about line fees will be added to the reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Note About Line Fee on Report" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

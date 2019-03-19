@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -100,6 +100,7 @@
       RenameUsedAttributeValueQst@1002 : TextConst 'DEU=Dieser Artikelattributwert wurde mindestens einem Artikel zugewiesen.\\Möchten Sie ihn wirklich umbenennen?;ENU=This item attribute value has been assigned to at least one item.\\Are you sure you want to rename it?';
       TransformationRule@1004 : Record 1237;
 
+    [External]
     PROCEDURE LookupAttributeValue@24(AttributeID@1000 : Integer;VAR AttributeValueID@1001 : Integer);
     VAR
       ItemAttributeValue@1003 : Record 7501;
@@ -116,6 +117,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAttributeNameInCurrentLanguage@2() : Text[250];
     VAR
       ItemAttribute@1000 : Record 7500;
@@ -125,6 +127,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetValueInCurrentLanguage@4() : Text;
     VAR
       ItemAttribute@1000 : Record 7500;
@@ -149,6 +152,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetTranslatedName@3(LanguageID@1000 : Integer) : Text[250];
     VAR
       Language@1001 : Record 8;
@@ -197,6 +201,7 @@
       EXIT(String);
     END;
 
+    [External]
     PROCEDURE HasBeenUsed@6() : Boolean;
     VAR
       ItemAttributeValueMapping@1000 : Record 7505;
@@ -206,6 +211,7 @@
       EXIT(NOT ItemAttributeValueMapping.ISEMPTY);
     END;
 
+    [Internal]
     PROCEDURE SetValueFilter@14(VAR ItemAttribute@1000 : Record 7500;FilterText@1001 : Text);
     VAR
       IndexOfOrCondition@1003 : Integer;
@@ -239,6 +245,7 @@
       EXIT(ItemAttribute.Type IN [ItemAttribute.Type::Integer,ItemAttribute.Type::Decimal]);
     END;
 
+    [External]
     PROCEDURE LoadItemAttributesFactBoxData@15(KeyValue@1000 : Code[20]);
     VAR
       ItemAttributeValueMapping@1001 : Record 7505;
@@ -257,6 +264,7 @@
         UNTIL ItemAttributeValueMapping.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE LoadCategoryAttributesFactBoxData@10(CategoryCode@1000 : Code[20]);
     VAR
       ItemAttributeValueMapping@1001 : Record 7505;

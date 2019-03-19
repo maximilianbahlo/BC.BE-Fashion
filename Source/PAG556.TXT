@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,11 +24,15 @@
                       ActionContainerType=ActionItems }
       { 17      ;1   ;Action    ;
                       Name=EditAnalysis;
-                      CaptionML=[DEU=Analyseansicht bearbeiten;
-                                 ENU=Edit Analysis View];
+                      CaptionML=[DEU=Analyse nach Dimensionen;
+                                 ENU=Analysis by Dimensions];
+                      ToolTipML=[DEU=Zeigt die Beträge in Sachkonten nach deren Dimensionswerten und anderen Filtern an, die in einer Analyseansicht definiert und in einem Matrixfenster angezeigt wurden.;
+                                 ENU=View amounts in G/L accounts by their dimension values and other filters that you define in an analysis view and then show in a matrix window.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Edit;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  AnalysisbyDimensions@1001 : Page 554;
                                BEGIN
@@ -39,10 +43,14 @@
       { 21      ;1   ;Action    ;
                       CaptionML=[DEU=&Update;
                                  ENU=&Update];
+                      ToolTipML=[DEU=Abrufen der aktuellen Einträge für die Analyseansicht;
+                                 ENU=Get the latest entries into the analysis view.];
+                      ApplicationArea=#Suite;
                       RunObject=Codeunit 410;
                       Promoted=Yes;
                       Image=Refresh;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
     }
   }
   CONTROLS
@@ -54,32 +62,59 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für diesen Posten an.;
+                           ENU=Specifies the code for this entry.];
+                ApplicationArea=#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#Suite;
                 SourceExpr=Name }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt ein Konto an, das Sie zum Filtern der Anzeige im Fenster ""Analyse nach Dimensionen"" verwenden können. ";
+                           ENU="Specifies an account that you can use as a filter to define what is displayed in the Analysis by Dimensions window. "];
+                ApplicationArea=#Suite;
                 SourceExpr="Account Source" }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Aktualisieren einer Analyseansicht eine Aktualisierung der Analyseansichtsbudgetposten eingeschlossen werden soll.;
+                           ENU=Specifies whether to include an update of analysis view budget entries, when updating an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Include Budgets";
                 Visible=GLAccountSource }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Analyseansicht zuletzt aktualisiert wurde.;
+                           ENU=Specifies the date on which the analysis view was last updated.];
+                ApplicationArea=#Suite;
                 SourceExpr="Last Date Updated";
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 1 Code" }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 2 Code" }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 3 Code" }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der vier Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the four dimensions that you can include in an analysis view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Dimension 4 Code" }
 
     { 1900000007;0;Container;

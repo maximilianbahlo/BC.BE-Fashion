@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,8 +38,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Lagerbuchungsgruppencode an.;
-                           ENU=Specifies an inventory posting group code.];
+                ToolTipML=[DEU=Gibt den Bezeichner für die Lagerbuchungsgruppe an.;
+                           ENU=Specifies the identifier for the inventory posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
@@ -48,6 +48,18 @@
                            ENU=Specifies a description of the inventory posting group.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikel an, die diese Lagerbuchungsgruppe verwenden.;
+                           ENU=Specifies the number of items that use this inventory posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Used in Items" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Wertposten an, die diese Lagerbuchungsgruppe verwenden.;
+                           ENU=Specifies the number of value entries that use this inventory posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Used in Value Entries" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -66,6 +78,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE GetSelectionFilter@3() : Text;
     VAR
       InvtPostingGr@1004 : Record 94;

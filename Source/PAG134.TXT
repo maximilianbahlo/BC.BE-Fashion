@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,FN10.04,EDI,EMail;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsgutschrift;
                ENU=Posted Sales Credit Memo];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table114;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -22,6 +21,7 @@
                BEGIN
                  SetSecurityFilterOnRespCenter;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
+                 IsFoundationEnabled := ApplicationAreaSetup.IsFoundationEnabled;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -50,6 +50,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 398;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -59,8 +62,9 @@
       { 49      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigen Sie Notizen über die gebuchte Verkaufsgutschrift an oder fügen Sie welche hinzu.;
-                                 ENU=View or add notes about the posted sales credit memo.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Posted Credit Memo),
                                   No.=FIELD(No.),
@@ -74,8 +78,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -101,68 +105,17 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT INVOIC;
-                                 ENU=Create OUT INVOIC];
-                      Description=FN EDI;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 Text001_L@5079203 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079202 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                                 EDIExportHandler_LT@5079200 : Record 5407710;
-                                 EDIExportMgt_LC@5079201 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 17.05.2016
-
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Cr.Memo Header",0,"No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-
-                                 // ... BEDAV BL 17.05.2016
-                                 // ...Fashion
-                               END;
-                                }
-      { 3       ;2   ;Action    ;
+      { 3       ;1   ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Debitor;
                                  ENU=Customer];
-                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den Debitor auf dem gebuchten Verkaufsbeleg an, oder bearbeiten Sie sie.;
-                                 ENU=View or edit detailed information about the customer on the posted sales document.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Debitor an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit detailed information about the customer.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Promoted=Yes;
                       Image=Customer;
-                      PromotedCategory=Process }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=E - Mail Posten;
-                                 ENU=E - Mail Entries];
-                      RunObject=Page 5232566;
-                      RunPageLink=Source Type=CONST(114),
-                                  Source No.=FIELD(No.);
-                      Image=Entries }
-      { 507904  ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 507905  ;2   ;Action    ;
-                      CaptionML=[DEU=OUT INVOIC;
-                                 ENU=OUT INVOIC];
-                      Description=FN EDI;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(114),
-                                  Source Subtype=CONST(0),
-                                  Source No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=List;
                       PromotedCategory=Process }
       { 8       ;1   ;Action    ;
                       Name=SendCustom;
@@ -196,7 +149,7 @@
                       Image=Print;
                       PromotedCategory=Process;
                       OnAction=BEGIN
-                                 SalesCrMemoHeader := Rec;  // Fashion BEDAV DP 21.12.15
+                                 SalesCrMemoHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(SalesCrMemoHeader);
                                  SalesCrMemoHeader.PrintRecords(TRUE);
                                END;
@@ -241,19 +194,6 @@
                                  ShowActivityLog;
                                END;
                                 }
-      { 5079204 ;1   ;Action    ;
-                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
-                                 ENU=Create E-Mail Batch FN];
-                      Image=MailAttachment;
-                      OnAction=VAR
-                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
-                               BEGIN
-                                 // Fashion BEDAV SF 23.03.16..
-                                 CLEAR(EMailDocumentMgt_LC);
-                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Cr.Memo Header",0,"No.");
-                                 // ...Fashion
-                               END;
-                                }
       { 39      ;1   ;ActionGroup;
                       CaptionML=[DEU=Abbrechen;
                                  ENU=Cancel] }
@@ -265,6 +205,7 @@
                                  ENU=Create and post a sales invoice that reverses this posted sales credit memo. This posted sales credit memo will be canceled.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=IsFoundationEnabled;
                       PromotedIsBig=Yes;
                       Image=Cancel;
                       PromotedCategory=Category5;
@@ -280,6 +221,7 @@
                                  ENU=Open the posted sales invoice that was created when you canceled the posted sales credit memo. If the posted sales credit memo is the result of a canceled sales invoice, then canceled invoice will open.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=IsFoundationEnabled;
                       Enabled=Cancelled OR Corrective;
                       PromotedIsBig=Yes;
                       Image=Invoice;
@@ -410,8 +352,8 @@
     { 59  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
-                ToolTipML=[DEU=Gibt den Ort an, an den die Artikel auf der Gutschrift geliefert wurden.;
-                           ENU=Specifies the city the items on the credit memo were shipped to.];
+                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
+                           ENU=Specifies the city of the customer on the sales document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to City";
                 Importance=Additional;
@@ -496,6 +438,7 @@
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zuständigkeitseinheit an, die für den Debitor in diesem Verkaufsbeleg verantwortlich ist.;
                            ENU=Specifies the code for the responsibility center that serves the customer on this sales document.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsibility Center";
                 Importance=Additional;
                 Editable=FALSE }
@@ -527,8 +470,8 @@
                              }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie häufig die Gutschrift gedruckt wurde.;
-                           ENU=Specifies how many times the credit memo has been printed.];
+                ToolTipML=[DEU=Gibt an, wie häufig der Beleg gedruckt wurde.;
+                           ENU=Specifies how many times the document has been printed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Printed";
                 Importance=Additional;
@@ -551,27 +494,29 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Currency Code";
                 Importance=Promoted;
-                OnAssistEdit=BEGIN
+                OnAssistEdit=VAR
+                               UpdateCurrencyFactor@1000 : Codeunit 325;
+                             BEGIN
                                ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
                                ChangeExchangeRate.EDITABLE(FALSE);
                                IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
                                  "Currency Factor" := ChangeExchangeRate.GetParameter;
-                                 MODIFY;
+                                 UpdateCurrencyFactor.ModifyPostedSalesCreditMemo(Rec);
                                END;
                                CLEAR(ChangeExchangeRate);
                              END;
                               }
 
     { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Editable=FALSE }
 
     { 66  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
@@ -579,21 +524,22 @@
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, für den die Gutschrift erfasst wurde.;
                            ENU=Specifies the location where the credit memo was registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Typ des gebuchten Belegs an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
-                           ENU=Specifies the type of the posted document that this document or journal line is applied to.];
+                ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the type of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to Doc. Type";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des gebuchten Belegs an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
-                           ENU=Specifies the number of the posted document that this document or journal line is applied to.];
+                ToolTipML=[DEU=Gibt die Nummer des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the number of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to Doc. No.";
                 Importance=Promoted;
@@ -605,9 +551,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Method Code";
                 Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Rechnung Teil eines EU-Dreiecksgeschäfts war.;
@@ -665,8 +608,8 @@
     { 40  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
-                ToolTipML=[DEU=Gibt den Ort an, an den die Artikel geliefert wurden.;
-                           ENU=Specifies the city the items were shipped to.];
+                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
+                           ENU=Specifies the city of the customer on the sales document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to City";
                 Editable=FALSE }
@@ -728,8 +671,8 @@
     { 28  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
                            ENU=City];
-                ToolTipML=[DEU=Gibt den Ort an, an den die Gutschrift gesendet wurde.;
-                           ENU=Specifies the city the credit memo was sent to.];
+                ToolTipML=[DEU=Gibt den Ort des Debitors auf dem Verkaufsbeleg an.;
+                           ENU=Specifies the city of the customer on the sales document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bill-to City";
                 Importance=Additional;
@@ -778,22 +721,16 @@
   CODE
   {
     VAR
+      ApplicationAreaSetup@1006 : Record 9178;
       SalesCrMemoHeader@1000 : Record 114;
       ChangeExchangeRate@1001 : Page 511;
       HasIncomingDocument@1002 : Boolean;
       DocExchStatusStyle@1003 : Text;
       DocExchStatusVisible@1004 : Boolean;
       IsOfficeAddin@1005 : Boolean;
-      SalesCrMemoHeaderExtended_GT@5079200 : Record 5232543;
+      IsFoundationEnabled@1007 : Boolean;
 
     BEGIN
-    {
-      Fashion EDI,EMail
-
-      BEDAV DP 21.12.15  Aufruf für Druck geändert
-      BEDAV BL 17.05.2016 Aktionen OUT INVOIC angepasst
-      beterna USC 05.05.2017 SalesCrMemoHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

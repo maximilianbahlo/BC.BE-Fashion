@@ -2,21 +2,60 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    Editable=No;
     CaptionML=[DEU=BCC;
                ENU=BCC];
+    InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table2118;
     SourceTableView=WHERE(RecipientType=CONST(BCC));
     PageType=ListPart;
+    CardPageID=O365 Email CC/BCC Card;
     OnNewRecord=BEGIN
                   RecipientType := RecipientType::BCC;
                 END;
 
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=DeleteLine;
+                      CaptionML=[DEU=Zeile löschen;
+                                 ENU=Delete Line];
+                      ToolTipML=[DEU=Löscht die ausgewählte Zeile.;
+                                 ENU=Delete the selected line.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Image=Delete;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(DeleteQst,TRUE) THEN
+                                   EXIT;
+                                 DELETE(TRUE);
+                                 CurrPage.UPDATE;
+                               END;
+
+                      Gesture=RightSwipe }
+      { 6       ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Karte für den ausgewählten Datensatz öffnen.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      RunObject=Page 2149;
+                      RunPageOnRec=Yes;
+                      Visible=FALSE;
+                      Image=DocumentEdit;
+                      Scope=Repeater }
+    }
   }
   CONTROLS
   {
@@ -28,14 +67,17 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die BCC-Empfängeradresse auf allen neuen Rechnungen an.;
                            ENU=Specifies the BCC recipient address on all new invoices];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Email }
 
   }
   CODE
   {
+    VAR
+      DeleteQst@1000 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -108,6 +108,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Service;
                       RunObject=Page 76;
                       RunPageLink=No.=FIELD(No.);
                       Image=EditLines }
@@ -120,6 +123,9 @@
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=&Zuordnen;
                                  ENU=&Allocate];
+                      ToolTipML=[DEU=Legt die Ressourcen fest, für die Zuordnungen verfügbar sind.;
+                                 ENU=Specifies the resources available to be allocated.];
+                      ApplicationArea=#Service;
                       Image=Allocate;
                       OnAction=BEGIN
                                  IF PeriodType <> PeriodType::Day THEN
@@ -147,6 +153,7 @@
                            ENU=Selected Resource];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Ressource an.;
                            ENU=Specifies a description of the resource.];
+                ApplicationArea=#Service;
                 SourceExpr=Name;
                 Editable=FALSE }
 
@@ -154,8 +161,11 @@
                 Name=Skills;
                 CaptionML=[DEU=Ressource qualifiziert für;
                            ENU=Resource Skilled For];
+                ToolTipML=[DEU=Gibt an, ob die Qualifikationen für alle Serviceartikel im Serviceauftrag oder nur für den ausgewählten Serviceartikel angezeigt werden sollen.;
+                           ENU=Specifies whether the resource skills should be shown for all service items in the service order, or for the selected service item only.];
                 OptionCaptionML=[DEU=Ausgewählter Serviceartikel,Alle Serviceartikel im Auftrag;
                                  ENU=Selected Service Item,All Service Items in Order];
+                ApplicationArea=#Service;
                 SourceExpr=QualifiedForServItems;
                 OnValidate=BEGIN
                              QualifiedForServItemsOnAfterVa;
@@ -166,6 +176,9 @@
                 Name=SelectedDay;
                 CaptionML=[DEU=Ausgewählter Tag;
                            ENU=Selected Day];
+                ToolTipML=[DEU=Gibt das ausgewählte Datum für die Verfügbarkeit der Ressourcengruppe an.;
+                           ENU=Specifies the date you select for the resource group availability.];
+                ApplicationArea=#Service;
                 SourceExpr=SelectedDate;
                 Enabled=SelectedDayEnable }
 
@@ -173,6 +186,9 @@
                 Name=Qtytoallocate;
                 CaptionML=[DEU=Zuzuordnende Menge;
                            ENU=Qty. To Allocate];
+                ToolTipML=[DEU=Gibt die Anzahl der Stunden an, die der ausgewählten Ressource zugewiesen werden sollen.;
+                           ENU=Specifies the amount of hours that should be allocated to the selected resource.];
+                ApplicationArea=#Service;
                 SourceExpr=QtytoAllocate;
                 MinValue=0;
                 Enabled=QtytoallocateEnable }
@@ -185,12 +201,18 @@
                 Name=Preferred Resource;
                 CaptionML=[DEU=Bevorzugte Ressource;
                            ENU=Preferred Resource];
+                ToolTipML=[DEU=Gibt die Nummer der vom Debitor für die Bearbeitung dieses Serviceartikels bevorzugten Ressource an.;
+                           ENU=Specifies the number of the resource that the customer prefers for servicing of the service item.];
+                ApplicationArea=#Service;
                 SourceExpr=PreferredResource }
 
     { 26  ;2   ;Field     ;
                 Name=Skilled;
                 CaptionML=[DEU=Qualifiziert;
                            ENU=Skilled];
+                ToolTipML=[DEU=Gibt an, dass diese Ressource ausreichend qualifiziert ist, um die Serviceleistung für den Serviceartikel, den Sie zuordnen, oder für alle Serviceartikel im Serviceauftrag durchzuführen.;
+                           ENU=Specifies that the resource is sufficiently skilled, to carry out the service on the service item that you are allocating or all the service items in the service order.];
+                ApplicationArea=#Service;
                 SourceExpr=Qualified;
                 Visible=SkilledVisible }
 
@@ -198,23 +220,27 @@
                 Name=In Customer Zone;
                 ToolTipML=[DEU=Gibt an, dass die Ressource (z. B. ein Techniker) demselben Servicegebiet zugeordnet ist wie der angegebene Debitor.;
                            ENU=Specifies that the resource (for example, a technician) is assigned to the same service zone as a specified customer.];
+                ApplicationArea=#Service;
                 SourceExpr="In Customer Zone";
                 Visible=InCustomerZoneVisible }
 
     { 2   ;2   ;Field     ;
                 Name=No.;
-                ToolTipML=[DEU=Gibt eine Nummer für die Ressource an.;
-                           ENU=Specifies a number for the resource.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 Name=Name2;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Ressource an.;
                            ENU=Specifies a description of the resource.];
+                ApplicationArea=#Service;
                 SourceExpr=Name }
 
     { 1011;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + MatrixColumnCaptions[1];
@@ -226,6 +252,7 @@
 
     { 1012;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + MatrixColumnCaptions[2];
@@ -237,6 +264,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + MatrixColumnCaptions[3];
@@ -248,6 +276,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + MatrixColumnCaptions[4];
@@ -259,6 +288,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + MatrixColumnCaptions[5];
@@ -270,6 +300,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + MatrixColumnCaptions[6];
@@ -281,6 +312,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + MatrixColumnCaptions[7];
@@ -292,6 +324,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + MatrixColumnCaptions[8];
@@ -303,6 +336,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + MatrixColumnCaptions[9];
@@ -314,6 +348,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + MatrixColumnCaptions[10];
@@ -325,6 +360,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MatrixColumnCaptions[11];
@@ -336,6 +372,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MatrixColumnCaptions[12];
@@ -347,6 +384,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MatrixColumnCaptions[13];
@@ -358,6 +396,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MatrixColumnCaptions[14];
@@ -369,6 +408,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MatrixColumnCaptions[15];
@@ -380,6 +420,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MatrixColumnCaptions[16];
@@ -391,6 +432,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MatrixColumnCaptions[17];
@@ -402,6 +444,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MatrixColumnCaptions[18];
@@ -413,6 +456,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MatrixColumnCaptions[19];
@@ -424,6 +468,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MatrixColumnCaptions[20];
@@ -435,6 +480,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MatrixColumnCaptions[21];
@@ -446,6 +492,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MatrixColumnCaptions[22];
@@ -457,6 +504,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MatrixColumnCaptions[23];
@@ -468,6 +516,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MatrixColumnCaptions[24];
@@ -479,6 +528,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MatrixColumnCaptions[25];
@@ -490,6 +540,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MatrixColumnCaptions[26];
@@ -501,6 +552,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MatrixColumnCaptions[27];
@@ -512,6 +564,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MatrixColumnCaptions[28];
@@ -523,6 +576,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MatrixColumnCaptions[29];
@@ -534,6 +588,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MatrixColumnCaptions[30];
@@ -545,6 +600,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MatrixColumnCaptions[31];
@@ -556,6 +612,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MatrixColumnCaptions[32];
@@ -627,6 +684,7 @@
       SelectedDayEnable@19045302 : Boolean INDATASET;
       QtytoallocateEnable@19054467 : Boolean INDATASET;
 
+    [Internal]
     PROCEDURE SetData@1109(DocumentType@1003 : Integer;DocumentNo@1000 : Code[20];ServItemLineNo@1001 : Integer;EntryNo@1002 : Integer;NewMatrixColumnCaptions@1004 : ARRAY [32] OF Text[100];VAR NewMatrixDateFilters@1006 : ARRAY [32] OF Record 2000000007;Period@1007 : 'Day,Week,Month,Quarter,Year,Accounting Period');
     BEGIN
       CurrentDocumentType := DocumentType;
@@ -689,6 +747,7 @@
       ResAvailability.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE SetSkills@6();
     BEGIN
       IF ServMgtSetup."Resource Skills Option" = ServMgtSetup."Resource Skills Option"::"Not Used" THEN
@@ -706,6 +765,7 @@
       UpdateFields;
     END;
 
+    [External]
     PROCEDURE SetVisible@8();
     BEGIN
       Field1Visible := MatrixColumnCaptions[1] <> '';

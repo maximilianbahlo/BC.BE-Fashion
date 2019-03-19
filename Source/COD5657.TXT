@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CopyFromJnlLine@1(VAR InsCoverageLedgEntry@1000 : Record 5629;VAR InsuranceJnlLine@1001 : Record 5635);
     BEGIN
       WITH InsCoverageLedgEntry DO BEGIN
@@ -43,6 +44,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyFromInsuranceCard@2(VAR InsCoverageLedgEntry@1000 : Record 5629;VAR Insurance@1001 : Record 5628);
     BEGIN
       WITH InsCoverageLedgEntry DO BEGIN
@@ -53,6 +55,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDisposedFA@3(FANo@1000 : Code[20]) : Boolean;
     VAR
       FASetup@1001 : Record 5603;
@@ -66,6 +69,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdateInsCoverageLedgerEntryFromFASetup@4(InsDeprBookCode@1000 : Code[10]);
     VAR
       InsCoverageLedgEntry@1001 : Record 5629;

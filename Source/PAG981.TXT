@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -192,6 +192,7 @@
                                  ENU=Finance Charge Memo];
                       ToolTipML=[DEU=Erstellen Sie eine Zinsrechnung für den Debitor in der ausgewählten Zeile, z. B. zum Ausstellen einer Zinsrechnung aufgrund einer verspäteten Zahlung.;
                                  ENU=Create a finance charge memo for the customer on the selected line, for example, to issue a finance charge for late payment.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Source No.);
                       Promoted=Yes;
@@ -230,8 +231,9 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors oder Kreditors an, auf den sich die Zahlung bezieht.;
-                           ENU=Specifies the number of the customer or vendor that the payment relates to.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -254,6 +256,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Belegs an, auf den sich die Zahlung bezieht.;
                            ENU=Specifies the number of the document that the payment relates to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Visible=FALSE;
                 Editable=FALSE;
@@ -265,6 +268,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Zahlung bezieht.;
                            ENU=Specifies the type of document that the payment relates to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Type";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -324,8 +328,9 @@
                             }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag im Beleg gezahlt werden muss, bevor Skonto gewährt wird.;
-                           ENU=Specifies the date when the amount on the document must be paid before the payment discount is granted.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewährt wird.;
+                           ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pmt. Discount Date";
                 AutoFormatType=1;
                 Visible=FALSE;
@@ -340,6 +345,7 @@
                            ENU=Rem Amount Incl. Discount];
                 ToolTipML=[DEU=Gibt den Restbetrag nach Abzug des Skontos an.;
                            ENU=Specifies the remaining amount after the payment discount is deducted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Rem. Amt. after Discount";
                 Visible=FALSE;
                 Editable=FALSE }

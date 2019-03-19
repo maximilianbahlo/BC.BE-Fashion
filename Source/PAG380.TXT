@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -90,18 +90,21 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Valutadatum der in der Bankkontenabstimmungszeile angegebenen Transaktion fest.;
                            ENU=Specifies the value date of the transaction on the bank reconciliation line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Value Date";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine beliebige Nummer an, die in der Abstimmungszeile erscheinen soll.;
                            ENU=Specifies a number of your choice that will appear on the reconciliation line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Schecknummer für die Transaktion in der Abstimmungszeile an.;
                            ENU=Specifies the check number for the transaction on the reconciliation line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Check No.";
                 Visible=FALSE }
 
@@ -144,18 +147,21 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die angegebene Transaktion des Bankkontoauszugs mit einem oder mehreren Bank- oder Scheckposten ausgeglichen wurde.;
                            ENU=Specifies whether the transaction on the bank's statement has been applied to one or more bank account or check ledger entries.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Applied Entries";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Namen des Debitors oder Kreditors fest, der die Zahlung geleistet hat, die anhand der Buch.-Blattzeile dargestellt wird.;
                            ENU=Specifies the name of the customer or vendor who made the payment that is represented by the journal line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Related-Party Name";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt zusätzliche Informationen zur Bankauszugszeile für die Zahlung fest.;
                            ENU=Specifies additional information on the bank statement line for the payment.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Additional Transaction Info";
                 Visible=FALSE }
 
@@ -258,6 +264,7 @@
       BankAccReconApplyEntries.ApplyEntries(Rec);
     END;
 
+    [External]
     PROCEDURE GetSelectedRecords@4(VAR TempBankAccReconciliationLine@1000 : TEMPORARY Record 274);
     VAR
       BankAccReconciliationLine@1001 : Record 274;
@@ -276,6 +283,7 @@
       ApplyEntriesAllowed := Type = Type::"Check Ledger Entry";
     END;
 
+    [External]
     PROCEDURE ToggleMatchedFilter@1(SetFilterOn@1000 : Boolean);
     BEGIN
       IF SetFilterOn THEN

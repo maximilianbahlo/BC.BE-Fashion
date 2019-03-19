@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferanmahnung-Bemerkungen;
+    CaptionML=[DEU=Lieferbenachrichtigungsbemerkungen;
                ENU=Delivery Reminder Comment Line];
     LookupPageID=Page5005278;
     DrillDownPageID=Page5005278;
@@ -17,7 +17,7 @@
   {
     { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=Lieferanmahnung,Registrierte Lieferanmahnung;
+                                                   OptionCaptionML=[DEU=Lieferbenachrichtigung,Registrierte Lieferbenachrichtigung;
                                                                     ENU=Delivery Reminder,Issued Delivery Reminder];
                                                    OptionString=Delivery Reminder,Issued Delivery Reminder }
     { 2   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;

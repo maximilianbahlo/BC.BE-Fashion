@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,12 @@
     SourceTableView=WHERE(Statement Type=CONST(Payment Application));
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Manueller Ausgleich,Prüfen,Details,Ansicht;
-                                ENU=New,Process,Report,Manual Application,Review,Details,View];
-    OnOpenPage=BEGIN
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Manueller Ausgleich,Prüfen,Details,Ansicht,Seite;
+                                ENU=New,Process,Report,Manual Application,Review,Details,View,Page];
+    OnOpenPage=VAR
+                 ServerConfigSettingHandler@1000 : Codeunit 6723;
+               BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
                  PageClosedByPosting := FALSE;
                END;
 
@@ -78,10 +81,15 @@
                       PromotedIsBig=Yes;
                       Image=Import;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.");
-                                 BankAccReconciliation.ImportBankStatement;
-                                 IF BankAccReconciliation.FIND THEN;
+                      OnAction=VAR
+                                 SubscriberInvoked@1000 : Boolean;
+                               BEGIN
+                                 OnAfterImportBankTransactions(SubscriberInvoked);
+                                 IF NOT SubscriberInvoked THEN BEGIN
+                                   BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.");
+                                   BankAccReconciliation.ImportBankStatement;
+                                   IF BankAccReconciliation.FIND THEN;
+                                 END;
                                END;
                                 }
       { 29      ;2   ;Action    ;
@@ -99,6 +107,7 @@
                       OnAction=VAR
                                  BankAccReconciliation@1000 : Record 273;
                                  AppliedPaymentEntry@1001 : Record 1294;
+                                 SubscriberInvoked@1002 : Boolean;
                                BEGIN
                                  AppliedPaymentEntry.SETRANGE("Statement Type","Statement Type");
                                  AppliedPaymentEntry.SETRANGE("Bank Account No.","Bank Account No.");
@@ -109,7 +118,9 @@
                                      EXIT;
 
                                  BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.");
-                                 CODEUNIT.RUN(CODEUNIT::"Match Bank Pmt. Appl.",BankAccReconciliation);
+                                 OnAtActionApplyAutomatically(BankAccReconciliation,SubscriberInvoked);
+                                 IF NOT SubscriberInvoked THEN
+                                   CODEUNIT.RUN(CODEUNIT::"Match Bank Pmt. Appl.",BankAccReconciliation);
                                  CurrPage.UPDATE(FALSE);
                                END;
                                 }
@@ -174,6 +185,7 @@
                                  ENU=New Finance Charge Memo];
                       ToolTipML=[DEU=Definieren Sie ein Memo mit Informationen zu den berechneten Zinsen auf offene Salden eines Kontos. Sie können das Memo anschließend in einer E-Mail an den Debitor senden.;
                                  ENU=Define a memo that includes information about the calculated interest on outstanding balances of an account. You can then send the memo in an email to the customer.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Account No.);
                       Enabled=FinanceChargeMemoEnabled;
@@ -318,7 +330,7 @@
                       CaptionML=[DEU=Alle Positionen anzeigen;
                                  ENU=Show All Lines];
                       ToolTipML=[DEU=Zeigt alle Zahlungen in der Liste unabhängig vom Status an.;
-                                 ENU=Display all payments in the list no matter what their status is.];
+                                 ENU=Show all payments in the list no matter what their status is.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -414,6 +426,28 @@
                       PromotedIsBig=Yes;
                       Image=ExternalDocument;
                       PromotedCategory=Category6 }
+      { 74      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 73      ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=Sendet die Daten im Buch.-Blatt zur Analyse oder Bearbeitung an eine Excel-Datei.;
+                                 ENU=Send the data in the journal to an Excel file for analysis or editing.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category8;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),'');
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -654,15 +688,15 @@
                 Editable=FALSE }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -670,6 +704,7 @@
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -684,6 +719,7 @@
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -698,6 +734,7 @@
     { 69  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -712,6 +749,7 @@
     { 68  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -726,6 +764,7 @@
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -740,6 +779,7 @@
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
                            ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -861,6 +901,7 @@
       OutstandingTransactions@1015 : Decimal;
       OutstandingPayments@1014 : Decimal;
       ShortcutDimCode@1013 : ARRAY [8] OF Code[20];
+      IsSaasExcelAddinEnabled@1016 : Boolean;
 
     LOCAL PROCEDURE UpdateSorting@4(IsAscending@1003 : Boolean);
     VAR
@@ -869,6 +910,7 @@
       AppliedPaymentEntry2@1002 : Record 1294;
       AmountDifference@1001 : Decimal;
       ScoreRange@1004 : Integer;
+      SubscriberInvoked@1006 : Boolean;
     BEGIN
       BankAccReconciliationLine.SETRANGE("Statement Type","Statement Type");
       BankAccReconciliationLine.SETRANGE("Bank Account No.","Bank Account No.");
@@ -898,7 +940,9 @@
           BankAccReconciliationLine.MODIFY;
         UNTIL BankAccReconciliationLine.NEXT = 0;
 
-        SETCURRENTKEY("Sorting Order");
+        OnUpdateSorting(BankAccReconciliation,SubscriberInvoked);
+        IF NOT SubscriberInvoked THEN
+          SETCURRENTKEY("Sorting Order");
         ASCENDING(IsAscending);
 
         CurrPage.UPDATE(FALSE);
@@ -939,6 +983,21 @@
           CurrPage.CLOSE;
         END;
       FILTERGROUP := 0;
+    END;
+
+    [Integration]
+    PROCEDURE OnAtActionApplyAutomatically@1(BankAccReconciliation@1000 : Record 273;VAR SubscriberInvoked@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
+    PROCEDURE OnUpdateSorting@7(BankAccReconciliation@1001 : Record 273;VAR SubscriberInvoked@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterImportBankTransactions@9(VAR SubscriberInvoked@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

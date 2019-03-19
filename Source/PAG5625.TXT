@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,8 +31,8 @@
                 GroupType=Repeater }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Anlage des Wartungspostens an.;
-                           ENU=Specifies the fixed asset number of the maintenance entry.];
+                ToolTipML=[DEU="Gibt die Nummer des zugehörigen Anlagenpostens an. ";
+                           ENU="Specifies the number of the related fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA No.";
                 Visible=FALSE }
@@ -52,6 +52,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Bemerkung zu den durchzuführenden Service-, Reparatur- und Wartungsarbeiten an.;
                            ENU=Specifies a comment for the service, repairs or maintenance to be performed on the fixed asset.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 8   ;2   ;Field     ;

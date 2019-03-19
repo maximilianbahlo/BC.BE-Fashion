@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -41,8 +41,9 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer für den Posten an.;
-                           ENU=Specifies the entry number given to the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
@@ -53,8 +54,8 @@
                 SourceExpr="Date and Time" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Benutzer-ID des Benutzers an, der die Änderung des Felds vorgenommen hat.;
-                           ENU=Specifies the user ID of the user who made the change to the field.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
@@ -62,6 +63,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle an, die das geänderte Feld enthält.;
                            ENU=Specifies the number of the table containing the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table No.";
                 Visible=false }
 
@@ -75,6 +77,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den/die Primärschlüssel des geänderten Felds an.;
                            ENU=Specifies the primary key or keys of the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key";
                 Visible=false }
 
@@ -82,6 +85,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Feldnummer des ersten Primärschlüssels für das geänderte Feld an.;
                            ENU=Specifies the field number of the first primary key for the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key Field 1 No.";
                 Visible=FALSE }
 
@@ -89,6 +93,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Feldnamen des ersten Primärschlüssels für das geänderte Feld an.;
                            ENU=Specifies the field name of the first primary key for the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key Field 1 Caption";
                 Visible=FALSE }
 
@@ -102,6 +107,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Feldnummer des zweiten Primärschlüssels für das geänderte Feld an.;
                            ENU=Specifies the field number of the second primary key for the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key Field 2 No.";
                 Visible=FALSE }
 
@@ -109,6 +115,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Feldnamen des zweiten Primärschlüssels für das geänderte Feld an.;
                            ENU=Specifies the field name of the second primary key for the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key Field 2 Caption";
                 Visible=FALSE }
 
@@ -122,6 +129,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Feldnummer des dritten Primärschlüssels für das geänderte Feld an.;
                            ENU=Specifies the field number of the third primary key for the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key Field 3 No.";
                 Visible=FALSE }
 
@@ -129,6 +137,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Feldnamen des dritten Primärschlüssels für das geänderte Feld an.;
                            ENU=Specifies the field name of the third primary key for the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Primary Key Field 3 Caption";
                 Visible=FALSE }
 
@@ -142,6 +151,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Feldnummer des geänderten Felds an.;
                            ENU=Specifies the field number of the changed field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field No.";
                 Visible=false }
 

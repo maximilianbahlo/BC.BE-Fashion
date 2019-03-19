@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       GetPlanningParameters@1005 : Codeunit 99000855;
       CalendarMgmt@1006 : Codeunit 7600;
 
+    [External]
     PROCEDURE PurchaseLeadTime@1(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];VariantCode@1002 : Code[10];VendorNo@1003 : Code[20]) : Code[20];
     VAR
       ItemVend@1007 : Record 99;
@@ -37,6 +38,7 @@
       EXIT(FORMAT(ItemVend."Lead Time Calculation"));
     END;
 
+    [External]
     PROCEDURE ManufacturingLeadTime@2(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];VariantCode@1002 : Code[10]) : Code[20];
     BEGIN
       // Returns the leadtime in a date formula
@@ -45,6 +47,7 @@
       EXIT(FORMAT(SKU."Lead Time Calculation"));
     END;
 
+    [External]
     PROCEDURE WhseOutBoundHandlingTime@14(LocationCode@1000 : Code[10]) : Code[10];
     BEGIN
       // Returns the outbound warehouse handling time in a date formula
@@ -71,6 +74,7 @@
       EXIT(FORMAT(Location."Inbound Whse. Handling Time"));
     END;
 
+    [External]
     PROCEDURE SafetyLeadTime@11(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];VariantCode@1002 : Code[10]) : Code[20];
     BEGIN
       // Returns the safety lead time in a date formula
@@ -79,6 +83,7 @@
       EXIT(FORMAT(SKU."Safety Lead Time"));
     END;
 
+    [External]
     PROCEDURE PlannedEndingDate@4(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];VariantCode@1002 : Code[10];DueDate@1003 : Date;VendorNo@1005 : Code[20];RefOrderType@1004 : ' ,Purchase,Prod. Order,Transfer,Assembly') : Date;
     VAR
       TransferRoute@1006 : Record 5742;
@@ -115,6 +120,7 @@
           CalChange."Source Type"::Location,LocationCode,'',FALSE));
     END;
 
+    [External]
     PROCEDURE PlannedStartingDate@12(ItemNo@1008 : Code[20];LocationCode@1001 : Code[10];VariantCode@1009 : Code[10];VendorNo@1004 : Code[20];LeadTime@1005 : Code[20];RefOrderType@1002 : ' ,Purchase,Prod. Order,Transfer,Assembly';EndingDate@1000 : Date) : Date;
     VAR
       TransferRoute@1007 : Record 5742;
@@ -154,6 +160,7 @@
           CalChange."Source Type"::Location,LocationCode,'',FALSE));
     END;
 
+    [External]
     PROCEDURE PlannedEndingDate2@15(ItemNo@1006 : Code[20];LocationCode@1003 : Code[10];VariantCode@1001 : Code[10];VendorNo@1004 : Code[20];LeadTime@1005 : Code[20];RefOrderType@1002 : ' ,Purchase,Prod. Order,Transfer,Assembly';StartingDate@1000 : Date) : Date;
     VAR
       TransferRoute@1009 : Record 5742;
@@ -192,6 +199,7 @@
           CalChange."Source Type"::Location,LocationCode,'',FALSE));
     END;
 
+    [External]
     PROCEDURE PlannedDueDate@6(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];VariantCode@1002 : Code[10];EndingDate@1003 : Date;VendorNo@1005 : Code[20];RefOrderType@1004 : ' ,Purchase,Prod. Order,Transfer,Assembly') : Date;
     VAR
       TransferRoute@1008 : Record 5742;

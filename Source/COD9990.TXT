@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   CODE
   {
     VAR
-      Timer@1000 : DotNet "'Microsoft.Dynamics.Nav.Timer, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Timer" WITHEVENTS;
+      Timer@1000 : DotNet "'Microsoft.Dynamics.Nav.Timer, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Timer" WITHEVENTS;
       BackupErr@1001 : TextConst 'DEU=Die Code Coverage-Datensicherung hat einen Fehler gefunden: %1.;ENU=Code Coverage Backup encountered an error: %1.';
       FormatStringTxt@1002 : TextConst 'DEU=<Day,2>_<Month,2>_<Year>_<Hours24,2>_<Minutes,2>.;ENU=<Day,2>_<Month,2>_<Year>_<Hours24,2>_<Minutes,2>.';
       BackupFilePath@1007 : Text[1024];
@@ -34,6 +34,7 @@
       CannotNestAppCovErr@1015 : TextConst 'DEU=Mehrere Aufrufe an StartApplicationCoverage können nicht verschachtelt werden.;ENU=Cannot nest multiple calls to StartApplicationCoverage.';
       MultiSession@1016 : Boolean;
 
+    [External]
     PROCEDURE Start@7(MultiSessionValue@1000 : Boolean);
     BEGIN
       MultiSession := MultiSessionValue;
@@ -43,6 +44,7 @@
       IsRunning := TRUE;
     END;
 
+    [External]
     PROCEDURE Stop@8();
     BEGIN
       IF NOT IsRunning THEN
@@ -51,11 +53,13 @@
       IsRunning := FALSE;
     END;
 
+    [External]
     PROCEDURE Refresh@1();
     BEGIN
       CODECOVERAGEREFRESH;
     END;
 
+    [External]
     PROCEDURE Clear@9();
     VAR
       CodeCoverage@1000 : Record 2000000049;
@@ -63,21 +67,25 @@
       CodeCoverage.DELETEALL;
     END;
 
+    [External]
     PROCEDURE Import@5();
     BEGIN
       CODECOVERAGELOAD;
     END;
 
+    [Internal]
     PROCEDURE Include@4(VAR Object@1000 : Record 2000000001);
     BEGIN
       CODECOVERAGEINCLUDE(Object);
     END;
 
+    [External]
     PROCEDURE Running@22() : Boolean;
     BEGIN
       EXIT(IsRunning);
     END;
 
+    [External]
     PROCEDURE StartApplicationCoverage@25();
     BEGIN
       IF IsRunning AND StartedByApp THEN
@@ -93,6 +101,7 @@
       ApplicationBaseline := ApplicationHits;
     END;
 
+    [External]
     PROCEDURE StopApplicationCoverage@26();
     BEGIN
       IF StartedByApp THEN
@@ -100,6 +109,7 @@
       StartedByApp := FALSE;
     END;
 
+    [External]
     PROCEDURE ApplicationHits@21() NoOFLines : Integer;
     VAR
       CodeCoverage@1000 : Record 2000000049;
@@ -118,6 +128,7 @@
       NoOFLines -= ApplicationBaseline;
     END;
 
+    [External]
     PROCEDURE GetNoOfHitsCoverageForObject@23(ObjectType@1000 : Option;ObjectID@1001 : Integer;CodeLine@1002 : Text) NoOfHits : Integer;
     VAR
       CodeCoverage@1003 : Record 2000000049;
@@ -137,6 +148,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CoveragePercent@13(NoCodeLines@1000 : Integer;NoCodeLinesHit@1001 : Integer) : Decimal;
     BEGIN
       IF NoCodeLines > 0 THEN
@@ -145,6 +157,7 @@
       EXIT(1.0)
     END;
 
+    [Internal]
     PROCEDURE ObjectCoverage@6(VAR CodeCoverage@1000 : Record 2000000049;VAR NoCodeLines@1002 : Integer;VAR NoCodeLinesHit@1003 : Integer) : Decimal;
     VAR
       CodeCoverage2@1001 : Record 2000000049;
@@ -168,6 +181,7 @@
       EXIT(CoveragePercent(NoCodeLines,NoCodeLinesHit))
     END;
 
+    [Internal]
     PROCEDURE ObjectsCoverage@18(VAR CodeCoverage@1000 : Record 2000000049;VAR NoCodeLines@1002 : Integer;VAR NoCodeLinesHit@1003 : Integer) : Decimal;
     VAR
       CodeCoverage2@1001 : Record 2000000049;
@@ -186,6 +200,7 @@
       EXIT(CoveragePercent(NoCodeLines,NoCodeLinesHit))
     END;
 
+    [Internal]
     PROCEDURE FunctionCoverage@11(VAR CodeCoverage@1000 : Record 2000000049;VAR NoCodeLines@1002 : Integer;VAR NoCodeLinesHit@1003 : Integer) : Decimal;
     VAR
       CodeCoverage2@1001 : Record 2000000049;
@@ -210,6 +225,7 @@
       EXIT(CoveragePercent(NoCodeLines,NoCodeLinesHit))
     END;
 
+    [Internal]
     PROCEDURE CreateBackupFile@10(BackupPath@1000 : Text);
     VAR
       BackupStream@1002 : OutStream;
@@ -223,6 +239,7 @@
       BackupFile.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE CreateSummaryFile@2(SummaryPath@1002 : Text);
     VAR
       SummaryStream@1001 : OutStream;
@@ -236,6 +253,7 @@
       SummaryFile.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE StartAutomaticBackup@12(TimeInterval@1002 : Integer;BackupPath@1001 : Text[1024];SummaryPath@1000 : Text[1024]);
     VAR
       Object@1003 : Record 2000000001;
@@ -249,6 +267,7 @@
       UpdateAutomaticBackupSettings(TimeInterval,BackupPath,SummaryPath);
     END;
 
+    [External]
     PROCEDURE UpdateAutomaticBackupSettings@3(TimeInterval@1000 : Integer;BackupPath@1001 : Text[1024];SummaryPath@1002 : Text[1024]);
     BEGIN
       IF NOT ISNULL(Timer) THEN BEGIN
@@ -260,6 +279,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CleanupCodeCoverage@17();
     VAR
       TempObject@1001 : TEMPORARY Record 2000000001;
@@ -358,7 +378,7 @@
       CreateSummaryFile(SummaryFilePath + STRSUBSTNO(SummaryPathFormatTxt,FORMAT(CURRENTDATETIME,0,FormatStringTxt)));
     END;
 
-    EVENT Timer@1000::ExceptionOccurred@13(sender@1001 : Variant;e@1000 : DotNet "'Microsoft.Dynamics.Nav.Timer, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.ExceptionOccurredEventArgs");
+    EVENT Timer@1000::ExceptionOccurred@13(sender@1001 : Variant;e@1000 : DotNet "'Microsoft.Dynamics.Nav.Timer, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.ExceptionOccurredEventArgs");
     BEGIN
       ERROR(BackupErr,e.Exception.Message);
     END;

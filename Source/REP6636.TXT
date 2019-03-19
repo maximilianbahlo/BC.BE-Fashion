@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,11 @@
     OnInitReport=BEGIN
                    CompanyInfo.GET;
                  END;
+
+    OnPreReport=BEGIN
+                  IF NOT CurrReport.USEREQUESTPAGE THEN
+                    InitLogInteraction;
+                END;
 
     PreviewMode=PrintLayout;
   }
@@ -410,7 +415,7 @@
              END;
 
       OnOpenPage=BEGIN
-                   LogInteraction := SegManagement.FindInteractTmplCode(21) <> '';
+                   InitLogInteraction;
                    LogInteractionEnable := LogInteraction;
                  END;
 
@@ -427,22 +432,34 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=ShowInternalInfo }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Korrekturzeilen anzeigen;
                              ENU=Show Correction Lines];
+                  ToolTipML=[DEU=Gibt an, ob die Korrekturzeilen bei einer rückgängig gemachten Mengenbuchung im Bericht angezeigt werden.;
+                             ENU=Specifies if the correction lines of an undoing of quantity posting will be shown on the report.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=ShowCorrectionLines }
 
       { 6   ;2   ;Field     ;
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
+                  ToolTipML=[DEU=Gibt an, ob das Programm diese Aktivität protokollieren soll.;
+                             ENU=Specifies if you want the program to log this interaction.];
+                  ApplicationArea=#PurchReturnOrder;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -454,7 +471,7 @@
   CODE
   {
     VAR
-      Text002@1002 : TextConst '@@@="%1 = Document No.";DEU=Einkauf - Rücklieferung%1;ENU=Purchase - Return Shipment %1';
+      Text002@1002 : TextConst '@@@="%1 = Document No.";DEU=Einkauf - Rücklieferung %1;ENU=Purchase - Return Shipment %1';
       Text003@1003 : TextConst 'DEU=Seite %1;ENU=Page %1';
       CompanyInfo@1004 : Record 79;
       SalesPurchPerson@1005 : Record 13;
@@ -506,6 +523,11 @@
       LogInteraction := NewLogInteraction;
     END;
 
+    LOCAL PROCEDURE InitLogInteraction@6();
+    BEGIN
+      LogInteraction := SegManagement.FindInteractTmplCode(21) <> '';
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@2(VAR ReturnShipmentHeader@1000 : Record 6650);
     BEGIN
       FormatAddr.GetCompanyAddr(ReturnShipmentHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -528,7 +550,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1944,7 +1966,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>#ff0000</Color>
                                                     </Style>

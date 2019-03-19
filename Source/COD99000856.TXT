@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,12 +34,14 @@
       Text011@1015 : TextConst 'DEU=Notfallbestellung;ENU=Emergency Order';
       SequenceNo@1017 : Integer;
 
+    [External]
     PROCEDURE SetTemplAndWorksheet@2(TemplateName@1002 : Code[10];WorksheetName@1001 : Code[10]);
     BEGIN
       CurrTemplateName := TemplateName;
       CurrWorksheetName := WorksheetName;
     END;
 
+    [External]
     PROCEDURE FindReason@4(VAR DemandInvProfile@1000 : Record 99000853) : Integer;
     VAR
       SurplusType@1001 : 'None,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined';
@@ -64,6 +66,7 @@
       EXIT(SurplusType);
     END;
 
+    [External]
     PROCEDURE LogSurplus@1(SupplyLineNo@1000 : Integer;DemandLineNo@1001 : Integer;SourceType@1004 : Integer;SourceID@1005 : Code[20];Qty@1002 : Decimal;Reason@1003 : 'Surplus,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder');
     VAR
       Priority@1007 : Integer;
@@ -112,6 +115,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ModifyLogEntry@12(SupplyLineNo@1000 : Integer;DemandLineNo@1001 : Integer;SourceType@1004 : Integer;SourceID@1005 : Code[20];Qty@1002 : Decimal;Reason@1003 : 'Surplus,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder');
     BEGIN
       IF (Qty = 0) OR (SupplyLineNo = 0) THEN
@@ -129,6 +133,7 @@
       TempInvProfileTrack.RESET;
     END;
 
+    [External]
     PROCEDURE CleanLog@6(SupplyLineNo@1000 : Integer);
     BEGIN
       TempInvProfileTrack.SETRANGE("Line No.",SupplyLineNo);
@@ -142,6 +147,7 @@
       TempPlanningWarning.SETRANGE("Worksheet Line No.");
     END;
 
+    [External]
     PROCEDURE PublishSurplus@3(VAR SupplyInvProfile@1002 : Record 99000853;VAR SKU@1006 : Record 5700;VAR ReqLine@1009 : Record 246;VAR ReservEntry@1014 : Record 337);
     VAR
       PlanningElement@1003 : Record 99000855;
@@ -368,11 +374,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCurrReqLine@8(VAR CurrentReqLine@1000 : Record 246);
     BEGIN
       CurrReqLine := CurrentReqLine;
     END;
 
+    [External]
     PROCEDURE DrillDownUntrackedQty@20(CaptionText@1002 : Text[80]);
     VAR
       PlanningElement@1000 : Record 99000855;
@@ -392,6 +400,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReqLineWarningLevel@40(ReqLine@1001 : Record 246) WarningLevel : Integer;
     VAR
       PlanningElement@1000 : Record 99000855;
@@ -409,6 +418,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LogWarning@10(SupplyLineNo@1004 : Integer;ReqLine@1001 : Record 246;WarningLevel@1002 : Option;Source@1003 : Text[200]) : Boolean;
     VAR
       PlanningElement@1000 : Record 99000855;

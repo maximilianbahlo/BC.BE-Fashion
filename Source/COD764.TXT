@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       ChartDescriptionMsg@1000 : TextConst 'DEU=Zeigt die ausstehenden Zahlungsbeträge an Kreditoren zusammengefasst für den ausgewählten Zeitraum.\\Die erste Spalte zeigt den Betrag an ausstehenden Zahlungen, die nicht nach dem Fälligkeitsdatum liegen. Die folgende(n) Spalte(n) zeigt/zeigen überfällige Beträge innerhalb des ausgewählten Zeitraums ab dem Fälligkeitsdatum der Zahlung. Das Diagramm enthält die Beträge der überfälligen Zahlungen bis zu fünf Jahre zurück ab dem heutigen Datum je nach ausgewähltem Zeitraum.;ENU=Shows pending payment amounts to vendors summed for a period that you select.\\The first column shows the amount on pending payments that are not past the due date. The following column or columns show overdue amounts within the selected period from the payment due date. The chart shows overdue payment amounts going back up to five years from today''s date depending on the period that you select.';
       ChartPerVendorDescriptionMsg@1001 : TextConst 'DEU=Zeigt den ausstehenden Zahlungsbetrag an den Kreditor zusammengefasst für den ausgewählten Zeitraum.\Die erste Spalte zeigt den Betrag an ausstehenden Zahlungen, die nicht nach dem Fälligkeitsdatum liegen. Die folgende(n) Spalte(n) zeigt/zeigen überfällige Beträge innerhalb des ausgewählten Zeitraums ab dem Fälligkeitsdatum der Zahlung. Das Diagramm enthält die Beträge der überfälligen Zahlungen bis zu fünf Jahre zurück ab dem heutigen Datum je nach ausgewähltem Zeitraum.;ENU=Shows pending payment amount to the vendor summed for a period that you select.\The first column shows the amount on pending payments that are not past the due date. The following column or columns show overdue amounts within the selected period from the payment due date. The chart shows overdue payment amounts going back up to five years from today''s date depending on the period that you select.';
 
+    [Internal]
     PROCEDURE UpdateData@7(VAR BusChartBuf@1000 : Record 485;VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       PeriodIndex@1006 : Integer;
@@ -43,6 +44,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateDataPerVendor@2(VAR BusChartBuf@1000 : Record 485;VendorNo@1007 : Code[20];VAR TempEntryNoAmountBuf@1002 : TEMPORARY Record 386);
     VAR
       PeriodIndex@1006 : Integer;
@@ -94,7 +96,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalculateAgedAccPayablePerVendor@4(VendorNo@1000 : Code[20];CustomerGroupCode@1009 : Code[10];StartDate@1001 : Date;PeriodLength@1002 : Text[1];NoOfPeriods@1003 : Integer;VAR TempEntryNoAmountBuffer@1004 : TEMPORARY Record 386);
+    LOCAL PROCEDURE CalculateAgedAccPayablePerVendor@4(VendorNo@1000 : Code[20];VendorGroupCode@1009 : Code[20];StartDate@1001 : Date;PeriodLength@1002 : Text[1];NoOfPeriods@1003 : Integer;VAR TempEntryNoAmountBuffer@1004 : TEMPORARY Record 386);
     VAR
       VendLedgEntryRemainAmt@1006 : Query 25;
       RemainingAmountLCY@1008 : Decimal;
@@ -103,8 +105,8 @@
     BEGIN
       IF VendorNo <> '' THEN
         VendLedgEntryRemainAmt.SETRANGE(Vendor_No,VendorNo);
-      IF CustomerGroupCode <> '' THEN
-        VendLedgEntryRemainAmt.SETRANGE(Vendor_Posting_Group,CustomerGroupCode);
+      IF VendorGroupCode <> '' THEN
+        VendLedgEntryRemainAmt.SETRANGE(Vendor_Posting_Group,VendorGroupCode);
       VendLedgEntryRemainAmt.SETRANGE(IsOpen,TRUE);
 
       FOR Index := 0 TO NoOfPeriods - 1 DO BEGIN
@@ -116,7 +118,7 @@
         IF VendLedgEntryRemainAmt.READ THEN
           RemainingAmountLCY := VendLedgEntryRemainAmt.Sum_Remaining_Amt_LCY;
 
-        InsertAmountBuffer(Index,CustomerGroupCode,RemainingAmountLCY,StartDate,EndDate,TempEntryNoAmountBuffer)
+        InsertAmountBuffer(Index,VendorGroupCode,RemainingAmountLCY,StartDate,EndDate,TempEntryNoAmountBuffer)
       END;
     END;
 
@@ -127,7 +129,7 @@
       EXIT(AgedAccReceivable.DateFilterByAge(Index,StartDate,PeriodLength,NoOfPeriods,EndDate));
     END;
 
-    LOCAL PROCEDURE InsertAmountBuffer@3(Index@1000 : Integer;BussUnitCode@1005 : Code[10];AmountLCY@1001 : Decimal;StartDate@1003 : Date;EndDate@1004 : Date;VAR TempEntryNoAmountBuffer@1002 : TEMPORARY Record 386);
+    LOCAL PROCEDURE InsertAmountBuffer@3(Index@1000 : Integer;BussUnitCode@1005 : Code[20];AmountLCY@1001 : Decimal;StartDate@1003 : Date;EndDate@1004 : Date;VAR TempEntryNoAmountBuffer@1002 : TEMPORARY Record 386);
     VAR
       AgedAccReceivable@1006 : Codeunit 763;
     BEGIN
@@ -149,6 +151,7 @@
       EXIT(AgedAccReceivable.FormatColumnName(Index,PeriodLength,NoOfColumns,Period));
     END;
 
+    [External]
     PROCEDURE DrillDown@18(VAR BusChartBuf@1000 : Record 485;VendorNo@1001 : Code[20];VAR TempEntryNoAmountBuf@1003 : TEMPORARY Record 386);
     VAR
       MeasureName@1004 : Text;
@@ -166,6 +169,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownByGroup@9(VAR BusChartBuf@1001 : Record 485;VAR TempEntryNoAmountBuf@1000 : TEMPORARY Record 386);
     BEGIN
       DrillDown(BusChartBuf,'',TempEntryNoAmountBuf);
@@ -188,6 +192,7 @@
       PAGE.RUN(PAGE::"Vendor Ledger Entries",VendLedgEntry);
     END;
 
+    [External]
     PROCEDURE Description@10(PerVendor@1000 : Boolean) : Text;
     BEGIN
       IF PerVendor THEN
@@ -195,6 +200,7 @@
       EXIT(ChartDescriptionMsg);
     END;
 
+    [External]
     PROCEDURE UpdateStatusText@11(BusChartBuf@1000 : Record 485) : Text;
     VAR
       AgedAccReceivable@1001 : Codeunit 763;
@@ -202,6 +208,7 @@
       EXIT(AgedAccReceivable.UpdateStatusText(BusChartBuf));
     END;
 
+    [External]
     PROCEDURE SaveSettings@8(BusChartBuf@1001 : Record 485);
     VAR
       BusChartUserSetup@1000 : Record 487;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
       ExchangeRate@1016 : Decimal;
       NextLineNo@1017 : Integer;
 
+    [External]
     PROCEDURE DuplicateGenJnlLine@3(VAR GenJnlLine@1000 : Record 81;FAAmount2@1001 : Decimal);
     VAR
       FADeprBook@1002 : Record 5612;
@@ -60,6 +61,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DuplicateFAJnlLine@4(VAR FAJnlLine@1000 : Record 5621);
     VAR
       FADeprBook@1001 : Record 5612;
@@ -158,6 +160,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitInsuranceJnlLine@12(VAR InsuranceJnlLine@1000 : Record 5635);
     VAR
       InsuranceJnlLine2@1001 : Record 5635;

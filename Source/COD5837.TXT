@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CalcACYAmt@16(Amount@1000 : Decimal;PostingDate@1001 : Date;IsUnitAmount@1002 : Boolean) : Decimal;
     VAR
       CurrExchRate@1003 : Record 330;

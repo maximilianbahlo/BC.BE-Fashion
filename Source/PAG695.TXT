@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -107,21 +107,25 @@
       Text001@1004 : TextConst 'DEU=%1 Nr.;ENU=%1 No.';
       Text002@1005 : TextConst 'DEU=Möchten Sie diesen Scheck annullieren?;ENU=Do you want to void this check?';
 
+    [External]
     PROCEDURE SetCheckLedgerEntry@1(VAR NewCheckLedgerEntry@1000 : Record 272);
     BEGIN
       CheckLedgerEntry := NewCheckLedgerEntry;
     END;
 
+    [External]
     PROCEDURE GetVoidDate@2() : Date;
     BEGIN
       EXIT(VoidDate);
     END;
 
+    [External]
     PROCEDURE GetVoidType@3() : Integer;
     BEGIN
       EXIT(VoidType);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(VoidCheckdate@1000 : Date;VoiceCheckType@1001 : Option);
     BEGIN
       VoidDate := VoidCheckdate;

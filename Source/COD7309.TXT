@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.11.15;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,FN8.02;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,6 @@
         WhseJnlRegisterBatch.RUN(WhseJnlLine);
 
         IF WarehouseReg.GET(WhseJnlRegisterBatch.GetWhseRegNo) THEN BEGIN
-          COMMIT; //BEDAV TK 16.10.2016 Ticket 559
           WarehouseReg.SETRECFILTER;
           REPORT.RUN(WhseJnlTemplate."Registering Report ID",FALSE,FALSE,WarehouseReg);
         END;
@@ -72,9 +71,6 @@
     END;
 
     BEGIN
-    {
-      COMMIT; //BEDAV TK 16.10.2016 Ticket 559
-    }
     END.
   }
 }

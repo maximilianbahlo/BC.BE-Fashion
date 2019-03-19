@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,8 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Beschreibung bereitstellen;
                            ENU=Stage Description];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Verkaufszyklus an, der zur Aufgabe gehört. Die Beschreibung wurde aus der Verkaufszykluskarte kopiert.;
+                           ENU=Specifies a description of the sales cycle that is related to the task. The description is copied from the sales cycle card.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Sales Cycle Stage Description" }
 
@@ -58,12 +60,14 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Verkaufschance geschlossen wurde.;
                            ENU=Specifies the date that the opportunity was closed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Date Closed";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Tage an, an denen der Verkaufschancenposten offen war.;
                            ENU=Specifies the number of days that the opportunity entry was open.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Days Open";
                 Visible=FALSE }
 
@@ -106,6 +110,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Abschluss der Verkaufschance an.;
                            ENU=Specifies the code for closing the opportunity.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Close Opportunity Code";
                 Visible=FALSE }
 

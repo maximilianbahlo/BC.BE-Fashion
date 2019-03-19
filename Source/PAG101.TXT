@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,8 +23,8 @@
       { 39      ;2   ;Action    ;
                       CaptionML=[DEU=Buch.-Blattnamen;
                                  ENU=Batches];
-                      ToolTipML=[DEU=Sie können mehrere Fibu Buch.-Blätter für eine bestimmte Vorlage einrichten. Sie können Stapelverarbeitungen verwenden, wenn Sie mehrere Buch.-Blätter eines bestimmten Typs benötigen.;
-                                 ENU=Set up multiple general journals for a specific template. You can use batches when you need multiple journals of a certain type.];
+                      ToolTipML=[DEU=Zeigt mehrere Buch.-Blätter für eine bestimmte Vorlage an oder ermöglicht deren Bearbeitung. Sie können Stapelverarbeitungen verwenden, wenn Sie mehrere Buch.-Blätter eines bestimmten Typs benötigen.;
+                                 ENU=View or edit multiple journals for a specific template. You can use batches when you need multiple journals of a certain type.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 251;
                       RunPageLink=Journal Template Name=FIELD(Name);
@@ -64,20 +64,20 @@
                 SourceExpr=Recurring }
 
     { 33  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Art des Gegenkontos an, das in dieser Buch.-Blattvorlage verwendet werden soll.;
-                           ENU=Specifies the code for the balancing account type that should be used in this general journal template.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account Type" }
 
     { 35  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, das in dieser Fibu Buch.-Blattvorlage verwendet werden soll.;
-                           ENU=Specifies the number of the balancing account that should be used in this general journal template.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No." }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Nummernserie an, die verwendet wird, um den Buch.-Blattzeilen in dieser Fibu Buch.-Blattvorlage Belegnummern zuzuweisen.;
-                           ENU=Specifies the code for the number series that will be used to assign document numbers to journal lines in this general journal template.];
+                ToolTipML=[DEU=Gibt die Nummernserie an, aus der Posten- oder Datensatznummern neuen Posten oder Datensätze zugewiesen werden.;
+                           ENU=Specifies the number series from which entry or record numbers are assigned to new entries or records.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Series" }
 
@@ -88,14 +88,14 @@
                 SourceExpr="Posting No. Series" }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code an, der mit der Buch.-Blattvorlage verknüpft ist.;
-                           ENU=Specifies the code linked to the journal template.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Source Code" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Ursachencode an, der in die Buch.-Blattzeilen eingefügt wird.;
-                           ENU=Specifies a reason code that will be inserted on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reason Code" }
 
@@ -130,22 +130,25 @@
                             }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Fensternummer an, die für diese Buch.-Blattvorlage verwendet wird.;
-                           ENU=Specifies the window number used by the program for this journal template.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
 
     { 15  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Fensters der Buch.-Blattvorlage an.;
-                           ENU=Specifies the name of the journal template's window.];
+                ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
+                           ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Page Caption";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Testbericht an, der gedruckt wird, wenn Sie auf "Testbericht" klicken.;
                            ENU=Specifies the test report that is printed when you click Test Report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Test Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -154,12 +157,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Testberichts an, der beim Ausdrucken eines Buch.-Blatts unter dieser Buch.-Blattvorlage gedruckt wird.;
                            ENU=Specifies the name of the test report that is printed when you print a journal under this journal template.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Test Report Caption";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Buchungsbericht an, der gedruckt wird, wenn Sie "Buchen und drucken" auswählen.;
                            ENU=Specifies the posting report that is printed when you choose Post and Print.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -168,18 +173,21 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Berichts an, der beim Ausdrucken des Buch.-Blatts gedruckt wird.;
                            ENU=Specifies the name of the report that is printed when you print the journal.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Report Caption";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
                            ENU=Specifies whether a report is printed automatically when you post.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Force Posting Report";
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
                            ENU=Specifies how to print customer receipts when you post.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cust. Receipt Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -188,12 +196,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
                            ENU=Specifies how to print customer receipts when you post.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cust. Receipt Report Caption";
                 Visible=FALSE }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
                            ENU=Specifies how to print customer receipts when you post.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor Receipt Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -202,6 +212,7 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt an, wie Kreditorenbestätigungen beim Buchen gedruckt werden.;
                            ENU=Specifies how to print vendor receipts when you post.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor Receipt Report Caption";
                 Visible=FALSE }
 

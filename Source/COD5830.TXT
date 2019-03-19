@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,6 +62,7 @@
       i@1008 : Integer;
       Text000@1004 : TextConst 'DEU=Verfügbarkeitsdaten werden berechnet... @1@@@@@@@;ENU=Calculating Availability Dates @1@@@@@@@';
 
+    [External]
     PROCEDURE CalculateItem@1035(VAR AvailabilityCalcOverview@1000 : Record 5830);
     VAR
       CopyOfAvailabilityCalcOverview@1001 : Record 5830;
@@ -127,6 +128,7 @@
       AvailabilityCalcOverview.COPY(CopyOfAvailabilityCalcOverview);
     END;
 
+    [External]
     PROCEDURE CalculateDate@1000(VAR AvailabilityCalcOverview@1000 : Record 5830);
     VAR
       CopyOfAvailabilityCalcOverview@1001 : Record 5830;
@@ -251,6 +253,7 @@
       Item.COPY(Item);
     END;
 
+    [External]
     PROCEDURE EntriesExist@1(VAR AvailabilityCalcOverview@1000 : Record 5830) : Boolean;
     VAR
       Item@1001 : Record 27;
@@ -1201,6 +1204,7 @@
       EntryNo := NewEntryNo;
     END;
 
+    [External]
     PROCEDURE SetParam@1042(NewDemandType@1000 : Option;NewDemandNo@1001 : Code[20]);
     BEGIN
       DemandType := NewDemandType;

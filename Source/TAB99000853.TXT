@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -189,6 +189,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=Tab99000853, TransferNachBedVerursPosten: Ungültige Herkunftsart: %1.;ENU=Tab99000853, TransferToTrackingEntry: Illegal Source Type: %1.';
 
+    [External]
     PROCEDURE TransferFromItemLedgerEntry@1(VAR ItemLedgerEntry@1000 : Record 32;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -208,10 +209,7 @@
       ItemLedgerEntry.CALCFIELDS("Reserved Quantity");
       ReserveItemLedgerEntry.FilterReservFor(ReservEntry,ItemLedgerEntry);
       AutoReservedQty := TransferBindings(ReservEntry,TrackingEntry);
-      "Untracked Quantity" :=
-        ItemLedgerEntry."Remaining Quantity" -
-        ItemLedgerEntry."Reserved Quantity" +
-        AutoReservedQty;
+      "Untracked Quantity" := ItemLedgerEntry."Remaining Quantity" - ItemLedgerEntry."Reserved Quantity" + AutoReservedQty;
       "Unit of Measure Code" := ItemLedgerEntry."Unit of Measure Code";
       "Qty. per Unit of Measure" := 1;
       IsSupply := ItemLedgerEntry.Positive;
@@ -223,6 +221,7 @@
       "Planning Flexibility" := "Planning Flexibility"::None;
     END;
 
+    [External]
     PROCEDURE TransferFromSalesLine@2(VAR SalesLine@1000 : Record 37;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -230,10 +229,7 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
-      "Source Type" := DATABASE::"Sales Line";
-      "Source Order Status" := SalesLine."Document Type";
-      "Source ID" := SalesLine."Document No.";
-      "Source Ref. No." := SalesLine."Line No.";
+      SetSource(DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",'',0);
       "Item No." := SalesLine."No.";
       "Variant Code" := SalesLine."Variant Code";
       "Location Code" := SalesLine."Location Code";
@@ -245,10 +241,7 @@
         SalesLine."Reserved Qty. (Base)" := -SalesLine."Reserved Qty. (Base)";
         AutoReservedQty := -AutoReservedQty;
       END;
-      "Untracked Quantity" :=
-        SalesLine."Outstanding Qty. (Base)" -
-        SalesLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
+      "Untracked Quantity" := SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)" + AutoReservedQty;
       Quantity := SalesLine.Quantity;
       "Remaining Quantity" := SalesLine."Outstanding Quantity";
       "Finished Quantity" := SalesLine."Quantity Shipped";
@@ -270,17 +263,16 @@
       "Special Order" := SalesLine."Special Order";
     END;
 
+    [External]
     PROCEDURE TransferFromComponent@7(VAR ProdOrderComp@1000 : Record 5407;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
       ReserveProdOrderComp@1002 : Codeunit 99000838;
       AutoReservedQty@1003 : Decimal;
     BEGIN
-      "Source Type" := DATABASE::"Prod. Order Component";
-      "Source Order Status" := ProdOrderComp.Status;
-      "Source ID" := ProdOrderComp."Prod. Order No.";
-      "Source Prod. Order Line" := ProdOrderComp."Prod. Order Line No.";
-      "Source Ref. No." := ProdOrderComp."Line No.";
+      SetSource(
+        DATABASE::"Prod. Order Component",ProdOrderComp.Status,ProdOrderComp."Prod. Order No.",
+        ProdOrderComp."Line No.",'',ProdOrderComp."Prod. Order Line No.");
       "Ref. Order Type" := "Ref. Order Type"::"Prod. Order";
       "Ref. Order No." := ProdOrderComp."Prod. Order No.";
       "Ref. Line No." := ProdOrderComp."Prod. Order Line No.";
@@ -297,10 +289,7 @@
         ProdOrderComp.CALCFIELDS("Act. Consumption (Qty)");
       ReserveProdOrderComp.FilterReservFor(ReservEntry,ProdOrderComp);
       AutoReservedQty := -TransferBindings(ReservEntry,TrackingEntry);
-      "Untracked Quantity" :=
-        ProdOrderComp."Remaining Qty. (Base)" -
-        ProdOrderComp."Reserved Qty. (Base)" +
-        AutoReservedQty;
+      "Untracked Quantity" := ProdOrderComp."Remaining Qty. (Base)" - ProdOrderComp."Reserved Qty. (Base)" + AutoReservedQty;
       Quantity := ProdOrderComp."Expected Quantity";
       "Remaining Quantity" := ProdOrderComp."Remaining Quantity";
       "Finished Quantity" := ProdOrderComp."Act. Consumption (Qty)";
@@ -311,6 +300,7 @@
       IsSupply := "Untracked Quantity" < 0;
     END;
 
+    [External]
     PROCEDURE TransferFromPlanComponent@8(VAR PlanComponent@1000 : Record 99000829;VAR TrackingEntry@1008 : Record 337);
     VAR
       ProdOrderComp@1001 : Record 5407;
@@ -322,12 +312,9 @@
       ReservedQty@1005 : Decimal;
       AutoReservedQty@1006 : Decimal;
     BEGIN
-      "Source Type" := DATABASE::"Planning Component";
-      "Source ID" := PlanComponent."Worksheet Template Name";
-      "Source Batch Name" := PlanComponent."Worksheet Batch Name";
-      "Source Prod. Order Line" := PlanComponent."Worksheet Line No.";
-      "Source Ref. No." := PlanComponent."Line No.";
-      "Source Order Status" := PlanComponent."Ref. Order Status";
+      SetSource(
+        DATABASE::"Planning Component",0,PlanComponent."Worksheet Template Name",PlanComponent."Line No.",
+        PlanComponent."Worksheet Batch Name",PlanComponent."Worksheet Line No.");
       "Ref. Order Type" := PlanComponent."Ref. Order Type";
       "Ref. Order No." := PlanComponent."Ref. Order No.";
       "Ref. Line No." := PlanComponent."Ref. Order Line No.";
@@ -341,10 +328,7 @@
       "Planning Level Code" := PlanComponent."Planning Level Code";
       ReservePlanningComponent.FilterReservFor(ReservEntry,PlanComponent);
       AutoReservedQty := -TransferBindings(ReservEntry,TrackingEntry);
-      "Untracked Quantity" :=
-        PlanComponent."Expected Quantity (Base)" -
-        PlanComponent."Reserved Qty. (Base)" +
-        AutoReservedQty;
+      "Untracked Quantity" := PlanComponent."Expected Quantity (Base)" - PlanComponent."Reserved Qty. (Base)" + AutoReservedQty;
       CASE PlanComponent."Ref. Order Type" OF
         PlanComponent."Ref. Order Type"::"Prod. Order":
           IF ProdOrderComp.GET(
@@ -407,12 +391,7 @@
       OppositeReservEntry@1001 : Record 337;
     BEGIN
       ReservEntry.SETCURRENTKEY(
-        "Source ID",
-        "Source Ref. No.",
-        "Source Type",
-        "Source Subtype",
-        "Source Batch Name",
-        "Source Prod. Order Line",
+        "Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name","Source Prod. Order Line",
         "Reservation Status");
       ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       ReservEntry.SETRANGE(Binding,ReservEntry.Binding::"Order-to-Order");
@@ -435,6 +414,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferFromPurchaseLine@3(VAR PurchaseLine@1000 : Record 39;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -442,10 +422,7 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       PurchaseLine.TESTFIELD(Type,PurchaseLine.Type::Item);
-      "Source Type" := DATABASE::"Purchase Line";
-      "Source Order Status" := PurchaseLine."Document Type";
-      "Source ID" := PurchaseLine."Document No.";
-      "Source Ref. No." := PurchaseLine."Line No.";
+      SetSource(DATABASE::"Purchase Line",PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.",'',0);
       "Item No." := PurchaseLine."No.";
       "Variant Code" := PurchaseLine."Variant Code";
       "Location Code" := PurchaseLine."Location Code";
@@ -457,13 +434,8 @@
         AutoReservedQty := -AutoReservedQty;
         PurchaseLine."Reserved Qty. (Base)" := -PurchaseLine."Reserved Qty. (Base)";
       END;
-      "Untracked Quantity" :=
-        PurchaseLine."Outstanding Qty. (Base)" -
-        PurchaseLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
-      "Min. Quantity" :=
-        PurchaseLine."Reserved Qty. (Base)" -
-        AutoReservedQty;
+      "Untracked Quantity" := PurchaseLine."Outstanding Qty. (Base)" - PurchaseLine."Reserved Qty. (Base)" + AutoReservedQty;
+      "Min. Quantity" := PurchaseLine."Reserved Qty. (Base)" - AutoReservedQty;
       Quantity := PurchaseLine.Quantity;
       "Remaining Quantity" := PurchaseLine."Outstanding Quantity";
       "Finished Quantity" := PurchaseLine."Quantity Received";
@@ -482,16 +454,14 @@
       "Special Order" := PurchaseLine."Special Order";
     END;
 
+    [External]
     PROCEDURE TransferFromProdOrderLine@4(VAR ProdOrderLine@1000 : Record 5406;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
       ReserveProdOrderLine@1002 : Codeunit 99000837;
       AutoReservedQty@1003 : Decimal;
     BEGIN
-      "Source Type" := DATABASE::"Prod. Order Line";
-      "Source Order Status" := ProdOrderLine.Status;
-      "Source ID" := ProdOrderLine."Prod. Order No.";
-      "Source Prod. Order Line" := ProdOrderLine."Line No.";
+      SetSource(DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",0,'',ProdOrderLine."Line No.");
       "Item No." := ProdOrderLine."Item No.";
       "Variant Code" := ProdOrderLine."Variant Code";
       "Location Code" := ProdOrderLine."Location Code";
@@ -503,13 +473,8 @@
       ProdOrderLine.CALCFIELDS("Reserved Qty. (Base)");
       ReserveProdOrderLine.FilterReservFor(ReservEntry,ProdOrderLine);
       AutoReservedQty := TransferBindings(ReservEntry,TrackingEntry);
-      "Untracked Quantity" :=
-        ProdOrderLine."Remaining Qty. (Base)" -
-        ProdOrderLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
-      "Min. Quantity" :=
-        ProdOrderLine."Reserved Qty. (Base)" -
-        AutoReservedQty;
+      "Untracked Quantity" := ProdOrderLine."Remaining Qty. (Base)" - ProdOrderLine."Reserved Qty. (Base)" + AutoReservedQty;
+      "Min. Quantity" := ProdOrderLine."Reserved Qty. (Base)" - AutoReservedQty;
       Quantity := ProdOrderLine.Quantity;
       "Remaining Quantity" := ProdOrderLine."Remaining Quantity";
       "Finished Quantity" := ProdOrderLine."Finished Quantity";
@@ -520,6 +485,7 @@
       IsSupply := "Untracked Quantity" >= 0;
     END;
 
+    [External]
     PROCEDURE TransferFromAsmLine@12(VAR AsmLine@1000 : Record 901;VAR TrackingReservEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -527,10 +493,7 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       AsmLine.TESTFIELD(Type,AsmLine.Type::Item);
-      "Source Type" := DATABASE::"Assembly Line";
-      "Source Order Status" := AsmLine."Document Type";
-      "Source ID" := AsmLine."Document No.";
-      "Source Ref. No." := AsmLine."Line No.";
+      SetSource(DATABASE::"Assembly Line",AsmLine."Document Type",AsmLine."Document No.",AsmLine."Line No.",'',0);
       "Ref. Order Type" := "Ref. Order Type"::Assembly;
       "Ref. Order No." := AsmLine."Document No.";
       "Ref. Line No." := AsmLine."Line No.";
@@ -541,10 +504,7 @@
       AsmLine.CALCFIELDS("Reserved Qty. (Base)");
       AsmLineReserve.FilterReservFor(ReservEntry,AsmLine);
       AutoReservedQty := -TransferBindings(ReservEntry,TrackingReservEntry);
-      "Untracked Quantity" :=
-        AsmLine."Remaining Quantity (Base)" -
-        AsmLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
+      "Untracked Quantity" := AsmLine."Remaining Quantity (Base)" - AsmLine."Reserved Qty. (Base)" + AutoReservedQty;
       Quantity := AsmLine.Quantity;
       "Remaining Quantity" := AsmLine."Remaining Quantity";
       "Finished Quantity" := AsmLine."Consumed Quantity";
@@ -557,15 +517,14 @@
       "Planning Flexibility" := "Planning Flexibility"::None;
     END;
 
+    [External]
     PROCEDURE TransferFromAsmHeader@13(VAR AsmHeader@1000 : Record 900;VAR TrackingReservEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
       AsmHeaderReserve@1002 : Codeunit 925;
       AutoReservedQty@1003 : Decimal;
     BEGIN
-      "Source Type" := DATABASE::"Assembly Header";
-      "Source Order Status" := AsmHeader."Document Type";
-      "Source ID" := AsmHeader."No.";
+      SetSource(DATABASE::"Assembly Header",AsmHeader."Document Type",AsmHeader."No.",0,'',0);
       "Item No." := AsmHeader."Item No.";
       "Variant Code" := AsmHeader."Variant Code";
       "Location Code" := AsmHeader."Location Code";
@@ -573,13 +532,8 @@
       AsmHeaderReserve.FilterReservFor(ReservEntry,AsmHeader);
       AutoReservedQty := TransferBindings(ReservEntry,TrackingReservEntry);
       AsmHeader.CALCFIELDS("Reserved Qty. (Base)");
-      "Untracked Quantity" :=
-        AsmHeader."Remaining Quantity (Base)" -
-        AsmHeader."Reserved Qty. (Base)" +
-        AutoReservedQty;
-      "Min. Quantity" :=
-        AsmHeader."Reserved Qty. (Base)" -
-        AutoReservedQty;
+      "Untracked Quantity" := AsmHeader."Remaining Quantity (Base)" - AsmHeader."Reserved Qty. (Base)" + AutoReservedQty;
+      "Min. Quantity" := AsmHeader."Reserved Qty. (Base)" - AutoReservedQty;
       Quantity := AsmHeader.Quantity;
       "Remaining Quantity" := AsmHeader."Remaining Quantity";
       "Finished Quantity" := AsmHeader."Assembled Quantity";
@@ -592,6 +546,7 @@
       "Due Date" := AsmHeader."Due Date";
     END;
 
+    [External]
     PROCEDURE TransferFromRequisitionLine@5(VAR RequisitionLine@1000 : Record 246;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -599,10 +554,9 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       RequisitionLine.TESTFIELD(Type,RequisitionLine.Type::Item);
-      "Source Type" := DATABASE::"Requisition Line";
-      "Source ID" := RequisitionLine."Worksheet Template Name";
-      "Source Batch Name" := RequisitionLine."Journal Batch Name";
-      "Source Ref. No." := RequisitionLine."Line No.";
+      SetSource(
+        DATABASE::"Requisition Line",0,RequisitionLine."Worksheet Template Name",RequisitionLine."Line No.",
+        RequisitionLine."Journal Batch Name",0);
       "Item No." := RequisitionLine."No.";
       "Variant Code" := RequisitionLine."Variant Code";
       "Location Code" := RequisitionLine."Location Code";
@@ -610,13 +564,8 @@
       RequisitionLine.CALCFIELDS("Reserved Qty. (Base)");
       ReserveReqLine.FilterReservFor(ReservEntry,RequisitionLine);
       AutoReservedQty := TransferBindings(ReservEntry,TrackingEntry);
-      "Untracked Quantity" :=
-        RequisitionLine."Quantity (Base)" -
-        RequisitionLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
-      "Min. Quantity" :=
-        RequisitionLine."Reserved Qty. (Base)" -
-        AutoReservedQty;
+      "Untracked Quantity" := RequisitionLine."Quantity (Base)" - RequisitionLine."Reserved Qty. (Base)" + AutoReservedQty;
+      "Min. Quantity" := RequisitionLine."Reserved Qty. (Base)" - AutoReservedQty;
       Quantity := RequisitionLine.Quantity;
       "Finished Quantity" := 0;
       "Remaining Quantity" := RequisitionLine.Quantity;
@@ -629,6 +578,7 @@
       "Planning Flexibility" := RequisitionLine."Planning Flexibility";
     END;
 
+    [External]
     PROCEDURE TransferFromOutboundTransfPlan@16(VAR RequisitionLine@1000 : Record 246;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -636,11 +586,9 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       RequisitionLine.TESTFIELD(Type,RequisitionLine.Type::Item);
-      "Source Type" := DATABASE::"Requisition Line";
-      "Source Order Status" := 1; // Inbound
-      "Source ID" := RequisitionLine."Worksheet Template Name";
-      "Source Batch Name" := RequisitionLine."Journal Batch Name";
-      "Source Ref. No." := RequisitionLine."Line No.";
+      SetSource(
+        DATABASE::"Requisition Line",1,RequisitionLine."Worksheet Template Name",RequisitionLine."Line No.",
+        RequisitionLine."Journal Batch Name",0);
       "Item No." := RequisitionLine."No.";
       "Variant Code" := RequisitionLine."Variant Code";
       "Location Code" := RequisitionLine."Transfer-from Code";
@@ -648,13 +596,8 @@
       RequisitionLine.CALCFIELDS("Reserved Qty. (Base)");
       ReserveReqLine.FilterReservFor(ReservEntry,RequisitionLine);
       AutoReservedQty := TransferBindings(ReservEntry,TrackingEntry);
-      "Untracked Quantity" :=
-        RequisitionLine."Quantity (Base)" -
-        RequisitionLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
-      "Min. Quantity" :=
-        RequisitionLine."Reserved Qty. (Base)" -
-        AutoReservedQty;
+      "Untracked Quantity" := RequisitionLine."Quantity (Base)" - RequisitionLine."Reserved Qty. (Base)" + AutoReservedQty;
+      "Min. Quantity" := RequisitionLine."Reserved Qty. (Base)" - AutoReservedQty;
       Quantity := RequisitionLine.Quantity;
       "Finished Quantity" := 0;
       "Remaining Quantity" := RequisitionLine.Quantity;
@@ -666,6 +609,7 @@
       "Due Date" := RequisitionLine."Transfer Shipment Date";
     END;
 
+    [External]
     PROCEDURE TransferFromOutboundTransfer@14(VAR TransLine@1000 : Record 5741;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -676,10 +620,7 @@
       MinQtyInbnd@1005 : Decimal;
       MinQtyOutbnd@1006 : Decimal;
     BEGIN
-      "Source Type" := DATABASE::"Transfer Line";
-      "Source Order Status" := 0; // Outbound
-      "Source ID" := TransLine."Document No.";
-      "Source Ref. No." := TransLine."Line No.";
+      SetSource(DATABASE::"Transfer Line",0,TransLine."Document No.",TransLine."Line No.",'',0);
       "Item No." := TransLine."Item No.";
       "Variant Code" := TransLine."Variant Code";
       "Location Code" := TransLine."Transfer-from Code";
@@ -713,6 +654,7 @@
       "Planning Flexibility" := TransLine."Planning Flexibility";
     END;
 
+    [External]
     PROCEDURE TransferFromInboundTransfer@15(VAR TransLine@1000 : Record 5741;VAR TrackingEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -723,11 +665,7 @@
       MinQtyInbnd@1006 : Decimal;
       MinQtyOutbnd@1005 : Decimal;
     BEGIN
-      "Source Type" := DATABASE::"Transfer Line";
-      "Source Order Status" := 1; // Inbound
-      "Source ID" := TransLine."Document No.";
-      "Source Ref. No." := TransLine."Line No.";
-      "Source Prod. Order Line" := TransLine."Derived From Line No.";
+      SetSource(DATABASE::"Transfer Line",1,TransLine."Document No.",TransLine."Line No.",'',TransLine."Derived From Line No.");
       "Item No." := TransLine."Item No.";
       "Variant Code" := TransLine."Variant Code";
       "Location Code" := TransLine."Transfer-to Code";
@@ -762,6 +700,7 @@
       "Planning Flexibility" := TransLine."Planning Flexibility";
     END;
 
+    [External]
     PROCEDURE TransferFromServLine@17(VAR ServLine@1000 : Record 5902;VAR TrackingReservEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -769,20 +708,14 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       ServLine.TESTFIELD(Type,ServLine.Type::Item);
-      "Source Type" := DATABASE::"Service Line";
-      "Source Order Status" := ServLine."Document Type";
-      "Source ID" := ServLine."Document No.";
-      "Source Ref. No." := ServLine."Line No.";
+      SetSource(DATABASE::"Service Line",ServLine."Document Type",ServLine."Document No.",ServLine."Line No.",'',0);
       "Item No." := ServLine."No.";
       "Variant Code" := ServLine."Variant Code";
       "Location Code" := ServLine."Location Code";
       ServLine.CALCFIELDS("Reserved Qty. (Base)");
       ServLineReserve.FilterReservFor(ReservEntry,ServLine);
       AutoReservedQty := -TransferBindings(ReservEntry,TrackingReservEntry);
-      "Untracked Quantity" :=
-        ServLine."Outstanding Qty. (Base)" -
-        ServLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
+      "Untracked Quantity" := ServLine."Outstanding Qty. (Base)" - ServLine."Reserved Qty. (Base)" + AutoReservedQty;
       Quantity := ServLine.Quantity;
       "Remaining Quantity" := ServLine."Outstanding Quantity";
       "Finished Quantity" := ServLine."Quantity Shipped";
@@ -795,6 +728,7 @@
       "Planning Flexibility" := "Planning Flexibility"::None;
     END;
 
+    [External]
     PROCEDURE TransferFromJobPlanningLine@11(VAR JobPlanningLine@1000 : Record 1003;VAR TrackingReservEntry@1004 : Record 337);
     VAR
       ReservEntry@1001 : Record 337;
@@ -802,20 +736,15 @@
       AutoReservedQty@1003 : Decimal;
     BEGIN
       JobPlanningLine.TESTFIELD(Type,JobPlanningLine.Type::Item);
-      "Source Type" := DATABASE::"Job Planning Line";
-      "Source Order Status" := JobPlanningLine.Status;
-      "Source ID" := JobPlanningLine."Job No.";
-      "Source Ref. No." := JobPlanningLine."Job Contract Entry No.";
+      SetSource(
+        DATABASE::"Job Planning Line",JobPlanningLine.Status,JobPlanningLine."Job No.",JobPlanningLine."Job Contract Entry No.",'',0);
       "Item No." := JobPlanningLine."No.";
       "Variant Code" := JobPlanningLine."Variant Code";
       "Location Code" := JobPlanningLine."Location Code";
       JobPlanningLine.CALCFIELDS("Reserved Qty. (Base)");
       JobPlanningLineReserve.FilterReservFor(ReservEntry,JobPlanningLine);
       AutoReservedQty := -TransferBindings(ReservEntry,TrackingReservEntry);
-      "Untracked Quantity" :=
-        JobPlanningLine."Remaining Qty. (Base)" -
-        JobPlanningLine."Reserved Qty. (Base)" +
-        AutoReservedQty;
+      "Untracked Quantity" := JobPlanningLine."Remaining Qty. (Base)" - JobPlanningLine."Reserved Qty. (Base)" + AutoReservedQty;
       Quantity := JobPlanningLine.Quantity;
       "Remaining Quantity" := JobPlanningLine."Remaining Qty.";
       "Finished Quantity" := JobPlanningLine."Qty. Posted";
@@ -836,14 +765,8 @@
       InsertTracking@1005 : Boolean;
     BEGIN
       ReservEntry.SETCURRENTKEY(
-        "Source ID",
-        "Source Ref. No.",
-        "Source Type",
-        "Source Subtype",
-        "Source Batch Name",
-        "Source Prod. Order Line",
+        "Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name","Source Prod. Order Line",
         "Reservation Status");
-
       IF ReservEntry.FINDSET THEN
         REPEAT
           InsertTracking := NOT
@@ -886,6 +809,7 @@
       EXIT(AutoReservedQty);
     END;
 
+    [External]
     PROCEDURE TransferQtyFromItemTrgkEntry@18(VAR ItemTrackingEntry@1000 : Record 337);
     BEGIN
       "Original Quantity" := 0;
@@ -900,6 +824,7 @@
         ChangeSign;
     END;
 
+    [External]
     PROCEDURE ReduceQtyByItemTracking@19(VAR NewInvProfile@1000 : Record 99000853);
     BEGIN
       "Original Quantity" -= NewInvProfile."Original Quantity";
@@ -911,6 +836,7 @@
       "Untracked Quantity" -= NewInvProfile."Untracked Quantity";
     END;
 
+    [External]
     PROCEDURE ChangeSign@6();
     BEGIN
       "Original Quantity" := -"Original Quantity";
@@ -922,6 +848,7 @@
       "Finished Quantity" := -"Finished Quantity";
     END;
 
+    [External]
     PROCEDURE TransferToTrackingEntry@9(VAR TrkgReservEntry@1000 : Record 337;UseSecondaryFields@1001 : Boolean);
     VAR
       ReqLine@1002 : Record 246;
@@ -938,8 +865,7 @@
           BEGIN
             // Will be marked as Surplus
             TrkgReservEntry."Reservation Status" := TrkgReservEntry."Reservation Status"::Surplus;
-            TrkgReservEntry."Source Type" := DATABASE::"Production Forecast Entry";
-            TrkgReservEntry."Source ID" := "Source ID";
+            TrkgReservEntry.SetSource(DATABASE::"Production Forecast Entry",0,"Source ID",0,'',0);
             TrkgReservEntry."Suppressed Action Msg." := TRUE;
           END;
         DATABASE::"Sales Line":
@@ -949,67 +875,37 @@
               TrkgReservEntry."Reservation Status" := TrkgReservEntry."Reservation Status"::Surplus;
               TrkgReservEntry."Suppressed Action Msg." := TRUE;
             END;
-            TrkgReservEntry."Source Type" := DATABASE::"Sales Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
+            TrkgReservEntry.SetSource(DATABASE::"Sales Line","Source Order Status","Source ID","Source Ref. No.",'',0);
           END;
         DATABASE::"Requisition Line":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Requisition Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status"; // To handle transfers
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Batch Name" := "Source Batch Name";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(
+            DATABASE::"Requisition Line","Source Order Status","Source ID","Source Ref. No.","Source Batch Name",0);
         DATABASE::"Purchase Line":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Purchase Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(
+            DATABASE::"Purchase Line","Source Order Status","Source ID","Source Ref. No.",'',0);
         DATABASE::"Item Ledger Entry":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Item Ledger Entry";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(
+            DATABASE::"Item Ledger Entry",0,'',"Source Ref. No.",'',0);
         DATABASE::"Prod. Order Line":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Prod. Order Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Prod. Order Line" := "Source Prod. Order Line";
-          END;
+          TrkgReservEntry.SetSource(
+            DATABASE::"Prod. Order Line","Source Order Status","Source ID",0,'',"Source Prod. Order Line");
         DATABASE::"Prod. Order Component":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Prod. Order Component";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Prod. Order Line" := "Source Prod. Order Line";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(
+            DATABASE::"Prod. Order Component","Source Order Status","Source ID","Source Ref. No.",'',"Source Prod. Order Line");
         DATABASE::"Planning Component":
           IF UseSecondaryFields THEN BEGIN
             ReqLine.GET("Source ID","Source Batch Name","Source Prod. Order Line");
             CASE ReqLine."Ref. Order Type" OF
               ReqLine."Ref. Order Type"::"Prod. Order":
-                TrkgReservEntry."Source Type" := DATABASE::"Prod. Order Component";
+                TrkgReservEntry.SetSource(
+                  DATABASE::"Prod. Order Component","Source Order Status","Ref. Order No.","Source Ref. No.",'',"Ref. Line No.");
               ReqLine."Ref. Order Type"::Assembly:
-                TrkgReservEntry."Source Type" := DATABASE::"Assembly Line";
+                TrkgReservEntry.SetSource(
+                  DATABASE::"Assembly Line","Source Order Status","Ref. Order No.","Source Ref. No.",'',"Ref. Line No.");
             END;
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Ref. Order No.";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-            TrkgReservEntry."Source Prod. Order Line" := "Ref. Line No.";
-          END ELSE BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Planning Component";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Batch Name" := "Source Batch Name";
-            TrkgReservEntry."Source Prod. Order Line" := "Source Prod. Order Line";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-            TrkgReservEntry."Source Subtype" := 0;
-          END;
+          END ELSE
+            TrkgReservEntry.SetSource(
+              DATABASE::"Planning Component",0,"Source ID","Source Ref. No.","Source Batch Name","Source Prod. Order Line");
         DATABASE::"Assembly Line":
           BEGIN
             IF "Source Order Status" = 4 THEN BEGIN
@@ -1017,43 +913,19 @@
               TrkgReservEntry."Reservation Status" := TrkgReservEntry."Reservation Status"::Surplus;
               TrkgReservEntry."Suppressed Action Msg." := TRUE;
             END;
-            TrkgReservEntry."Source Type" := DATABASE::"Assembly Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
+            TrkgReservEntry.SetSource(DATABASE::"Assembly Line","Source Order Status","Source ID","Source Ref. No.",'',0);
           END;
         DATABASE::"Assembly Header":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Assembly Header";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(DATABASE::"Assembly Header","Source Order Status","Source ID","Source Ref. No.",'',0);
         DATABASE::"Transfer Line":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Transfer Line";
-            IF IsSupply THEN BEGIN
-              TrkgReservEntry."Source Subtype" := 1; // Supply => Direction := Inbound
-              TrkgReservEntry."Source Prod. Order Line" := "Source Prod. Order Line";
-            END ELSE
-              TrkgReservEntry."Source Subtype" := 0; // Demand => Direction := Outbound
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          IF IsSupply THEN
+            TrkgReservEntry.SetSource(DATABASE::"Transfer Line",1,"Source ID","Source Ref. No.",'',"Source Prod. Order Line")
+          ELSE
+            TrkgReservEntry.SetSource(DATABASE::"Transfer Line",0,"Source ID","Source Ref. No.",'',0);
         DATABASE::"Service Line":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Service Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(DATABASE::"Service Line","Source Order Status","Source ID","Source Ref. No.",'',0);
         DATABASE::"Job Planning Line":
-          BEGIN
-            TrkgReservEntry."Source Type" := DATABASE::"Job Planning Line";
-            TrkgReservEntry."Source Subtype" := "Source Order Status";
-            TrkgReservEntry."Source ID" := "Source ID";
-            TrkgReservEntry."Source Ref. No." := "Source Ref. No.";
-          END;
+          TrkgReservEntry.SetSource(DATABASE::"Job Planning Line","Source Order Status","Source ID","Source Ref. No.",'',0);
         ELSE
           ERROR(Text000,"Source Type");
       END;
@@ -1098,6 +970,7 @@
           TrkgReservEntry."Shipment Date" := "Due Date";
     END;
 
+    [External]
     PROCEDURE ActiveInWarehouse@23() : Boolean;
     VAR
       WhseValidateSourceLine@1000 : Codeunit 5777;
@@ -1115,6 +988,31 @@
       EXIT("Due Date");
     END;
 
+    [External]
+    PROCEDURE SetSource@28(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;SourceID@1002 : Code[20];SourceRefNo@1003 : Integer;SourceBatchName@1004 : Code[10];SourceProdOrderLine@1005 : Integer);
+    BEGIN
+      "Source Type" := SourceType;
+      "Source Order Status" := SourceSubtype;
+      "Source ID" := SourceID;
+      "Source Ref. No." := SourceRefNo;
+      "Source Batch Name" := SourceBatchName;
+      "Source Prod. Order Line" := SourceProdOrderLine;
+    END;
+
+    [External]
+    PROCEDURE SetTrackingFilter@24(InventoryProfile@1001 : Record 99000853);
+    BEGIN
+      IF InventoryProfile."Serial No." <> '' THEN
+        SETRANGE("Serial No.",InventoryProfile."Serial No.")
+      ELSE
+        SETRANGE("Serial No.");
+      IF InventoryProfile."Lot No." <> '' THEN
+        SETRANGE("Lot No.",InventoryProfile."Lot No.")
+      ELSE
+        SETRANGE("Lot No.");
+    END;
+
+    [External]
     PROCEDURE TrackingExists@21() : Boolean;
     BEGIN
       EXIT(("Lot No." <> '') OR ("Serial No." <> ''));

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,10 +62,10 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 9   ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 9   ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 10  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 10  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 11  ;   ;Row Totaling        ;Text50        ;CaptionML=[DEU=Rubrikensumme;
@@ -104,10 +104,8 @@
                                                               ENU=Tax Jurisdiction Code] }
     { 19  ;   ;Use Tax             ;Boolean       ;CaptionML=[DEU=Verbrauchssteuer;
                                                               ENU=Use Tax] }
-    { 5157882;;From Company        ;Text30        ;TableRelation=Company;
-                                                   CaptionML=[DEU=Aus Mandant;
-                                                              ENU=From Company];
-                                                   Description=TAX }
+    { 20  ;   ;Box No.             ;Text30        ;CaptionML=[DEU=Feldnr.;
+                                                              ENU=Box No.] }
   }
   KEYS
   {
@@ -125,16 +123,6 @@
       TempType@1002 : Integer;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

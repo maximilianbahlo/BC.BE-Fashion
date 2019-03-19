@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellen in Archiv verschieben;
+    CaptionML=[DEU=Arbeitszeitnachweise in Archiv verschieben;
                ENU=Move Time Sheets to Archive];
     ProcessingOnly=Yes;
   }
@@ -54,8 +54,8 @@
       TimeSheetMgt@1003 : Codeunit 950;
       Window@1000 : Dialog;
       Counter@1002 : Integer;
-      Text001@1005 : TextConst 'DEU=Arbeitszeittabellen werden in Archiv verschoben... #1########## @2@@@@@@@@@@@@@;ENU=Moving time sheets to archive  #1########## @2@@@@@@@@@@@@@';
-      Text002@1006 : TextConst 'DEU=%1 Arbeitszeittabellen wurden ins Archiv verschoben.;ENU=%1 time sheets have been moved to the archive.';
+      Text001@1005 : TextConst 'DEU=Arbeitszeitnachweise werden in Archiv verschoben... #1########## @2@@@@@@@@@@@@@;ENU=Moving time sheets to archive  #1########## @2@@@@@@@@@@@@@';
+      Text002@1006 : TextConst 'DEU=%1 Arbeitszeitnachweise wurden ins Archiv verschoben.;ENU=%1 time sheets have been moved to the archive.';
       CounterTotal@1001 : Integer;
 
     BEGIN

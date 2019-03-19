@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
 
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 4   ;   ;Vendor Item No.     ;Code35        ;OnValidate=BEGIN
+    { 4   ;   ;Vendor Item No.     ;Code20        ;OnValidate=BEGIN
                                                                 IF ("Vendor Item No." <> xRec."Vendor Item No.") AND
                                                                    ("Item No." <> '')
                                                                 THEN
@@ -116,8 +116,7 @@
                                                               END;
 
                                                    CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=Fashion Code20 -> Code35 }
+                                                              ENU=Vendor Item No.] }
     { 5   ;   ;Description         ;Text50        ;OnValidate=BEGIN
                                                                 IF (Description <> xRec.Description) AND
                                                                    ("Item No." <> '')
@@ -238,7 +237,7 @@
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
                                                    Editable=No }
-    { 97  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 97  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -268,6 +267,7 @@
       Text002@1010 : TextConst 'DEU="Nr.=<%1> und Kred.-Artikelnr.=<%2> sind bereits vorhanden.";ENU="No.=<%1> and Vendor Item No.=<%2> already exists."';
       HasInvtSetup@1012 : Boolean;
 
+    [External]
     PROCEDURE AssistEdit@2() : Boolean;
     BEGIN
       GetInvtSetup;

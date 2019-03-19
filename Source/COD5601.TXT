@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       BookValueEntry@1026 : Boolean;
       NetDisp@1028 : Boolean;
 
+    [External]
     PROCEDURE InsertMaintenanceAccNo@5(VAR MaintenanceLedgEntry@1000 : Record 5625);
     BEGIN
       WITH MaintenanceLedgEntry DO BEGIN
@@ -88,7 +89,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertBufferBalAcc@2(FAPostingType@1000 : 'Acquisition,Depr,WriteDown,Appr,Custom1,Custom2,Disposal,Maintenance,Gain,Loss,Book Value Gain,Book Value Loss';AllocAmount@1001 : Decimal;DeprBookCode@1002 : Code[10];PostingGrCode@1003 : Code[10];GlobalDim1Code@1004 : Code[20];GlobalDim2Code@1005 : Code[20];DimSetID@1010 : Integer;AutomaticEntry@1006 : Boolean;Correction@1007 : Boolean);
+    LOCAL PROCEDURE InsertBufferBalAcc@2(FAPostingType@1000 : 'Acquisition,Depr,WriteDown,Appr,Custom1,Custom2,Disposal,Maintenance,Gain,Loss,Book Value Gain,Book Value Loss';AllocAmount@1001 : Decimal;DeprBookCode@1002 : Code[10];PostingGrCode@1003 : Code[20];GlobalDim1Code@1004 : Code[20];GlobalDim2Code@1005 : Code[20];DimSetID@1010 : Integer;AutomaticEntry@1006 : Boolean;Correction@1007 : Boolean);
     VAR
       DimMgt@1011 : Codeunit 408;
       GLAccNo@1008 : Code[20];
@@ -161,6 +162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertBalAcc@9(VAR FALedgEntry@1000 : Record 5601);
     BEGIN
       // Called from codeunit 5632
@@ -193,6 +195,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetBalAcc@6(GenJnlLine@1000 : Record 81) : Integer;
     VAR
       Description2@1001 : Text[50];
@@ -236,6 +239,7 @@
       EXIT(GenJnlLine."Line No.");
     END;
 
+    [External]
     PROCEDURE GetBalAcc2@19(VAR GenJnlLine@1000 : Record 81;VAR NextLineNo2@1001 : Integer);
     BEGIN
       NoOfEmptyLines2 := 1000;
@@ -243,6 +247,7 @@
       NextLineNo2 := NextLineNo;
     END;
 
+    [External]
     PROCEDURE GetBalAccWithBalAccountInfo@14(GenJnlLine@1000 : Record 81;BalAccountType@1003 : Option;BalAccountNo@1004 : Code[20]);
     VAR
       LineNo@1002 : Integer;
@@ -263,96 +268,84 @@
         CASE FAPostingType OF
           FAPostingType::Acquisition:
             BEGIN
-              TESTFIELD("Acquisition Cost Bal. Acc.");
-              GLAccNo := "Acquisition Cost Bal. Acc.";
+              GLAccNo := GetAcquisitionCostBalanceAccount;
               CALCFIELDS("Allocated Acquisition Cost %");
               IF "Allocated Acquisition Cost %" > 100 THEN
                 FIELDERROR("Allocated Acquisition Cost %",FieldErrorText);
             END;
           FAPostingType::Depr:
             BEGIN
-              TESTFIELD("Depreciation Expense Acc.");
-              GLAccNo := "Depreciation Expense Acc.";
+              GLAccNo := GetDepreciationExpenseAccount;
               CALCFIELDS("Allocated Depreciation %");
               IF "Allocated Depreciation %" > 100 THEN
                 FIELDERROR("Allocated Depreciation %",FieldErrorText);
             END;
           FAPostingType::WriteDown:
             BEGIN
-              TESTFIELD("Write-Down Expense Acc.");
-              GLAccNo := "Write-Down Expense Acc.";
+              GLAccNo := GetWriteDownExpenseAccount;
               CALCFIELDS("Allocated Write-Down %");
               IF "Allocated Write-Down %" > 100 THEN
                 FIELDERROR("Allocated Write-Down %",FieldErrorText);
             END;
           FAPostingType::Appr:
             BEGIN
-              TESTFIELD("Appreciation Bal. Account");
-              GLAccNo := "Appreciation Bal. Account";
+              GLAccNo := GetAppreciationBalanceAccount;
               CALCFIELDS("Allocated Appreciation %");
               IF "Allocated Appreciation %" > 100 THEN
                 FIELDERROR("Allocated Appreciation %",FieldErrorText);
             END;
           FAPostingType::Custom1:
             BEGIN
-              TESTFIELD("Custom 1 Expense Acc.");
-              GLAccNo := "Custom 1 Expense Acc.";
+              GLAccNo := GetCustom1ExpenseAccount;
               CALCFIELDS("Allocated Custom 1 %");
               IF "Allocated Custom 1 %" > 100 THEN
                 FIELDERROR("Allocated Custom 1 %",FieldErrorText);
             END;
           FAPostingType::Custom2:
             BEGIN
-              TESTFIELD("Custom 2 Expense Acc.");
-              GLAccNo := "Custom 2 Expense Acc.";
+              GLAccNo := GetCustom2ExpenseAccount;
               CALCFIELDS("Allocated Custom 2 %");
               IF "Allocated Custom 2 %" > 100 THEN
                 FIELDERROR("Allocated Custom 2 %",FieldErrorText);
             END;
           FAPostingType::Disposal:
             BEGIN
-              TESTFIELD("Sales Bal. Acc.");
-              GLAccNo := "Sales Bal. Acc.";
+              GLAccNo := GetSalesBalanceAccount;
               CALCFIELDS("Allocated Sales Price %");
               IF "Allocated Sales Price %" > 100 THEN
                 FIELDERROR("Allocated Sales Price %",FieldErrorText);
             END;
           FAPostingType::Maintenance:
             BEGIN
-              TESTFIELD("Maintenance Bal. Acc.");
-              GLAccNo := "Maintenance Bal. Acc.";
+              GLAccNo := GetMaintenanceBalanceAccount;
               CALCFIELDS("Allocated Maintenance %");
               IF "Allocated Maintenance %" > 100 THEN
                 FIELDERROR("Allocated Maintenance %",FieldErrorText);
             END;
           FAPostingType::Gain:
             BEGIN
-              TESTFIELD("Gains Acc. on Disposal");
-              GLAccNo := "Gains Acc. on Disposal";
+              GLAccNo := GetGainsAccountOnDisposal;
               CALCFIELDS("Allocated Gain %");
               IF "Allocated Gain %" > 100 THEN
                 FIELDERROR("Allocated Gain %",FieldErrorText);
             END;
           FAPostingType::Loss:
             BEGIN
-              TESTFIELD("Losses Acc. on Disposal");
-              GLAccNo := "Losses Acc. on Disposal";
+              GLAccNo := GetLossesAccountOnDisposal;
               CALCFIELDS("Allocated Loss %");
               IF "Allocated Loss %" > 100 THEN
                 FIELDERROR("Allocated Loss %",FieldErrorText);
             END;
           FAPostingType::"Book Value Gain":
             BEGIN
-              TESTFIELD("Book Val. Acc. on Disp. (Gain)");
-              GLAccNo := "Book Val. Acc. on Disp. (Gain)";
+              GLAccNo := GetBookValueAccountOnDisposalGain;
               CALCFIELDS("Allocated Book Value % (Gain)");
               IF "Allocated Book Value % (Gain)" > 100 THEN
                 FIELDERROR("Allocated Book Value % (Gain)",FieldErrorText);
             END;
           FAPostingType::"Book Value Loss":
             BEGIN
-              TESTFIELD("Book Val. Acc. on Disp. (Loss)");
-              GLAccNo := "Book Val. Acc. on Disp. (Loss)";
+              GLAccNo := GetBookValueAccountOnDisposalLoss;
               CALCFIELDS("Allocated Book Value % (Loss)");
               IF "Allocated Book Value % (Loss)" > 100 THEN
                 FIELDERROR("Allocated Book Value % (Loss)",FieldErrorText);
@@ -407,6 +400,7 @@
       NumberOfEntries := NumberOfEntries + 1;
     END;
 
+    [External]
     PROCEDURE FindFirstGLAcc@8(VAR FAGLPostBuf@1000 : Record 5637) : Boolean;
     VAR
       ReturnValue@1001 : Boolean;
@@ -416,6 +410,7 @@
       EXIT(ReturnValue);
     END;
 
+    [External]
     PROCEDURE GetNextGLAcc@10(VAR FAGLPostBuf@1000 : Record 5637) : Integer;
     VAR
       ReturnValue@1001 : Integer;
@@ -425,6 +420,7 @@
       EXIT(ReturnValue);
     END;
 
+    [External]
     PROCEDURE DeleteAllGLAcc@12();
     BEGIN
       TempFAGLPostBuf.DELETEALL;
@@ -432,6 +428,7 @@
       BookValueEntry := FALSE;
     END;
 
+    [External]
     PROCEDURE SetOrgGenJnlLine@1(OrgGenJnlLine2@1000 : Boolean);
     BEGIN
       OrgGenJnlLine := OrgGenJnlLine2;
@@ -449,6 +446,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CorrectEntries@37();
     BEGIN
       IF DisposalEntryNo = 0 THEN
@@ -470,40 +468,35 @@
         GLAmount := GainLossAmount
       ELSE
         GLAmount := FADeprBook."Gain/Loss";
-      IF GLAmount <= 0 THEN BEGIN
-        FAPostingGr2.TESTFIELD("Sales Acc. on Disp. (Gain)");
-        TempFAGLPostBuf."Account No." := FAPostingGr2."Sales Acc. on Disp. (Gain)";
-      END ELSE BEGIN
-        FAPostingGr2.TESTFIELD("Sales Acc. on Disp. (Loss)");
-        TempFAGLPostBuf."Account No." := FAPostingGr2."Sales Acc. on Disp. (Loss)";
-      END;
+      IF GLAmount <= 0 THEN
+        TempFAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain
+      ELSE
+        TempFAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalLoss;
       TempFAGLPostBuf.MODIFY;
       FAGLPostBuf := TempFAGLPostBuf;
       IF LastDisposal THEN
         EXIT;
       IF IdenticalSign(FADeprBook."Gain/Loss",GainLossAmount,DisposalAmount) THEN
         EXIT;
-      FAPostingGr2.TESTFIELD("Sales Acc. on Disp. (Gain)");
-      FAPostingGr2.TESTFIELD("Sales Acc. on Disp. (Loss)");
-      IF FAPostingGr2."Sales Acc. on Disp. (Gain)" = FAPostingGr2."Sales Acc. on Disp. (Loss)" THEN
+      IF FAPostingGr2.GetSalesAccountOnDisposalGain = FAPostingGr2.GetSalesAccountOnDisposalLoss THEN
         EXIT;
       FAGLPostBuf."FA Entry No." := 0;
       FAGLPostBuf."FA Entry Type" := FAGLPostBuf."FA Entry Type"::" ";
       FAGLPostBuf."Automatic Entry" := TRUE;
       OrgGenJnlLine := FALSE;
       IF FADeprBook."Gain/Loss" <= 0 THEN BEGIN
-        FAGLPostBuf."Account No." := FAPostingGr2."Sales Acc. on Disp. (Gain)";
+        FAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain;
         FAGLPostBuf.Amount := DisposalAmount;
         InsertBufferEntry;
-        FAGLPostBuf."Account No." := FAPostingGr2."Sales Acc. on Disp. (Loss)";
+        FAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalLoss;
         FAGLPostBuf.Amount := -DisposalAmount;
         FAGLPostBuf.Correction := NOT FAGLPostBuf.Correction;
         InsertBufferEntry;
       END ELSE BEGIN
-        FAGLPostBuf."Account No." := FAPostingGr2."Sales Acc. on Disp. (Loss)";
+        FAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalLoss;
         FAGLPostBuf.Amount := DisposalAmount;
         InsertBufferEntry;
-        FAGLPostBuf."Account No." := FAPostingGr2."Sales Acc. on Disp. (Gain)";
+        FAGLPostBuf."Account No." := FAPostingGr2.GetSalesAccountOnDisposalGain;
         FAGLPostBuf.Amount := -DisposalAmount;
         FAGLPostBuf.Correction := NOT FAGLPostBuf.Correction;
         InsertBufferEntry;
@@ -527,11 +520,7 @@
       FAGLPostBuf := TempFAGLPostBuf;
       IF IdenticalSign(FADeprBook."Gain/Loss",GainLossAmount,BookValueAmount) THEN
         EXIT;
-      FAPostingGr2.TESTFIELD("Book Val. Acc. on Disp. (Gain)");
-      FAPostingGr2.TESTFIELD("Book Val. Acc. on Disp. (Loss)");
-      IF FAPostingGr2."Book Val. Acc. on Disp. (Gain)" =
-         FAPostingGr2."Book Val. Acc. on Disp. (Loss)"
-      THEN
+      IF FAPostingGr2.GetBookValueAccountOnDisposalGain = FAPostingGr2.GetBookValueAccountOnDisposalLoss THEN
         EXIT;
       OrgGenJnlLine := FALSE;
       IF FADeprBook."Gain/Loss" <= 0 THEN BEGIN
@@ -582,6 +571,7 @@
       EXIT(((A <= 0) = (B <= 0)) OR (C = 0));
     END;
 
+    [External]
     PROCEDURE SetNetDisposal@20(NetDisp2@1000 : Boolean);
     BEGIN
       NetDisp := NetDisp2;

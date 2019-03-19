@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,18 +67,24 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen der Variable an, die der Infobox "Debuggerüberwachungswert" hinzugefügt wurde.;
+                           ENU=Specifies the name of the variable that has been added to the Debugger Watch Value FactBox.];
                 ApplicationArea=#All;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Wert;
                            ENU=Value];
+                ToolTipML=[DEU=Gibt den Wert der Variablen an, für die Sie angegeben haben, dass Überwachung hinzugefügt werden soll.;
+                           ENU=Specifies the value of variables for which you have specified to add a watch.];
                 ApplicationArea=#All;
                 SourceExpr=Value }
 
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Art;
                            ENU=Type];
+                ToolTipML=[DEU=Gibt den Typ der Variablen an, für die Sie angegeben haben, dass Überwachung hinzugefügt werden soll.;
+                           ENU=Specifies the type of variables for which you have specified to add a watch.];
                 ApplicationArea=#All;
                 SourceExpr=Type }
 

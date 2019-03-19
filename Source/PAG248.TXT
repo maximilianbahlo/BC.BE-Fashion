@@ -1,0 +1,139 @@
+﻿OBJECT Page 248 VAT Registration Config
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EU-USt-IdNr.-Überprüfungsdienst einrichten;
+               ENU=EU VAT Reg. No. Validation Service Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table248;
+    DataCaptionExpr='';
+    PopulateAllFields=No;
+    PageType=Card;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 IF NOT GET THEN
+                   InitVATRegNrValidationSetup
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      Name=General;
+                      ActionContainerType=NewDocumentItems }
+      { 7       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Allgemein;
+                                 ENU=General] }
+      { 6       ;2   ;Action    ;
+                      Name=Set to Default;
+                      CaptionML=[DEU=Standard-Endpunkt festlegen;
+                                 ENU=Set Default Endpoint];
+                      ToolTipML=[DEU=Standard-URL im Feld "Dienstendpunkt" festlegen;
+                                 ENU=Set the default URL in the Service Endpoint field.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Default;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 VATLookupExtDataHndl@1000 : Codeunit 248;
+                               BEGIN
+                                 IF Enabled THEN
+                                   IF CONFIRM(DisableServiceQst) THEN
+                                     Enabled := FALSE
+                                   ELSE
+                                     EXIT;
+
+                                 "Service Endpoint" := VATLookupExtDataHndl.GetVATRegNrValidationWebServiceURL;
+                                 MODIFY(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                CaptionML=[DEU=EU-USt-IdNr.-Überprüfungsdienst einrichten;
+                           ENU=EU VAT Reg. No. Validation Service Setup];
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Exchange-System für MwSt.-Informationen ist ein elektronisches Mittel zum Überprüfen von Umsatzsteuer-Identifikationsnummern von in der Europäischen Union registrierten Wirtschaftsakteuren für grenzübergreifende Transaktionen mit Waren und Dienstleistungen.;
+                                     ENU=VAT Information Exchange System is an electronic means of validating VAT identification numbers of economic operators registered in the European Union for cross-border transactions on goods and services.] }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Endpunkt des USt-ID-Überprüfungsdienstes an.;
+                           ENU=Specifies the endpoint of the VAT registration number validation service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Service Endpoint";
+                Editable=NOT Enabled }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Dienst aktiviert ist.;
+                           ENU=Specifies if the service is enabled.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Enabled;
+                OnValidate=BEGIN
+                             IF Enabled = xRec.Enabled THEN
+                               EXIT;
+
+                             IF Enabled THEN BEGIN
+                               TESTFIELD("Service Endpoint");
+                               MESSAGE(TermsAndAgreementMsg);
+                             END;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Hyperlink zu Haftungsausschlussinformationen für den Dienst an.;
+                           ENU=Specifies a hyperlink to disclaimer information for the service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TermsOfServiceLbl;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              VATRegistrationLogMgt@1000 : Codeunit 249;
+                            BEGIN
+                              HYPERLINK(VATRegistrationLogMgt.GetServiceDisclaimerUR);
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      DisableServiceQst@1000 : TextConst 'DEU=Sie müssen den Dienst deaktivieren, während Sie Standardwerte festlegen. Sollen wir ihn für Sie deaktivieren?;ENU=You must turn off the service while you set default values. Should we turn it off for you?';
+      TermsAndAgreementMsg@1003 : TextConst 'DEU=Sie greifen auf eine externe Website oder einen Dienst zu. Lesen Sie die Haftungsausschlussinformationen, bevor Sie fortfahren.;ENU=You are accessing a third-party website and service. Review the disclaimer before you continue.';
+      TermsOfServiceLbl@1002 : TextConst 'DEU=MwSt.-Registrierungsdienst;ENU=VAT registration service (VIES) disclaimer';
+
+    LOCAL PROCEDURE InitVATRegNrValidationSetup@22();
+    VAR
+      PermissionManager@1002 : Codeunit 9002;
+      VATLookupExtDataHndl@1001 : Codeunit 248;
+    BEGIN
+      IF FINDFIRST THEN
+        EXIT;
+
+      INIT;
+      "Service Endpoint" := VATLookupExtDataHndl.GetVATRegNrValidationWebServiceURL;
+      Enabled := NOT PermissionManager.SoftwareAsAService;
+      INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

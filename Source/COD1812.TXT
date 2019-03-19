@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
             RemoveAccountsFromTaxSetup;
             RemoveAccountsFromCurrency;
             DeleteGLAccounts;
+            RemoveGLAccountsFromVATPostingSetup;
           END;
 
   }
@@ -39,7 +40,7 @@
     LOCAL PROCEDURE RemoveAccountsFromCustomerPostingGroup@2();
     VAR
       CustomerPostingGroup@1000 : Record 92;
-      CustomerCode@1001 : Code[10];
+      CustomerCode@1001 : Code[20];
     BEGIN
       CustomerPostingGroup.RESET;
       IF CustomerPostingGroup.FINDSET THEN
@@ -56,7 +57,7 @@
     LOCAL PROCEDURE RemoveAccountsFromVendorPostingGroup@3();
     VAR
       VendorPostingGroup@1008 : Record 93;
-      VendorCode@1000 : Code[10];
+      VendorCode@1000 : Code[20];
     BEGIN
       VendorPostingGroup.RESET;
       IF VendorPostingGroup.FINDSET THEN
@@ -73,7 +74,7 @@
     LOCAL PROCEDURE RemoveAccountsFromBankAccountPostingGroup@8();
     VAR
       BankAccountPostingGroup@1003 : Record 277;
-      BankAccountCode@1000 : Code[10];
+      BankAccountCode@1000 : Code[20];
     BEGIN
       BankAccountPostingGroup.RESET;
       IF BankAccountPostingGroup.FINDSET THEN
@@ -103,8 +104,8 @@
     LOCAL PROCEDURE RemoveAccountsFromGenPostingSetup@1170000002();
     VAR
       GenPostingSetup@1002 : Record 252;
-      GenBusPostingGroup@1001 : Code[10];
-      GenProdPostingGroup@1000 : Code[10];
+      GenBusPostingGroup@1001 : Code[20];
+      GenProdPostingGroup@1000 : Code[20];
     BEGIN
       GenPostingSetup.RESET;
       IF GenPostingSetup.FINDSET THEN
@@ -137,7 +138,7 @@
     VAR
       InventoryPostingSetup@1002 : Record 5813;
       LocationCode@1001 : Code[10];
-      InvPostingGroupCode@1000 : Code[10];
+      InvPostingGroupCode@1000 : Code[20];
     BEGIN
       InventoryPostingSetup.RESET;
       IF InventoryPostingSetup.FINDSET THEN
@@ -207,6 +208,16 @@
           Currency.MODIFY;
         UNTIL Currency.NEXT = 0;
       COMMIT;
+    END;
+
+    LOCAL PROCEDURE RemoveGLAccountsFromVATPostingSetup@4();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      VATPostingSetup.RESET;
+      VATPostingSetup.MODIFYALL("Sales VAT Account",'');
+      VATPostingSetup.MODIFYALL("Purchase VAT Account",'');
+      VATPostingSetup.MODIFYALL("Reverse Chrg. VAT Acc.",'');
     END;
 
     BEGIN

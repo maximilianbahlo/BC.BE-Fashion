@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,29 +23,23 @@
       TempGlobalEntrySummary@1001 : TEMPORARY Record 338;
       TempGlobalChangedEntrySummary@1012 : TEMPORARY Record 338;
       CurrItemTrackingCode@1002 : Record 6502;
-      TempGlobalEntrySummaryFEFO@1004 : TEMPORARY Record 338;
       TempGlobalTrackingSpec@1005 : TEMPORARY Record 336;
-      SourceReservationEntry@1030 : Record 337;
-      ItemTrackingMgt@1008 : Codeunit 6500;
       CurrBinCode@1000 : Code[20];
       LastSummaryEntryNo@1018 : Integer;
       LastReservEntryNo@1020 : Integer;
       FullGlobalDataSetExists@1011 : Boolean;
-      Text006@1007 : TextConst 'DEU=Die für die Verfügbarkeitsberechnung verwendeten Daten wurden aktualisiert.\;ENU=The data used for availability calculation has been updated.\';
-      Text007@1013 : TextConst 'DEU=Für mindestens eine Zeile liegen Verfügbarkeitswarnungen vor.;ENU=There are availability warnings on one or more lines.';
-      Text008@1014 : TextConst 'DEU=Es liegen keine Verfügbarkeitswarnungen vor.;ENU=There are no availability warnings.';
+      AvailabilityWarningsMsg@1013 : TextConst 'DEU=Die für die Verfügbarkeitsberechnung verwendeten Daten wurden aktualisiert.\Es liegen Verfügbarkeitswarnungen in einer oder mehreren Zeilen vor.;ENU=The data used for availability calculation has been updated.\There are availability warnings on one or more lines.';
+      NoAvailabilityWarningsMsg@1014 : TextConst 'DEU=Die für die Verfügbarkeitsberechnung verwendeten Daten wurden aktualisiert.\Es liegen keine Verfügbarkeitswarnungen vor.;ENU=The data used for availability calculation has been updated.\There are no availability warnings.';
       Text009@1015 : TextConst 'DEU=Liste %1;ENU=%1 List';
       Text010@1016 : TextConst 'DEU=%1 %2 - Verfügbarkeit;ENU=%1 %2 - Availability';
       Text011@1017 : TextConst 'DEU=Artikelverfolgung - Posten auswählen;ENU=Item Tracking - Select Entries';
       PartialGlobalDataSetExists@1019 : Boolean;
-      StrictExpirationPosting@1009 : Boolean;
-      HasExpiredItems@1021 : Boolean;
-      Text012@1022 : TextConst 'DEU=\\Einige Artikel wurden aufgrund ihres Ablaufdatums nicht in die Kommissionierung eingeschlossen.;ENU=\\Some items were not included in the pick due to their expiration date.';
       SkipLot@1023 : Boolean;
       Text013@1024 : TextConst 'DEU=Verbrauch/Istmeldung neutralisieren;ENU=Neutralize consumption/output';
-      SourceSet@1025 : Boolean;
+      LotNoBySNNotFoundErr@1004 : TextConst '@@@=%1 - serial number.;DEU=Für Seriennummer %1 wurde keine Chargennummer gefunden.;ENU=A lot number could not be found for serial number %1.';
 
-    PROCEDURE AssistEditLotSerialNo@1026(VAR TrackingSpecification@1000 : TEMPORARY Record 336;SearchForSupply@1002 : Boolean;CurrentSignFactor@1003 : Integer;LookupMode@1004 : 'Serial No.,Lot No.';MaxQuantity@1005 : Decimal);
+    [External]
+    PROCEDURE AssistEditTrackingNo@1026(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;SearchForSupply@1002 : Boolean;CurrentSignFactor@1003 : Integer;LookupMode@1004 : 'Serial No.,Lot No.';MaxQuantity@1005 : Decimal);
     VAR
       ItemTrackingSummaryForm@1006 : Page 6500;
       Window@1001 : Dialog;
@@ -55,10 +49,12 @@
       QtyHandledOnLine@1011 : Decimal;
       NewQtyOnLine@1009 : Decimal;
     BEGIN
+      OnBeforeAssistEditTrackingNo(TempTrackingSpecification,SearchForSupply,CurrentSignFactor,LookupMode,MaxQuantity);
+
       Window.OPEN(Text004);
 
       IF NOT FullGlobalDataSetExists THEN
-        RetrieveLookupData(TrackingSpecification,TRUE);
+        RetrieveLookupData(TempTrackingSpecification,TRUE);
 
       TempGlobalReservEntry.RESET;
       TempGlobalEntrySummary.RESET;
@@ -75,9 +71,9 @@
       CASE LookupMode OF
         LookupMode::"Serial No.":
           BEGIN
-            IF TrackingSpecification."Lot No." <> '' THEN
-              TempGlobalEntrySummary.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-            TempGlobalEntrySummary.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+            IF TempTrackingSpecification."Lot No." <> '' THEN
+              TempGlobalEntrySummary.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
+            TempGlobalEntrySummary.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
             IF TempGlobalEntrySummary.FINDFIRST THEN
               ItemTrackingSummaryForm.SETRECORD(TempGlobalEntrySummary);
             TempGlobalEntrySummary.SETFILTER("Serial No.",'<>%1','');
@@ -86,11 +82,11 @@
           END;
         LookupMode::"Lot No.":
           BEGIN
-            IF TrackingSpecification."Serial No." <> '' THEN
-              TempGlobalEntrySummary.SETRANGE("Serial No.",TrackingSpecification."Serial No.")
+            IF TempTrackingSpecification."Serial No." <> '' THEN
+              TempGlobalEntrySummary.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.")
             ELSE
               TempGlobalEntrySummary.SETRANGE("Serial No.",'');
-            TempGlobalEntrySummary.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+            TempGlobalEntrySummary.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
             IF TempGlobalEntrySummary.FINDFIRST THEN
               ItemTrackingSummaryForm.SETRECORD(TempGlobalEntrySummary);
             TempGlobalEntrySummary.SETFILTER("Lot No.",'<>%1','');
@@ -111,8 +107,8 @@
           AvailableQty := MinValueAbs(TempGlobalEntrySummary."Bin Content",TempGlobalEntrySummary."Total Available Quantity")
         ELSE
           AvailableQty := TempGlobalEntrySummary."Total Available Quantity";
-        QtyHandledOnLine := TrackingSpecification."Quantity Handled (Base)";
-        QtyOnLine := TrackingSpecification."Quantity (Base)" - QtyHandledOnLine;
+        QtyHandledOnLine := TempTrackingSpecification."Quantity Handled (Base)";
+        QtyOnLine := TempTrackingSpecification."Quantity (Base)" - QtyHandledOnLine;
 
         IF CurrentSignFactor > 0 THEN BEGIN
           AvailableQty := -AvailableQty;
@@ -136,26 +132,28 @@
             AdjustmentQty := MinValueAbs(MaxQuantity,AvailableQty);
         END;
         IF LookupMode = LookupMode::"Serial No." THEN
-          TrackingSpecification.VALIDATE("Serial No.",TempGlobalEntrySummary."Serial No.");
-        TrackingSpecification.VALIDATE("Lot No.",TempGlobalEntrySummary."Lot No.");
+          TempTrackingSpecification.VALIDATE("Serial No.",TempGlobalEntrySummary."Serial No.");
+        TempTrackingSpecification.VALIDATE("Lot No.",TempGlobalEntrySummary."Lot No.");
 
-        TransferExpDateFromSummary(TrackingSpecification,TempGlobalEntrySummary);
-        IF TrackingSpecification.IsReclass THEN
-          BEGIN
-          TrackingSpecification."New Serial No." := TrackingSpecification."Serial No.";
-          TrackingSpecification."New Lot No." := TrackingSpecification."Lot No.";
+        TransferExpDateFromSummary(TempTrackingSpecification,TempGlobalEntrySummary);
+        IF TempTrackingSpecification.IsReclass THEN BEGIN
+          TempTrackingSpecification."New Serial No." := TempTrackingSpecification."Serial No.";
+          TempTrackingSpecification."New Lot No." := TempTrackingSpecification."Lot No.";
         END;
 
         NewQtyOnLine := QtyOnLine + AdjustmentQty + QtyHandledOnLine;
-        IF TrackingSpecification."Serial No." <> '' THEN
+        IF TempTrackingSpecification."Serial No." <> '' THEN
           IF ABS(NewQtyOnLine) > 1 THEN
             NewQtyOnLine := NewQtyOnLine / ABS(NewQtyOnLine); // Set to a signed value of 1.
 
-        TrackingSpecification.VALIDATE("Quantity (Base)",NewQtyOnLine);
+        TempTrackingSpecification.VALIDATE("Quantity (Base)",NewQtyOnLine);
+
+        OnAfterAssistEditTrackingNo(TempTrackingSpecification,TempGlobalEntrySummary);
       END;
     END;
 
-    PROCEDURE SelectMultipleLotSerialNo@55(VAR TrackingSpecification@1004 : TEMPORARY Record 336;MaxQuantity@1000 : Decimal;CurrentSignFactor@1003 : Integer);
+    [External]
+    PROCEDURE SelectMultipleTrackingNo@55(VAR TempTrackingSpecification@1004 : TEMPORARY Record 336;MaxQuantity@1000 : Decimal;CurrentSignFactor@1003 : Integer);
     VAR
       TempEntrySummary@1006 : TEMPORARY Record 338;
       ItemTrackingSummaryForm@1002 : Page 6500;
@@ -166,7 +164,7 @@
       Window.OPEN(Text004);
       LookupMode := LookupMode::All;
       IF NOT FullGlobalDataSetExists THEN
-        RetrieveLookupData(TrackingSpecification,TRUE);
+        RetrieveLookupData(TempTrackingSpecification,TRUE);
 
       TempGlobalReservEntry.RESET;
       TempGlobalEntrySummary.RESET;
@@ -193,7 +191,7 @@
       ItemTrackingSummaryForm.SetCurrentBinAndItemTrkgCode(CurrBinCode,CurrItemTrackingCode);
 
       // Run preselection on form
-      ItemTrackingSummaryForm.AutoSelectLotSerialNo;
+      ItemTrackingSummaryForm.AutoSelectTrackingNo;
 
       Window.CLOSE;
 
@@ -212,20 +210,21 @@
           UNTIL TempEntrySummary.NEXT = 0;
 
       // Modify the item tracking lines with the selected quantities
-      AddSelectedLotSNToDataSet(TempEntrySummary,TrackingSpecification,CurrentSignFactor);
+      AddSelectedTrackingToDataSet(TempEntrySummary,TempTrackingSpecification,CurrentSignFactor);
     END;
 
-    PROCEDURE LookupLotSerialNoAvailability@62(VAR TrackingSpecification@1000 : TEMPORARY Record 336;LookupMode@1004 : 'Serial No.,Lot No.');
+    [External]
+    PROCEDURE LookupTrackingAvailability@62(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;LookupMode@1004 : 'Serial No.,Lot No.');
     VAR
       ItemTrackingSummaryForm@1001 : Page 6500;
       Window@1012 : Dialog;
     BEGIN
       CASE LookupMode OF
         LookupMode::"Serial No.":
-          IF TrackingSpecification."Serial No." = '' THEN
+          IF TempTrackingSpecification."Serial No." = '' THEN
             EXIT;
         LookupMode::"Lot No.":
-          IF TrackingSpecification."Lot No." = '' THEN
+          IF TempTrackingSpecification."Lot No." = '' THEN
             EXIT;
       END;
 
@@ -234,7 +233,7 @@
       TempGlobalChangedEntrySummary.RESET;
 
       IF NOT (PartialGlobalDataSetExists OR FullGlobalDataSetExists) THEN
-        RetrieveLookupData(TrackingSpecification,TRUE);
+        RetrieveLookupData(TempTrackingSpecification,TRUE);
 
       TempGlobalEntrySummary.RESET;
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
@@ -244,19 +243,19 @@
       CASE LookupMode OF
         LookupMode::"Serial No.":
           BEGIN
-            TempGlobalEntrySummary.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+            TempGlobalEntrySummary.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
             TempGlobalEntrySummary.SETFILTER("Table ID",'<>%1',0); // Filter out summations
-            TempGlobalReservEntry.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+            TempGlobalReservEntry.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
             ItemTrackingSummaryForm.CAPTION := STRSUBSTNO(
-                Text010,TrackingSpecification.FIELDCAPTION("Serial No."),TrackingSpecification."Serial No.");
+                Text010,TempTrackingSpecification.FIELDCAPTION("Serial No."),TempTrackingSpecification."Serial No.");
           END;
         LookupMode::"Lot No.":
           BEGIN
             TempGlobalEntrySummary.SETRANGE("Serial No.",'');
-            TempGlobalEntrySummary.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-            TempGlobalReservEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+            TempGlobalEntrySummary.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
+            TempGlobalReservEntry.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
             ItemTrackingSummaryForm.CAPTION := STRSUBSTNO(
-                Text010,TrackingSpecification.FIELDCAPTION("Lot No."),TrackingSpecification."Lot No.");
+                Text010,TempTrackingSpecification.FIELDCAPTION("Lot No."),TempTrackingSpecification."Lot No.");
           END;
       END;
 
@@ -268,6 +267,7 @@
       ItemTrackingSummaryForm.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE RetrieveLookupData@54(VAR TrackingSpecification@1000 : TEMPORARY Record 336;FullDataSet@1005 : Boolean);
     VAR
       ItemLedgEntry@1001 : Record 32;
@@ -314,10 +314,8 @@
       END ELSE BEGIN
         IF TrackingSpecification.FIND('-') THEN
           REPEAT
-            ItemLedgEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-            ReservEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-            ItemLedgEntry.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
-            ReservEntry.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+            ItemLedgEntry.SetTrackingFilterFromSpec(TrackingSpecification);
+            ReservEntry.SetTrackingFilterFromSpec(TrackingSpecification);
             TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
             TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
           UNTIL TrackingSpecification.NEXT = 0;
@@ -395,13 +393,11 @@
           BEGIN
             IF TempReservEntry."Serial No." = '' THEN
               EXIT;
-            TempGlobalEntrySummary.SETRANGE("Serial No.",TempReservEntry."Serial No.");
-            TempGlobalEntrySummary.SETRANGE("Lot No.",TempReservEntry."Lot No.");
+            TempGlobalEntrySummary.SetTrackingFilterFromReservEntry(TempReservEntry);
           END;
         LookupMode::"Lot No.":
           BEGIN
-            TempGlobalEntrySummary.SETRANGE("Serial No.",'');
-            TempGlobalEntrySummary.SETRANGE("Lot No.",TempReservEntry."Lot No.");
+            TempGlobalEntrySummary.SetTrackingFilter('',TempReservEntry."Lot No.");
             IF TempReservEntry."Serial No." <> '' THEN
               TempGlobalEntrySummary.SETRANGE("Table ID",0)
             ELSE
@@ -444,7 +440,7 @@
           TempGlobalEntrySummary."Total Reserved Quantity" += TempReservEntry."Quantity (Base)";
       END ELSE BEGIN
         TempGlobalEntrySummary."Total Requested Quantity" -= TempReservEntry."Quantity (Base)";
-        IF HasSamePointer(TrackingSpecification,TempReservEntry) THEN BEGIN
+        IF TempReservEntry.HasSamePointerWithSpec(TrackingSpecification) THEN BEGIN
           IF TempReservEntry."Reservation Status" = TempReservEntry."Reservation Status"::Reservation THEN
             TempGlobalEntrySummary."Current Reserved Quantity" -= TempReservEntry."Quantity (Base)";
           IF TempReservEntry."Entry No." > 0 THEN // The record represents a reservation entry
@@ -460,28 +456,6 @@
         TempGlobalEntrySummary.MODIFY;
     END;
 
-    PROCEDURE AutoSelectLotSerialNo@56(VAR TempEntrySummary@1000 : TEMPORARY Record 338;SelectQty@1001 : Decimal);
-    VAR
-      AvailableQty@1002 : Decimal;
-    BEGIN
-      IF SelectQty = 0 THEN
-        EXIT;
-
-      IF TempEntrySummary.FINDSET THEN
-        REPEAT
-          IF TempEntrySummary."Bin Active" THEN
-            AvailableQty := MinValueAbs(TempEntrySummary."Bin Content",TempEntrySummary."Total Available Quantity")
-          ELSE
-            AvailableQty := TempEntrySummary."Total Available Quantity";
-
-          IF AvailableQty > 0 THEN BEGIN
-            TempEntrySummary."Selected Quantity" := MinValueAbs(AvailableQty,SelectQty);
-            SelectQty -= TempEntrySummary."Selected Quantity";
-            TempEntrySummary.MODIFY;
-          END;
-        UNTIL (TempEntrySummary.NEXT = 0) OR (SelectQty <= 0);
-    END;
-
     LOCAL PROCEDURE MinValueAbs@20(Value1@1000 : Decimal;Value2@1001 : Decimal) : Decimal;
     BEGIN
       IF ABS(Value1) < ABS(Value2) THEN
@@ -490,7 +464,7 @@
       EXIT(Value2);
     END;
 
-    LOCAL PROCEDURE AddSelectedLotSNToDataSet@53(VAR TempEntrySummary@1000 : TEMPORARY Record 338;VAR TrackingSpecification@1001 : TEMPORARY Record 336;CurrentSignFactor@1005 : Integer);
+    LOCAL PROCEDURE AddSelectedTrackingToDataSet@53(VAR TempEntrySummary@1000 : TEMPORARY Record 338;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;CurrentSignFactor@1005 : Integer);
     VAR
       TrackingSpecification2@1002 : Record 336;
       LastEntryNo@1003 : Integer;
@@ -503,69 +477,68 @@
 
       // To save general and pointer information
       TrackingSpecification2.INIT;
-      TrackingSpecification2."Item No." := TrackingSpecification."Item No.";
-      TrackingSpecification2."Location Code" := TrackingSpecification."Location Code";
-      TrackingSpecification2."Source Type" := TrackingSpecification."Source Type";
-      TrackingSpecification2."Source Subtype" := TrackingSpecification."Source Subtype";
-      TrackingSpecification2."Source ID" := TrackingSpecification."Source ID";
-      TrackingSpecification2."Source Batch Name" := TrackingSpecification."Source Batch Name";
-      TrackingSpecification2."Source Prod. Order Line" := TrackingSpecification."Source Prod. Order Line";
-      TrackingSpecification2."Source Ref. No." := TrackingSpecification."Source Ref. No.";
-      TrackingSpecification2.Positive := TrackingSpecification.Positive;
-      TrackingSpecification2."Qty. per Unit of Measure" := TrackingSpecification."Qty. per Unit of Measure";
-      TrackingSpecification2."Variant Code" := TrackingSpecification."Variant Code";
+      TrackingSpecification2."Item No." := TempTrackingSpecification."Item No.";
+      TrackingSpecification2."Location Code" := TempTrackingSpecification."Location Code";
+      TrackingSpecification2."Source Type" := TempTrackingSpecification."Source Type";
+      TrackingSpecification2."Source Subtype" := TempTrackingSpecification."Source Subtype";
+      TrackingSpecification2."Source ID" := TempTrackingSpecification."Source ID";
+      TrackingSpecification2."Source Batch Name" := TempTrackingSpecification."Source Batch Name";
+      TrackingSpecification2."Source Prod. Order Line" := TempTrackingSpecification."Source Prod. Order Line";
+      TrackingSpecification2."Source Ref. No." := TempTrackingSpecification."Source Ref. No.";
+      TrackingSpecification2.Positive := TempTrackingSpecification.Positive;
+      TrackingSpecification2."Qty. per Unit of Measure" := TempTrackingSpecification."Qty. per Unit of Measure";
+      TrackingSpecification2."Variant Code" := TempTrackingSpecification."Variant Code";
 
-      TrackingSpecification.RESET;
-      IF TrackingSpecification.FINDLAST THEN
-        LastEntryNo := TrackingSpecification."Entry No.";
+      TempTrackingSpecification.RESET;
+      IF TempTrackingSpecification.FINDLAST THEN
+        LastEntryNo := TempTrackingSpecification."Entry No.";
 
       TempEntrySummary.FINDFIRST;
       REPEAT
-        TrackingSpecification.SETRANGE("Serial No.",TempEntrySummary."Serial No.");
-        TrackingSpecification.SETRANGE("Lot No.",TempEntrySummary."Lot No.");
-        IF TrackingSpecification.FINDFIRST THEN BEGIN
-          TrackingSpecification.VALIDATE("Quantity (Base)",
-            TrackingSpecification."Quantity (Base)" + TempEntrySummary."Selected Quantity");
-          TrackingSpecification."Buffer Status" := TrackingSpecification."Buffer Status"::MODIFY;
-          TransferExpDateFromSummary(TrackingSpecification,TempEntrySummary);
-          TrackingSpecification.MODIFY;
-          UpdateLotSNDataSetWithChange(TrackingSpecification,TRUE,CurrentSignFactor,ChangeType::Modify);
+        TempTrackingSpecification.SetTrackingFilterFromEntrySummary(TempEntrySummary);
+        IF TempTrackingSpecification.FINDFIRST THEN BEGIN
+          TempTrackingSpecification.VALIDATE("Quantity (Base)",
+            TempTrackingSpecification."Quantity (Base)" + TempEntrySummary."Selected Quantity");
+          TempTrackingSpecification."Buffer Status" := TempTrackingSpecification."Buffer Status"::MODIFY;
+          TransferExpDateFromSummary(TempTrackingSpecification,TempEntrySummary);
+          TempTrackingSpecification.MODIFY;
+          UpdateTrackingDataSetWithChange(TempTrackingSpecification,TRUE,CurrentSignFactor,ChangeType::Modify);
         END ELSE BEGIN
-          TrackingSpecification := TrackingSpecification2;
-          TrackingSpecification."Entry No." := LastEntryNo + 1;
-          LastEntryNo := TrackingSpecification."Entry No.";
-          TrackingSpecification."Serial No." := TempEntrySummary."Serial No.";
-          TrackingSpecification."Lot No." := TempEntrySummary."Lot No.";
-          TrackingSpecification."Buffer Status" := TrackingSpecification."Buffer Status"::INSERT;
-          TransferExpDateFromSummary(TrackingSpecification,TempEntrySummary);
-          IF TrackingSpecification.IsReclass THEN
-            BEGIN
-            TrackingSpecification."New Serial No." := TrackingSpecification."Serial No.";
-            TrackingSpecification."New Lot No." := TrackingSpecification."Lot No.";
+          TempTrackingSpecification := TrackingSpecification2;
+          TempTrackingSpecification."Entry No." := LastEntryNo + 1;
+          LastEntryNo := TempTrackingSpecification."Entry No.";
+          TempTrackingSpecification."Serial No." := TempEntrySummary."Serial No.";
+          TempTrackingSpecification."Lot No." := TempEntrySummary."Lot No.";
+          TempTrackingSpecification."Buffer Status" := TempTrackingSpecification."Buffer Status"::INSERT;
+          TransferExpDateFromSummary(TempTrackingSpecification,TempEntrySummary);
+          IF TempTrackingSpecification.IsReclass THEN BEGIN
+            TempTrackingSpecification."New Serial No." := TempTrackingSpecification."Serial No.";
+            TempTrackingSpecification."New Lot No." := TempTrackingSpecification."Lot No.";
           END;
-          TrackingSpecification.VALIDATE("Quantity (Base)",TempEntrySummary."Selected Quantity");
-          TrackingSpecification.INSERT;
-          UpdateLotSNDataSetWithChange(TrackingSpecification,TRUE,CurrentSignFactor,ChangeType::Insert);
+          TempTrackingSpecification.VALIDATE("Quantity (Base)",TempEntrySummary."Selected Quantity");
+          TempTrackingSpecification.INSERT;
+          UpdateTrackingDataSetWithChange(TempTrackingSpecification,TRUE,CurrentSignFactor,ChangeType::Insert);
         END;
       UNTIL TempEntrySummary.NEXT = 0;
 
-      TrackingSpecification.RESET;
+      TempTrackingSpecification.RESET;
     END;
 
-    PROCEDURE LotSNAvailable@57(TrackingSpecification@1000 : TEMPORARY Record 336;LookupMode@1003 : 'Serial No.,Lot No.') : Boolean;
+    [External]
+    PROCEDURE TrackingAvailable@57(TempTrackingSpecification@1000 : TEMPORARY Record 336;LookupMode@1003 : 'Serial No.,Lot No.') : Boolean;
     BEGIN
       CurrItemTrackingCode.TESTFIELD(Code);
       CASE LookupMode OF
         LookupMode::"Serial No.":
-          IF (TrackingSpecification."Serial No." = '') OR (NOT CurrItemTrackingCode."SN Specific Tracking") THEN
+          IF (TempTrackingSpecification."Serial No." = '') OR (NOT CurrItemTrackingCode."SN Specific Tracking") THEN
             EXIT(TRUE);
         LookupMode::"Lot No.":
-          IF (TrackingSpecification."Lot No." = '') OR (NOT CurrItemTrackingCode."Lot Specific Tracking") THEN
+          IF (TempTrackingSpecification."Lot No." = '') OR (NOT CurrItemTrackingCode."Lot Specific Tracking") THEN
             EXIT(TRUE);
       END;
 
       IF NOT (PartialGlobalDataSetExists OR FullGlobalDataSetExists) THEN
-        RetrieveLookupData(TrackingSpecification,TRUE);
+        RetrieveLookupData(TempTrackingSpecification,TRUE);
 
       TempGlobalEntrySummary.RESET;
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
@@ -573,46 +546,37 @@
       CASE LookupMode OF
         LookupMode::"Serial No.":
           BEGIN
-            TempGlobalEntrySummary.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+            TempGlobalEntrySummary.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
             TempGlobalEntrySummary.SETFILTER("Total Available Quantity",'< %1',0);
-            IF CheckJobInPurchLine(TrackingSpecification) THEN
+            IF CheckJobInPurchLine(TempTrackingSpecification) THEN
               EXIT(TempGlobalEntrySummary.FINDFIRST);
             EXIT(TempGlobalEntrySummary.ISEMPTY);
           END;
         LookupMode::"Lot No.":
           BEGIN
-            TempGlobalEntrySummary.SETRANGE("Serial No.",'');
-            TempGlobalEntrySummary.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+            TempGlobalEntrySummary.SetTrackingFilter('',TempTrackingSpecification."Lot No.");
             TempGlobalEntrySummary.CALCSUMS("Total Available Quantity");
-            IF CheckJobInPurchLine(TrackingSpecification) THEN
+            IF CheckJobInPurchLine(TempTrackingSpecification) THEN
               EXIT(TempGlobalEntrySummary.FINDFIRST);
             EXIT(TempGlobalEntrySummary."Total Available Quantity" >= 0);
           END;
       END;
     END;
 
-    LOCAL PROCEDURE HasSamePointer@58(TrackingSpecification@1000 : Record 336;ReservEntry@1001 : Record 337) : Boolean;
-    BEGIN
-      EXIT((ReservEntry."Source Type" = TrackingSpecification."Source Type") AND
-        (ReservEntry."Source Subtype" = TrackingSpecification."Source Subtype") AND
-        (ReservEntry."Source ID" = TrackingSpecification."Source ID") AND
-        (ReservEntry."Source Batch Name" = TrackingSpecification."Source Batch Name") AND
-        (ReservEntry."Source Prod. Order Line" = TrackingSpecification."Source Prod. Order Line") AND
-        (ReservEntry."Source Ref. No." = TrackingSpecification."Source Ref. No."));
-    END;
-
-    PROCEDURE UpdateLotSNDataSetWithChange@63(VAR TempItemTrackLineChanged@1000 : TEMPORARY Record 336;LineIsDemand@1010 : Boolean;CurrentSignFactor@1007 : Integer;ChangeType@1001 : 'Insert,Modify,Delete');
+    [External]
+    PROCEDURE UpdateTrackingDataSetWithChange@63(VAR TempTrackingSpecificationChanged@1000 : TEMPORARY Record 336;LineIsDemand@1010 : Boolean;CurrentSignFactor@1007 : Integer;ChangeType@1001 : 'Insert,Modify,Delete');
     VAR
       LastEntryNo@1003 : Integer;
     BEGIN
-      IF NOT TempItemTrackLineChanged.TrackingExists THEN
+      IF NOT TempTrackingSpecificationChanged.TrackingExists THEN
         EXIT;
-      LastEntryNo := UpdateLotSNGlobalChangeRec(TempItemTrackLineChanged,LineIsDemand,CurrentSignFactor,ChangeType);
+
+      LastEntryNo := UpdateTrackingGlobalChangeRec(TempTrackingSpecificationChanged,LineIsDemand,CurrentSignFactor,ChangeType);
       TempGlobalChangedEntrySummary.GET(LastEntryNo);
       UpdateTempSummaryWithChange(TempGlobalChangedEntrySummary);
     END;
 
-    LOCAL PROCEDURE UpdateLotSNGlobalChangeRec@69(VAR TempItemTrackLineChanged@1000 : TEMPORARY Record 336;LineIsDemand@1010 : Boolean;CurrentSignFactor@1007 : Integer;ChangeType@1001 : 'Insert,Modify,Delete') : Integer;
+    LOCAL PROCEDURE UpdateTrackingGlobalChangeRec@69(VAR TempTrackingSpecificationChanged@1000 : TEMPORARY Record 336;LineIsDemand@1010 : Boolean;CurrentSignFactor@1007 : Integer;ChangeType@1001 : 'Insert,Modify,Delete') : Integer;
     VAR
       NewQuantity@1005 : Decimal;
       LastEntryNo@1003 : Integer;
@@ -620,36 +584,32 @@
       IF (ChangeType = ChangeType::Delete) OR NOT LineIsDemand THEN
         NewQuantity := 0
       ELSE
-        NewQuantity := TempItemTrackLineChanged."Quantity (Base)" - TempItemTrackLineChanged."Quantity Handled (Base)";
+        NewQuantity := TempTrackingSpecificationChanged."Quantity (Base)" - TempTrackingSpecificationChanged."Quantity Handled (Base)";
 
       IF CurrentSignFactor > 0 THEN // Negative supply lines
         NewQuantity := -NewQuantity;
 
       TempGlobalChangedEntrySummary.RESET;
       TempGlobalChangedEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
-
-      TempGlobalChangedEntrySummary.SETRANGE("Serial No.",TempItemTrackLineChanged."Serial No.");
-      TempGlobalChangedEntrySummary.SETRANGE("Lot No.",TempItemTrackLineChanged."Lot No.");
-
-      IF TempGlobalChangedEntrySummary.FINDFIRST THEN BEGIN
-        IF LineIsDemand THEN BEGIN
-          TempGlobalChangedEntrySummary."Current Pending Quantity" := NewQuantity;
-          TempGlobalChangedEntrySummary.MODIFY;
-        END;
-      END ELSE BEGIN
+      TempGlobalChangedEntrySummary.SetTrackingFilterFromSpec(TempTrackingSpecificationChanged);
+      IF NOT TempGlobalChangedEntrySummary.FINDFIRST THEN BEGIN
         TempGlobalChangedEntrySummary.RESET;
         IF TempGlobalChangedEntrySummary.FINDLAST THEN
           LastEntryNo := TempGlobalChangedEntrySummary."Entry No.";
         TempGlobalChangedEntrySummary.INIT;
         TempGlobalChangedEntrySummary."Entry No." := LastEntryNo + 1;
-        TempGlobalChangedEntrySummary."Lot No." := TempItemTrackLineChanged."Lot No.";
-        TempGlobalChangedEntrySummary."Serial No." := TempItemTrackLineChanged."Serial No.";
+        TempGlobalChangedEntrySummary."Lot No." := TempTrackingSpecificationChanged."Lot No.";
+        TempGlobalChangedEntrySummary."Serial No." := TempTrackingSpecificationChanged."Serial No.";
         TempGlobalChangedEntrySummary."Current Pending Quantity" := NewQuantity;
-        IF TempItemTrackLineChanged."Serial No." <> '' THEN
+        IF TempTrackingSpecificationChanged."Serial No." <> '' THEN
           TempGlobalChangedEntrySummary."Table ID" := DATABASE::"Tracking Specification"; // Not a summary line
         TempGlobalChangedEntrySummary.INSERT;
         PartialGlobalDataSetExists := FALSE; // The partial data set does not cover the new line
-      END;
+      END ELSE
+        IF LineIsDemand THEN BEGIN
+          TempGlobalChangedEntrySummary."Current Pending Quantity" := NewQuantity;
+          TempGlobalChangedEntrySummary.MODIFY;
+        END;
       EXIT(TempGlobalChangedEntrySummary."Entry No.");
     END;
 
@@ -683,8 +643,7 @@
 
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
       IF ChangedEntrySummary."Serial No." <> '' THEN BEGIN
-        TempGlobalEntrySummary.SETRANGE("Serial No.",ChangedEntrySummary."Serial No.");
-        TempGlobalEntrySummary.SETRANGE("Lot No.",ChangedEntrySummary."Lot No.");
+        TempGlobalEntrySummary.SetTrackingFilterFromEntrySummary(ChangedEntrySummary);
         IF TempGlobalEntrySummary.FINDFIRST THEN BEGIN
           TempGlobalEntrySummary."Current Pending Quantity" := ChangedEntrySummary."Current Pending Quantity" -
             TempGlobalEntrySummary."Current Requested Quantity";
@@ -710,8 +669,7 @@
       END;
 
       IF (ChangedEntrySummary."Lot No." <> '') AND NOT SkipLot THEN BEGIN
-        TempGlobalEntrySummary.SETRANGE("Serial No.",'');
-        TempGlobalEntrySummary.SETRANGE("Lot No.",ChangedEntrySummary."Lot No.");
+        TempGlobalEntrySummary.SetTrackingFilter('',ChangedEntrySummary."Lot No.");
 
         IF ChangedEntrySummary."Serial No." <> '' THEN
           TempGlobalEntrySummary.SETRANGE("Table ID",0)
@@ -744,54 +702,56 @@
       END;
     END;
 
-    PROCEDURE RefreshLotSNAvailability@59(VAR TrackingSpecification@1001 : TEMPORARY Record 336;ShowMessage@1003 : Boolean) AvailabilityOK : Boolean;
+    [External]
+    PROCEDURE RefreshTrackingAvailability@59(VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;ShowMessage@1003 : Boolean) AvailabilityOK : Boolean;
     VAR
       TrackingSpecification2@1002 : Record 336;
       LookupMode@1000 : 'Serial No.,Lot No.';
       PreviousLotNo@1004 : Code[20];
     BEGIN
       AvailabilityOK := TRUE;
-      IF TrackingSpecification.Positive THEN
+      IF TempTrackingSpecification.Positive THEN
         EXIT;
 
-      TrackingSpecification2.COPY(TrackingSpecification);
-      TrackingSpecification.RESET;
-      IF TrackingSpecification.ISEMPTY THEN BEGIN
-        TrackingSpecification.COPY(TrackingSpecification2);
+      TrackingSpecification2.COPY(TempTrackingSpecification);
+      TempTrackingSpecification.RESET;
+      IF TempTrackingSpecification.ISEMPTY THEN BEGIN
+        TempTrackingSpecification.COPY(TrackingSpecification2);
         EXIT;
       END;
 
       FullGlobalDataSetExists := FALSE;
       PartialGlobalDataSetExists := FALSE;
-      RetrieveLookupData(TrackingSpecification,FALSE);
+      RetrieveLookupData(TempTrackingSpecification,FALSE);
 
-      TrackingSpecification.SETCURRENTKEY("Lot No.","Serial No.");
-      TrackingSpecification.FIND('-');
+      TempTrackingSpecification.SETCURRENTKEY("Lot No.","Serial No.");
+      TempTrackingSpecification.FIND('-');
       LookupMode := LookupMode::"Serial No.";
       REPEAT
-        IF TrackingSpecification."Lot No." <> PreviousLotNo THEN BEGIN
-          PreviousLotNo := TrackingSpecification."Lot No.";
+        IF TempTrackingSpecification."Lot No." <> PreviousLotNo THEN BEGIN
+          PreviousLotNo := TempTrackingSpecification."Lot No.";
           LookupMode := LookupMode::"Lot No.";
 
-          IF NOT LotSNAvailable(TrackingSpecification,LookupMode) THEN
+          IF NOT TrackingAvailable(TempTrackingSpecification,LookupMode) THEN
             AvailabilityOK := FALSE;
 
           LookupMode := LookupMode::"Serial No.";
         END;
 
-        IF NOT LotSNAvailable(TrackingSpecification,LookupMode) THEN
+        IF NOT TrackingAvailable(TempTrackingSpecification,LookupMode) THEN
           AvailabilityOK := FALSE;
-      UNTIL TrackingSpecification.NEXT = 0;
+      UNTIL TempTrackingSpecification.NEXT = 0;
 
       IF ShowMessage THEN
         IF AvailabilityOK THEN
-          MESSAGE(Text006 + Text008)
+          MESSAGE(NoAvailabilityWarningsMsg)
         ELSE
-          MESSAGE(Text006 + Text007);
+          MESSAGE(AvailabilityWarningsMsg);
 
-      TrackingSpecification.COPY(TrackingSpecification2);
+      TempTrackingSpecification.COPY(TrackingSpecification2);
     END;
 
+    [External]
     PROCEDURE SetCurrentBinAndItemTrkgCode@8(BinCode@1000 : Code[20];ItemTrackingCode@1001 : Record 6502);
     VAR
       xBinCode@1002 : Code[20];
@@ -861,141 +821,6 @@
       END;
     END;
 
-    PROCEDURE CreateEntrySummaryFEFO@5(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];UseExpDates@1231 : Boolean);
-    BEGIN
-      InitEntrySummaryFEFO;
-      LastSummaryEntryNo := 0;
-      StrictExpirationPosting := ItemTrackingMgt.StrictExpirationPosting(ItemNo);
-
-      SummarizeInventoryFEFO(Location,ItemNo,VariantCode,UseExpDates);
-      IF UseExpDates THEN
-        SummarizeAdjustmentBinFEFO(Location,ItemNo,VariantCode);
-    END;
-
-    LOCAL PROCEDURE SummarizeInventoryFEFO@17(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];HasExpirationDate@1210 : Boolean);
-    VAR
-      ItemLedgEntry@1003 : Record 32;
-    BEGIN
-      WITH ItemLedgEntry DO BEGIN
-        RESET;
-        SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Lot No.","Serial No.");
-        SETRANGE("Item No.",ItemNo);
-        SETRANGE(Open,TRUE);
-        SETRANGE("Variant Code",VariantCode);
-        SETRANGE(Positive,TRUE);
-        IF HasExpirationDate THEN
-          SETFILTER("Expiration Date",'<>%1',0D)
-        ELSE
-          SETRANGE("Expiration Date",0D);
-        SETRANGE("Location Code",Location.Code);
-        IF ISEMPTY THEN
-          EXIT;
-
-        FINDSET;
-        REPEAT
-          CALCFIELDS("Reserved Quantity");
-          IF "Remaining Quantity" - ("Reserved Quantity" - CalcReservedToSource("Entry No.")) > 0 THEN
-            IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN
-              InsertEntrySummaryFEFO("Lot No.","Serial No.","Expiration Date");
-        UNTIL NEXT = 0;
-      END;
-    END;
-
-    LOCAL PROCEDURE SummarizeAdjustmentBinFEFO@66(Location@1002 : Record 14;ItemNo@1001 : Code[20];VariantCode@1000 : Code[10]);
-    VAR
-      WhseEntry@1003 : Record 7312;
-      ItemTrackingMgt@1009 : Codeunit 6500;
-      ExpirationDate@1008 : Date;
-      EntriesExist@1007 : Boolean;
-    BEGIN
-      IF Location."Adjustment Bin Code" = '' THEN
-        EXIT;
-
-      WITH WhseEntry DO BEGIN
-        RESET;
-        SETCURRENTKEY("Item No.","Bin Code","Location Code","Variant Code","Unit of Measure Code","Lot No.","Serial No.");
-        SETRANGE("Item No.",ItemNo);
-        SETRANGE("Bin Code",Location."Adjustment Bin Code");
-        SETRANGE("Location Code",Location.Code);
-        SETRANGE("Variant Code",VariantCode);
-        IF ISEMPTY THEN
-          EXIT;
-
-        IF FINDSET THEN
-          REPEAT
-            IF NOT EntrySummaryFEFOExists("Lot No.","Serial No.") THEN BEGIN
-              ExpirationDate :=
-                ItemTrackingMgt.WhseExistingExpirationDate(
-                  "Item No.","Variant Code",Location,"Lot No.","Serial No.",EntriesExist);
-
-              IF NOT EntriesExist THEN
-                ExpirationDate := 0D;
-
-              InsertEntrySummaryFEFO("Lot No.","Serial No.",ExpirationDate);
-            END;
-          UNTIL NEXT = 0;
-      END;
-    END;
-
-    LOCAL PROCEDURE InitEntrySummaryFEFO@10();
-    BEGIN
-      WITH TempGlobalEntrySummaryFEFO DO BEGIN
-        DELETEALL;
-        RESET;
-        SETCURRENTKEY("Lot No.","Serial No.");
-      END;
-    END;
-
-    LOCAL PROCEDURE InsertEntrySummaryFEFO@6(LotNo@1000 : Code[20];SerialNo@1001 : Code[20];ExpirationDate@1003 : Date);
-    BEGIN
-      WITH TempGlobalEntrySummaryFEFO DO BEGIN
-        IF (NOT StrictExpirationPosting) OR (ExpirationDate >= WORKDATE) THEN BEGIN
-          INIT;
-          "Entry No." := LastSummaryEntryNo + 1;
-          "Serial No." := SerialNo;
-          "Lot No." := LotNo;
-          "Expiration Date" := ExpirationDate;
-          INSERT;
-          LastSummaryEntryNo := "Entry No.";
-        END ELSE
-          HasExpiredItems := TRUE;
-      END;
-    END;
-
-    LOCAL PROCEDURE EntrySummaryFEFOExists@4(LotNo@1000 : Code[20];SerialNo@1001 : Code[20]) : Boolean;
-    BEGIN
-      WITH TempGlobalEntrySummaryFEFO DO BEGIN
-        SETRANGE("Lot No.",LotNo);
-        SETRANGE("Serial No.",SerialNo);
-        EXIT(FINDSET);
-      END;
-    END;
-
-    PROCEDURE FindFirstEntrySummaryFEFO@61(VAR EntrySummary@1000 : Record 338) : Boolean;
-    BEGIN
-      WITH TempGlobalEntrySummaryFEFO DO BEGIN
-        RESET;
-        SETCURRENTKEY("Expiration Date");
-
-        IF NOT FIND('-') THEN
-          EXIT(FALSE);
-
-        EntrySummary := TempGlobalEntrySummaryFEFO;
-        EXIT(TRUE);
-      END;
-    END;
-
-    PROCEDURE FindNextEntrySummaryFEFO@30(VAR EntrySummary@1000 : Record 338) : Boolean;
-    BEGIN
-      WITH TempGlobalEntrySummaryFEFO DO BEGIN
-        IF NEXT = 0 THEN
-          EXIT(FALSE);
-
-        EntrySummary := TempGlobalEntrySummaryFEFO;
-        EXIT(TRUE);
-      END;
-    END;
-
     LOCAL PROCEDURE AdjustForDoubleEntries@34();
     BEGIN
       TempGlobalAdjustEntry.RESET;
@@ -1052,14 +877,10 @@
     VAR
       ItemTrackingMgt@1003 : Codeunit 6500;
     BEGIN
-      TempTrackingSpecification.SETRANGE("Source Type",ReservEntry."Source Type");
-      TempTrackingSpecification.SETRANGE("Source Subtype",ReservEntry."Source Subtype");
-      TempTrackingSpecification.SETRANGE("Source ID",ReservEntry."Source ID");
-      TempTrackingSpecification.SETRANGE("Source Batch Name",ReservEntry."Source Batch Name");
-      TempTrackingSpecification.SETRANGE("Source Prod. Order Line",ReservEntry."Source Prod. Order Line");
-      TempTrackingSpecification.SETRANGE("Source Ref. No.",ReservEntry."Source Ref. No.");
-      TempTrackingSpecification.SETRANGE("Serial No.",ReservEntry."Serial No.");
-      TempTrackingSpecification.SETRANGE("Lot No.",ReservEntry."Lot No.");
+      TempTrackingSpecification.SetSourceFilter(
+        ReservEntry."Source Type",ReservEntry."Source Subtype",ReservEntry."Source ID",ReservEntry."Source Ref. No.",FALSE);
+      TempTrackingSpecification.SetSourceFilter2(ReservEntry."Source Batch Name",ReservEntry."Source Prod. Order Line");
+      TempTrackingSpecification.SetTrackingFilterFromReservEntry(ReservEntry);
       IF TempTrackingSpecification.FINDFIRST THEN BEGIN
         TempTrackingSpecification."Quantity (Base)" += ReservEntry."Quantity (Base)";
         TempTrackingSpecification.MODIFY;
@@ -1125,26 +946,22 @@
     BEGIN
       ItemJnlLine.TESTFIELD("Order Type",ItemJnlLine."Order Type"::Production);
       TempTrackingSpecification.RESET;
-      TempTrackingSpecification.SETRANGE("Source Subtype",3); // Released
-      TempTrackingSpecification.SETRANGE("Source ID",ItemJnlLine."Order No.");
-      TempTrackingSpecification.SETRANGE("Source Prod. Order Line",ItemJnlLine."Order Line No.");
-      TempTrackingSpecification.SETRANGE("Source Batch Name",'');
-
-      TempTrackingSpecification.SETRANGE("Serial No.",SerialNo);
-      TempTrackingSpecification.SETRANGE("Lot No.",LotNo);
-
       CASE ItemJnlLine."Entry Type" OF
         ItemJnlLine."Entry Type"::Consumption:
           BEGIN
             IF ItemJnlLine."Prod. Order Comp. Line No." = 0 THEN
               EXIT;
-            TempTrackingSpecification.SETRANGE("Source Type",DATABASE::"Prod. Order Component");
-            TempTrackingSpecification.SETRANGE("Source Ref. No.",ItemJnlLine."Prod. Order Comp. Line No.");
+            TempTrackingSpecification.SetSourceFilter(
+              DATABASE::"Prod. Order Component",3,ItemJnlLine."Order No.",ItemJnlLine."Prod. Order Comp. Line No.",FALSE);
+            TempTrackingSpecification.SetSourceFilter2('',ItemJnlLine."Order Line No.");
           END;
         ItemJnlLine."Entry Type"::Output:
-          TempTrackingSpecification.SETRANGE("Source Type",DATABASE::"Prod. Order Line");
+          BEGIN
+            TempTrackingSpecification.SetSourceFilter(DATABASE::"Prod. Order Line",3,ItemJnlLine."Order No.",-1,FALSE);
+            TempTrackingSpecification.SetSourceFilter2('',ItemJnlLine."Order Line No.");
+          END;
       END;
-
+      TempTrackingSpecification.SetTrackingFilter(SerialNo,LotNo);
       EXIT(TempTrackingSpecification.FINDFIRST);
     END;
 
@@ -1201,6 +1018,7 @@
         EXIT(-TempGlobalTrackingSpec."Quantity (Base)" - TempGlobalTrackingSpec."Buffer Value2");
     END;
 
+    [External]
     PROCEDURE CurrentDataSetMatches@7(ItemNo@1001 : Code[20];VariantCode@1000 : Code[20];LocationCode@1002 : Code[10]) : Boolean;
     BEGIN
       EXIT(
@@ -1225,19 +1043,19 @@
       END;
     END;
 
-    PROCEDURE GetHasExpiredItems@12() : Boolean;
+    [External]
+    PROCEDURE FindLotNoBySN@11(TrackingSpecification@1000 : Record 336) : Code[20];
+    VAR
+      LotNo@1001 : Code[20];
     BEGIN
-      EXIT(HasExpiredItems);
+      IF FindLotNoBySNSilent(LotNo,TrackingSpecification) THEN
+        EXIT(LotNo);
+
+      ERROR(LotNoBySNNotFoundErr,TrackingSpecification."Serial No.");
     END;
 
-    PROCEDURE GetResultMessageForExpiredItem@13() : Text[100];
-    BEGIN
-      IF HasExpiredItems THEN
-        EXIT(Text012);
-      EXIT('');
-    END;
-
-    PROCEDURE FindLotNoBySN@11(TrackingSpecification@1000 : Record 336;CheckGlobalEntrySummary@1001 : Boolean) : Code[20];
+    [External]
+    PROCEDURE FindLotNoBySNSilent@4(VAR LotNo@1001 : Code[20];TrackingSpecification@1000 : Record 336) : Boolean;
     BEGIN
       IF NOT (PartialGlobalDataSetExists OR FullGlobalDataSetExists) THEN
         RetrieveLookupData(TrackingSpecification,TRUE);
@@ -1245,18 +1063,14 @@
       TempGlobalEntrySummary.RESET;
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
       TempGlobalEntrySummary.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
+      IF NOT TempGlobalEntrySummary.FINDFIRST THEN
+        EXIT(FALSE);
 
-      IF CheckGlobalEntrySummary THEN BEGIN
-        TempGlobalEntrySummary.FINDFIRST;
-        EXIT(TempGlobalEntrySummary."Lot No.");
-      END;
-
-      IF TempGlobalEntrySummary.FINDFIRST THEN
-        EXIT(TempGlobalEntrySummary."Lot No.");
-
-      EXIT(TrackingSpecification."Lot No.");
+      LotNo := TempGlobalEntrySummary."Lot No.";
+      EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetSkipLot@14(SkipLot2@1000 : Boolean);
     BEGIN
       // only last record with Lot Number updates Summary.
@@ -1274,46 +1088,6 @@
       GlobalChangedEntrySummary.COPY(TempGlobalChangedEntrySummary2);
     END;
 
-    PROCEDURE SetSource@15(SourceType2@1004 : Integer;SourceSubType2@1003 : '0,1,2,3,4,5,6,7,8,9,10';SourceNo2@1002 : Code[20];SourceLineNo2@1001 : Integer;SourceSubLineNo2@1000 : Integer);
-    VAR
-      CreatePick@1005 : Codeunit 7312;
-    BEGIN
-      SourceReservationEntry.RESET;
-      CreatePick.SetFiltersOnReservEntry(
-        SourceReservationEntry,SourceType2,SourceSubType2,SourceNo2,SourceLineNo2,SourceSubLineNo2);
-      SourceSet := TRUE;
-    END;
-
-    LOCAL PROCEDURE CalcReservedToSource@18(ILENo@1000 : Integer) Result : Decimal;
-    BEGIN
-      Result := 0;
-      IF NOT SourceSet THEN
-        EXIT(Result);
-
-      WITH SourceReservationEntry DO BEGIN
-        IF FINDSET THEN
-          REPEAT
-            IF ReservedFromILE(SourceReservationEntry,ILENo) THEN
-              Result -= "Quantity (Base)"; // "Quantity (Base)" is negative
-          UNTIL NEXT = 0;
-      END;
-
-      EXIT(Result);
-    END;
-
-    LOCAL PROCEDURE ReservedFromILE@49(ReservationEntry@1000 : Record 337;ILENo@1001 : Integer) : Boolean;
-    BEGIN
-      WITH ReservationEntry DO BEGIN
-        Positive := NOT Positive;
-        FIND;
-        EXIT(
-          ("Source ID" = '') AND ("Source Ref. No." = ILENo) AND
-          ("Source Type" = DATABASE::"Item Ledger Entry") AND ("Source Subtype" = 0) AND
-          ("Source Batch Name" = '') AND ("Source Prod. Order Line" = 0) AND
-          ("Reservation Status" = "Reservation Status"::Reservation));
-      END;
-    END;
-
     LOCAL PROCEDURE CanIncludeReservEntryToTrackingSpec@22(TempReservEntry@1000 : TEMPORARY Record 337) : Boolean;
     VAR
       SalesLine@1001 : Record 37;
@@ -1329,6 +1103,16 @@
         END;
 
       EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAssistEditTrackingNo@23(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;VAR SearchForSupply@1001 : Boolean;CurrentSignFactor@1003 : Integer;LookupMode@1004 : 'Serial No.,Lot No.';MaxQuantity@1005 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssistEditTrackingNo@24(VAR TrackingSpecification@1000 : Record 336;VAR TempGlobalEntrySummary@1001 : TEMPORARY Record 338);
+    BEGIN
     END;
 
     BEGIN

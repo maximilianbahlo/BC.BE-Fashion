@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                                  ENU=&Columns];
                       ToolTipML=[DEU=Gibt die Spalten an, für die die Analyseansicht Daten anzeigt.;
                                  ENU=Species the columns on which the analysis view shows data.];
+                      ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                       Promoted=Yes;
                       Image=Column;
                       PromotedCategory=Process;
@@ -49,11 +50,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysespaltenvorlage an.;
                            ENU=Specifies the name of the analysis column template.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Analysespaltenvorlage an.;
                            ENU=Specifies a description of the analysis column template.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

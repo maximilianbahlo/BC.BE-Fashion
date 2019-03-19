@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       DimMgt@1004 : Codeunit 408;
       CallNo@1005 : Integer;
 
+    [External]
     PROCEDURE RunCheck@1(VAR InsuranceJnlLine@1000 : Record 5635);
     VAR
       TableID@1002 : ARRAY [10] OF Integer;

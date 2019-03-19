@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 4   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -223,23 +223,35 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Startdatum für die Bewertung an.;
+                             ENU=Specifies the starting date for the evaluation.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartingDate }
 
       { 5   ;2   ;Field     ;
                   Name=NoOfPeriods;
                   CaptionML=[DEU=Anzahl Perioden;
                              ENU=No. of Periods];
+                  ToolTipML=[DEU=Gibt die Anzahl der Zeitintervalle an, für die die Bewertung erstellt werden soll.;
+                             ENU=Specifies the number of time intervals for which the evaluation is to be created.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=NoOfPeriods }
 
       { 3   ;2   ;Field     ;
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU="Gibt die Länge des Zeitintervalls an, zum Beispiel 1W = eine Woche.";
+                             ENU="Specifies the length of the time interval, for example 1W = one week."];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=PeriodLength }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Auslastung größer als (%);
                              ENU=Load bigger than (pct.)];
+                  ToolTipML=[DEU=Gibt einen Filter an, um nur Arbeitsplatzgruppen zu drucken, deren Auslastung diese Prozentzahl überschreitet, beispielsweise wenn alle Arbeitsplatzgruppen mit einer Auslastung von über 95 % gedruckt werden sollen, damit ein bestimmtes Problem behoben werden kann.;
+                             ENU=Specifies a filter to print only work centers whose loads exceed this percentage, for example, if you want to print all work centers with a load of over 95% in order to troubleshoot a particular problem.];
+                  ApplicationArea=#Manufacturing;
                   DecimalPlaces=0:5;
                   SourceExpr=MinCapEfficToPrint }
 
@@ -281,7 +293,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -872,7 +884,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value></Value>
+                                  <Value />
                                   <Style>
                                     <Color>#ff0000</Color>
                                   </Style>

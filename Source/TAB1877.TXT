@@ -1,0 +1,163 @@
+﻿OBJECT Table 1877 VAT Setup Posting Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Einrichtungsbuchungsgruppen;
+               ENU=VAT Setup Posting Groups];
+  }
+  FIELDS
+  {
+    { 2   ;   ;VAT Prod. Posting Group;Code20     ;CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group];
+                                                   NotBlank=Yes }
+    { 4   ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MwSt. %;
+                                                              ENU=VAT %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 7   ;   ;Sales VAT Account   ;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Umsatzsteuerkonto;
+                                                              ENU=Sales VAT Account] }
+    { 9   ;   ;Purchase VAT Account;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Vorsteuerkonto;
+                                                              ENU=Purchase VAT Account] }
+    { 11  ;   ;Reverse Chrg. VAT Acc.;Code20      ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Erwerbssteuerkonto;
+                                                              ENU=Reverse Chrg. VAT Acc.] }
+    { 18  ;   ;VAT Prod. Posting Grp Desc.;Text50 ;CaptionML=[DEU=Besch. für MwSt.-Produktbuchungsgr.;
+                                                              ENU=VAT Prod. Posting Grp Desc.] }
+    { 19  ;   ;VAT Clause Desc     ;Text250       ;CaptionML=[DEU=Beschreibung für MwSt.-Klausel;
+                                                              ENU=VAT Clause Desc] }
+    { 22  ;   ;Selected            ;Boolean       ;FieldClass=Normal;
+                                                   CaptionML=[DEU=Ausgewählt;
+                                                              ENU=Selected] }
+    { 23  ;   ;Application Type    ;Option        ;CaptionML=[DEU=Art des Ausgleichs;
+                                                              ENU=Application Type];
+                                                   OptionCaptionML=[DEU=,Artikel,Dienste;
+                                                                    ENU=,Items,Services];
+                                                   OptionString=,Items,Services }
+  }
+  KEYS
+  {
+    {    ;VAT Prod. Posting Group                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FULLNORMTok@1601 : TextConst '@@@={Locked};DEU=FULL NORM;ENU=FULL NORM';
+      FULLREDTok@1602 : TextConst '@@@={Locked};DEU=FULL RED;ENU=FULL RED';
+      REDUCEDTok@1603 : TextConst '@@@={Locked};DEU=REDUCED;ENU=REDUCED';
+      SERVNORMTok@1604 : TextConst '@@@={Locked};DEU=SERV NORM;ENU=SERV NORM';
+      SERVREDTok@1605 : TextConst '@@@={Locked};DEU=SERV RED;ENU=SERV RED';
+      STANDARDTok@1606 : TextConst '@@@={Locked};DEU=STANDARD;ENU=STANDARD';
+      ZEROTok@1607 : TextConst '@@@={Locked};DEU=ZERO;ENU=ZERO';
+      FULLNORMTxt@1608 : TextConst 'DEU=Rechnungen nur mit 25 % MwSt.;ENU=VAT Only Invoices 25%';
+      FULLREDTxt@1609 : TextConst 'DEU=Rechnungen nur mit 10 % MwSt.;ENU=VAT Only Invoices 10%';
+      REDUCEDTxt@1610 : TextConst 'DEU=Reduzierte MwSt. (10 %);ENU=Reduced VAT (10%)';
+      SERVNORMTxt@1611 : TextConst 'DEU=Diverse mit 25 % MwSt.;ENU=Miscellaneous 25 VAT';
+      SERVREDTxt@1612 : TextConst 'DEU=Diverse mit 10 % MwSt.;ENU=Miscellaneous 10 VAT';
+      STANDARDTxt@1613 : TextConst 'DEU=Standard-MwSt. (25 %);ENU=Standard VAT (25%)';
+      ZEROTxt@1614 : TextConst 'DEU=Keine MwSt.;ENU=No VAT';
+      InvalidGLAccountsTxt@1000 : TextConst '@@@=%1 is placeholder for the invalid gl account code;DEU=%1 ist kein gültiges Sachkonto.;ENU=%1 is not valid G/L Account.';
+      VATAssistedAccountsMsg@1001 : TextConst 'DEU=Sie haben nicht für alle MwSt.-Beträge Sachkonten für Verkäufe und Einkäufe zugewiesen. Sie können die MwSt. für die fehlenden Konten nicht berechnen und buchen. Wenn Sie diesen Schritt absichtlich übersprungen haben, können Sie später auf der Seite "MwSt.-Buchungsmatrix Einr." manuell Konten zuweisen.;ENU=You have not assigned general ledger accounts for sales and purchases for all VAT amounts. You won''t be able to calculate and post VAT for the missing accounts. If you''re skipping this step on purpose, you can manually assign accounts later in the VAT Posting Setup page.';
+
+    PROCEDURE ValidateVATRates@1() : Boolean;
+    VAR
+      VATSetupPostingGroups@1000 : Record 1877;
+    BEGIN
+      VATSetupPostingGroups.RESET;
+      VATSetupPostingGroups.SETRANGE(Selected,TRUE);
+      EXIT(NOT VATSetupPostingGroups.ISEMPTY);
+    END;
+
+    PROCEDURE PopulateVATProdGroups@37();
+    BEGIN
+      DELETEALL;
+      InsertProdPostingGrp(FULLNORMTok,FULLNORMTxt,100,'','',FALSE);
+      InsertProdPostingGrp(FULLREDTok,FULLREDTxt,100,'','',FALSE);
+      InsertProdPostingGrp(REDUCEDTok,REDUCEDTxt,10,'5611','5631',FALSE);
+      InsertProdPostingGrp(SERVNORMTok,SERVNORMTxt,25,'5611','5631',TRUE);
+      InsertProdPostingGrp(SERVREDTok,SERVREDTxt,10,'5611','5631',TRUE);
+      InsertProdPostingGrp(STANDARDTok,STANDARDTxt,25,'5610','5630',FALSE);
+      InsertProdPostingGrp(ZEROTok,ZEROTxt,0,'5610','5630',FALSE);
+    END;
+
+    LOCAL PROCEDURE InsertProdPostingGrp@2(ProdGrpCode@1001 : Code[10];GrpDesc@1002 : Text[50];VatRate@1003 : Integer;SalesAccount@1004 : Code[20];PurchAccount@1005 : Code[20];IsService@1006 : Boolean);
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      INIT;
+      "VAT Prod. Posting Group" := ProdGrpCode;
+      "VAT Prod. Posting Grp Desc." := GrpDesc;
+      "VAT %" := VatRate;
+      IF GLAccount.GET(SalesAccount) THEN
+        "Sales VAT Account" := SalesAccount;
+      IF GLAccount.GET(PurchAccount) THEN
+        "Purchase VAT Account" := PurchAccount;
+      "Application Type" := "Application Type"::Items;
+      IF IsService THEN
+        "Application Type" := "Application Type"::Services;
+      Selected := TRUE;
+      INSERT;
+    END;
+
+    PROCEDURE CheckExistingItemAndServiceWithVAT@20(VATProdPostingGroupCode@1002 : Code[20];IsService@1001 : Boolean) : Boolean;
+    VAR
+      Item@1003 : Record 27;
+      ServiceLine@1000 : Record 5902;
+    BEGIN
+      IF IsService THEN BEGIN
+        ServiceLine.SETRANGE("VAT Prod. Posting Group",VATProdPostingGroupCode);
+        EXIT(NOT ServiceLine.ISEMPTY);
+      END;
+      Item.SETRANGE("VAT Prod. Posting Group",VATProdPostingGroupCode);
+      EXIT(NOT Item.ISEMPTY);
+    END;
+
+    PROCEDURE ValidateGLAccountsExist@3(VAR ErrorMessage@1000 : Text) : Boolean;
+    VAR
+      VATSetupPostingGroups@1001 : Record 1877;
+      GLAccount@1002 : Record 15;
+    BEGIN
+      IF ValidateVATRates = FALSE THEN
+        EXIT(FALSE);
+      VATSetupPostingGroups.SETRANGE(Selected,TRUE);
+      IF NOT VATSetupPostingGroups.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        IF
+           (DELCHR(VATSetupPostingGroups."Sales VAT Account",'<>') = '') OR
+           (DELCHR(VATSetupPostingGroups."Purchase VAT Account",'<>') = '')
+        THEN BEGIN
+          ErrorMessage := VATAssistedAccountsMsg;
+          EXIT(FALSE);
+        END;
+
+        IF NOT GLAccount.GET(VATSetupPostingGroups."Sales VAT Account") THEN BEGIN
+          ErrorMessage := STRSUBSTNO(InvalidGLAccountsTxt,VATSetupPostingGroups."Sales VAT Account");
+          EXIT(FALSE);
+        END;
+        IF NOT GLAccount.GET(VATSetupPostingGroups."Purchase VAT Account") THEN BEGIN
+          ErrorMessage := STRSUBSTNO(InvalidGLAccountsTxt,VATSetupPostingGroups."Purchase VAT Account");
+          EXIT(FALSE);
+        END;
+      UNTIL VATSetupPostingGroups.NEXT = 0;
+      ErrorMessage := '';
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

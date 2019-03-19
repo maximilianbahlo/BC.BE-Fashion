@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,12 +45,14 @@
       Date0@1000 : Date;
       Time0@1001 : Time;
 
+    [External]
     PROCEDURE SetDateTime@1(DateTime@1000 : DateTime);
     BEGIN
       Date0 := DT2DATE(DateTime);
       Time0 := DT2TIME(DateTime);
     END;
 
+    [External]
     PROCEDURE GetDateTime@2() : DateTime;
     BEGIN
       EXIT(CREATEDATETIME(Date0,Time0));

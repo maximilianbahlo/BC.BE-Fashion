@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,8 +15,10 @@
   CODE
   {
     VAR
-      RemoveCoupledContactsUnderCustomerQst@1000 : TextConst '@@@=%1 is a number;DEU=Das Debitoren- und Microsoft Dynamics CRM-Konto weisen %1 miteinander gekoppelte, untergeordnete Datensätze auf. Möchten Sie die Kopplungen ebenfalls löschen?;ENU=The Customer and Microsoft Dynamics CRM Account have %1 child Contact records coupled to one another. Do you want to delete their couplings as well?';
+      RemoveCoupledContactsUnderCustomerQst@1000 : TextConst '@@@=%1 is a number, %2 is CRM Product Name;DEU=Das Debitoren- und %2-Konto weisen %1 miteinander gekoppelte, untergeordnete Datensätze auf. Möchten Sie die Kopplungen ebenfalls löschen?;ENU=The Customer and %2 Account have %1 child Contact records coupled to one another. Do you want to delete their couplings as well?';
+      CRMProductName@1001 : Codeunit 5344;
 
+    [External]
     PROCEDURE IsRecordCoupledToCRM@10(RecordID@1000 : RecordID) : Boolean;
     VAR
       CRMIntegrationRecord@1001 : Record 5331;
@@ -24,6 +26,7 @@
       EXIT(CRMIntegrationRecord.IsRecordCoupled(RecordID));
     END;
 
+    [External]
     PROCEDURE IsRecordCoupledToNAV@2(CRMID@1000 : GUID;NAVTableID@1001 : Integer) : Boolean;
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
@@ -40,6 +43,7 @@
       IntegrationTableMapping.FINDFIRST;
     END;
 
+    [External]
     PROCEDURE DefineCoupling@101(RecordID@1001 : RecordID;VAR CRMID@1007 : GUID;VAR CreateNew@1006 : Boolean;VAR Synchronize@1005 : Boolean;VAR Direction@1004 : Option) : Boolean;
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
@@ -67,6 +71,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE RemoveCoupling@1(RecordID@1000 : RecordID);
     BEGIN
       CASE RecordID.TABLENO OF
@@ -122,7 +127,7 @@
 
             // If any, query for breaking their couplings
             IF TempContact.COUNT > 0 THEN
-              IF CONFIRM(STRSUBSTNO(RemoveCoupledContactsUnderCustomerQst,TempContact.COUNT)) THEN BEGIN
+              IF CONFIRM(STRSUBSTNO(RemoveCoupledContactsUnderCustomerQst,TempContact.COUNT,CRMProductName.FULL)) THEN BEGIN
                 TempContact.FINDSET;
                 REPEAT
                   RemoveSingleCoupling(TempContact.RECORDID);

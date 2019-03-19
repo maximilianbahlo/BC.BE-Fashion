@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,6 @@
   {
     {    ;Deferral Doc. Type,Document Type,Document No.,Doc. No. Occurrence,Version No.,Line No.,Posting Date;
                                                    Clustered=Yes }
-    { No ;                                         }
   }
   FIELDGROUPS
   {

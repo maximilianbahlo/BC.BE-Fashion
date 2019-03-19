@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -38,6 +38,12 @@
                                                               ENU=Compatibility Build] }
     { 12  ;   ;Compatibility Revision;Integer     ;CaptionML=[DEU=Kompatibilität (Überarbeitung);
                                                               ENU=Compatibility Revision] }
+    { 13  ;   ;Content Hash        ;Text250       ;CaptionML=[DEU=Inhaltshash;
+                                                              ENU=Content Hash] }
+    { 14  ;   ;Hash Algorithm      ;Integer       ;CaptionML=[DEU=Hashalgorithmus;
+                                                              ENU=Hash Algorithm] }
+    { 15  ;   ;Extension Type      ;Integer       ;CaptionML=[DEU=Erweiterungstyp;
+                                                              ENU=Extension Type] }
   }
   KEYS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
                            ENU=Specifies the name of the table that the workflow event condition applies to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table Name";
                 Visible=FALSE }
 
@@ -61,6 +62,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der zugehörigen Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
                            ENU=Specifies the name of the related table that the workflow event condition applies to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Related Table Name";
                 Visible=FALSE }
 

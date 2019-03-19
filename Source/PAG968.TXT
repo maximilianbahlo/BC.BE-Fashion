@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Arbeitszeittabellenzeile - Montagedetails;
+    CaptionML=[DEU=Arbeitszeitnachweiszeile - Montagedetails;
                ENU=Time Sheet Line Assemb. Detail];
     SourceTable=Table951;
     PageType=StandardDialog;
@@ -26,12 +26,13 @@
                 GroupType=Group }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die mit der Arbeitszeittabellenzeile verbundene Montageauftragsnummer an.;
+                ToolTipML=[DEU=Gibt die mit der Arbeitszeitnachweiszeile verbundene Montageauftragsnummer an.;
                            ENU=Specifies the assembly order number that is associated with the time sheet line.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Assembly Order No." }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeittabellenzeile an.;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeitnachweiszeile an.;
                            ENU=Specifies a description of the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Description }
@@ -46,6 +47,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetParameters@2(TimeSheetLine@1000 : Record 951);
     BEGIN
       Rec := TimeSheetLine;

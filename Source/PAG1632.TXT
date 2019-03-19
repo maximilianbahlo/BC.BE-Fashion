@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,19 +16,9 @@
     ModifyAllowed=No;
     SourceTable=Table1606;
     DataCaptionExpr=COMPANYNAME;
-    SourceTableTemporary=Yes;
     InstructionalTextML=[DEU=Für diesen Termin ist bereits eine Rechnung vorhanden.;
                          ENU=An invoice already exists for this appointment.];
     ShowFilter=No;
-    OnInit=BEGIN
-             CurrPage.UPDATE;
-           END;
-
-    OnOpenPage=BEGIN
-                 CurrentCustomerNo := GetCustomer;
-                 CurrPage.UPDATE;
-               END;
-
     OnAfterGetRecord=VAR
                        SalesHeader@1001 : Record 36;
                        SalesInvoiceHeader@1000 : Record 112;
@@ -83,8 +73,8 @@
 
     { 5   ;2   ;Field     ;
                 Name=No.;
-                ToolTipML=[DEU=Gibt die Nummer für den Beleg an.;
-                           ENU=Specifies the No. for the document.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Belegs an.;
+                           ENU=Specifies the number of the related document.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 OnDrillDown=BEGIN
@@ -136,6 +126,11 @@
       Amount@1001 : Decimal;
       NewSalesInvoiceLbl@1003 : TextConst 'DEU=Neue Verkaufsrechnung erstellen;ENU=Create a new sales invoice';
       CurrentCustomerNo@1004 : Code[20];
+
+    PROCEDURE SetCustomerNo@1(CustNo@1000 : Code[20]);
+    BEGIN
+      CurrentCustomerNo := CustNo;
+    END;
 
     BEGIN
     END.

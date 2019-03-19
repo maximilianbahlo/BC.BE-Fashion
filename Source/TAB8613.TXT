@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -322,6 +322,7 @@
         UNTIL ConfigPackageField.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE InitDimensionFields@3();
     VAR
       Dimension@1002 : Record 348;
@@ -356,6 +357,7 @@
         UNTIL Dimension.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DeletePackageData@8();
     VAR
       ConfigPackageRecord@1001 : Record 8614;
@@ -381,6 +383,7 @@
       ConfigPackageField.DELETEALL;
     END;
 
+    [External]
     PROCEDURE DimensionFieldsCount@2() : Integer;
     VAR
       ConfigPackageField@1000 : Record 8616;
@@ -391,6 +394,7 @@
       EXIT(ConfigPackageField.COUNT);
     END;
 
+    [External]
     PROCEDURE DimensionPackageDataExist@6() : Boolean;
     VAR
       ConfigPackageData@1000 : Record 8615;
@@ -401,6 +405,7 @@
       EXIT(NOT ConfigPackageData.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE ShowPackageRecords@5(Show@1004 : 'Records,Errors,All';ShowDim@1003 : Boolean);
     VAR
       ConfigPackageField@1000 : Record 8616;
@@ -437,6 +442,7 @@
       ConfigPackageRecords.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowDatabaseRecords@4();
     VAR
       ConfigLine@1000 : Record 8622;
@@ -453,6 +459,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ShowPackageFields@11();
     BEGIN
       ShowFilteredPackageFields('');
@@ -485,6 +492,7 @@
       CLEAR(ConfigPackageFields);
     END;
 
+    [External]
     PROCEDURE ShowPackageCard@14(PackageCode@1002 : Code[20]);
     VAR
       ConfigPackage@1000 : Record 8623;
@@ -498,6 +506,7 @@
       CLEAR(ConfigPackageCard);
     END;
 
+    [External]
     PROCEDURE SetFieldStyle@12(FieldNumber@1000 : Integer) : Text;
     BEGIN
       CASE FieldNumber OF
@@ -518,6 +527,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE ShowFilters@10();
     VAR
       ConfigPackageFilter@1001 : Record 8626;
@@ -533,6 +543,7 @@
       CLEAR(ConfigPackageFilters);
     END;
 
+    [External]
     PROCEDURE ShowProcessingRules@18();
     VAR
       ConfigTableProcessingRule@1001 : Record 8631;
@@ -569,11 +580,13 @@
         UNTIL ConfigPackageRecord.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@16(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [Internal]
     PROCEDURE GetNoOfDatabaseRecords@15() : Integer;
     VAR
       ConfigXMLExchange@1002 : Codeunit 8614;

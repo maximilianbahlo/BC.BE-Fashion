@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;OnValidate=BEGIN
+    { 1   ;   ;Code                ;Code20        ;OnValidate=BEGIN
                                                                 TESTFIELD(Code);
                                                               END;
 
@@ -68,9 +68,12 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 5052;   ;E-Mail              ;Text80        ;OnValidate=BEGIN
+    { 5052;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
                                                                 IF ("Search E-Mail" = UPPERCASE(xRec."E-Mail")) OR ("Search E-Mail" = '') THEN
                                                                   "Search E-Mail" := "E-Mail";
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
                                                               END;
 
                                                    ExtendedDatatype=E-Mail;
@@ -79,12 +82,12 @@
     { 5053;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
                                                    CaptionML=[DEU=Telefonnr.;
                                                               ENU=Phone No.] }
-    { 5054;   ;Next To-do Date     ;Date          ;FieldClass=FlowField;
+    { 5054;   ;Next Task Date      ;Date          ;FieldClass=FlowField;
                                                    CalcFormula=Min(To-do.Date WHERE (Salesperson Code=FIELD(Code),
                                                                                      Closed=CONST(No),
                                                                                      System To-do Type=FILTER(Organizer|Salesperson Attendee)));
-                                                   CaptionML=[DEU=Nächste Aufgabe am;
-                                                              ENU=Next To-do Date];
+                                                   CaptionML=[DEU=Datum der nächsten Aufgabe;
+                                                              ENU=Next Task Date];
                                                    Editable=No }
     { 5055;   ;No. of Opportunities;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Opportunity Entry" WHERE (Salesperson Code=FIELD(Code),
@@ -234,15 +237,15 @@
                                                    DecimalPlaces=0:0;
                                                    MinValue=0;
                                                    MaxValue=100 }
-    { 5076;   ;To-do Status Filter ;Option        ;FieldClass=FlowFilter;
+    { 5076;   ;Task Status Filter  ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Aufgabenstatusfilter;
-                                                              ENU=To-do Status Filter];
+                                                              ENU=Task Status Filter];
                                                    OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,Zurückgestellt;
                                                                     ENU=Not Started,In Progress,Completed,Waiting,Postponed];
                                                    OptionString=Not Started,In Progress,Completed,Waiting,Postponed }
-    { 5077;   ;Closed To-do Filter ;Boolean       ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Abgeschlossene Aufgaben Filter;
-                                                              ENU=Closed To-do Filter] }
+    { 5077;   ;Closed Task Filter  ;Boolean       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter für abgeschlossene Aufgabe;
+                                                              ENU=Closed Task Filter] }
     { 5078;   ;Priority Filter     ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Prioritätenfilter;
                                                               ENU=Priority Filter];
@@ -272,18 +275,18 @@
                                                    CaptionML=[DEU=Verkaufschancenposten vorh.;
                                                               ENU=Opportunity Entry Exists];
                                                    Editable=No }
-    { 5083;   ;To-do Entry Exists  ;Boolean       ;FieldClass=FlowField;
+    { 5083;   ;Task Entry Exists   ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist(To-do WHERE (Salesperson Code=FIELD(Code),
                                                                                   Contact No.=FIELD(Contact Filter),
                                                                                   Contact Company No.=FIELD(Contact Company Filter),
                                                                                   Campaign No.=FIELD(Campaign Filter),
                                                                                   Team Code=FIELD(Team Filter),
-                                                                                  Status=FIELD(To-do Status Filter),
-                                                                                  Closed=FIELD(Closed To-do Filter),
+                                                                                  Status=FIELD(Task Status Filter),
+                                                                                  Closed=FIELD(Closed Task Filter),
                                                                                   Priority=FIELD(Priority Filter),
                                                                                   Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Aufgabenposten vorhanden;
-                                                              ENU=To-do Entry Exists];
+                                                   CaptionML=[DEU=Aufgabenposten ist vorhanden;
+                                                              ENU=Task Entry Exists];
                                                    Editable=No }
     { 5084;   ;Close Opportunity Filter;Code10    ;FieldClass=FlowFilter;
                                                    TableRelation="Close Opportunity Code";
@@ -291,25 +294,15 @@
                                                               ENU=Close Opportunity Filter] }
     { 5085;   ;Search E-Mail       ;Code80        ;CaptionML=[DEU=E-Mail-Suchbegriff;
                                                               ENU=Search Email] }
-    { 5086;   ;E-Mail 2            ;Text80        ;ExtendedDatatype=E-Mail;
+    { 5086;   ;E-Mail 2            ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail 2");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail 2;
                                                               ENU=Email 2] }
-    { 5079200;;First Name          ;Text30        ;CaptionML=[DEU=Vorname;
-                                                              ENU=First Name];
-                                                   Description=FN }
-    { 5079201;;Purchaser Y/N       ;Boolean       ;CaptionML=[DEU=Einkäufer J/N;
-                                                              ENU=Purchaser Y/N];
-                                                   Description=FN }
-    { 5079202;;Regular Branch      ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Stammfiliale;
-                                                              ENU=Regular Branch];
-                                                   Description=FN }
-    { 5079203;;Function            ;Option        ;CaptionML=[DEU=Funktion;
-                                                              ENU=Function];
-                                                   OptionCaptionML=[DEU=" ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung";
-                                                                    ENU=" ,Cashier,Salesperson,Purchaser,Store Manager,District Manager,Office Representative,Executive"];
-                                                   OptionString=[ ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -325,11 +318,12 @@
     VAR
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE CreateInteraction@10();
     VAR
       TempSegmentLine@1000 : TEMPORARY Record 5077;
     BEGIN
-      TempSegmentLine.CreateInteractionFromSalesPurc(Rec);
+      TempSegmentLine.CreateInteractionFromSalesperson(Rec);
     END;
 
     LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);

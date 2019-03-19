@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -61,10 +61,11 @@
     VAR
       AzureKeyVaultManagement@1000 : Codeunit 2200;
       PermissionManager@1001 : Codeunit 9002;
-      UserNameSecretTxt@1002 : TextConst '@@@=Locked - Do not translate;DEU=amcname;ENU=amcname';
-      PasswordSecretTxt@1003 : TextConst '@@@=Locked - Do not translate;DEU=amcpassword;ENU=amcpassword';
+      UserNameSecretTxt@1002 : TextConst '@@@={Locked};DEU=amcname;ENU=amcname';
+      PasswordSecretTxt@1003 : TextConst '@@@={Locked};DEU=amcpassword;ENU=amcpassword';
       CompanyInformationMgt@1004 : Codeunit 1306;
 
+    [External]
     PROCEDURE SavePassword@1(PasswordText@1000 : Text);
     VAR
       ServicePassword@1002 : Record 1261;
@@ -79,6 +80,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetUserName@20() : Text[50];
     BEGIN
       IF DemoSaaSCompany AND ("User Name" = '') THEN
@@ -87,6 +89,7 @@
       EXIT("User Name");
     END;
 
+    [External]
     PROCEDURE GetPassword@2() : Text;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -107,6 +110,7 @@
         ServicePassword.DELETE;
     END;
 
+    [External]
     PROCEDURE HasUserName@22() : Boolean;
     BEGIN
       // if Demo Company try to retrieve from Azure Key Vault
@@ -116,6 +120,7 @@
       EXIT("User Name" <> '');
     END;
 
+    [External]
     PROCEDURE HasPassword@3() : Boolean;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -126,6 +131,7 @@
       EXIT(ServicePassword.GET("Password Key"));
     END;
 
+    [External]
     PROCEDURE SetURLsToDefault@5();
     VAR
       BankDataConvServMgt@1000 : Codeunit 1265;

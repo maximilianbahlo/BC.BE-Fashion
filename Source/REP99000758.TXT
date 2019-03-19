@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
                                  }
 
     { 8   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 9   ;1   ;Column  ;AsOfCalcDate        ;
                SourceExpr=Text000 + FORMAT(CalculateDate) }
@@ -157,6 +157,9 @@
                   Name=ItemNo1;
                   CaptionML=[DEU=Artikelnr. 1;
                              ENU=Item No. 1];
+                  ToolTipML=[DEU=Gibt die Nummer des ersten Artikels an, den Sie vergleichen möchten, wenn Sie die Komponenten von zwei Artikeln vergleichen.;
+                             ENU=Specifies the number of the first item you want to compare, when comparing components for two items.];
+                  ApplicationArea=#Manufacturing;
                   NotBlank=Yes;
                   SourceExpr=Item[1]."No.";
                   TableRelation=Item;
@@ -185,6 +188,9 @@
                   Name=ItemNo2;
                   CaptionML=[DEU=Artikelnr. 2;
                              ENU=Item No. 2];
+                  ToolTipML=[DEU=Gibt die Nummer des zweiten Artikels an, den Sie vergleichen möchten, wenn Sie die Komponenten von zwei Artikeln vergleichen.;
+                             ENU=Specifies the number of the second item you want to compare, when comparing components for two items.];
+                  ApplicationArea=#Manufacturing;
                   NotBlank=Yes;
                   SourceExpr=Item[2]."No.";
                   TableRelation=Item;
@@ -212,6 +218,9 @@
                   Name=CalculationDt;
                   CaptionML=[DEU=Berechnungsdatum;
                              ENU=Calculation Date];
+                  ToolTipML=[DEU=Gibt das Datum an, für das Sie den Vergleich durchführen möchten. Die Anwendung fügt automatisch das Arbeitsdatum ein.;
+                             ENU=Specifies the date for which you want to make the comparison. The program automatically enters the working date.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CalculateDate }
 
     }
@@ -253,6 +262,7 @@
       Item2NoCaptionLbl@6322 : TextConst 'DEU=Artikelnr. 2;ENU=Item No. 2';
       TotalCostDifferenceCaptLbl@5263 : TextConst 'DEU=Kostendifferenz gesamt;ENU=Total Cost Difference';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewItem1@1000 : Code[20];NewItem2@1002 : Code[20];NewCalculateDate@1001 : Date);
     BEGIN
       Item[1]."No." := NewItem1;
@@ -266,7 +276,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2611,6 +2621,24 @@
       <Prompt>Cost1Caption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Qty1Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Cost1Caption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -57,8 +57,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
@@ -74,8 +74,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigt detaillierte Informationen über die Anlage an oder bearbeitet diese.;
-                                 ENU=View or edit detailed information about the fixed asset.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5644;
                       RunPageLink=No.=FIELD(Insurance No.);
@@ -113,7 +113,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
@@ -130,7 +130,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
@@ -154,8 +154,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Buch.-Blattnamen des verwendeten Versicherungsbuch.-Blatts an.;
-                           ENU=Specifies the name of the journal batch of the insurance journal.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -203,8 +203,8 @@
                             }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Anlage an, die durch diese Versicherungsnummer versichert ist.;
-                           ENU=Specifies the number of the fixed asset that is covered by the insurance number.];
+                ToolTipML=[DEU="Gibt die Nummer des zugehörigen Anlagenpostens an. ";
+                           ENU="Specifies the number of the related fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA No.";
                 OnValidate=BEGIN
@@ -214,8 +214,8 @@
                             }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Ruft die Beschreibung der Anlage automatisch ab, wenn das Feld "Anlagennr." ausgefüllt ist.;
-                           ENU=Automatically retrieves the FA description when the FA No. field is filled in.];
+                ToolTipML=[DEU=Gibt eine Beschreibung der Anlage an.;
+                           ENU=Specifies a description of the fixed asset.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Description";
                 Visible=FALSE }
@@ -233,15 +233,15 @@
                 SourceExpr=Amount }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -337,8 +337,8 @@
                             }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeile eingegeben wurde.;
-                           ENU=Specifies the reason code that has been entered on the journal line.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Reason Code";
                 Visible=FALSE }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -332,6 +332,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ItemAnalysisViewReset@5();
     VAR
       ItemAnalysisViewEntry@1000 : Record 7154;
@@ -344,6 +345,7 @@
       AnalysisviewBudgetReset;
     END;
 
+    [External]
     PROCEDURE CheckDimensionsAreRetained@3(ObjectType@1000 : Integer;ObjectID@1001 : Integer;OnlyIfIncludeBudgets@1002 : Boolean);
     BEGIN
       RESET;
@@ -369,6 +371,7 @@
             DimCode,AnalysisViewCode,AnalysisViewName);
     END;
 
+    [External]
     PROCEDURE CheckViewsAreUpdated@4();
     VAR
       ValueEntry@1000 : Record 5802;
@@ -408,6 +411,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateDelete@10(FieldName@1000 : Text);
     VAR
       Question@1001 : Text;
@@ -436,6 +440,7 @@
         ERROR(Text013);
     END;
 
+    [External]
     PROCEDURE CopyAnalysisViewFilters@12(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisArea@1006 : Integer;AnalysisViewCode@1002 : Code[10]);
     VAR
       AnalysisSelectedDim@1003 : Record 7159;
@@ -484,6 +489,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetUpdateOnPosting@13(NewUpdateOnPosting@1000 : Boolean);
     BEGIN
       IF "Update on Posting" = NewUpdateOnPosting THEN

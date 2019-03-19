@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
       { 1900173204;1 ;Action    ;
                       CaptionML=[DEU=Angem. Fehlzeit übernehmen;
                                  ENU=Implement Registered Absence];
+                      ToolTipML=[DEU=Die Fehlzeiteneinträge implementieren, die in den Fenstern "Angem. Fehlzeit (Arbeitsplatz)", "Angem. Fehlzeit (Arbeitsplatzgruppe)" und "Kapazität Fehlzeit" vorgenommen wurden.;
+                                 ENU=Implement the absence entries that you have made in the Reg. Abs. (from Machine Ctr.), Reg. Abs. (from Work Center), and Capacity Absence windows.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99003801;
                       Promoted=Yes;
                       Image=ImplementRegAbsence;
@@ -27,6 +30,9 @@
       { 1904735304;1 ;Action    ;
                       CaptionML=[DEU=Angem. Fehlzeit (Arbeitsplatz);
                                  ENU=Reg. Abs. (from Machine Ctr.)];
+                      ToolTipML=[DEU=Registrieren Sie geplante Fehlzeiten für einen Arbeitsplatz. Die Fehlzeiten können für Personen und Arbeitsplätze erfasst werden. Sie können die Änderungen der verfügbaren Ressourcen in der Tabelle "Angemeldete Fehlzeit erfassen". Wenn die Stapelverarbeitung beendet ist, können Sie das Ergebnis im Fenster "Angemeldete Fehlzeiten" einsehen.;
+                                 ENU=Register planned absences at a machine center. The planned absence can be registered for both human and machine resources. You can register changes in the available resources in the Registered Absence table. When the batch job has been completed, you can see the result in the Registered Absences window.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99003800;
                       Promoted=Yes;
                       Image=CalendarMachine;
@@ -34,6 +40,9 @@
       { 1901636904;1 ;Action    ;
                       CaptionML=[DEU=Angem. Fehlzeit (Arb.-Pl.-Gr.);
                                  ENU=Reg. Abs. (from Work Ctr.)];
+                      ToolTipML=[DEU=Registrieren Sie geplante Fehlzeiten für einen Arbeitsplatz. Die Fehlzeiten können für Personen und Arbeitsplätze erfasst werden. Sie können die Änderungen der verfügbaren Ressourcen in der Tabelle "Angemeldete Fehlzeit erfassen". Wenn die Stapelverarbeitung beendet ist, können Sie das Ergebnis im Fenster "Angemeldete Fehlzeiten" einsehen.;
+                                 ENU=Register planned absences at a machine center. The planned absence can be registered for both human and machine resources. You can register changes in the available resources in the Registered Absence table. When the batch job has been completed, you can see the result in the Registered Absences window.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99003805;
                       Promoted=Yes;
                       Image=CalendarWorkcenter;
@@ -51,48 +60,57 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt an, ob der Fehlzeitenposten mit einem Arbeitsplatz oder einer Arbeitsplatzgruppe verbunden ist.;
                            ENU=Specifies if the absence entry is related to a machine center or a work center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Capacity Type" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Arbeitsplatzes oder der Arbeitsplatzgruppe an, je nach dem Eintrag im Feld "Kapazitätsart".;
-                           ENU=Specifies the number of the machine center or work center, depending on the entry in the Capacity Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Datum der Fehlzeit fest. Wenn die Fehlzeit mehrere Tage umfasst, gibt es einen Eintrag für jeden Tag.;
                            ENU=Specifies the date of the absence. If the absence covers several days, there will be an entry line for each day.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Date }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung für die Ursache der Fehlzeit an.;
                            ENU=Specifies a short description of the reason for the absence.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Startzeit zusammen in einem als "Startdatum/-zeit" bezeichnetem Format an.;
                            ENU=Specifies the date and the starting time, which are combined in a format called "starting date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date-Time" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit der Abwesenheit an, etwa den Zeitpunkt, zu dem der Beschäftigte normalerweise die Arbeit aufnimmt oder die Maschine die Arbeit beginnt.;
                            ENU=Specifies the starting time of the absence, such as the time the employee normally starts to work or the time the machine starts to operate.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Endzeit zusammen in einem als "Enddatum/-Zeit" bezeichneten Format an.;
                            ENU=Specifies the date and the ending time, which are combined in a format called "ending date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Date-Time";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit am Tag der Abwesenheit ein, wie etwa den Zeitpunkt, zu dem der Beschäftigte normalerweise den Arbeitsplatz verlässt oder die Maschine die Arbeit beendet.;
                            ENU=Specifies the ending time of day of the absence, such as the time the employee normally leaves, or the time the machine stops operating.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kapazität an, die während der Fehlzeit nicht verwendet werden kann.;
                            ENU=Specifies the amount of capacity, which cannot be used during the absence period.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Capacity }
 
     { 1900000007;0;Container;

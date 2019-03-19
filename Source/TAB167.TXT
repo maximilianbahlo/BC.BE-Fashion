@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -188,7 +188,7 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 23  ;   ;Job Posting Group   ;Code10        ;TableRelation="Job Posting Group";
+    { 23  ;   ;Job Posting Group   ;Code20        ;TableRelation="Job Posting Group";
                                                    CaptionML=[DEU=Projektbuchungsgruppe;
                                                               ENU=Job Posting Group] }
     { 24  ;   ;Blocked             ;Option        ;CaptionML=[DEU=Gesperrt;
@@ -278,7 +278,7 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Rech. an PLZ-Code;
                                                               ENU=Bill-to Post Code] }
-    { 66  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 66  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -343,11 +343,7 @@
 
                                                                 IF ("Bill-to Customer No." <> '') AND ("Bill-to Contact No." <> '') THEN BEGIN
                                                                   Cont.GET("Bill-to Contact No.");
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Bill-to Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Bill-to Customer No.") THEN
                                                                     IF ContBusinessRelation."Contact No." <> Cont."Company No." THEN
                                                                       ERROR(ContactBusRelDiffCompErr,Cont."No.",Cont.Name,"Bill-to Customer No.");
                                                                 END;
@@ -359,14 +355,10 @@
                                                                 Cont.SETRANGE("Company No.",Cont."Company No.")
                                                               ELSE
                                                                 IF Cust.GET("Bill-to Customer No.") THEN BEGIN
-                                                                  ContBusinessRelation.RESET;
-                                                                  ContBusinessRelation.SETCURRENTKEY("Link to Table","No.");
-                                                                  ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-                                                                  ContBusinessRelation.SETRANGE("No.","Bill-to Customer No.");
-                                                                  IF ContBusinessRelation.FINDFIRST THEN
+                                                                  IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Customer,"Bill-to Customer No.") THEN
                                                                     Cont.SETRANGE("Company No.",ContBusinessRelation."Contact No.");
                                                                 END ELSE
-                                                                  Cont.SETFILTER("Company No.",'<>''''');
+                                                                  Cont.SETFILTER("Company No.",'<>%1','''');
 
                                                               IF "Bill-to Contact No." <> '' THEN
                                                                 IF Cont.GET("Bill-to Contact No.") THEN ;
@@ -665,6 +657,7 @@
       RunWIPFunctionsQst@1028 : TextConst '@@@="%1 = The name of the Job Calculate WIP report";DEU=Führen Sie die Funktion %1 aus, um Abschlussposten für dieses Projekt zu erstellen. \Möchten Sie diese Funktion jetzt ausführen?;ENU=You must run the %1 function to create completion entries for this job. \Do you want to run this function now?';
       DifferentCurrenciesErr@1022 : TextConst 'DEU=Sie können ein Projekt nicht in verschiedenen Währungen planen und fakturieren.;ENU=You cannot plan and invoice a job in different currencies.';
 
+    [External]
     PROCEDURE AssistEdit@2(OldJob@1000 : Record 167) : Boolean;
     BEGIN
       WITH Job DO BEGIN
@@ -746,11 +739,7 @@
         EXIT;
       END;
 
-      ContBusinessRelation.RESET;
-      ContBusinessRelation.SETCURRENTKEY("Link to Table","Contact No.");
-      ContBusinessRelation.SETRANGE("Link to Table",ContBusinessRelation."Link to Table"::Customer);
-      ContBusinessRelation.SETRANGE("Contact No.",Cont."Company No.");
-      IF ContBusinessRelation.FINDFIRST THEN BEGIN
+      IF ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."Company No.") THEN BEGIN
         IF "Bill-to Customer No." = '' THEN
           VALIDATE("Bill-to Customer No.",ContBusinessRelation."No.")
         ELSE
@@ -806,14 +795,18 @@
         "Bill-to County" := '';
         VALIDATE("Bill-to Contact No.",'');
       END;
+
+      OnAfterUpdateBillToCust(Rec);
     END;
 
+    [External]
     PROCEDURE InitWIPFields@1();
     BEGIN
       "WIP Posting Date" := 0D;
       "WIP G/L Posting Date" := 0D;
     END;
 
+    [External]
     PROCEDURE TestBlocked@6();
     BEGIN
       IF Blocked = Blocked::" " THEN
@@ -821,6 +814,7 @@
       ERROR(TestBlockedErr,TABLECAPTION,"No.",Blocked);
     END;
 
+    [External]
     PROCEDURE CurrencyUpdatePlanningLines@10();
     VAR
       JobPlanningLine@1000 : Record 1003;
@@ -863,8 +857,11 @@
         "WIP Posting Date" := 0D;
         MESSAGE(ReverseCompletionEntriesMsg,GetReportCaption(REPORT::"Job Post WIP to G/L"));
       END;
+
+      OnAfterChangeJobCompletionStatus(Rec,xRec)
     END;
 
+    [Internal]
     PROCEDURE DisplayMap@8();
     VAR
       OnlineMapSetup@1001 : Record 800;
@@ -876,6 +873,7 @@
         MESSAGE(OnlineMapMsg);
     END;
 
+    [External]
     PROCEDURE GetQuantityAvailable@9(ItemNo@1000 : Code[20];LocationCode@1001 : Code[10];VariantCode@1002 : Code[10];InEntryType@1004 : 'Usage,Sale,Both';Direction@1005 : 'Positive,Negative,Both') QtyBase : Decimal;
     VAR
       JobLedgEntry@1003 : Record 169;
@@ -906,21 +904,25 @@
         ERROR(CheckDateErr,FIELDCAPTION("Starting Date"),FIELDCAPTION("Ending Date"));
     END;
 
+    [External]
     PROCEDURE CalcAccWIPCostsAmount@15() : Decimal;
     BEGIN
       EXIT("Total WIP Cost Amount" + "Applied Costs G/L Amount");
     END;
 
+    [External]
     PROCEDURE CalcAccWIPSalesAmount@16() : Decimal;
     BEGIN
       EXIT("Total WIP Sales Amount" - "Applied Sales G/L Amount");
     END;
 
+    [External]
     PROCEDURE CalcRecognizedProfitAmount@11() : Decimal;
     BEGIN
       EXIT("Calc. Recog. Sales Amount" - "Calc. Recog. Costs Amount");
     END;
 
+    [External]
     PROCEDURE CalcRecognizedProfitPercentage@12() : Decimal;
     BEGIN
       IF "Calc. Recog. Sales Amount" <> 0 THEN
@@ -928,11 +930,13 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE CalcRecognizedProfitGLAmount@14() : Decimal;
     BEGIN
       EXIT("Calc. Recog. Sales G/L Amount" - "Calc. Recog. Costs G/L Amount");
     END;
 
+    [External]
     PROCEDURE CalcRecognProfitGLPercentage@13() : Decimal;
     BEGIN
       IF "Calc. Recog. Sales G/L Amount" <> 0 THEN
@@ -946,6 +950,7 @@
         ERROR(DifferentCurrenciesErr);
     END;
 
+    [External]
     PROCEDURE PercentCompleted@19() : Decimal;
     VAR
       JobCalcStatistics@1000 : Codeunit 1008;
@@ -959,6 +964,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE PercentInvoiced@20() : Decimal;
     VAR
       JobCalcStatistics@1000 : Codeunit 1008;
@@ -972,6 +978,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE PercentOverdue@18() : Decimal;
     VAR
       JobPlanningLine@1000 : Record 1003;
@@ -1023,6 +1030,7 @@
         UNTIL JobTask.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateOverBudgetValue@23(JobNo@1002 : Code[20];Usage@1001 : Boolean;Cost@1007 : Decimal);
     VAR
       JobLedgerEntry@1003 : Record 169;
@@ -1054,6 +1062,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE IsJobSimplificationAvailable@24() : Boolean;
     BEGIN
       EXIT(TRUE);
@@ -1088,6 +1097,7 @@
         UNTIL MyJob.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE SendRecords@34();
     VAR
       DocumentSendingProfile@1001 : Record 60;
@@ -1098,6 +1108,7 @@
         FIELDNO("Bill-to Customer No."),FIELDNO("No."));
     END;
 
+    [External]
     PROCEDURE SendProfile@33(VAR DocumentSendingProfile@1000 : Record 60);
     VAR
       ReportSelections@1003 : Record 77;
@@ -1107,6 +1118,7 @@
         DocTxt,FIELDNO("Bill-to Customer No."),FIELDNO("No."));
     END;
 
+    [External]
     PROCEDURE PrintRecords@32(ShowRequestForm@1000 : Boolean);
     VAR
       DocumentSendingProfile@1002 : Record 60;
@@ -1116,6 +1128,7 @@
         ReportSelections.Usage::JQ,Rec,"Bill-to Customer No.",ShowRequestForm);
     END;
 
+    [Internal]
     PROCEDURE EmailRecords@31(ShowDialog@1000 : Boolean);
     VAR
       DocumentSendingProfile@1003 : Record 60;
@@ -1167,6 +1180,16 @@
 
       IF "Ending Date" >= EndingDate THEN
         EndingDate := "Ending Date";
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateBillToCust@1001(VAR Job@1000 : Record 167);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterChangeJobCompletionStatus@1002(VAR Job@1000 : Record 167;VAR xJob@1001 : Record 167);
+    BEGIN
     END;
 
     BEGIN

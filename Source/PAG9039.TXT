@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,34 +14,23 @@
     SourceTable=Table9069;
     PageType=CardPart;
     RefreshOnActivate=Yes;
-    OnInit=BEGIN
-             CODEUNIT.RUN(CODEUNIT::"O365 Sales Initial Setup");
-           END;
+    OnOpenPage=BEGIN
+                 OnOpenActivitiesPage(CurrencyFormatTxt);
 
-    OnOpenPage=VAR
-                 AccountingPeriod@1001 : Record 50;
-                 GLSetup@1002 : Record 98;
-                 O365SalesStatistics@1000 : Codeunit 2100;
-                 RoleCenterNotificationMgt@1003 : Codeunit 1430;
-               BEGIN
-                 RESET;
-                 IF NOT GET THEN BEGIN
-                   INIT;
-                   INSERT;
+                 IF PageNotifier.IsAvailable THEN BEGIN
+                   PageNotifier := PageNotifier.Create;
+                   PageNotifier.NotifyPageReady;
                  END;
 
-                 O365SalesStatistics.GetCurrentAccountingPeriod(AccountingPeriod);
-
-                 SETFILTER("Due Date Filter",'..%1',WORKDATE);
-                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
-                 SETFILTER("YTD Date Filter",'%1..%2',AccountingPeriod."Starting Date",WORKDATE);
-                 SETFILTER("CM Date Filter",'%1..%2',CALCDATE('<CM+1D-1M>',WORKDATE),WORKDATE);
-
-                 GLSetup.GET;
-
-                 CurrencyFormatTxt := STRSUBSTNO('%1<precision, 0:0><standard format, 0>',GLSetup.GetCurrencySymbol);
-                 RoleCenterNotificationMgt.ShowNotifications;
+                 O365DocumentSendMgt.ShowRoleCenterEmailNotification(FALSE);
                END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                           O365DocumentSendMgt.ShowRoleCenterEmailNotification(TRUE);
+                         END;
 
   }
   CONTROLS
@@ -55,11 +44,11 @@
                 GroupType=CueGroup }
 
     { 3   ;2   ;Field     ;
-                CaptionML=[DEU=Jahr bis Datum;
-                           ENU=Year to Date];
+                CaptionML=[DEU=Dieses Jahr;
+                           ENU=This Year];
                 ToolTipML=[DEU=Gibt den insgesamt fakturierten Betrag für dieses Jahr an.;
                            ENU=Specifies the total invoiced amount for this year.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Invoiced YTD";
                 AutoFormatType=10;
                 AutoFormatExpr=CurrencyFormatTxt;
@@ -73,7 +62,7 @@
                            ENU=This Month];
                 ToolTipML=[DEU=Gibt den insgesamt fakturierten Betrag für den aktuellen Monat an.;
                            ENU=Specifies the total amount invoiced for the current month.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Invoiced CM";
                 AutoFormatType=10;
                 AutoFormatExpr=CurrencyFormatTxt;
@@ -92,7 +81,7 @@
                            ENU=Outstanding];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, der noch nicht bezahlt wurde.;
                            ENU=Specifies the total amount that has not yet been paid.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Sales Invoices Outstanding";
                 AutoFormatType=10;
                 AutoFormatExpr=CurrencyFormatTxt;
@@ -106,12 +95,45 @@
                            ENU=Overdue];
                 ToolTipML=[DEU=Legt den Gesamtbetrag an, der noch nicht bezahlt wurde und dessen Fälligkeitsdatum überschritten ist.;
                            ENU=Specifies the total amount that has not been paid and is after the due date.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Sales Invoices Overdue";
                 AutoFormatType=10;
                 AutoFormatExpr=CurrencyFormatTxt;
+                Style=Unfavorable;
+                StyleExpr="Sales Invoices Overdue" > 0;
                 OnDrillDown=BEGIN
                               ShowInvoices(TRUE);
+                            END;
+                             }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Laufende;
+                           ENU=Ongoing];
+                GroupType=CueGroup }
+
+    { 10  ;2   ;Field     ;
+                Name=NoOfQuotes;
+                CaptionML=[DEU=Schätzungen;
+                           ENU=Estimates];
+                ToolTipML=[DEU=Gibt die Anzahl der Schätzungen an.;
+                           ENU=Specifies the number of estimates.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="No. of Quotes";
+                OnDrillDown=BEGIN
+                              ShowQuotes;
+                            END;
+                             }
+
+    { 9   ;2   ;Field     ;
+                Name=NoOfDrafts;
+                CaptionML=[DEU=Rechnungsentwürfe;
+                           ENU=Invoice Drafts];
+                ToolTipML=[DEU=Gibt die Anzahl der Rechnungsentwürfe an.;
+                           ENU=Specifies the number of draft invoices.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="No. of Draft Invoices";
+                OnDrillDown=BEGIN
+                              ShowDraftInvoices;
                             END;
                              }
 
@@ -122,12 +144,18 @@
                 ActionList=ACTIONS
                 {
                   { 13      ;    ;Action    ;
-                                  CaptionML=[DEU=Neue Rechnung;
-                                             ENU=New Invoice];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 2110;
+                                  CaptionML=[DEU=Erstellen;
+                                             ENU=Create];
+                                  ToolTipML=[DEU="Erstellen einer neuen Rechnung oder Schätzung. ";
+                                             ENU="Create a new invoice or estimate. "];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
                                   Image=TileBrickNew;
-                                  RunPageMode=Create }
+                                  OnAction=VAR
+                                             O365SalesDocument@1000 : Record 2103;
+                                           BEGIN
+                                             O365SalesDocument.CreateNew;
+                                           END;
+                                            }
                 }
                  }
 
@@ -135,50 +163,15 @@
   CODE
   {
     VAR
+      O365DocumentSendMgt@1003 : Codeunit 2158;
+      PageNotifier@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       CurrencyFormatTxt@1000 : Text;
-      NoOutstandingMsg@1002 : TextConst 'DEU=Keine ausstehenden Rechnungen vorhanden;ENU=There are no outstanding invoices.';
-      NoOverdueMsg@1003 : TextConst 'DEU=Keine überfälligen Rechnungen vorhanden;ENU=There are no overdue invoices.';
 
-    LOCAL PROCEDURE ShowInvoices@3(OnlyOverdue@1000 : Boolean);
+    EVENT PageNotifier@1001::PageReady@9();
     VAR
-      CustLedgerEntry@1001 : Record 21;
-      Customer@1003 : Record 18;
-      O365SalesStatistics@1002 : Codeunit 2100;
+      NetPromoterScoreMgt@1000 : Codeunit 1432;
     BEGIN
-      CustLedgerEntry.SETRANGE(Open,TRUE);
-      IF OnlyOverdue THEN
-        CustLedgerEntry.SETFILTER("Due Date",'<%1',WORKDATE);
-
-      IF O365SalesStatistics.GetCustomersFromCustLedgerEntries(CustLedgerEntry,Customer) THEN
-        PAGE.RUN(PAGE::"O365 Outstanding Customer List",Customer)
-      ELSE // no customers
-        IF OnlyOverdue THEN
-          MESSAGE(NoOverdueMsg)
-        ELSE
-          MESSAGE(NoOutstandingMsg);
-    END;
-
-    LOCAL PROCEDURE ShowMonthlySalesOverview@4();
-    VAR
-      TempNameValueBuffer@1002 : TEMPORARY Record 823;
-      Month@1000 : Integer;
-    BEGIN
-      Month := DATE2DMY(WORKDATE,2);
-      TempNameValueBuffer.INIT;
-      TempNameValueBuffer.ID := Month;
-      TempNameValueBuffer.INSERT;
-
-      PAGE.RUN(PAGE::"O365 Sales Month Summary",TempNameValueBuffer);
-    END;
-
-    LOCAL PROCEDURE ShowYearlySalesOverview@5();
-    VAR
-      O365SalesStatistics@1000 : Codeunit 2100;
-    BEGIN
-      IF O365SalesStatistics.GetRelativeMonthToFY <> 1 THEN
-        PAGE.RUN(PAGE::"O365 Sales Year Summary")
-      ELSE
-        ShowMonthlySalesOverview; // the current month is the first month in the FY
+      NetPromoterScoreMgt.ShowNpsDialog;
     END;
 
     BEGIN

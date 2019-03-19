@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.04.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10,OPP9.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,6 @@
   KEYS
   {
     {    ;G/L Entry No.,VAT Entry No.             ;Clustered=Yes }
-    {    ;VAT Entry No.,G/L Entry No.              }
   }
   FIELDGROUPS
   {
@@ -32,6 +31,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertLink@1(GLEntryNo@1000 : Integer;VATEntryNo@1001 : Integer);
     VAR
       GLEntryVatEntryLink@1002 : Record 253;
@@ -43,16 +43,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  10.12.15   Tax and Balance
-                      - New Key added
-      -----------------------------------------------------
-    }
     END.
   }
 }

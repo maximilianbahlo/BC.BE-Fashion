@@ -1,0 +1,309 @@
+﻿OBJECT Page 2311 BC O365 Sales Inv. Line Subp.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rechnungszeile;
+               ENU=Invoice Line];
+    SaveValues=Yes;
+    LinksAllowed=No;
+    SourceTable=Table37;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    RefreshOnActivate=Yes;
+    OnInit=VAR
+             O365SalesInitialSetup@1000 : Record 2110;
+           BEGIN
+             SalesSetup.GET;
+             IF TaxSetup.GET THEN;
+             Currency.InitRoundingPrecision;
+             O365SalesInvoiceMgmt.ConstructCurrencyFormatString(Rec,CurrencyFormat);
+             IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdatePriceDescription;
+                       O365SalesInvoiceMgmt.ConstructCurrencyFormatString(Rec,CurrencyFormat);
+                       CALCFIELDS("Posting Date");
+                       LineQuantity := Quantity;
+                       UpdateVATPostingGroupDescription;
+                     END;
+
+    OnNewRecord=VAR
+                  SalesLine@1000 : Record 37;
+                BEGIN
+                  Type := Type::Item;
+                  SalesLine.SETRANGE("Document Type","Document Type");
+                  SalesLine.SETRANGE("Document No.","Document No.");
+                  IF SalesLine.FINDLAST THEN;
+                  "Line No." := SalesLine."Line No." + 10000;
+                  LineQuantity := 1;
+                  CLEAR(VATProductPostingGroupDescription);
+                END;
+
+    OnModifyRecord=BEGIN
+                     UpdatePriceDescription;
+                     MODIFY(TRUE);
+                     CalculateTotals;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           DescriptionSelected := Description <> '';
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ActionContainerType=ActionItems }
+      { 15      ;1   ;Action    ;
+                      Name=DeleteLine;
+                      CaptionML=[DEU=Zeile löschen;
+                                 ENU=Delete Line];
+                      ToolTipML=[DEU=Löscht die ausgewählte Zeile.;
+                                 ENU=Delete the selected line.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Image=Invoicing-Delete;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 IF "No." = '' THEN
+                                   EXIT;
+
+                                 IF NOT CONFIRM(DeleteQst,TRUE) THEN
+                                   EXIT;
+                                 DELETE(TRUE);
+                               END;
+
+                      Gesture=RightSwipe }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 6   ;1   ;Group     ;
+                Name=grpGeneral;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
+                           ENU=Specifies the number of the record.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="No.";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+                            }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels oder Diensts in der Zeile an.;
+                           ENU=Specifies a description of the item or service on the line.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description;
+                LookupPageID=BC O365 Item List;
+                OnValidate=BEGIN
+                             IF IsLookupRequested THEN
+                               IF NOT O365SalesInvoiceMgmt.LookupDescription(Rec,Description,DescriptionSelected) THEN
+                                 ERROR('');
+
+                             RedistributeTotalsOnAfterValidate;
+                             DescriptionSelected := Description <> '';
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                Width=5;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels oder Dienstes in der Zeile an.;
+                           ENU=Specifies the quantity of the item or service on the line.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                DecimalPlaces=0:5;
+                SourceExpr=LineQuantity;
+                Enabled=DescriptionSelected;
+                OnValidate=BEGIN
+                             VALIDATE(Quantity,LineQuantity);
+                             RedistributeTotalsOnAfterValidate;
+                             ShowInvoiceDiscountNotification;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                Width=10;
+                CaptionML=[DEU=Preis;
+                           ENU=Price];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit in der Verkaufszeile an.;
+                           ENU=Specifies the price for one unit on the sales line.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Unit Price";
+                Enabled=DescriptionSelected;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                Width=5;
+                CaptionML=[DEU=Preis pro;
+                           ENU=Price per];
+                ToolTipML=[DEU=Gibt den Verkaufseinheitencode für dieses Produkts oder diesen Service an.;
+                           ENU=Specifies the sales unit of measure for this product or service.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Unit of Measure";
+                LookupPageID=O365 Units of Measure;
+                OnValidate=VAR
+                             TempUnitOfMeasure@1000 : TEMPORARY Record 204;
+                             Item@1001 : Record 27;
+                           BEGIN
+                             IF "No." = '' THEN
+                               "Unit of Measure" := '';
+                             IF "Unit of Measure" = '' THEN
+                               "Unit of Measure" := xRec."Unit of Measure";
+                             IF "Unit of Measure" = xRec."Unit of Measure" THEN
+                               EXIT;
+
+                             TempUnitOfMeasure.CreateListInCurrentLangauage(TempUnitOfMeasure);
+                             TempUnitOfMeasure.SETFILTER(Description,'@*' + "Unit of Measure" + '*');
+                             IF NOT TempUnitOfMeasure.FINDFIRST THEN
+                               ERROR(UomNotExistErr,"Unit of Measure");
+                             "Unit of Measure" := TempUnitOfMeasure.Description;
+                             IF "Unit of Measure Code" = TempUnitOfMeasure.Code THEN
+                               EXIT;
+                             IF Item.WRITEPERMISSION THEN
+                               IF Item.GET("No.") THEN BEGIN
+                                 IF Item."Base Unit of Measure" <> TempUnitOfMeasure.Code THEN BEGIN
+                                   Item.VALIDATE("Base Unit of Measure",TempUnitOfMeasure.Code);
+                                   Item.MODIFY;
+                                 END;
+                                 VALIDATE("Unit of Measure Code",TempUnitOfMeasure.Code);
+                               END;
+                           END;
+                            }
+
+    { 17  ;2   ;Field     ;
+                Width=5;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Line Discount %";
+                Enabled=DescriptionSelected;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                             IF HasShownInvoiceDiscountNotification THEN
+                               InvoiceDiscountNotification.RECALL;
+                           END;
+                            }
+
+    { 27  ;2   ;Field     ;
+                Width=8;
+                CaptionML=[DEU=MwSt.;
+                           ENU=VAT];
+                ToolTipML=[DEU=Gibt den MwSt.-Gruppencode für diesen Artikel an.;
+                           ENU=Specifies the VAT group code for this item.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr=VATProductPostingGroupDescription;
+                Visible=IsUsingVAT;
+                Enabled=DescriptionSelected;
+                OnValidate=BEGIN
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           VATProductPostingGroup@1000 : Record 324;
+                         BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"O365 VAT Product Posting Gr.",VATProductPostingGroup) = ACTION::LookupOK THEN BEGIN
+                             VALIDATE("VAT Prod. Posting Group",VATProductPostingGroup.Code);
+                             VATProductPostingGroupDescription := VATProductPostingGroup.Description;
+                             RedistributeTotalsOnAfterValidate;
+                           END;
+                         END;
+
+                QuickEntry=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Line Amount" }
+
+  }
+  CODE
+  {
+    VAR
+      Currency@1008 : Record 4;
+      SalesSetup@1007 : Record 311;
+      TotalSalesHeader@1006 : Record 36;
+      TotalSalesLine@1005 : Record 37;
+      TaxSetup@1012 : Record 326;
+      O365SalesInvoiceMgmt@1021 : Codeunit 2310;
+      DocumentTotals@1004 : Codeunit 57;
+      InvoiceDiscountNotification@1019 : Notification;
+      CurrencyFormat@1001 : Text;
+      VATProductPostingGroupDescription@1027 : Text[50];
+      VATAmount@1002 : Decimal;
+      LineQuantity@1003 : Decimal;
+      HasShownInvoiceDiscountNotification@1000 : Boolean;
+      DescriptionSelected@1010 : Boolean;
+      DeleteQst@1013 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
+      IsUsingVAT@1017 : Boolean;
+      UomNotExistErr@1009 : TextConst '@@@=%1 is the text that the user entered.;DEU=Es gibt keine Einheit, die %1 entspricht. Erstellen Sie sie, oder wählen Sie eine vorhandene Einheit aus.;ENU=There is no unit that matches %1. Either create it or select an existing unit.';
+
+    LOCAL PROCEDURE CalculateTotals@6();
+    BEGIN
+      GetTotalSalesHeader;
+      IF SalesSetup."Calc. Inv. Discount" AND ("Document No." <> '') AND (TotalSalesHeader."Customer Posting Group" <> '') THEN
+        CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",Rec);
+
+      DocumentTotals.CalculateSalesTotals(TotalSalesLine,VATAmount,Rec);
+    END;
+
+    LOCAL PROCEDURE RedistributeTotalsOnAfterValidate@2();
+    BEGIN
+      CurrPage.SAVERECORD;
+
+      TotalSalesHeader.GET("Document Type","Document No.");
+      DocumentTotals.SalesRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalSalesLine);
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE GetTotalSalesHeader@13();
+    BEGIN
+      IF NOT TotalSalesHeader.GET("Document Type","Document No.") THEN
+        CLEAR(TotalSalesHeader);
+      IF Currency.Code <> TotalSalesHeader."Currency Code" THEN
+        IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN
+          Currency.InitRoundingPrecision;
+    END;
+
+    LOCAL PROCEDURE ShowInvoiceDiscountNotification@4();
+    BEGIN
+      IF HasShownInvoiceDiscountNotification THEN
+        EXIT;
+      IF "Line Discount %" = xRec."Line Discount %" THEN
+        EXIT;
+      O365SalesInvoiceMgmt.ShowInvoiceDiscountNotification(InvoiceDiscountNotification,RECORDID);
+      HasShownInvoiceDiscountNotification := TRUE;
+    END;
+
+    LOCAL PROCEDURE UpdateVATPostingGroupDescription@10();
+    VAR
+      VATProductPostingGroup@1000 : Record 324;
+    BEGIN
+      IF VATProductPostingGroup.GET("VAT Prod. Posting Group") THEN
+        VATProductPostingGroupDescription := VATProductPostingGroup.Description
+      ELSE
+        CLEAR(VATProductPostingGroup);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

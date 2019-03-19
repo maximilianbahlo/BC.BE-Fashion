@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Hauptschlüssel;
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
     { 2   ;   ;Auth Flow Codeunit ID;Integer      ;TableRelation="CodeUnit Metadata".ID;
                                                    CaptionML=[DEU=Auth.fluss-Codeunit-ID;
@@ -33,6 +33,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE ResetToDefault@1();
     BEGIN
       VALIDATE("Auth Flow Codeunit ID",CODEUNIT::"Azure AD Auth Flow");

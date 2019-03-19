@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -485,6 +485,7 @@
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Load@1093(MatrixColumns1@1007 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1008 : ARRAY [32] OF Record 349;_Row@1001 : Code[20];CurrentNoOfMatrixColumn@1004 : Integer);
     BEGIN
       COPYARRAY(MATRIX_ColumnCaption,MatrixColumns1,1);
@@ -588,6 +589,7 @@
         DimValueComb.DELETE(TRUE);
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@3();
     BEGIN
       Field1Visible := MATRIX_CurrentNoOfMatrixColumn >= 1;

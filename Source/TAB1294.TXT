@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -327,6 +327,7 @@
       EXIT(GLSetup.GetCurrencyCode(''));
     END;
 
+    [External]
     PROCEDURE SuggestAmtToApply@11() : Decimal;
     VAR
       RemAmtToApply@1000 : Decimal;
@@ -348,6 +349,7 @@
           LineRemAmtToApply));
     END;
 
+    [Internal]
     PROCEDURE SuggestDiscToApply@36(UseAppliedAmt@1000 : Boolean) : Decimal;
     VAR
       PmtDiscDueDate@1002 : Date;
@@ -361,6 +363,7 @@
       EXIT(GetAcceptedPmtTolerance);
     END;
 
+    [External]
     PROCEDURE GetDiscInfo@40(VAR PmtDiscDueDate@1000 : Date;VAR PmtDiscToleranceDate@1002 : Date;VAR RemPmtDiscPossible@1001 : Decimal);
     BEGIN
       PmtDiscDueDate := 0D;
@@ -408,6 +411,7 @@
         RemPmtDiscPossible := VendLedgEntry."Remaining Pmt. Disc. Possible";
     END;
 
+    [External]
     PROCEDURE GetRemAmt@3() : Decimal;
     BEGIN
       IF "Account No." = '' THEN
@@ -492,6 +496,7 @@
       EXIT(VendLedgEntry."Accepted Payment Tolerance");
     END;
 
+    [External]
     PROCEDURE GetStmtLineRemAmtToApply@12() : Decimal;
     VAR
       BankAccReconLine@1000 : Record 274;
@@ -599,6 +604,7 @@
       Description := GLAcc.Name;
     END;
 
+    [External]
     PROCEDURE GetLedgEntryInfo@8();
     BEGIN
       IF "Applies-to Entry No." = 0 THEN
@@ -656,6 +662,7 @@
       "Currency Code" := BankAccLedgEntry."Currency Code";
     END;
 
+    [External]
     PROCEDURE GetAmtAppliedToOtherStmtLines@7() : Decimal;
     VAR
       AppliedPmtEntry@1000 : Record 1294;
@@ -669,6 +676,7 @@
       EXIT(AppliedPmtEntry."Applied Amount");
     END;
 
+    [External]
     PROCEDURE FilterEntryAppliedToOtherStmtLines@28();
     BEGIN
       RESET;
@@ -681,6 +689,7 @@
       SETRANGE("Applies-to Entry No.","Applies-to Entry No.");
     END;
 
+    [External]
     PROCEDURE FilterAppliedPmtEntry@9(BankAccReconLine@1000 : Record 274);
     BEGIN
       RESET;
@@ -690,12 +699,14 @@
       SETRANGE("Statement Line No.",BankAccReconLine."Statement Line No.");
     END;
 
+    [External]
     PROCEDURE AppliedPmtEntryLinesExist@19(BankAccReconLine@1000 : Record 274) : Boolean;
     BEGIN
       FilterAppliedPmtEntry(BankAccReconLine);
       EXIT(FINDSET);
     END;
 
+    [External]
     PROCEDURE TransferFromBankAccReconLine@14(BankAccReconLine@1000 : Record 274);
     BEGIN
       "Statement Type" := BankAccReconLine."Statement Type";
@@ -704,6 +715,7 @@
       "Statement Line No." := BankAccReconLine."Statement Line No.";
     END;
 
+    [External]
     PROCEDURE ApplyFromBankStmtMatchingBuf@18(BankAccReconLine@1001 : Record 274;BankStmtMatchingBuffer@1000 : Record 1250;TextMapperAmount@1002 : Decimal;EntryNo@1004 : Integer);
     VAR
       BankPmtApplRule@1003 : Record 1252;
@@ -754,6 +766,7 @@
       EXIT(ABS(AmtApplied) >= ABS(GetRemAmt - RemPmtDiscPossible - GetAcceptedPmtTolerance));
     END;
 
+    [External]
     PROCEDURE GetTotalAppliedAmountInclPmtDisc@29(IsDelete@1002 : Boolean) : Decimal;
     VAR
       AppliedPaymentEntry@1000 : Record 1294;
@@ -799,6 +812,7 @@
       EXIT(AppliedPaymentEntry.COUNT + 1);
     END;
 
+    [External]
     PROCEDURE UpdatePaymentDiscount@10(PaymentDiscountAmount@1000 : Decimal);
     VAR
       AppliedPaymentEntry@1001 : Record 1294;
@@ -828,6 +842,7 @@
       SetPaymentDiscount(PaymentDiscountAmount,FALSE);
     END;
 
+    [External]
     PROCEDURE SetPaymentDiscount@42(PaymentDiscountAmount@1001 : Decimal;DifferentLineThanCurrent@1002 : Boolean);
     BEGIN
       VALIDATE("Applied Pmt. Discount",PaymentDiscountAmount);
@@ -838,6 +853,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RemovePaymentDiscount@41();
     BEGIN
       "Applied Amount" := "Applied Amount" - "Applied Pmt. Discount";
@@ -882,6 +898,7 @@
       CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
     END;
 
+    [Internal]
     PROCEDURE CalcAmountToApply@48(PostingDate@1005 : Date) AmountToApply : Decimal;
     VAR
       BankAccount@1000 : Record 270;

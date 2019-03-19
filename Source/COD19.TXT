@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       RecVarTypeErr@1003 : TextConst 'DEU=Ungültiger RecVar-Typ. Der Typ muss RECORD sein.;ENU=Invalid RecVar type. The type must be RECORD.';
       PreviewExitStateErr@1004 : TextConst 'DEU=Die Buchungsvorschau wurde aufgrund eines nicht gültigen Zustands angehalten.;ENU=The posting preview has stopped because of a state that is not valid.';
 
+    [External]
     PROCEDURE Preview@6(Subscriber@1002 : Variant;RecVar@1000 : Variant);
     VAR
       RunResult@1003 : Boolean;
@@ -32,20 +33,18 @@
         ERROR(RecVarTypeErr);
 
       BINDSUBSCRIPTION(PostingPreviewEventHandler);
+      OnAfterBindSubscription;
 
       RunResult := RunPreview(Subscriber,RecVar);
 
       UNBINDSUBSCRIPTION(PostingPreviewEventHandler);
+      OnAfterUnbindSubscription;
 
       // The OnRunPreview event expects subscriber following template: Result := <Codeunit>.RUN
       // So we assume RunPreview returns FALSE with the error.
-      // To prevent return FALSE without thrown error we check the error with call stack.
-      IF RunResult THEN
+      // To prevent return FALSE without thrown error we check error call stack.
+      IF RunResult OR (GETLASTERRORCALLSTACK = '') THEN
         ERROR(PreviewExitStateErr);
-
-      IF GETLASTERRORTEXT = '' THEN
-        IF GETLASTERRORCALLSTACK = '' THEN
-          ERROR(PreviewExitStateErr);
 
       IF GETLASTERRORTEXT <> PreviewModeErr THEN
         ERROR(GETLASTERRORTEXT);
@@ -53,6 +52,7 @@
       ERROR('');
     END;
 
+    [External]
     PROCEDURE IsActive@8() : Boolean;
     VAR
       EventSubscription@1000 : Record 2000000140;
@@ -89,6 +89,7 @@
         MESSAGE(NothingToPostMsg);
     END;
 
+    [Internal]
     PROCEDURE ShowDimensions@4(TableID@1000 : Integer;EntryNo@1001 : Integer;DimensionSetID@1002 : Integer);
     VAR
       DimMgt@1003 : Codeunit 408;
@@ -98,13 +99,25 @@
       DimMgt.ShowDimensionSet(DimensionSetID,STRSUBSTNO('%1 %2',RecRef.CAPTION,EntryNo));
     END;
 
+    [External]
     PROCEDURE ThrowError@7();
     BEGIN
       ERROR(PreviewModeErr);
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnRunPreview@3(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterBindSubscription@1();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUnbindSubscription@2();
     BEGIN
     END;
 

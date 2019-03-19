@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -171,6 +171,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE TransferFromSalesLine@2(VAR SalesLine@1000 : Record 37);
     BEGIN
       "Source Type" := "Source Type"::Sales;
@@ -190,6 +191,7 @@
       "Quantity (Base)" := SalesLine."Outstanding Qty. (Base)";
     END;
 
+    [External]
     PROCEDURE TransferFromServLine@3(VAR ServLine@1000 : Record 5902);
     BEGIN
       "Source Type" := "Source Type"::"Service Order";
@@ -209,6 +211,7 @@
       "Quantity (Base)" := ServLine."Outstanding Qty. (Base)";
     END;
 
+    [External]
     PROCEDURE TransferFromJobPlanningLine@4(VAR JobPlanningLine@1000 : Record 1003);
     BEGIN
       "Source Type" := "Source Type"::Job;
@@ -239,6 +242,7 @@
       EXIT(SalesLine."Shipment Date");
     END;
 
+    [External]
     PROCEDURE GetLastEntryNo@5() LastEntryNo : Integer;
     VAR
       CopyOfOrderPromisingLine@1000 : Record 99000880;
@@ -250,6 +254,7 @@
       COPY(CopyOfOrderPromisingLine);
     END;
 
+    [External]
     PROCEDURE CalcAvailability@18() : Decimal;
     VAR
       Item@1004 : Record 27;

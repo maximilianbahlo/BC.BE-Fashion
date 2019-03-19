@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -75,10 +75,14 @@
                 SourceExpr="Message Type" }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Fehlermeldungen an, die während der Datenverarbeitung auftreten.;
+                           ENU=Specifies error messages that occur during data processing.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Name";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
+                Width=10;
                 ToolTipML=[DEU=Gibt das Feld an, in der der Fehler aufgetreten ist.;
                            ENU=Specifies the field where the error occurred.];
                 ApplicationArea=#Basic,#Suite;
@@ -93,7 +97,8 @@
                 Enabled=EnableOpenRelatedEntity;
                 StyleExpr=StyleText;
                 OnDrillDown=BEGIN
-                              PageManagement.PageRun("Record ID");
+                              IF NOT DisableOpenRelatedEntity THEN
+                                PageManagement.PageRun("Record ID");
                             END;
                              }
 
@@ -105,7 +110,9 @@
       RecordIDToHighlight@1001 : RecordID;
       StyleText@1002 : Text[20] INDATASET;
       EnableOpenRelatedEntity@1003 : Boolean;
+      DisableOpenRelatedEntity@1004 : Boolean;
 
+    [External]
     PROCEDURE SetRecords@1(VAR TempErrorMessage@1000 : TEMPORARY Record 700);
     BEGIN
       RESET;
@@ -116,6 +123,18 @@
         COPY(TempErrorMessage,TRUE);
     END;
 
+    PROCEDURE SetRecordID@6(recordID@1000 : RecordID);
+    VAR
+      ErrorMessage@1001 : Record 700;
+      TempErrorMessage@1002 : TEMPORARY Record 700;
+    BEGIN
+      ErrorMessage.SETRANGE("Record ID",recordID);
+      ErrorMessage.CopyToTemp(TempErrorMessage);
+      SetRecords(TempErrorMessage);
+      CurrPage.UPDATE;
+    END;
+
+    [External]
     PROCEDURE GetStyleOfRecord@2(RecordVariant@1000 : Variant;VAR StyleExpression@1002 : Text);
     VAR
       RecordRef@1001 : RecordRef;
@@ -125,7 +144,6 @@
 
       RecordRef.GETTABLE(RecordVariant);
       RecordIDToHighlight := RecordRef.RECORDID;
-      CurrPage.ACTIVATE(TRUE);
 
       IF HasErrorMessagesRelatedTo(RecordVariant) THEN
         StyleExpression := 'Attention'
@@ -159,7 +177,16 @@
       RecID@1000 : RecordID;
     BEGIN
       RecID := "Record ID";
-      EnableOpenRelatedEntity := RecID.TABLENO <> 0;
+      IF DisableOpenRelatedEntity THEN
+        EnableOpenRelatedEntity := FALSE
+      ELSE
+        EnableOpenRelatedEntity := RecID.TABLENO <> 0;
+    END;
+
+    [External]
+    PROCEDURE DisableActions@5();
+    BEGIN
+      DisableOpenRelatedEntity := TRUE;
     END;
 
     BEGIN

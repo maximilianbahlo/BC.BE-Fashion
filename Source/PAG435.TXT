@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,OPP10.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
                                  ENU=Insert &Ext. Texts];
                       ToolTipML=[DEU=Fügen Sie die erweiterte Artikelbeschreibung ein, die für den Artikel eingerichtet ist, der in der Zeile verarbeitet wird.;
                                  ENU=Insert the extended item description that is set up for the item that is being processed on the line.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
@@ -50,6 +51,7 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilenart an.;
                            ENU=Specifies the line type.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type;
                 OnValidate=BEGIN
                              TypeOnAfterValidate;
@@ -60,8 +62,9 @@
                 ShowMandatory=TRUE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Nummer des Sachkontos fest, für das diese Mahnzeile vorgesehen ist.;
-                           ENU=Specifies the number of the general ledger account this reminder line is for.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 OnValidate=BEGIN
                              NoOnAfterValidate;
@@ -72,51 +75,60 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the posting date of the customer ledger entry that this reminder line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Belegdatum des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
-                           ENU=Specifies the document date of the customer ledger entry this reminder line is for.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegart des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the document type of the customer ledger entry this reminder line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Type";
                 ShowMandatory=TypeIsCustomerLedgerEntry }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the document number of the customer ledger entry this reminder line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No.";
                 ShowMandatory=TypeIsCustomerLedgerEntry }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the due date of the customer ledger entry this reminder line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an, die auf dem Inhalt des Felds "Art" basiert.;
                            ENU=Specifies an entry description, based on the contents of the Type field.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursprungsbetrag des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the original amount of the customer ledger entry that this reminder line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Original Amount";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Restbetrag des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
                            ENU=Specifies the remaining amount of the customer ledger entry this reminder line is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag in der Währung an, die Sie auf dem Mahnungskopf angegeben haben.;
                            ENU=Specifies the amount in the currency that is represented by the currency code on the reminder header.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount }
 
     { 12  ;2   ;Field     ;
@@ -124,6 +136,7 @@
                            ENU=Reminder Level];
                 ToolTipML=[DEU=Gibt eine Nummer an, die die Mahnstufe anzeigt.;
                            ENU=Specifies a number that indicates the reminder level.];
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="No. of Reminders";
                 Visible=FALSE }
@@ -131,28 +144,23 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ der Mahnzeile an.;
                            ENU=Specifies the type of the reminder line.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Type";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the type of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to Document Type";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
+                           ENU=Specifies the number of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to Document No.";
                 Visible=FALSE }
-
-    { 5157804;2;Field     ;
-                SourceExpr="Entry Type" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Account No." }
-
-    { 5157803;2;Field     ;
-                SourceExpr="Our Account No." }
-
-    { 5157862;2;Field     ;
-                SourceExpr="Entry Comment" }
 
   }
   CODE
@@ -189,18 +197,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  28.05.15   Extended Application (Extension)
-                      - New Fields added
-      VAL  04.07.16   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

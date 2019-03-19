@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                                                               ENU=Created Date-Time] }
     { 4   ;   ;Created By User Name;Code50        ;CaptionML=[DEU=Erstellt von Benutzername;
                                                               ENU=Created By User Name] }
-    { 5   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 5   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    Editable=No }
     { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
@@ -67,7 +67,9 @@
     VAR
       SupportingAttachmentsTxt@1000 : TextConst 'DEU=Unterstützende Anhänge;ENU=Supporting Attachments';
       NotAvailableAttachmentMsg@1001 : TextConst 'DEU=Der Anhang ist nicht mehr verfügbar.;ENU=The attachment is no longer available.';
+      ClientTypeManagement@1077 : Codeunit 4;
 
+    [Internal]
     PROCEDURE NameDrillDown@13();
     VAR
       IncomingDocument@1001 : Record 130;
@@ -85,11 +87,15 @@
           IF NOT IncomingDocumentAttachment.GET("Incoming Document Entry No.","Line No.") THEN
             MESSAGE(NotAvailableAttachmentMsg)
           ELSE
-            IncomingDocumentAttachment.Export('',TRUE);
+            IF (Type = Type::Image) AND (ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone) THEN
+              PAGE.RUN(PAGE::"O365 Incoming Doc. Att. Pict.",IncomingDocumentAttachment)
+            ELSE
+              IncomingDocumentAttachment.Export(Name + '.' + "File Extension",TRUE);
         END
       END;
     END;
 
+    [External]
     PROCEDURE GetStyleTxt@4() : Text;
     BEGIN
       CASE "Attachment Type" OF
@@ -102,15 +108,19 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE InsertFromIncomingDocument@2(IncomingDocument@1000 : Record 130;VAR TempIncDocAttachmentOverview@1003 : TEMPORARY Record 137);
     VAR
       SortingOrder@1004 : Integer;
     BEGIN
       InsertMainAttachment(IncomingDocument,TempIncDocAttachmentOverview,SortingOrder);
       InsertLinkAddress(IncomingDocument,TempIncDocAttachmentOverview,SortingOrder);
-      InsertSupportingAttachments(IncomingDocument,TempIncDocAttachmentOverview,SortingOrder,TRUE);
+      InsertSupportingAttachments(
+        IncomingDocument,TempIncDocAttachmentOverview,SortingOrder,
+        IncomingDocument."Document Type" <> IncomingDocument."Document Type"::"Sales Invoice");
     END;
 
+    [External]
     PROCEDURE InsertSupportingAttachmentsFromIncomingDocument@1(IncomingDocument@1001 : Record 130;VAR TempIncDocAttachmentOverview@1000 : TEMPORARY Record 137);
     VAR
       SortingOrder@1002 : Integer;
@@ -125,25 +135,34 @@
       IF NOT IncomingDocument.GetMainAttachment(IncomingDocumentAttachment) THEN
         EXIT;
 
-      InsertFromIncomingDocumentAttachment(
-        TempIncDocAttachmentOverview,IncomingDocumentAttachment,SortingOrder,
-        TempIncDocAttachmentOverview."Attachment Type"::"Main Attachment",0);
+      IF IncomingDocument."Document Type" = IncomingDocument."Document Type"::"Sales Invoice" THEN
+        InsertFromIncomingDocumentAttachment(
+          TempIncDocAttachmentOverview,IncomingDocumentAttachment,SortingOrder,
+          TempIncDocAttachmentOverview."Attachment Type"::"Supporting Attachment",0)
+      ELSE
+        InsertFromIncomingDocumentAttachment(
+          TempIncDocAttachmentOverview,IncomingDocumentAttachment,SortingOrder,
+          TempIncDocAttachmentOverview."Attachment Type"::"Main Attachment",0);
     END;
 
     LOCAL PROCEDURE InsertSupportingAttachments@6(IncomingDocument@1000 : Record 130;VAR TempIncDocAttachmentOverview@1001 : TEMPORARY Record 137;VAR SortingOrder@1002 : Integer;IncludeGroupCaption@1004 : Boolean);
     VAR
       IncomingDocumentAttachment@1003 : Record 133;
+      Indentation2@1005 : Integer;
     BEGIN
       IF NOT IncomingDocument.GetAdditionalAttachments(IncomingDocumentAttachment) THEN
         EXIT;
 
       IF IncludeGroupCaption THEN
         InsertGroup(TempIncDocAttachmentOverview,IncomingDocument,SortingOrder,SupportingAttachmentsTxt);
-
+      IF IncomingDocument."Document Type" = IncomingDocument."Document Type"::"Sales Invoice" THEN
+        Indentation2 := 0
+      ELSE
+        Indentation2 := 1;
       REPEAT
         InsertFromIncomingDocumentAttachment(
           TempIncDocAttachmentOverview,IncomingDocumentAttachment,SortingOrder,
-          TempIncDocAttachmentOverview."Attachment Type"::"Supporting Attachment",1);
+          TempIncDocAttachmentOverview."Attachment Type"::"Supporting Attachment",Indentation2);
       UNTIL IncomingDocumentAttachment.NEXT = 0;
     END;
 
@@ -164,14 +183,14 @@
       TempIncDocAttachmentOverview.INSERT(TRUE);
     END;
 
-    LOCAL PROCEDURE InsertFromIncomingDocumentAttachment@7(VAR TempIncDocAttachmentOverview@1001 : TEMPORARY Record 137;IncomingDocumentAttachment@1000 : Record 133;VAR SortingOrder@1002 : Integer;AttachmentType@1003 : Option;Indentation@1004 : Integer);
+    LOCAL PROCEDURE InsertFromIncomingDocumentAttachment@7(VAR TempIncDocAttachmentOverview@1001 : TEMPORARY Record 137;IncomingDocumentAttachment@1000 : Record 133;VAR SortingOrder@1002 : Integer;AttachmentType@1003 : Option;Indentation2@1004 : Integer);
     BEGIN
       CLEAR(TempIncDocAttachmentOverview);
       TempIncDocAttachmentOverview.INIT;
       TempIncDocAttachmentOverview.TRANSFERFIELDS(IncomingDocumentAttachment);
       AssignSortingNo(TempIncDocAttachmentOverview,SortingOrder);
       TempIncDocAttachmentOverview."Attachment Type" := AttachmentType;
-      TempIncDocAttachmentOverview.Indentation := Indentation;
+      TempIncDocAttachmentOverview.Indentation := Indentation2;
       TempIncDocAttachmentOverview.INSERT(TRUE);
     END;
 

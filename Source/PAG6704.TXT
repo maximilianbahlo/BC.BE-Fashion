@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,16 +29,20 @@
 
     { 3   ;2   ;Field     ;
                 Name=Service Address;
+                ToolTipML=[DEU=Gibt die SMTP-Adresse des Bookings-Postfachs an.;
+                           ENU=Specifies the SMTP address of the Bookings mailbox.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=SmtpAddress }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Bookings-Postfachs an.;
+                           ENU=Specifies the name of the Bookings mailbox.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den vollständigen Namen des Bookings-Postfachs an.;
-                           ENU=Specifies the full name of the booking mailbox.];
+                           ENU=Specifies the full name of the Bookings mailbox.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Display Name" }
 
@@ -46,6 +50,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetMailboxes@1(VAR TempBookingMailbox@1000 : TEMPORARY Record 6704);
     BEGIN
       TempBookingMailbox.RESET;

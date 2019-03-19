@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -414,6 +414,9 @@
       { 5   ;3   ;Field     ;
                   CaptionML=[DEU=Konzernmandantencode;
                              ENU=Business Unit Code];
+                  ToolTipML=[DEU=Gibt den Code für den Konzernmandanten in einer Unternehmensgruppenstruktur an.;
+                             ENU=Specifies the code for the business unit, in a company group structure.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ClosePerBusUnit }
 
       { 13  ;3   ;Field     ;
@@ -613,10 +616,15 @@
     LOCAL PROCEDURE CheckDimPostingRules@6(VAR SelectedDim@1002 : Record 369) : Text[1024];
     VAR
       DefaultDim@1000 : Record 352;
-      s@1001 : Text[1024];
-      d@1004 : Text[1024];
+      ErrorText@1001 : Text[1024];
+      DimText@1004 : Text[1024];
       PrevAcc@1003 : Code[20];
+      Handled@1005 : Boolean;
     BEGIN
+      OnBeforeCheckDimPostingRules(SelectedDim,ErrorText,Handled);
+      IF Handled THEN
+        EXIT(ErrorText);
+
       DefaultDim.SETRANGE("Table ID",DATABASE::"G/L Account");
       DefaultDim.SETFILTER(
         "Value Posting",'%1|%2',
@@ -626,20 +634,20 @@
         REPEAT
           SelectedDim.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
           IF NOT SelectedDim.FIND('-') THEN BEGIN
-            IF STRPOS(d,DefaultDim."Dimension Code") < 1 THEN
-              d := d + ' ' + FORMAT(DefaultDim."Dimension Code");
+            IF STRPOS(DimText,DefaultDim."Dimension Code") < 1 THEN
+              DimText := DimText + ' ' + FORMAT(DefaultDim."Dimension Code");
             IF PrevAcc <> DefaultDim."No." THEN BEGIN
               PrevAcc := DefaultDim."No.";
-              IF s = '' THEN
-                s := Text020;
-              s := s + ' ' + FORMAT(DefaultDim."No.");
+              IF ErrorText = '' THEN
+                ErrorText := Text020;
+              ErrorText := ErrorText + ' ' + FORMAT(DefaultDim."No.");
             END;
           END;
           SelectedDim.SETRANGE("Dimension Code");
-        UNTIL (DefaultDim.NEXT = 0) OR (STRLEN(s) > MAXSTRLEN(s) - MAXSTRLEN(DefaultDim."No.") - STRLEN(Text021) - 1);
-      IF s <> '' THEN
-        s := COPYSTR(s + Text021 + d,1,MAXSTRLEN(s));
-      EXIT(s);
+        UNTIL (DefaultDim.NEXT = 0) OR (STRLEN(ErrorText) > MAXSTRLEN(ErrorText) - MAXSTRLEN(DefaultDim."No.") - STRLEN(Text021) - 1);
+      IF ErrorText <> '' THEN
+        ErrorText := COPYSTR(ErrorText + Text021 + DimText,1,MAXSTRLEN(ErrorText));
+      EXIT(ErrorText);
     END;
 
     LOCAL PROCEDURE IsInvtPeriodClosed@3() : Boolean;
@@ -647,11 +655,14 @@
       AccPeriod@1001 : Record 50;
       InvtPeriod@1000 : Record 5814;
     BEGIN
+      IF EndDateReq = 0D THEN
+        EXIT;
       AccPeriod.GET(EndDateReq + 1);
       AccPeriod.NEXT(-1);
       EXIT(InvtPeriod.IsInvtPeriodClosed(AccPeriod."Starting Date"));
     END;
 
+    [External]
     PROCEDURE InitializeRequestTest@5(EndDate@1000 : Date;GenJournalLine@1001 : Record 81;GLAccount@1002 : Record 15;CloseByBU@1003 : Boolean);
     BEGIN
       EndDateReq := EndDate;
@@ -669,6 +680,11 @@
     LOCAL PROCEDURE GroupSum@10() : Boolean;
     BEGIN
       EXIT(ClosePerGlobalDimOnly AND (ClosePerBusUnit OR ClosePerGlobalDim1));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDimPostingRules@9(SelectedDimension@1002 : Record 369;ErrorText@1000 : Text[1024];VAR Handled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

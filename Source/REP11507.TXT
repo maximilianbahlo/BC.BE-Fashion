@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -96,7 +96,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 4   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -409,6 +409,8 @@
                   Name=Sorting;
                   CaptionML=[DEU=Sortieren;
                              ENU=Sorting];
+                  ToolTipML=[DEU=Legt die Sortierreihenfolge fest.;
+                             ENU=Specifies the sorting order.];
                   OptionCaptionML=[DEU=Kreditor mit Gruppensumme,Chronologisch nach Lfd. Nr.;
                                    ENU=Vendor with Group Total,Chronological by Entry No.];
                   ApplicationArea=#Basic,#Suite;
@@ -418,6 +420,8 @@
                   Name=Layout;
                   CaptionML=[DEU=Layout;
                              ENU=Layout];
+                  ToolTipML=[DEU=Gibt das Layout des Berichts an. Wenn Sie "Standard" wählen, enthält der Bericht Zahlungen mit Beträge in Ihrer Landeswährung. Bei Auswahl von "FW-Beträge" werden die Beträge in der jeweiligen Fremdwährung angezeigt. Wenn Sie "Buchungsdaten" auswählen, enthält der Bericht Informationen wie die Buchungsgruppe und den Benutzer, der den Beleg gebucht hat.;
+                             ENU=Specifies the layout of the report. If you select Standard, the report lists payments with amounts in your local currency. If you select FCY Amounts, amounts are in the appropriate foreign currencies. If you select Posting, the report includes information such as the posting group and the user who posted the document.];
                   OptionCaptionML=[DEU=Standard,FW-Beträge,Buchungsdaten;
                                    ENU=Standard,FCY Amounts,Posting Info];
                   ApplicationArea=#Basic,#Suite;
@@ -580,7 +584,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

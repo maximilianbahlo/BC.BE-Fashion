@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,25 +23,29 @@
                 GroupType=Repeater }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Artikelkategoriecode an, zu dem der Produktgruppencode gehört.;
-                           ENU=Specifies the item category code to which this product group code belongs.];
+                ToolTipML=[DEU=Gibt die Kategorie an, zu der der Artikel gehört. Artikelkategorien enthalten auch alle zugeordneten Artikelattribute.;
+                           ENU=Specifies the category that the item belongs to. Item categories also contain any assigned item attributes.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item Category Code";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Produktgruppe an, die für den Artikel gilt.;
                            ENU=Specifies the code for the product group that applies to the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerklassencode für die Produktgruppe an.;
                            ENU=Specifies the warehouse class code for the product group.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Warehouse Class Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Produktgruppe an.;
                            ENU=Specifies the description of the product group.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

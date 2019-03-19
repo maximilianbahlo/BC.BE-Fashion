@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
                                                               ENU=ODataSelectClause] }
     { 3   ;   ;ODataFilterClause   ;BLOB          ;CaptionML=[DEU=ODataFilterClause;
                                                               ENU=ODataFilterClause] }
+    { 4   ;   ;ODataV4FilterClause ;BLOB          ;CaptionML=[DEU=ODataV4FilterClause;
+                                                              ENU=ODataV4FilterClause] }
   }
   KEYS
   {
@@ -31,6 +33,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetOdataSelectClause@1(ODataText@1000 : Text);
     VAR
       WriteStream@1001 : OutStream;
@@ -40,6 +43,7 @@
       WriteStream.WRITETEXT(ODataText);
     END;
 
+    [External]
     PROCEDURE GetOdataSelectClause@2() : Text;
     VAR
       ReadStream@1000 : InStream;
@@ -51,6 +55,7 @@
       EXIT(ODataText);
     END;
 
+    [External]
     PROCEDURE SetOdataFilterClause@4(ODataText@1000 : Text);
     VAR
       WriteStream@1001 : OutStream;
@@ -60,6 +65,17 @@
       WriteStream.WRITETEXT(ODataText);
     END;
 
+    [External]
+    PROCEDURE SetOdataV4FilterClause@7(ODataText@1000 : Text);
+    VAR
+      WriteStream@1001 : OutStream;
+    BEGIN
+      CLEAR(ODataV4FilterClause);
+      ODataV4FilterClause.CREATEOUTSTREAM(WriteStream);
+      WriteStream.WRITETEXT(ODataText);
+    END;
+
+    [External]
     PROCEDURE GetOdataFilterClause@3() : Text;
     VAR
       ReadStream@1000 : InStream;
@@ -67,6 +83,18 @@
     BEGIN
       CALCFIELDS(ODataFilterClause);
       ODataFilterClause.CREATEINSTREAM(ReadStream);
+      ReadStream.READTEXT(ODataText);
+      EXIT(ODataText);
+    END;
+
+    [External]
+    PROCEDURE GetOdataV4FilterClause@5() : Text;
+    VAR
+      ReadStream@1000 : InStream;
+      ODataText@1001 : Text;
+    BEGIN
+      CALCFIELDS(ODataV4FilterClause);
+      ODataV4FilterClause.CREATEINSTREAM(ReadStream);
       ReadStream.READTEXT(ODataText);
       EXIT(ODataText);
     END;

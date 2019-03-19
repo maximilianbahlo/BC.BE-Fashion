@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Serviceartikelprotok. löschen;
                                  ENU=Delete Service Item Log];
+                      ToolTipML=[DEU=Das Protokoll des Serviceaktivitäten löschen.;
+                                 ENU=Delete the log of service activities.];
+                      ApplicationArea=#Service;
                       Image=Delete;
                       OnAction=BEGIN
                                  REPORT.RUNMODAL(REPORT::"Delete Service Item Log",TRUE,FALSE,Rec);
@@ -50,13 +53,15 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Ereignisses an, das dem Serviceartikel zugeordnet ist.;
                            ENU=Specifies the number of the event associated with the service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No.";
                 Visible=ServiceItemNoVisible;
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die diesem Posten zugewiesene Nummer fest.;
-                           ENU=Specifies the number assigned to this entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
@@ -65,42 +70,50 @@
                            ENU=Description];
                 ToolTipML=[DEU=Gibt die Beschreibung des Ereignisses an, welches stattgefunden hat und mit dem Serviceartikel verbunden ist.;
                            ENU=Specifies the description of the event regarding service item that has taken place.];
+                ApplicationArea=#Service;
                 SourceExpr=ServLogMgt.ServItemEventDescription("Event No.");
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert des geänderten Felds an, nachdem das Ereignis erfolgt ist.;
                            ENU=Specifies the value of the field modified after the event takes place.];
+                ApplicationArea=#Service;
                 SourceExpr=After }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den vorherigen Wert des Felds an, nachdem das Ereignis erfolgt ist.;
                            ENU=Specifies the previous value of the field, modified after the event takes place.];
+                ApplicationArea=#Service;
                 SourceExpr=Before }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Belegart des Serviceartikels fest, die dem Ereignis zugeordnet ist, wie etwa Vertrag, Auftrag oder Angebot.;
                            ENU=Specifies the document type of the service item associated with the event, such as contract, order, or quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Type" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Ereignisses an, das dem Serviceartikel zugeordnet ist.;
                            ENU=Specifies the document number of the event associated with the service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum des Ereignisses an.;
                            ENU=Specifies the date of the event.];
+                ApplicationArea=#Service;
                 SourceExpr="Change Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit des Ereignisses an.;
                            ENU=Specifies the time of the event.];
+                ApplicationArea=#Service;
                 SourceExpr="Change Time" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die mit diesem Posten verknüpfte Benutzer-ID fest.;
-                           ENU=Specifies the user ID linked to this entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Service;
                 SourceExpr="User ID" }
 
     { 1900000007;0;Container;

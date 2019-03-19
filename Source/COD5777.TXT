@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       WhseActivLine@1003 : Record 5767;
       TableCaptionValue@1001 : Text[100];
 
+    [External]
     PROCEDURE SalesLineVerifyChange@1(VAR NewSalesLine@1000 : Record 37;VAR OldSalesLine@1001 : Record 37);
     BEGIN
       WITH NewSalesLine DO
@@ -125,6 +126,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SalesLineDelete@2(VAR SalesLine@1000 : Record 37);
     BEGIN
       IF WhseLinesExist(
@@ -141,6 +143,7 @@
           TableCaptionValue);
     END;
 
+    [External]
     PROCEDURE ServiceLineVerifyChange@15(VAR NewServiceLine@1000 : Record 5902;VAR OldServiceLine@1001 : Record 5902);
     VAR
       NewRecRef@1002 : RecordRef;
@@ -163,6 +166,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ServiceLineDelete@16(VAR ServiceLine@1000 : Record 5902);
     BEGIN
       IF WhseLinesExist(
@@ -190,6 +194,7 @@
         NewFieldRef.FIELDERROR(STRSUBSTNO(Text000,TableCaptionValue,NewRecRef.CAPTION));
     END;
 
+    [External]
     PROCEDURE PurchaseLineVerifyChange@3(VAR NewPurchLine@1000 : Record 39;VAR OldPurchLine@1001 : Record 39);
     BEGIN
       WITH NewPurchLine DO
@@ -301,6 +306,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE PurchaseLineDelete@4(VAR PurchLine@1000 : Record 39);
     BEGIN
       IF WhseLinesExist(
@@ -317,6 +323,7 @@
           TableCaptionValue);
     END;
 
+    [External]
     PROCEDURE TransLineVerifyChange@5(VAR NewTransLine@1000 : Record 5741;VAR OldTransLine@1001 : Record 5741);
     BEGIN
       WITH NewTransLine DO BEGIN
@@ -375,6 +382,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransLineDelete@10(VAR NewTransLine@1000 : Record 5741);
     BEGIN
       WITH NewTransLine DO BEGIN
@@ -391,6 +399,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE WhseLinesExist@6(SourceType@1000 : Integer;SourceSubType@1001 : Option;SourceNo@1002 : Code[20];SourceLineNo@1003 : Integer;SourceSublineNo@1004 : Integer;SourceQty@1007 : Decimal) : Boolean;
     VAR
       WhseRcptLine@1006 : Record 7317;
@@ -404,12 +413,7 @@
          ((SourceType = DATABASE::"Sales Line") AND (SourceSubType = 5) AND (SourceQty >= 0)) OR
          ((SourceType = DATABASE::"Transfer Line") AND (SourceSubType = 1))
       THEN BEGIN
-        WhseRcptLine.SETCURRENTKEY(
-          "Source Type","Source Subtype","Source No.","Source Line No.");
-        WhseRcptLine.SETRANGE("Source Type",SourceType);
-        WhseRcptLine.SETRANGE("Source Subtype",SourceSubType);
-        WhseRcptLine.SETRANGE("Source No.",SourceNo);
-        WhseRcptLine.SETRANGE("Source Line No.",SourceLineNo);
+        WhseRcptLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
         IF NOT WhseRcptLine.ISEMPTY THEN BEGIN
           TableCaptionValue := WhseRcptLine.TABLECAPTION;
           EXIT(TRUE);
@@ -423,25 +427,14 @@
          ((SourceType = DATABASE::"Transfer Line") AND (SourceSubType = 0)) OR
          ((SourceType = DATABASE::"Service Line") AND (SourceSubType = 1))
       THEN BEGIN
-        WhseShptLine.SETCURRENTKEY(
-          "Source Type","Source Subtype","Source No.","Source Line No.");
-        WhseShptLine.SETRANGE("Source Type",SourceType);
-        WhseShptLine.SETRANGE("Source Subtype",SourceSubType);
-        WhseShptLine.SETRANGE("Source No.",SourceNo);
-        WhseShptLine.SETRANGE("Source Line No.",SourceLineNo);
+        WhseShptLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
         IF NOT WhseShptLine.ISEMPTY THEN BEGIN
           TableCaptionValue := WhseShptLine.TABLECAPTION;
           EXIT(TRUE);
         END;
       END;
 
-      WhseActivLine.SETCURRENTKEY(
-        "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.");
-      WhseActivLine.SETRANGE("Source Type",SourceType);
-      WhseActivLine.SETRANGE("Source Subtype",SourceSubType);
-      WhseActivLine.SETRANGE("Source No.",SourceNo);
-      WhseActivLine.SETRANGE("Source Line No.",SourceLineNo);
-      WhseActivLine.SETRANGE("Source Subline No.",SourceSublineNo);
+      WhseActivLine.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSublineNo,TRUE);
       IF NOT WhseActivLine.ISEMPTY THEN BEGIN
         TableCaptionValue := WhseActivLine.TABLECAPTION;
         EXIT(TRUE);
@@ -451,6 +444,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ProdComponentVerifyChange@9(VAR NewProdOrderComp@1000 : Record 5407;VAR OldProdOrderComp@1001 : Record 5407);
     BEGIN
       WITH NewProdOrderComp DO
@@ -548,6 +542,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ProdComponentDelete@7(VAR ProdOrderComp@1000 : Record 5407);
     BEGIN
       IF WhseLinesExist(
@@ -564,6 +559,7 @@
           TableCaptionValue);
     END;
 
+    [External]
     PROCEDURE ItemLineVerifyChange@11(VAR NewItemJnlLine@1000 : Record 83;VAR OldItemJnlLine@1001 : Record 83);
     VAR
       AssemblyLine@1006 : Record 901;
@@ -683,6 +679,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ProdOrderLineVerifyChange@12(VAR NewProdOrderLine@1000 : Record 5406;VAR OldProdOrderLine@1001 : Record 5406);
     BEGIN
       WITH NewProdOrderLine DO
@@ -741,6 +738,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ProdOrderLineDelete@8(VAR ProdOrderLine@1000 : Record 5406);
     BEGIN
       WITH ProdOrderLine DO
@@ -758,6 +756,7 @@
             TableCaptionValue);
     END;
 
+    [External]
     PROCEDURE AssemblyLineVerifyChange@14(VAR NewAssemblyLine@1000 : Record 901;VAR OldAssemblyLine@1001 : Record 901);
     VAR
       Location@1002 : Record 14;
@@ -854,6 +853,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE AssemblyLineDelete@13(VAR AssemblyLine@1000 : Record 901);
     BEGIN
       IF AssemblyLine.Type <> AssemblyLine.Type::Item THEN
@@ -873,6 +873,7 @@
           TableCaptionValue);
     END;
 
+    [External]
     PROCEDURE CalcNextLevelProdOutput@18(ProdOrderComp@1000 : Record 5407) : Decimal;
     VAR
       Item@1001 : Record 27;
@@ -888,20 +889,13 @@
       ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrderComp."Prod. Order No.");
       ProdOrderLine.SETRANGE("Item No.",ProdOrderComp."Item No.");
       ProdOrderLine.SETRANGE("Planning Level Code",ProdOrderComp."Planning Level Code");
-
       IF ProdOrderLine.FINDFIRST THEN BEGIN
-        WhseEntry.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
-        WhseEntry.SETRANGE("Source Type",DATABASE::"Item Journal Line");
-        WhseEntry.SETRANGE("Source Subtype",5); // Output Journal
-        WhseEntry.SETRANGE("Source No.",ProdOrderLine."Prod. Order No.");
-        WhseEntry.SETRANGE("Source Line No.",ProdOrderLine."Line No.");
+        WhseEntry.SetSourceFilter(
+          DATABASE::"Item Journal Line",5,ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.",TRUE); // Output Journal
         WhseEntry.SETRANGE("Reference No.",ProdOrderLine."Prod. Order No.");
         WhseEntry.SETRANGE("Item No.",ProdOrderLine."Item No.");
-
-        IF WhseEntry.FINDSET THEN
-          REPEAT
-            OutputBase += WhseEntry.Quantity;
-          UNTIL WhseEntry.NEXT = 0;
+        WhseEntry.CALCSUMS(Quantity);
+        OutputBase := WhseEntry.Quantity;
       END;
 
       EXIT(OutputBase);

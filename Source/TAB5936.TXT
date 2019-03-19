@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertServSalesDocument@2(ServDocType@1000 : 'Order,Contract';ServDocNo@1001 : Code[20];SalesDocType@1002 : 'Invoice,Credit Memo,Posted Invoice,Posted Credit Memo';SalesDocNo@1003 : Code[20]);
     VAR
       ServDocReg@1004 : Record 5936;
@@ -56,6 +57,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostServSalesDocument@1(SalesDocType@1000 : 'Sales Invoice,Posted Sales Invoice,Credit Memo,Posted Credit Memo';SalesDocNo@1001 : Code[20];InvoiceNo@1002 : Code[20]);
     VAR
       ServDocReg@1003 : Record 5936;
@@ -80,6 +82,7 @@
         UNTIL ServDocReg.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ServiceDocument@3(SalesDocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order';SalesDocNo@1001 : Code[20];VAR ServTable@1002 : Integer;VAR ServDocNo@1003 : Code[20]) : Boolean;
     VAR
       ServDocReg@1004 : Record 5936;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,OPP11.00,FN7.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,10 +73,10 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 2;
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
-    { 17  ;   ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+    { 17  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
                                                               ENU=Customer Posting Group] }
-    { 18  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 18  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
     { 19  ;   ;VAT Registration No.;Text20        ;CaptionML=[DEU=USt-IdNr.;
@@ -155,11 +155,11 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 37  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 37  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 38  ;   ;Pre-Assigned No. Series;Code10     ;TableRelation="No. Series";
+    { 38  ;   ;Pre-Assigned No. Series;Code20     ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Zugeordnete Nr.-Serie;
                                                               ENU=Pre-Assigned No. Series] }
     { 39  ;   ;Pre-Assigned No.    ;Code20        ;CaptionML=[DEU=Zugeordnete Nr.;
@@ -172,7 +172,7 @@
                                                               ENU=Tax Area Code] }
     { 42  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 43  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 43  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
     { 44  ;   ;Add. Fee per Line   ;Decimal       ;FieldClass=FlowField;
@@ -189,19 +189,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5079200;;Canceled            ;Boolean       ;InitValue=No;
-                                                   CaptionML=[DEU=Storniert;
-                                                              ENU=Canceled];
-                                                   Description=FN }
-    { 5079201;;Canceled by         ;Code50        ;CaptionML=[DEU=Storniert von;
-                                                              ENU=Canceled by];
-                                                   Description=FN }
-    { 5079202;;Canceling Date      ;Date          ;CaptionML=[DEU=Stornodatum;
-                                                              ENU=Canceling Date];
-                                                   Description=FN }
-    { 5157840;;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
-                                                   CaptionML=[DEU=Verkäufercode;
-                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -221,6 +208,7 @@
       ReminderTxt@1004 : TextConst 'DEU=Registrierte Mahnung;ENU=Issued Reminder';
       SuppresSendDialogQst@1000 : TextConst 'DEU=Möchten Sie den Sendedialog unterdrücken?;ENU=Do you want to suppress send dialog?';
 
+    [Internal]
     PROCEDURE PrintRecords@1(ShowRequestForm@1000 : Boolean;SendAsEmail@1002 : Boolean;HideDialog@1003 : Boolean);
     VAR
       DocumentSendingProfile@1005 : Record 60;
@@ -247,6 +235,7 @@
           IssuedReminderHeaderToSend."Customer No.",ShowRequestForm);
     END;
 
+    [External]
     PROCEDURE Navigate@2();
     VAR
       NavigateForm@1000 : Page 344;
@@ -255,16 +244,19 @@
       NavigateForm.RUN;
     END;
 
+    [External]
     PROCEDURE IncrNoPrinted@3();
     BEGIN
       ReminderIssue.IncrNoPrinted(Rec);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@4();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"No."));
     END;
 
+    [External]
     PROCEDURE CalculateLineFeeVATAmount@1000() : Decimal;
     VAR
       IssuedReminderLine@1000 : Record 298;
@@ -276,101 +268,7 @@
       EXIT(IssuedReminderLine."VAT Amount");
     END;
 
-    PROCEDURE "###Fashion###"@5079202();
     BEGIN
-    END;
-
-    PROCEDURE CancelReminder_FN@5079201(VAR IssuedReminderHeader_PT@5079200 : Record 297) : Boolean;
-    VAR
-      RemFinChargeEntry_LT@5079203 : Record 300;
-      RemFinChargeEntryCheckLevel_LT@5079202 : Record 300;
-      CustLedgerEntry_LT@5079201 : Record 21;
-    BEGIN
-      // Fashion...
-      IF IssuedReminderHeader_PT."Interest Posted" OR IssuedReminderHeader_PT."Additional Fee Posted" OR
-        IssuedReminderHeader_PT.Canceled
-      THEN
-        EXIT(FALSE);
-
-      RemFinChargeEntry_LT.RESET;
-      RemFinChargeEntry_LT.SETCURRENTKEY(Type,"No.");
-      RemFinChargeEntry_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type::Reminder);
-      RemFinChargeEntry_LT.SETRANGE("No.",IssuedReminderHeader_PT."No.");
-      IF RemFinChargeEntry_LT.FIND('-') THEN BEGIN
-        REPEAT
-          RemFinChargeEntryCheckLevel_LT.RESET;
-          RemFinChargeEntryCheckLevel_LT.SETCURRENTKEY("Customer Entry No.",Type);
-          RemFinChargeEntryCheckLevel_LT.SETRANGE("Customer Entry No.",RemFinChargeEntry_LT."Customer Entry No.");
-          RemFinChargeEntryCheckLevel_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type);
-          RemFinChargeEntryCheckLevel_LT.SETRANGE(Canceled,FALSE);
-          RemFinChargeEntryCheckLevel_LT.FINDLAST;
-          IF RemFinChargeEntryCheckLevel_LT."Entry No." <> RemFinChargeEntry_LT."Entry No." THEN
-            EXIT(FALSE);
-        UNTIL RemFinChargeEntry_LT.NEXT = 0;
-
-        RemFinChargeEntry_LT.RESET;
-        RemFinChargeEntry_LT.SETCURRENTKEY(Type,"No.");
-        RemFinChargeEntry_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type::Reminder);
-        RemFinChargeEntry_LT.SETRANGE("No.",IssuedReminderHeader_PT."No.");
-        RemFinChargeEntry_LT.FIND('-');
-        REPEAT
-          RemFinChargeEntry_LT.Canceled := TRUE;
-          RemFinChargeEntry_LT."Canceled by" := USERID;
-          RemFinChargeEntry_LT."Canceling Date" := WORKDATE;
-          RemFinChargeEntry_LT.MODIFY;
-
-          CustLedgerEntry_LT.GET(RemFinChargeEntry_LT."Customer Entry No.");
-          IF CustLedgerEntry_LT."Last Issued Reminder Level" > 0 THEN BEGIN
-            CustLedgerEntry_LT."Last Issued Reminder Level" := CustLedgerEntry_LT."Last Issued Reminder Level" - 1;
-            CustLedgerEntry_LT.MODIFY;
-          END;
-        UNTIL RemFinChargeEntry_LT.NEXT = 0;
-
-        IssuedReminderHeader_PT.Canceled := TRUE;
-        IssuedReminderHeader_PT."Canceled by" := USERID;
-        IssuedReminderHeader_PT."Canceling Date" := WORKDATE;
-        IssuedReminderHeader_PT.MODIFY;
-        EXIT(TRUE);
-      END ELSE
-        EXIT(FALSE);
-      // ...Fashion
-    END;
-
-    PROCEDURE CallCancelReminder_FN@5079200(VAR IssuedReminderHeader_PT@5079200 : Record 297);
-    VAR
-      CanceledReminders_L@5079202 : Integer;
-      RemindersToCancel_L@5079201 : Integer;
-      Text001_L@5079204 : TextConst 'DEU=Storniere %1 Mahnung(en). Fortfahren?;ENU=Canceling %1 reminder(s). Continue?';
-      Text002_L@5079203 : TextConst 'DEU=%1 von %2 Mahnungen storniert.;ENU=%1 from %2 reminders canceled.';
-    BEGIN
-      // Fashion...
-      IF IssuedReminderHeader_PT.FIND('-') THEN BEGIN
-        RemindersToCancel_L := IssuedReminderHeader_PT.COUNT;
-        IF NOT CONFIRM(Text001_L,FALSE,RemindersToCancel_L) THEN
-          EXIT;
-        REPEAT
-          IF CancelReminder_FN(IssuedReminderHeader_PT) THEN
-            CanceledReminders_L := CanceledReminders_L + 1;
-        UNTIL IssuedReminderHeader_PT.NEXT = 0;
-
-        COMMIT;
-        MESSAGE(Text002_L,CanceledReminders_L,RemindersToCancel_L);
-      END;
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,18 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052,NAVDACH10.00.00.15052;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
     TableNo=38;
     OnRun=VAR
-            OldPurchCommentLine@1001 : Record 43;
             Vend@1002 : Record 23;
+            PurchCommentLine@1006 : Record 43;
+            PurchCalcDiscByType@1007 : Codeunit 66;
             ApprovalsMgmt@1000 : Codeunit 1535;
+            ArchiveManagement@1001 : Codeunit 5063;
             RecordLinkManagement@1004 : Codeunit 447;
+            PurchLineReserve@1005 : Codeunit 99000834;
             ShouldRedistributeInvoiceAmount@1003 : Boolean;
           BEGIN
             TESTFIELD("Document Type","Document Type"::Quote);
@@ -24,52 +27,16 @@
             Vend.GET("Buy-from Vendor No.");
             Vend.CheckBlockedVendOnDocs(Vend,FALSE);
 
-            PurchOrderHeader := Rec;
-            PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
-            PurchOrderHeader."No. Printed" := 0;
-            PurchOrderHeader.Status := PurchOrderHeader.Status::Open;
-            PurchOrderHeader."No." := '';
-            PurchOrderHeader."Quote No." := "No.";
-
-            PurchOrderLine.LOCKTABLE;
-            PurchOrderHeader.INSERT(TRUE);
-
-            PurchOrderHeader."Order Date" := "Order Date";
-            IF "Posting Date" <> 0D THEN
-              PurchOrderHeader."Posting Date" := "Posting Date";
-            PurchOrderHeader."Document Date" := "Document Date";
-            PurchOrderHeader."Expected Receipt Date" := "Expected Receipt Date";
-            PurchOrderHeader."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            PurchOrderHeader."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            PurchOrderHeader."Dimension Set ID" := "Dimension Set ID";
-
-            PurchOrderHeader."Location Code" := "Location Code";
-            PurchOrderHeader."Inbound Whse. Handling Time" := "Inbound Whse. Handling Time";
-            PurchOrderHeader."Ship-to Name" := "Ship-to Name";
-            PurchOrderHeader."Ship-to Name 2" := "Ship-to Name 2";
-            PurchOrderHeader."Ship-to Address" := "Ship-to Address";
-            PurchOrderHeader."Ship-to Address 2" := "Ship-to Address 2";
-            PurchOrderHeader."Ship-to City" := "Ship-to City";
-            PurchOrderHeader."Ship-to Post Code" := "Ship-to Post Code";
-            PurchOrderHeader."Ship-to County" := "Ship-to County";
-            PurchOrderHeader."Ship-to Country/Region Code" := "Ship-to Country/Region Code";
-            PurchOrderHeader."Ship-to Contact" := "Ship-to Contact";
-
-            PurchOrderHeader."Prepayment %" := Vend."Prepayment %";
-            IF PurchOrderHeader."Posting Date" = 0D THEN
-              PurchOrderHeader."Posting Date" := WORKDATE;
-
-            PurchOrderHeader.MODIFY;
+            CreatePurchHeader(Rec,Vend."Prepayment %");
 
             PurchQuoteLine.SETRANGE("Document Type","Document Type");
             PurchQuoteLine.SETRANGE("Document No.","No.");
-
             IF PurchQuoteLine.FINDSET THEN
               REPEAT
                 PurchOrderLine := PurchQuoteLine;
                 PurchOrderLine."Document Type" := PurchOrderHeader."Document Type";
                 PurchOrderLine."Document No." := PurchOrderHeader."No.";
-                ReservePurchLine.TransferPurchLineToPurchLine(
+                PurchLineReserve.TransferPurchLineToPurchLine(
                   PurchQuoteLine,PurchOrderLine,PurchQuoteLine."Outstanding Qty. (Base)");
                 PurchOrderLine."Shortcut Dimension 1 Code" := PurchQuoteLine."Shortcut Dimension 1 Code";
                 PurchOrderLine."Shortcut Dimension 2 Code" := PurchQuoteLine."Shortcut Dimension 2 Code";
@@ -79,10 +46,11 @@
                 PrepmtMgt.SetPurchPrepaymentPct(PurchOrderLine,PurchOrderHeader."Posting Date");
                 PurchOrderLine.VALIDATE("Prepayment %");
                 PurchOrderLine.DefaultDeferralCode;
-
+                OnBeforeInsertPurchOrderLine(PurchOrderLine,PurchOrderHeader,PurchQuoteLine,Rec);
                 PurchOrderLine.INSERT;
+                OnAfterInsertPurchOrderLine(PurchQuoteLine,PurchOrderLine);
 
-                ReservePurchLine.VerifyQuantity(PurchOrderLine,PurchQuoteLine);
+                PurchLineReserve.VerifyQuantity(PurchOrderLine,PurchQuoteLine);
               UNTIL PurchQuoteLine.NEXT = 0;
 
             PurchSetup.GET;
@@ -98,39 +66,10 @@
               PurchOrderHeader.MODIFY;
             END;
 
-            PurchCommentLine.SETRANGE("Document Type","Document Type");
-            PurchCommentLine.SETRANGE("No.","No.");
-            IF NOT PurchCommentLine.ISEMPTY THEN BEGIN
-              PurchCommentLine.LOCKTABLE;
-              IF PurchCommentLine.FINDSET THEN
-                REPEAT
-                  OldPurchCommentLine := PurchCommentLine;
-                  PurchCommentLine.DELETE;
-                  PurchCommentLine."Document Type" := PurchOrderHeader."Document Type";
-                  PurchCommentLine."No." := PurchOrderHeader."No.";
-                  PurchCommentLine.INSERT;
-                  PurchCommentLine := OldPurchCommentLine;
-                UNTIL PurchCommentLine.NEXT = 0;
-            END;
+            PurchCommentLine.CopyComments("Document Type",PurchOrderHeader."Document Type","No.",PurchOrderHeader."No.");
             RecordLinkManagement.CopyLinks(Rec,PurchOrderHeader);
 
-            ItemChargeAssgntPurch.RESET;
-            ItemChargeAssgntPurch.SETRANGE("Document Type","Document Type");
-            ItemChargeAssgntPurch.SETRANGE("Document No.","No.");
-
-            WHILE ItemChargeAssgntPurch.FINDFIRST DO BEGIN
-              ItemChargeAssgntPurch.DELETE;
-              ItemChargeAssgntPurch."Document Type" := PurchOrderHeader."Document Type";
-              ItemChargeAssgntPurch."Document No." := PurchOrderHeader."No.";
-              IF NOT (ItemChargeAssgntPurch."Applies-to Doc. Type" IN
-                      [ItemChargeAssgntPurch."Applies-to Doc. Type"::Receipt,
-                       ItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Shipment"])
-              THEN BEGIN
-                ItemChargeAssgntPurch."Applies-to Doc. Type" := PurchOrderHeader."Document Type";
-                ItemChargeAssgntPurch."Applies-to Doc. No." := PurchOrderHeader."No.";
-              END;
-              ItemChargeAssgntPurch.INSERT;
-            END;
+            AssignItemCharges("Document Type","No.",PurchOrderHeader."Document Type",PurchOrderHeader."No.");
 
             ApprovalsMgmt.CopyApprovalEntryQuoteToOrder(RECORDID,PurchOrderHeader."No.",PurchOrderHeader.RECORDID);
             ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
@@ -142,7 +81,6 @@
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               PurchCalcDiscByType.ResetRecalculateInvoiceDisc(PurchOrderHeader);
-            COMMIT;
           END;
 
   }
@@ -152,17 +90,78 @@
       PurchQuoteLine@1000 : Record 39;
       PurchOrderHeader@1001 : Record 38;
       PurchOrderLine@1002 : Record 39;
-      PurchCommentLine@1003 : Record 43;
-      ItemChargeAssgntPurch@1004 : Record 5805;
       PurchSetup@1008 : Record 312;
-      ReservePurchLine@1006 : Codeunit 99000834;
       PrepmtMgt@1007 : Codeunit 441;
-      PurchCalcDiscByType@1005 : Codeunit 66;
-      ArchiveManagement@1010 : Codeunit 5063;
 
+    LOCAL PROCEDURE CreatePurchHeader@2(PurchHeader@1000 : Record 38;PrepmtPercent@1001 : Decimal);
+    BEGIN
+      WITH PurchHeader DO BEGIN
+        PurchOrderHeader := PurchHeader;
+        PurchOrderHeader."Document Type" := PurchOrderHeader."Document Type"::Order;
+        PurchOrderHeader."No. Printed" := 0;
+        PurchOrderHeader.Status := PurchOrderHeader.Status::Open;
+        PurchOrderHeader."No." := '';
+        PurchOrderHeader."Quote No." := "No.";
+
+        PurchOrderLine.LOCKTABLE;
+        PurchOrderHeader.INSERT(TRUE);
+
+        PurchOrderHeader."Order Date" := "Order Date";
+        IF "Posting Date" <> 0D THEN
+          PurchOrderHeader."Posting Date" := "Posting Date";
+
+        PurchOrderHeader.InitFromPurchHeader(PurchHeader);
+        PurchOrderHeader."Inbound Whse. Handling Time" := "Inbound Whse. Handling Time";
+
+        PurchOrderHeader."Prepayment %" := PrepmtPercent;
+        IF PurchOrderHeader."Posting Date" = 0D THEN
+          PurchOrderHeader."Posting Date" := WORKDATE;
+        OnBeforeInsertPurchOrderHeader(PurchOrderHeader,PurchHeader);
+        PurchOrderHeader.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE AssignItemCharges@3(FromDocType@1001 : Option;FromDocNo@1002 : Code[20];ToDocType@1004 : Option;ToDocNo@1003 : Code[20]);
+    VAR
+      ItemChargeAssgntPurch@1000 : Record 5805;
+    BEGIN
+      ItemChargeAssgntPurch.RESET;
+      ItemChargeAssgntPurch.SETRANGE("Document Type",FromDocType);
+      ItemChargeAssgntPurch.SETRANGE("Document No.",FromDocNo);
+      WHILE ItemChargeAssgntPurch.FINDFIRST DO BEGIN
+        ItemChargeAssgntPurch.DELETE;
+        ItemChargeAssgntPurch."Document Type" := PurchOrderHeader."Document Type";
+        ItemChargeAssgntPurch."Document No." := PurchOrderHeader."No.";
+        IF NOT (ItemChargeAssgntPurch."Applies-to Doc. Type" IN
+                [ItemChargeAssgntPurch."Applies-to Doc. Type"::Receipt,
+                 ItemChargeAssgntPurch."Applies-to Doc. Type"::"Return Shipment"])
+        THEN BEGIN
+          ItemChargeAssgntPurch."Applies-to Doc. Type" := ToDocType;
+          ItemChargeAssgntPurch."Applies-to Doc. No." := ToDocNo;
+        END;
+        ItemChargeAssgntPurch.INSERT;
+      END;
+    END;
+
+    [External]
     PROCEDURE GetPurchOrderHeader@1(VAR PurchHeader@1000 : Record 38);
     BEGIN
       PurchHeader := PurchOrderHeader;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchOrderHeader@7(VAR PurchOrderHeader@1000 : Record 38;PurchQuoteHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchOrderLine@8(VAR PurchOrderLine@1004 : Record 39;PurchOrderHeader@1003 : Record 38;PurchQuoteLine@1002 : Record 39;PurchQuoteHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertPurchOrderLine@9(VAR PurchaseQuoteLine@1000 : Record 39;VAR PurchaseOrderLine@1001 : Record 39);
+    BEGIN
     END;
 
     BEGIN

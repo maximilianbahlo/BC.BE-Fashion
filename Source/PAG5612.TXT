@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,8 +73,8 @@
                       Name=Custom1;
                       CaptionML=[DEU=Sonder-AfA;
                                  ENU=Custom 1];
-                      ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Sonder-AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
-                                 ENU=Specifies whether custom 1 entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Sonderabschreibungswerte zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to custom 1 values.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5623;
                       RunPageLink=Code=FIELD(Code),
@@ -84,8 +84,8 @@
                       Name=Custom2;
                       CaptionML=[DEU=&Benutzerdef. 2;
                                  ENU=C&ustom 2];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilung, die auf benutzerdefinierte Werte zutrifft.;
-                                 ENU=View or edit the FA allocation that apply to custom values.];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Sonder-AfA-Werte zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to custom 2 values.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5623;
                       RunPageLink=Code=FIELD(Code),
@@ -95,8 +95,8 @@
                       Name=Disposal;
                       CaptionML=[DEU=&Verkauf;
                                  ENU=Disp&osal];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilung, die auf Abgänge zutrifft.;
-                                 ENU=View or edit the FA allocation that apply to disposals.];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Abgänge zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to disposals.];
                       ApplicationArea=#FixedAssets;
                       RunObject=Page 5623;
                       RunPageLink=Code=FIELD(Code),
@@ -169,8 +169,8 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für die Anlagenbuchungsgruppe an.;
-                           ENU=Specifies a fixed asset posting group code.];
+                ToolTipML=[DEU=Gibt den Code für das Sachkonto an, in dem Anlageausgaben und -kosten gebucht werden, wenn die Anlagenkarte diesen Code enthält.;
+                           ENU=Specifies the code for the G/L account that fixed asset expenses and costs are posted to when the fixed asset card contains this code.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr=Code }
 
@@ -263,10 +263,6 @@
                            ENU=Specifies the general ledger account number to post any losses to when you dispose of fixed assets in this posting group.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Losses Acc. on Disposal" }
-
-    { 5483221;2;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr="Losses Acc. on Scrapping" }
 
     { 1907531001;1;Group  ;
                 CaptionML=[DEU=Gegenkonto;
@@ -387,17 +383,6 @@
                            ENU=Specifies the G/L account number to which to post assets' book value, when you dispose of fixed assets at a loss on book value.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Book Val. Acc. on Disp. (Loss)" }
-
-    { 5483222;2;Group     ;
-                CaptionML=[DEU=Kto. Buchwert b. Verschr.;
-                           ENU=Book Value Acc. on Disposal];
-                GroupType=Group }
-
-    { 5483223;3;Field     ;
-                CaptionML=[DEU=Verlustkonto;
-                           ENU=Loss Account];
-                ApplicationArea=#FixedAssets;
-                SourceExpr="Book Val. Acc. on Scrap (Loss)" }
 
     { 1905646001;1;Group  ;
                 CaptionML=[DEU=Verteilung;
@@ -520,15 +505,6 @@
       Text19080001@19069732 : TextConst 'DEU=Verteilt %;ENU=Allocated %';
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

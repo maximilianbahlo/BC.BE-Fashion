@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       Body@1003 : Text;
       Count@1000 : Integer;
 
+    [External]
     PROCEDURE Add@2(FileUrl@1000 : Text;FileName@1001 : Text;BodyText@1002 : Text);
     BEGIN
       IF UrlString <> '' THEN BEGIN
@@ -34,11 +35,13 @@
       Count -= 1;
     END;
 
+    [External]
     PROCEDURE Ready@3() : Boolean;
     BEGIN
       EXIT(Count < 1);
     END;
 
+    [External]
     PROCEDURE Done@5();
     BEGIN
       Count := 0;
@@ -47,16 +50,19 @@
       Body := '';
     END;
 
+    [External]
     PROCEDURE GetUrl@8() : Text;
     BEGIN
       EXIT(UrlString);
     END;
 
+    [External]
     PROCEDURE GetName@9() : Text;
     BEGIN
       EXIT(NameString);
     END;
 
+    [Internal]
     PROCEDURE GetBody@6() : Text;
     VAR
       MailMgt@1000 : Codeunit 9520;
@@ -64,6 +70,7 @@
       EXIT(MailMgt.ImageBase64ToUrl(Body));
     END;
 
+    [External]
     PROCEDURE IncrementCount@4(NewCount@1000 : Integer);
     BEGIN
       Count += NewCount;

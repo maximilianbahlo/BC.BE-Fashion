@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,12 +25,9 @@
 
     LOCAL PROCEDURE FilterReservFor@9(VAR FilterReservEntry@1000 : Record 337;JobJnlLine@1001 : Record 210);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Job Journal Line");
-      FilterReservEntry.SETRANGE("Source Subtype",JobJnlLine."Entry Type");
-      FilterReservEntry.SETRANGE("Source ID",JobJnlLine."Journal Template Name");
-      FilterReservEntry.SETRANGE("Source Batch Name",JobJnlLine."Journal Batch Name");
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",0);
-      FilterReservEntry.SETRANGE("Source Ref. No.",JobJnlLine."Line No.");
+      FilterReservEntry.SetSourceFilter(
+        DATABASE::"Job Journal Line",JobJnlLine."Entry Type",JobJnlLine."Journal Template Name",JobJnlLine."Line No.",FALSE);
+      FilterReservEntry.SetSourceFilter2(JobJnlLine."Journal Batch Name",0);
     END;
 
     LOCAL PROCEDURE FindReservEntry@1(JobJnlLine@1000 : Record 210;VAR ReservEntry@1001 : Record 337) : Boolean;
@@ -46,12 +43,11 @@
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
       FilterReservFor(ReservEntry,JobJnlLine);
-      ReservEntry.SETRANGE("Serial No."); // Ignore Serial No
-      ReservEntry.SETRANGE("Lot No."); // Ignore Lot No
-
+      ReservEntry.ClearTrackingFilter;
       EXIT(NOT ReservEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE VerifyChange@62(VAR NewJobJnlLine@1000 : Record 210;VAR OldJobJnlLine@1001 : Record 210);
     VAR
       JobJnlLine@1005 : Record 210;
@@ -122,8 +118,7 @@
 
       IF HasError THEN BEGIN
         FindReservEntry(NewJobJnlLine,TempReservEntry);
-        TempReservEntry.SETRANGE("Serial No.");
-        TempReservEntry.SETRANGE("Lot No.");
+        TempReservEntry.ClearTrackingFilter;
 
         PointerChanged := (NewJobJnlLine."Job No." <> OldJobJnlLine."Job No.") OR
           (NewJobJnlLine."Entry Type" <> OldJobJnlLine."Entry Type") OR
@@ -145,6 +140,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@3(VAR NewJobJnlLine@1001 : Record 210;VAR OldJobJnlLine@1000 : Record 210);
     VAR
       JobJnlLine@1002 : Record 210;
@@ -166,6 +162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RenameLine@10(VAR NewJobJnlLine@1000 : Record 210;VAR OldJobJnlLine@1001 : Record 210);
     BEGIN
       ReservEngineMgt.RenamePointer(DATABASE::"Job Journal Line",
@@ -181,6 +178,7 @@
         NewJobJnlLine."Line No.");
     END;
 
+    [External]
     PROCEDURE DeleteLineConfirm@20(VAR JobJnlLine@1000 : Record 210) : Boolean;
     BEGIN
       WITH JobJnlLine DO BEGIN
@@ -195,6 +193,7 @@
       EXIT(DeleteItemTracking);
     END;
 
+    [External]
     PROCEDURE DeleteLine@2(VAR JobJnlLine@1000 : Record 210);
     BEGIN
       WITH JobJnlLine DO
@@ -206,6 +205,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE CallItemTracking@14(VAR JobJnlLine@1000 : Record 210;IsReclass@1003 : Boolean);
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -219,6 +219,7 @@
       ItemTrackingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE TransJobJnlLineToItemJnlLine@35(VAR JobJnlLine@1000 : Record 210;VAR ItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal) : Decimal;
     VAR
       OldReservEntry@1003 : Record 337;
@@ -229,18 +230,14 @@
       // Handle Item Tracking on drop shipment:
       CLEAR(CreateReservEntry);
 
-      ItemJnlLine.TESTFIELD("Item No.",JobJnlLine."No.");
-      ItemJnlLine.TESTFIELD("Variant Code",JobJnlLine."Variant Code");
-      ItemJnlLine.TESTFIELD("Location Code",JobJnlLine."Location Code");
+      ItemJnlLine.TestItemFields(JobJnlLine."No.",JobJnlLine."Variant Code",JobJnlLine."Location Code");
 
       IF TransferQty = 0 THEN
         EXIT;
 
       IF ReservEngineMgt.InitRecordSet(OldReservEntry) THEN
         REPEAT
-          OldReservEntry.TESTFIELD("Item No.",JobJnlLine."No.");
-          OldReservEntry.TESTFIELD("Variant Code",JobJnlLine."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",JobJnlLine."Location Code");
+          OldReservEntry.TestItemFields(JobJnlLine."No.",JobJnlLine."Variant Code",JobJnlLine."Location Code");
 
           TransferQty := CreateReservEntry.TransferReservEntry(DATABASE::"Item Journal Line",
               ItemJnlLine."Entry Type",ItemJnlLine."Journal Template Name",

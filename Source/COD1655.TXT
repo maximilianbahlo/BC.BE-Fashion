@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     VAR
       WelcomeTxt@1045 : TextConst 'DEU=Die Einrichtung ist abgeschlossen. Willkommen bei Ihrem Unternehmenspostfach in Outlook!;ENU=We are all set up. Welcome to Your Business Inbox in Outlook!';
       FirstHeaderTxt@1006 : TextConst 'DEU=Erledigen Sie Ihre Geschäfte, ohne Outlook zu verlassen.;ENU=Get your business done without leaving Outlook';
-      FirstParagraph_Part1Txt@1005 : TextConst '@@@="%1 = Application Name(Marketing), %2 - Application Name(Full)";DEU=Mit %1 können Sie Ihre Geschäfte direkt in Microsoft Outlook erledigen. Die ersten Schritte in Outlook oder der Outlook Web App sind einfach. Öffnen Sie das Add-In %2 aus einer E-Mail, die Sie von einem Geschäftskontakt erhalten haben, oder aus einer der Demo-E-Mails, die wir Ihnen senden.;ENU=With %1, your business comes to you directly in Microsoft Outlook. Getting started in Outlook or the Outlook Web App is easy. Just open the %2 add-in from an email message that a business contact sends you or in one of the demo emails that we send to your inbox.';
+      FirstParagraph_Part1Txt@1005 : TextConst '@@@="%1 = Application Name(Marketing), %2 - Application Name(Full)";DEU=Mit %1 können Sie Ihre Geschäfte direkt in Microsoft Outlook erledigen. Die ersten Schritte in Outlook oder der Outlook Web App sind einfach. Öffnen Sie das Add-In %2 aus einer E-Mail, die Sie von einem Geschäftskontakt erhalten haben, und arbeiten Sie ohne Outlook zu verlassen, mit Ihren Geschäftsdaten.;ENU=With %1, your business comes to you directly in Microsoft Outlook. Getting started in Outlook or the Outlook Web App is easy. Just open the %2 add-in from an email message that a business contact sends you and work with your business data without leaving Outlook.';
       FirstParagraph_Part2Txt@1046 : TextConst 'DEU=Führen Sie die folgenden Schritte aus, um zu sehen, wie einfach Sie Belege erstellen und an Ihre Geschäftskontakte senden können.;ENU=Use the steps below to see how easily you can create and send documents for your business contacts.';
       GetStartedTxt@1047 : TextConst 'DEU=Erste Schritte;ENU=Get Started';
       OutlookHeaderTxt@1004 : TextConst 'DEU=In Outlook:;ENU=In Outlook:';
@@ -44,6 +44,7 @@
       CloseParenTxt@1009 : TextConst 'DEU=);ENU=)';
       BrandingFolderTxt@1010 : TextConst '@@@={Locked};DEU=ProjectMadeira/;ENU=ProjectMadeira/';
 
+    [Internal]
     PROCEDURE GetHTMLSampleMsg@2() HTMLBody : Text;
     VAR
       ItemRec@1001 : Record 27;
@@ -387,7 +388,7 @@
         '  <p class=MsoNormal><span style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif;' +
         '  color:#0070C0''>' + OutlookHeaderTxt + '</span></p>' +
         '  <p class=MsoNormal><span style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif;' +
-        '  color:#595959''>' + STRSUBSTNO(OutlookParagraphTxt,PRODUCTNAME.SHORT) + '<o:p></o:p></span></p>' +
+        '  color:#595959''>' + STRSUBSTNO(OutlookParagraphTxt,PRODUCTNAME.FULL) + '<o:p></o:p></span></p>' +
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
         '  10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''><o:p>&nbsp;</o:p></span></p>' +
         '  <p class=MsoNormal align=center style=''text-align:center''><span' +
@@ -403,13 +404,13 @@
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
         '  10.0pt;font-family:"Segoe UI",sans-serif;color:#0070C0''>' + OWAHeaderTxt + '</span></p>' +
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
-        '  10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''>' + STRSUBSTNO(OWAParagraphTxt,PRODUCTNAME.SHORT) + '</span><span' +
+        '  10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''>' + STRSUBSTNO(OWAParagraphTxt,PRODUCTNAME.FULL) + '</span><span' +
         '  style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif''> <o:p></o:p></span></p>' +
         '  <p class=MsoListParagraph style=''margin-left:.25in''><span style=''font-size:' +
         '  10.0pt;font-family:"Segoe UI",sans-serif''><o:p>&nbsp;</o:p></span></p>' +
         '  <p class=MsoNormal align=center style=''text-align:center''><span' +
         '  style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif;mso-no-proof:yes''>' +
-        '  </v:shape><![endif]--><![if !vml]><img width=188 height=50' +
+        '  </v:shape><![endif]--><![if !vml]><img width=225 height=50' +
         '  src="' + AddinManifestManagement.GetImageUrl(BrandingFolderTxt + 'OutlookOWA.jpg') + '"' +
         '  alt="cid:OutlookOWA.jpg@01D1709E.B113E5F0" v:shapes="Picture_x0020_20"><![endif]></span><span' +
         '  style=''font-size:10.0pt;font-family:"Segoe UI",sans-serif;color:#595959''><o:p></o:p></span></p>' +

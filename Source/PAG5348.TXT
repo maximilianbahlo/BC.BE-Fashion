@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Produkte;
-               ENU=Microsoft Dynamics CRM Products];
+    CaptionML=[DEU=Produkte - Microsoft Dynamics 365 for Sales;
+               ENU=Products - Microsoft Dynamics 365 for Sales];
     SourceTable=Table5348;
     SourceTableView=SORTING(ProductNumber);
     PageType=List;
@@ -50,6 +50,8 @@
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Produktnummer;
                            ENU=Product Number];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=ProductNumber;
                 StyleExpr=FirstColumnStyle }
@@ -65,12 +67,16 @@
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Preis;
                            ENU=Price];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=Price }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Einstandspreis (fest);
                            ENU=Standard Cost];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StandardCost }
 
@@ -86,8 +92,8 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics CRM-Datensatz mit Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics CRM record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
                 ApplicationArea=#Suite;
                 SourceExpr=Coupled }
 
@@ -99,6 +105,7 @@
       Coupled@1001 : Text;
       FirstColumnStyle@1004 : Text;
 
+    [External]
     PROCEDURE SetCurrentlyCoupledCRMProduct@2(CRMProduct@1000 : Record 5348);
     BEGIN
       CurrentlyCoupledCRMProduct := CRMProduct;

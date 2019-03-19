@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,9 @@
       Item@1002 : Record 27;
       MfgSetup@1003 : Record 99000765;
       HasGotMfgSetUp@1004 : Boolean;
+      LotForLot@1000 : Boolean;
 
+    [External]
     PROCEDURE AtSKU@1(VAR SKU@1000 : Record 5700;ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10]);
     BEGIN
       GetMfgSetUp;
@@ -37,30 +39,31 @@
             "Item No." := ItemNo;
             "Variant Code" := VariantCode;
             "Location Code" := LocationCode;
-            "Vendor No." := Item."Vendor No.";
-            "Vendor Item No." := Item."Vendor Item No.";
-            "Lead Time Calculation" := Item."Lead Time Calculation";
-            "Reorder Point" := Item."Reorder Point";
-            "Maximum Inventory" := Item."Maximum Inventory";
-            "Reorder Quantity" := Item."Reorder Quantity";
-            "Reordering Policy" := Item."Reordering Policy";
-            "Include Inventory" := Item."Include Inventory";
-            "Manufacturing Policy" := Item."Manufacturing Policy";
-            "Minimum Order Quantity" := Item."Minimum Order Quantity";
-            "Maximum Order Quantity" := Item."Maximum Order Quantity";
-            "Safety Stock Quantity" := Item."Safety Stock Quantity";
-            "Order Multiple" := Item."Order Multiple";
-            "Safety Lead Time" := Item."Safety Lead Time";
-            "Flushing Method" := Item."Flushing Method";
-            "Replenishment System" := Item."Replenishment System";
-            "Time Bucket" := Item."Time Bucket";
-            "Rescheduling Period" := Item."Rescheduling Period";
-            "Lot Accumulation Period" := Item."Lot Accumulation Period";
-            "Dampener Period" := Item."Dampener Period";
-            "Dampener Quantity" := Item."Dampener Quantity";
-            "Overflow Level" := Item."Overflow Level";
-            "Lot Size" := Item."Lot Size";
-            "Last Direct Cost" := Item."Last Direct Cost";
+            CopyFromItem(Item);
+            IF LotForLot THEN BEGIN
+              "Reorder Point" := 0;
+              "Maximum Inventory" := 0;
+              "Reorder Quantity" := 0;
+              CASE Item."Reordering Policy" OF
+                "Reordering Policy"::" ":
+                  "Reordering Policy" := "Reordering Policy"::" ";
+                "Reordering Policy"::Order:
+                  "Reordering Policy" := "Reordering Policy"::Order;
+                "Reordering Policy"::"Lot-for-Lot":
+                  "Reordering Policy" := "Reordering Policy"::"Lot-for-Lot";
+                ELSE
+                  "Reordering Policy" := "Reordering Policy"::"Lot-for-Lot";
+              END;
+              IF "Reordering Policy" = "Reordering Policy"::"Lot-for-Lot" THEN
+                "Include Inventory" := TRUE
+              ELSE
+                "Include Inventory" := Item."Include Inventory";
+              "Minimum Order Quantity" := 0;
+              "Maximum Order Quantity" := 0;
+              "Safety Stock Quantity" := 0;
+              "Order Multiple" := 0;
+              "Overflow Level" := 0;
+            END;
           END;
           IF "Components at Location" = '' THEN BEGIN
             IF MfgSetup."Components at Location" <> '' THEN
@@ -91,6 +94,13 @@
         HasGotMfgSetUp := MfgSetup.GET;
     END;
 
+    [External]
+    PROCEDURE SetLotForLot@8();
+    BEGIN
+      LotForLot := TRUE;
+    END;
+
+    [External]
     PROCEDURE SetUpPlanningControls@4(ReorderingPolicy@1001 : ' ,Fixed Reorder Qty.,Maximum Qty.,Order,Lot-for-Lot';IncludeInventory@1012 : Boolean;VAR TimeBucketEnabled@1009 : Boolean;VAR SafetyLeadTimeEnabled@1008 : Boolean;VAR SafetyStockQtyEnabled@1007 : Boolean;VAR ReorderPointEnabled@1006 : Boolean;VAR ReorderQuantityEnabled@1005 : Boolean;VAR MaximumInventoryEnabled@1004 : Boolean;VAR MinimumOrderQtyEnabled@1003 : Boolean;VAR MaximumOrderQtyEnabled@1002 : Boolean;VAR OrderMultipleEnabled@1000 : Boolean;VAR IncludeInventoryEnabled@1011 : Boolean;VAR ReschedulingPeriodEnabled@1013 : Boolean;VAR LotAccumulationPeriodEnabled@1014 : Boolean;VAR DampenerPeriodEnabled@1015 : Boolean;VAR DampenerQuantityEnabled@1016 : Boolean;VAR OverflowLevelEnabled@1017 : Boolean);
     VAR
       ParamArray@1010 : ARRAY [15] OF Boolean;
@@ -144,6 +154,7 @@
       ParamArray[15] := Bool15;
     END;
 
+    [External]
     PROCEDURE AdjustInvalidSettings@5(VAR SKU@1000 : Record 5700);
     VAR
       TimebucketEnabled@1010 : Boolean;
@@ -240,76 +251,7 @@
         END;
     END;
 
-    PROCEDURE LotForLot@8(VAR SKU@1000 : Record 5700;ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10]);
-    BEGIN
-      GetMfgSetUp;
-      WITH GlobalSKU DO BEGIN
-        IF (ItemNo <> "Item No.") OR
-           (VariantCode <> "Variant Code") OR
-           (LocationCode <> "Location Code")
-        THEN BEGIN
-          CLEAR(GlobalSKU);
-          SETRANGE("Item No.",ItemNo);
-          SETRANGE("Variant Code",VariantCode);
-          SETRANGE("Location Code",LocationCode);
-          IF NOT FINDFIRST THEN BEGIN
-            GetItem(ItemNo);
-            "Item No." := ItemNo;
-            "Variant Code" := VariantCode;
-            "Location Code" := LocationCode;
-            "Vendor No." := Item."Vendor No.";
-            "Vendor Item No." := Item."Vendor Item No.";
-            "Lead Time Calculation" := Item."Lead Time Calculation";
-            "Reorder Point" := 0;
-            "Maximum Inventory" := 0;
-            "Reorder Quantity" := 0;
-            CASE Item."Reordering Policy" OF
-              "Reordering Policy"::" ":
-                "Reordering Policy" := "Reordering Policy"::" ";
-              "Reordering Policy"::Order:
-                "Reordering Policy" := "Reordering Policy"::Order;
-              "Reordering Policy"::"Lot-for-Lot":
-                "Reordering Policy" := "Reordering Policy"::"Lot-for-Lot";
-              ELSE
-                "Reordering Policy" := "Reordering Policy"::"Lot-for-Lot";
-            END;
-            IF "Reordering Policy" = "Reordering Policy"::"Lot-for-Lot" THEN
-              "Include Inventory" := TRUE
-            ELSE
-              "Include Inventory" := Item."Include Inventory";
-            "Manufacturing Policy" := Item."Manufacturing Policy";
-            "Minimum Order Quantity" := 0;
-            "Maximum Order Quantity" := 0;
-            "Safety Stock Quantity" := 0;
-            "Order Multiple" := 0;
-            "Safety Lead Time" := Item."Safety Lead Time";
-            "Flushing Method" := Item."Flushing Method";
-            "Replenishment System" := Item."Replenishment System";
-            "Rescheduling Period" := Item."Rescheduling Period";
-            "Lot Accumulation Period" := Item."Lot Accumulation Period";
-            "Dampener Period" := Item."Dampener Period";
-            "Dampener Quantity" := Item."Dampener Quantity";
-            "Overflow Level" := 0;
-            "Lot Size" := Item."Lot Size";
-            "Last Direct Cost" := Item."Last Direct Cost";
-          END;
-          IF "Components at Location" = '' THEN BEGIN
-            IF MfgSetup."Components at Location" <> '' THEN
-              "Components at Location" := MfgSetup."Components at Location"
-            ELSE
-              "Components at Location" := LocationCode;
-          END;
-        END;
-        IF FORMAT("Safety Lead Time") = '' THEN
-          IF FORMAT(MfgSetup."Default Safety Lead Time") <> '' THEN
-            "Safety Lead Time" := MfgSetup."Default Safety Lead Time"
-          ELSE
-            EVALUATE("Safety Lead Time",'<0D>');
-        AdjustInvalidSettings(GlobalSKU);
-      END;
-      SKU := GlobalSKU;
-    END;
-
+    [External]
     PROCEDURE CalcDampenerDays@9(SKU@1000 : Record 5700) DampenerDays : Integer;
     BEGIN
       IF FORMAT(SKU."Dampener Period") = '' THEN BEGIN
@@ -325,6 +267,7 @@
           DampenerDays := CALCDATE(SKU."Lot Accumulation Period") - TODAY;
     END;
 
+    [External]
     PROCEDURE CalcDampenerQty@10(SKU@1000 : Record 5700) DampenerQty : Decimal;
     BEGIN
       IF SKU."Reordering Policy" <> SKU."Reordering Policy"::Order THEN
@@ -337,6 +280,7 @@
         DampenerQty := 0;
     END;
 
+    [External]
     PROCEDURE CalcOverflowLevel@11(SKU@1000 : Record 5700) WarningLevel : Decimal;
     BEGIN
       IF SKU."Overflow Level" <> 0 THEN

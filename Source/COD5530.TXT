@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       EntryNo@1000 : Integer;
       Text0000@1001 : TextConst 'DEU=Die Tabelle ''%1'' wird von der ShowDocument-Funktion nicht unterstützt.;ENU=Table %1 is not supported by the ShowDocument function.';
 
+    [External]
     PROCEDURE CalcNewInvtEventBuf@5(VAR Item@1008 : Record 27;ForecastName@1001 : Code[10];IncludeBlanketOrders@1006 : Boolean;ExcludeForecastBefore@1005 : Date;IncludePlan@1002 : Boolean);
     BEGIN
       IF Item.Type <> Item.Type::Inventory THEN
@@ -33,6 +34,7 @@
         GetPlanningEntries(TempInvtEventBuf,Item);
     END;
 
+    [External]
     PROCEDURE GetInvEventBuffer@10(VAR RequestInvtEventBuf@1000 : Record 5530);
     BEGIN
       TempInvtEventBuf.RESET;
@@ -59,6 +61,8 @@
       TryGetTransferOrderSupplyEntries(InvtEventBuf,Item);
       TryGetAsmOrderDemandEntries(InvtEventBuf,Item);
       TryGetAsmOrderSupllyEntries(InvtEventBuf,Item);
+
+      OnAfterGetDocumentEntries(InvtEventBuf,Item,EntryNo);
     END;
 
     LOCAL PROCEDURE GetAnticipatedDemand@8(VAR InvtEventBuf@1003 : Record 5530;VAR Item@1002 : Record 27;ForecastName@1001 : Code[10];ExcludeForecastBefore@1000 : Date;IncludeBlanketOrders@1004 : Boolean);
@@ -725,7 +729,8 @@
       EXIT(ForecastExist);
     END;
 
-    PROCEDURE GetSourceReferences@18(FromRecordID@1000 : RecordID;TransferDirection@1002 : 'Outbound,Inbound';VAR SourceType@1010 : Integer;VAR SourceSubtype@1011 : '0,1,2,3,4,5,6,7,8,9,10';VAR SourceID@1012 : Code[20];VAR SourceBatchName@1013 : Code[10];VAR SourceProdOrderLine@1015 : Integer;VAR SourceRefNo@1016 : Integer) : Boolean;
+    [External]
+    PROCEDURE GetSourceReferences@18(FromRecordID@1000 : RecordID;TransferDirection@1002 : 'Outbound,Inbound';VAR SourceType@1010 : Integer;VAR SourceSubtype@1011 : Integer;VAR SourceID@1012 : Code[20];VAR SourceBatchName@1013 : Code[10];VAR SourceProdOrderLine@1015 : Integer;VAR SourceRefNo@1016 : Integer) : Boolean;
     VAR
       ItemLedgEntry@1022 : Record 32;
       SalesLine@1021 : Record 37;
@@ -863,6 +868,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowDocument@9(RecordID@1006 : RecordID);
     VAR
       ItemLedgEntry@1035 : Record 32;
@@ -1066,6 +1072,11 @@
         ELSE
           ERROR(Text0000,RecordID.TABLENO);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetDocumentEntries@30(VAR InvtEventBuf@1000 : Record 5530;VAR Item@1001 : Record 27;VAR CurrEntryNo@1002 : Integer);
+    BEGIN
     END;
 
     BEGIN

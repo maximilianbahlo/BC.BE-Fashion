@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,7 +62,7 @@
                                     END;
                                     IF CorrespondenceType <> CorrespondenceType::"Same as Entry" THEN
                                       InteractionLogEntryNew."Correspondence Type" := CorrespondenceType;
-                                    SegManagement.CopyFieldsFromInteractLogEntry(SegLine,InteractionLogEntryNew);
+                                    SegLine.CopyFromInteractLogEntry(InteractionLogEntryNew);
                                     InterLogEntryCommentLine.SETRANGE("Entry No.","Entry No.");
                                     IF InterLogEntryCommentLine.FINDFIRST THEN;
                                     Attachment.CALCFIELDS("Attachment File");

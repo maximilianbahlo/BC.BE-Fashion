@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CreateNew@3(GenJnlLine@1000 : Record 81;NewText@1001 : Text;NewAddnlInfo@1003 : Text;NewExtSupportInfo@1002 : Text);
     BEGIN
       SetLineFilters(GenJnlLine);
@@ -58,24 +59,28 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE JnlLineHasErrors@1(GenJnlLine@1000 : Record 81) : Boolean;
     BEGIN
       SetLineFilters(GenJnlLine);
       EXIT(NOT ISEMPTY);
     END;
 
+    [External]
     PROCEDURE JnlBatchHasErrors@5(GenJnlLine@1000 : Record 81) : Boolean;
     BEGIN
       SetBatchFilters(GenJnlLine);
       EXIT(NOT ISEMPTY);
     END;
 
+    [External]
     PROCEDURE DeleteJnlLineErrors@2(GenJnlLine@1000 : Record 81);
     BEGIN
       IF JnlLineHasErrors(GenJnlLine) THEN
         DELETEALL;
     END;
 
+    [External]
     PROCEDURE DeleteJnlBatchErrors@4(GenJnlLine@1000 : Record 81);
     BEGIN
       IF JnlBatchHasErrors(GenJnlLine) THEN

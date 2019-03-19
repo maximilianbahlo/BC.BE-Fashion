@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,8 +54,9 @@
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Filterausdruck;
                            ENU=Filtering Expression];
-                ToolTipML=[DEU=Gibt einen Filter an, der für die Zeilen des Fensters "Outlook-Synch.-Filter" definiert ist. Der Ausdruck in diesem Feld wird gemäß der Microsoft Dynamics NAV-Filtersyntax zusammengestellt.;
-                           ENU=Specifies a filter defined on the lines of the Outlook Synch. Filters window. The expression in this field is composed according to Microsoft Dynamics NAV filter syntax.];
+                ToolTipML=[DEU=Gibt einen Filter an, der für die Zeilen des Fensters "Outlook-Synch.-Filter" definiert ist. Der Ausdruck in diesem Feld wird gemäß der Dynamics NAV-Filtersyntax zusammengestellt.;
+                           ENU=Specifies a filter defined on the lines of the Outlook Synch. Filters window. The expression in this field is composed according to Dynamics NAV filter syntax.];
+                ApplicationArea=#Advanced;
                 SourceExpr=RecomposeFilterExpression;
                 Editable=FALSE }
 
@@ -65,6 +66,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Felds mit Werten an, die im Filterausdruck verwendet werden. Ein Wert in diesem Feld ist geeignet, wenn Sie die Nummer der Tabelle im Feld "Tabellennr." angegeben haben.;
                            ENU=Specifies the number of the field with values that are used in the filter expression. A value in this field is appropriate if you specified the number of the table in the Table No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field No." }
 
     { 2   ;2   ;Field     ;
@@ -72,11 +74,13 @@
                            ENU=Field Name];
                 ToolTipML=[DEU=Gibt den Namen des Felds an, dessen Werte im Filterausdruck verwendet werden. Dieses Feld wird automatisch ausgefüllt, wenn Sie die Nummer der Felds im Feld "Feldnr." angeben.;
                            ENU=Specifies the name of the field whose values will be used in the filter expression. The program fills in this field when you specify the number of the field in the Field No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=GetFieldCaption }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Filtertyp angewendet wird. Es sind drei Optionen verfügbar:;
                            ENU=Specifies what type of filtration is applied. There are three options you can choose from:];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type;
                 OnValidate=BEGIN
                              CheckValueAvailability;
@@ -86,6 +90,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert an, der mit dem Wert im Feld "Feldnr." verglichen wird.;
                            ENU=Specifies the value that is compared with the value in the Field No. field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Value;
                 Editable=ValueEditable }
 
@@ -112,12 +117,14 @@
       Text001@1003 : TextConst 'DEU=Der Filter kann nicht verarbeitet werden, weil der Ausdruck zu lang ist. Definieren Sie die Kriterien neu.;ENU=The filter cannot be processed because the expression is too long. Redefine your criteria.';
       ValueEditable@19072790 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetTables@2(LeftNo@1000 : Integer;RightNo@1001 : Integer);
     BEGIN
       TableLeftNo := LeftNo;
       TableRightNo := RightNo;
     END;
 
+    [External]
     PROCEDURE CheckValueAvailability@1();
     BEGIN
       IF Type = Type::FIELD THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,10 +12,17 @@
                ENU=Finish Up Design];
     PageType=NavigatePage;
     RefreshOnActivate=Yes;
-    OnInit=BEGIN
-             GoVisible := TRUE;
-             ChooseVisible := TRUE;
-             RequireEula := TRUE;
+    OnInit=VAR
+             Designer@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
+           BEGIN
+             SaveVisible := TRUE;
+             DownloadCode := FALSE;
+             AppName := Designer.GetDesignerExtensionName();
+             Publisher := Designer.GetDesignerExtensionPublisher();
+             IF AppName = '' THEN
+               NameAndPublisherEnabled := TRUE
+             ELSE
+               NameAndPublisherEnabled := FALSE;
            END;
 
     ActionList=ACTIONS
@@ -23,90 +30,39 @@
       { 6       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 7       ;1   ;Action    ;
-                      Name=Go;
-                      CaptionML=[DEU=Los!;
-                                 ENU=Go];
+                      Name=Save;
+                      CaptionML=[DEU=Speichern;
+                                 ENU=Save];
                       ApplicationArea=#Basic,#Suite;
-                      Visible=GoVisible;
+                      Visible=SaveVisible;
                       InFooterBar=Yes;
                       Image=Approve;
-                      OnAction=BEGIN
-                                 GoVisible := FALSE;
-                                 ChooseVisible := FALSE;
+                      OnAction=VAR
+                                 TempBlob@1004 : TEMPORARY Record 99008535;
+                                 FileManagement@1003 : Codeunit 419;
+                                 NvOutStream@1002 : OutStream;
+                                 Designer@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Designer.NavDesignerALFunctions";
+                                 FileName@1000 : Text;
+                                 CleanFileName@1005 : Text;
+                               BEGIN
+                                 IF STRLEN(AppName) = 0 THEN
+                                   ERROR(BlankNameErr);
 
-                                 NextVisible := TRUE;
-                                 PreviousVisible := TRUE;
-                                 Step1Visible := TRUE;
-                               END;
-                                }
-      { 8       ;1   ;Action    ;
-                      Name=Previous;
-                      CaptionML=[DEU=Zurück;
-                                 ENU=Previous];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=PreviousVisible;
-                      InFooterBar=Yes;
-                      Image=PreviousRecord;
-                      OnAction=BEGIN
-                                 IF Step1Visible THEN BEGIN
-                                   GoVisible := TRUE;
-                                   ChooseVisible := TRUE;
+                                 IF STRLEN(Publisher) = 0 THEN
+                                   ERROR(BlankPublisherErr);
 
-                                   NextVisible := FALSE;
-                                   PreviousVisible := FALSE;
-                                   Step1Visible := FALSE;
-                                 END ELSE
-                                   IF Step2Visible THEN BEGIN
-                                     NextVisible := TRUE;
-                                     Step1Visible := TRUE;
+                                 SaveVisible := FALSE;
 
-                                     PublishVisible := FALSE;
-                                     Step2Visible := FALSE;
-                                   END;
-                               END;
-                                }
-      { 9       ;1   ;Action    ;
-                      Name=Next;
-                      CaptionML=[DEU=Weiter;
-                                 ENU=Next];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=NextVisible;
-                      InFooterBar=Yes;
-                      Image=NextRecord;
-                      OnAction=BEGIN
-                                 NextVisible := FALSE;
-                                 Step1Visible := FALSE;
+                                 Designer.SaveDesignerExtension(AppName,Publisher);
 
-                                 PublishVisible := TRUE;
-                                 Step2Visible := TRUE;
-                               END;
-                                }
-      { 10      ;1   ;Action    ;
-                      Name=Publish;
-                      CaptionML=[DEU=Veröffentlichen;
-                                 ENU=Publish];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=PublishVisible;
-                      InFooterBar=Yes;
-                      Image=Approve;
-                      OnAction=BEGIN
-                                 PreviousVisible := FALSE;
-                                 PublishVisible := FALSE;
-                                 Step2Visible := FALSE;
+                                 IF DownloadCode THEN BEGIN
+                                   TempBlob.Blob.CREATEOUTSTREAM(NvOutStream);
+                                   Designer.GenerateDesignerPackageZipStream(NvOutStream,Publisher,AppName);
+                                   FileName := STRSUBSTNO(ExtensionFileNameTxt,AppName,Publisher);
+                                   CleanFileName := Designer.SanitizeDesignerFileName(FileName,'_');
+                                   FileManagement.BLOBExport(TempBlob,CleanFileName,TRUE);
+                                 END;
 
-                                 SuccessVisible := TRUE;
-                                 OkVisible := TRUE;
-                               END;
-                                }
-      { 11      ;1   ;Action    ;
-                      Name=Ok;
-                      CaptionML=[DEU=OK;
-                                 ENU=Ok];
-                      ApplicationArea=#Basic,#Suite;
-                      Visible=OkVisible;
-                      InFooterBar=Yes;
-                      Image=Approve;
-                      OnAction=BEGIN
                                  CurrPage.CLOSE;
                                END;
                                 }
@@ -118,230 +74,48 @@
                 ContainerType=ContentArea }
 
     { 2   ;1   ;Group     ;
-                Name=ChooseSave;
-                CaptionML=[DEU=ChooseSave;
-                           ENU=ChooseSave];
-                Visible=ChooseVisible;
+                Visible=SaveVisible;
                 GroupType=Group }
 
-    { 29  ;2   ;Field     ;
-                Name=ChooseDescription;
-                CaptionML=[DEU=Ihre Änderungen an den Seiten wurden aufgezeichnet. Sie können im nächsten Schritt überprüfen, welche Änderungen beibehalten werden sollen.;
-                           ENU=Your changes to the pages have been recorded. You can review which changes to keep in the next step.];
-                ApplicationArea=#Basic,#Suite }
-
-    { 3   ;2   ;Part      ;
-                Name=DesignListPart;
-                CaptionML=[DEU=Wählen, wie Änderungen gespeichert werden sollen;
-                           ENU=Choose how to save changes];
-                ApplicationArea=#Basic,#Suite;
-                PagePartID=Page9624;
-                Editable=FALSE;
-                PartType=Page }
-
-    { 12  ;1   ;Group     ;
-                Name=Step 1;
-                CaptionML=[DEU=Schritt 1;
-                           ENU=Step 1];
-                Visible=Step1Visible;
-                GroupType=Group }
-
-    { 13  ;2   ;Group     ;
-                Name=Step 1 of 2;
-                CaptionML=[DEU=Schritt 1 von 2;
-                           ENU=Step 1 of 2];
-                GroupType=Group }
-
-    { 14  ;3   ;Group     ;
-                Name=NEW EXTENSION DEFINITION;
-                CaptionML=[DEU=NEUE ERWEITERUNGSDEFINITION;
-                           ENU=NEW EXTENSION DEFINITION];
-                GroupType=Group }
-
-    { 30  ;4   ;Field     ;
-                Name=NewExtensionDescription;
-                CaptionML=[DEU=Füllen Sie die Informationen über die neue Erweiterung aus und wählen Sie "Weiter". Die bereitgestellten Informationen sind im Store sichtbar.;
-                           ENU=Fill in information about the new extension and choose next. The information you provide is visible in the Store.];
-                ApplicationArea=#Basic,#Suite }
-
-    { 31  ;4   ;Group     ;
-                GroupType=Group }
-
-    { 15  ;5   ;Field     ;
-                Name=Name;
-                CaptionML=[DEU=Name;
-                           ENU=Name];
-                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
-                           ENU=Specifies the name of the Extension.];
+    { 4   ;2   ;Field     ;
+                Name=AppName;
+                CaptionML=[DEU=Erweiterungsname;
+                           ENU=Extension Name];
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
-                SourceExpr=ExtName;
-                ShowMandatory=TRUE }
+                SourceExpr=AppName;
+                Enabled=NameAndPublisherEnabled;
+                Editable=NameAndPublisherEnabled }
 
-    { 16  ;5   ;Field     ;
+    { 5   ;2   ;Field     ;
                 Name=Publisher;
                 CaptionML=[DEU=Herausgeber;
                            ENU=Publisher];
-                ToolTipML=[DEU=Gibt den Namen des Herausgebers der Erweiterung an.;
-                           ENU=Specifies the name of the Extension publisher.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=ExtPub }
+                NotBlank=Yes;
+                SourceExpr=Publisher;
+                Enabled=NameAndPublisherEnabled;
+                Editable=NameAndPublisherEnabled }
 
-    { 17  ;5   ;Field     ;
-                Name=Description;
-                CaptionML=[DEU=Beschreibung;
-                           ENU=Description];
-                ToolTipML=[DEU=Gibt die Beschreibung der Erweiterung an.;
-                           ENU=Specifies the description of the Extension.];
+    { 8   ;2   ;Field     ;
+                Name=DownloadCode;
+                CaptionML=[DEU=Code herunterladen;
+                           ENU=Download Code];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=ExtDesc;
-                MultiLine=Yes }
-
-    { 18  ;1   ;Group     ;
-                Name=Step 2;
-                CaptionML=[DEU=Schritt 2;
-                           ENU=Step 2];
-                Visible=Step2Visible;
-                GroupType=Group }
-
-    { 19  ;2   ;Group     ;
-                Name=Step 2 of 2;
-                CaptionML=[DEU=Schritt 2 von 2;
-                           ENU=Step 2 of 2];
-                GroupType=Group }
-
-    { 20  ;3   ;Group     ;
-                Name=SUPPORT AND INSTALLATION;
-                CaptionML=[DEU=SUPPORT UND INSTALLATION;
-                           ENU=SUPPORT AND INSTALLATION];
-                GroupType=Group }
-
-    { 32  ;4   ;Field     ;
-                Name=SupportDescription;
-                CaptionML=[DEU=Benutzer, die die Erweiterung installieren, können Informationen darüber nachschlagen. Stellen Sie die Links bereit, die Sie mit der Erweiterung veröffentlichen möchten.;
-                           ENU=People installing the extension can look up information about it. Provide the links you want to publish with the extension.];
-                ApplicationArea=#Basic,#Suite }
-
-    { 33  ;4   ;Group     ;
-                GroupType=Group }
-
-    { 21  ;5   ;Field     ;
-                Name=PublisherWebsite;
-                CaptionML=[DEU=Herausgeberwebsite (URL);
-                           ENU=Publisher website (URL)];
-                ToolTipML=[DEU=Gibt die Website für den Herausgeber der Erweiterung an.;
-                           ENU=Specifies the website for the Extension publisher.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=ExtWeb }
-
-    { 22  ;5   ;Field     ;
-                Name=SupportWebsite;
-                CaptionML=[DEU=Supportwebsite (URL);
-                           ENU=Support website (URL)];
-                ToolTipML=[DEU=Gibt eine Supportwebsite für die Erweiterung an.;
-                           ENU=Specifies a support website for the Extension.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=ExtHelp }
-
-    { 36  ;5   ;Field     ;
-                Name=RequireEula;
-                CaptionML=[DEU=Akzeptieren der EULA vor der Installation anfordern;
-                           ENU=Require EULA accept prior to installation];
-                ToolTipML=[DEU=Gibt an, ob Benutzer die EULA der Erweiterung vor der Installation akzeptieren müssen;
-                           ENU=Specifies if users are required to accept the Extension's EULA before installation];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=RequireEula }
-
-    { 24  ;4   ;Group     ;
-                Name=ADVANCED;
-                CaptionML=[DEU=ERWEITERT;
-                           ENU=ADVANCED];
-                GroupType=Group }
-
-    { 23  ;5   ;Field     ;
-                Name=AdvancedDescription;
-                CaptionML=[DEU=Überprüfen Sie die Inhalte und Rechte der Erweiterung, falls Sie aktualisieren möchten, was ins Erweiterungsmanifest verschoben wird.;
-                           ENU=Review the Extension contents and privileges if you want to update what goes into the Extension manifest.];
-                ApplicationArea=#Basic,#Suite }
-
-    { 25  ;5   ;Field     ;
-                Name=ReviewContents;
-                DrillDown=Yes;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=ReviewContentsLbl;
-                Editable=FALSE;
-                OnDrillDown=BEGIN
-                              CurrPage.CLOSE;
-                            END;
-
-                ShowCaption=No }
-
-    { 26  ;5   ;Field     ;
-                Name=ManagePrivileges;
-                DrillDown=Yes;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=ManagePrivilagesLbl;
-                Editable=FALSE;
-                OnDrillDown=BEGIN
-                              CurrPage.CLOSE;
-                            END;
-
-                ShowCaption=No }
-
-    { 27  ;1   ;Group     ;
-                Name=Success;
-                CaptionML=[DEU=Erfolg;
-                           ENU=Success];
-                Visible=SuccessVisible;
-                GroupType=Group }
-
-    { 28  ;2   ;Group     ;
-                Name=PublishSuccess;
-                CaptionML=[DEU=Erweiterung veröffentlicht!;
-                           ENU=Extension published successfully!];
-                GroupType=Group }
-
-    { 34  ;3   ;Field     ;
-                Name=SuccessDescription;
-                CaptionML=[DEU=Die Erweiterung ist jetzt für die Installation auf der Seite "Erweiterungsverwaltung" verfügbar.;
-                           ENU=The extension is now available for installation from the Extension Management page.];
-                ApplicationArea=#Basic,#Suite }
-
-    { 35  ;3   ;Field     ;
-                Name=MgmtLink;
-                DrillDown=Yes;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=GoToExtensionMgmtLbl;
-                Editable=FALSE;
-                OnDrillDown=BEGIN
-                              CurrPage.CLOSE;
-                              PAGE.RUN(PAGE::"Extension Management");
-                            END;
-
-                ShowCaption=No }
+                SourceExpr=DownloadCode }
 
   }
   CODE
   {
     VAR
-      GoVisible@1000 : Boolean;
-      PreviousVisible@1001 : Boolean;
-      NextVisible@1002 : Boolean;
-      PublishVisible@1003 : Boolean;
-      OkVisible@1004 : Boolean;
-      ChooseVisible@1005 : Boolean;
-      Step1Visible@1006 : Boolean;
-      Step2Visible@1007 : Boolean;
-      SuccessVisible@1008 : Boolean;
-      GoToExtensionMgmtLbl@1009 : TextConst 'DEU=Zu Erweiterungsverwaltung navigieren;ENU=Go To Extension Management';
-      RequireEula@1018 : Boolean;
-      ExtName@1010 : Text INDATASET;
-      ExtPub@1011 : Text;
-      ExtDesc@1012 : Text;
-      ExtHelp@1013 : Text;
-      ExtWeb@1014 : Text;
-      ReviewContentsLbl@1016 : TextConst 'DEU=Erweiterungsinhalte überprüfen und aktualisieren;ENU=Review and update Extension contents';
-      ManagePrivilagesLbl@1017 : TextConst 'DEU=Erforderliche Erweiterungsrechte verwalten;ENU=Manage required Extension privileges';
+      SaveVisible@1000 : Boolean;
+      ExtensionFileNameTxt@1005 : TextConst '@@@="{Locked}; %1=Name, %2=Publisher";DEU=%1_%2_1.0.0.0.zip;ENU=%1_%2_1.0.0.0.zip';
+      AppName@1002 : Text[250];
+      Publisher@1003 : Text[250];
+      DownloadCode@1004 : Boolean;
+      BlankNameErr@1006 : TextConst '@@@=Specifies that field cannot be blank.;DEU=Der Name darf nicht leer sein.;ENU=Name cannot be blank.';
+      BlankPublisherErr@1007 : TextConst '@@@=Specifies that field cannot be blank.;DEU=Der Herausgeber darf nicht leer sein.;ENU=Publisher cannot be blank.';
+      NameAndPublisherEnabled@1001 : Boolean;
 
     BEGIN
     END.

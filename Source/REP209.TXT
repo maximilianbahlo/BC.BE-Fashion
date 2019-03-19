@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
                                     VALIDATE("Qty. to Ship",
                                       ROUND(LineQuantityOnHand / "Qty. per Unit of Measure",0.00001));
                                     MODIFY;
+                                    OnAfterSalesLineModify("Sales Line");
                                   END;
 
                                   IF ClearDocumentStatus THEN BEGIN
@@ -142,7 +143,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 15  ;1   ;Column  ;StrsubstnoDocTypeDocNo;
                SourceExpr=STRSUBSTNO('%1 %2',"Document Type","Document No.") }
@@ -294,6 +295,9 @@
                   Name=ShowSalesLines;
                   CaptionML=[DEU=Verkaufszeilen anzeigen;
                              ENU=Show Sales Lines];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht eine Zeile für jede Verkaufszeile enthalten soll. Wenn Sie das Kontrollkästchen nicht aktivieren, umfasst der Bericht eine Zeile für jeden Beleg.;
+                             ENU=Specifies if you want the report to include a line for each sales line. If you do not place a check mark in the check box, the report will include one line for each document.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowSalesLines;
                   OnValidate=BEGIN
                                IF NOT ShowSalesLines THEN
@@ -305,6 +309,9 @@
                   Name=ShowReservationEntries;
                   CaptionML=[DEU=Reservierungsposten anzeigen;
                              ENU=Show Reservation Entries];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Reservierungsposten enthalten soll. Der Reservierungsposten wird unter der Zeile ausgedruckt, für die die Artikel reserviert wurden. Sie können diese Option nur nutzen, wenn Sie auch das Kontrollkästchen "Verkaufszeilen anzeigen" aktiviert haben.;
+                             ENU=Specifies if you want the report to include reservation entries. The reservation entry will be printed below the line for which the items have been reserved. You can only use this option if you have also placed a check mark in the Show Sales Lines check box.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowReservationEntries;
                   OnValidate=BEGIN
                                IF ShowReservationEntries AND NOT ShowSalesLines THEN
@@ -316,6 +323,9 @@
                   Name=ModifyQuantityToShip;
                   CaptionML=[DEU=Zu liefern in Verkaufszeilen ändern;
                              ENU=Modify Qty. to Ship in Order Lines];
+                  ToolTipML=[DEU=Gibt an, ob das Programm die Menge, die zur Lieferung zur Verfügung steht, in das Feld "Zu liefern" in den Verkaufszeilen eingeben soll.;
+                             ENU=Specifies if you want the program to enter the quantity that is available for shipment in the Qty. to Ship field on the sales lines.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ModifyQtyToShip;
                   MultiLine=Yes }
 
@@ -363,13 +373,18 @@
       ModifyQtyToShip := NewModifyQtyToShip;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterSalesLineModify@1000(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
     BEGIN
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2082,6 +2097,39 @@
       <Prompt>ResrvdQtyBase_SalesLineCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>5</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No_SalesLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Description_SalesLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>Reserve__SalesLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>OutstdngQtyBase_SalesLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>ResrvdQtyBase_SalesLineCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

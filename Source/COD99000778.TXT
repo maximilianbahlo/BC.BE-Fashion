@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -72,16 +72,19 @@
       SearchUpIsSet@1047 : Boolean;
       MultipleItemLedgEntries@1028 : Boolean;
 
+    [External]
     PROCEDURE IsSearchUp@11() : Boolean;
     BEGIN
       EXIT(SearchUp);
     END;
 
+    [External]
     PROCEDURE GetCaption@7() : Text[80];
     BEGIN
       EXIT(CaptionText);
     END;
 
+    [External]
     PROCEDURE SetSalesLine@24(VAR CurrentSalesLine@1000 : Record 37);
     VAR
       SaleShptLine@1001 : Record 111;
@@ -107,6 +110,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetReqLine@23(VAR CurrentReqLine@1000 : Record 246);
     BEGIN
       ReqLine := CurrentReqLine;
@@ -117,6 +121,7 @@
       IsPlanning := ReqLine."Planning Line Origin" <> ReqLine."Planning Line Origin"::" ";
     END;
 
+    [External]
     PROCEDURE SetPurchLine@22(VAR CurrentPurchLine@1000 : Record 39);
     VAR
       PurchRcptLine@1001 : Record 121;
@@ -140,6 +145,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@19(VAR CurrentProdOrderLine@1000 : Record 5406);
     BEGIN
       ProdOrderLine := CurrentProdOrderLine;
@@ -163,6 +169,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetProdOrderComp@18(VAR CurrentProdOrderComp@1000 : Record 5407);
     BEGIN
       ProdOrderComp := CurrentProdOrderComp;
@@ -194,6 +201,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetAsmHeader@21(VAR CurrentAsmHeader@1000 : Record 900);
     BEGIN
       AsmHeader := CurrentAsmHeader;
@@ -214,6 +222,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetAsmLine@25(VAR CurrentAsmLine@1000 : Record 901);
     BEGIN
       AsmLine := CurrentAsmLine;
@@ -234,6 +243,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@6(VAR CurrentPlanningComponent@1000 : Record 99000829);
     BEGIN
       PlanningComponent := CurrentPlanningComponent;
@@ -244,6 +254,7 @@
       IsPlanning := TRUE;
     END;
 
+    [External]
     PROCEDURE SetItemLedgEntry@10(VAR CurrentItemLedgEntry@1000 : Record 32);
     BEGIN
       ItemLedgEntry := CurrentItemLedgEntry;
@@ -255,7 +266,8 @@
       ItemLedgEntry2.MARK(TRUE);
     END;
 
-    PROCEDURE SetMultipleItemLedgEntries@16(VAR TempItemLedgEntry@1007 : TEMPORARY Record 32;SourceType@1006 : Integer;SourceSubtype@1005 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1004 : Code[20];SourceBatchName@1003 : Code[10];SourceProdOrderLine@1002 : Integer;SourceRefNo@1000 : Integer);
+    [External]
+    PROCEDURE SetMultipleItemLedgEntries@16(VAR TempItemLedgEntry@1007 : TEMPORARY Record 32;SourceType@1006 : Integer;SourceSubtype@1005 : Integer;SourceID@1004 : Code[20];SourceBatchName@1003 : Code[10];SourceProdOrderLine@1002 : Integer;SourceRefNo@1000 : Integer);
     VAR
       ItemTrackingMgt@1001 : Codeunit 6500;
     BEGIN
@@ -281,6 +293,7 @@
       MultipleItemLedgEntries := (TempItemLedgEntry.COUNT > 1);
     END;
 
+    [External]
     PROCEDURE SetServLine@15(VAR CurrentServLine@1000 : Record 5902);
     VAR
       ServShptLine@1001 : Record 5991;
@@ -306,6 +319,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@20(VAR CurrentJobPlanningLine@1000 : Record 1003);
     VAR
       JobUsageLink@1002 : Record 1020;
@@ -333,6 +347,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TrackedQuantity@4() : Decimal;
     VAR
       FilterReservEntry@1000 : Record 337;
@@ -360,6 +375,7 @@
       EXIT(QtyTracked1 * CreateReservEntry.SignFactor(ReservEntry));
     END;
 
+    [External]
     PROCEDURE FindRecord@9(Which@1000 : Text[250];VAR TrackingEntry2@1001 : Record 99000799) : Boolean;
     BEGIN
       TrackingEntry := TrackingEntry2;
@@ -369,6 +385,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetNextRecord@8(Steps@1001 : Integer;VAR TrackingEntry2@1002 : Record 99000799) CurrentSteps@1000 : Integer;
     BEGIN
       TrackingEntry := TrackingEntry2;
@@ -378,6 +395,7 @@
       EXIT(CurrentSteps);
     END;
 
+    [External]
     PROCEDURE FindRecords@2() TrackingExists@1000 : Boolean;
     BEGIN
       TempReservEntryList.DELETEALL;
@@ -476,17 +494,12 @@
     BEGIN
       WITH FromReservationEntry DO BEGIN
         ToReservationEntry.RESET;
-        ToReservationEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name");
-        ToReservationEntry.SETRANGE("Source ID","Source ID");
-        ToReservationEntry.SETRANGE("Source Batch Name","Source Batch Name");
-
         IF "Source Type" = DATABASE::"Prod. Order Component" THEN BEGIN
-          ToReservationEntry.SETRANGE("Source Type",DATABASE::"Prod. Order Line");
-          ToReservationEntry.SETRANGE("Source Subtype","Source Subtype");
-          ToReservationEntry.SETRANGE("Source Prod. Order Line","Source Prod. Order Line");
+          ToReservationEntry.SetSourceFilter(DATABASE::"Prod. Order Line","Source Subtype","Source ID",-1,TRUE);
+          ToReservationEntry.SetSourceFilter2("Source Batch Name","Source Prod. Order Line");
         END ELSE BEGIN
-          ToReservationEntry.SETRANGE("Source Type",DATABASE::"Requisition Line");
-          ToReservationEntry.SETRANGE("Source Ref. No.","Source Prod. Order Line");
+          ToReservationEntry.SetSourceFilter(DATABASE::"Requisition Line",0,"Source ID","Source Prod. Order Line",TRUE);
+          ToReservationEntry.SetSourceFilter2("Source Batch Name",0);
         END;
       END;
     END;
@@ -497,26 +510,21 @@
     BEGIN
       WITH FromReservationEntry DO BEGIN
         ToReservationEntry.RESET;
-        ToReservationEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name");
-        ToReservationEntry.SETRANGE("Source ID","Source ID");
-        ToReservationEntry.SETRANGE("Source Batch Name","Source Batch Name");
-        ToReservationEntry.SETRANGE("Source Prod. Order Line","Source Ref. No.");
-
         IF "Source Type" = DATABASE::"Prod. Order Line" THEN BEGIN
-          ToReservationEntry.SETRANGE("Source Type",DATABASE::"Prod. Order Component");
-          ToReservationEntry.SETRANGE("Source Subtype","Source Subtype");
+          ToReservationEntry.SetSourceFilter(DATABASE::"Prod. Order Component","Source Subtype","Source ID",-1,TRUE);
+          ToReservationEntry.SetSourceFilter2("Source Batch Name","Source Ref. No.");
         END ELSE BEGIN
           RequisitionLine.GET("Source ID","Source Batch Name","Source Ref. No.");
           IF RequisitionLine."Replenishment System" = RequisitionLine."Replenishment System"::Transfer THEN BEGIN
-            ToReservationEntry.SETRANGE("Source Type",DATABASE::"Requisition Line");
-            ToReservationEntry.SETRANGE("Source Prod. Order Line",0);
-            ToReservationEntry.SETRANGE("Source Ref. No.","Source Ref. No.");
             IF IsSearchUp THEN
-              ToReservationEntry.SETRANGE("Source Subtype",1)
+              ToReservationEntry.SetSourceFilter(DATABASE::"Requisition Line",1,"Source ID","Source Ref. No.",TRUE)
             ELSE
-              ToReservationEntry.SETRANGE("Source Subtype",0);
-          END ELSE
-            ToReservationEntry.SETRANGE("Source Type",DATABASE::"Planning Component");
+              ToReservationEntry.SetSourceFilter(DATABASE::"Requisition Line",0,"Source ID","Source Ref. No.",TRUE);
+            ToReservationEntry.SetSourceFilter2("Source Batch Name",0);
+          END ELSE BEGIN
+            ToReservationEntry.SetSourceFilter(DATABASE::"Planning Component",0,"Source ID",-1,TRUE);
+            ToReservationEntry.SetSourceFilter2("Source Batch Name","Source Ref. No.");
+          END;
         END;
       END;
     END;
@@ -525,15 +533,11 @@
     BEGIN
       WITH FromReservationEntry DO BEGIN
         ToReservationEntry.RESET;
-        ToReservationEntry.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name");
-        ToReservationEntry.SETRANGE("Source ID","Source ID");
-        ToReservationEntry.SETRANGE("Source Batch Name","Source Batch Name");
-        ToReservationEntry.SETRANGE("Source Type","Source Type");
-        ToReservationEntry.SETRANGE("Source Ref. No.","Source Ref. No.");
         IF IsSearchUp THEN
-          ToReservationEntry.SETRANGE("Source Subtype",0)
+          ToReservationEntry.SetSourceFilter("Source Type",0,"Source ID","Source Ref. No.",TRUE)
         ELSE
-          ToReservationEntry.SETRANGE("Source Subtype",1);
+          ToReservationEntry.SetSourceFilter("Source Type",1,"Source ID","Source Ref. No.",TRUE);
+        ToReservationEntry.SETRANGE("Source Batch Name","Source Batch Name");
       END;
     END;
 
@@ -855,6 +859,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE DerivePlanningFilter@13(VAR FromReservEntry@1001 : Record 337;VAR ToReservEntry@1002 : Record 337) OK@1000 : Boolean;
     VAR
       FilterReqLine@1003 : Record 246;
@@ -873,19 +878,16 @@
           THEN
             EXIT(FALSE);
 
-          SETCURRENTKEY(
-            "Source ID","Source Ref. No.","Source Type","Source Subtype",
-            "Source Batch Name","Source Prod. Order Line","Reservation Status",
-            "Shipment Date","Expected Receipt Date");
-          SETRANGE("Source ID",FilterPlanningComponent."Ref. Order No.");
-          SETRANGE("Source Ref. No.",FilterPlanningComponent."Line No.");
           CASE FilterPlanningComponent."Ref. Order Type" OF
             FilterPlanningComponent."Ref. Order Type"::"Prod. Order":
-              SETRANGE("Source Type",DATABASE::"Prod. Order Component");
+              SetSourceFilter(
+                DATABASE::"Prod. Order Component",FilterPlanningComponent."Ref. Order Status",
+                FilterPlanningComponent."Ref. Order No.",FilterPlanningComponent."Line No.",TRUE);
             FilterPlanningComponent."Ref. Order Type"::Assembly:
-              SETRANGE("Source Type",DATABASE::"Assembly Line");
+              SetSourceFilter(
+                DATABASE::"Assembly Line",FilterPlanningComponent."Ref. Order Status",
+                FilterPlanningComponent."Ref. Order No.",FilterPlanningComponent."Line No.",TRUE);
           END;
-          SETRANGE("Source Subtype",FilterPlanningComponent."Ref. Order Status");
           SETRANGE("Source Prod. Order Line",FilterPlanningComponent."Ref. Order Line No.");
           OK := FIND('-');
         END ELSE BEGIN
@@ -896,38 +898,27 @@
                  FromReservEntry.GETRANGEMIN("Source Batch Name"),FilterReqLine."Line No.")
             THEN
               EXIT(FALSE);
-            IF FilterReqLine."Action Message" > FilterReqLine."Action Message"::New THEN BEGIN
-              SETCURRENTKEY(
-                "Source ID","Source Ref. No.","Source Type","Source Subtype",
-                "Source Batch Name","Source Prod. Order Line");
+            IF FilterReqLine."Action Message" > FilterReqLine."Action Message"::New THEN
               CASE FilterReqLine."Ref. Order Type" OF
                 FilterReqLine."Ref. Order Type"::Purchase:
                   BEGIN
-                    SETRANGE("Source ID",FilterReqLine."Ref. Order No.");
-                    SETRANGE("Source Ref. No.",FilterReqLine."Ref. Line No.");
-                    SETRANGE("Source Type",DATABASE::"Purchase Line");
-                    SETRANGE("Source Subtype",1);
+                    SetSourceFilter(DATABASE::"Purchase Line",1,FilterReqLine."Ref. Order No.",FilterReqLine."Ref. Line No.",TRUE);
                     OK := FIND('-');
                   END;
                 FilterReqLine."Ref. Order Type"::"Prod. Order":
                   BEGIN
-                    SETRANGE("Source ID",FilterReqLine."Ref. Order No.");
-                    SETRANGE("Source Type",DATABASE::"Prod. Order Line");
-                    SETRANGE("Source Subtype",FilterReqLine."Ref. Order Status");
+                    SetSourceFilter(
+                      DATABASE::"Prod. Order Line",FilterReqLine."Ref. Order Status",FilterReqLine."Ref. Order No.",-1,TRUE);
                     SETRANGE("Source Prod. Order Line",FilterReqLine."Ref. Line No.");
                     OK := FIND('-');
                   END;
                 FilterReqLine."Ref. Order Type"::Transfer:
                   BEGIN
-                    SETRANGE("Source ID",FilterReqLine."Ref. Order No.");
-                    SETRANGE("Source Ref. No.",FilterReqLine."Ref. Line No.");
-                    SETRANGE("Source Type",DATABASE::"Transfer Line");
-                    SETRANGE("Source Subtype",1); // Inbound
+                    SetSourceFilter(DATABASE::"Transfer Line",1,FilterReqLine."Ref. Order No.",FilterReqLine."Ref. Line No.",TRUE);
                     SETRANGE("Source Prod. Order Line",0);
                     OK := FIND('-');
                   END;
               END;
-            END;
           END;
         END;
       END;

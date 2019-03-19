@@ -2,14 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
+               IF Email = '' THEN
+                 ERROR(EmailAddressEmptyErr);
+
                Code := Email;
+             END;
+
+    OnModify=BEGIN
+               IF Email <> '' THEN
+                 RENAME(Email,RecipientType)
+               ELSE
+                 IF DELETE THEN; // If Email validate was called rec may have been deleted already
              END;
 
     CaptionML=[DEU=O365-E-Mail-Einrichtung;
@@ -22,9 +32,14 @@
     { 2   ;   ;Email               ;Text80        ;OnValidate=VAR
                                                                 MailManagement@1000 : Codeunit 9520;
                                                               BEGIN
+                                                                IF DELCHR(Email,'=',' ') = '' THEN
+                                                                  IF DELETE THEN
+                                                                    EXIT;
+
                                                                 MailManagement.CheckValidEmailAddress(Email);
                                                               END;
 
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 3   ;   ;RecipientType       ;Option        ;CaptionML=[DEU=RecipientType;
@@ -42,7 +57,10 @@
   }
   CODE
   {
+    VAR
+      EmailAddressEmptyErr@1000 : TextConst 'DEU=Eine E-Mail-Adresse muss angegeben werden.;ENU=An email address must be specified.';
 
+    [External]
     PROCEDURE GetCCAddressesFromO365EmailSetup@1() Addresses : Text[250];
     BEGIN
       SETRANGE(RecipientType,RecipientType::CC);
@@ -54,6 +72,7 @@
       Addresses := DELCHR(Addresses,'>',';');
     END;
 
+    [External]
     PROCEDURE GetBCCAddressesFromO365EmailSetup@3() Addresses : Text[250];
     BEGIN
       SETRANGE(RecipientType,RecipientType::BCC);

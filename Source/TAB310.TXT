@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;TableRelation="No. Series";
+    { 1   ;   ;Code                ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 CALCFIELDS(Description);
                                                               END;
@@ -23,7 +23,7 @@
                                                    CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Series Code         ;Code10        ;TableRelation="No. Series";
+    { 2   ;   ;Series Code         ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 CALCFIELDS("Series Description");
                                                               END;

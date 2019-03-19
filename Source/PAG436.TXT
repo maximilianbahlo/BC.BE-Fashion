@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP11.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,12 +15,6 @@
     SourceTable=Table295;
     PageType=List;
     CardPageID=Reminder;
-    OnOpenPage=BEGIN
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
-               END;
-
     OnDeleteRecord=BEGIN
                      EXIT(ConfirmDeletion);
                    END;
@@ -36,6 +30,9 @@
       { 13      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 442;
                       RunPageLink=Type=CONST(Reminder),
                                   No.=FIELD(No.);
@@ -43,6 +40,9 @@
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=D&ebitor;
                                  ENU=C&ustomer];
+                      ToolTipML=[DEU="Öffnet die Karte des Debitors, für den die Mahnung oder Zinsrechnung gilt. ";
+                                 ENU="Open the card of the customer that the reminder or finance charge applies to. "];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageLink=No.=FIELD(Customer No.);
                       Image=Customer }
@@ -51,6 +51,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 437;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -67,6 +70,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Mahnungen erstellen;
                                  ENU=Create Reminders];
+                      ToolTipML=[DEU=Erstellt Mahnungen für einen oder mehrere Debitoren mit überfälligen Zahlungen.;
+                                 ENU=Create reminders for one or more customers with overdue payments.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CreateReminders;
                       PromotedCategory=Process;
@@ -79,6 +85,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Mahnungszeilen vorschlagen;
                                  ENU=Suggest Reminder Lines];
+                      ToolTipML=[DEU=Erstellt Mahnungszeilen in vorhandenen Mahnungen für alle überfälligen Zahlungen, basierend auf Informationen im Fenster "Mahnung".;
+                                 ENU=Create reminder lines in existing reminders for any overdue payments based on information in the Reminder window.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=SuggestReminderLines;
                       PromotedCategory=Process;
@@ -92,6 +101,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Mahnungstext aktualisieren;
                                  ENU=Update Reminder Text];
+                      ToolTipML=[DEU=Ersetzt den Vor- und Nachtext, der für die zugehörige Mahnstufe definiert wurde, durch denjenigen einer anderen Stufe.;
+                                 ENU=Replace the beginning and ending text that has been defined for the related reminder level with those from a different level.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=RefreshText;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ReminderHeader);
@@ -109,6 +121,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=TestReport;
                       PromotedCategory=Process;
@@ -123,6 +136,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Registrieren;
                                  ENU=Issue];
+                      ToolTipML=[DEU=Bucht die angegebenen Mahnungsposten entsprechend Ihren Angaben im Fenster "Mahnmethoden". Diese Angabe bestimmt, ob Zinsen und/oder zusätzliche Gebühren auf das Konto des Debitors und in der Finanzbuchhaltung gebucht werden.;
+                                 ENU=Post the specified reminder entries according to your specifications in the Reminder Terms window. This specification determines whether interest and/or additional fees are posted to the customer's account and the general ledger.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=ReleaseDoc;
                       PromotedCategory=Process;
@@ -137,6 +153,9 @@
       { 1904202406;1 ;Action    ;
                       CaptionML=[DEU=Mahnungsnummern;
                                  ENU=Reminder Nos.];
+                      ToolTipML=[DEU="Zeigt die Mahnungsnummern an, die eingerichtet wurden, oder ermöglicht deren Bearbeitung. ";
+                                 ENU="View or edit the reminder numbers that are set up. "];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 126;
                       Promoted=No;
                       Image=Report;
@@ -144,6 +163,9 @@
       { 1905203206;1 ;Action    ;
                       CaptionML=[DEU=Mahnung - Test;
                                  ENU=Reminder Test];
+                      ToolTipML=[DEU=Zeigt eine Vorschau des Mahnungstexts an, bevor Sie die Mahnung registrieren und an den Debitor senden.;
+                                 ENU=Preview the reminder text before you issue the reminder and send it to the customer.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
@@ -155,6 +177,9 @@
       { 1902299006;1 ;Action    ;
                       CaptionML=[DEU=Debitorenposten per;
                                  ENU=Customer - Balance to Date];
+                      ToolTipML=[DEU=Zeigt eine Liste der Zahlungshistorie der Debitoren bis zu einem bestimmten Datum an. Sie können den Bericht verwenden, um Ihre gesamten Einnahmen am Ende einer Buchhaltungsperiode oder eines Geschäftsjahres zu extrahieren.;
+                                 ENU=View a list with customers' payment history up until a certain date. You can use the report to extract your total sales income at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 121;
                       Promoted=Yes;
                       Image=Report;
@@ -162,20 +187,12 @@
       { 1906871306;1 ;Action    ;
                       CaptionML=[DEU=Debitor - Kontoblatt;
                                  ENU=Customer - Detail Trial Bal.];
+                      ToolTipML=[DEU=Zeigt den Saldo für Debitoren mit Salden an einem angegebenen Datum an. Der Bericht kann z. B. am Ende einer Buchhaltungsperiode oder für eine Buchprüfung verwendet werden.;
+                                 ENU=View the balance for customers with balances on a specified date. The report can be used at the close of an accounting period, for example, or for an audit.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 104;
                       Promoted=No;
                       Image=Report;
-                      PromotedCategory=Report }
-      { 5157803 ;1   ;Separator  }
-      { 5157802 ;1   ;Action    ;
-                      Name=DunningList;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Mahnungsvorschlagsliste;
-                                 ENU=Dunning List];
-                      Promoted=Yes;
-                      Visible=OPplusVALEnabled;
-                      Enabled=OPplusVALEnabled;
-                      Image=CheckList;
                       PromotedCategory=Report }
     }
   }
@@ -188,53 +205,62 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Mahnbelegs an.;
-                           ENU=Specifies the number of the reminder document.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, für den Sie eine Mahnung registrieren möchten.;
                            ENU=Specifies the number of the customer you want to post a reminder for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Customer No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, für den die Mahnung bestimmt ist.;
                            ENU=Specifies the name of the customer the reminder is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode der Mahnung an.;
                            ENU=Specifies the currency code of the reminder.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Currency Code" }
 
     { 40  ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Summe der Restbeträge der Mahnungszeilen an.;
                            ENU=Specifies the total of the remaining amounts on the reminder lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Remaining Amount" }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Debitors an, für den die Mahnung bestimmt ist.;
                            ENU=Specifies the city name of the customer the reminder is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=City;
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit dem Einkauf verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the purchase.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Mahnung verknüpft ist.;
-                           ENU=Specifies the shortcut dimension value code that the reminder is linked to.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -242,17 +268,20 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Assigned User ID" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -262,9 +291,8 @@
   {
     VAR
       ReminderHeader@1000 : Record 295;
-      "+++OPplus+++"@5157803 : Integer;
-      OPplusVALEnabled@5157802 : Boolean INDATASET;
 
+    [Internal]
     PROCEDURE GetSelectionFilter@3() : Text;
     VAR
       ReminderHeader@1001 : Record 295;
@@ -274,30 +302,7 @@
       EXIT(SelectionFilterManagement.GetSelectionFilterForIssueReminder(ReminderHeader));
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv VAL -------------------------------------------------- BEGIN
-      OPplusVALEnabled := OPPLicenseInfo.IsVaL;
-      // gbedv VAL -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

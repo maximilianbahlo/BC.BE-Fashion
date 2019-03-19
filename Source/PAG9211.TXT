@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -64,15 +64,15 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer für das Projekt an. Sie können eine der folgenden Methoden zum Eingeben der Nummer verwenden:;
-                           ENU=Specifies the number for the job. You can use one of the following methods to fill in the number:];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Jobs;
                 SourceExpr="No.";
                 Editable=FALSE }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an, der dem aktuellen Projekt im Feld "Rech. an Deb.-Nr." zugewiesen wurde.;
-                           ENU=Specifies the name of the Bill-to Customer, which you assigned to the current job, in the Bill-to Customer No. field. field.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Bill-to Name" }
 
@@ -518,6 +518,7 @@
       Col31Visible@19075182 : Boolean INDATASET;
       Col32Visible@19075033 : Boolean INDATASET;
 
+    [Internal]
     PROCEDURE Load@1(VAR NewVerticalRec@1000 : Record 167;VAR NewHorizontalRec@1001 : Record 1003;NewMatrixColumnCaptions@1002 : ARRAY [32] OF Text[100];VAR NewMatrixDateFilters@1003 : ARRAY [32] OF Record 2000000007;AmountType2@1005 : 'Net Change, Balance at Date');
     BEGIN
       COPY(NewVerticalRec);
@@ -569,6 +570,7 @@
       PAGE.RUNMODAL(PAGE::"Job Planning Lines",PlanningLine);
     END;
 
+    [External]
     PROCEDURE SetVisible@8();
     BEGIN
       Col1Visible := MatrixColumnCaptions[1] <> '';

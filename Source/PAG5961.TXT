@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,9 @@
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Per E-Mail &senden;
                                  ENU=&Send by Email];
+                      ToolTipML=[DEU="Benachrichtigen Sie den Debitor, dass seine Serviceartikel fertiggestellt sind. ";
+                                 ENU="Notify the customer that their service items are ready. "];
+                      ApplicationArea=#Service;
                       Image=Email;
                       OnAction=BEGIN
                                  IF ISEMPTY THEN
@@ -47,6 +50,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Servi&ceauftrags-E-Mail-Warteschlange löschen;
                                  ENU=&Delete Service Order Email Queue];
+                      ToolTipML=[DEU=Löscht E-Mails, die noch automatisch gesendet werden.;
+                                 ENU=Delete emails that are waiting to be sent automatically.];
+                      ApplicationArea=#Service;
                       Image=Delete;
                       OnAction=VAR
                                  EMailQueue@1000 : Record 5935;
@@ -61,6 +67,9 @@
       { 16      ;2   ;Action    ;
                       CaptionML=[DEU=S&ervice-E-Mail-Warteschlange löschen;
                                  ENU=D&elete Service Email Queue];
+                      ToolTipML=[DEU=Das Senden von E-Mail-Nachrichten stornieren, mit denen Debitoren über die Fertigstellung ihrer Serviceartikel benachrichtigt werden sollten.;
+                                 ENU=Cancel the sending of email messages to notify customers when their service items are ready.];
+                      ApplicationArea=#Service;
                       Image=Delete;
                       OnAction=BEGIN
                                  REPORT.RUNMODAL(REPORT::"Delete Service Email Queue");
@@ -79,45 +88,54 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ des Belegs an, der mit diesem Posten verknüpft ist.;
                            ENU=Specifies the type of document linked to this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Type";
                 Editable=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Belegs an, der mit diesem Posten verknüpft ist.;
                            ENU=Specifies the number of the document linked to this entry.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No.";
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Meldungsstatus an.;
                            ENU=Specifies the message status.];
+                ApplicationArea=#Service;
                 SourceExpr=Status }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Meldung gesendet wurde.;
                            ENU=Specifies the date the message was sent.];
+                ApplicationArea=#Service;
                 SourceExpr="Sending Date";
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Meldung gesendet wurde.;
                            ENU=Specifies the time the message was sent.];
+                ApplicationArea=#Service;
                 SourceExpr="Sending Time";
                 Editable=FALSE }
 
     { 2   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Empfängers an, wenn eine E-Mail gesendet wird, um Debitoren zu benachrichtigen, dass ihre Serviceartikel fertiggestellt sind.;
                            ENU=Specifies the email address of the recipient when an email is sent to notify customers that their service items are ready.];
+                ApplicationArea=#Service;
                 SourceExpr="To Address" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Betreffzeile der E-Mail an.;
                            ENU=Specifies the email subject line.];
+                ApplicationArea=#Service;
                 SourceExpr="Subject Line" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Text der E-Mail an.;
                            ENU=Specifies the text of the body of the email.];
+                ApplicationArea=#Service;
                 SourceExpr="Body Line";
                 Visible=FALSE }
 

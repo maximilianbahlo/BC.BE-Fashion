@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -113,6 +113,7 @@
                                   NNC_Total := 0;
                                   NNC_VATAmount := 0;
                                   NNC_TotalInclVAT := 0;
+                                  TotalRemAmt := 0;
                                 END;
 
                ReqFilterFields=No. }
@@ -126,7 +127,7 @@
     { 29  ;1   ;Column  ;DocDateCaption      ;
                SourceExpr=DocDateCaptionLbl }
 
-    { 64  ;1   ;Column  ;VATAmountCaption    ;
+    { 121 ;1   ;Column  ;VATAmountCaption    ;
                SourceExpr=VATAmountCaptionLbl }
 
     { 66  ;1   ;Column  ;VATBaseCaption      ;
@@ -160,6 +161,9 @@
 
     { 58  ;2   ;Column  ;YourReference_IssuedReminderHdr;
                SourceExpr="Issued Reminder Header"."Your Reference" }
+
+    { 63  ;2   ;Column  ;Contact_IssuedReminderHdr;
+               SourceExpr="Issued Reminder Header".Contact }
 
     { 57  ;2   ;Column  ;ReferenceText       ;
                SourceExpr=ReferenceText }
@@ -387,12 +391,21 @@
                                   NNC_Total := NNC_RemainingAmountTotal + NNC_InterestAmountTotal;
                                   NNC_VATAmount := NNC_VATAmountTotal;
                                   NNC_TotalInclVAT := NNC_RemainingAmountTotal + NNC_InterestAmountTotal + NNC_VATAmountTotal;
+
+                                  TotalRemAmt += "Remaining Amount";
+
+                                  RemainingAmt := '';
+
+                                  IF ("Remaining Amount" = 0) AND ("Due Date" = 0D) THEN
+                                    RemainingAmt := ''
+                                  ELSE
+                                    RemainingAmt := FORMAT("Remaining Amount");
                                 END;
 
                DataItemLinkReference=Issued Reminder Header;
                DataItemLink=Reminder No.=FIELD(No.) }
 
-    { 35  ;3   ;Column  ;RemainingAmt_IssuedReminderLine;
+    { 35  ;3   ;Column  ;RemAmt_IssuedReminderLine;
                SourceExpr="Remaining Amount";
                AutoFormatType=1;
                AutoFormatExpr="Issued Reminder Line".GetCurrencyCodeFromHeader }
@@ -403,7 +416,7 @@
     { 1461001;3;Column  ;LineNo_IssuedReminderLine;
                SourceExpr="Line No." }
 
-    { 53  ;3   ;Column  ;Description_IssuedReminderLine;
+    { 53  ;3   ;Column  ;Desc_IssuedReminderLine;
                SourceExpr=Description }
 
     { 115 ;3   ;Column  ;Type                ;
@@ -459,7 +472,7 @@
     { 47  ;3   ;Column  ;InterestAmountCaption;
                SourceExpr=InterestAmountCaptionLbl }
 
-    { 1140009;3;Column  ;RemainingAmt_IssuedReminderLineCaption;
+    { 1140009;3;Column  ;RemAmt_IssuedReminderLineCaption;
                SourceExpr=FIELDCAPTION("Remaining Amount") }
 
     { 1140010;3;Column  ;DocNo_IssuedReminderLineCaption;
@@ -473,6 +486,9 @@
 
     { 59  ;3   ;Column  ;Interest            ;
                SourceExpr=Interest }
+
+    { 81  ;3   ;Column  ;RemainingAmountText ;
+               SourceExpr=RemainingAmt }
 
     { 9207;2   ;DataItem;IssuedReminderLine2 ;
                DataItemTable=Table298;
@@ -654,6 +670,34 @@
     { 104 ;3   ;Column  ;VALVATBaseLCYCaption;
                SourceExpr=VALVATBaseLCYCaptionLbl }
 
+    { 64  ;2   ;DataItem;LetterText          ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=WHERE(Number=CONST(1));
+               OnPreDataItem=BEGIN
+                               AmtDueTxt := '';
+                               IF FORMAT("Issued Reminder Header"."Due Date") <> '' THEN
+                                 AmtDueTxt := STRSUBSTNO(AmtDueLbl,"Issued Reminder Header"."Due Date");
+                             END;
+                              }
+
+    { 71  ;3   ;Column  ;GreetingText        ;
+               SourceExpr=GreetingLbl }
+
+    { 72  ;3   ;Column  ;AmtDueText          ;
+               SourceExpr=AmtDueTxt }
+
+    { 78  ;3   ;Column  ;BodyText            ;
+               SourceExpr=BodyLbl }
+
+    { 79  ;3   ;Column  ;ClosingText         ;
+               SourceExpr=ClosingLbl }
+
+    { 80  ;3   ;Column  ;DescriptionText     ;
+               SourceExpr=DescriptionLbl }
+
+    { 82  ;3   ;Column  ;TotalRemAmt_IssuedReminderLine;
+               SourceExpr=TotalRemAmt }
+
   }
   REQUESTPAGE
   {
@@ -682,12 +726,18 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowInternalInfo }
 
       { 5   ;2   ;Field     ;
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
+                  ToolTipML=[DEU=Gibt an, ob die Mahnung, die Sie drucken, als Aktivität erfasst und der Tabelle "Aktivitätenprotokollposten" hinzugefügt werden soll.;
+                             ENU=Specifies if you want the reminder that you print to be recorded as interaction, and to be added to the Interaction Log Entry table.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -695,6 +745,9 @@
                   Name=ShowNotDueAmounts;
                   CaptionML=[DEU=Nicht fällige Beträge anzeigen;
                              ENU=Show Not Due Amounts];
+                  ToolTipML=[DEU=Gibt an, ob Beträge angezeigt werden sollen, die nicht von Debitoren fällig sind.;
+                             ENU=Specifies if you want to show amounts that are not due from customers.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowNotDueAmounts }
 
     }
@@ -778,14 +831,22 @@
       VALVATBaseCaptionLbl@1668 : TextConst 'DEU=Fortsetzung;ENU=Continued';
       VALVATBaseLCYCaptionLbl@7003 : TextConst 'DEU=Fortsetzung;ENU=Continued';
       DueDateCaptionLbl@3162 : TextConst 'DEU=Fälligkeitsdatum;ENU=Due Date';
-      DocDateCaptionLbl@6175 : TextConst 'DEU=Belegdatum;ENU=Document Date';
       VATAmountCaptionLbl@4595 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
       VATBaseCaptionLbl@5098 : TextConst 'DEU=MwSt.-Bemessungsgrundlage;ENU=VAT Base';
       VATCaptionLbl@8854 : TextConst 'DEU=MwSt. %;ENU=VAT %';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
-      PageCaptionLbl@1140005 : TextConst 'DEU=Seite;ENU=Page';
-      HomePageCaptionLbl@1149328 : TextConst 'DEU=Homepage;ENU=Home Page';
-      EMailCaptionLbl@1140202 : TextConst 'DEU=E-Mail;ENU=Email';
+      PageCaptionLbl@6215 : TextConst 'DEU=Seite;ENU=Page';
+      DocDateCaptionLbl@6175 : TextConst 'DEU=Belegdatum;ENU=Document Date';
+      HomePageCaptionLbl@1436 : TextConst 'DEU=Homepage;ENU=Home Page';
+      EMailCaptionLbl@1638 : TextConst 'DEU=E-Mail;ENU=Email';
+      GreetingLbl@1054 : TextConst 'DEU=Hallo;ENU=Hello';
+      AmtDueLbl@1055 : TextConst '@@@="%1 = A due date";DEU=Sie erhalten diese E-Mail als formelle Benachrichtigung, dass Ihre Außenstände überfällig sind. Die Zahlung war fällig am %1. Im Anhang finden Sie eine Kopie der Rechnung mit den Details des Restbetrags.;ENU=You are receiving this email to formally notify you that payment owed by you is past due. The payment was due on %1. Enclosed is a copy of invoice with the details of remaining amount.';
+      BodyLbl@1056 : TextConst 'DEU=Falls die Zahlung bereits erfolgt ist, ignorieren Sie diese E-Mail. Vielen Dank für Ihren Auftrag.;ENU=If you have already made the payment, please disregard this email. Thank you for your business.';
+      ClosingLbl@1057 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Sincerely';
+      DescriptionLbl@1058 : TextConst 'DEU=Beschreibung;ENU=Description';
+      AmtDueTxt@1059 : Text[200];
+      RemainingAmt@1060 : Text[100];
+      TotalRemAmt@1061 : Decimal;
 
     BEGIN
     END.
@@ -793,7 +854,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -801,6 +862,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>d56a4d20-e547-49b8-bb8d-f3c0b8b8dab8</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -979,11 +1041,11 @@
         <Field Name="HeaderDimensionsCaption">
           <DataField>HeaderDimensionsCaption</DataField>
         </Field>
-        <Field Name="RemainingAmt_IssuedReminderLine">
-          <DataField>RemainingAmt_IssuedReminderLine</DataField>
+        <Field Name="RemAmt_IssuedReminderLine">
+          <DataField>RemAmt_IssuedReminderLine</DataField>
         </Field>
-        <Field Name="RemainingAmt_IssuedReminderLineFormat">
-          <DataField>RemainingAmt_IssuedReminderLineFormat</DataField>
+        <Field Name="RemAmt_IssuedReminderLineFormat">
+          <DataField>RemAmt_IssuedReminderLineFormat</DataField>
         </Field>
         <Field Name="StartLineNo">
           <DataField>StartLineNo</DataField>
@@ -991,8 +1053,8 @@
         <Field Name="LineNo_IssuedReminderLine">
           <DataField>LineNo_IssuedReminderLine</DataField>
         </Field>
-        <Field Name="Description_IssuedReminderLine">
-          <DataField>Description_IssuedReminderLine</DataField>
+        <Field Name="Desc_IssuedReminderLine">
+          <DataField>Desc_IssuedReminderLine</DataField>
         </Field>
         <Field Name="Type">
           <DataField>Type</DataField>
@@ -1063,8 +1125,8 @@
         <Field Name="InterestAmountCaption">
           <DataField>InterestAmountCaption</DataField>
         </Field>
-        <Field Name="RemainingAmt_IssuedReminderLineCaption">
-          <DataField>RemainingAmt_IssuedReminderLineCaption</DataField>
+        <Field Name="RemAmt_IssuedReminderLineCaption">
+          <DataField>RemAmt_IssuedReminderLineCaption</DataField>
         </Field>
         <Field Name="DocNo_IssuedReminderLineCaption">
           <DataField>DocNo_IssuedReminderLineCaption</DataField>
@@ -3473,7 +3535,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!RemainingAmt_IssuedReminderLineCaption.Value</Value>
+                                                    <Value>=Fields!RemAmt_IssuedReminderLineCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3907,7 +3969,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Description_IssuedReminderLine.Value</Value>
+                                                    <Value>=Fields!Desc_IssuedReminderLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4103,7 +4165,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!RemainingAmt_IssuedReminderLine.Value</Value>
+                                                    <Value>=Fields!RemAmt_IssuedReminderLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4231,7 +4293,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!Description_IssuedReminderLine.Value</Value>
+                                                    <Value>=Fields!Desc_IssuedReminderLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4264,7 +4326,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!RemainingAmt_IssuedReminderLine.Value</Value>
+                                                    <Value>=Fields!RemAmt_IssuedReminderLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5330,7 +5392,7 @@ Cstr(Fields!PageCaption.Value)
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=iif(Sum(Fields!RemainingAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
+                                          <Hidden>=iif(Sum(Fields!RemAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                         <KeepTogether>true</KeepTogether>
@@ -5344,19 +5406,19 @@ Cstr(Fields!PageCaption.Value)
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=iif(Sum(Fields!RemainingAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
+                                          <Hidden>=iif(Sum(Fields!RemAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=iif(Sum(Fields!RemainingAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
+                                          <Hidden>=iif(Sum(Fields!RemAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=iif(Sum(Fields!RemainingAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
+                                          <Hidden>=iif(Sum(Fields!RemAmt_IssuedReminderLine.Value),FALSE,TRUE)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>Before</KeepWithGroup>
                                         <KeepTogether>true</KeepTogether>
@@ -6030,7 +6092,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_IssuedReminderLine.Value</Value>
+                                                    <Value>=Fields!Desc_IssuedReminderLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -6076,7 +6138,7 @@ Cstr(Fields!PageCaption.Value)
                                   </FilterValues>
                                 </Filter>
                                 <Filter>
-                                  <FilterExpression>=Fields!Description_IssuedReminderLine.Value</FilterExpression>
+                                  <FilterExpression>=Fields!Desc_IssuedReminderLine.Value</FilterExpression>
                                   <Operator>NotEqual</Operator>
                                   <FilterValues>
                                     <FilterValue>=""</FilterValue>

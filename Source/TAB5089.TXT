@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     OnInsert=VAR
+               Contact@1000 : Record 5050;
                ContProfileAnswer@1005 : Record 5089;
                ProfileQuestnLine@1003 : Record 5088;
                ProfileQuestnLine2@1002 : Record 5088;
@@ -43,14 +44,17 @@
                  DELETE;
                END;
 
-               TouchContact("Contact No.");
+               Contact.TouchContact("Contact No.");
              END;
 
-    OnModify=BEGIN
-               TouchContact("Contact No.");
+    OnModify=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
+               Contact.TouchContact("Contact No.");
              END;
 
     OnDelete=VAR
+               Contact@1000 : Record 5050;
                ProfileQuestnLine@1001 : Record 5088;
              BEGIN
                ProfileQuestnLine.GET("Profile Questionnaire Code",QuestionLineNo);
@@ -62,15 +66,17 @@
                  INSERT;
                END;
 
-               TouchContact("Contact No.");
+               Contact.TouchContact("Contact No.");
              END;
 
-    OnRename=BEGIN
+    OnRename=VAR
+               Contact@1000 : Record 5050;
+             BEGIN
                IF xRec."Contact No." = "Contact No." THEN
-                 TouchContact("Contact No.")
+                 Contact.TouchContact("Contact No.")
                ELSE BEGIN
-                 TouchContact("Contact No.");
-                 TouchContact(xRec."Contact No.");
+                 Contact.TouchContact("Contact No.");
+                 Contact.TouchContact(xRec."Contact No.");
                END;
              END;
 
@@ -97,7 +103,7 @@
                                                    CaptionML=[DEU=Kontaktunternehmensnummer;
                                                               ENU=Contact Company No.];
                                                    NotBlank=Yes }
-    { 3   ;   ;Profile Questionnaire Code;Code10  ;TableRelation="Profile Questionnaire Header";
+    { 3   ;   ;Profile Questionnaire Code;Code20  ;TableRelation="Profile Questionnaire Header";
                                                    OnValidate=VAR
                                                                 ProfileQuestnHeader@1000 : Record 5087;
                                                               BEGIN
@@ -153,6 +159,8 @@
                                                               ENU=Questions Answered (%)];
                                                    DecimalPlaces=0:0;
                                                    BlankZero=Yes }
+    { 5088;   ;Profile Questionnaire Value;Text250;CaptionML=[DEU=Profilbefragungswert;
+                                                              ENU=Profile Questionnaire Value] }
   }
   KEYS
   {
@@ -170,6 +178,7 @@
       Text000@1000 : TextConst 'DEU=Bei dieser Frage kann %1 nicht verwendet werden.;ENU=This Question does not allow %1.';
       UpdateContactClassification@1007 : Report 5199;
 
+    [External]
     PROCEDURE Question@1() : Text[50];
     VAR
       ProfileQuestnLine@1000 : Record 5088;
@@ -190,16 +199,6 @@
         IF FINDLAST THEN
           EXIT("Line No.")
       END;
-    END;
-
-    LOCAL PROCEDURE TouchContact@2(ContactNo@1000 : Code[20]);
-    VAR
-      Cont@1001 : Record 5050;
-    BEGIN
-      Cont.LOCKTABLE;
-      Cont.GET(ContactNo);
-      Cont."Last Date Modified" := TODAY;
-      Cont.MODIFY;
     END;
 
     LOCAL PROCEDURE PartOfRating@4() : Boolean;

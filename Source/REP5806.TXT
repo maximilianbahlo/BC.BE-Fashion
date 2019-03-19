@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,7 @@
                ReqFilterFields=Item No.,Posting Date,Inventory Posting Group }
 
     { 32  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 34  ;1   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -168,13 +168,19 @@
       { 21  ;2   ;Field     ;
                   CaptionML=[DEU=Details drucken;
                              ENU=Print Details];
+                  ToolTipML=[DEU="Gibt an, ob eine detaillierte Liste aller Wertposten gedruckt werden soll, die mit den jeweiligen Artikel Zu-/Abschlagsnummern verknüpft sind, die Sie in der Tabelle Artikel Zu-/Abschlag eingerichtet haben. ";
+                             ENU="Specifies if you want to print a detailed list of each of the value entries that are related to each of the item charge numbers that you have set up in the Item Charge table. "];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintDetails }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Herkunftsart;
                              ENU=Source Type];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Artikel Zu-/Abschläge anzeigen soll, die Verkaufsbelegen oder Einkaufsbelegen zugewiesen wurden.;
+                             ENU=Specifies if you want to have the report show item charges assigned to sales documents or purchase documents.];
                   OptionCaptionML=[DEU=Verkauf,Einkauf;
                                    ENU=Sale,Purchase];
+                  ApplicationArea=#Advanced;
                   SourceExpr=SourceType }
 
     }
@@ -222,7 +228,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

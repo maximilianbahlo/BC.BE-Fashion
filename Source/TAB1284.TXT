@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE DrillDown@5(BankAccNo@1000 : Code[20];TransactionType@1001 : Option;StatementType@1003 : Integer;StatementNo@1004 : Code[20]);
     VAR
       TempOutstandingBankTransaction@1002 : TEMPORARY Record 1284;
@@ -66,6 +67,7 @@
       RunOustandingBankTrxsPage(TempOutstandingBankTransaction,TransactionType);
     END;
 
+    [External]
     PROCEDURE CreateTempOutstandingBankTrxs@19(VAR TempOutstandingBankTransaction@1001 : TEMPORARY Record 1284;BankAccNo@1002 : Code[20];StatementType@1005 : Integer;StatementNo@1004 : Code[20]);
     VAR
       BankAccountLedgerEntry@1000 : Record 271;
@@ -98,6 +100,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@1() : Code[10];
     VAR
       BankAcc@1000 : Record 270;
@@ -127,6 +130,7 @@
       OutstandingBankTransactions.RUN;
     END;
 
+    [External]
     PROCEDURE CopyFromBankAccLedgerEntry@6(BankAccountLedgerEntry@1001 : Record 271;BankTransacType@1002 : Integer;StatementType@1005 : Integer;StatementNo@1004 : Code[20];RemainingAmt@1000 : Decimal);
     BEGIN
       INIT;
@@ -143,6 +147,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE GetAppliedAmount@7(EntryNo@1001 : Integer) AppliedAmt : Decimal;
     VAR
       AppliedPaymentEntry@1000 : Record 1294;

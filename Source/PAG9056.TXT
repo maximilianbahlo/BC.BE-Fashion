@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,9 @@
                   { 4       ;0   ;Action    ;
                                   CaptionML=[DEU=Kommissioniervorschlag bearbeiten;
                                              ENU=Edit Pick Worksheet];
+                                  ToolTipML=[DEU=Planung und Organisation der unterschiedlichen Arten von Kommissionierungen, einschließlich Kommissionierungen mit Zeilen aus verschiedenen Aufträgen oder Zuweisung von Kommissionierungen an bestimmte Mitarbeiter.;
+                                             ENU=Plan and organize different kinds of picks, including picks with lines from several orders or assignment of picks to particular employees.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7345 }
                 }
                  }
@@ -48,12 +51,14 @@
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl nicht zugewiesener Kommissionierungen an, die im Rollencenter im Lagermitarbeiter-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of unassigned picks that are displayed in the Warehouse Worker WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unassigned Picks";
                 DrillDownPageID=Warehouse Picks }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Kommissionierungen an, die im Rollencenter im Lagermitarbeiter-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of picks that are displayed in the Warehouse Worker WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="My Picks";
                 DrillDownPageID=Warehouse Picks }
 
@@ -66,6 +71,9 @@
                   { 15      ;0   ;Action    ;
                                   CaptionML=[DEU=Einlagerungsvorschlag bearbeiten;
                                              ENU=Edit Put-away Worksheet];
+                                  ToolTipML=[DEU=Planung und Organisation der unterschiedlichen Arten von Einlagerungen, einschließlich Einlagerungen mit Zeilen aus verschiedenen Aufträgen. Sie können auch die geplanten Einlagerungen bestimmten Lagermitarbeitern zuweisen.;
+                                             ENU=Plan and organize different kinds of put-aways, including put-aways with lines from several orders. You can also assign the planned put-aways to particular warehouse employees.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7352 }
                 }
                  }
@@ -73,12 +81,14 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl nicht zugewiesener Einlagerungen an, die im Rollencenter im Lagermitarbeiter-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of unassigned put-always that are displayed in the Warehouse Worker WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unassigned Put-aways";
                 DrillDownPageID=Warehouse Put-aways }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einlagerungen an, die im Rollencenter im Lagermitarbeiter-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of put-always that are displayed in the Warehouse Worker WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="My Put-aways";
                 DrillDownPageID=Warehouse Put-aways }
 
@@ -91,10 +101,16 @@
                   { 21      ;0   ;Action    ;
                                   CaptionML=[DEU=Lagerplatzumlagerungsvorschlag bearbeiten;
                                              ENU=Edit Movement Worksheet];
+                                  ToolTipML=[DEU=Bereitet das Verschieben von Artikeln zwischen Plätzen im Lager vor.;
+                                             ENU=Prepare to move items between bins within the warehouse.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7351 }
                   { 22      ;0   ;Action    ;
                                   CaptionML=[DEU=Log. Art. Buch.-Blatt bearbeiten;
                                              ENU=Edit Whse. Item Journal];
+                                  ToolTipML=[DEU=Die Menge eines Artikels in einem oder mehreren bestimmten Lagerplätzen anpassen. Beispielsweise können sich einige Artikel in einem Lagerplatz befinden und nicht im System registriert sein, oder es ist u. U. nicht möglich, die erforderliche Menge zu entnehmen, da sich weniger Artikel an einem Lagerplatz befinden, als von der Anwendung berechnet wurde. Der Lagerplatz wird dann entsprechend der tatsächlichen Menge am Lagerplatz aktualisiert. Außerdem wird eine Ausgleichsmenge im Ausgleichslagerplatz zur Synchronisierung mit den Posten erstellt, die Sie dann mit einem Buchungs-Artikelbuchhaltungsblatt buchen können.;
+                                             ENU=Adjust the quantity of an item in a particular bin or bins. For instance, you might find some items in a bin that are not registered in the system, or you might not be able to pick the quantity needed because there are fewer items in a bin than was calculated by the program. The bin is then updated to correspond to the actual quantity in the bin. In addition, it creates a balancing quantity in the adjustment bin, for synchronization with item ledger entries, which you can then post with an item journal.];
+                                  ApplicationArea=#Warehouse;
                                   RunObject=Page 7324 }
                 }
                  }
@@ -102,14 +118,31 @@
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl nicht zugewiesener Umlagerungen an, die im Rollencenter im Lagermitarbeiter-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of unassigned movements that are displayed in the Warehouse Worker WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unassigned Movements";
                 DrillDownPageID=Warehouse Movements }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Umlagerungen an, die im Rollencenter im Lagermitarbeiter-LOG-Stapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of movements that are displayed in the Warehouse Worker WMS Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="My Movements";
                 DrillDownPageID=Warehouse Movements }
+
+    { 5   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

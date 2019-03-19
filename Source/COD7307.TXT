@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN9.02,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,6 +104,7 @@
             IF Location."Bin Mandatory" THEN
               RegisterWhseJnlLine(WhseActivLine);
             CreateRegActivLine(WhseActivLine);
+            OnAfterCreateRegActivLine(WhseActivLine);
           UNTIL WhseActivLine.NEXT = 0;
         END;
 
@@ -116,9 +117,10 @@
 
             IF Type <> Type::Movement THEN
               UpdateWhseSourceDocLine(WhseActivLine);
-            IF WhseActivLine."Qty. Outstanding" = WhseActivLine."Qty. to Handle" THEN
+            IF WhseActivLine."Qty. Outstanding" = WhseActivLine."Qty. to Handle" THEN BEGIN
+              OnBeforeWhseActivLineDelete(WhseActivLine);
               WhseActivLine.DELETE
-            ELSE BEGIN
+            END ELSE BEGIN
               QtyDiff := WhseActivLine."Qty. Outstanding" - WhseActivLine."Qty. to Handle";
               QtyBaseDiff := WhseActivLine."Qty. Outstanding (Base)" - WhseActivLine."Qty. to Handle (Base)";
               WhseActivLine.VALIDATE("Qty. Outstanding",QtyDiff);
@@ -185,14 +187,11 @@
           MODIFY;
           IF NOT HideDialog THEN
             WhseActivLine.AutofillQtyToHandle(WhseActivLine);
+          OnAfterAutofillQtyToHandle(WhseActivLine);
         END;
         IF NOT HideDialog THEN
           Window.CLOSE;
-
-        // Fashion WHS...
-        // COMMIT;
-        // ...Fashion WHS
-
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
     END;
@@ -201,9 +200,6 @@
     VAR
       WhseJnlLine@1001 : Record 7311;
       WMSMgt@1002 : Codeunit 7302;
-      "---FN WHS---"@5232650 : Integer;
-      Item_LT@5232651 : Record 27;
-      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -241,39 +237,27 @@
         WhseJnlLine."Qty. (Absolute)" := WhseJnlLine.Quantity;
         WhseJnlLine."Qty. (Absolute, Base)" := "Qty. to Handle (Base)";
 
-        WhseJnlLine."Source Type" := "Source Type";
-        WhseJnlLine."Source Subtype" := "Source Subtype";
-        WhseJnlLine."Source No." := "Source No.";
-        WhseJnlLine."Source Line No." := "Source Line No.";
-        WhseJnlLine."Source Subline No." := "Source Subline No.";
+        WhseJnlLine.SetSource("Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.");
         WhseJnlLine."Source Document" := "Source Document";
         WhseJnlLine."Reference No." := RegisteredWhseActivHeader."No.";
         CASE "Activity Type" OF
           "Activity Type"::"Put-away":
             BEGIN
               WhseJnlLine."Source Code" := SourceCodeSetup."Whse. Put-away";
-              WhseJnlLine."Whse. Document Type" := "Whse. Document Type";
-              WhseJnlLine."Whse. Document No." := "Whse. Document No.";
-              WhseJnlLine."Whse. Document Line No." := "Whse. Document Line No.";
-              WhseJnlLine."Reference Document" :=
-                WhseJnlLine."Reference Document"::"Put-away";
+              WhseJnlLine.SetWhseDoc("Whse. Document Type","Whse. Document No.","Whse. Document Line No.");
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Put-away";
             END;
           "Activity Type"::Pick:
             BEGIN
               WhseJnlLine."Source Code" := SourceCodeSetup."Whse. Pick";
-              WhseJnlLine."Whse. Document Type" := "Whse. Document Type";
-              WhseJnlLine."Whse. Document No." := "Whse. Document No.";
-              WhseJnlLine."Whse. Document Line No." := "Whse. Document Line No.";
-              WhseJnlLine."Reference Document" :=
-                WhseJnlLine."Reference Document"::Pick;
+              WhseJnlLine.SetWhseDoc("Whse. Document Type","Whse. Document No.","Whse. Document Line No.");
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::Pick;
             END;
           "Activity Type"::Movement:
             BEGIN
               WhseJnlLine."Source Code" := SourceCodeSetup."Whse. Movement";
-              WhseJnlLine."Whse. Document Type" :=
-                WhseJnlLine."Whse. Document Type"::" ";
-              WhseJnlLine."Reference Document" :=
-                WhseJnlLine."Reference Document"::Movement;
+              WhseJnlLine."Whse. Document Type" := WhseJnlLine."Whse. Document Type"::" ";
+              WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::Movement;
             END;
           "Activity Type"::"Invt. Put-away",
           "Activity Type"::"Invt. Pick",
@@ -282,23 +266,7 @@
         END;
         IF "Serial No." <> '' THEN
           TESTFIELD("Qty. per Unit of Measure",1);
-        WhseJnlLine."Serial No." := "Serial No.";
-        WhseJnlLine."Lot No." := "Lot No.";
-        WhseJnlLine."Warranty Date" := "Warranty Date";
-        WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        Item_LT.GET(WhseJnlLine."Item No.");
-
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-        // ...Fashion WHS
-
+        WhseJnlLine.SetTracking("Serial No.","Lot No.","Warranty Date","Expiration Date");
         WhseJnlRegisterLine.RUN(WhseJnlLine);
       END;
     END;
@@ -311,9 +279,6 @@
       TableNameTo@1004 : Option;
       RegisteredType@1005 : Option;
       RegisteredNo@1006 : Code[20];
-      "----WHS----"@5079200 : Integer;
-      WarehouseActivityRequest_LT@5079201 : Record 5407674;
-      RegistWhseActivityRequest_LT@5079202 : Record 5407675;
     BEGIN
       TableNameFrom := WhseCommentLine."Table Name"::"Whse. Activity Header";
       IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Movement" THEN BEGIN
@@ -333,12 +298,6 @@
         RegisteredWhseActivHeader."No." := WhseActivHeader."Registering No.";
         RegisteredWhseActivHeader."Whse. Activity No." := WhseActivHeader."No.";
         RegisteredWhseActivHeader."Registering Date" := WORKDATE;
-
-        // Fashion WHS...
-        RegisteredWhseActivHeader."Registering Time" := TIME;
-        RegisteredWhseActivHeader."Registering by User" := USERID;
-        // ...Fashion WHS
-
         RegisteredWhseActivHeader."No. Series" := WhseActivHeader."Registering No. Series";
         RegisteredWhseActivHeader.INSERT;
 
@@ -361,21 +320,6 @@
           WhseCommentLine2."No." := RegisteredNo;
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
-
-      // Fashion BEDAV FL 14.04.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WhseActivHeader.Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.",WhseActivHeader."No.");
-      IF WarehouseActivityRequest_LT.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RegistWhseActivityRequest_LT.INIT;
-          RegistWhseActivityRequest_LT.TRANSFERFIELDS(WarehouseActivityRequest_LT);
-          RegistWhseActivityRequest_LT."Activity Type" := WhseActivHeader.Type;
-          RegistWhseActivityRequest_LT."No." := WhseActivHeader."Registering No.";
-          RegistWhseActivityRequest_LT."Whse. Activity No." := WhseActivHeader."No.";
-          RegistWhseActivityRequest_LT.INSERT;
-        UNTIL WarehouseActivityRequest_LT.NEXT = 0;
-      // ...Fashion BEDAV FL 14.04.16
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -579,6 +523,7 @@
       WhseShptLine."Qty. to Ship (Base)" := WhseShptLine."Qty. Picked (Base)" - WhseShptLine."Qty. Shipped (Base)";
       WhseShptLine.Status := WhseShptLine.CalcStatusShptLine;
       WhseShptLine.MODIFY;
+      OnAfterWhseShptLineModify(WhseShptLine);
     END;
 
     LOCAL PROCEDURE UpdatePostedWhseRcptLine@14(WhseDocNo@1004 : Code[20];WhseDocLineNo@1003 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1001 : Decimal;QtyPerUOM@1000 : Decimal);
@@ -815,9 +760,8 @@
         BreakBulkWhseActivLine.SETRANGE("Unit of Measure Code","Unit of Measure Code");
         BreakBulkWhseActivLine.SETFILTER("Breakbulk No.",'<>0');
         BreakBulkWhseActivLine.SETRANGE("Activity Type",WhseActivHeader.Type);
-        BreakBulkWhseActivLine.SETRANGE("Lot No.","Lot No.");
-        BreakBulkWhseActivLine.SETRANGE("Serial No.","Serial No.");
         BreakBulkWhseActivLine.SETRANGE("No.",WhseActivHeader."No.");
+        BreakBulkWhseActivLine.SetTrackingFilter("Serial No.","Lot No.");
         IF BreakBulkWhseActivLine.FIND('-') THEN
           REPEAT
             QtyBase := QtyBase + BreakBulkWhseActivLine."Qty. to Handle (Base)";
@@ -877,17 +821,14 @@
         REPEAT
           ItemTrackingMgt.CheckWhseItemTrkgSetup(TempWhseActivLine."Item No.",WhseSNRequired,WhseLNRequired,FALSE);
           // Per document
-          TempWhseActivLine.SETRANGE("Source Type",TempWhseActivLine."Source Type");
-          TempWhseActivLine.SETRANGE("Source Subtype",TempWhseActivLine."Source Subtype");
-          TempWhseActivLine.SETRANGE("Source No.",TempWhseActivLine."Source No.");
-          TempWhseActivLine.SETRANGE("Source Line No.",TempWhseActivLine."Source Line No.");
-          TempWhseActivLine.SETRANGE("Source Subline No.",TempWhseActivLine."Source Subline No.");
+          TempWhseActivLine.SetSourceFilter(
+            TempWhseActivLine."Source Type",TempWhseActivLine."Source Subtype",TempWhseActivLine."Source No.",
+            TempWhseActivLine."Source Line No.",TempWhseActivLine."Source Subline No.",FALSE);
           REPEAT
             // Per Lot/SN
             TempWhseActivLine.SETRANGE("Item No.",TempWhseActivLine."Item No.");
             QtyAvailToInsertBase := CalcQtyAvailToInsertBase(TempWhseActivLine);
-            TempWhseActivLine.SETRANGE("Serial No.",TempWhseActivLine."Serial No.");
-            TempWhseActivLine.SETRANGE("Lot No.",TempWhseActivLine."Lot No.");
+            TempWhseActivLine.SetTrackingFilter(TempWhseActivLine."Serial No.",TempWhseActivLine."Lot No.");
             QtyToRegisterBase := 0;
             REPEAT
               QtyToRegisterBase := QtyToRegisterBase + TempWhseActivLine."Qty. to Handle (Base)";
@@ -904,16 +845,11 @@
                 AvailabilityError(TempWhseActivLine);
 
             // Clear filters, Lot/SN
-            TempWhseActivLine.SETRANGE("Serial No.");
-            TempWhseActivLine.SETRANGE("Lot No.");
+            TempWhseActivLine.ClearTrackingFilter;
             TempWhseActivLine.SETRANGE("Item No.");
           UNTIL TempWhseActivLine.NEXT = 0; // Per Lot/SN
           // Clear filters, document
-          TempWhseActivLine.SETRANGE("Source Type");
-          TempWhseActivLine.SETRANGE("Source Subtype");
-          TempWhseActivLine.SETRANGE("Source No.");
-          TempWhseActivLine.SETRANGE("Source Line No.");
-          TempWhseActivLine.SETRANGE("Source Subline No.");
+          TempWhseActivLine.ClearSourceFilter;
         UNTIL TempWhseActivLine.NEXT = 0;   // Per document
     END;
 
@@ -996,16 +932,14 @@
 
           TempTrackingSpecification.INIT;
           TempTrackingSpecification."Entry No." := NextEntryNo;
-          TempTrackingSpecification."Source Type" := WhseActivLine2."Source Type";
-          TempTrackingSpecification."Source Subtype" := WhseActivLine2."Source Subtype";
-          TempTrackingSpecification."Source ID" := WhseActivLine2."Source No.";
-          IF WhseActivLine."Source Type" = DATABASE::"Prod. Order Component" THEN BEGIN
-            TempTrackingSpecification."Source Prod. Order Line" := WhseActivLine2."Source Line No.";
-            TempTrackingSpecification."Source Ref. No." := WhseActivLine2."Source Subline No.";
-          END ELSE BEGIN
-            TempTrackingSpecification."Source Prod. Order Line" := 0;
-            TempTrackingSpecification."Source Ref. No." := WhseActivLine2."Source Line No.";
-          END;
+          IF WhseActivLine."Source Type" = DATABASE::"Prod. Order Component" THEN
+            TempTrackingSpecification.SetSource(
+              WhseActivLine2."Source Type",WhseActivLine2."Source Subtype",WhseActivLine2."Source No.",
+              WhseActivLine2."Source Subline No.",'',WhseActivLine2."Source Line No.")
+          ELSE
+            TempTrackingSpecification.SetSource(
+              WhseActivLine2."Source Type",WhseActivLine2."Source Subtype",WhseActivLine2."Source No.",
+              WhseActivLine2."Source Line No.",'',0);
           TempTrackingSpecification."Creation Date" := DueDate;
           TempTrackingSpecification."Qty. to Handle (Base)" := QtyToRegisterBase;
           TempTrackingSpecification."Item No." := WhseActivLine2."Item No.";
@@ -1013,12 +947,12 @@
           TempTrackingSpecification."Location Code" := WhseActivLine2."Location Code";
           TempTrackingSpecification.Description := WhseActivLine2.Description;
           TempTrackingSpecification."Qty. per Unit of Measure" := WhseActivLine2."Qty. per Unit of Measure";
-          TempTrackingSpecification."Serial No." := WhseActivLine2."Serial No.";
-          TempTrackingSpecification."Lot No." := WhseActivLine2."Lot No.";
-          TempTrackingSpecification."Warranty Date" := WhseActivLine2."Warranty Date";
-          TempTrackingSpecification."Expiration Date" := WhseActivLine2."Expiration Date";
+          TempTrackingSpecification.SetTracking(
+            WhseActivLine2."Serial No.",WhseActivLine2."Lot No.",
+            WhseActivLine2."Warranty Date",WhseActivLine2."Expiration Date");
           TempTrackingSpecification."Quantity (Base)" := QtyToRegisterBase;
           TempTrackingSpecification.INSERT;
+          OnAfterRegWhseItemTrkgLine(WhseActivLine2,TempTrackingSpecification);
         END;
       END;
     END;
@@ -1048,8 +982,7 @@
               END;
               IF NOT UpdateTempTracking(WhseActivLine2,QtyToHandleBase,TempTrackingSpecification) THEN BEGIN
                 TempTrackingSpecification.SETCURRENTKEY("Lot No.","Serial No.");
-                TempTrackingSpecification.SETRANGE("Serial No.",WhseActivLine2."Serial No.");
-                TempTrackingSpecification.SETRANGE("Lot No.",WhseActivLine2."Lot No.");
+                TempTrackingSpecification.SetTrackingFilter(WhseActivLine2."Serial No.",WhseActivLine2."Lot No.");
                 IF TempTrackingSpecification.FINDFIRST THEN BEGIN
                   TempTrackingSpecification."Qty. to Handle (Base)" += QtyToHandleBase;
                   TempTrackingSpecification.MODIFY;
@@ -1066,18 +999,11 @@
     LOCAL PROCEDURE CalcQtyAvailToRegisterBase@19(WhseActivLine@1000 : Record 5767) : Decimal;
     VAR
       WhseItemTrkgLine@1001 : Record 6550;
-      WhseItemTrkgLine2@1002 : Record 6550;
     BEGIN
-      WhseItemTrkgLine2.INIT;
       SetPointerFilter(WhseActivLine,WhseItemTrkgLine);
-      WhseItemTrkgLine.SETRANGE("Serial No.",WhseActivLine."Serial No.");
-      WhseItemTrkgLine.SETRANGE("Lot No.",WhseActivLine."Lot No.");
-      IF WhseItemTrkgLine.FIND('-') THEN
-        REPEAT
-          WhseItemTrkgLine2."Quantity (Base)" += WhseItemTrkgLine."Quantity (Base)";
-          WhseItemTrkgLine2."Qty. Registered (Base)" += WhseItemTrkgLine."Qty. Registered (Base)";
-        UNTIL WhseItemTrkgLine.NEXT = 0;
-      EXIT(WhseItemTrkgLine2."Quantity (Base)" - WhseItemTrkgLine2."Qty. Registered (Base)");
+      WhseItemTrkgLine.SetTrackingFilter(WhseActivLine."Serial No.",WhseActivLine."Lot No.");
+      WhseItemTrkgLine.CALCSUMS("Quantity (Base)","Qty. Registered (Base)");
+      EXIT(WhseItemTrkgLine."Quantity (Base)" - WhseItemTrkgLine."Qty. Registered (Base)");
     END;
 
     LOCAL PROCEDURE SourceLineQtyBase@27(WhseActivLine@1000 : Record 5767) : Decimal;
@@ -1209,132 +1135,91 @@
       WhseItemTrkgLine2@1002 : Record 6550;
       NextEntryNo@1003 : Integer;
     BEGIN
-      WhseItemTrkgLine2.RESET;
-      IF WhseItemTrkgLine2.FINDLAST THEN
-        NextEntryNo := WhseItemTrkgLine2."Entry No." + 1;
+      WITH WhseItemTrkgLine2 DO BEGIN
+        RESET;
+        IF FINDLAST THEN
+          NextEntryNo := "Entry No." + 1;
 
-      WhseItemTrkgLine2.INIT;
-      WhseItemTrkgLine2."Entry No." := NextEntryNo;
-      WhseItemTrkgLine2."Item No." := WhseActivLine."Item No.";
-      WhseItemTrkgLine2.Description := WhseActivLine.Description;
-      WhseItemTrkgLine2."Variant Code" := WhseActivLine."Variant Code";
-      WhseItemTrkgLine2."Location Code" := WhseActivLine."Location Code";
-
-      SetPointer(WhseActivLine,WhseItemTrkgLine2);
-
-      WhseItemTrkgLine2."Serial No." := WhseActivLine."Serial No.";
-      WhseItemTrkgLine2."Lot No." := WhseActivLine."Lot No.";
-      WhseItemTrkgLine2."Warranty Date" := WhseActivLine."Warranty Date";
-      WhseItemTrkgLine2."Expiration Date" := WhseActivLine."Expiration Date";
-      WhseItemTrkgLine2."Quantity (Base)" := QtyToRegisterBase;
-      WhseItemTrkgLine2."Qty. per Unit of Measure" := WhseActivLine."Qty. per Unit of Measure";
-      WhseItemTrkgLine2."Qty. Registered (Base)" := QtyToRegisterBase;
-
-      WhseItemTrkgLine2."Created by Whse. Activity Line" := TRUE;
-
-      ItemTrackingMgt.SetRegistering(TRUE);
-      ItemTrackingMgt.CalcWhseItemTrkgLine(WhseItemTrkgLine2);
-      WhseItemTrkgLine2.INSERT;
+        INIT;
+        "Entry No." := NextEntryNo;
+        "Item No." := WhseActivLine."Item No.";
+        Description := WhseActivLine.Description;
+        "Variant Code" := WhseActivLine."Variant Code";
+        "Location Code" := WhseActivLine."Location Code";
+        SetPointer(WhseActivLine,WhseItemTrkgLine2);
+        SetTracking(
+          WhseActivLine."Serial No.",WhseActivLine."Lot No.",WhseActivLine."Warranty Date",WhseActivLine."Expiration Date");
+        "Quantity (Base)" := QtyToRegisterBase;
+        "Qty. per Unit of Measure" := WhseActivLine."Qty. per Unit of Measure";
+        "Qty. Registered (Base)" := QtyToRegisterBase;
+        "Created by Whse. Activity Line" := TRUE;
+        ItemTrackingMgt.SetRegistering(TRUE);
+        ItemTrackingMgt.CalcWhseItemTrkgLine(WhseItemTrkgLine2);
+        INSERT;
+      END;
+      OnAfterInsRegWhseItemTrkgLine(WhseActivLine,WhseItemTrkgLine2);
     END;
 
+    [External]
     PROCEDURE SetPointer@33(WhseActivLine@1000 : Record 5767;VAR WhseItemTrkgLine@1001 : Record 6550);
     VAR
       WhseDocType2@1002 : Option;
     BEGIN
-      IF (WhseActivLine."Whse. Document Type" = WhseActivLine."Whse. Document Type"::Shipment) AND
-         WhseActivLine."Assemble to Order"
-      THEN
-        WhseDocType2 := WhseActivLine."Whse. Document Type"::Assembly
-      ELSE
-        WhseDocType2 := WhseActivLine."Whse. Document Type";
-      CASE WhseDocType2 OF
-        WhseActivLine."Whse. Document Type"::Receipt:
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Posted Whse. Receipt Line";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Whse. Document No.";
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Whse. Document Line No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-        WhseActivLine."Whse. Document Type"::Shipment:
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Warehouse Shipment Line";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Whse. Document No.";
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Whse. Document Line No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-        WhseActivLine."Whse. Document Type"::"Internal Put-away":
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Whse. Internal Put-away Line";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Whse. Document No.";
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Whse. Document Line No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-        WhseActivLine."Whse. Document Type"::"Internal Pick":
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Whse. Internal Pick Line";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Whse. Document No.";
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Whse. Document Line No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-        WhseActivLine."Whse. Document Type"::Production:
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Prod. Order Component";
-            WhseItemTrkgLine."Source Subtype" := WhseActivLine."Source Subtype";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Source No.";
-            WhseItemTrkgLine."Source Prod. Order Line" := WhseActivLine."Source Line No.";
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Source Subline No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-        WhseActivLine."Whse. Document Type"::Assembly:
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Assembly Line";
-            WhseItemTrkgLine."Source Subtype" := WhseActivLine."Source Subtype";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Source No.";
-            WhseItemTrkgLine."Source Prod. Order Line" := 0;
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Source Line No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-        WhseActivLine."Whse. Document Type"::"Movement Worksheet":
-          BEGIN
-            WhseItemTrkgLine."Source Type" := DATABASE::"Whse. Worksheet Line";
-            WhseItemTrkgLine."Source ID" := WhseActivLine."Source No.";
-            WhseItemTrkgLine."Source Batch Name" := WhseActivLine."Whse. Document No.";
-            WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Whse. Document Line No.";
-            WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
-          END;
-      END;
-
-      IF WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Invt. Movement" THEN BEGIN
-        WhseItemTrkgLine."Source Type" := WhseActivLine."Source Type";
-        WhseItemTrkgLine."Source Subtype" := WhseActivLine."Source Subtype";
-        WhseItemTrkgLine."Source ID" := WhseActivLine."Source No.";
-        WhseItemTrkgLine."Source Prod. Order Line" := 0;
-        WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Source Line No.";
-        IF WhseActivLine."Source Type" = DATABASE::"Prod. Order Component" THEN BEGIN
-          WhseItemTrkgLine."Source Prod. Order Line" := WhseActivLine."Source Line No.";
-          WhseItemTrkgLine."Source Ref. No." := WhseActivLine."Source Subline No.";
+      WITH WhseActivLine DO BEGIN
+        IF ("Whse. Document Type" = "Whse. Document Type"::Shipment) AND "Assemble to Order" THEN
+          WhseDocType2 := "Whse. Document Type"::Assembly
+        ELSE
+          WhseDocType2 := "Whse. Document Type";
+        CASE WhseDocType2 OF
+          "Whse. Document Type"::Receipt:
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Posted Whse. Receipt Line",0,"Whse. Document No.","Whse. Document Line No.",'',0);
+          "Whse. Document Type"::Shipment:
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Warehouse Shipment Line",0,"Whse. Document No.","Whse. Document Line No.",'',0);
+          "Whse. Document Type"::"Internal Put-away":
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Whse. Internal Put-away Line",0,"Whse. Document No.","Whse. Document Line No.",'',0);
+          "Whse. Document Type"::"Internal Pick":
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Whse. Internal Pick Line",0,"Whse. Document No.","Whse. Document Line No.",'',0);
+          "Whse. Document Type"::Production:
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Prod. Order Component","Source Subtype","Source No.","Source Subline No.",'',"Source Line No.");
+          "Whse. Document Type"::Assembly:
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Assembly Line","Source Subtype","Source No.","Source Line No.",'',0);
+          "Whse. Document Type"::"Movement Worksheet":
+            WhseItemTrkgLine.SetSource(
+              DATABASE::"Whse. Worksheet Line",0,"Source No.","Whse. Document Line No.",
+              COPYSTR("Whse. Document No.",1,MAXSTRLEN(WhseItemTrkgLine."Source Batch Name")),0);
         END;
-        WhseItemTrkgLine."Location Code" := WhseActivLine."Location Code";
+        WhseItemTrkgLine."Location Code" := "Location Code";
+        IF "Activity Type" = "Activity Type"::"Invt. Movement" THEN BEGIN
+          WhseItemTrkgLine.SetSource("Source Type","Source Subtype","Source No.","Source Line No.",'',0);
+          IF "Source Type" = DATABASE::"Prod. Order Component" THEN
+            WhseItemTrkgLine.SetSource("Source Type","Source Subtype","Source No.","Source Subline No.",'',"Source Line No.")
+          ELSE
+            WhseItemTrkgLine.SetSource("Source Type","Source Subtype","Source No.","Source Line No.",'',0);
+          WhseItemTrkgLine."Location Code" := "Location Code";
+        END;
       END;
     END;
 
+    [External]
     PROCEDURE SetPointerFilter@35(WhseActivLine@1000 : Record 5767;VAR WhseItemTrkgLine@1001 : Record 6550);
     VAR
       WhseItemTrkgLine2@1002 : Record 6550;
     BEGIN
-      WhseItemTrkgLine.SETCURRENTKEY(
-        "Source ID","Source Type","Source Subtype","Source Batch Name",
-        "Source Prod. Order Line","Source Ref. No.","Location Code");
       SetPointer(WhseActivLine,WhseItemTrkgLine2);
-      WhseItemTrkgLine.SETRANGE("Source Type",WhseItemTrkgLine2."Source Type");
-      WhseItemTrkgLine.SETRANGE("Source Subtype",WhseItemTrkgLine2."Source Subtype");
-      WhseItemTrkgLine.SETRANGE("Source ID",WhseItemTrkgLine2."Source ID");
-      WhseItemTrkgLine.SETRANGE("Source Batch Name",WhseItemTrkgLine2."Source Batch Name");
-      WhseItemTrkgLine.SETRANGE("Source Prod. Order Line",WhseItemTrkgLine2."Source Prod. Order Line");
-      WhseItemTrkgLine.SETRANGE("Source Ref. No.",WhseItemTrkgLine2."Source Ref. No.");
+      WhseItemTrkgLine.SetSourceFilter(
+        WhseItemTrkgLine2."Source Type",WhseItemTrkgLine2."Source Subtype",
+        WhseItemTrkgLine2."Source ID",WhseItemTrkgLine2."Source Ref. No.",TRUE);
+      WhseItemTrkgLine.SetSourceFilter2(WhseItemTrkgLine2."Source Batch Name",WhseItemTrkgLine2."Source Prod. Order Line");
       WhseItemTrkgLine.SETRANGE("Location Code",WhseItemTrkgLine2."Location Code");
     END;
 
+    [External]
     PROCEDURE ShowHideDialog@36(HideDialog2@1000 : Boolean);
     BEGIN
       HideDialog := HideDialog2;
@@ -1551,20 +1436,13 @@
       WITH WhseActivLine2 DO BEGIN
         NextEntryNo := GetNextTempEntryNo(TempTrackingSpecification);
         TempTrackingSpecification.INIT;
-        TempTrackingSpecification."Source Type" := "Source Type";
-        TempTrackingSpecification."Source Subtype" := "Source Subtype";
-        TempTrackingSpecification."Source ID" := "Source No.";
-        IF WhseActivLine."Source Type" = DATABASE::"Prod. Order Component" THEN BEGIN
-          TempTrackingSpecification."Source Prod. Order Line" := "Source Line No.";
-          TempTrackingSpecification."Source Ref. No." := "Source Subline No.";
-        END ELSE BEGIN
-          TempTrackingSpecification."Source Prod. Order Line" := 0;
-          TempTrackingSpecification."Source Ref. No." := "Source Line No.";
-        END;
+        IF WhseActivLine."Source Type" = DATABASE::"Prod. Order Component" THEN
+          TempTrackingSpecification.SetSource("Source Type","Source Subtype","Source No.","Source Subline No.",'',"Source Line No.")
+        ELSE
+          TempTrackingSpecification.SetSource("Source Type","Source Subtype","Source No.","Source Line No.",'',0);
 
         ItemTrackingMgt.SetPointerFilter(TempTrackingSpecification);
-        TempTrackingSpecification.SETRANGE("Serial No.","Serial No.");
-        TempTrackingSpecification.SETRANGE("Lot No.","Lot No.");
+        TempTrackingSpecification.SetTrackingFilter("Serial No.","Lot No.");
         IF TempTrackingSpecification.ISEMPTY THEN BEGIN
           TempTrackingSpecification."Entry No." := NextEntryNo;
           TempTrackingSpecification."Creation Date" := TODAY;
@@ -1574,14 +1452,12 @@
           TempTrackingSpecification."Location Code" := "Location Code";
           TempTrackingSpecification.Description := Description;
           TempTrackingSpecification."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-          TempTrackingSpecification."Serial No." := "Serial No.";
-          TempTrackingSpecification."Lot No." := "Lot No.";
-          TempTrackingSpecification."Warranty Date" := "Warranty Date";
-          TempTrackingSpecification."Expiration Date" := "Expiration Date";
+          TempTrackingSpecification.SetTracking("Serial No.","Lot No.","Warranty Date","Expiration Date");
           TempTrackingSpecification.Correction := TRUE;
           TempTrackingSpecification.INSERT;
           Inserted := TRUE;
           TempTrackingSpecification.RESET;
+          OnAfterRegWhseItemTrkgLine(WhseActivLine2,TempTrackingSpecification);
         END;
       END;
       EXIT(Inserted);
@@ -1646,6 +1522,8 @@
               WhseActivLine.CheckWhseDocLine;
               UpdateTempBinContentBuffer(WhseActivLine);
             END;
+            OnAfterCheckWhseActivLine(WhseActivLine);
+
             IF ((WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::Pick) OR
                 (WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Invt. Pick") OR
                 (WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Invt. Movement")) AND
@@ -1795,12 +1673,42 @@
       EXIT(ReservationEntry.ISEMPTY);
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseActivLineDelete@1001(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
-    {
-      Fashion WHS
+    END;
 
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-    }
+    [Integration]
+    LOCAL PROCEDURE OnAfterWhseShptLineModify@1002(VAR WarehouseShipmentLine@1000 : Record 7321);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateRegActivLine@1003(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutofillQtyToHandle@1004(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckWhseActivLine@1005(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRegWhseItemTrkgLine@45(VAR WhseActivLine2@1000 : Record 5767;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsRegWhseItemTrkgLine@43(VAR WhseActivLine2@1000 : Record 5767;VAR WhseItemTrkgLine@1001 : Record 6550);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

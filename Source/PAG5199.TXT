@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -51,8 +51,8 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Öffnen;
                                  ENU=Open];
-                      ToolTipML=[DEU=Öffnet den Dateianhang.;
-                                 ENU=Open the attachment.];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=Edit;
                       OnAction=BEGIN
@@ -126,15 +126,15 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Aufgabe an.;
-                           ENU=Specifies the number of the to-do.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Aufgabe an.;
-                           ENU=Specifies the description of the to-do.];
+                           ENU=Specifies the description of the task.];
                 ApplicationArea=#All;
                 SourceExpr=Description;
                 Editable=FALSE }
@@ -142,39 +142,41 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort an, an dem die Besprechung stattfindet.;
                            ENU=Specifies the location where the meeting will take place.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Location;
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the salesperson assigned to the to-do.];
+                           ENU=Specifies the code of the salesperson assigned to the task.];
                 ApplicationArea=#Suite,#RelationshipMgmt;
                 SourceExpr="Salesperson Code";
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
-                           ENU=Specifies the type of the to-do.];
+                           ENU=Specifies the type of the task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Type;
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Aufgabe an. Es sind fünf Optionen verfügbar: "Nicht begonnen", "In Bearbeitung", "Abgeschlossen", "Wartet" und "Zurückgestellt".;
-                           ENU=Specifies the status of the to-do. There are five options: Not Started, In Progress, Completed, Waiting and Postponed.];
+                           ENU=Specifies the status of the task. There are five options: Not Started, In Progress, Completed, Waiting and Postponed.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Status;
                 Editable=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Priorität der Aufgabe an. Es sind drei Optionen verfügbar:;
-                           ENU=Specifies the priority of the to-do. There are three options:];
+                ToolTipML=[DEU=Gibt die Priorität der Aufgabe an.;
+                           ENU=Specifies the priority of the task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Priority;
                 Editable=FALSE }
 
     { 29  ;1   ;Part      ;
                 Name=AttendeeSubform;
+                ApplicationArea=#Advanced;
                 SubPageView=SORTING(To-do No.,Line No.);
                 SubPageLink=To-do No.=FIELD(Organizer To-do No.);
                 PagePartID=Page5197;
@@ -195,15 +197,15 @@
                             }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Sprachcode für die Aktivitätenvorlage an.;
-                           ENU=Specifies the language code for the interaction template.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Language Code";
                 Enabled=LanguageCodeEnable }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betreff der Aufgabe an. Der Betreff wird für E-Mail-Nachrichten oder Outlook-Besprechungen verwendet, die Sie erstellen.;
-                           ENU=Specifies the subject of the to-do. The subject is used for e-mail messages or Outlook meetings that you create.];
+                           ENU=Specifies the subject of the task. The subject is used for e-mail messages or Outlook meetings that you create.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Subject;
                 Enabled=SubjectEnable }
@@ -213,8 +215,8 @@
                 AssistEdit=Yes;
                 CaptionML=[DEU=Dateianhang;
                            ENU=Attachment];
-                ToolTipML=[DEU=Gibt an, ob der mit der Segmentszeile verknüpfte Dateianhang übernommen wurde oder eindeutig ist.;
-                           ENU=Specifies if the attachment that is linked to the segment line is inherited or unique.];
+                ToolTipML=[DEU=Gibt an, ob der verknüpfte Anhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the linked attachment is inherited or unique.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Attachment No." > 0;
                 Enabled=AttachmentEnable;
@@ -224,8 +226,8 @@
                               }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kosten der Aktivität an.;
-                           ENU=Specifies the cost of the interaction.];
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Unit Cost (LCY)";
                 Enabled=UnitCostLCYEnable }

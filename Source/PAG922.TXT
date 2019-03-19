@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,6 +30,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Beleg anzeigen;
                                  ENU=&Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, aus dem die Informationen in der Zeile stammen.;
+                                 ENU=Open the document that the information on the line comes from.];
+                      ApplicationArea=#Assembly;
                       RunObject=Page 920;
                       RunPageLink=No.=FIELD(No.);
                       Image=View }
@@ -38,6 +41,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -53,6 +59,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -62,6 +69,9 @@
                       Name=Comments;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 907;
                       RunPageLink=Document Type=CONST(Posted Assembly),
                                   Document No.=FIELD(No.),
@@ -73,6 +83,9 @@
                       Name=Print;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -87,6 +100,9 @@
                       Name=Navigate;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -105,71 +121,63 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer des gebuchten Montageauftrags an.;
-                           ENU=Specifies the document number of the posted assembly order.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Assembly;
                 SourceExpr="No." }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Montageauftrags an, aus dem die gebuchte Montageauftragszeile stammt.;
                            ENU=Specifies the number of the assembly order that the posted assembly order line originates from.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Order No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des gebuchten Montageartikels an.;
                            ENU=Specifies the description of the posted assembly item.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Description }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gebucht wurde.;
                            ENU=Specifies the date when the assembly order was posted.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Posting Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der montierte Artikel verfügbar sein muss.;
                            ENU=Specifies the date when the assembled item is due to be available for use.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Due Date" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der gebuchte Montageauftrag gestartet wurde.;
                            ENU=Specifies the date on which the posted assembly order started.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Starting Date" }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der gebuchte Montageauftrag beendet wurde, d. h. das Datum, an dem alle Montageartikel ausgegeben wurden.;
                            ENU=Specifies the date when the posted assembly order finished, which means the date on which all assembly items were output.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Ending Date" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des gebuchten Montageartikels an.;
                            ENU=Specifies the number of the posted assembly item.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Item No. 2" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079200;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels mit diesem gebuchten Montageauftrag gebucht wurden.;
                            ENU=Specifies how many units of the assembly item were posted with this posted assembly order.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Quantity }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis des Montageartikels in diesem gebuchten Montageartikel an.;
-                           ENU=Specifies the unit cost of assembly item on this posted assembly item.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Unit Cost" }
 
     { 10  ;0   ;Container ;
@@ -188,10 +196,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Fashion Felder rein
-    }
     END.
   }
 }

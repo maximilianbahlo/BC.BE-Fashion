@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
                  CRMIntegrationManagement@1000 : Codeunit 5330;
                BEGIN
                  IF NOT CRMIntegrationManagement.IsCRMIntegrationEnabled THEN
-                   ERROR(CRMIntegrationNotEnabledErr);
+                   ERROR(CRMIntegrationNotEnabledErr,CRMProductName.SHORT);
                END;
 
     OnFindRecord=VAR
@@ -50,9 +50,11 @@
       FilterRegexTok@1000 : TextConst '@@@={Locked};DEU=\A%1: @\*(.*)\*\z;ENU=\A%1: @\*(.*)\*\z';
       CRMInfoRegexTok@1001 : TextConst '@@@={Locked};DEU="CRMID:(\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\});CRMType:([a-z \/]*)\z";ENU="CRMID:(\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\});CRMType:([a-z \/]*)\z"';
       InvalidFilterErr@1002 : TextConst 'DEU=Die URL enthält eine fehlerhaft formatierte Filterzeichenfolge und kann nicht verarbeitet werden.;ENU=The URL contains an incorrectly formatted filter string and cannot be processed.';
-      InvalidCRMIDErr@1003 : TextConst '@@@="%1 = Whatever was passed as CRM ID in the filter, but clearly not an actual CRM ID.";DEU=Die Dynamics CRM-ID in der URL ist nicht richtig formatiert: %1.;ENU=The Dynamics CRM ID in the URL is not correctly formatted: %1.';
-      CRMIntegrationNotEnabledErr@1004 : TextConst 'DEU=Integration mit Microsoft Dynamics CRM ist nicht aktiviert.;ENU=Integration with Microsoft Dynamics CRM is not enabled.';
+      InvalidCRMIDErr@1003 : TextConst '@@@="%1 = Whatever was passed as CRM ID in the filter, but clearly not an actual CRM ID. %2 = CRM product name";DEU=Die %2-ID in der URL ist nicht richtig formatiert: %1.;ENU=The %2 ID in the URL is not correctly formatted: %1.';
+      CRMIntegrationNotEnabledErr@1004 : TextConst '@@@="%1 = CRM product name";DEU=Die Integration in %1 ist nicht aktiviert.;ENU=Integration with %1 is not enabled.';
+      CRMProductName@1005 : Codeunit 5344;
 
+    [External]
     PROCEDURE ExtractCRMInfoFromFilters@8() CRMInfo : Text;
     VAR
       RegexHelper@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -71,6 +73,7 @@
       CRMInfo := GroupHelper.Value;
     END;
 
+    [External]
     PROCEDURE ExtractPartsFromCRMInfo@11(CRMInfo@1007 : Text;VAR CRMID@1005 : GUID;VAR CRMEntityTypeName@1006 : Text);
     VAR
       RegexHelper@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -88,7 +91,7 @@
       GroupCollectionHelper := MatchHelper.Groups;
       GroupHelper := GroupCollectionHelper.Item(1);
       IF NOT EVALUATE(CRMID,GroupHelper.Value) THEN
-        ERROR(InvalidCRMIDErr);
+        ERROR(InvalidCRMIDErr,CRMProductName.SHORT);
       GroupHelper := GroupCollectionHelper.Item(2);
       CRMEntityTypeName := GroupHelper.Value;
     END;

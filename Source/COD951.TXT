@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,8 +17,8 @@
   {
     VAR
       Text001@1000 : TextConst '@@@="There is nothing to submit for line with Time Sheet No.=10, Line No.=10000.";DEU="Für die Zeile mit %1=%2, %3=%4 gibt es nichts zu konvertieren.";ENU="There is nothing to submit for line with %1=%2, %3=%4."';
-      Text002@1001 : TextConst 'DEU=Sie sind nicht zum Genehmigen von Arbeitszeittabellenzeilen autorisiert. Wenden Sie sich an den Arbeitszeittabellenadministrator.;ENU=You are not authorized to approve time sheet lines. Contact your time sheet administrator.';
-      Text003@1002 : TextConst 'DEU=Die Arbeitszeittabellenzeile kann nicht erneut geöffnet werden, da verknüpfte Servicezeilen vorhanden sind.;ENU=Time sheet line cannot be reopened because there are linked service lines.';
+      Text002@1001 : TextConst 'DEU=Sie sind nicht zum Genehmigen von Arbeitszeitnachweiszeilen autorisiert. Wenden Sie sich an den Arbeitszeitnachweisadministrator.;ENU=You are not authorized to approve time sheet lines. Contact your time sheet administrator.';
+      Text003@1002 : TextConst 'DEU=Die Arbeitszeitnachweiszeile kann nicht erneut geöffnet werden, da verknüpfte Servicezeilen vorhanden sind.;ENU=Time sheet line cannot be reopened because there are linked service lines.';
       Text004@1004 : TextConst 'DEU=&Alle offenen Zeilen [%1 Zeile(n)],&Nur ausgewählte Zeilen;ENU=&All open lines [%1 line(s)],&Selected line(s) only';
       Text005@1003 : TextConst 'DEU=&Alle übermittelten Zeilen [%1 Zeile(n)],&Nur ausgewählte Zeilen;ENU=&All submitted lines [%1 line(s)],&Selected line(s) only';
       Text006@1005 : TextConst 'DEU=&Alle genehmigten Zeilen [%1 Zeile(n)],&Nur ausgewählte Zeilen;ENU=&All approved lines [%1 line(s)],&Selected line(s) only';
@@ -27,6 +27,7 @@
       Text009@1010 : TextConst 'DEU=Zur Buchung freigeben;ENU=Approve for posting';
       Text010@1008 : TextConst 'DEU=Ablehnen zwecks Korrektur;ENU=Reject for correction';
 
+    [External]
     PROCEDURE Submit@1(VAR TimeSheetLine@1000 : Record 951);
     BEGIN
       WITH TimeSheetLine DO BEGIN
@@ -60,6 +61,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReopenSubmitted@7(VAR TimeSheetLine@1000 : Record 951);
     BEGIN
       WITH TimeSheetLine DO BEGIN
@@ -71,6 +73,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReopenApproved@3(VAR TimeSheetLine@1000 : Record 951);
     BEGIN
       WITH TimeSheetLine DO BEGIN
@@ -86,6 +89,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Reject@6(VAR TimeSheetLine@1000 : Record 951);
     BEGIN
       WITH TimeSheetLine DO BEGIN
@@ -98,6 +102,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Approve@12(VAR TimeSheetLine@1000 : Record 951);
     BEGIN
       WITH TimeSheetLine DO BEGIN
@@ -180,6 +185,7 @@
         ERROR(Text003);
     END;
 
+    [External]
     PROCEDURE GetTimeSheetDialogText@9(ActionType@1002 : 'Submit,Reopen';LinesQty@1001 : Integer) : Text[100];
     BEGIN
       CASE ActionType OF
@@ -190,6 +196,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetManagerTimeSheetDialogText@10(ActionType@1000 : 'Approve,Reopen,Reject';LinesQty@1001 : Integer) : Text[100];
     BEGIN
       CASE ActionType OF
@@ -201,6 +208,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTimeSheetDialogInstruction@11(ActionType@1000 : 'Submit,Reopen') : Text[100];
     BEGIN
       CASE ActionType OF
@@ -211,6 +219,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetManagerTimeSheetDialogInstruction@15(ActionType@1000 : 'Approve,Reopen,Reject') : Text[100];
     BEGIN
       CASE ActionType OF

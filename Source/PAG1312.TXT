@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,18 @@
     SourceTable=Table1612;
     PageType=StandardDialog;
     SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 PasswordText := GetPassword;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF (CloseAction = ACTION::OK) OR (CloseAction = ACTION::LookupOK) THEN BEGIN
+                         IF NOT GET THEN
+                           INSERT;
+                         SavePassword(PasswordText);
+                       END;
+                     END;
+
     OnAfterGetCurrRecord=BEGIN
                            StatusText := GETLASTERRORTEXT;
                          END;
@@ -37,11 +49,18 @@
                 SourceExpr=Email }
 
     { 4   ;2   ;Field     ;
+                Name=Password;
                 ExtendedDatatype=Masked;
                 ToolTipML=[DEU=Gibt das mit dem Office 365-Konto verbundene Kennwort an.;
                            ENU=Specifies the password that is associated with the Office 365 account.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Password }
+                SourceExpr=PasswordText;
+                OnValidate=BEGIN
+                             IF (PasswordText <> '') AND (NOT ENCRYPTIONENABLED) THEN
+                               IF CONFIRM(EncryptionManagement.GetEncryptionIsNotActivatedQst) THEN
+                                 PAGE.RUNMODAL(PAGE::"Data Encryption Management");
+                           END;
+                            }
 
     { 5   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
@@ -65,9 +84,11 @@
   CODE
   {
     VAR
+      EncryptionManagement@1003 : Codeunit 1266;
       StatusText@1002 : Text;
       WhySignInIsNeededLbl@1006 : TextConst 'DEU=Warum muss ich mich jetzt bei Office 365 anmelden?;ENU=Why do I have to sign in to Office 365 now?';
       WhySignInIsNeededDescriptionMsg@1007 : TextConst 'DEU=Zum Einrichten des Unternehmenspostfachs in Outlook benötigen wir Ihre Berechtigung zum Installieren zweier Add-Ins in Office 365.;ENU=To set up the Business Inbox in Outlook, we need your permission to install two add-ins in Office 365.';
+      PasswordText@1000 : Text;
 
     BEGIN
     END.

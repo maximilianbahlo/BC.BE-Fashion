@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,8 +29,8 @@
       { 5       ;2   ;Action    ;
                       CaptionML=[DEU=Debitor;
                                  ENU=Customer];
-                      ToolTipML=[DEU=Details für den Debitor anzeigen;
-                                 ENU=View details for the customer];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Debitor an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit detailed information about the customer.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(No.),
@@ -50,8 +50,9 @@
                       AccessByPermission=TableData 302=RIM;
                       CaptionML=[DEU=Zinsrechnung;
                                  ENU=Finance Charge Memo];
-                      ToolTipML=[DEU=Legt eine Zinsrechnung für den Debitor an.;
-                                 ENU=Create a finance charge memo for the customer.];
+                      ToolTipML=[DEU=Erstellt eine neue Zinsrechnung.;
+                                 ENU=Create a new finance charge memo.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(No.);
                       Promoted=Yes;
@@ -68,6 +69,7 @@
                                  ENU=Customer - Balance to Date];
                       ToolTipML=[DEU=Zeigt eine Liste der Zahlungshistorie des Debitors bis zu einem bestimmten Datum an. Sie können den Bericht verwenden, um Ihre gesamten Einnahmen am Ende einer Buchhaltungsperiode oder eines Geschäftsjahres zu extrahieren.;
                                  ENU=View a list with customers' payment history up until a certain date. You can use the report to extract your total sales income at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
@@ -105,11 +107,13 @@
     VAR
       Heading@1000 : Text[250];
 
+    [External]
     PROCEDURE SetHeading@6(Value@1000 : Text[250]);
     BEGIN
       Heading := Value;
     END;
 
+    [Internal]
     PROCEDURE InitializeFromNotificationVar@7(CreditLimitNotification@1000 : Notification);
     VAR
       Customer@1001 : Record 18;

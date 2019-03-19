@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,NAVDACH9.00,FN7.04;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
     { 3   ;   ;Location Mandatory  ;Boolean       ;AccessByPermission=TableData 14=R;
                                                    CaptionML=[DEU=Lagerort notwendig;
                                                               ENU=Location Mandatory] }
-    { 4   ;   ;Item Nos.           ;Code10        ;TableRelation="No. Series";
+    { 4   ;   ;Item Nos.           ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Artikelnummern;
                                                               ENU=Item Nos.] }
     { 30  ;   ;Automatic Cost Adjustment;Option   ;OnValidate=BEGIN
@@ -64,15 +64,15 @@
                                                    OptionString=Never,Day,Week,Month,Quarter,Year,Always }
     { 40  ;   ;Prevent Negative Inventory;Boolean ;CaptionML=[DEU=Negativen Lagerbestand verhindern;
                                                               ENU=Prevent Negative Inventory] }
-    { 5700;   ;Transfer Order Nos. ;Code10        ;TableRelation="No. Series";
+    { 5700;   ;Transfer Order Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Umlag.-Auftragsnummern;
                                                               ENU=Transfer Order Nos.] }
-    { 5701;   ;Posted Transfer Shpt. Nos.;Code10  ;TableRelation="No. Series";
+    { 5701;   ;Posted Transfer Shpt. Nos.;Code20  ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Geb. Umlag.-Ausgangsnummern;
                                                               ENU=Posted Transfer Shpt. Nos.] }
-    { 5702;   ;Posted Transfer Rcpt. Nos.;Code10  ;TableRelation="No. Series";
+    { 5702;   ;Posted Transfer Rcpt. Nos.;Code20  ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Geb. Umlag.-Eingangsnummern;
                                                               ENU=Posted Transfer Rcpt. Nos.] }
@@ -86,7 +86,7 @@
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Bem. Uml.-Auftr. in Eing. kop.;
                                                               ENU=Copy Comments Order to Rcpt.] }
-    { 5718;   ;Nonstock Item Nos.  ;Code10        ;TableRelation="No. Series";
+    { 5718;   ;Nonstock Item Nos.  ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5718=R;
                                                    CaptionML=[DEU=Katalogartikelnummern;
                                                               ENU=Nonstock Item Nos.] }
@@ -111,6 +111,11 @@
 
                                                    CaptionML=[DEU=Soll-Kosten buchen;
                                                               ENU=Expected Cost Posting to G/L] }
+    { 5801;   ;Default Costing Method;Option      ;CaptionML=[DEU=Standardmäßige Lagerabgangsmethode;
+                                                              ENU=Default Costing Method];
+                                                   OptionCaptionML=[DEU=FIFO,LIFO,Spezifisch,Durchschnitt,Standard;
+                                                                    ENU=FIFO,LIFO,Specific,Average,Standard];
+                                                   OptionString=FIFO,LIFO,Specific,Average,Standard }
     { 5804;   ;Average Cost Calc. Type;Option     ;InitValue=Item;
                                                    OnValidate=BEGIN
                                                                 TESTFIELD("Average Cost Calc. Type");
@@ -140,47 +145,41 @@
     { 7101;   ;Item Group Dimension Code;Code20   ;TableRelation=Dimension;
                                                    CaptionML=[DEU=Artikelgruppen-Dimensionscode;
                                                               ENU=Item Group Dimension Code] }
-    { 7300;   ;Inventory Put-away Nos.;Code10     ;TableRelation="No. Series";
+    { 7300;   ;Inventory Put-away Nos.;Code20     ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 7340=R;
                                                    CaptionML=[DEU=Einlagerungsnummern;
                                                               ENU=Inventory Put-away Nos.] }
-    { 7301;   ;Inventory Pick Nos. ;Code10        ;TableRelation="No. Series";
+    { 7301;   ;Inventory Pick Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 7342=R;
                                                    CaptionML=[DEU=Kommissionierungsnummern;
                                                               ENU=Inventory Pick Nos.] }
-    { 7302;   ;Posted Invt. Put-away Nos.;Code10  ;TableRelation="No. Series";
+    { 7302;   ;Posted Invt. Put-away Nos.;Code20  ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 7340=R;
                                                    CaptionML=[DEU=Geb. Einlagerungsnummern;
                                                               ENU=Posted Invt. Put-away Nos.] }
-    { 7303;   ;Posted Invt. Pick Nos.;Code10      ;TableRelation="No. Series";
+    { 7303;   ;Posted Invt. Pick Nos.;Code20      ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 7342=R;
                                                    CaptionML=[DEU=Geb. Kommissionierungsnummern;
                                                               ENU=Posted Invt. Pick Nos.] }
-    { 7304;   ;Inventory Movement Nos.;Code10     ;TableRelation="No. Series";
+    { 7304;   ;Inventory Movement Nos.;Code20     ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 7331=R;
                                                    CaptionML=[DEU=Nummern für Lagerbestandsumlagerung;
                                                               ENU=Inventory Movement Nos.] }
-    { 7305;   ;Registered Invt. Movement Nos.;Code10;
+    { 7305;   ;Registered Invt. Movement Nos.;Code20;
                                                    TableRelation="No. Series";
                                                    AccessByPermission=TableData 7331=R;
                                                    CaptionML=[DEU=Reg. Nummern für Lagerbestandsumlagerung;
                                                               ENU=Registered Invt. Movement Nos.] }
-    { 7306;   ;Internal Movement Nos.;Code10      ;TableRelation="No. Series";
+    { 7306;   ;Internal Movement Nos.;Code20      ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 7331=R;
                                                    CaptionML=[DEU=Interne Umlagerungsnummern;
                                                               ENU=Internal Movement Nos.] }
-    { 5005350;;Phys. Inv. Order Nos.;Code10       ;TableRelation="No. Series";
+    { 5005350;;Phys. Inv. Order Nos.;Code20       ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Inventurauftrag Nummern;
                                                               ENU=Phys. Inv. Order Nos.] }
-    { 5005352;;Posted Phys. Inv. Order Nos.;Code10;TableRelation="No. Series";
+    { 5005352;;Posted Phys. Inv. Order Nos.;Code20;TableRelation="No. Series";
                                                    CaptionML=[DEU=Geb. Inventurauftrag Nummern;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
-    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
-                                                              ENU=Logo Position on Documents];
-                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
-                                                                    ENU=No Logo,Left,Center,Right];
-                                                   OptionString=No Logo,Left,Center,Right;
-                                                   Description=FN }
   }
   KEYS
   {

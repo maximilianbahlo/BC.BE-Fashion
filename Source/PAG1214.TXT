@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,8 +55,8 @@
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Microsoft Dynamics NAV und externen Daten vorbereitet.;
-                           ENU=Specifies the codeunit that prepares the mapping between fields in Microsoft Dynamics NAV and external data.];
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Dynamics NAV und externen Daten vorbereitet.;
+                           ENU=Specifies the codeunit that prepares the mapping between fields in Dynamics NAV and external data.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pre-Mapping Codeunit" }
 
@@ -68,20 +68,22 @@
                 ShowMandatory=TRUE }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Microsoft Dynamics NAV und der externen Datendatei oder dem Datendienst abschließt.;
-                           ENU=Specifies the codeunit that completes the mapping between fields in Microsoft Dynamics NAV and the external data file or service.];
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Dynamics NAV und der externen Datendatei oder dem Datendienst abschließt.;
+                           ENU=Specifies the codeunit that completes the mapping between fields in Dynamics NAV and the external data file or service.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post-Mapping Codeunit" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the ID. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Data Exch. No. Field ID";
                 Visible=false }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the ID. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Data Exch. Line Field ID";
                 Visible=false }
 

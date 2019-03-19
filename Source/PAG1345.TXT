@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table1304;
-    PageType=List;
+    PageType=ListPart;
     SourceTableTemporary=Yes;
     OnNewRecord=BEGIN
                   IF ("Loaded Customer No." = GetLoadedCustNo) AND ("Loaded Item No." = GetLoadedItemNo) THEN
@@ -79,8 +79,8 @@
       { 25      ;1   ;Action    ;
                       CaptionML=[DEU=Sonderpreise festlegen;
                                  ENU=Set Special Prices];
-                      ToolTipML=[DEU=Richten Sie verschiedene Preise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.;
-                                 ENU=Set up different prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.];
+                      ToolTipML=[DEU=Richtet verschiedene Preise für Artikel ein, die Sie an den Debitor verkaufen. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie etwa Debitor, Menge oder Enddatum.;
+                                 ENU=Set up different prices for items that you sell to the customer. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 7002;
                       RunPageView=SORTING(Item No.);
@@ -92,8 +92,8 @@
       { 19      ;1   ;Action    ;
                       CaptionML=[DEU=Sonderrabatte festlegen;
                                  ENU=Set Special Discounts];
-                      ToolTipML=[DEU=Richten Sie verschiedene Rabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.;
-                                 ENU=Set up different discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.];
+                      ToolTipML=[DEU=Richtet verschiedene Rabatte für Artikel ein, die Sie an den Debitor verkaufen. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.;
+                                 ENU=Set up different discounts for items that you sell to the customer. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 7004;
                       RunPageView=SORTING(Type,Code);
@@ -149,8 +149,8 @@
                 Enabled=CodeIsVisible }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit an, die in der Verkaufsbelegzeile verwendet werden muss, um den Verkaufspreis oder Rabatt zu garantieren.;
-                           ENU=Specifies the unit of measure that must be used on the sales document line to warrant the sales price or discount.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code" }
 
@@ -161,15 +161,15 @@
                 SourceExpr="Minimum Quantity" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den gewährten Rabattprozentsatz an.;
-                           ENU=Specifies the discount percent that is granted.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Line Discount %";
                 Enabled="Line Type" = 1 }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den VK-Preis an, der in Verkaufsbelegen gewährt wird, wenn die Kriterien wie Verkaufscode, Währungscode und Datum erfüllt sind.;
-                           ENU=Specifies the unit price that is granted on sales documents if the criteria, such as sales code, currency code, and date, are met.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eintragen lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Price";
                 Enabled="Line Type" = 2 }
@@ -189,36 +189,42 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Währung an, die in der Verkaufsbelegzeile verwendet werden muss, um den Verkaufspreis oder Rabatt zu garantieren.;
                            ENU=Specifies the currency that must be used on the sales document line to warrant the sales price or discount.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Preis, der gewährt wird, MwSt. enthält.;
                            ENU=Specifies if the price that is granted includes VAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Price Includes VAT";
                 Visible=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Rechnungsrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
                            ENU=Specifies if an invoice discount will be calculated when the sales price is offered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Allow Invoice Disc.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-Geschäftsbuchungsgruppe für Debitoren an, denen Sie den Verkaufspreis zuweisen möchten. Dieser Preis enthält MwSt.;
                            ENU=Specifies the VAT business posting group for customers who you want to apply the sales price to. This price includes VAT.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Bus. Posting Gr. (Price)";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante an, die in der Verkaufsbelegzeile verwendet werden muss, um den Verkaufspreis oder Rabatt zu garantieren.;
                            ENU=Specifies the variant that must be used on the sales document line to warrant the sales price or discount.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Zeilenrabatte zulässig sind.;
                            ENU=Specifies if line discounts are allowed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Allow Line Disc.";
                 Visible=FALSE }
 
@@ -233,6 +239,7 @@
       CodeIsVisible@1004 : Boolean;
       SalesCodeIsVisible@1005 : Boolean;
 
+    [External]
     PROCEDURE InitPage@4(ForItem@1001 : Boolean);
     BEGIN
       IF ForItem THEN BEGIN
@@ -244,6 +251,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LoadItem@1(Item@1000 : Record 27);
     BEGIN
       CLEAR(Rec);
@@ -254,6 +262,7 @@
       LoadDataForItem(Item);
     END;
 
+    [External]
     PROCEDURE LoadCustomer@3(Customer@1000 : Record 18);
     BEGIN
       CLEAR(Rec);
@@ -264,11 +273,13 @@
       LoadDataForCustomer(Customer);
     END;
 
+    [External]
     PROCEDURE GetLoadedItemNo@2() : Code[20];
     BEGIN
       EXIT(loadedItemNo)
     END;
 
+    [External]
     PROCEDURE GetLoadedCustNo@9() : Code[20];
     BEGIN
       EXIT(loadedCustNo)
@@ -284,6 +295,7 @@
       EXIT(loadedPriceGroup)
     END;
 
+    [External]
     PROCEDURE RunUpdatePriceIncludesVatAndPrices@6(IncludesVat@1000 : Boolean);
     VAR
       Item@1001 : Record 27;

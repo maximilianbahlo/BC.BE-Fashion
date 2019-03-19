@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,8 +28,8 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Microsoft Dynamics NAV-Benutzer an, der die Ausführung des Berichts geplant hat.;
-                           ENU=Specifies the Microsoft Dynamics NAV user who scheduled the report to run.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
@@ -40,14 +40,14 @@
                 SourceExpr="Created Date-Time" }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Berichts an, der geplant und von der Aufgabenwarteschlange ausgeführt wurde.;
-                           ENU=Specifies the ID of the report that was scheduled and processed by job queue.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report ID" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des geplanten Berichts an, der von der Aufgabenwarteschlange verarbeitet wurde.;
-                           ENU=Specifies the name of the scheduled report that was processed from the job queue.];
+                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
+                           ENU=Specifies the name of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Name" }
 

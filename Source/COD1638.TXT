@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       JobsRegExTxt@1002 : TextConst '@@@={Locked};DEU=([^:]+):([^:]+):([0-9]+);ENU=([^:]+):([^:]+):([0-9]+)';
       UnableToFindJobErr@1000 : TextConst '@@@="%1 = Job No; %2 = Job Task No; %3 = Job Planning Line";DEU=Die Projektnummer %1, Projektaufgabennummer %2, Zeilennummer %3 kann nicht gefunden werden.;ENU=Cannot find job number %1, job task number %2, line number %3.';
 
+    [External]
     PROCEDURE IsJobsHostType@1(OfficeAddinContext@1000 : Record 1600) IsJob : Boolean;
     VAR
       RegEx@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -31,6 +32,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetJobProperties@8(OfficeAddinContext@1005 : Record 1600;VAR JobNo@1000 : Text;VAR JobTaskNo@1001 : Text;VAR JobPlanningLineNo@1002 : Integer);
     VAR
       RegEx@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -45,6 +47,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SubmitJobPlanningLine@2(JobPlanningLine@1000 : Record 1003;JobJournalTemplateName@1004 : Code[10];JobJournalBatchName@1003 : Code[10]);
     VAR
       JobJournalLine@1005 : Record 210;
@@ -61,6 +64,7 @@
       PAGE.RUN(PAGE::"Office Job Journal",TempOfficeJobJournal);
     END;
 
+    [External]
     PROCEDURE SetJobJournalRange@5(VAR JobJournalLine@1002 : Record 210;JobPlanningLine@1000 : Record 1003);
     BEGIN
       JobJournalLine.SETRANGE("Job No.",JobPlanningLine."Job No.");

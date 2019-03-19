@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                  ENU=Day,Week,Month,Quarter,Year,Period];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              IF PeriodType = PeriodType::Period THEN
@@ -69,6 +70,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              IF AmountType = AmountType::"Balance at Date" THEN
@@ -80,11 +82,16 @@
 
     { 5   ;1   ;Part      ;
                 Name=WorkCtrGroupLoadLines;
-                PagePartID=Page99000892 }
+                ApplicationArea=#Manufacturing;
+                PagePartID=Page99000892;
+                PartType=Page }
 
     { 3   ;1   ;Field     ;
                 CaptionML=[DEU=Kapazität angezeigt in;
                            ENU=Capacity Shown In];
+                ToolTipML=[DEU=Gibt an, wie die Kapazität angezeigt wird (Minuten, Tage oder Stunden).;
+                           ENU=Specifies how the capacity is shown (minutes, days, or hours).];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=CapacityUoM;
                 TableRelation="Capacity Unit of Measure".Code;
                 OnValidate=BEGIN

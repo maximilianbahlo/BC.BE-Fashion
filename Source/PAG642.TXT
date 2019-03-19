@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,13 +29,17 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Intercompany;
                       RunObject=Page 652;
                       RunPageLink=Table ID=CONST(432),
                                   Transaction No.=FIELD(IC Transaction No.),
                                   IC Partner Code=FIELD(IC Partner Code),
                                   Transaction Source=FIELD(Transaction Source),
                                   Line No.=CONST(0);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
     }
   }
   CONTROLS
@@ -48,65 +52,118 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des zugehörigen Belegs an.;
+                           ENU=Specifies the type of the related document.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Document Type" }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Intercompanytransaktion an. Die Transaktionsnummer gibt an, mit welcher Zeile in der Tabelle "IC-Ausgangstransaktion" der Beleg verknüpft ist.;
+                           ENU=Specifies the number of the intercompany transaction. The transaction number indicates which line in the IC Outbox Transaction table the document is related to.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC Transaction No." }
 
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Intercompanypartners an, zu dem die Transaktion gehört, wenn der Posten aus einer Intercompanytransaktion erstellt wurde.;
+                           ENU=Specifies the code of the intercompany partner that the transaction is related to if the entry was created from an intercompany transaction.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="IC Partner Code" }
 
     { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welches Unternehmen die Transaktion erstellt hat.;
+                           ENU=Specifies which company created the transaction.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Transaction Source" }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Buy-from Vendor No." }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the number of the vendor that you received the invoice from.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Pay-to Vendor No." }
 
     { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Posting Date" }
 
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Document Date" }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die zugehörige Rechnung bezahlt werden muss.;
+                           ENU=Specifies when the related invoice must be paid.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Due Date" }
 
     { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Betrag in dem Posten gezahlt werden muss, damit ein Skonto gewährt wird.;
+                           ENU=Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Pmt. Discount Date" }
 
     { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn Sie am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlen. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
+                           ENU=Specifies the payment discount percentage that is granted if you pay on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Payment Discount %" }
 
     { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die im Posten verwendete Währung an.;
+                           ENU=Specifies the currency that is used on the entry.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Currency Code" }
 
     { 41  ;1   ;Part      ;
                 Name=ICOutboxPurchLines;
+                ApplicationArea=#Intercompany;
                 SubPageLink=IC Transaction No.=FIELD(IC Transaction No.),
                             IC Partner Code=FIELD(IC Partner Code),
                             Transaction Source=FIELD(Transaction Source);
-                PagePartID=Page643 }
+                PagePartID=Page643;
+                PartType=Page }
 
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung;
                            ENU=Shipping] }
 
     { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Ship-to Name" }
 
     { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
+                           ENU=Specifies the address that the items are shipped to.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Ship-to Address" }
 
     { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
+                           ENU=Specifies the city of the address that the items are shipped to.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Ship-to City" }
 
     { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor die Lieferung der Bestellung zugesagt hat.;
+                           ENU=Specifies the date that the vendor has promised to deliver the order.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Promised Receipt Date" }
 
     { 1900000007;0;Container;

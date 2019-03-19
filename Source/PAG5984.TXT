@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,16 +48,25 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum der in der Zeile für den Servicetrend definierten Periode an.;
+                           ENU=Specifies the start date of the period defined on the line for the service trend.];
+                ApplicationArea=#Service;
                 SourceExpr="Period Start" }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
+                           ENU=Specifies the name of the period shown in the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Period Name" }
 
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Vorausbez. Umsatz;
                            ENU=Prepaid Income];
+                ToolTipML=[DEU=Gibt den Gesamtumsatz (in MW) im Feld "Periodenanfang" an, der in den angegebenen Zeiträumen auf dem Konto für vorausbezahlte Beträge in Bezug auf den Serviceartikel gebucht wurde.;
+                           ENU=Specifies the total income (in LCY) that has been posted to the prepaid account with regard to the service item in the periods specified in the Period Start field.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=ServItem."Prepaid Amount";
                 OnDrillDown=BEGIN
                               ShowServLedgEntries(FALSE);
@@ -68,6 +77,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Gebuchter Umsatz;
                            ENU=Posted Income];
+                ToolTipML=[DEU=Gibt den Gesamtumsatz (in MW) im Feld "Periodenanfang" an, der in den angegebenen Zeiträumen in der Finanzbuchhaltung für den Serviceartikel gebucht wurde.;
+                           ENU=Specifies the total income (in LCY) that has been posted to the general ledger for the service item in the periods specified in the Period Start field.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItem."Invoiced Amount";
                 OnDrillDown=BEGIN
                               ShowServLedgEntries(TRUE);
@@ -78,6 +90,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Teileeinsatz;
                            ENU=Parts Used];
+                ToolTipML=[DEU=Gibt die Kosten für verbrauchte Ressourcen im angegebenen Zeitraum an.;
+                           ENU=Specifies the cost of resources used in the specified period.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItem."Parts Used";
                 OnDrillDown=BEGIN
                               ShowServLedgEntriesByType(ServLedgEntry.Type::Item);
@@ -88,6 +103,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Ressourceneinsatz;
                            ENU=Resources Used];
+                ToolTipML=[DEU=Gibt die Kosten für verbrauchte Ersatzteile in dem Zeitraum an, der im Feld "Periodenanfang" angezeigt wird.;
+                           ENU=Specifies the cost of spare parts used in the period shown in the Period Start field.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItem."Resources Used";
                 OnDrillDown=BEGIN
                               ShowServLedgEntriesByType(ServLedgEntry.Type::Resource);
@@ -97,6 +115,9 @@
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Kosteneinsatz;
                            ENU=Cost Used];
+                ToolTipML=[DEU=Gibt den Betrag des Serviceverbrauchs auf der Basis von Servicekosten für diesen Serviceartikel an.;
+                           ENU=Specifies the amount of service usage based on service cost for this service item.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItem."Cost Used";
                 OnDrillDown=BEGIN
                               ShowServLedgEntriesByType(ServLedgEntry.Type::"Service Cost");
@@ -106,12 +127,18 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag (gebuchter Umsatz abzüglich der gebuchten Kosten in MW) für den Serviceartikel in der Periode an, die im Feld "Periodenanfang" angegeben sind.;
+                           ENU=Specifies the profit (posted income minus posted cost in LCY) for the service item in the period specified in the Period Start field.];
+                ApplicationArea=#Service;
                 SourceExpr=Profit;
                 AutoFormatType=1 }
 
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbeitrag in Prozent für den Serviceartikel im angegebenen Zeitraum an.;
+                           ENU=Specifies the profit percentage for the service item in the specified period.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitPct }
 
   }
@@ -126,6 +153,7 @@
       Profit@1005 : Decimal;
       ProfitPct@1006 : Decimal;
 
+    [External]
     PROCEDURE Set@1(VAR ServItem1@1000 : Record 5940;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       ServItem.COPY(ServItem1);

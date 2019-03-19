@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,21 +16,42 @@
     PageType=List;
     SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten;
-                                ENU=New,Process,Report,Manage];
-    OnOpenPage=BEGIN
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Flow;
+                                ENU=New,Process,Report,Manage,Flow];
+    OnOpenPage=VAR
+                 PermissionManager@1000 : Codeunit 9002;
+               BEGIN
                  WorkflowSetup.InitWorkflow;
                  IF NOT WorkflowBufferInitialized THEN
                    InitBufferForWorkflows(Rec);
+
+                 IsSaaS := PermissionManager.SoftwareAsAService;
                END;
 
-    OnAfterGetRecord=BEGIN
+    OnAfterGetRecord=VAR
+                       WorkflowStep@1000 : Record 1502;
+                       WorkflowMgt@1001 : Codeunit 1501;
+                     BEGIN
                        RefreshTempWorkflowBuffer;
                        ExportEnabled := NOT ISEMPTY;
-                       IF "Workflow Code" = '' THEN
-                         DescriptionStyle := 'Strong'
-                       ELSE
+                       OnCondition := '';
+
+                       IF "Workflow Code" = '' THEN BEGIN
+                         DescriptionStyle := 'Strong';
+                         ExternalLinkEnabled := FALSE;
+                       END ELSE BEGIN
                          DescriptionStyle := 'Standard';
+
+                         // Enable/disable external links
+                         CALCFIELDS("External Client ID");
+                         ExternalLinkEnabled := NOT ISNULLGUID("External Client ID");
+
+                         // Create the on condition display
+                         WorkflowStep.SETRANGE("Workflow Code","Workflow Code");
+                         WorkflowStep.SETRANGE("Entry Point",TRUE);
+                         IF WorkflowStep.FINDFIRST THEN
+                           OnCondition := WorkflowMgt.BuildConditionDisplay(WorkflowStep);
+                       END
                      END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -147,7 +168,7 @@
                                  ENU=View];
                       ToolTipML=[DEU=Zeigen Sie einen vorhandenen Workflow an.;
                                  ENU=View an existing workflow.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Enabled="Workflow Code" <> '';
                       PromotedIsBig=Yes;
@@ -231,6 +252,30 @@
                                  FileManagement.BLOBExport(TempBlob,'*.xml',TRUE);
                                END;
                                 }
+      { 25      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Flow;
+                                 ENU=Flow] }
+      { 26      ;2   ;Action    ;
+                      Name=WebhookClientLink;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Workflow-Definition anzeigen;
+                                 ENU=View Flow Definition];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaaS;
+                      Enabled=ExternalLinkEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Flow;
+                      PromotedCategory=Category5;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 WorkflowMgt@1001 : Codeunit 1501;
+                               BEGIN
+                                 CALCFIELDS("External Client Type");
+                                 HYPERLINK(WorkflowMgt.GetWebhookClientLink("External Client ID","External Client Type"));
+                               END;
+                                }
       { 9       ;0   ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 16      ;1   ;Action    ;
@@ -260,26 +305,37 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Workflows an.;
                            ENU=Specifies a description of the workflow.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description;
                 StyleExpr=DescriptionStyle }
 
+    { 3   ;2   ;Field     ;
+                Name=On Condition;
+                CaptionML=[DEU=Bei Bedingung;
+                           ENU=On Condition];
+                ToolTipML=[DEU=Gibt die Bedingung an, die das Workflowereignis moderiert, das Sie im Feld "Beschreibung" angegeben haben.;
+                           ENU=Specifies the condition that moderates the workflow event that you specified in the Event Description field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=OnCondition }
+
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt den Workflowtyp an (z. B. "Verwaltung" oder "Finanzen").;
+                           ENU=Specifies the workflow type, such as Administration or Finance.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Category Code";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt den Workflow an, zu dem der Workflowschritt gehört.;
+                           ENU=Specifies the workflow that the workflow step belongs to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Workflow Code";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Workflow aktiviert ist.;
                            ENU=Specifies if the workflow is enabled.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Enabled }
 
@@ -305,6 +361,9 @@
       ExportEnabled@1001 : Boolean;
       Refresh@1003 : Boolean;
       WorkflowBufferInitialized@1004 : Boolean;
+      ExternalLinkEnabled@1005 : Boolean;
+      IsSaaS@1008 : Boolean;
+      OnCondition@1006 : Text;
 
     LOCAL PROCEDURE RefreshTempWorkflowBuffer@1();
     VAR
@@ -371,6 +430,7 @@
         UNTIL TempWorkflowBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetWorkflowBufferRec@2(VAR TempWorkflowBuffer@1000 : TEMPORARY Record 1500);
     BEGIN
       WorkflowBufferInitialized := TRUE;

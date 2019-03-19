@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Verkaufsaufträge;
-               ENU=Microsoft Dynamics CRM Sales Orders];
+    CaptionML=[DEU=Verkaufsaufträge - Microsoft Dynamics 365 for Sales;
+               ENU=Sales Orders - Microsoft Dynamics 365 for Sales];
     SourceTable=Table5353;
     SourceTableView=WHERE(StateCode=FILTER(Submitted),
                           LastBackofficeSubmit=FILTER(''));
@@ -26,11 +26,8 @@
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                END;
 
-    OnAfterGetRecord=BEGIN
-                       HasRecords := NOT ISEMPTY;
-                     END;
-
     OnAfterGetCurrRecord=BEGIN
+                           HasRecords := NOT ISNULLGUID(SalesOrderId);
                            RecalculateRecordCouplingStatus;
                          END;
 
@@ -40,14 +37,14 @@
                       ActionContainerType=RelatedInformation }
       { 25      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM] }
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales] }
       { 11      ;2   ;Action    ;
                       Name=CRMGoToSalesOrder;
                       CaptionML=[DEU=Auftrag;
                                  ENU=Sales Order];
-                      ToolTipML=[DEU=Öffnet den gekoppelten Microsoft Dynamics CRM-Auftrag.;
-                                 ENU=Open the coupled Microsoft Dynamics CRM sales order.];
+                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics 365 for Sales-Verkaufsauftrag.;
+                                 ENU=Open the coupled Dynamics 365 for Sales sales order.];
                       ApplicationArea=#Suite;
                       RunPageOnRec=Yes;
                       Enabled=HasRecords;
@@ -69,8 +66,8 @@
                       Name=NAVOpenSalesOrderCard;
                       CaptionML=[DEU=Auftrag;
                                  ENU=Sales Order];
-                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics NAV-Auftrag.;
-                                 ENU=Open the coupled Dynamics NAV sales order.];
+                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics 365 for Sales-Verkaufsauftrag.;
+                                 ENU=Open the coupled Dynamics 365 for Sales sales order.];
                       ApplicationArea=#Suite;
                       Enabled=CRMIsCoupledToRecord;
                       Image=Order;
@@ -92,8 +89,8 @@
                       Name=CreateInNAV;
                       CaptionML=[DEU=In Dynamics NAV erstellen;
                                  ENU=Create in Dynamics NAV];
-                      ToolTipML=[DEU=Erstellt einen Auftrag in Dynamics NAV, der mit der CRM-Einheit gekoppelt ist.;
-                                 ENU=Create a sales order in Dynamics NAV that is coupled to the CRM entity.];
+                      ToolTipML=[DEU=Einen Auftrag in Dynamics NAV erstellen, der an die Dynamics 365 for Sales-Entität gekoppelt ist.;
+                                 ENU=Create a sales order in Dynamics NAV that is coupled to the Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=NOT CRMIsCoupledToRecord;
@@ -130,14 +127,16 @@
                 Name=Coupled;
                 CaptionML=[DEU=Gekoppelt;
                            ENU=Coupled];
-                ToolTipML=[DEU=Gibt an, ob der Dynamics CRM-Datensatz mit Dynamics NAV gekoppelt ist.;
-                           ENU=Specifies if the Dynamics CRM record is coupled to Dynamics NAV.];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics 365 for Sales-Datensatz an Dynamics NAV gekoppelt ist.;
+                           ENU=Specifies if the Dynamics 365 for Sales record is coupled to Dynamics NAV.];
                 ApplicationArea=#Suite;
                 SourceExpr=CRMIsCoupledToRecord }
 
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Bestell-ID;
                            ENU=Order ID];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=OrderNumber }
 
@@ -152,6 +151,8 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Transaktionswährung;
                            ENU=Transaction Currency];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TransactionCurrencyIdName }
 
@@ -166,30 +167,40 @@
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Preise gesperrt;
                            ENU=Prices Locked];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=IsPriceLocked }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TotalAmount }
 
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StateCode }
 
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Statusgrund;
                            ENU=Status Reason];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=StatusCode }
 
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Gewünschtes Lieferdatum;
                            ENU=Requested Delivery Date];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=RequestDeliveryBy }
 
@@ -204,6 +215,8 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Versandmethode;
                            ENU=Shipping Method];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=ShippingMethodCode }
 
@@ -234,36 +247,34 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an;
                            ENU=Ship To];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=WillCall }
 
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Adresse;
                            ENU=Ship To Address];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Composite }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Verkaufschance;
                            ENU=Opportunity];
-                ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics CRM-Verkaufschance gekoppelt ist.;
-                           ENU=Specifies the sales opportunity that is coupled to this Dynamics CRM opportunity.];
+                ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics 365 for Sales-Verkaufschance gekoppelt ist.;
+                           ENU=Specifies the sales opportunity that is coupled to this Dynamics 365 for Sales opportunity.];
                 ApplicationArea=#Suite;
                 SourceExpr=OpportunityIdName }
 
     { 21  ;2   ;Field     ;
                 CaptionML=[DEU=Anfrage;
                            ENU=Quote];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=QuoteIdName }
-
-    { 22  ;2   ;Field     ;
-                CaptionML=[DEU=Konto;
-                           ENU=Account];
-                ToolTipML=[DEU=Gibt das gekoppelte Dynamics CRM-Konto an.;
-                           ENU=Specifies the coupled Dynamics CRM account.];
-                ApplicationArea=#Suite;
-                SourceExpr=GetCustomerName }
 
     { 23  ;2   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -280,21 +291,6 @@
       CRMIntegrationEnabled@1000 : Boolean;
       CRMIsCoupledToRecord@1001 : Boolean;
       HasRecords@1002 : Boolean;
-
-    LOCAL PROCEDURE GetCustomerName@1() : Text;
-    VAR
-      CRMAccount@1000 : Record 5341;
-      CRMContact@1001 : Record 5342;
-    BEGIN
-      IF (CustomerIdType = CustomerIdType::account) AND (NOT ISNULLGUID(CustomerId)) THEN BEGIN
-        IF CRMAccount.GET(CustomerId) THEN
-          EXIT(CRMAccount.Name);
-      END ELSE
-        IF CustomerIdType = CustomerIdType::contact THEN
-          IF  CRMContact.GET(CustomerId) THEN
-            IF CRMAccount.GET(CRMContact.ParentCustomerId) THEN
-              EXIT(CRMAccount.Name);
-    END;
 
     LOCAL PROCEDURE RecalculateRecordCouplingStatus@7();
     VAR

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -65,29 +65,8 @@
                                                                 ConfigTemplateMgt.TestHierarchy(Rec);
                                                               END;
 
-                                                   OnLookup=VAR
-                                                              ConfigTemplateHeader@1000 : Record 8618;
-                                                              Field@1002 : Record 2000000041;
-                                                              FieldList@1001 : Page 6218;
-                                                            BEGIN
-                                                              IF Type = Type::Template THEN
-                                                                EXIT;
-
-                                                              ConfigTemplateHeader.GET("Data Template Code");
-
-                                                              IF ConfigTemplateHeader."Table ID" = 0 THEN
-                                                                EXIT;
-
-                                                              CLEAR(FieldList);
-                                                              Field.SETRANGE(TableNo,ConfigTemplateHeader."Table ID");
-                                                              FieldList.SETTABLEVIEW(Field);
-                                                              FieldList.LOOKUPMODE := TRUE;
-                                                              IF FieldList.RUNMODAL = ACTION::LookupOK THEN BEGIN
-                                                                FieldList.GETRECORD(Field);
-                                                                "Table ID" := Field.TableNo;
-                                                                VALIDATE("Field ID",Field."No.");
-                                                                VALIDATE("Field Name",Field.FieldName);
-                                                              END;
+                                                   OnLookup=BEGIN
+                                                              SelectFieldName;
                                                             END;
 
                                                    CaptionML=[DEU=Feldname;
@@ -230,6 +209,41 @@
       Text003@1003 : TextConst 'DEU=Die Vorlage %1 ist bereits in dieser Hierarchie vorhanden.;ENU=The template %1 is already in this hierarchy.';
       Text004@1004 : TextConst 'DEU=Feld %1 ist bereits in der Vorlage vorhanden.;ENU=Field %1 is already in the template.';
       Text005@1005 : TextConst 'DEU=Die Vorlagenzeile kann im Zeilentyp ''Feld'' nicht bearbeitet werden.;ENU=The template line cannot be edited if type is Field.';
+
+    PROCEDURE SelectFieldName@2();
+    VAR
+      ConfigTemplateHeader@1003 : Record 8618;
+      Field@1002 : Record 2000000041;
+      FieldList@1001 : Page 6218;
+    BEGIN
+      IF Type = Type::Template THEN
+        EXIT;
+
+      ConfigTemplateHeader.GET("Data Template Code");
+
+      IF ConfigTemplateHeader."Table ID" = 0 THEN
+        EXIT;
+
+      CLEAR(FieldList);
+      Field.SETRANGE(TableNo,ConfigTemplateHeader."Table ID");
+      FieldList.SETTABLEVIEW(Field);
+      FieldList.LOOKUPMODE := TRUE;
+      IF FieldList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        FieldList.GETRECORD(Field);
+        "Table ID" := Field.TableNo;
+        VALIDATE("Field ID",Field."No.");
+        VALIDATE("Field Name",Field.FieldName);
+      END;
+    END;
+
+    PROCEDURE GetLine@1(VAR ConfigTemplateLine@1000 : Record 8619;DataTemplateCode@1001 : Code[10];FieldID@1002 : Integer) : Boolean;
+    BEGIN
+      ConfigTemplateLine.SETRANGE("Data Template Code",DataTemplateCode);
+      ConfigTemplateLine.SETRANGE("Field ID",FieldID);
+      IF NOT ConfigTemplateLine.FINDFIRST THEN
+        EXIT(FALSE);
+      EXIT(TRUE)
+    END;
 
     BEGIN
     END.

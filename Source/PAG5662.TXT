@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,20 +54,6 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 1111    ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      ApplicationArea=#FixedAssets;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 MATRIX_GenerateColumnCaptions(SetWanted::Next);
-                               END;
-                                }
       { 1109    ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
@@ -80,6 +66,20 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(SetWanted::Previous);
+                               END;
+                                }
+      { 1111    ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#FixedAssets;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_GenerateColumnCaptions(SetWanted::Next);
                                END;
                                 }
     }
@@ -148,9 +148,9 @@
       Calendar@1010 : Record 2000000007;
       MatrixRecord@1005 : Record 5647;
       MatrixRecords@1098 : ARRAY [32] OF Record 5647;
-      MATRIX_CaptionSet@1099 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionRange@1100 : Text[1024];
-      MATRIX_PKFirstRecInCurrSet@1104 : Text[1024];
+      MATRIX_CaptionSet@1099 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionRange@1100 : Text;
+      MATRIX_PKFirstRecInCurrSet@1104 : Text;
       MATRIX_CurrentNoOfColumns@1105 : Integer;
       PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       RoundingFactor@1003 : 'None,1,1000,1000000';
@@ -158,6 +158,7 @@
       NoOfColumns@1006 : Integer;
       SetWanted@1011 : 'Initial,Previous,Same,Next';
 
+    [Internal]
     PROCEDURE SetStartFilter@1(SearchString@1001 : Code[10]);
     VAR
       PeriodFormMgt@1000 : Codeunit 359;

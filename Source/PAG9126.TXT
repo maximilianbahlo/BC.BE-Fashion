@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,28 +30,33 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Artikel an, der als Chargennummer am Lagerplatz vorhanden ist.;
                            ENU=Specifies the item that exists as lot numbers in the bin.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No.";
                 Visible=false }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zone an, die dem Lagerplatz zugeordnet wird, an dem die Chargennummer vorhanden ist.;
                            ENU=Specifies the zone that is assigned to the bin where the lot number exists.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Zone Code";
                 Visible=false }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Chargennummer vorhanden ist.;
                            ENU=Specifies the bin where the lot number exists.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer an, die am Lagerplatz vorhanden ist.;
                            ENU=Specifies the lot number that exists in the bin.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Lot No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Artikel mit der Chargennummer am Lagerplatz existieren.;
                            ENU=Specifies how many items with the lot number exist in the bin.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)" }
 
   }

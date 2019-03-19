@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -87,6 +87,7 @@
                                     PrintOrders := (PurchOrderChoice = PurchOrderChoice::"Make Purch. Orders & Print");
 
                                     CLEAR(ReqWkshMakeOrders);
+                                    ReqWkshMakeOrders.SetCreatedDocumentBuffer(TempDocumentEntry);
                                     ReqWkshMakeOrders.Set(PurchOrderHeader,EndOrderDate,PrintOrders);
                                     IF NOT NoPlanningResiliency THEN
                                       ReqWkshMakeOrders.SetPlanningResiliency;
@@ -140,23 +141,32 @@
                   Name=ProductionOrder;
                   CaptionML=[DEU=Fertigungsauftrag;
                              ENU=Production Order];
+                  ToolTipML=[DEU=Gibt an, dass Fertigungsaufträge für einen Artikel mit der Fertigungsauftrags-Beschaffungsmethode erstellt werden sollen. Sie können die Auswahl treffen, entweder einen geplanten oder einen fest geplanten Fertigungsauftrag zu erstellen, und Sie können die neuen Auftragsbelege ausdrucken lassen.;
+                             ENU=Specifies that you want to create production orders for item with the Prod. Order replenishment system. You can select to create either planned or firm planned production order, and you can have the new order documents printed.];
                   OptionCaptionML=[DEU=" ,Geplant,Fest geplant,Fest geplant & drucken";
                                    ENU=" ,Planned,Firm Planned,Firm Planned & Print"];
+                  ApplicationArea=#Planning;
                   SourceExpr=ProdOrderChoice }
 
       { 14  ;2   ;Field     ;
                   CaptionML=[DEU=Montageauftrag;
                              ENU=Assembly Order];
+                  ToolTipML=[DEU=Gibt die Montageaufträge an, die für Artikel mit der Beschaffungsmethode "Montage " erstellt werden.;
+                             ENU=Specifies the assembly orders that are created for items with the Assembly replenishment method.];
                   OptionCaptionML=[DEU=" ,Montageaufträge erstellen,Montageaufträge erstellen und drucken";
                                    ENU=" ,Make Assembly Orders,Make Assembly Orders & Print"];
+                  ApplicationArea=#Assembly;
                   SourceExpr=AsmOrderChoice }
 
       { 2   ;2   ;Field     ;
                   Name=PurchaseOrder;
                   CaptionML=[DEU=Einkaufsbestellung;
                              ENU=Purchase Order];
+                  ToolTipML=[DEU=Gibt an, dass Bestellungen für Artikel mit der Beschaffungsmethode Einkauf erstellt werden sollen. Sie können die neuen Auftragsbelege drucken lassen.;
+                             ENU=Specifies that you want to create purchase orders for items with the Purchase replenishment method. You can have the new order documents printed.];
                   OptionCaptionML=[DEU=" ,Bestellungen erst.,Bestellungen erst. & drucken,In Best.-Vorschlag kopieren";
                                    ENU=" ,Make Purch. Orders,Make Purch. Orders & Print,Copy to Req. Wksh"];
+                  ApplicationArea=#Planning;
                   SourceExpr=PurchOrderChoice;
                   OnValidate=BEGIN
                                ReqTempEnable := PurchOrderChoice = PurchOrderChoice::"Copy to Req. Wksh";
@@ -169,6 +179,7 @@
                   Layout=Rows }
 
       { 13  ;3   ;Field     ;
+                  ApplicationArea=#Planning;
                   Visible=FALSE }
 
       { 10  ;3   ;Group     ;
@@ -180,6 +191,9 @@
                   Name=ReqTemp;
                   CaptionML=[DEU=Bestellvorschlagsvorlage;
                              ENU=Req. Wksh. Template];
+                  ToolTipML=[DEU=Gibt an, dass die Planungszeilenvorschläge für Umlagerungsaufträge in diese Bestellvorschlagsvorlage kopiert werden sollen.;
+                             ENU=Specifies that you want to copy the planning line proposals for transfer orders to this requisition worksheet template.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ReqWkshTemp;
                   TableRelation="Req. Wksh. Template";
                   Enabled=ReqTempEnable;
@@ -200,6 +214,9 @@
                   Name=ReqName;
                   CaptionML=[DEU=Bestellvorschlagsname;
                              ENU=Req. Wksh. Name];
+                  ToolTipML=[DEU=Gibt an, dass die Planungszeilenvorschläge für Umlagerungsaufträge zu diesem Bestellvorschlagsnamen kopiert werden sollen.;
+                             ENU=Specifies that you want to copy the planning line proposals for transfer orders to this requisition worksheet name.];
+                  ApplicationArea=#Planning;
                   SourceExpr=ReqWksh;
                   TableRelation="Requisition Wksh. Name".Name;
                   Enabled=ReqNameEnable;
@@ -217,8 +234,11 @@
                   Name=TransOrderChoice;
                   CaptionML=[DEU=Umlagerungsauftrag;
                              ENU=Transfer Order];
+                  ToolTipML=[DEU=Gibt an, dass Umlagerungsaufträge für Artikel mit der Umlagerungsbeschaffungsmethode in der Lagerhaltungsdatenkarte erstellt werden sollen. Sie können die neuen Auftragsbelege drucken lassen.;
+                             ENU=Specifies that you want to create transfer orders for items with the Transfer replenishment method in the SKU card. You can have the new order documents printed.];
                   OptionCaptionML=[DEU=" ,Umlag.-Aufträge erstellen,Umlag.-Aufträge erstellen & drucken,In Best.-Vorschlag kopieren";
                                    ENU=" ,Make Trans. Orders,Make Trans. Orders & Print,Copy to Req. Wksh"];
+                  ApplicationArea=#Location;
                   SourceExpr=TransOrderChoice;
                   OnValidate=BEGIN
                                TransTempEnable := TransOrderChoice = TransOrderChoice::"Copy to Req. Wksh";
@@ -231,6 +251,7 @@
                   Layout=Rows }
 
       { 8   ;3   ;Field     ;
+                  ApplicationArea=#Planning;
                   Visible=FALSE }
 
       { 3   ;3   ;Group     ;
@@ -242,6 +263,9 @@
                   Name=TransTemp;
                   CaptionML=[DEU=Bestellvorschlagsvorlage;
                              ENU=Req. Wksh. Template];
+                  ToolTipML=[DEU=Gibt an, dass die Planungszeilenvorschläge für Umlagerungsaufträge in diese Bestellvorschlagsvorlage kopiert werden sollen.;
+                             ENU=Specifies that you want to copy the planning line proposals for transfer orders to this requisition worksheet template.];
+                  ApplicationArea=#Planning;
                   SourceExpr=TransWkshTemp;
                   TableRelation="Req. Wksh. Template";
                   Enabled=TransTempEnable;
@@ -262,6 +286,9 @@
                   Name=TransName;
                   CaptionML=[DEU=Bestellvorschlagsname;
                              ENU=Req. Wksh. Name];
+                  ToolTipML=[DEU=Gibt an, dass die Planungszeilenvorschläge für Umlagerungsaufträge zu diesem Bestellvorschlagsnamen kopiert werden sollen.;
+                             ENU=Specifies that you want to copy the planning line proposals for transfer orders to this requisition worksheet name.];
+                  ApplicationArea=#Planning;
                   SourceExpr=TransWkshName;
                   TableRelation="Requisition Wksh. Name".Name;
                   Enabled=TransNameEnable;
@@ -286,12 +313,16 @@
 
       { 4   ;4   ;Field     ;
                   Name=CombineTransferOrders;
+                  ApplicationArea=#Location;
                   SourceExpr=CombineTransferOrders;
                   ShowCaption=No }
 
       { 17  ;2   ;Field     ;
                   CaptionML=[DEU=Abbrechen und ersten Fehler anzeigen;
                              ENU=Stop and Show First Error];
+                  ToolTipML=[DEU=Gibt an, ob der Vorgang beendet werden soll, sobald die Stapelverarbeitung einen Fehler feststellt.;
+                             ENU=Specifies whether to stop as soon as the batch job encounters an error.];
+                  ApplicationArea=#Planning;
                   SourceExpr=NoPlanningResiliency }
 
     }
@@ -309,6 +340,7 @@
       ReqWkshTmpl@1002 : Record 244;
       ReqWkshName@1003 : Record 245;
       ReqLineFilters@1026 : Record 246;
+      TempDocumentEntry@1020 : TEMPORARY Record 265;
       CarryOutAction@1005 : Codeunit 99000813;
       ReqWkshMakeOrders@1018 : Codeunit 333;
       Window@1035 : Dialog;
@@ -352,6 +384,13 @@
           CounterFailed := CounterFailed + 1;
     END;
 
+    PROCEDURE SetCreatedDocumentBuffer@12(VAR TempDocumentEntryNew@1000 : TEMPORARY Record 265);
+    BEGIN
+      TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
+      CarryOutAction.SetCreatedDocumentBuffer(TempDocumentEntryNew);
+    END;
+
+    [External]
     PROCEDURE SetReqWkshLine@1(VAR CurrentReqLine@1000 : Record 246);
     BEGIN
       CurrReqWkshTemp := CurrentReqLine."Worksheet Template Name";
@@ -359,6 +398,7 @@
       ReqLineFilters.COPY(CurrentReqLine);
     END;
 
+    [External]
     PROCEDURE SetDemandOrder@3(VAR ReqLine@1005 : Record 246;MfgUserTempl@1000 : Record 5525);
     BEGIN
       SetReqWkshLine(ReqLine);
@@ -401,6 +441,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewProdOrderChoice@1002 : Option;NewPurchOrderChoice@1001 : Option;NewTransOrderChoice@1000 : Option;NewAsmOrderChoice@1003 : Option);
     BEGIN
       ProdOrderChoice := NewProdOrderChoice;
@@ -409,6 +450,7 @@
       AsmOrderChoice := NewAsmOrderChoice;
     END;
 
+    [External]
     PROCEDURE InitializeRequest2@11(NewProdOrderChoice@1006 : Option;NewPurchOrderChoice@1005 : Option;NewTransOrderChoice@1004 : Option;NewAsmOrderChoice@1007 : Option;NewReqWkshTemp@1002 : Code[10];NewReqWksh@1001 : Code[10];NewTransWkshTemp@1000 : Code[10];NewTransWkshName@1003 : Code[10]);
     BEGIN
       InitializeRequest(NewProdOrderChoice,NewPurchOrderChoice,NewTransOrderChoice,NewAsmOrderChoice);
@@ -418,6 +460,7 @@
       TransWkshName := NewTransWkshName;
     END;
 
+    [External]
     LOCAL PROCEDURE SetReqLineFilters@5();
     BEGIN
       WITH "Requisition Line" DO BEGIN

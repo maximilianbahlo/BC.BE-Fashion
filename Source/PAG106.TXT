@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,8 +23,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kursregulierungsjournals an.;
-                           ENU=Specifies the number of the exchange rate adjustment register.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
@@ -74,12 +74,14 @@
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Berichtswährungsbetrag an, um den der Wechselkurs von der Stapelverarbeitung in Sach-, Debitoren- und anderen Posten reguliert wurde.;
                            ENU=Specifies the additional-reporting-currency amount the batch job has adjusted G/L, customer, and other entries for exchange rate fluctuations.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Adjusted Base (Add.-Curr.)";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Berichtswährungsbetrag an, um den der Wechselkurs von der Stapelverarbeitung in Sach-, Debitoren- und anderen Posten reguliert wurde.;
                            ENU=Specifies the additional-reporting-currency amount the batch job has adjusted G/L, customer, and other entries for exchange rate fluctuations.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Adjusted Amt. (Add.-Curr.)";
                 Visible=FALSE }
 

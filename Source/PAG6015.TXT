@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,33 +27,39 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Ressource am Lagerort an.;
                            ENU=Specifies the number of the resource in the location.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Resource No.";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Ressource an diesem Standort verfügbar wird.;
                            ENU=Specifies the date when the resource becomes available in this location.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Starting Date" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode der Ressource an.;
                            ENU=Specifies the location code of the resource.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Location Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Ressource an.;
                            ENU=Specifies the name of the resource.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Resource Name" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Jobs;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Jobs;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

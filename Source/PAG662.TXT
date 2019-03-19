@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -67,8 +67,8 @@
                       Name=Comments;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=ShowRecCommentsEnabled;
@@ -148,20 +148,23 @@
                 Editable=False }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, in der der zu genehmigende Datensatz gespeichert ist.;
+                           ENU=Specifies the ID of the table where the record that is subject to approval is stored.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt ist die Art des Belegs an, für den ein Genehmigungsposten erstellt wurde. Genehmigungsposten können für die folgenden sechs unterschiedlichen Arten von Verkaufs- oder Einkaufsbelegen erstellt werden:;
                            ENU=Specifies the type of document that an approval entry has been created for. Approval entries can be created for six different types of sales or purchase documents:];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Type";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Belegnummer fest, die aus dem entsprechenden Verkaufs- oder Einkaufsbeleg (zum Beispiel eine Bestellung oder ein Verkaufsangebot) kopiert wird.;
                            ENU=Specifies the document number copied from the relevant sales or purchase document, such as a purchase order or a sales quote.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
@@ -192,8 +195,8 @@
                 SourceExpr="Salespers./Purch. Code" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss (der Genehmiger).;
-                           ENU=Specifies the ID of the user who must approve the document (the Approver).];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss.;
+                           ENU=Specifies the ID of the user who must approve the document.];
                 ApplicationArea=#Suite;
                 SourceExpr="Approver ID" }
 

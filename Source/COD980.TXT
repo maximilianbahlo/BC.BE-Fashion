@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
       PreviewMode@1010 : Boolean;
       AsLumpPreviewContext@1011 : Boolean;
 
+    [External]
     PROCEDURE RunSetup@2();
     VAR
       PaymentRegistrationSetup@1000 : Record 980;
@@ -66,6 +67,7 @@
         ERROR('');
     END;
 
+    [Internal]
     PROCEDURE Post@1(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981;LumpPayment@1005 : Boolean);
     VAR
       BankAcc@1007 : Record 270;
@@ -112,6 +114,7 @@
           VALIDATE("Account No.",TempPaymentRegistrationBuffer."Source No.");
           VALIDATE(Amount,-TempPaymentRegistrationBuffer."Amount Received");
           VALIDATE("Bal. Account No.",PaymentRegistrationSetup."Bal. Account No.");
+          VALIDATE("Payment Method Code",TempPaymentRegistrationBuffer."Payment Method Code");
           IF "Bal. Account Type" = "Bal. Account Type"::"Bank Account" THEN BEGIN
             BankAcc.GET("Bal. Account No.");
             VALIDATE("Currency Code",BankAcc."Currency Code");
@@ -127,12 +130,14 @@
         END;
       UNTIL TempPaymentRegistrationBuffer.NEXT = 0;
 
-      IF NOT PreviewMode THEN
-        CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJournalLine)
-      ELSE
+      IF NOT PreviewMode THEN BEGIN
+        CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJournalLine);
+        OnAfterPostPaymentRegistration(TempPaymentRegistrationBuffer);
+      END ELSE
         GenJnlPostBatch.Preview(GenJournalLine);
     END;
 
+    [External]
     PROCEDURE ConfirmClose@4(VAR PaymentRegistrationBuffer@1000 : Record 981) : Boolean;
     BEGIN
       WITH PaymentRegistrationBuffer DO BEGIN
@@ -145,6 +150,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ConfirmPost@3(VAR PaymentRegistrationBuffer@1000 : Record 981);
     VAR
       PaymentRegistrationBuffer2@1001 : Record 981;
@@ -164,6 +170,7 @@
       END
     END;
 
+    [External]
     PROCEDURE FindRecords@77(VAR TempDocumentSearchResult@1000 : TEMPORARY Record 983;DocNoFilter@1001 : Code[20];AmountFilter@1002 : Decimal;AmountTolerancePerc@1026 : Decimal);
     BEGIN
       IF NOT TempDocumentSearchResult.ISTEMPORARY THEN
@@ -256,6 +263,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowRecords@66(VAR TempDocumentSearchResult@1000 : TEMPORARY Record 983);
     VAR
       ReminderHeader@1025 : Record 295;
@@ -327,6 +335,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ConfirmPostLumpPayment@10(VAR SourcePaymentRegistrationBuffer@1000 : Record 981);
     VAR
       CopyPaymentRegistrationBuffer@1001 : Record 981;
@@ -391,6 +400,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetToleranceLimits@100(Amount@1000 : Decimal;AmountTolerance@1001 : Decimal;ToleranceTxt@1002 : Text) : Text;
     VAR
       GLSetup@1003 : Record 98;
@@ -538,6 +548,7 @@
           PaymentRegistrationSetup.TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE CalculateBalance@12(VAR PostedBalance@1000 : Decimal;VAR UnpostedBalance@1001 : Decimal);
     VAR
       PaymentRegistrationSetup@1002 : Record 980;
@@ -569,6 +580,7 @@
       UnpostedBalance := GenJnlLine.Amount;
     END;
 
+    [External]
     PROCEDURE OpenGenJnl@15();
     VAR
       PaymentRegistrationSetup@1000 : Record 980;
@@ -585,6 +597,7 @@
       PAGE.RUN(PAGE::"General Journal",GenJnlLine);
     END;
 
+    [Internal]
     PROCEDURE Preview@16(VAR PaymentRegistrationBuffer@1001 : Record 981;AsLump@1000 : Boolean);
     VAR
       GenJnlPostPreview@1002 : Codeunit 19;
@@ -627,6 +640,7 @@
       UNTIL TempPaymentRegistrationBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetPreviewContext@23(AsLump@1000 : Boolean);
     BEGIN
       AsLumpPreviewContext := AsLump;
@@ -640,6 +654,11 @@
       PaymentRegistrationMgt := Subscriber;
       PreviewMode := TRUE;
       Result := PaymentRegistrationMgt.RUN(RecVar);
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterPostPaymentRegistration@22(VAR TempPaymentRegistrationBuffer@1000 : TEMPORARY Record 981);
+    BEGIN
     END;
 
     BEGIN

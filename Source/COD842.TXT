@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,11 +30,12 @@
 
     LOCAL PROCEDURE RemoveScheduledTaskIfUserInactive@1();
     VAR
-      CashFlowManagement@1000 : Codeunit 841;
+      JobQueueEntry@1001 : Record 472;
+      JobQueueManagement@1000 : Codeunit 456;
       PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';
     BEGIN
       IF NOT LogInManagement.UserLogonExistsWithinPeriod(PeriodType::Week,2) THEN
-        CashFlowManagement.DeleteJobQueueEntries;
+        JobQueueManagement.DeleteJobQueueEntries(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Cash Flow Forecast Update");
     END;
 
     BEGIN

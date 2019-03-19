@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       RMSetup@1000 : Record 5079;
 
+    [External]
     PROCEDURE OnInsert@3(VAR Cust@1000 : Record 18);
     BEGIN
       RMSetup.GET;
@@ -26,13 +27,14 @@
       InsertNewContact(Cust,TRUE);
     END;
 
+    [External]
     PROCEDURE OnModify@1(VAR Cust@1000 : Record 18);
     VAR
       ContBusRel@1005 : Record 5054;
       Cont@1001 : Record 5050;
       OldCont@1002 : Record 5050;
       ContNo@1003 : Code[20];
-      NoSeries@1004 : Code[10];
+      NoSeries@1004 : Code[20];
     BEGIN
       WITH ContBusRel DO BEGIN
         SETCURRENTKEY("Link to Table","No.");
@@ -53,8 +55,11 @@
       Cont.VALIDATE(Name);
       Cont.OnModify(OldCont);
       Cont.MODIFY(TRUE);
+
+      Cust.GET(Cust."No.");
     END;
 
+    [External]
     PROCEDURE OnDelete@2(VAR Cust@1000 : Record 18);
     VAR
       ContBusRel@1001 : Record 5054;
@@ -67,6 +72,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertNewContact@5(VAR Cust@1000 : Record 18;LocalCall@1001 : Boolean);
     VAR
       ContBusRel@1004 : Record 5054;
@@ -103,6 +109,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE InsertNewContactPerson@4(VAR Cust@1001 : Record 18;LocalCall@1003 : Boolean);
     VAR
       ContComp@1000 : Record 5050;
@@ -130,6 +137,24 @@
             MODIFY(TRUE);
             Cust."Primary Contact No." := "No.";
           END
+    END;
+
+    [External]
+    PROCEDURE DeleteCustomerContacts@6(VAR Customer@1000 : Record 18);
+    VAR
+      Contact@1002 : Record 5050;
+      ContactBusinessRelation@1001 : Record 5054;
+    BEGIN
+      WITH ContactBusinessRelation DO BEGIN
+        SETCURRENTKEY("Link to Table","No.");
+        SETRANGE("Link to Table","Link to Table"::Customer);
+        SETRANGE("No.",Customer."No.");
+        IF FINDSET THEN
+          REPEAT
+            IF Contact.GET("Contact No.") THEN
+              Contact.DELETE(TRUE);
+          UNTIL NEXT = 0;
+      END;
     END;
 
     BEGIN

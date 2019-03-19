@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       Text009@1012 : TextConst 'DEU=Einstandsbetrag,Verkaufsbetrag,Zeilenrabattbetrag,Zeilenbetrag;ENU=Total Cost,Total Price,Line Discount Amount,Line Amount';
       PeriodLength2@1000 : DateFormula;
 
+    [Internal]
     PROCEDURE SplitLines@11(VAR JT2@1000 : Record 1001) : Integer;
     VAR
       JT@1002 : Record 1001;
@@ -74,6 +75,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferToPlanningLine@9(VAR JobLedgEntry@1000 : Record 169;LineType@1001 : Integer);
     VAR
       JobPostLine@1002 : Codeunit 1001;
@@ -92,6 +94,7 @@
       MESSAGE(Text008);
     END;
 
+    [External]
     PROCEDURE ChangePlanningDates@1(JT@1010 : Record 1001;ScheduleLine@1008 : Boolean;ContractLine@1007 : Boolean;PeriodLength@1006 : DateFormula;FixedDate@1005 : Date;StartingDate@1004 : Date;EndingDate@1002 : Date);
     VAR
       Job@1003 : Record 167;
@@ -137,6 +140,7 @@
         UNTIL JobPlanningLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ChangeCurrencyDates@2(JT@1013 : Record 1001;scheduleLine@1005 : Boolean;ContractLine@1006 : Boolean;PeriodLength@1011 : DateFormula;FixedDate@1008 : Date;StartingDate@1004 : Date;EndingDate@1007 : Date);
     VAR
       Job@1003 : Record 167;
@@ -185,12 +189,14 @@
         UNTIL JobPlanningLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ChangeDatesEnd@8();
     BEGIN
       COMMIT;
       MESSAGE(Text002);
     END;
 
+    [Internal]
     PROCEDURE CreateJT@5(JobPlanningLine@1000 : Record 1003);
     VAR
       Job@1003 : Record 167;
@@ -221,12 +227,14 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE InitDiffBuffer@4();
     BEGIN
       CLEAR(JobDiffBuffer);
       JobDiffBuffer[1].DELETEALL;
     END;
 
+    [Internal]
     PROCEDURE PostDiffBuffer@3(DocNo@1000 : Code[20];PostingDate@1001 : Date;TemplateName@1005 : Code[10];BatchName@1006 : Code[10]);
     VAR
       JobLedgEntry@1002 : Record 169;
@@ -300,6 +308,7 @@
         MESSAGE(Text000,LineNo);
     END;
 
+    [External]
     PROCEDURE BatchError@6(PostingDate@1000 : Date;DocNo@1001 : Code[20]);
     VAR
       GLEntry@1002 : Record 17;
@@ -310,6 +319,7 @@
         ERROR(Text004,GLEntry.FIELDCAPTION("Document No."));
     END;
 
+    [External]
     PROCEDURE EndCreateInvoice@7(NoOfInvoices@1000 : Integer);
     BEGIN
       COMMIT;
@@ -321,6 +331,7 @@
         MESSAGE(Text007,NoOfInvoices);
     END;
 
+    [Internal]
     PROCEDURE CalculateActualToBudget@10(VAR Job@1005 : Record 167;JT@1001 : Record 1001;VAR JobDiffBuffer2@1000 : Record 1019;VAR JobDiffBuffer3@1006 : Record 1019;CurrencyType@1002 : 'LCY,FCY');
     VAR
       JobPlanningLine@1003 : Record 1003;
@@ -432,6 +443,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@14(VAR Job@1000 : Record 167;Type@1002 : '0,1,2,3';CurrencyType@1004 : 'Local Currency,Foreign Currency') : Text[50];
     VAR
       GLSetup@1001 : Record 98;

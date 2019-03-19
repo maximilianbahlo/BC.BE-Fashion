@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN7.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       OverflowMsg@1008 : TextConst 'DEU=Der Filter enthält mehr als 2000 Zahlen und wurde abgeschnitten.;ENU=The filter contains more than 2000 numbers and has been truncated.';
       UnincrementableStringErr@1019 : TextConst 'DEU=%1 enthält keine Zahl und kann nicht erhöht werden.;ENU=%1 contains no number and cannot be incremented.';
 
+    [External]
     PROCEDURE MakeDateTimeText@1(VAR DateTimeText@1000 : Text[250]) : Integer;
     VAR
       Date@1001 : Date;
@@ -51,6 +52,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetSeparateDateTime@2(DateTimeText@1000 : Text[250];VAR Date@1005 : Date;VAR Time@1006 : Time) : Boolean;
     VAR
       DateText@1001 : Text[250];
@@ -83,6 +85,7 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE MakeDateText@3(VAR DateText@1000 : Text[250]) : Integer;
     VAR
       Date@1002 : Date;
@@ -112,6 +115,7 @@
       EXIT(Position);
     END;
 
+    [External]
     PROCEDURE MakeTimeText@4(VAR TimeText@1000 : Text[250]) : Integer;
     VAR
       PartOfText@1001 : Text[132];
@@ -133,6 +137,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE MakeText@5(VAR Text@1000 : Text[250]) : Integer;
     VAR
       StandardText@1002 : Record 7;
@@ -160,12 +165,18 @@
       EXIT(0);
     END;
 
+    [Internal]
     PROCEDURE MakeTextFilter@17(VAR TextFilterText@1000 : Text) : Integer;
     VAR
       Position@1002 : Integer;
       Length@1001 : Integer;
       PartOfText@1003 : Text[250];
+      HandledByEvent@1004 : Boolean;
     BEGIN
+      OnBeforeMakeTextFilter(TextFilterText,Position,HandledByEvent);
+      IF HandledByEvent THEN
+        EXIT(Position);
+
       Position := 1;
       Length := STRLEN(TextFilterText);
       ReadCharacter(' ',TextFilterText,Position,Length);
@@ -207,6 +218,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE MakeDateTimeFilter@6(VAR DateTimeFilterText@1000 : Text[250]) : Integer;
     VAR
       Head@1006 : Text[250];
@@ -286,6 +298,7 @@
       DateTimeFilterText := FORMAT(DateTime1) + '..' + FORMAT(DateTime2);
     END;
 
+    [External]
     PROCEDURE MakeDateFilter@8(VAR DateFilterText@1000 : Text) : Integer;
     VAR
       Date1@1005 : Date;
@@ -405,6 +418,7 @@
       EXIT(Position);
     END;
 
+    [External]
     PROCEDURE MakeTimeFilter@22(VAR TimeFilterText@1000 : Text[250]) : Integer;
     VAR
       Head@1006 : Text[250];
@@ -470,12 +484,14 @@
       TimeFilterText := FORMAT(Time1) + '..' + FORMAT(Time2);
     END;
 
+    [External]
     PROCEDURE EvaluateIncStr@20(StringToIncrement@1000 : Code[20];ErrorHint@1001 : Text);
     BEGIN
       IF INCSTR(StringToIncrement) = '' THEN
         ERROR(UnincrementableStringError,ErrorHint);
     END;
 
+    [External]
     PROCEDURE UnincrementableStringError@19() : Text;
     BEGIN
       EXIT(UnincrementableStringErr)
@@ -656,32 +672,20 @@
         FilterString += '|' + MyNo;
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateDateFilter_FN@5079203(VAR DateFilterText_P@1140000 : Text[250]);
-    VAR
-      Item_LT@1140001 : Record 27;
-    BEGIN
-      // Fashion...
-      MakeDateFilter(DateFilterText_P);
-      Item_LT.SETFILTER("Date Filter",DateFilterText_P);
-      DateFilterText_P := Item_LT.GETFILTER("Date Filter");
-      // ...Fashion
-    END;
-
+    [External]
     PROCEDURE RemoveMessageTrailingDots@24(Message@1000 : Text) : Text;
     BEGIN
       EXIT(DELCHR(Message,'>','.'));
     END;
 
+    [External]
     PROCEDURE GetRecordErrorMessage@28(ErrorMessageField1@1000 : Text[250];ErrorMessageField2@1001 : Text[250];ErrorMessageField3@1002 : Text[250];ErrorMessageField4@1003 : Text[250]) : Text;
     BEGIN
       EXIT(ErrorMessageField1 + ErrorMessageField2 + ErrorMessageField3 + ErrorMessageField4);
     END;
 
-    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
+    [External]
+    PROCEDURE SetRecordErrorMessage@26(VAR ErrorMessageField1@1004 : Text[250];VAR ErrorMessageField2@1003 : Text[250];VAR ErrorMessageField3@1002 : Text[250];VAR ErrorMessageField4@1001 : Text[250];ErrorText@1000 : Text);
     BEGIN
       ErrorMessageField2 := '';
       ErrorMessageField3 := '';
@@ -693,6 +697,29 @@
         ErrorMessageField3 := COPYSTR(ErrorText,501,250);
       IF STRLEN(ErrorText) > 750 THEN
         ErrorMessageField4 := COPYSTR(ErrorText,751,250);
+    END;
+
+    PROCEDURE XMLTextIndent@29(InputXMLText@1000 : Text) : Text;
+    VAR
+      TempBlob@1001 : Record 99008535;
+      XMLDOMMgt@1005 : Codeunit 6224;
+      XMLDocument@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      OutStream@1002 : OutStream;
+    BEGIN
+      // Format input XML text: append indentations
+      IF XMLDOMMgt.LoadXMLDocumentFromText(InputXMLText,XMLDocument) THEN BEGIN
+        TempBlob.INIT;
+        TempBlob.Blob.CREATEOUTSTREAM(OutStream,TEXTENCODING::UTF8);
+        XMLDocument.Save(OutStream);
+        EXIT(TempBlob.ReadAsTextWithCRLFLineSeparator);
+      END;
+      CLEARLASTERROR;
+      EXIT(InputXMLText);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMakeTextFilter@25(TextFilterText@1000 : Text;VAR Position@1001 : Integer;VAR HandledByEvent@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

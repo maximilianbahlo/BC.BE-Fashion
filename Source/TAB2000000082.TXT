@@ -1,0 +1,54 @@
+﻿OBJECT Table 2000000082 Report Layout
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.12.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Berichtslayout;
+               ENU=Report Layout];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Report ID           ;Integer       ;CaptionML=[DEU=Berichts-ID;
+                                                              ENU=Report ID] }
+    { 3   ;   ;Report Name         ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Report),
+                                                                                                                Object ID=FIELD(Report ID)));
+                                                   CaptionML=[DEU=Berichtsname;
+                                                              ENU=Report Name] }
+    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=RDLC,Word;
+                                                                    ENU=RDLC,Word];
+                                                   OptionString=RDLC,Word }
+    { 7   ;   ;Layout              ;BLOB          ;CaptionML=[DEU=Layout;
+                                                              ENU=Layout] }
+    { 10  ;   ;File Extension      ;Text10        ;CaptionML=[DEU=Dateierweiterung;
+                                                              ENU=File Extension] }
+    { 11  ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 12  ;   ;Custom XML Part     ;BLOB          ;CaptionML=[DEU=Benutzerdefinierter XML-Teil;
+                                                              ENU=Custom XML Part] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

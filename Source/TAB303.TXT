@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -229,7 +229,7 @@
                                                                         "VAT %" := 0;
                                                                       "VAT Amount" := ROUND("VAT Amount",Currency."Amount Rounding Precision");
                                                                     END;
-                                                                  "VAT Calculation Type"::"4":
+                                                                  4:
                                                                     BEGIN
                                                                       "VAT Amount" := 0;
                                                                       "VAT %" := 0;
@@ -253,7 +253,7 @@
                                                    DecimalPlaces=0:5;
                                                    MinValue=0;
                                                    MaxValue=100 }
-    { 18  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 18  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF xRec."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group" THEN
                                                                   IF GenProdPostingGrp.ValidateVatProdPostingGroup(GenProdPostingGrp,"Gen. Prod. Posting Group") THEN
@@ -278,14 +278,14 @@
                                                    Editable=No;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 22  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 22  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("VAT Prod. Posting Group");
                                                               END;
 
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 23  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 23  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 GetFinChrgMemoHeader;
                                                                 VATPostingSetup.GET(FinChrgMemoHeader."VAT Bus. Posting Group","VAT Prod. Posting Group");
@@ -299,8 +299,7 @@
                                                                   "VAT Calculation Type"::"Full VAT":
                                                                     BEGIN
                                                                       TESTFIELD(Type,Type::"G/L Account");
-                                                                      VATPostingSetup.TESTFIELD("Sales VAT Account");
-                                                                      TESTFIELD("No.",VATPostingSetup."Sales VAT Account");
+                                                                      TESTFIELD("No.",VATPostingSetup.GetSalesAccount(FALSE));
                                                                     END;
                                                                   "VAT Calculation Type"::"Sales Tax":
                                                                     BEGIN
@@ -320,7 +319,7 @@
 
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 24  ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+    { 24  ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
     { 25  ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
@@ -328,7 +327,7 @@
                                                    OptionCaptionML=[DEU=Zinsrechnungszeile,Vortext,Nachtext,Rundung;
                                                                     ENU=Finance Charge Memo Line,Beginning Text,Ending Text,Rounding];
                                                    OptionString=Finance Charge Memo Line,Beginning Text,Ending Text,Rounding }
-    { 26  ;   ;VAT Clause Code     ;Code10        ;TableRelation="VAT Clause";
+    { 26  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
     { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
@@ -382,6 +381,8 @@
       BaseAmount@1002 : Decimal;
       LineFee@1004 : Decimal;
     BEGIN
+      OnBeforeCalcFinCharge(Rec);
+
       GetFinChrgMemoHeader;
       Amount := 0;
       "VAT Amount" := 0;
@@ -479,14 +480,16 @@
 
       IF Amount <> 0 THEN BEGIN
         CustPostingGr.GET(FinChrgMemoHeader."Customer Posting Group");
-        CustPostingGr.TESTFIELD("Interest Account");
-        GLAcc.GET(CustPostingGr."Interest Account");
+        GLAcc.GET(CustPostingGr.GetInterestAccount);
         GLAcc.TESTFIELD("Gen. Prod. Posting Group");
         VALIDATE("Gen. Prod. Posting Group",GLAcc."Gen. Prod. Posting Group");
         VALIDATE("VAT Prod. Posting Group",GLAcc."VAT Prod. Posting Group");
       END;
+
+      OnAfterCalcFinCharge(Rec);
     END;
 
+    [External]
     PROCEDURE CheckAttachedLines@5() : Boolean;
     VAR
       FinChrgMemoLine@1000 : Record 303;
@@ -499,6 +502,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdateAttachedLines@8();
     VAR
       FinChrgMemoLine@1000 : Record 303;
@@ -549,6 +553,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetFinChrgMemoHeader@4(VAR NewFinChrgMemoHeader@1000 : Record 302);
     BEGIN
       FinChrgMemoHeader := NewFinChrgMemoHeader;
@@ -570,6 +575,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@10() : Code[10];
     VAR
       FinChrgMemoHeader@1000 : Record 302;
@@ -583,6 +589,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE CalcClosedatDate@3() ClosedatDate : Date;
     BEGIN
       IF CustLedgEntry2.GET(CustLedgEntry."Closed by Entry No.") THEN
@@ -599,6 +606,16 @@
           ELSE
             ClosedatDate := CustLedgEntry."Closed at Date";
         UNTIL CustLedgEntry2.NEXT = 0;
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterCalcFinCharge@13(VAR FinanceChargeMemoLine@1000 : Record 303);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeCalcFinCharge@11(VAR FinanceChargeMemoLine@1000 : Record 303);
+    BEGIN
     END;
 
     BEGIN

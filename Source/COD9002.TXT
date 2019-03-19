@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 9007=rimd,
+    Permissions=TableData 1805=r,
+                TableData 9007=rimd,
                 TableData 9008=rimd;
     SingleInstance=Yes;
     OnRun=BEGIN
@@ -21,7 +22,10 @@
       OfficePortalUserAdministrationUrlTxt@1002 : TextConst '@@@={Locked};DEU=https://portal.office.com/admin/default.aspx#ActiveUsersPage;ENU=https://portal.office.com/admin/default.aspx#ActiveUsersPage';
       TestabilitySoftwareAsAService@1003 : Boolean;
       SUPERPermissionSetTxt@1004 : TextConst '@@@={Locked};DEU=SUPER;ENU=SUPER';
+      SUPERPermissionErr@1000 : TextConst 'DEU=Mindestens ein Benutzer muss der Gruppe "SUPER" in allen Mandanten angehören.;ENU=At least one user must be a member of the ''SUPER'' group in all companies.';
+      SandboxKeyTok@1001 : TextConst '@@@={Locked};DEU=NAV_SANDBOX;ENU=NAV_SANDBOX';
 
+    [External]
     PROCEDURE AddUserToUserGroup@77(UserSecurityID@1001 : GUID;UserGroupCode@1000 : Code[20];Company@1002 : Text[30]);
     VAR
       UserGroupMember@1003 : Record 9001;
@@ -35,6 +39,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddUserToDefaultUserGroups@13(UserSecurityID@1001 : GUID) UserGroupsAdded : Boolean;
     VAR
       UserPlan@1000 : Record 9005;
@@ -87,6 +92,7 @@
       UserGroupMember.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE ResetUserToDefaultUserGroups@35(UserSecurityID@1001 : GUID);
     BEGIN
       // Remove the user from all assigned user groups and their related permission sets
@@ -100,16 +106,41 @@
       AddUserToDefaultUserGroups(UserSecurityID);
     END;
 
+    [External]
     PROCEDURE GetOfficePortalUserAdminUrl@11() : Text;
     BEGIN
       EXIT(OfficePortalUserAdministrationUrlTxt);
     END;
 
+    [External]
+    PROCEDURE IsPreview@97() : Boolean;
+    BEGIN
+      // temporary fix until platform implements correct solution
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE IsSandboxConfiguration@19() : Boolean;
+    VAR
+      EncryptedKeyValue@1000 : Record 1805;
+      IsSandbox@1001 : Boolean;
+    BEGIN
+      IF NOT EncryptedKeyValue.READPERMISSION THEN
+        EXIT(FALSE);
+      IF NOT EncryptedKeyValue.GET(SandboxKeyTok) THEN
+        EXIT(FALSE);
+      IF NOT EVALUATE(IsSandbox,EncryptedKeyValue.GetValue) THEN
+        EXIT(FALSE);
+      EXIT(IsSandbox);
+    END;
+
+    [External]
     PROCEDURE SetTestabilitySoftwareAsAService@18(EnableSoftwareAsAServiceForTest@1000 : Boolean);
     BEGIN
       TestabilitySoftwareAsAService := EnableSoftwareAsAServiceForTest;
     END;
 
+    [External]
     PROCEDURE SoftwareAsAService@7() : Boolean;
     VAR
       MembershipEntitlement@1000 : Record 2000000195;
@@ -120,6 +151,7 @@
       EXIT(NOT MembershipEntitlement.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE UpdateUserAccessForSaaS@16(UserSID@1000 : GUID);
     BEGIN
       IF NOT AllowUpdateUserAccessForSaaS(UserSID) THEN
@@ -137,7 +169,7 @@
     VAR
       User@1003 : Record 2000000120;
       UserPlan@1004 : Record 9005;
-      UserLogin@1001 : Record 9008;
+      Plan@1001 : Record 9004;
     BEGIN
       IF NOT SoftwareAsAService THEN
         EXIT(FALSE);
@@ -145,15 +177,7 @@
       IF ISNULLGUID(UserSID) THEN
         EXIT(FALSE);
 
-      // Only update first-time login users
-      IF NOT UserLogin.GET(UserSID) THEN
-        EXIT(TRUE); // This user had never logged in before
-      IF UserLogin."First Login Date" = 0D THEN
-        EXIT(TRUE); // This user had never logged in before
-
-      // Some users come from an upgrade (when table UserLogin didn't exist),
-      // but they have personalization which proves they have been logged on before
-      IF UserHasPersonalization(UserSID) THEN
+      IF NOT IsFirstLogin(UserSID) THEN
         EXIT(FALSE);
 
       // Don't demote external users (like the sync daemon)
@@ -164,44 +188,19 @@
       // Don't demote users which don't come from Office365 (have no plans assigned)
       // Note: all users who come from O365, if they don't have a plan, they don't get a license (hence, no SUPER role)
       UserPlan.SETRANGE("User Security ID",User."User Security ID");
-      IF UserPlan.ISEMPTY THEN
+      IF NOT UserPlan.FINDFIRST THEN
+        EXIT(FALSE);
+
+      // Don't demote users then have a invalid plan likely comming from 1.5
+      IF NOT Plan.GET(UserPlan."Plan ID") THEN
+        EXIT(FALSE);
+      IF Plan."Role Center ID" = 0 THEN
         EXIT(FALSE);
 
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE UserHasNoUserGroups@14(UserID@1000 : GUID) : Boolean;
-    VAR
-      UserGroupMember@1001 : Record 9001;
-    BEGIN
-      UserGroupMember.SETRANGE("User Security ID",UserID);
-      UserGroupMember.SETRANGE("Company Name",COMPANYNAME);
-      EXIT(NOT UserGroupMember.FINDFIRST);
-    END;
-
-    [EventSubscriber(Table,9005,OnAfterDeleteEvent)]
-    LOCAL PROCEDURE RemoveUserFromUserGroupsOfThePlan@4(VAR Rec@1000 : Record 9005;RunTrigger@1001 : Boolean);
-    VAR
-      UserGroupPlan@1002 : Record 9007;
-      UserGroupMember@1003 : Record 9001;
-    BEGIN
-      IF Rec.ISTEMPORARY THEN
-        EXIT;
-
-      IF UserHasNoUserGroups(Rec."User Security ID") THEN
-        EXIT; // nothing to remove
-
-      // Get list of all user groups of removed plan
-      UserGroupPlan.SETRANGE("Plan ID",Rec."Plan ID");
-      IF NOT UserGroupPlan.FIND('-') THEN
-        EXIT; // nothing to remove
-
-      REPEAT
-        IF UserGroupMember.GET(UserGroupPlan."User Group Code",Rec."User Security ID",COMPANYNAME) THEN
-          UserGroupMember.DELETE(TRUE);
-      UNTIL UserGroupPlan.NEXT = 0;
-    END;
-
+    [External]
     PROCEDURE AddUserGroupFromExtension@10(UserGroupCode@1000 : Code[20];RoleID@1002 : Code[20];AppGuid@1003 : GUID);
     VAR
       UserGroupPermissionSet@1001 : Record 9003;
@@ -240,6 +239,16 @@
       EXIT(FALSE);
     END;
 
+    PROCEDURE IsSuper@20(UserSID@1000 : GUID) : Boolean;
+    VAR
+      AccessControl@1001 : Record 2000000053;
+    BEGIN
+      AccessControl.SETRANGE("Role ID",SUPERPermissionSetTxt);
+      AccessControl.SETFILTER("Company Name",'%1|%2','',COMPANYNAME);
+      AccessControl.SETRANGE("User Security ID",UserSID);
+      EXIT(NOT AccessControl.ISEMPTY);
+    END;
+
     LOCAL PROCEDURE IsSomeoneElseSuper@5(UserSID@1000 : GUID) : Boolean;
     VAR
       AccessControl@1001 : Record 2000000053;
@@ -249,8 +258,8 @@
       AccessControl.SETRANGE("Company Name",'');
       AccessControl.SETFILTER("User Security ID",'<>%1',UserSID);
 
-      IF NOT AccessControl.FINDSET THEN
-        EXIT;
+      IF NOT AccessControl.FINDSET THEN // no other user is SUPER
+        EXIT(FALSE);
 
       REPEAT
         // Sync Deamon should not count as a super user and he has a external license
@@ -267,6 +276,18 @@
         DeleteSuperFromUser(UserSID);
     END;
 
+    [External]
+    PROCEDURE IsFirstLogin@4(UserSecurityID@1001 : GUID) : Boolean;
+    VAR
+      UserLogin@1000 : Record 9008;
+    BEGIN
+      // Only update first-time login users
+      IF UserLogin.GET(UserSecurityID) THEN
+        EXIT(FALSE); // This user logged in before
+
+      EXIT(TRUE);
+    END;
+
     LOCAL PROCEDURE StoreUserFirstLogin@28(UserSecurityID@1000 : GUID);
     VAR
       UserLogin@1001 : Record 9008;
@@ -279,46 +300,105 @@
       UserLogin.INSERT;
     END;
 
-    LOCAL PROCEDURE UserHasPersonalization@6(UserSecurityID@1000 : GUID) : Boolean;
-    VAR
-      UserPersonalization@1001 : Record 2000000073;
-    BEGIN
-      IF UserPersonalization.GET(UserSecurityID) THEN BEGIN
-        StoreUserFirstLogin(UserSecurityID); // This user probably comes from an upgrade
-        EXIT(TRUE);
-      END;
-      EXIT(FALSE);
-    END;
-
-    LOCAL PROCEDURE AssignDefaultRoleCenterToUser@17(UserSercurityID@1000 : GUID);
+    LOCAL PROCEDURE AssignDefaultRoleCenterToUser@17(UserSecurityID@1000 : GUID);
     VAR
       UserPlan@1001 : Record 9005;
       UserPersonalization@1002 : Record 2000000073;
       Plan@1003 : Record 9004;
-      Profile@1004 : Record 2000000072;
+      Profile@1004 : Record 2000000178;
     BEGIN
-      UserPlan.SETRANGE("User Security ID",UserSercurityID);
+      UserPlan.SETRANGE("User Security ID",UserSecurityID);
 
       IF NOT UserPlan.FINDFIRST THEN
         EXIT; // this user has no plans assigned, so they'll get the app-wide default role center
 
       Plan.GET(UserPlan."Plan ID");
       Profile.SETRANGE("Role Center ID",Plan."Role Center ID");
-      Profile.FINDFIRST;
+
+      IF NOT Profile.FINDFIRST THEN
+        EXIT; // the plan does not have a role center, so they'll get the app-wide default role center
 
       // Create the user personalization record
-      IF NOT UserPersonalization.GET(UserSercurityID) THEN BEGIN
+      IF NOT UserPersonalization.GET(UserSecurityID) THEN BEGIN
         UserPersonalization.INIT;
-        UserPersonalization.VALIDATE("User SID",UserSercurityID);
+        UserPersonalization.VALIDATE("User SID",UserSecurityID);
         UserPersonalization.VALIDATE("Profile ID",Profile."Profile ID");
+        UserPersonalization.VALIDATE("App ID",Profile."App ID");
+        UserPersonalization.VALIDATE(Scope,Profile.Scope);
         UserPersonalization.INSERT;
         EXIT;
       END;
 
       // This user already has personalization, update it
-      UserPersonalization.VALIDATE("User SID",UserSercurityID);
+      UserPersonalization.VALIDATE("User SID",UserSecurityID);
       UserPersonalization.VALIDATE("Profile ID",Profile."Profile ID");
+      UserPersonalization.VALIDATE("App ID",Profile."App ID");
+      UserPersonalization.VALIDATE(Scope,Profile.Scope);
       UserPersonalization.MODIFY(TRUE);
+    END;
+
+    PROCEDURE GetDefaultProfileID@6(UserSecurityID@1000 : GUID;VAR Profile@1002 : Record 2000000178);
+    VAR
+      UserPlan@1001 : Record 9005;
+      Plan@1003 : Record 9004;
+      ApplicationManagement@1005 : Codeunit 1;
+    BEGIN
+      UserPlan.SETRANGE("User Security ID",UserSecurityID);
+      IF UserPlan.FINDFIRST THEN
+        IF Plan.GET(UserPlan."Plan ID") THEN BEGIN
+          Profile.SETRANGE("Role Center ID",Plan."Role Center ID");
+          IF Profile.FINDFIRST THEN
+            EXIT;
+        END;
+
+      Profile.RESET;
+      Profile.SETRANGE("Default Role Center",TRUE);
+      IF Profile.FINDFIRST THEN
+        EXIT;
+
+      Profile.RESET;
+      Profile.SETRANGE("Role Center ID",ApplicationManagement.DefaultRoleCenter);
+      IF Profile.FINDFIRST THEN
+        EXIT;
+
+      Profile.RESET;
+      IF Profile.FINDFIRST THEN
+        EXIT;
+    END;
+
+    [EventSubscriber(Table,2000000053,OnBeforeRenameEvent)]
+    LOCAL PROCEDURE CheckSuperPermissionsOnBeforeRenameAccessControl@12(VAR Rec@1000 : Record 2000000053;VAR xRec@1001 : Record 2000000053;RunTrigger@1002 : Boolean);
+    BEGIN
+      IF NOT SoftwareAsAService THEN
+        EXIT;
+
+      IF xRec."Role ID" <> SUPERPermissionSetTxt THEN
+        EXIT;
+
+      IF (Rec."Role ID" <> SUPERPermissionSetTxt) AND (NOT IsSomeoneElseSuper(Rec."User Security ID")) THEN
+        ERROR(SUPERPermissionErr);
+
+      IF (Rec."Company Name" <> '') AND (NOT IsSomeoneElseSuper(Rec."User Security ID")) THEN
+        ERROR(SUPERPermissionErr)
+    END;
+
+    [EventSubscriber(Table,2000000053,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE CheckSuperPermissionsOnBeforeDeleteAccessControl@14(VAR Rec@1000 : Record 2000000053;RunTrigger@1001 : Boolean);
+    VAR
+      EmptyGUID@1002 : GUID;
+    BEGIN
+      IF NOT SoftwareAsAService THEN
+        EXIT;
+
+      IF Rec."Role ID" <> SUPERPermissionSetTxt THEN
+        EXIT;
+
+      // If nobody was SUPER in all companies before, the delete is not going to make it worse
+      IF NOT IsSomeoneElseSuper(EmptyGUID) THEN
+        EXIT;
+
+      IF NOT IsSomeoneElseSuper(Rec."User Security ID") THEN
+        ERROR(SUPERPermissionErr)
     END;
 
     BEGIN

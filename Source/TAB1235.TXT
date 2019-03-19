@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE Load@1(StreamOrServerFile@1002 : Variant);
     VAR
       XMLBufferWriter@1000 : Codeunit 1235;
@@ -61,6 +62,7 @@
       XMLBufferWriter.InitializeXMLBufferFrom(Rec,StreamOrServerFile);
     END;
 
+    [Internal]
     PROCEDURE LoadFromText@10(XmlText@1001 : Text);
     VAR
       XMLBufferWriter@1000 : Codeunit 1235;
@@ -68,6 +70,7 @@
       XMLBufferWriter.InitializeXMLBufferFromText(Rec,XmlText);
     END;
 
+    [Internal]
     PROCEDURE Upload@12() : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -81,6 +84,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE Save@38(ServerFilePath@1000 : Text) : Boolean;
     VAR
       XMLBufferReader@1002 : Codeunit 1239;
@@ -88,6 +92,7 @@
       EXIT(XMLBufferReader.SaveToFile(ServerFilePath,Rec));
     END;
 
+    [Internal]
     PROCEDURE Download@13() Success : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -99,6 +104,7 @@
       FileManagement.DeleteServerFile(ServerTempFileName);
     END;
 
+    [External]
     PROCEDURE CreateRootElement@23(ElementName@1000 : Text[250]);
     VAR
       XMLBufferWriter@1001 : Codeunit 1235;
@@ -106,6 +112,7 @@
       XMLBufferWriter.InsertElement(Rec,Rec,1,1,ElementName,'');
     END;
 
+    [External]
     PROCEDURE AddNamespace@14(NamespacePrefix@1000 : Text[244];NamespacePath@1001 : Text[250]);
     BEGIN
       IF NamespacePrefix = '' THEN
@@ -114,6 +121,7 @@
         AddAttribute('xmlns:' + NamespacePrefix,NamespacePath);
     END;
 
+    [External]
     PROCEDURE AddAttribute@7(AttributeName@1001 : Text[250];AttributeValue@1000 : Text[250]);
     VAR
       XMLBufferWriter@1002 : Codeunit 1235;
@@ -122,6 +130,7 @@
       GetParent;
     END;
 
+    [External]
     PROCEDURE AddGroupElement@3(ElementNameWithNamespace@1001 : Text[250]) : Integer;
     VAR
       XMLBufferWriter@1000 : Codeunit 1235;
@@ -130,6 +139,7 @@
       EXIT("Entry No.");
     END;
 
+    [External]
     PROCEDURE AddGroupElementAt@18(ElementNameWithNamespace@1003 : Text[250];EntryNo@1000 : Integer) : Integer;
     VAR
       XMLBufferWriter@1002 : Codeunit 1235;
@@ -153,6 +163,7 @@
       EXIT("Entry No.");
     END;
 
+    [External]
     PROCEDURE AddElement@5(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text[250]) ElementEntryNo : Integer;
     BEGIN
       ElementEntryNo := AddGroupElement(ElementNameWithNamespace);
@@ -161,12 +172,14 @@
       GetParent;
     END;
 
+    [External]
     PROCEDURE AddLastElement@6(ElementNameWithNamespace@1001 : Text[250];ElementValue@1000 : Text[250]) ElementEntryNo : Integer;
     BEGIN
       ElementEntryNo := AddElement(ElementNameWithNamespace,ElementValue);
       GetParent;
     END;
 
+    [External]
     PROCEDURE AddNonEmptyElement@15(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text[250]) ElementEntryNo : Integer;
     BEGIN
       IF ElementValue = '' THEN
@@ -174,12 +187,14 @@
       ElementEntryNo := AddElement(ElementNameWithNamespace,ElementValue);
     END;
 
+    [External]
     PROCEDURE AddNonEmptyLastElement@17(ElementNameWithNamespace@1007 : Text[250];ElementValue@1006 : Text[250]) ElementEntryNo : Integer;
     BEGIN
       ElementEntryNo := AddNonEmptyElement(ElementNameWithNamespace,ElementValue);
       GetParent;
     END;
 
+    [External]
     PROCEDURE CopyImportFrom@9(VAR TempXMLBuffer@1001 : TEMPORARY Record 1235);
     VAR
       XMLBuffer@1000 : Record 1235;
@@ -197,6 +212,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CountChildElements@37() NumElements : Integer;
     VAR
       CurrentView@1002 : Text;
@@ -209,6 +225,7 @@
       SETVIEW(CurrentView);
     END;
 
+    [External]
     PROCEDURE CountAttributes@43() NumAttributes : Integer;
     VAR
       CurrentView@1002 : Text;
@@ -221,16 +238,19 @@
       SETVIEW(CurrentView);
     END;
 
+    [External]
     PROCEDURE FindAttributes@19(VAR TempResultAttributeXMLBuffer@1000 : TEMPORARY Record 1235) : Boolean;
     BEGIN
       EXIT(FindChildNodes(TempResultAttributeXMLBuffer,Type::Attribute,''));
     END;
 
+    [External]
     PROCEDURE FindChildElements@16(VAR TempResultElementXMLBuffer@1000 : TEMPORARY Record 1235) : Boolean;
     BEGIN
       EXIT(FindChildNodes(TempResultElementXMLBuffer,Type::Element,''));
     END;
 
+    [External]
     PROCEDURE FindNodesByXPath@2(VAR TempResultElementXMLBuffer@1000 : TEMPORARY Record 1235;XPath@1002 : Text) : Boolean;
     BEGIN
       TempResultElementXMLBuffer.CopyImportFrom(Rec);
@@ -241,6 +261,7 @@
       EXIT(TempResultElementXMLBuffer.FINDSET);
     END;
 
+    [External]
     PROCEDURE GetAttributeValue@50(AttributeName@1000 : Text) : Text[250];
     VAR
       TempXMLBuffer@1002 : TEMPORARY Record 1235;
@@ -249,6 +270,7 @@
         EXIT(TempXMLBuffer.Value);
     END;
 
+    [External]
     PROCEDURE GetElementName@68() : Text;
     BEGIN
       IF Namespace = '' THEN
@@ -256,11 +278,13 @@
       EXIT(Namespace + ':' + Name);
     END;
 
+    [External]
     PROCEDURE GetParent@8() : Boolean;
     BEGIN
       EXIT(GET("Parent Entry No."))
     END;
 
+    [External]
     PROCEDURE HasChildNodes@4() ChildNodesExists : Boolean;
     VAR
       CurrentView@1002 : Text;

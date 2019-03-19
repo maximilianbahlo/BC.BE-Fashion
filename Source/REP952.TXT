@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -176,11 +176,13 @@
       EndingDate@1000 : Date;
       DateFilter@1002 : Text[30];
 
+    [External]
     PROCEDURE SetJobJnlLine@1(NewJobJnlLine@1000 : Record 210);
     BEGIN
       JobJnlLine := NewJobJnlLine;
     END;
 
+    [External]
     PROCEDURE InitParameters@2(NewJobJnlLine@1000 : Record 210;NewResourceNoFilter@1003 : Code[1024];NewJobNoFilter@1005 : Code[1024];NewJobTaskNoFilter@1004 : Code[1024];NewStartingDate@1001 : Date;NewEndingDate@1002 : Date);
     BEGIN
       JobJnlLine := NewJobJnlLine;

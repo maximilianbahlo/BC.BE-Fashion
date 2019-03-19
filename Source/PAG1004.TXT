@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -184,16 +184,16 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit dem die Projektaufgabe verknüpft ist.;
-                           ENU=Specifies the number of the job that the job task is related to.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Style=Strong;
                 StyleExpr=StyleIsStrong }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der von Ihnen eingerichteten Projektaufgabe an. Sie können bis zu 20 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
-                           ENU=Specifies the number of the job task you are setting up. You can enter a maximum of 20 characters, both numbers and letters.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Style=Strong;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,8 @@
     { 15  ;2   ;Field     ;
                 CaptionML=[DEU=ID;
                            ENU=ID];
+                ToolTipML=[DEU="Gibt die ID der Tabelle an. ";
+                           ENU="Specifies the ID of the table. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object ID";
                 Editable=FALSE }
@@ -46,6 +48,8 @@
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Name;
                            ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an.;
+                           ENU=Specifies the name of the table.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object Caption";
                 Editable=FALSE }
@@ -54,6 +58,8 @@
                 Name=LogInsertion;
                 CaptionML=[DEU=Einfügen protokollieren;
                            ENU=Log Insertion];
+                ToolTipML=[DEU=Gibt an, wo Einfügungen neuer Daten protokolliert werden. Leer: Es wurden keine Einfügungen in irgendeinem Feld protokolliert. Einige Felder: Einfügungen werden für ausgewählte Felder protokolliert. Alle Felder: Einfügungen werden für alle Felder protokolliert.;
+                           ENU=Specifies where insertions of new data are logged. Blank: No insertions in any fields are logged. Some fields: Insertions are logged for selected fields. All fields: Insertions are logged for all fields.];
                 OptionCaptionML=[DEU=" ,Einige Felder,Alle Felder";
                                  ENU=" ,Some Fields,All Fields"];
                 ApplicationArea=#Basic,#Suite;
@@ -92,6 +98,8 @@
                 Name=LogModification;
                 CaptionML=[DEU=Bearbeiten protokollieren;
                            ENU=Log Modification];
+                ToolTipML=[DEU=Gibt an, dass jede Änderung von Daten protokolliert wird.;
+                           ENU=Specifies that any modification of data is logged.];
                 OptionCaptionML=[DEU=" ,Einige Felder,Alle Felder";
                                  ENU=" ,Some Fields,All Fields"];
                 ApplicationArea=#Basic,#Suite;
@@ -130,6 +138,8 @@
                 Name=LogDeletion;
                 CaptionML=[DEU=Löschen protokollieren;
                            ENU=Log Deletion];
+                ToolTipML=[DEU=Gibt an, dass jede Löschung von Daten protokolliert wird.;
+                           ENU=Specifies that any deletion of data is logged.];
                 OptionCaptionML=[DEU=" ,Einige Felder,Alle Felder";
                                  ENU=" ,Some Fields,All Fields"];
                 ApplicationArea=#Basic,#Suite;
@@ -209,6 +219,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSource@4();
     VAR
       AllObjWithCaption@1001 : Record 2000000058;

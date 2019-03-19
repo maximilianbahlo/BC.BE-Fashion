@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
                                  ENU=Reverse Lines and Columns];
                       ToolTipML=[DEU=Ändert die Anzeige der Matrix durch Umkehren der Werte in den Feldern "Zeilenansicht" und "Spaltenansicht".;
                                  ENU=Change the display of the matrix by inverting the values in the Show as Lines and Show as Columns fields.];
+                      ApplicationArea=#Suite;
                       Image=Undo;
                       OnAction=VAR
                                  TempDimCode@1000 : Text[30];
@@ -98,6 +99,9 @@
                       Name=ShowMatrix;
                       CaptionML=[DEU=&Matrix anzeigen;
                                  ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -126,6 +130,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -139,6 +144,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -163,6 +169,7 @@
                            ENU=Analysis View Code];
                 ToolTipML=[DEU=Gibt den Code der Analyseansicht an, zu der der Filter gehört.;
                            ENU=Specifies the code for the analysis view that the filter belongs to.];
+                ApplicationArea=#Suite;
                 SourceExpr=AnalysisViewCode;
                 TableRelation="Analysis View";
                 OnValidate=BEGIN
@@ -196,6 +203,7 @@
                            ENU=Show as Lines];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Zeilen anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as lines in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
+                ApplicationArea=#Suite;
                 SourceExpr=LineDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -230,6 +238,7 @@
                            ENU=Show as Columns];
                 ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Spalten anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
                            ENU=Specifies which values you want to show as columns in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
+                ApplicationArea=#Suite;
                 SourceExpr=ColumnDimCode;
                 OnValidate=BEGIN
                              IF (UPPERCASE(LineDimCode) = UPPERCASE(ColumnDimCode)) AND (LineDimCode <> '') THEN BEGIN
@@ -267,6 +276,7 @@
                            ENU=Date Filter];
                 ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
                            ENU=Specifies the dates that will be used to filter the amounts in the window.];
+                ApplicationArea=#Suite;
                 SourceExpr=DateFilter;
                 OnValidate=VAR
                              GLAcc@1001 : Record 15;
@@ -287,6 +297,7 @@
                            ENU=Account Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Sachkonten fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the general ledger accounts for which entries will be shown in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=AccFilter;
                 OnValidate=BEGIN
                              IF (ColumnDimOption = ColumnDimOption::"G/L Account") OR (ColumnDimOption = ColumnDimOption::"Cash Flow Account") THEN
@@ -316,6 +327,7 @@
                           }
 
     { 22  ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=BusUnitFilter;
                 CaptionClass='3,' + BusUnitFilterCaption;
                 Visible=GLAccountSource;
@@ -335,6 +347,7 @@
                            ENU=Cash Flow Forecast Filter];
                 ToolTipML=[DEU=Legt die Cashflowplanung fest, für die Informationen in der Matrix angezeigt werden.;
                            ENU=Specifies the cash flow forecast that information in the matrix is shown for.];
+                ApplicationArea=#Suite;
                 SourceExpr=CashFlowFilter;
                 TableRelation="Cash Flow Forecast";
                 Visible=(GLAccountSource = FALSE);
@@ -351,6 +364,7 @@
                            ENU=Budget Filter];
                 ToolTipML=[DEU=Gibt das Budget an, für das Informationen in der Matrix angezeigt werden.;
                            ENU=Specifies the budget that information in the matrix is shown for.];
+                ApplicationArea=#Suite;
                 SourceExpr=BudgetFilter;
                 TableRelation="G/L Budget Name".Name;
                 Visible=GLAccountSource;
@@ -362,6 +376,7 @@
                            ENU=Dimension 1 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 1 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 1 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=Dim1Filter;
                 CaptionClass=GetCaptionClass(1);
                 Enabled=Dim1FilterEnable;
@@ -382,6 +397,7 @@
                            ENU=Dimension 2 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 2 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 2 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=Dim2Filter;
                 CaptionClass=GetCaptionClass(2);
                 Enabled=Dim2FilterEnable;
@@ -402,6 +418,7 @@
                            ENU=Dimension 3 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 3 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 3 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=Dim3Filter;
                 CaptionClass=GetCaptionClass(3);
                 Enabled=Dim3FilterEnable;
@@ -422,6 +439,7 @@
                            ENU=Dimension 4 Filter];
                 ToolTipML=[DEU=Legt einen Filter für die Dimension 4 fest, für die Posten im Matrixfenster angezeigt werden.;
                            ENU=Specifies a filter for the Dimension 4 for which entries will be shown in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=Dim4Filter;
                 CaptionClass=GetCaptionClass(4);
                 Enabled=Dim4FilterEnable;
@@ -447,6 +465,7 @@
                            ENU=Specifies if the selected value is shown in the window.];
                 OptionCaptionML=[DEU=Tatsächliche Beträge,Budgetierte Beträge,Abweichung,Abweichung %,Index %,Beträge;
                                  ENU=Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%,Amounts];
+                ApplicationArea=#Suite;
                 SourceExpr=ShowActualBudg;
                 Visible=GLAccountSource }
 
@@ -457,6 +476,7 @@
                            ENU=Specifies the type of entries that will be included in the matrix window. The Amount options means that amounts that are the sum of debit and credit amounts are shown.];
                 OptionCaptionML=[DEU=Betrag,Sollbetrag,Habenbetrag;
                                  ENU=Amount,Debit Amount,Credit Amount];
+                ApplicationArea=#Suite;
                 SourceExpr=AmountField }
 
     { 52  ;2   ;Field     ;
@@ -466,6 +486,7 @@
                            ENU=Specifies whether the amounts shown in the matrix window will include closing entries.];
                 OptionCaptionML=[DEU=Einschließlich,Ausschließlich;
                                  ENU=Include,Exclude];
+                ApplicationArea=#Suite;
                 SourceExpr=ClosingEntryFilter;
                 Visible=GLAccountSource;
                 OnValidate=BEGIN
@@ -480,11 +501,15 @@
                            ENU=Specifies the factor that is used to round the amounts.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
+                ApplicationArea=#Suite;
                 SourceExpr=RoundingFactor }
 
     { 49  ;2   ;Field     ;
                 CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                            ENU=Show Amounts in Add. Reporting Currency];
+                ToolTipML=[DEU=Gibt an, ob die ausgewerteten Beträge in der zusätzlichen Berichtswährung angezeigt werden.;
+                           ENU=Specifies if the reported amounts are shown in the additional reporting currency.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShowInAddCurr;
                 Visible=GLAccountSource;
                 MultiLine=Yes }
@@ -494,6 +519,7 @@
                            ENU=Show Column Name];
                 ToolTipML=[DEU=Gibt an, dass die Spaltennamen im Matrixfenster angezeigt werden.;
                            ENU=Specifies that the names of columns are shown in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShowColumnName;
                 OnValidate=BEGIN
                              CreateCaptionSet(Rec,Step::First,32,PrimaryKeyFirstColInSet,ColumnCaptions,ColumnsSet);
@@ -505,6 +531,7 @@
                            ENU=Show Opposite Sign];
                 ToolTipML=[DEU=Gibt an, ob Sollbeträge als negative Beträge mit Minuszeichen und Habenbeträge als positive Beträge im Matrixfenster angezeigt werden.;
                            ENU=Specifies whether to show debits as negative amounts (with minus signs) and credits as positive amounts in the matrix window.];
+                ApplicationArea=#Suite;
                 SourceExpr=ShowOppositeSign;
                 MultiLine=Yes }
 
@@ -519,6 +546,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#Suite;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              FindPeriod('');
@@ -532,6 +560,7 @@
                            ENU=Column Set];
                 ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
                            ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Suite;
                 SourceExpr=ColumnsSet;
                 Editable=FALSE }
 
@@ -542,6 +571,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
+                ApplicationArea=#Suite;
                 SourceExpr=QtyType }
 
   }
@@ -1214,6 +1244,7 @@
         CaptionRange := COPYSTR(CaptionSet[1] + '..' + CaptionSet[CurrentCaptionOrdinal],1,MAXSTRLEN(CaptionRange));
     END;
 
+    [External]
     PROCEDURE SetAnalysisViewCode@14(NextAnalysisViewCode@1000 : Code[10]);
     BEGIN
       NewAnalysisViewCode := NextAnalysisViewCode;

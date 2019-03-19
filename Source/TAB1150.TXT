@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Add@1(NewDescription@1000 : Text[250];NewAmount@1001 : Decimal;NewBold@1002 : Boolean;NewUnderline@1003 : Boolean;NewItalics@1004 : Boolean);
     BEGIN
       IF FINDLAST THEN;

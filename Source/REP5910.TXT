@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
                ReqFilterFields=Order No.,Posting Date }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 2   ;1   ;Column  ;TodayFormatted      ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -252,6 +252,9 @@
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Details anzeigen;
                              ENU=Show Details];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Details für die gebuchten Servicelieferungen angezeigt werden sollen.;
+                             ENU=Specifies if you want the report to show details for the posted service shipments.];
+                  ApplicationArea=#Service;
                   SourceExpr=ShowDetail }
 
     }
@@ -307,7 +310,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1965,7 +1968,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value></Value>
+                    <Value />
                     <Style />
                   </TextRun>
                 </TextRuns>
@@ -1994,7 +1997,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value></Value>
+                    <Value />
                     <Style />
                   </TextRun>
                 </TextRuns>
@@ -2611,6 +2614,34 @@
       <Prompt>l</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>4</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Description2_ServLedgEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>No2_ServLedgEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>Type2_ServLedgEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>l</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       SalesInvHeader@1005 : Record 112;
       SalesCrMemoHeader@1006 : Record 114;
       FileManagement@1009 : Codeunit 419;
+      IdentityManagement@1008 : Codeunit 9801;
       HideMailDialog@1007 : Boolean;
       PostAndSaveInvoiceQst@1000 : TextConst 'DEU=Möchten Sie %1 buchen und speichern?;ENU=Do you want to post and save the %1?';
       NotSupportedDocumentTypeSendingErr@1004 : TextConst 'DEU=%1 wurde nicht gebucht, da das Senden des Dokuments vom Typ %1 nicht unterstützt wird.;ENU=The %1 is not posted because sending document of type %1 is not supported.';
@@ -61,7 +62,7 @@
                 SalesInvHeader."No." := "Last Posting No.";
               SalesInvHeader.FIND;
               SalesInvHeader.SETRECFILTER;
-              ShowDialog := (CURRENTCLIENTTYPE <> CLIENTTYPE::Phone) AND NOT HideMailDialog;
+              ShowDialog := (NOT IdentityManagement.IsInvAppId) AND NOT HideMailDialog;
               SalesInvHeader.EmailRecords(ShowDialog);
             END;
           "Document Type"::"Credit Memo":
@@ -77,6 +78,7 @@
         END
     END;
 
+    [External]
     PROCEDURE InitializeFrom@10(NewHideMailDialog@1001 : Boolean);
     BEGIN
       HideMailDialog := NewHideMailDialog;
@@ -87,7 +89,7 @@
       PostAndDistributeQuestion@1001 : Text;
       ConfirmOK@1002 : Boolean;
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Phone THEN
+      IF IdentityManagement.IsInvAppId THEN
         EXIT(TRUE);
 
       IF FileManagement.IsWebClient THEN

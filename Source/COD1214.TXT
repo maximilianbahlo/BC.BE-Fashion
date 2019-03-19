@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       TempNameValueBuffer@1000 : TEMPORARY Record 823;
       TargetTableFieldDefinitionMustBeSpecifiedErr@1001 : TextConst 'DEU=Geben Sie eine Zieltabelle für die Spaltendefinition an.;ENU=You must specify a target table for the column definition.';
 
+    [Internal]
     PROCEDURE ProcessAllLinesColumnMapping@12(DataExch@1001 : Record 1220);
     VAR
       DataExchLineDef@1000 : Record 1227;

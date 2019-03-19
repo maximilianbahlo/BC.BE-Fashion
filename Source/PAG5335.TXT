@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                ENU=Integration Table Mappings];
     InsertAllowed=No;
     SourceTable=Table5335;
+    SourceTableView=WHERE(Delete After Synchronization=CONST(No));
     PageType=List;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Synchronisierung,Zuordnung;
                                 ENU=New,Process,Report,Synchronization,Mapping];
@@ -35,8 +36,9 @@
                       Name=FieldMapping;
                       CaptionML=[DEU=Felder;
                                  ENU=Fields];
-                      ToolTipML=[DEU=Felder in Dynamics CRM-Integrationstabellen anzeigen, die Feldern in Dynamics NAV zugeordnet sind.;
-                                 ENU=View fields in Dynamics CRM integration tables that are mapped to fields in Dynamics NAV.];
+                      ToolTipML=[DEU=Felder in Dynamics 365 for Sales-Integrationstabellen anzeigen, die Feldern in Dynamics NAV zugeordnet sind.;
+                                 ENU=View fields in Dynamics 365 for Sales integration tables that are mapped to fields in Dynamics NAV.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 5361;
                       RunPageLink=Integration Table Mapping Name=FIELD(Name);
                       Promoted=Yes;
@@ -49,25 +51,16 @@
                       Name=View Integration Synch. Job Log;
                       CaptionML=[DEU=Integrationssynchronisierungs-Auftragsprotokoll;
                                  ENU=Integration Synch. Job Log];
+                      ToolTipML=[DEU=Zeigt den Status der einzelnen Synchronisierungsaufgaben an, die für die Dynamics 365 for Sales-Integration ausgeführt wurden. Dies schließt Synchronisierungsaufgaben ein, die über die Aufgabenwarteschlange ausgeführt wurden, sowie manuelle Synchronisierungsaufgaben, die für Datensätze des Business Edition-Clients ausgeführt wurden.;
+                                 ENU=View the status of the individual synchronization jobs that have been run for the Dynamics 365 for Sales integration. This includes synchronization jobs that have been run from the job queue and manual synchronization jobs that were performed on records from the Business Edition client.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords;
                       PromotedIsBig=Yes;
                       Image=Log;
                       PromotedCategory=Category4;
-                      RunPageMode=View;
-                      OnAction=VAR
-                                 IntegrationSynchJob@1000 : Record 5338;
-                               BEGIN
-                                 IF ISEMPTY THEN
-                                   EXIT;
-
-                                 IntegrationSynchJob.SETCURRENTKEY("Start Date/Time",ID);
-                                 IntegrationSynchJob.ASCENDING := FALSE;
-                                 IntegrationSynchJob.FILTERGROUP(2);
-                                 IntegrationSynchJob.SETRANGE("Integration Table Mapping Name",Name);
-                                 IntegrationSynchJob.FILTERGROUP(0);
-                                 IntegrationSynchJob.FINDFIRST;
-                                 PAGE.RUN(PAGE::"Integration Synch. Job List",IntegrationSynchJob);
+                      OnAction=BEGIN
+                                 ShowLog('');
                                END;
                                 }
       { 6       ;1   ;Action    ;
@@ -76,6 +69,7 @@
                                  ENU=Synchronize Modified Records];
                       ToolTipML=[DEU=Synchronisiert Datensätze, die seit der letzten Synchronisierung geändert wurden.;
                                  ENU=Synchronize records that have been modified since the last time they were synchronized.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords AND ("Parent Name" = '');
                       PromotedIsBig=Yes;
@@ -95,8 +89,9 @@
                       Name=SynchronizeAll;
                       CaptionML=[DEU=Vollständige Synchronisierung ausführen;
                                  ENU=Run Full Synchronization];
-                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Dynamics NAV-Datensatzarten und Dynamics CRM-Entitäten gemäß der Definition im Fenster "Integrationstabellenzuordnungen".;
-                                 ENU=Start all the default integration jobs for synchronizing Dynamics NAV record types and Dynamics CRM entities, as defined in the Integration Table Mappings window.];
+                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Dynamics NAV-Datensatzarten und Dynamics 365 for Sales-Entitäten gemäß der Definition im Fenster "Integrationstabellenzuordnungen".;
+                                 ENU=Start all the default integration jobs for synchronizing Dynamics NAV record types and Dynamics 365 for Sales entities, as defined in the Integration Table Mappings window.];
+                      ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=HasRecords AND ("Parent Name" = '');
                       Image=RefreshLines;
@@ -134,8 +129,8 @@
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Tabelle;
                            ENU=Table];
-                ToolTipML=[DEU=Gibt den Namen der Unternehmensdatentabelle zur Zuordnung der Integrationstabelle in Microsoft Dynamics NAV an.;
-                           ENU=Specifies the name of the business data table in Microsoft Dynamics NAV to map to the integration table.];
+                ToolTipML=[DEU=Gibt den Namen der Unternehmensdatentabelle zur Zuordnung der Integrationstabelle in Dynamics NAV an.;
+                           ENU=Specifies the name of the business data table in Dynamics NAV to map to the integration table.];
                 ApplicationArea=#Suite;
                 SourceExpr=TableCaptionValue;
                 Editable=FALSE }
@@ -144,8 +139,8 @@
                 Name=TableFilterValue;
                 CaptionML=[DEU=Tabellenfilter;
                            ENU=Table Filter];
-                ToolTipML=[DEU=Gibt einen Filter für die Unternehmensdatentabelle in Microsoft Dynamics NAV an. Dieser steuert, welche Datensätze mit entsprechenden Datensätzen der im Feld "Integrationstabellen-ID" festgelegten Integrationstabelle synchronisiert werden können.;
-                           ENU=Specifies a filter on the business data table in Microsoft Dynamics NAV to control which records can be synchronized with the corresponding records in the integration table that is specified by the Integration Table ID field.];
+                ToolTipML=[DEU=Gibt einen Filter für die Unternehmensdatentabelle in Dynamics NAV an. Dieser steuert, welche Datensätze mit entsprechenden Datensätzen der im Feld "Integrationstabellen-ID" festgelegten Integrationstabelle synchronisiert werden können.;
+                           ENU=Specifies a filter on the business data table in Dynamics NAV to control which records can be synchronized with the corresponding records in the integration table that is specified by the Integration Table ID field.];
                 ApplicationArea=#Suite;
                 SourceExpr=TableFilter;
                 OnAssistEdit=VAR
@@ -164,6 +159,7 @@
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Richtung der Synchronisierung an.;
                            ENU=Specifies the synchronization direction.];
+                ApplicationArea=#Suite;
                 SourceExpr=Direction;
                 Editable=FALSE }
 
@@ -230,20 +226,20 @@
                               }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die zu verwenden ist, wenn Sie neue Datensätze in der Microsoft Dynamics NAV-Geschäftstabelle (angegeben durch das Feld "Tabellen-ID") während der Synchronisierung erstellen.;
-                           ENU=Specifies a configuration template to use when creating new records in the Microsoft Dynamics NAV business table (specified by the Table ID field) during synchronization.];
+                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die während der Synchronisierung zum Erstellen neuer Datensätze in der Dynamics NAV-Geschäftstabelle (angegeben durch das Feld "Tabellen-ID") verwendet werden soll.;
+                           ENU=Specifies a configuration template to use when creating new records in the Dynamics NAV business table (specified by the Table ID field) during synchronization.];
                 ApplicationArea=#Suite;
                 SourceExpr="Table Config Template Code" }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die für das Erstellen neuer Datensätze in der Tabelle der externen Datenbank wie Microsoft Dynamics CRM verwendet wird.;
-                           ENU=Specifies a configuration template to use for creating new records in the external database table, such as Microsoft Dynamics CRM.];
+                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die für das Erstellen neuer Datensätze in der Tabelle der externen Datenbank wie Dynamics 365 for Sales verwendet wird.;
+                           ENU=Specifies a configuration template to use for creating new records in the external database table, such as Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr="Int. Tbl. Config Template Code" }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie nicht gekoppelte Datensätze in Microsoft Dynamics CRM-Entitäten und Microsoft Dynamics NAV-Tabellen bearbeitet werden, wenn die Synchronisierung durch einen Integrationssynchronisierungsauftrag ausgeführt wird.;
-                           ENU=Specifies how to handle uncoupled records in Microsoft Dynamics CRM entities and Microsoft Dynamics NAV tables when synchronization is performed by an integration synchronization job.];
+                ToolTipML=[DEU=Gibt an, wie nicht gekoppelte Datensätze in Dynamics 365 for Sales-Entitäten und Dynamics NAV-Tabellen bearbeitet werden sollen, wenn die Synchronisierung durch einen Integrationssynchronisierungsauftrag ausgeführt wird.;
+                           ENU=Specifies how to handle uncoupled records in Dynamics 365 for Sales entities and Dynamics NAV tables when synchronization is performed by an integration synchronization job.];
                 ApplicationArea=#Suite;
                 SourceExpr="Synch. Only Coupled Records" }
 

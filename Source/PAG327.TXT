@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,9 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Buch.-Blatt bearbeiten;
                                  ENU=Edit Journal];
+                      ToolTipML=[DEU=Öffnet ein Buch.-Blatt auf Grundlage des Buchungsblattnamens.;
+                                 ENU=Open a journal based on the journal batch.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=OpenJournal;
@@ -51,32 +54,38 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Intrastat Buch.-Blattes an.;
                            ENU=Specifies the name of the Intrastat journal.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine allgemeine Beschreibung des Intrastat Buch.-Blattes an.;
                            ENU=Specifies some information about the Intrastat journal.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Statistikperiode für den Berichtszeitraum an.;
-                           ENU=Specifies the statistics period the report will cover.];
+                ToolTipML=[DEU=Gibt den Monat für die Berichtsdaten an. Geben Sie den Zeitraum als vierstellige Zahl ohne Leerzeichen oder Sonderzeichen an. Je nach Land, geben Sie entweder zuerst den Monat und dann das Jahr oder zuerst das Jahr ein. Geben Sie für Juni 2017 z. B. 1706 oder 0617 ein.;
+                           ENU=Specifies the month to report data for. Enter the period as a four-digit number, with no spaces or symbols. Depending on your country, enter either the month first and then the year, or vice versa. For example, enter either 1706 or 0617 for June, 2017.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Statistics Period" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für die Währung des Intrastatberichts an.;
                            ENU=Specifies a code that identifies the currency of the Intrastat report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Currency Identifier" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie eine zusätzliche Berichtswährung im Sachposten verwenden und Intrastat in dieser Währung in den Bericht aufnehmen möchten.;
                            ENU=Specifies that you use an additional reporting currency in the general ledger and that you want to report Intrastat in this currency.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amounts in Add. Currency";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten bereits an die Steuerbehörde gemeldet wurde.;
                            ENU=Specifies whether the entry has already been reported to the tax authorities.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Reported }
 
     { 1900000007;0;Container;

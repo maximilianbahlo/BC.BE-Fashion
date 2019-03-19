@@ -1,0 +1,40 @@
+﻿OBJECT Table 1544 Flow User Environment Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Flow-Benutzer-Umgebungspuffer;
+               ENU=Flow User Environment Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Environment ID      ;Text50        ;CaptionML=[DEU=Umgebungs-ID;
+                                                              ENU=Environment ID] }
+    { 2   ;   ;Environment Display Name;Text100   ;CaptionML=[DEU=Umgebungs-Anzeigename;
+                                                              ENU=Environment Display Name] }
+    { 3   ;   ;Default             ;Boolean       ;CaptionML=[DEU=Standard;
+                                                              ENU=Default] }
+    { 4   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
+                                                              ENU=Enabled] }
+  }
+  KEYS
+  {
+    {    ;Environment ID                          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

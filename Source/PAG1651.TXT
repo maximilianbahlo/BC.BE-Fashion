@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,13 @@
     SourceTable=Table1650;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichtung;
                                 ENU=New,Process,Report,Setup];
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 PermissionManager@1000 : Codeunit 9002;
+               BEGIN
                  CODEUNIT.RUN(CODEUNIT::"Check App. Area Only Basic");
 
                  UpdateBasedOnEnable;
+                 IsSoftwareAsService := PermissionManager.SoftwareAsAService;
                END;
 
     OnInsertRecord=VAR
@@ -172,14 +175,16 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Webanforderungen im Zusammenhang mit dem Dienst protokolliert werden. Das Protokoll befindet sich im Temp-Ordner des Servers.;
                            ENU=Specifies if web requests occurring in connection with the service are logged. The log is located in the server Temp folder.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr="Log Web Requests";
+                Visible=NOT IsSoftwareAsService;
                 Editable=EditableByNotEnabled }
 
     { 6   ;1   ;Part      ;
                 Name=SimpleDataExchSetup;
                 ApplicationArea=#Suite;
                 PagePartID=Page1265;
+                Editable=EditableByNotEnabled;
                 PartType=Page }
 
   }
@@ -191,9 +196,12 @@
       EditableByNotEnabled@1002 : Boolean;
       EnabledWarningTok@1004 : TextConst 'DEU=Sie müssen den Dienst deaktivieren, bevor Sie Änderungen vornehmen können.;ENU=You must disable the service before you can make changes.';
       DisableEnableQst@1003 : TextConst 'DEU=Möchten Sie den Währungswechselkurs-Dienst deaktivieren?;ENU=Do you want to disable currency exchange rate service?';
+      IsSoftwareAsService@1008 : Boolean;
       ShowEnableWarning@1005 : Text;
       EnableServiceQst@1006 : TextConst '@@@="%1 = This Page Caption (Currency Exch. Rate Service)";DEU=%1 ist nicht aktiviert. Möchten Sie den Vorgang wirklich beenden?;ENU=The %1 is not enabled. Are you sure you want to exit?';
       XmlStructureIsNotSupportedErr@1007 : TextConst 'DEU=" Die bereitgestellte URL enthält keine unterstützte Struktur.";ENU=" The provided url does not contain a supported structure."';
+      InternalErr@1009 : TextConst 'DEU=Der Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.;ENU=The service is temporarily unavailable. Please try again later.';
+      YahooInternalErrorTok@1010 : TextConst '@@@={Locked};DEU=No definition found for Table;ENU=No definition found for Table';
 
     LOCAL PROCEDURE UpdateSimpleMappingsPart@2();
     BEGIN
@@ -211,7 +219,7 @@
         TempXMLBuffer.RESET;
         CurrPage.SimpleDataExchSetup.PAGE.SetXMLDefinition(TempXMLBuffer);
       END ELSE
-        ERROR(XmlStructureIsNotSupportedErr);
+        ShowHttpError;
     END;
 
     LOCAL PROCEDURE UpdateBasedOnEnable@4();
@@ -229,6 +237,36 @@
         UpdateBasedOnEnable;
         CurrPage.UPDATE;
       END;
+    END;
+
+    LOCAL PROCEDURE ShowHttpError@8();
+    VAR
+      ActivityLog@1000 : Record 710;
+      WebRequestHelper@1006 : Codeunit 1299;
+      XMLDOMMgt@1005 : Codeunit 6224;
+      WebException@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebException";
+      XmlNode@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      ResponseInputStream@1002 : InStream;
+      ErrorText@1001 : Text;
+    BEGIN
+      ErrorText := WebRequestHelper.GetWebResponseError(WebException,WebServiceURL);
+
+      ActivityLog.LogActivity(Rec,ActivityLog.Status::Failed,"Service Provider",Description,ErrorText);
+
+      IF ISNULL(WebException.Response) THEN
+        ERROR(ErrorText);
+
+      ResponseInputStream := WebException.Response.GetResponseStream;
+
+      XMLDOMMgt.LoadXMLNodeFromInStream(ResponseInputStream,XmlNode);
+
+      ErrorText := XMLDOMMgt.FindNodeText(XmlNode,'description');
+      IF STRPOS(ErrorText,YahooInternalErrorTok) <> 0 THEN
+        ErrorText := InternalErr
+      ELSE
+        ErrorText := XmlStructureIsNotSupportedErr;
+
+      ERROR(ErrorText);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The update has been interrupted to respect the warning.';
 
+    [External]
     PROCEDURE SalesLineCheck@1(SalesLine@1000 : Record 37);
     VAR
       Item@1003 : Record 27;

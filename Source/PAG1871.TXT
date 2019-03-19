@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,8 +29,8 @@
                 ContainerType=ContentArea }
 
     { 11  ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
-                           ENU=Specifies the number of the customer.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No.";
                 Editable=FALSE }
@@ -124,7 +124,7 @@
                            ENU=Invoiced Prepayment Amount (LCY)];
                 ToolTipML=[DEU=Gibt Ihre Verkaufserlöse vom Debitor auf Grundlage der fakturierten Vorauszahlungen an.;
                            ENU=Specifies your sales income from the customer based on invoiced prepayments.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Prepayments;
                 SourceExpr=GetInvoicedPrepmtAmountLCY;
                 Editable=FALSE }
 
@@ -138,6 +138,7 @@
       CustCreditAmountLCY@1003 : Decimal;
       OverdueAmountsTxt@1005 : TextConst '@@@="%1=Date on which the amounts arebeing calculated.";DEU=Fällige Beträge (MW) per %1;ENU=Overdue Amounts (LCY) as of %1';
 
+    [External]
     PROCEDURE PopulateDataOnNotification@25(VAR CreditLimitNotification@1000 : Notification);
     BEGIN
       CreditLimitNotification.SETDATA(FIELDNAME("No."),FORMAT("No."));
@@ -147,6 +148,7 @@
       CreditLimitNotification.SETDATA('CustCreditAmountLCY',FORMAT(CustCreditAmountLCY));
     END;
 
+    [External]
     PROCEDURE InitializeFromNotificationVar@7(CreditLimitNotification@1000 : Notification);
     VAR
       Customer@1001 : Record 18;
@@ -164,26 +166,31 @@
       EVALUATE(CustCreditAmountLCY,CreditLimitNotification.GETDATA('CustCreditAmountLCY'));
     END;
 
+    [External]
     PROCEDURE SetCustomerNumber@16(Value@1000 : Code[20]);
     BEGIN
       GET(Value);
     END;
 
+    [External]
     PROCEDURE SetOrderAmountTotalLCY@1(Value@1000 : Decimal);
     BEGIN
       OrderAmountTotalLCY := Value;
     END;
 
+    [External]
     PROCEDURE SetShippedRetRcdNotIndLCY@2(Value@1000 : Decimal);
     BEGIN
       ShippedRetRcdNotIndLCY := Value;
     END;
 
+    [External]
     PROCEDURE SetOrderAmountThisOrderLCY@3(Value@1000 : Decimal);
     BEGIN
       OrderAmountThisOrderLCY := Value;
     END;
 
+    [External]
     PROCEDURE SetCustCreditAmountLCY@4(Value@1000 : Decimal);
     BEGIN
       CustCreditAmountLCY := Value;

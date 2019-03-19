@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -154,7 +154,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 5   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 6   ;1   ;Column  ;STRSUBSTNO_Text009_ConsolidStartDate_ConsolidEndDate_;
                SourceExpr=STRSUBSTNO(Text009,ConsolidStartDate,ConsolidEndDate) }
@@ -325,13 +325,19 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Dateiformat;
                              ENU=File Format];
+                  ToolTipML=[DEU=Gibt das Format der zu importierenden Datei an.;
+                             ENU=Specifies the format of the file to be imported.];
                   OptionCaptionML=[DEU=Version 4.00 oder höher (.xml),Version 3.70 oder früher (.txt);
                                    ENU=Version 4.00 or Later (.xml),Version 3.70 or Earlier (.txt)];
+                  ApplicationArea=#Suite;
                   SourceExpr=FileFormat }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Dateiname;
                              ENU=File Name];
+                  ToolTipML=[DEU=Gibt den Namen der zu importierenden Datei an.;
+                             ENU=Specifies the name of the file to be imported.];
+                  ApplicationArea=#Suite;
                   SourceExpr=FileName;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -421,7 +427,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

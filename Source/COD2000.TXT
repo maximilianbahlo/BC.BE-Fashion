@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,9 @@
       NotARecordErr@1005 : TextConst 'DEU=SourceRecord muss auf einen Datensatz oder ein RecordRef-Objekt verweisen.;ENU=SourceRecord must point to Record or a RecordRef object.';
       NegativeNumberOfPeriodsErr@1007 : TextConst 'DEU=NumberOfPeriods muss positiv sein.;ENU=NumberOfPeriods Must be strictly positive.';
       MaximumHistoricalPeriods@1014 : Integer;
+      TimeSeriesModelOption@1016 : 'ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL';
 
+    [External]
     PROCEDURE Initialize@9(Uri@1000 : Text;Key@1001 : Text;TimeOutSeconds@1002 : Integer);
     BEGIN
       ApiUri := Uri;
@@ -48,11 +50,13 @@
       TimeSeriesCalculationState := TimeSeriesCalculationState::Initialized;
     END;
 
+    [Internal]
     PROCEDURE SetMessageHandler@19(MessageHandler@1000 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler");
     BEGIN
       AzureMLConnector.SetMessageHandler(MessageHandler);
     END;
 
+    [External]
     PROCEDURE PrepareData@3(RecordVariant@1000 : Variant;GroupIDFieldNo@1007 : Integer;DateFieldNo@1002 : Integer;ValueFieldNo@1001 : Integer;PeriodType@1003 : Option;ForecastingStartDate@1006 : Date;ObservationPeriods@1008 : Integer);
     BEGIN
       IF TimeSeriesCalculationState < TimeSeriesCalculationState::Initialized THEN
@@ -71,6 +75,7 @@
       TimeSeriesCalculationState := TimeSeriesCalculationState::"Data Prepared";
     END;
 
+    [External]
     PROCEDURE SetPreparedData@6(VAR TempTimeSeriesBufferIn@1000 : TEMPORARY Record 2000;PeriodType@1003 : Option;ForecastingStartDate@1002 : Date;ObservationPeriods@1001 : Integer);
     BEGIN
       IF TimeSeriesCalculationState < TimeSeriesCalculationState::Initialized THEN
@@ -86,6 +91,7 @@
       TimeSeriesCalculationState := TimeSeriesCalculationState::"Data Prepared";
     END;
 
+    [External]
     PROCEDURE GetPreparedData@5(VAR TempTimeSeriesBufferOut@1000 : TEMPORARY Record 2000);
     BEGIN
       IF TimeSeriesCalculationState < TimeSeriesCalculationState::"Data Prepared" THEN
@@ -94,8 +100,11 @@
       TempTimeSeriesBufferOut.COPY(TempTimeSeriesBuffer,TRUE);
     END;
 
-    PROCEDURE Forecast@116(ForecastingPeriods@1000 : Integer);
+    [External]
+    PROCEDURE Forecast@116(ForecastingPeriods@1000 : Integer;ConfidenceLevel@1002 : Integer;TimeSeriesModel@1001 : Option);
     BEGIN
+      IF ConfidenceLevel = 0 THEN
+        ConfidenceLevel := 80;
       IF ForecastingPeriods < 1 THEN
         ERROR(ForecastingPeriodsErr);
 
@@ -111,7 +120,7 @@
       END;
 
       CreateTimeSeriesInput;
-      CreateTimeSeriesParameters(ForecastingPeriods);
+      CreateTimeSeriesParameters(ForecastingPeriods,ConfidenceLevel,TimeSeriesModel);
 
       IF NOT AzureMLConnector.SendToAzureML THEN
         ERROR(GETLASTERRORTEXT);
@@ -120,6 +129,7 @@
       TimeSeriesCalculationState := TimeSeriesCalculationState::Done;
     END;
 
+    [External]
     PROCEDURE GetForecast@4(VAR TempTimeSeriesForecastOut@1000 : TEMPORARY Record 2001);
     BEGIN
       IF TimeSeriesCalculationState < TimeSeriesCalculationState::Done THEN
@@ -128,6 +138,7 @@
       TempTimeSeriesForecastOut.COPY(TempTimeSeriesForecast,TRUE);
     END;
 
+    [External]
     PROCEDURE GetState@12(VAR State@1000 : 'Uninitialized,Initialized,Data Prepared,Done');
     BEGIN
       State := TimeSeriesCalculationState;
@@ -151,6 +162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetOutput@16(LineNo@1000 : Integer;ColumnNo@1001 : Integer) : Text;
     VAR
       OutputValue@1002 : Text;
@@ -159,6 +171,7 @@
       EXIT(OutputValue);
     END;
 
+    [External]
     PROCEDURE GetOutputLength@24() : Integer;
     VAR
       Length@1000 : Integer;
@@ -167,6 +180,7 @@
       EXIT(Length);
     END;
 
+    [External]
     PROCEDURE GetInput@35(LineNo@1000 : Integer;ColumnNo@1001 : Integer) : Text;
     VAR
       InputValue@1002 : Text;
@@ -175,6 +189,7 @@
       EXIT(InputValue);
     END;
 
+    [External]
     PROCEDURE GetInputLength@39() : Integer;
     VAR
       Length@1000 : Integer;
@@ -183,6 +198,7 @@
       EXIT(Length);
     END;
 
+    [External]
     PROCEDURE GetParameter@14(Name@1000 : Text) : Text;
     VAR
       ParameterValue@1001 : Text;
@@ -278,18 +294,12 @@
         UNTIL TempTimeSeriesBuffer.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CreateTimeSeriesParameters@11(ForecastingPeriods@1000 : Integer);
-    VAR
-      TimeSeriesModel@1002 : Text;
-      ConfidenceLevel@1003 : Integer;
+    LOCAL PROCEDURE CreateTimeSeriesParameters@11(ForecastingPeriods@1000 : Integer;ConfidenceLevel@1002 : Integer;TimeSeriesModel@1001 : 'ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL');
     BEGIN
-      TimeSeriesModel := 'ARIMA';
-      ConfidenceLevel := 80;
-
       AzureMLConnector.AddParameter('horizon',FORMAT(ForecastingPeriods));
       AzureMLConnector.AddParameter('seasonality',FORMAT(TimeSeriesFrequency));
       AzureMLConnector.AddParameter('forecast_start_datekey',FORMAT(TimeSeriesObservationPeriods + 1));
-      AzureMLConnector.AddParameter('time_series_model',TimeSeriesModel);
+      AzureMLConnector.AddParameter('time_series_model',FORMAT(TimeSeriesModel));
       AzureMLConnector.AddParameter('confidence_level',FORMAT(ConfidenceLevel));
     END;
 
@@ -346,6 +356,7 @@
         UNTIL RecRef.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetMinimumHistoricalPeriods@23(NumberOfPeriods@1000 : Integer);
     BEGIN
       IF NOT (NumberOfPeriods > 0) THEN
@@ -353,6 +364,7 @@
       MinimumHistoricalPeriods := NumberOfPeriods;
     END;
 
+    [External]
     PROCEDURE SetMaximumHistoricalPeriods@15(NumberOfPeriods@1000 : Integer);
     BEGIN
       IF NOT (NumberOfPeriods > 0) THEN
@@ -360,6 +372,7 @@
       MaximumHistoricalPeriods := NumberOfPeriods;
     END;
 
+    [External]
     PROCEDURE HasMinimumHistoricalData@21(VAR NumberOfPeriodsWithHistory@1002 : Integer;SourceRecord@1001 : Variant;PeriodFieldNo@1003 : Integer;PeriodType@1004 : 'Day,Week,Month,Quarter,Year';ForecastStartDate@1000 : Date) : Boolean;
     VAR
       DataTypeManagement@1008 : Codeunit 701;
@@ -422,6 +435,13 @@
         PeriodType::Year:
           EXIT(CALCDATE(STRSUBSTNO('<-%1Y+1D>',FORMAT(MaximumHistoricalPeriods)),HistoryEndDate));
       END;
+    END;
+
+    [External]
+    PROCEDURE GetTimeSeriesModelOption@27(TimeSeriesModel@1000 : Text) : Integer;
+    BEGIN
+      EVALUATE(TimeSeriesModelOption,TimeSeriesModel);
+      EXIT(TimeSeriesModelOption);
     END;
 
     BEGIN

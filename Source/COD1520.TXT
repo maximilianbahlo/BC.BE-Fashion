@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
       CreateGenJnlLineFromIncDocSuccessfulEventDescTxt@1035 : TextConst 'DEU=Die Erstellung einer Fibu Buch.-Blattzeile aus dem eingehenden Beleg war erfolgreich.;ENU=The creation of a general journal line from the incoming document was successful.';
       CreateGenJnlLineFromIncDocFailsEventDescTxt@1036 : TextConst 'DEU=Die Erstellung einer Fibu Buch.-Blattzeile aus dem eingehenden Beleg ist fehlgeschlagen.;ENU=The creation of a general journal line from the incoming document failed.';
 
+    [External]
     PROCEDURE CreateEventsLibrary@13();
     BEGIN
       AddEventToLibrary(
@@ -251,16 +252,21 @@
       OnAddWorkflowEventPredecessorsToLibrary(EventFunctionName);
     END;
 
+    [External]
     PROCEDURE AddEventToLibrary@14(FunctionName@1001 : Code[128];TableID@1002 : Integer;Description@1003 : Text[250];RequestPageID@1004 : Integer;UsedForRecordChange@1005 : Boolean);
     VAR
       WorkflowEvent@1000 : Record 1520;
+      LogonManagement@1006 : Codeunit 9802;
     BEGIN
       IF WorkflowEvent.GET(FunctionName) THEN
         EXIT;
 
       WorkflowEvent.SETRANGE(Description,Description);
-      IF NOT WorkflowEvent.ISEMPTY THEN
+      IF NOT WorkflowEvent.ISEMPTY THEN BEGIN
+        IF LogonManagement.IsLogonInProgress THEN
+          EXIT;
         ERROR(EventAlreadyExistErr,Description);
+      END;
 
       WorkflowEvent.INIT;
       WorkflowEvent."Function Name" := FunctionName;
@@ -273,6 +279,7 @@
       AddEventPredecessors(WorkflowEvent."Function Name");
     END;
 
+    [External]
     PROCEDURE AddEventPredecessor@66(FunctionName@1001 : Code[128];PredecessorFunctionName@1002 : Code[128]);
     VAR
       WFEventResponseCombination@1000 : Record 1509;
@@ -286,261 +293,312 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAddWorkflowEventsToLibrary@3();
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAddWorkflowEventPredecessorsToLibrary@70(EventFunctionName@1000 : Code[128]);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAddWorkflowTableRelationsToLibrary@71();
     BEGIN
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterInsertIncomingDocumentCode@15() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterInsertIncomingDocument'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterReleaseIncomingDocCode@79() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterReleaseIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterCreateDocFromIncomingDocSuccessCode@80() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterCreateDocFromIncomingDocSuccess'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterCreateDocFromIncomingDocFailCode@81() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterCreateDocFromIncomingDocFail'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterReadyForOCRIncomingDocCode@69() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterreadyforOCRIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterSendToOCRIncomingDocCode@82() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterSendToOCRIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterReceiveFromOCRIncomingDocCode@83() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterReceiveFromOCRIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterReceiveFromDocExchIncomingDocCode@84() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterReceiveFromDocExchIncomingDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendPurchaseDocForApprovalCode@16() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendPurchaseDocForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendIncomingDocForApprovalCode@12() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendIncomingDocForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelIncomingDocApprovalRequestCode@160() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelIncomingDocApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelPurchaseApprovalRequestCode@22() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelPurchaseApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterReleasePurchaseDocCode@29() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterReleasePurchaseDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendSalesDocForApprovalCode@17() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendSalesDocForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelSalesApprovalRequestCode@32() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelSalesApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterReleaseSalesDocCode@4() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterReleaseSalesDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterPostPurchaseDocCode@19() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterPostPurchaseDoc'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterInsertGeneralJournalLineCode@20() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterInsertGeneralJournalLine'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnApproveApprovalRequestCode@21() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnApproveApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnDelegateApprovalRequestCode@23() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnDelegateApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnRejectApprovalRequestCode@24() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnRejectApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendOverdueNotificationsCode@27() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendOverdueNotifications'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCustomerCreditLimitExceededCode@35() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCustomerCreditLimitExceeded'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCustomerCreditLimitNotExceededCode@36() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCustomerCreditLimitNotExceeded'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendCustomerForApprovalCode@34() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendCustomerForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendVendorForApprovalCode@45() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendVendorForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendItemForApprovalCode@48() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendItemForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelCustomerApprovalRequestCode@40() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelCustomerApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelVendorApprovalRequestCode@62() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelVendorApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelItemApprovalRequestCode@63() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelItemApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendGeneralJournalBatchForApprovalCode@51() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendGeneralJournalBatchForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelGeneralJournalBatchApprovalRequestCode@161() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelGeneralJournalBatchApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnSendGeneralJournalLineForApprovalCode@52() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnSendGeneralJournalLineForApproval'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCancelGeneralJournalLineApprovalRequestCode@47() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCancelGeneralJournalLineApprovalRequest'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnGeneralJournalBatchBalancedCode@57() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnGeneralJournalBatchBalanced'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnGeneralJournalBatchNotBalancedCode@58() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnGeneralJournalBatchNotBalanced'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnBinaryFileAttachedCode@53() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnBinaryFileAttached'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnCustomerChangedCode@50() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnCustomerChangedCode'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnVendorChangedCode@49() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnVendorChangedCode'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnItemChangedCode@54() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnItemChangedCode'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocSuccessCode@73() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocSuccessCode'));
     END;
 
+    [External]
     PROCEDURE RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocFailCode@92() : Code[128];
     BEGIN
       EXIT(UPPERCASE('RunWorkflowOnAfterCreateGenJnlLineFromIncomingDoFailCode'));
     END;
 
     [EventSubscriber(Table,130,OnAfterInsertEvent)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterInsertIncomingDocument@2(VAR Rec@1000 : Record 130;RunTrigger@1001 : Boolean);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterInsertIncomingDocumentCode,Rec);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendPurchaseDocForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendPurchaseDocForApproval@1(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendPurchaseDocForApprovalCode,PurchaseHeader);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelPurchaseApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelPurchaseApprovalRequest@8(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelPurchaseApprovalRequestCode,PurchaseHeader);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendIncomingDocForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendIncomingDocForApproval@88(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendIncomingDocForApprovalCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelIncomingDocApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelIncomingDocApprovalRequest@89(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelIncomingDocApprovalRequestCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,415,OnAfterReleasePurchaseDoc)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterReleasePurchaseDoc@28(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
     BEGIN
       IF NOT PreviewMode THEN
@@ -548,18 +606,21 @@
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendSalesDocForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendSalesDocForApproval@18(VAR SalesHeader@1000 : Record 36);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendSalesDocForApprovalCode,SalesHeader);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelSalesApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelSalesApprovalRequest@33(VAR SalesHeader@1000 : Record 36);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelSalesApprovalRequestCode,SalesHeader);
     END;
 
     [EventSubscriber(Codeunit,414,OnAfterReleaseSalesDoc)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterReleaseSalesDoc@9(VAR SalesHeader@1000 : Record 36;PreviewMode@1001 : Boolean);
     BEGIN
       IF NOT PreviewMode THEN
@@ -567,48 +628,56 @@
     END;
 
     [EventSubscriber(Codeunit,132,OnAfterReleaseIncomingDoc)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterReleaseIncomingDoc@90(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterReleaseIncomingDocCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,132,OnAfterCreateDocFromIncomingDocSuccess)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterCreateDocFromIncomingDocSuccess@77(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterCreateDocFromIncomingDocSuccessCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,132,OnAfterCreateDocFromIncomingDocFail)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterCreateDocFromIncomingDocFail@78(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterCreateDocFromIncomingDocFailCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,133,OnAfterIncomingDocReadyForOCR)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterIncomingDocReadyForOCR@68(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterReadyForOCRIncomingDocCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,133,OnAfterIncomingDocSentToOCR)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterIncomingDocSentToOCR@85(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterSendToOCRIncomingDocCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,133,OnAfterIncomingDocReceivedFromOCR)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterIncomingDocReceivedFromOCR@86(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterReceiveFromOCRIncomingDocCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,1410,OnAfterIncomingDocReceivedFromDocExch)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterIncomingDocReceivedFromDocExch@87(VAR IncomingDocument@1001 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterReceiveFromDocExchIncomingDocCode,IncomingDocument);
     END;
 
     [EventSubscriber(Codeunit,90,OnAfterPostPurchaseDoc)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterPostPurchaseDoc@5(VAR PurchaseHeader@1000 : Record 38;VAR GenJnlPostLine@1001 : Codeunit 12;PurchRcpHdrNo@1002 : Code[20];RetShptHdrNo@1003 : Code[20];PurchInvHdrNo@1004 : Code[20];PurchCrMemoHdrNo@1005 : Code[20]);
     VAR
       PurchInvHeader@1006 : Record 122;
@@ -623,12 +692,14 @@
     END;
 
     [EventSubscriber(Table,81,OnAfterInsertEvent)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterInsertGeneralJournalLine@6(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterInsertGeneralJournalLineCode,Rec);
     END;
 
     [EventSubscriber(Codeunit,1535,OnApproveApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnApproveApprovalRequest@7(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
       WorkflowManagement.HandleEventOnKnownWorkflowInstance(RunWorkflowOnApproveApprovalRequestCode,
@@ -636,6 +707,7 @@
     END;
 
     [EventSubscriber(Codeunit,1535,OnDelegateApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnDelegateApprovalRequest@10(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
       WorkflowManagement.HandleEventOnKnownWorkflowInstance(RunWorkflowOnDelegateApprovalRequestCode,
@@ -643,6 +715,7 @@
     END;
 
     [EventSubscriber(Codeunit,1535,OnRejectApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnRejectApprovalRequest@11(VAR ApprovalEntry@1000 : Record 454);
     BEGIN
       WorkflowManagement.HandleEventOnKnownWorkflowInstance(RunWorkflowOnRejectApprovalRequestCode,
@@ -650,6 +723,7 @@
     END;
 
     [EventSubscriber(Report,1509,OnSendOverdueNotifications)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendOverdueNotifications@26();
     VAR
       ApprovalEntry@1002 : Record 454;
@@ -659,96 +733,112 @@
     END;
 
     [EventSubscriber(Table,36,OnCustomerCreditLimitExceeded)]
+    [Internal]
     PROCEDURE RunWorkflowOnCustomerCreditLimitExceeded@38(VAR Sender@1000 : Record 36);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCustomerCreditLimitExceededCode,Sender);
     END;
 
     [EventSubscriber(Table,36,OnCustomerCreditLimitNotExceeded)]
+    [Internal]
     PROCEDURE RunWorkflowOnCustomerCreditLimitNotExceeded@37(VAR Sender@1000 : Record 36);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCustomerCreditLimitNotExceededCode,Sender);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendCustomerForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendCustomerForApproval@39(Customer@1003 : Record 18);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendCustomerForApprovalCode,Customer);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendVendorForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendVendorForApproval@59(Vendor@1003 : Record 23);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendVendorForApprovalCode,Vendor);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendItemForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendItemForApproval@60(Item@1003 : Record 27);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendItemForApprovalCode,Item);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelCustomerApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelCustomerApprovalRequest@41(Customer@1003 : Record 18);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelCustomerApprovalRequestCode,Customer);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelVendorApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelVendorApprovalRequest@64(Vendor@1003 : Record 23);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelVendorApprovalRequestCode,Vendor);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelItemApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelItemApprovalRequest@65(Item@1003 : Record 27);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelItemApprovalRequestCode,Item);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendGeneralJournalBatchForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendGeneralJournalBatchForApproval@56(VAR GenJournalBatch@1000 : Record 232);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendGeneralJournalBatchForApprovalCode,GenJournalBatch);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelGeneralJournalBatchApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelGeneralJournalBatchApprovalRequest@55(VAR GenJournalBatch@1000 : Record 232);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelGeneralJournalBatchApprovalRequestCode,GenJournalBatch);
     END;
 
     [EventSubscriber(Codeunit,1535,OnSendGeneralJournalLineForApproval)]
+    [Internal]
     PROCEDURE RunWorkflowOnSendGeneralJournalLineForApproval@46(VAR GenJournalLine@1000 : Record 81);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnSendGeneralJournalLineForApprovalCode,GenJournalLine);
     END;
 
     [EventSubscriber(Codeunit,1535,OnCancelGeneralJournalLineApprovalRequest)]
+    [Internal]
     PROCEDURE RunWorkflowOnCancelGeneralJournalLineApprovalRequest@43(VAR GenJournalLine@1000 : Record 81);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnCancelGeneralJournalLineApprovalRequestCode,GenJournalLine);
     END;
 
     [EventSubscriber(Table,232,OnGeneralJournalBatchBalanced)]
+    [Internal]
     PROCEDURE RunWorkflowOnGeneralJournalBatchBalanced@42(VAR Sender@1000 : Record 232);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnGeneralJournalBatchBalancedCode,Sender);
     END;
 
     [EventSubscriber(Table,232,OnGeneralJournalBatchNotBalanced)]
+    [Internal]
     PROCEDURE RunWorkflowOnGeneralJournalBatchNotBalanced@44(VAR Sender@1000 : Record 232);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnGeneralJournalBatchNotBalancedCode,Sender);
     END;
 
     [EventSubscriber(Table,133,OnAttachBinaryFile)]
+    [Internal]
     PROCEDURE RunWorkflowOnBinaryFileAttached@25(VAR Sender@1000 : Record 133);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnBinaryFileAttachedCode,Sender);
     END;
 
     [EventSubscriber(Table,18,OnAfterModifyEvent)]
+    [Internal]
     PROCEDURE RunWorkflowOnCustomerChanged@30(VAR Rec@1000 : Record 18;VAR xRec@1001 : Record 18;RunTrigger@1002 : Boolean);
     BEGIN
       IF FORMAT(xRec) <> FORMAT(Rec) THEN
@@ -756,6 +846,7 @@
     END;
 
     [EventSubscriber(Table,23,OnAfterModifyEvent)]
+    [Internal]
     PROCEDURE RunWorkflowOnVendorChanged@31(VAR Rec@1000 : Record 23;VAR xRec@1001 : Record 23;RunTrigger@1002 : Boolean);
     BEGIN
       IF FORMAT(xRec) <> FORMAT(Rec) THEN
@@ -763,6 +854,7 @@
     END;
 
     [EventSubscriber(Table,27,OnAfterModifyEvent)]
+    [Internal]
     PROCEDURE RunWorkflowOnItemChanged@61(VAR Rec@1000 : Record 27;VAR xRec@1001 : Record 27;RunTrigger@1002 : Boolean);
     VAR
       GenJnlPostPreview@1003 : Codeunit 19;
@@ -775,12 +867,14 @@
     END;
 
     [EventSubscriber(Table,130,OnAfterCreateGenJnlLineFromIncomingDocSuccess)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocSuccess@75(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocSuccessCode,IncomingDocument);
     END;
 
     [EventSubscriber(Table,130,OnAfterCreateGenJnlLineFromIncomingDocFail)]
+    [Internal]
     PROCEDURE RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocFail@72(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WorkflowManagement.HandleEvent(RunWorkflowOnAfterCreateGenJnlLineFromIncomingDocFailCode,IncomingDocument);

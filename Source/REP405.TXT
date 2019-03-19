@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197,FN7.01;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,11 @@
                    CompanyInfo.GET;
                    PurchSetup.GET;
                  END;
+
+    OnPreReport=BEGIN
+                  IF NOT CurrReport.USEREQUESTPAGE THEN
+                    InitLogInteraction;
+                END;
 
     PreviewMode=PrintLayout;
   }
@@ -37,9 +42,7 @@
 
                                   IF NOT CurrReport.PREVIEW THEN BEGIN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction
-                                       ,FALSE  // Fashion
-                                       );
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -348,6 +351,8 @@
                                   THEN
                                     PurchLine."Line Amount" := 0;
 
+                                  IF ("Purchase Line"."Cross-Reference No." <> '') AND (NOT ShowInternalInfo)THEN
+                                    "Purchase Line"."No." := "Purchase Line"."Cross-Reference No.";
                                   IF (PurchLine.Type = PurchLine.Type::"G/L Account") AND (NOT ShowInternalInfo) THEN
                                     "Purchase Line"."No." := '';
                                   AllowInvDisctxt := FORMAT("Purchase Line"."Allow Invoice Disc.");
@@ -1282,7 +1287,7 @@
 
       OnOpenPage=BEGIN
                    ArchiveDocument := PurchSetup."Arch. Orders and Ret. Orders";
-                   LogInteraction := SegManagement.FindInteractTmplCode(13) <> '';
+                   InitLogInteraction;
 
                    LogInteractionEnable := LogInteraction;
                  END;
@@ -1301,18 +1306,27 @@
                   Name=NoofCopies;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
                   Name=ShowInternalInformation;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowInternalInfo }
 
       { 7   ;2   ;Field     ;
                   Name=ArchiveDocument;
                   CaptionML=[DEU=Beleg archivieren;
                              ENU=Archive Document];
+                  ToolTipML=[DEU=Gibt an, ob der Auftrag archiviert werden soll.;
+                             ENU=Specifies whether to archive the order.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
                                IF NOT ArchiveDocument THEN
@@ -1324,6 +1338,9 @@
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
+                  ToolTipML=[DEU=Gibt an, ob das Programm diese Aktivität protokollieren soll.;
+                             ENU=Specifies if you want the program to log this interaction.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable;
                   OnValidate=BEGIN
@@ -1477,6 +1494,11 @@
       LogInteraction := NewLogInteraction;
     END;
 
+    LOCAL PROCEDURE InitLogInteraction@6();
+    BEGIN
+      LogInteraction := SegManagement.FindInteractTmplCode(13) <> '';
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@1(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       FormatAddr.GetCompanyAddr(PurchaseHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
@@ -1506,7 +1528,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

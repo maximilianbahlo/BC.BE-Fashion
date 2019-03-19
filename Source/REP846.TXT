@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
                ReqFilterFields=No. }
 
     { 10  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 16  ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
@@ -295,6 +295,7 @@
       JobsLbl@1008 : TextConst 'DEU=Projekte;ENU=Jobs';
       TaxesLbl@1009 : TextConst 'DEU=Steuern;ENU=Taxes';
 
+    [External]
     PROCEDURE InitializeRequest@1(FromDate@1000 : Date;NumberOfIntervals@1001 : Integer;IntervalLength@1002 : DateFormula);
     BEGIN
       UserInputDateFrom := FromDate;
@@ -308,7 +309,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -316,6 +317,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>ad8270d7-ed74-4eb2-90f4-18fb3b11c9d2</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -636,7 +638,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!EditionPeriod_Number.Value</Value>
+                                  <Value>=Fields!EditionPeriod_Number.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ffff00</Color>
@@ -668,7 +670,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Period_Number.Value</Value>
+                                  <Value>=Fields!Period_Number.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ffff00</Color>
@@ -701,7 +703,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -730,7 +732,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!COMPANYNAME.Value</Value>
+                                  <Value>=Fields!COMPANYNAME.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -762,7 +764,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CurrReport_PAGENOCaption.Value</Value>
+                                  <Value>=Fields!CurrReport_PAGENOCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -795,7 +797,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -824,7 +826,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CashFlow_Date_ListCaption.Value</Value>
+                                  <Value>=Fields!CashFlow_Date_ListCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>#ff0000</Color>
@@ -856,7 +858,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -896,7 +898,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CashFlow__No__Caption.Value</Value>
+                                  <Value>=Fields!CashFlow__No__Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -924,7 +926,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CashFlow__No__.Value</Value>
+                                  <Value>=Fields!CashFlow__No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -971,7 +973,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CashFlow_DescriptionCaption.Value</Value>
+                                  <Value>=Fields!CashFlow_DescriptionCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -999,7 +1001,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!CashFlow_Description.Value</Value>
+                                  <Value>=Fields!CashFlow_Description.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1046,7 +1048,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!FORMAT_DateFrom_Caption.Value)</Value>
+                                  <Value>=First(Fields!FORMAT_DateFrom_Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1075,7 +1077,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!FORMAT_DateTo_Caption.Value)</Value>
+                                  <Value>=First(Fields!FORMAT_DateTo_Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1105,7 +1107,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Parameters!Liquidity_Caption.Value</Value>
+                                  <Value>=Parameters!Liquidity_Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1136,7 +1138,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Receivables_Control2Caption.Value)</Value>
+                                  <Value>=First(Fields!Receivables_Control2Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1167,7 +1169,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Sales_Orders__Control9Caption.Value)</Value>
+                                  <Value>=First(Fields!Sales_Orders__Control9Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1198,7 +1200,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Service_Orders__Control59Caption.Value)</Value>
+                                  <Value>=First(Fields!Service_Orders__Control59Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1229,7 +1231,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!SaleFixedAssets_Control51Caption.Value)</Value>
+                                  <Value>=First(Fields!SaleFixedAssets_Control51Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1260,7 +1262,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!ManualRevenues_Control23Caption.Value)</Value>
+                                  <Value>=First(Fields!ManualRevenues_Control23Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1291,7 +1293,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Payables_Control12Caption.Value)</Value>
+                                  <Value>=First(Fields!Payables_Control12Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1322,7 +1324,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Purchase_Orders__Control15Caption.Value)</Value>
+                                  <Value>=First(Fields!Purchase_Orders__Control15Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1353,7 +1355,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!InvFixedAssets_Control49Caption.Value)</Value>
+                                  <Value>=First(Fields!InvFixedAssets_Control49Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1384,7 +1386,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!ManualExpenses_Control25Caption.Value)</Value>
+                                  <Value>=First(Fields!ManualExpenses_Control25Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1416,7 +1418,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Parameters!GLBudget_Caption.Value</Value>
+                                  <Value>=Parameters!GLBudget_Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1448,7 +1450,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!JobsLbl.Value)</Value>
+                                  <Value>=First(Fields!JobsLbl.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1480,7 +1482,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!Taxes.Value)</Value>
+                                  <Value>=First(Fields!Taxes.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1511,7 +1513,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=First(Fields!SumTotal_Control18Caption.Value)</Value>
+                                  <Value>=First(Fields!SumTotal_Control18Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1547,7 +1549,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!FORMAT_DateFrom_.Value</Value>
+                                  <Value>=Fields!FORMAT_DateFrom_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>d</Format>
@@ -1576,7 +1578,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!FORMAT_DateTo_.Value</Value>
+                                  <Value>=Fields!FORMAT_DateTo_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>d</Format>
@@ -1606,7 +1608,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Liquidity.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Liquidity.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!LiquidityFormat.Value</Format>
@@ -1635,7 +1637,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Receivables.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Receivables.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Receivables_Control2Format.Value</Format>
@@ -1664,7 +1666,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Sales_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Sales_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Sales_Orders__Control9Format.Value</Format>
@@ -1693,7 +1695,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Service_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Service_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Sales_Orders__Control9Format.Value</Format>
@@ -1722,7 +1724,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!SaleFixedAssets.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!SaleFixedAssets.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!SaleFixedAssets_Control51Format.Value</Format>
@@ -1751,7 +1753,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!ManualRevenues.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!ManualRevenues.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ManualRevenues_Control23Format.Value</Format>
@@ -1780,7 +1782,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Payables.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Payables.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Payables_Control12Format.Value</Format>
@@ -1809,7 +1811,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Purchase_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Purchase_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Purchase_Orders__Control15Format.Value</Format>
@@ -1838,7 +1840,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!InvFixedAssets.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!InvFixedAssets.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!InvFixedAssets_Control49Format.Value</Format>
@@ -1867,7 +1869,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!ManualExpenses.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!ManualExpenses.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ManualExpenses_Control25Format.Value</Format>
@@ -1897,7 +1899,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!GLBudget.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!GLBudget.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!GLBudgetFormat.Value</Format>
@@ -1927,7 +1929,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Jobs.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Jobs.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1956,7 +1958,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Taxes.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Taxes.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1984,7 +1986,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!NewCFSumTotal.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!NewCFSumTotal.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NewCFSumTotal_Control1Format.Value</Format>
@@ -2018,7 +2020,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!before_Caption.Value</Value>
+                                  <Value>=Fields!before_Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2049,7 +2051,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Liquidity.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Liquidity.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!LiquidityFormat.Value</Format>
@@ -2078,7 +2080,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Receivables.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Receivables.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Receivables_Control2Format.Value</Format>
@@ -2107,7 +2109,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Sales_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Sales_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Sales_Orders__Control9Format.Value</Format>
@@ -2136,7 +2138,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Service_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Service_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Sales_Orders__Control9Format.Value</Format>
@@ -2165,7 +2167,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!SaleFixedAssets.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!SaleFixedAssets.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!SaleFixedAssets_Control51Format.Value</Format>
@@ -2194,7 +2196,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!ManualRevenues.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!ManualRevenues.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ManualRevenues_Control23Format.Value</Format>
@@ -2223,7 +2225,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Payables.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Payables.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Payables_Control12Format.Value</Format>
@@ -2252,7 +2254,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Purchase_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Purchase_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Purchase_Orders__Control15Format.Value</Format>
@@ -2281,7 +2283,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!InvFixedAssets.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!InvFixedAssets.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!InvFixedAssets_Control49Format.Value</Format>
@@ -2310,7 +2312,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!ManualExpenses.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!ManualExpenses.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ManualExpenses_Control25Format.Value</Format>
@@ -2340,7 +2342,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!GLBudget.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!GLBudget.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!GLBudgetFormat.Value</Format>
@@ -2370,7 +2372,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Jobs.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Jobs.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2399,7 +2401,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Taxes.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Taxes.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2427,7 +2429,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!BeforeSumTotal.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!BeforeSumTotal.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!BeforeSumTotalFormat.Value</Format>
@@ -2461,7 +2463,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!after_Caption.Value</Value>
+                                  <Value>=Fields!after_Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2496,7 +2498,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Liquidity.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Liquidity.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!LiquidityFormat.Value</Format>
@@ -2525,7 +2527,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Receivables.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Receivables.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Receivables_Control2Format.Value</Format>
@@ -2554,7 +2556,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Sales_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Sales_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Sales_Orders__Control9Format.Value</Format>
@@ -2583,7 +2585,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Service_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Service_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Sales_Orders__Control9Format.Value</Format>
@@ -2612,7 +2614,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!SaleFixedAssets.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!SaleFixedAssets.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!SaleFixedAssets_Control51Format.Value</Format>
@@ -2641,7 +2643,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!ManualRevenues.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!ManualRevenues.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ManualRevenues_Control23Format.Value</Format>
@@ -2670,7 +2672,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Payables.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Payables.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Payables_Control12Format.Value</Format>
@@ -2699,7 +2701,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Purchase_Orders_.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Purchase_Orders_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Purchase_Orders__Control15Format.Value</Format>
@@ -2728,7 +2730,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!InvFixedAssets.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!InvFixedAssets.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!InvFixedAssets_Control49Format.Value</Format>
@@ -2757,7 +2759,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!ManualExpenses.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!ManualExpenses.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ManualExpenses_Control25Format.Value</Format>
@@ -2787,7 +2789,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!GLBudget.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!GLBudget.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!GLBudgetFormat.Value</Format>
@@ -2817,7 +2819,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Jobs.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Jobs.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2846,7 +2848,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Taxes.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!Taxes.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2874,7 +2876,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!NewCFSumTotal.Value)</Value>
+                                  <Value>=Code.BlankZero(Fields!NewCFSumTotal.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NewCFSumTotal_Control1Format.Value</Format>
@@ -2998,7 +3000,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!CashFlow_Date_ListCaption.Value</Value>
+                      <Value>=ReportItems!CashFlow_Date_ListCaption.Value</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <FontWeight>Bold</FontWeight>
@@ -3020,7 +3022,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!CurrReport_PAGENOCaption.Value</Value>
+                      <Value>=ReportItems!CurrReport_PAGENOCaption.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -3044,7 +3046,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=ReportItems!COMPANYNAME.Value</Value>
+                      <Value>=ReportItems!COMPANYNAME.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -3067,7 +3069,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!ExecutionTime</Value>
+                      <Value>=Globals!ExecutionTime</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>g</Format>
@@ -3095,7 +3097,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=User!UserID</Value>
+                      <Value>=User!UserID</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -3121,7 +3123,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!PageNumber</Value>
+                      <Value>=Globals!PageNumber</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -3176,6 +3178,24 @@
       <Prompt>Liquidity_Caption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>GLBudget_Caption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Liquidity_Caption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

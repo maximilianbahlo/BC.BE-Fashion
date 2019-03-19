@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -66,7 +66,7 @@
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Format der Daten an, wenn vorhanden, z. B. tt-mm-jjjj für den Datentyp "Datum".;
-                           ENU=Specifies the format of the data, if any. For example, MM-dd-yyyy if the data type is Date.];
+                           ENU=Specifies the format of the data, if any. For example, MM-DD-YYYY if the data type is Date.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Data Format";
                 ShowMandatory=DataFormatRequired }
@@ -109,8 +109,9 @@
                 SourceExpr=Constant }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
-                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                ToolTipML=[DEU=Gibt an, dass das Element in der Datenaustauschdefinition angezeigt wird.;
+                           ENU=Specifies that the element is shown in the data exchange definition.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Show;
                 Visible=false }
 
@@ -125,6 +126,12 @@
                            ENU=Specifies that text padding.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pad Character" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Spaltenausrichtung links oder rechts ist.;
+                           ENU=Specifies if the column justification is left or right.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Justification }
 
   }
   CODE

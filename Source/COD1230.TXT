@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
       EXIT(FileManagement.BLOBExport(TempBlob,STRSUBSTNO('%1.XML',FileName),NOT ExportToServerFile) <> '');
     END;
 
+    [External]
     PROCEDURE EnableExportToServerFile@1();
     BEGIN
       ExportToServerFile := TRUE;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,8 +27,8 @@
                                                                   UpdateConnectionString;
                                                               END;
 
-                                                   CaptionML=[DEU=Dynamics CRM-URL;
-                                                              ENU=Dynamics CRM URL] }
+                                                   CaptionML=[DEU=Dynamics 365 for Sales-URL;
+                                                              ENU=Dynamics 365 for Sales URL] }
     { 3   ;   ;User Name           ;Text250       ;OnValidate=BEGIN
                                                                 "User Name" := DELCHR("User Name",'<>');
                                                                 CheckUserName;
@@ -57,8 +57,8 @@
                                                                 UpdateIsEnabledState;
                                                               END;
 
-                                                   CaptionML=[DEU=Dynamics NAV-Benutzer müssen zu Dynamics CRM-Benutzern zugeordnet werden;
-                                                              ENU=Dynamics NAV Users Must Map to Dynamics CRM Users] }
+                                                   CaptionML=[DEU=Dynamics NAV-Benutzer müssen Dynamics 365 for Sales-Benutzern zugeordnet werden;
+                                                              ENU=Dynamics NAV Users Must Map to Dynamics 365 for Sales Users] }
     { 62  ;   ;Is User Mapped To CRM User;Boolean ;CaptionML=[DEU=Ist Benutzer dem CRM-Benutzer zugeordnet;
                                                               ENU=Is User Mapped To CRM User] }
     { 63  ;   ;CRM Version         ;Text30        ;CaptionML=[DEU=CRM-Version;
@@ -75,9 +75,9 @@
                                                                 RefreshDataFromCRM;
 
                                                                 IF "Is S.Order Integration Enabled" THEN
-                                                                  MESSAGE(SetCRMSOPEnableConfirmMsg)
+                                                                  MESSAGE(SetCRMSOPEnableConfirmMsg,CRMProductName.SHORT)
                                                                 ELSE
-                                                                  MESSAGE(SetCRMSOPDisableConfirmMsg);
+                                                                  MESSAGE(SetCRMSOPDisableConfirmMsg,CRMProductName.SHORT);
                                                               END;
 
                                                    CaptionML=[DEU=Ist Verkaufsauftragsintegration aktiviert;
@@ -125,6 +125,35 @@
                                                               ENU=Dynamics NAV OData Accesskey] }
     { 75  ;   ;Default CRM Price List ID;GUID     ;CaptionML=[DEU=Standard-CRM-Preislisten-ID;
                                                               ENU=Default CRM Price List ID] }
+    { 80  ;   ;Auto Create Sales Orders;Boolean   ;OnValidate=VAR
+                                                                CRMSetupDefaults@1000 : Codeunit 5334;
+                                                              BEGIN
+                                                                IF "Auto Create Sales Orders" THEN
+                                                                  CRMSetupDefaults.RecreateAutoCreateSalesOrdersJobQueueEntry(DoReadCRMData)
+                                                                ELSE
+                                                                  CRMSetupDefaults.DeleteAutoCreateSalesOrdersJobQueueEntry;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkaufsaufträge automatisch erstellen;
+                                                              ENU=Automatically Create Sales Orders] }
+    { 118 ;   ;CurrencyDecimalPrecision;Integer   ;CaptionML=[DEU=Währungsdezimalstellen;
+                                                              ENU=Currency Decimal Precision];
+                                                   Description=Number of decimal places that can be used for currency. }
+    { 124 ;   ;BaseCurrencyId      ;GUID          ;TableRelation="CRM Transactioncurrency".TransactionCurrencyId;
+                                                   ExternalAccess=Insert;
+                                                   CaptionML=[DEU=Währung;
+                                                              ENU=Currency];
+                                                   Description=Unique identifier of the base currency of the organization. }
+    { 133 ;   ;BaseCurrencyPrecision;Integer      ;ExternalAccess=Read;
+                                                   CaptionML=[DEU=Genauigkeit der Basiswährung;
+                                                              ENU=Base Currency Precision];
+                                                   MinValue=0;
+                                                   MaxValue=4;
+                                                   Description=Number of decimal places that can be used for the base currency. }
+    { 134 ;   ;BaseCurrencySymbol  ;Text5         ;ExternalAccess=Read;
+                                                   CaptionML=[DEU=Basiswährungssymbol;
+                                                              ENU=Base Currency Symbol];
+                                                   Description=Symbol used for the base currency. }
     { 135 ;   ;Authentication Type ;Option        ;OnValidate=BEGIN
                                                                 IF xRec."Authentication Type" <> "Authentication Type" THEN
                                                                   VALIDATE("Is User Mapping Required",FALSE);
@@ -161,27 +190,30 @@
   {
     VAR
       CRMIntegrationManagement@1055 : Codeunit 5330;
-      AllowNewUncoupledItemsToBeSynchronizedQst@1012 : TextConst '@@@="%1 = Page 5338 Caption";DEU=Vollständige Synchronisierung abgeschlossen.\Details finden Sie im Fenster %1.\\Möchten Sie allen geplanten Synchronisierungsaufträgen das Erstellen neuer Datensätze erlauben?;ENU=Full Synchronization completed.\See the %1 window for details.\\Do you want to allow all scheduled synchronization jobs to create new records?';
       CantRegisterDisabledConnectionErr@1001 : TextConst 'DEU=Eine deaktivierte Verbindung kann nicht registriert werden.;ENU=A disabled connection cannot be registered.';
       ConnectionErr@1009 : TextConst '@@@=%1 Error message from the provider (.NET exception message);DEU=Die Verbindungseinrichtung kann nicht überprüft werden. Überprüfen Sie die Einstellungen, und versuchen Sie es noch einmal.\Detaillierte Fehlerbeschreibung: %1.;ENU=The connection setup cannot be validated. Verify the settings and try again.\Detailed error description: %1.';
       ConnectionStringFormatTok@1000 : TextConst '@@@={Locked};DEU="Url=%1; UserName=%2; Password=%3; %4";ENU="Url=%1; UserName=%2; Password=%3; %4"';
       ConnectionSuccessMsg@1008 : TextConst 'DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.;ENU=The connection test was successful. The settings are valid.';
-      ConnectionSuccessNotEnabledForCurrentUserMsg@1007 : TextConst '@@@="%1 = Current User ID, %2 - product name";DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.\\Da jetzt jedoch das Feld "%2-Benutzer müssen zu Dynamics CRM-Benutzern zugeordnet werden" aktiviert ist, ist die Dynamics CRM-Integration nicht für %1 aktiviert.;ENU=The connection test was successful. The settings are valid.\\However, because the %2 Users Must Map to Dynamics CRM Users field is set, Dynamics CRM integration is not enabled for %1.';
-      CannotResolveUserFromConnectionSetupErr@1013 : TextConst 'DEU=Der in der CRM-Verbindungseinrichtung angegebene Dynamics CRM-Benutzer existiert nicht.;ENU=The Dynamics CRM user that is specified in the CRM connection setup does not exist.';
-      DetailsMissingErr@1006 : TextConst 'DEU=Eine Dynamics CRM-URL, ein Benutzername und Kennwort sind für eine Verbindung erforderlich.;ENU=A Dynamics CRM URL, user name and password are required to enable a connection.';
-      UnableToRetrieveCrmVersionErr@1004 : TextConst 'DEU=Die Dynamics CRM-Version kann nicht abgerufen werden.;ENU=Unable to retrieve the Dynamics CRM version.';
+      ConnectionSuccessNotEnabledForCurrentUserMsg@1007 : TextConst '@@@="%1 = Current User ID, %2 - product name, %3 = CRM product name";DEU=Der Verbindungstest war erfolgreich. Die Einstellungen sind gültig.\\Da jetzt jedoch das Feld "%2-Benutzer müssen zu %3-Benutzern zugeordnet werden" aktiviert ist, ist die %3-Dynamics CRM-Integration für %1 nicht aktiviert.;ENU=The connection test was successful. The settings are valid.\\However, because the %2 Users Must Map to %3 Users field is set, %3 integration is not enabled for %1.';
+      CannotResolveUserFromConnectionSetupErr@1013 : TextConst '@@@="%1 = CRM product name";DEU=Der in der CRM-Verbindungseinrichtung angegebene %1-Benutzer existiert nicht.;ENU=The %1 user that is specified in the CRM connection setup does not exist.';
+      DetailsMissingErr@1006 : TextConst '@@@="%1 = CRM product name";DEU=Eine %1-URL, ein Benutzername und Kennwort sind für eine Verbindung erforderlich.;ENU=A %1 URL, user name and password are required to enable a connection.';
+      UnableToRetrieveCrmVersionErr@1004 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Version kann nicht abgerufen werden.;ENU=Unable to retrieve the %1 version.';
       MissingUsernameTok@1003 : TextConst '@@@={Locked};DEU={USER};ENU={USER}';
       MissingPasswordTok@1005 : TextConst '@@@={Locked};DEU={PASSWORD};ENU={PASSWORD}';
       ProcessDialogMapTitleMsg@1011 : TextConst '@@@=@1 Progress dialog map no.;DEU=Synchronisieren von @1;ENU=Synchronizing @1';
-      CannotConnectCRMErr@1014 : TextConst '@@@=%1 - email of the user;DEU=Das System kann keine Verbindung mit Microsoft Dynamics CRM herstellen. Überprüfen Sie die Anmeldeinformationen der Verbindung für den Benutzernamen %1.;ENU=The system is unable to connect to Microsoft Dynamics CRM. Verify credentials of the connection for the user name %1.';
+      UserCRMSetupTxt@1015 : TextConst 'DEU=CRM-Benutzereinrichtung;ENU=User CRM Setup';
+      CannotConnectCRMErr@1014 : TextConst '@@@="%1 - email of the user, %2 = CRM product name";DEU=Das System kann keine Verbindung mit %2 herstellen, und die Verbindung wurde deaktiviert. Überprüfen Sie die Anmeldeinformationen des Benutzerkontos %1, und aktivieren Sie die Verbindung im Fenster "CRM-Verbindungseinrichtung" erneut.;ENU=The system is unable to connect to %2, and the connection has been disabled. Verify the credentials of the user account %1, and then enable the connection again in the CRM Connection Setup window.';
+      LCYMustMatchBaseCurrencyErr@1016 : TextConst '@@@=%1,%2 - ISO currency codes;DEU=Mandantenwährungscode %1 entspricht nicht dem ISO-Währungscode %2 der CRM-Basiswährung.;ENU=LCY Code %1 does not match ISO Currency Code %2 of the CRM base currency.';
       UserNameMustIncludeDomainErr@1020 : TextConst 'DEU=Der Benutzername muss die Domäne enthalten, wenn der Authentifizierungstyp auf "Active Directory" gesetzt ist.;ENU=The user name must include the domain when the authentication type is set to Active Directory.';
       UserNameMustBeEmailErr@1021 : TextConst 'DEU=Der Benutzername muss eine gültige E-Mail-Adresse sein, wenn der Authentifizierungstyp auf "Office 365" gesetzt ist.;ENU=The user name must be a valid email address when the authentication type is set to Office 365.';
       ConnectionStringPwdPlaceHolderMissingErr@1028 : TextConst 'DEU=Die Verbindungszeichenfolge muss den Kennwortplatzhalter {KENNWORT} enthalten.;ENU=The connection string must include the password placeholder {PASSWORD}.';
       CannotDisableSalesOrderIntErr@1010 : TextConst 'DEU=Sie können die CRM-Auftragsintegration nicht deaktivieren, wenn ein CRM-Auftrag den Status "Übermittelt" hat.;ENU=You cannot disable CRM sales order integration when a CRM sales order has the Submitted status.';
       SetCRMSOPEnableQst@1018 : TextConst '@@@=%1 - product name;DEU=Durch Aktivieren der Verkaufsauftragsintegration können Sie %1-Verkaufsaufträge in Dynamics CRM erstellen.\\Zum Aktivieren dieser Einstellung müssen Sie Dynamics CRM-Administratoranmeldeinformationen angeben (Benutzername und Kennwort).\\Möchten Sie fortfahren?;ENU=Enabling Sales Order Integration will allow you to create %1 Sales Orders from Dynamics CRM.\\To enable this setting, you must provide Dynamics CRM administrator credentials (user name and password).\\Do you want to continue?';
-      SetCRMSOPEnableConfirmMsg@1017 : TextConst 'DEU=Die Dynamics CRM-Verkaufsauftragsintegration ist aktiviert.;ENU=Dynamics CRM Sales Order Integration is enabled.';
-      SetCRMSOPDisableConfirmMsg@1015 : TextConst 'DEU=Die Dynamics CRM-Verkaufsauftragsintegration ist deaktiviert.;ENU=Dynamics CRM Sales Order Integration is disabled.';
+      SetCRMSOPEnableConfirmMsg@1017 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Verkaufsauftragsintegration ist aktiviert.;ENU=Sales Order Integration with %1 is enabled.';
+      SetCRMSOPDisableConfirmMsg@1019 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Verkaufsauftragsintegration ist deaktiviert.;ENU=Sales Order Integration with %1 is disabled.';
+      CRMProductName@1002 : Codeunit 5344;
 
+    [External]
     PROCEDURE CountCRMJobQueueEntries@30(VAR ActiveJobs@1000 : Integer;VAR TotalJobs@1001 : Integer);
     VAR
       JobQueueEntry@1002 : Record 472;
@@ -191,7 +223,7 @@
         ActiveJobs := 0;
       END ELSE BEGIN
         IF "Is CRM Solution Installed" THEN
-          JobQueueEntry.SETFILTER("Object ID to Run",'%1|%2',CODEUNIT::"Integration Synch. Job Runner",CODEUNIT::"CRM Statistics Job")
+          JobQueueEntry.SETFILTER("Object ID to Run",GetJobQueueEntriesObjectIDToRunFilter)
         ELSE
           JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Integration Synch. Job Runner");
         TotalJobs := JobQueueEntry.COUNT;
@@ -201,11 +233,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE HasPassword@8() : Boolean;
     BEGIN
       EXIT(GetPassword <> '');
     END;
 
+    [External]
     PROCEDURE SetPassword@1(PasswordText@1000 : Text);
     VAR
       ServicePassword@1002 : Record 1261;
@@ -220,6 +254,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateAllConnectionRegistrations@4();
     BEGIN
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM));
@@ -229,6 +264,7 @@
         RegisterUserConnection;
     END;
 
+    [External]
     PROCEDURE UpdateIsEnabledState@34();
     BEGIN
       "Is User Mapped To CRM User" := IsCurrentUserMappedToCrmSystemUser;
@@ -248,24 +284,28 @@
         "Dynamics NAV OData URL","Dynamics NAV OData Username","Dynamics NAV OData Accesskey");
     END;
 
+    [External]
     PROCEDURE RegisterConnection@17();
     BEGIN
       IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::CRM,"Primary Key") THEN
         RegisterConnectionWithName("Primary Key");
     END;
 
+    [External]
     PROCEDURE RegisterConnectionWithName@12(ConnectionName@1000 : Text);
     BEGIN
       REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,GetConnectionStringWithPassword);
       SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName));
     END;
 
+    [External]
     PROCEDURE UnregisterConnection@5() : Boolean;
     BEGIN
       EXIT(UnregisterConnectionWithName("Primary Key"));
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE UnregisterConnectionWithName@20(ConnectionName@1000 : Text);
     BEGIN
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName);
@@ -291,6 +331,7 @@
         COPYSTR(ConnectionString,PasswordPlaceHolderPos + STRLEN(MissingPasswordTok));
     END;
 
+    [Internal]
     PROCEDURE RegisterUserConnection@6() ConnectionName : Text;
     VAR
       SyncUser@1000 : Record 2000000120;
@@ -301,9 +342,12 @@
       SyncUser."Authentication Email" := "User Name";
       IF NOT TryGetSystemUserId(SyncUser,CallerID) THEN BEGIN
         UnregisterConnection;
-        ERROR(CannotConnectCRMErr,"User Name");
-      END;
-      ConnectionName := RegisterAuthUserConnection;
+        VALIDATE("Is Enabled",FALSE);
+        VALIDATE("Is User Mapping Required",FALSE);
+        MODIFY;
+        ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotConnectCRMErr,"User Name",CRMProductName.SHORT));
+      END ELSE
+        ConnectionName := RegisterAuthUserConnection;
     END;
 
     LOCAL PROCEDURE RegisterAuthUserConnection@42() ConnectionName : Text;
@@ -311,16 +355,15 @@
       User@1001 : Record 2000000120;
       CallerID@1000 : GUID;
     BEGIN
-      IF GetUser(User) THEN BEGIN
+      IF GetUser(User) THEN
         IF NOT TryGetSystemUserId(User,CallerID) THEN BEGIN
           UnregisterConnection;
-          ERROR(CannotConnectCRMErr,User."Authentication Email");
-        END;
-        IF NOT ISNULLGUID(CallerID) THEN BEGIN
-          UnregisterConnection;
-          ConnectionName := RegisterConnectionWithCallerID(CallerID);
-        END;
-      END;
+          ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotConnectCRMErr,User."Authentication Email"));
+        END ELSE
+          IF NOT ISNULLGUID(CallerID) THEN BEGIN
+            UnregisterConnection;
+            ConnectionName := RegisterConnectionWithCallerID(CallerID);
+          END;
     END;
 
     LOCAL PROCEDURE RegisterConnectionWithCallerID@11(CallerID@1000 : Text) ConnectionName : Text;
@@ -333,9 +376,10 @@
           SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName);
         END;
       END ELSE
-        ERROR(CantRegisterDisabledConnectionErr);
+        ShowError(UserCRMSetupTxt,CantRegisterDisabledConnectionErr);
     END;
 
+    [External]
     PROCEDURE GetIntegrationUserID@7() IntegrationUserID : GUID;
     VAR
       CRMSystemuser@1001 : Record 5340;
@@ -346,7 +390,7 @@
       IF CRMSystemuser.FINDFIRST THEN
         IntegrationUserID := CRMSystemuser.SystemUserId;
       IF ISNULLGUID(IntegrationUserID) THEN
-        ERROR(CannotResolveUserFromConnectionSetupErr);
+        ShowError(UserCRMSetupTxt,STRSUBSTNO(CannotResolveUserFromConnectionSetupErr,CRMProductName.SHORT));
     END;
 
     LOCAL PROCEDURE GetPassword@2() : Text;
@@ -375,23 +419,35 @@
         UserName := COPYSTR("User Name",STRPOS("User Name",'\') + 1);
     END;
 
+    PROCEDURE GetJobQueueEntriesObjectIDToRunFilter@58() : Text;
+    BEGIN
+      EXIT(
+        STRSUBSTNO(
+          '%1|%2|%3',
+          CODEUNIT::"Integration Synch. Job Runner",
+          CODEUNIT::"CRM Statistics Job",
+          CODEUNIT::"Auto Create Sales Orders"));
+    END;
+
+    [Internal]
     PROCEDURE PerformTestConnection@19();
     BEGIN
       VerifyTestConnection;
 
       IF "Is User Mapping Required" AND "Is Enabled" THEN
         IF NOT IsCurrentUserMappedToCrmSystemUser THEN BEGIN
-          MESSAGE(ConnectionSuccessNotEnabledForCurrentUserMsg,USERID,PRODUCTNAME.SHORT);
+          MESSAGE(ConnectionSuccessNotEnabledForCurrentUserMsg,USERID,PRODUCTNAME.SHORT,CRMProductName.SHORT);
           EXIT;
         END;
 
       MESSAGE(ConnectionSuccessMsg);
     END;
 
+    [Internal]
     PROCEDURE VerifyTestConnection@21() : Boolean;
     BEGIN
       IF ("Server Address" = '') OR ("User Name" = '') OR NOT HasPassword THEN
-        ERROR(DetailsMissingErr);
+        ERROR(DetailsMissingErr,CRMProductName.SHORT);
 
       CRMIntegrationManagement.ClearState;
 
@@ -401,6 +457,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE TestConnection@9() Success : Boolean;
     VAR
       TestConnectionName@1000 : Text;
@@ -457,9 +514,10 @@
       request.RequestName := 'RetrieveVersion';
       response := service.Execute(request);
       IF NOT response.Results.TryGetValue('Version',Version) THEN
-        ERROR(UnableToRetrieveCrmVersionErr);
+        ERROR(UnableToRetrieveCrmVersionErr,CRMProductName.SHORT);
     END;
 
+    [External]
     PROCEDURE IsVersionValid@33() : Boolean;
     VAR
       Version@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Version";
@@ -470,6 +528,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE IsCurrentUserMappedToCrmSystemUser@13() : Boolean;
     VAR
       User@1000 : Record 2000000120;
@@ -503,6 +562,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateFromWizard@23(VAR SourceCRMConnectionSetup@1001 : Record 5330;PasswordText@1002 : Text);
     BEGIN
       IF NOT GET THEN BEGIN
@@ -527,11 +587,17 @@
       IF "Is Enabled" THEN BEGIN
         VerifyTestConnection;
         RegisterUserConnection;
+        VerifyBaseCurrencyMatchesLCY;
         EnableIntegrationTables;
       END ELSE BEGIN
         "CRM Version" := '';
         "Is S.Order Integration Enabled" := FALSE;
         "Is CRM Solution Installed" := FALSE;
+        CurrencyDecimalPrecision := 0;
+        CLEAR(BaseCurrencyId);
+        BaseCurrencyPrecision := 0;
+        BaseCurrencySymbol := '';
+        UpdateCRMJobQueueEntriesStatus;
       END;
     END;
 
@@ -549,9 +615,11 @@
         MODIFY; // Job Queue to read "Is Enabled"
         COMMIT;
         CRMSetupDefaults.ResetConfiguration(Rec);
-      END;
+      END ELSE
+        UpdateCRMJobQueueEntriesStatus;
     END;
 
+    [External]
     PROCEDURE EnableCRMConnectionFromWizard@25();
     VAR
       CRMSystemuser@1001 : Record 5340;
@@ -572,13 +640,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCRMSOPEnabled@37();
     BEGIN
       TESTFIELD("Is CRM Solution Installed",TRUE);
       SetCRMSOPEnabledWithCredentials('',CREATEGUID,TRUE);
     END;
 
-    PROCEDURE SetCRMSOPDisabled@52();
+    PROCEDURE SetCRMSOPDisabled@55();
     VAR
       CRMSalesorder@1000 : Record 5353;
     BEGIN
@@ -586,8 +655,10 @@
       IF NOT CRMSalesorder.ISEMPTY THEN
         ERROR(CannotDisableSalesOrderIntErr);
       SetCRMSOPEnabledWithCredentials('',CREATEGUID,FALSE);
+      VALIDATE("Auto Create Sales Orders",FALSE);
     END;
 
+    [External]
     PROCEDURE SetCRMSOPEnabledWithCredentials@36(AdminEmail@1003 : Text[250];AdminPassKey@1004 : GUID;SOPIntegrationEnable@1006 : Boolean);
     VAR
       CRMOrganization@1000 : Record 5363;
@@ -615,6 +686,7 @@
       TempCRMConnectionSetup.UnregisterConnectionWithName(ConnectionName);
     END;
 
+    [External]
     PROCEDURE SetUserAsIntegrationUser@39();
     VAR
       CRMSystemuser@1000 : Record 5340;
@@ -657,6 +729,7 @@
       CRMConnectionSetup."Is User Mapping Required" := FALSE;
     END;
 
+    [Internal]
     PROCEDURE RefreshDataFromCRM@31();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
@@ -667,9 +740,6 @@
           CreateTempNoDelegateConnection(TempCRMConnectionSetup);
           ConnectionName := FORMAT(CREATEGUID);
           TempCRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
-          SETDEFAULTTABLECONNECTION(
-            TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(ConnectionName),TRUE);
-
           "Is User Mapped To CRM User" := IsCurrentUserMappedToCrmSystemUser;
         END;
 
@@ -703,12 +773,30 @@
       GetCrmVersion("CRM Version");
       VALIDATE("CRM Version");
 
-      IF CRMOrganization.FINDFIRST THEN
-        "Is S.Order Integration Enabled" := CRMOrganization.IsSOPIntegrationEnabled
-      ELSE
+      IF CRMOrganization.FINDFIRST THEN BEGIN
+        "Is S.Order Integration Enabled" := CRMOrganization.IsSOPIntegrationEnabled;
+        CurrencyDecimalPrecision := CRMOrganization.CurrencyDecimalPrecision;
+        BaseCurrencyId := CRMOrganization.BaseCurrencyId;
+        BaseCurrencyPrecision := CRMOrganization.BaseCurrencyPrecision;
+        BaseCurrencySymbol := CRMOrganization.BaseCurrencySymbol;
+      END ELSE
         "Is S.Order Integration Enabled" := FALSE;
     END;
 
+    LOCAL PROCEDURE VerifyBaseCurrencyMatchesLCY@35();
+    VAR
+      CRMOrganization@1001 : Record 5363;
+      CRMTransactioncurrency@1002 : Record 5345;
+      GLSetup@1000 : Record 98;
+    BEGIN
+      CRMOrganization.FINDFIRST;
+      CRMTransactioncurrency.GET(CRMOrganization.BaseCurrencyId);
+      GLSetup.GET;
+      IF DELCHR(CRMTransactioncurrency.ISOCurrencyCode) <> DELCHR(GLSetup."LCY Code") THEN
+        ERROR(STRSUBSTNO(LCYMustMatchBaseCurrencyErr,GLSetup."LCY Code",CRMTransactioncurrency.ISOCurrencyCode));
+    END;
+
+    [Internal]
     PROCEDURE PerformWebClientUrlReset@32();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
@@ -728,47 +816,7 @@
       RefreshDataFromCRM;
     END;
 
-    PROCEDURE PerformInitialSynch@38();
-    VAR
-      JobQueueEntry@1000 : Record 472;
-      IntegrationTableMapping@1001 : Record 5335;
-      TempActiveQueuesNameValueBuffer@1002 : TEMPORARY Record 823;
-      TempCoupledOnlyMappingsNameValueBuffer@1003 : TEMPORARY Record 823;
-      IntegrationSynchJobList@1004 : Page 5338;
-    BEGIN
-      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"Integration Synch. Job Runner");
-      JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Ready);
-      IF JobQueueEntry.FINDSET THEN
-        REPEAT
-          TempActiveQueuesNameValueBuffer.AddNewEntry(JobQueueEntry.ID,'');
-        UNTIL JobQueueEntry.NEXT = 0;
-      JobQueueEntry.MODIFYALL(Status,JobQueueEntry.Status::"On Hold",TRUE);
-
-      IntegrationTableMapping.SETRANGE("Parent Name",'''''');
-      IntegrationTableMapping.SETRANGE("Synch. Only Coupled Records",TRUE);
-      IF IntegrationTableMapping.FINDSET THEN
-        REPEAT
-          TempCoupledOnlyMappingsNameValueBuffer.AddNewEntry(IntegrationTableMapping.Name,'');
-        UNTIL IntegrationTableMapping.NEXT = 0;
-      IntegrationTableMapping.MODIFYALL("Synch. Only Coupled Records",FALSE,TRUE);
-
-      SynchronizeNow(TRUE);
-
-      IF NOT CONFIRM(STRSUBSTNO(AllowNewUncoupledItemsToBeSynchronizedQst,IntegrationSynchJobList.CAPTION)) THEN
-        IF TempCoupledOnlyMappingsNameValueBuffer.FINDSET THEN
-          REPEAT
-            IntegrationTableMapping.GET(TempCoupledOnlyMappingsNameValueBuffer.Name);
-            IntegrationTableMapping."Synch. Only Coupled Records" := TRUE;
-            IntegrationTableMapping.MODIFY(TRUE);
-          UNTIL TempCoupledOnlyMappingsNameValueBuffer.NEXT = 0;
-
-      IF TempActiveQueuesNameValueBuffer.FINDSET THEN
-        REPEAT
-          JobQueueEntry.GET(TempActiveQueuesNameValueBuffer.Name);
-          JobQueueEntry.SetStatus(JobQueueEntry.Status::Ready);
-        UNTIL TempActiveQueuesNameValueBuffer.NEXT = 0;
-    END;
-
+    [External]
     PROCEDURE SynchronizeNow@44(DoFullSynch@1000 : Boolean);
     VAR
       IntegrationTableMapping@1006 : Record 5335;
@@ -794,6 +842,22 @@
       ProgressWindow.CLOSE;
     END;
 
+    LOCAL PROCEDURE ShowError@336(ActivityDescription@1001 : Text[128];ErrorMessage@1000 : Text);
+    VAR
+      MyNotifications@1003 : Record 1518;
+      LogonManagement@1002 : Codeunit 9802;
+    BEGIN
+      IF NOT LogonManagement.IsLogonInProgress THEN
+        ERROR(ErrorMessage);
+
+      MyNotifications.InsertDefault(GetCRMNotificationId,ActivityDescription,ErrorMessage,TRUE);
+    END;
+
+    LOCAL PROCEDURE GetCRMNotificationId@28() : GUID;
+    BEGIN
+      EXIT('692A2701-4BBB-4C5B-B4C0-629D96B60644');
+    END;
+
     PROCEDURE DoReadCRMData@45() : Boolean;
     VAR
       SkipReading@1000 : Boolean;
@@ -807,7 +871,8 @@
     BEGIN
     END;
 
-    LOCAL PROCEDURE GetDefaultCRMConnection@46(ConnectionName@1000 : Text) : Text;
+    [Internal]
+    PROCEDURE GetDefaultCRMConnection@46(ConnectionName@1000 : Text) : Text;
     BEGIN
       OnGetDefaultCRMConnection(ConnectionName);
       EXIT(ConnectionName);
@@ -877,15 +942,39 @@
       END;
     END;
 
-    PROCEDURE UpdateLastUpdateInvoiceEntryNo@35();
+    PROCEDURE UpdateCRMJobQueueEntriesStatus@52();
+    VAR
+      IntegrationTableMapping@1000 : Record 5335;
+      JobQueueEntry@1001 : Record 472;
+      NewStatus@1002 : Option;
+    BEGIN
+      IF "Is Enabled" THEN
+        NewStatus := JobQueueEntry.Status::Ready
+      ELSE
+        NewStatus := JobQueueEntry.Status::"On Hold";
+      IntegrationTableMapping.SETRANGE("Synch. Codeunit ID",CODEUNIT::"CRM Integration Table Synch.");
+      IntegrationTableMapping.SETRANGE("Delete After Synchronization",FALSE);
+      IF IntegrationTableMapping.FINDSET THEN
+        REPEAT
+          JobQueueEntry.SETRANGE("Record ID to Process",IntegrationTableMapping.RECORDID);
+          IF JobQueueEntry.FINDSET THEN
+            REPEAT
+              JobQueueEntry.SetStatus(NewStatus);
+            UNTIL JobQueueEntry.NEXT = 0;
+        UNTIL IntegrationTableMapping.NEXT = 0;
+    END;
+
+    PROCEDURE UpdateLastUpdateInvoiceEntryNo@38() : Boolean;
     VAR
       DtldCustLedgEntry@1000 : Record 379;
     BEGIN
-      DtldCustLedgEntry.RESET;
-      DtldCustLedgEntry.FINDLAST;
       GET;
-      "Last Update Invoice Entry No." := DtldCustLedgEntry."Entry No.";
-      MODIFY;
+      DtldCustLedgEntry.RESET;
+      IF DtldCustLedgEntry.FINDLAST THEN
+        IF "Last Update Invoice Entry No." <> DtldCustLedgEntry."Entry No." THEN BEGIN
+          "Last Update Invoice Entry No." := DtldCustLedgEntry."Entry No.";
+          EXIT(MODIFY);
+        END;
     END;
 
     PROCEDURE GetConnectionString@3() ConnectionString : Text;
@@ -903,12 +992,16 @@
     VAR
       OutStream@1001 : OutStream;
     BEGIN
-      IF STRPOS(ConnectionString,MissingPasswordTok) = 0 THEN
-        ERROR(ConnectionStringPwdPlaceHolderMissingErr);
-      CLEAR("Server Connection String");
-      "Server Connection String".CREATEOUTSTREAM(OutStream);
-      OutStream.WRITETEXT(ConnectionString);
-      IF NOT MODIFY THEN;
+      IF ConnectionString = '' THEN
+        CLEAR("Server Connection String")
+      ELSE BEGIN
+        IF STRPOS(ConnectionString,MissingPasswordTok) = 0 THEN
+          ERROR(ConnectionStringPwdPlaceHolderMissingErr);
+        CLEAR("Server Connection String");
+        "Server Connection String".CREATEOUTSTREAM(OutStream);
+        OutStream.WRITETEXT(ConnectionString);
+      END;
+      IF NOT MODIFY THEN ;
     END;
 
     BEGIN

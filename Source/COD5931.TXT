@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
       Text030@1009 : TextConst '@@@=Delete all the related skill codes. Leave all the related skill codes.;DEU=%1,%2;ENU=%1,%2';
       Text031@1014 : TextConst '@@@="You have deleted the skill code(s) on the item.\\How do you want to update the resource skill codes on the related service items?  ";DEU=%1\\%2;ENU=%1\\%2';
 
+    [External]
     PROCEDURE AddResSkill@3(VAR ResSkill@1000 : Record 5956);
     BEGIN
       WITH ResSkill DO
@@ -152,6 +153,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RemoveResSkill@5(VAR ResSkill@1000 : Record 5956) : Boolean;
     VAR
       SelectedOption@1002 : Integer;
@@ -196,6 +198,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PrepareRemoveMultipleResSkills@34(VAR ResSkill@1000 : Record 5956);
     VAR
       SelectedOption@1002 : Integer;
@@ -321,6 +324,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ChangeResSkill@7(VAR ResSkill@1001 : Record 5956;OldSkillCode@1002 : Code[10]) : Boolean;
     VAR
       OldResSkill@1004 : TEMPORARY Record 5956;
@@ -420,6 +424,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssignServItemResSkills@35(VAR ServItem@1000 : Record 5940);
     VAR
       ResSkill@1003 : Record 5956;
@@ -481,6 +486,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteItemResSkills@13(ItemNo@1000 : Code[20]);
     VAR
       ExistingResSkill@1001 : Record 5956;
@@ -521,6 +527,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteServItemGrResSkills@14(ServItemGrCode@1001 : Code[10]);
     VAR
       ExistingResSkill@1003 : Record 5956;
@@ -549,6 +556,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteServItemResSkills@17(ServItemNo@1000 : Code[20]);
     VAR
       ExistingResSkill@1001 : Record 5956;
@@ -561,6 +569,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ChangeRelationWithItem@29(SrcType@1004 : Integer;SrcCode@1003 : Code[20];RelationType@1002 : Integer;DestCode@1001 : Code[20];OriginalCode@1000 : Code[20];ServItemGroupCode@1015 : Code[10]) : Boolean;
     VAR
       Item@1014 : Record 27;
@@ -631,6 +640,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ChangeRelationWithGroup@30(SrcType@1004 : Integer;SrcCode@1003 : Code[20];RelationType@1002 : Integer;DestCode@1001 : Code[20];OriginalCode@1000 : Code[20]) : Boolean;
     VAR
       ExistingResSkill@1008 : Record 5956;
@@ -838,6 +848,7 @@
       EXIT(SelectedOption - 1);
     END;
 
+    [External]
     PROCEDURE RevalidateRelation@24(SrcType@1003 : Integer;SrcCode@1002 : Code[20];DestType@1001 : Integer;DestCode@1000 : Code[20]) : Boolean;
     VAR
       AssignRelation@1005 : Boolean;
@@ -902,17 +913,20 @@
       END;
     END;
 
+    [External]
     PROCEDURE DropGlobals@21();
     BEGIN
       SkipValidationDialog := FALSE;
       Update2 := FALSE;
     END;
 
+    [External]
     PROCEDURE SkipValidationDialogs@31();
     BEGIN
       SkipValidationDialog := TRUE;
     END;
 
+    [External]
     PROCEDURE CloneObjectResourceSkills@33(ObjectType@1000 : Integer;SrcCode@1001 : Code[20];DestCode@1002 : Code[20]);
     VAR
       ResSkill@1003 : Record 5956;

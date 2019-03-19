@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -123,18 +123,27 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Erstellung nach;
                              ENU=Create Per];
+                  ToolTipML=[DEU=Gibt an, ob Sie Lagerhaltungsdaten pro Lagerort oder pro Variante oder pro Standort zusammen mit der Variante erstellen möchten.;
+                             ENU=Specifies if you want to create stockkeeping units per location or per variant or per location combined with variant.];
                   OptionCaptionML=[DEU=Lagerort,Variante,Lagerort & Variante;
                                    ENU=Location,Variant,Location & Variant];
+                  ApplicationArea=#Location;
                   SourceExpr=SKUCreationMethod }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Nur für Artikel am Lager;
                              ENU=Item In Inventory Only];
+                  ToolTipML=[DEU=Gibt an, ob die Stapelverarbeitung nur Lagerhaltungsdaten für Artikel erstellen soll, die Sie am Lager haben (d. h. für Artikel, die im Feld "Lagerbestand" einen Wert über 0 haben).;
+                             ENU=Specifies if you only want the batch job to create stockkeeping units for items that are in your inventory (that is, for items where the value in the Inventory field is above 0).];
+                  ApplicationArea=#Location;
                   SourceExpr=ItemInInventoryOnly }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Vorh. Lagerh.-Daten löschen;
                              ENU=Replace Previous SKUs];
+                  ToolTipML=[DEU=Gibt an, ob die Stapelverarbeitung alle früher erstellten Lagerhaltungsdaten zu den Artikeln ersetzen soll, die Sie in die Stapelverarbeitung einbezogen haben.;
+                             ENU=Specifies if you want the batch job to replace all previous created stockkeeping units on the items you have included in the batch job.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ReplacePreviousSKUs }
 
     }
@@ -169,42 +178,13 @@
           StockkeepingUnit."Item No." := Item2."No.";
           StockkeepingUnit."Location Code" := LocationCode;
           StockkeepingUnit."Variant Code" := VariantCode;
-          StockkeepingUnit."Shelf No." := Item2."Shelf No.";
-          StockkeepingUnit."Standard Cost" := Item2."Standard Cost";
-          StockkeepingUnit."Last Direct Cost" := Item2."Last Direct Cost";
-          StockkeepingUnit."Unit Cost" := Item2."Unit Cost";
-          StockkeepingUnit."Vendor No." := Item2."Vendor No.";
-          StockkeepingUnit."Vendor Item No." := Item2."Vendor Item No.";
-          StockkeepingUnit."Lead Time Calculation" := Item2."Lead Time Calculation";
-          StockkeepingUnit."Reorder Point" := Item2."Reorder Point";
-          StockkeepingUnit."Maximum Inventory" := Item2."Maximum Inventory";
-          StockkeepingUnit."Reorder Quantity" := Item2."Reorder Quantity";
-          StockkeepingUnit."Lot Size" := Item2."Lot Size";
-          StockkeepingUnit."Reordering Policy" := Item2."Reordering Policy";
-          StockkeepingUnit."Include Inventory" := Item2."Include Inventory";
-          StockkeepingUnit."Assembly Policy" := Item2."Assembly Policy";
-          StockkeepingUnit."Manufacturing Policy" := Item2."Manufacturing Policy";
-          StockkeepingUnit."Discrete Order Quantity" := Item2."Discrete Order Quantity";
-          StockkeepingUnit."Minimum Order Quantity" := Item2."Minimum Order Quantity";
-          StockkeepingUnit."Maximum Order Quantity" := Item2."Maximum Order Quantity";
-          StockkeepingUnit."Safety Stock Quantity" := Item2."Safety Stock Quantity";
-          StockkeepingUnit."Order Multiple" := Item2."Order Multiple";
-          StockkeepingUnit."Safety Lead Time" := Item2."Safety Lead Time";
-          StockkeepingUnit."Flushing Method" := Item2."Flushing Method";
-          StockkeepingUnit."Replenishment System" := Item2."Replenishment System";
-          StockkeepingUnit."Time Bucket" := Item2."Time Bucket";
-          StockkeepingUnit."Rescheduling Period" := Item2."Rescheduling Period";
-          StockkeepingUnit."Lot Accumulation Period" := Item2."Lot Accumulation Period";
-          StockkeepingUnit."Dampener Period" := Item2."Dampener Period";
-          StockkeepingUnit."Dampener Quantity" := Item2."Dampener Quantity";
-          StockkeepingUnit."Overflow Level" := Item2."Overflow Level";
+          StockkeepingUnit.CopyFromItem(Item2);
           StockkeepingUnit."Last Date Modified" := WORKDATE;
           StockkeepingUnit."Special Equipment Code" := Item2."Special Equipment Code";
           StockkeepingUnit."Put-away Template Code" := Item2."Put-away Template Code";
           StockkeepingUnit.SetHideValidationDialog(TRUE);
           StockkeepingUnit.VALIDATE("Phys Invt Counting Period Code",Item2."Phys Invt Counting Period Code");
-          StockkeepingUnit."Put-away Unit of Measure Code" :=
-            Item2."Put-away Unit of Measure Code";
+          StockkeepingUnit."Put-away Unit of Measure Code" := Item2."Put-away Unit of Measure Code";
           StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";
           StockkeepingUnit.INSERT(TRUE);
         END;

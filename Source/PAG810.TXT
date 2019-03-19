@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,12 +14,6 @@
     DelayedInsert=Yes;
     PageType=List;
     SourceTableTemporary=Yes;
-    OnInit=VAR
-             PermissionManager@1000 : Codeunit 9002;
-           BEGIN
-             IsSaaS := PermissionManager.SoftwareAsAService;
-           END;
-
     OnOpenPage=BEGIN
                  UpdatePage;
                END;
@@ -39,6 +33,9 @@
                       Name=<Reload>;
                       CaptionML=[DEU=Neu laden;
                                  ENU=Reload];
+                      ToolTipML=[DEU=Das Fenster mit den neuesten Informationen aktualisieren.;
+                                 ENU=Update the window with the latest information.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Refresh;
@@ -132,7 +129,6 @@
                            ENU=Specifies the URL that is generated for the web service. You can test the web service immediately by choosing the link in the field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetODataUrl;
-                Visible=NOT IsSaaS;
                 Editable=False }
 
     { 7   ;2   ;Field     ;
@@ -144,7 +140,6 @@
                            ENU=Specifies the URL that is generated for the web service. You can test the web service immediately by choosing the link in the field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetSOAPUrl;
-                Visible=NOT IsSaaS;
                 Editable=False }
 
   }
@@ -152,7 +147,6 @@
   {
     VAR
       IsWebServiceWriteable@1004 : Boolean;
-      IsSaaS@1000 : Boolean;
 
     LOCAL PROCEDURE GetObjectCaption@1() : Text[80];
     VAR

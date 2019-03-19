@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       DevBetaEnabledTxt@1015 : TextConst 'DEU=Entwicklermodus aktiviert.;ENU=Developer Mode Enabled.';
       DevBetaDisabledTxt@1016 : TextConst 'DEU=Entwicklermodus deaktiviert.;ENU=Developer Mode Disabled.';
 
+    [External]
     PROCEDURE Insert@1(Namespace@1003 : Code[50];Key@1000 : Code[50];Value@1001 : Text) : Boolean;
     VAR
       EncryptedKeyValue@1002 : Record 1805;
@@ -61,6 +62,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE Update@2(Namespace@1003 : Code[50];Key@1001 : Code[50];Value@1000 : Text) : Boolean;
     VAR
       EncryptedKeyValue@1002 : Record 1805;
@@ -83,6 +85,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE Remove@3(Namespace@1002 : Code[50];Key@1001 : Code[50]) : Boolean;
     VAR
       EncryptedKeyValue@1000 : Record 1805;
@@ -102,6 +105,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE Cleanup@4() : Boolean;
     VAR
       EncryptedKeyValue@1001 : Record 1805;
@@ -204,6 +208,7 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnCleanUpEvent@5(VAR ErrorOccured@1000 : Boolean);
     BEGIN
       // The subscriber of this event should perform any clean up that is dependant on the Encrypted Key/Value table.

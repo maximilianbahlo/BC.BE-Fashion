@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -194,8 +194,10 @@
           InsertData('','',3,0,0,'',FALSE,FALSE);
           InsertData('','Lieferungen in die EU',3,0,0,'',FALSE,FALSE);
           REPEAT
-            InsertData('EULIEF','   ' + "VAT Bus. Posting Group" + ' / ' + "VAT Prod. Posting Group",1,
-              VATStatementLine."Gen. Posting Type"::Sale,VATStatementLine."Amount Type"::Base,'',FALSE,TRUE);
+            InsertData(
+              'EULIEF',
+              COPYSTR('   ' + "VAT Bus. Posting Group" + ' / ' + "VAT Prod. Posting Group",1,50),
+              1,VATStatementLine."Gen. Posting Type"::Sale,VATStatementLine."Amount Type"::Base,'',FALSE,TRUE);
           UNTIL NEXT = 0;
         END;
       END;
@@ -324,7 +326,9 @@
         SETFILTER("VAT Prod. Posting Group",GetFilterString(IsAgriculture,AgricultureVATProdPostingGroups));
         IF FINDSET THEN
           REPEAT
-            InsertData(RowNoPrefix + FORMAT(VATPercentage),'   ' + "VAT Bus. Posting Group" + ' / ' + "VAT Prod. Posting Group",
+            InsertData(
+              RowNoPrefix + FORMAT(VATPercentage),
+              COPYSTR('   ' + "VAT Bus. Posting Group" + ' / ' + "VAT Prod. Posting Group",1,50),
               1,GenPostingType,AmountType,'',FALSE,GenPostingType = VATStatementLine."Gen. Posting Type"::Sale);
           UNTIL NEXT = 0;
       END;

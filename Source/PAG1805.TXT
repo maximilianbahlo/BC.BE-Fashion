@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,11 +20,12 @@
     OnOpenPage=VAR
                  SMTPMailSetup@1000 : Record 409;
                  CompanyInformation@1001 : Record 79;
+                 SMTPMail@1002 : Codeunit 400;
                BEGIN
                  INIT;
                  IF SMTPMailSetup.GET THEN BEGIN
                    TRANSFERFIELDS(SMTPMailSetup);
-                   EmailProvider := EmailProvider::Other;
+                   GetEmailProvider(SMTPMailSetup)
                  END ELSE BEGIN
                    SMTPMail.ApplyOffice365Smtp(Rec);
                    EmailProvider := EmailProvider::"Office 365";
@@ -54,7 +55,7 @@
                       Name=ActionBack;
                       CaptionML=[DEU=Zurück;
                                  ENU=Back];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Enabled=BackActionEnabled;
                       InFooterBar=Yes;
                       Image=PreviousRecord;
@@ -66,7 +67,7 @@
                       Name=ActionNext;
                       CaptionML=[DEU=Weiter;
                                  ENU=Next];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Enabled=NextActionEnabled;
                       InFooterBar=Yes;
                       Image=NextRecord;
@@ -84,8 +85,9 @@
                       Name=ActionSendTestEmail;
                       CaptionML=[DEU=Test-E-Mail senden;
                                  ENU=Send Test Email];
-                      ApplicationArea=#Basic,#Suite;
-                      Enabled=FinishActionEnabled;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Visible=FinishActionEnabled;
+                      Enabled=True;
                       InFooterBar=Yes;
                       Image=Email;
                       OnAction=BEGIN
@@ -96,7 +98,7 @@
                       Name=ActionFinish;
                       CaptionML=[DEU=Fertig stellen;
                                  ENU=Finish];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Enabled=FinishActionEnabled;
                       InFooterBar=Yes;
                       Image=Approve;
@@ -117,8 +119,8 @@
                 GroupType=Group }
 
     { 97  ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -128,12 +130,13 @@
                 GroupType=Group }
 
     { 99  ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
     { 20  ;1   ;Group     ;
+                Name=<MediaRepositoryDone>;
                 Visible=FirstStepVisible;
                 GroupType=Group }
 
@@ -147,11 +150,6 @@
                 GroupType=Group;
                 InstructionalTextML=[DEU=Um E-Mails anhand von Aktionen auf Belegen zu senden, z. B. im Fenster für die Verkaufsrechnung, müssen Sie sich mit dem entsprechenden E-Mail-Konto anmelden.;
                                      ENU=To send email messages using actions on documents, such as the Sales Invoice window, you must log on to the relevant email account.] }
-
-    { 19  ;3   ;Group     ;
-                GroupType=Group;
-                InstructionalTextML=[DEU=E-Mails können dann direkt an Debitoren und zwischen Genehmigungsworkflowbenutzern gesendet werden.;
-                                     ENU=Email messages can then be sent directly to customers and between approval workflow users.] }
 
     { 21  ;2   ;Group     ;
                 CaptionML=[DEU=Los geht's!;
@@ -173,13 +171,22 @@
                 Name=Email Provider;
                 CaptionML=[DEU=E-Mail-Anbieter;
                            ENU=Email Provider];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=EmailProvider;
                 OnValidate=BEGIN
-                             IF EmailProvider = EmailProvider::"Office 365" THEN
-                               SMTPMail.ApplyOffice365Smtp(Rec)
-                             ELSE
-                               "SMTP Server" := '';
+                             CASE EmailProvider OF
+                               EmailProvider::"Office 365":
+                                 SMTPMail.ApplyOffice365Smtp(Rec);
+                               EmailProvider::Outlook:
+                                 SMTPMail.ApplyOutlookSmtp(Rec);
+                               EmailProvider::Gmail:
+                                 SMTPMail.ApplyGmailSmtp(Rec);
+                               EmailProvider::Yahoo:
+                                 SMTPMail.ApplyYahooSmtp(Rec);
+                               EmailProvider::"Other Email Provider":
+                                 "SMTP Server" := '';
+                             END;
+                             AdvancedSettingsVisible := EmailProvider = EmailProvider::"Other Email Provider";
                              EnableControls;
                            END;
                             }
@@ -196,7 +203,7 @@
 
     { 9   ;3   ;Field     ;
                 Name=Authentication;
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Authentication;
                 OnValidate=BEGIN
                              EnableControls;
@@ -204,26 +211,21 @@
                             }
 
     { 8   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des SMTP-Servers an.;
-                           ENU=Specifies the name of the SMTP server.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="SMTP Server";
                 OnValidate=BEGIN
                              EnableControls;
                            END;
-                            }
+
+                ShowMandatory=TRUE }
 
     { 7   ;3   ;Field     ;
-                ToolTipML=[DEU=Legt den Port des SMTP-Servers fest. Die Standardeinstellung lautet 25.;
-                           ENU=Specifies the port of the SMTP server. The default setting is 25.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="SMTP Server Port" }
 
     { 6   ;3   ;Field     ;
                 Name=Secure Connection;
-                ToolTipML=[DEU=Gibt an, ob Ihre SMTP-Mailservereinrichtung eine sichere Verbindung erfordert, die ein Kryptografie- oder Sicherheitsprotokoll verwendet, z. B. Secure Socket Layers (SSL). Deaktivieren Sie das Kontrollkästchen, falls diese Sicherheitseinstellung nicht aktiviert werden soll.;
-                           ENU=Specifies if your SMTP mail server setup requires a secure connection that uses a cryptography or security protocol, such as secure socket layers (SSL). Clear the check box if you do not want to enable this security setting.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Secure Connection" }
 
     { 26  ;2   ;Group     ;
@@ -234,7 +236,8 @@
 
     { 5   ;3   ;Field     ;
                 Name=Email;
-                ApplicationArea=#Basic,#Suite;
+                ExtendedDatatype=E-Mail;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="User ID";
                 OnValidate=BEGIN
                              EnableControls;
@@ -246,7 +249,7 @@
                 ExtendedDatatype=Masked;
                 CaptionML=[DEU=Kennwort;
                            ENU=Password];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Password;
                 OnValidate=BEGIN
                              EnableControls;
@@ -279,7 +282,10 @@
       AssistedSetup@1005 : Record 1803;
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
+      MediaResourcesStandard@1018 : Record 2000000182;
+      MediaResourcesDone@1016 : Record 2000000182;
       SMTPMail@1008 : Codeunit 400;
+      ClientTypeManagement@1019 : Codeunit 4;
       Step@1012 : 'Start,Provider,Settings,Finish';
       TopBannerVisible@1042 : Boolean;
       FirstStepVisible@1000 : Boolean;
@@ -288,7 +294,7 @@
       AdvancedSettingsVisible@1003 : Boolean;
       MailSettingsVisible@1002 : Boolean;
       FinalStepVisible@1015 : Boolean;
-      EmailProvider@1001 : 'Office 365,Other';
+      EmailProvider@1001 : 'Office 365,Outlook,Gmail,Yahoo,Other Email Provider';
       FinishActionEnabled@1009 : Boolean;
       BackActionEnabled@1013 : Boolean;
       NextActionEnabled@1014 : Boolean;
@@ -367,21 +373,21 @@
     LOCAL PROCEDURE ShowSettingsStep@34();
     BEGIN
       SettingsStepVisible := TRUE;
-      AdvancedSettingsVisible := EmailProvider = EmailProvider::Other;
+      AdvancedSettingsVisible := EmailProvider = EmailProvider::"Other Email Provider";
       MailSettingsVisible := Authentication = Authentication::Basic;
+      NextActionEnabled := "SMTP Server" <> '';
     END;
 
     LOCAL PROCEDURE ShowFinishStep@35();
     BEGIN
       FinalStepVisible := TRUE;
       NextActionEnabled := FALSE;
+      FinishActionEnabled := TRUE;
     END;
 
     LOCAL PROCEDURE ResetControls@1();
     BEGIN
-      FinishActionEnabled := "SMTP Server" <> '';
-      IF (Authentication = Authentication::Basic) AND (("User ID" = '') OR (Password = '')) THEN
-        FinishActionEnabled := FALSE;
+      FinishActionEnabled := FALSE;
       BackActionEnabled := TRUE;
       NextActionEnabled := TRUE;
 
@@ -393,10 +399,29 @@
 
     LOCAL PROCEDURE LoadTopBanners@40();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
+    END;
+
+    LOCAL PROCEDURE GetEmailProvider@11(VAR SMTPMailSetup@1000 : Record 409);
+    BEGIN
+      CASE TRUE OF
+        SMTPMail.IsOffice365Setup(SMTPMailSetup):
+          EmailProvider := EmailProvider::"Office 365";
+        SMTPMail.IsOutlookSetup(SMTPMailSetup):
+          EmailProvider := EmailProvider::Outlook;
+        SMTPMail.IsGmailSetup(SMTPMailSetup):
+          EmailProvider := EmailProvider::Gmail;
+        SMTPMail.IsYahooSetup(SMTPMailSetup):
+          EmailProvider := EmailProvider::Yahoo;
+        ELSE
+          EmailProvider := EmailProvider::"Other Email Provider";
+      END;
     END;
 
     BEGIN

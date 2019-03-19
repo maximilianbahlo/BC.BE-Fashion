@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,19 +39,19 @@
                 SourceExpr="Resource Nos." }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Nummernseriencode an, den Sie zum Zuweisen von Belegnummern zu Arbeitszeittabellen verwenden können.;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, den Sie zum Zuweisen von Belegnummern zu Arbeitszeitnachweisen verwenden können.;
                            ENU=Specifies the number series code you can use to assign document numbers to time sheets.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet Nos." }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den auf der Arbeitszeittabelle zu verwendenden ersten Wochentag an, standardmäßig Montag.;
+                ToolTipML=[DEU=Gibt den auf dem Arbeitszeitnachweis zu verwendenden ersten Wochentag an, standardmäßig Montag.;
                            ENU=Specifies the first weekday to use on a time sheet. The default is Monday.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet First Weekday" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob Arbeitszeittabellen auf Pro-Projekt-Basis vom für das Projekt angegebenen Benutzer genehmigt werden müssen.;
+                ToolTipML=[DEU=Gibt an, ob Arbeitszeitnachweise auf Pro-Projekt-Basis vom für das Projekt angegebenen Benutzer genehmigt werden müssen.;
                            ENU=Specifies whether time sheets must be approved on a per job basis by the user specified for the job.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Time Sheet by Job Approval" }

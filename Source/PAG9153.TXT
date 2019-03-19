@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -77,7 +77,19 @@
                 ToolTipML=[DEU=Gibt den Saldo des Bankkontos an.;
                            ENU=Specifies the balance on the bank account.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Balance }
+                SourceExpr=GLAccount.Balance;
+                OnDrillDown=VAR
+                              GLEntry@1000 : Record 17;
+                              GLAccountsFilterText@1001 : Text;
+                            BEGIN
+                              GetGLAccount;
+                              GLAccountsFilterText := GLAccount."No.";
+                              IF GLAccount.IsTotaling THEN
+                                GLAccountsFilterText := GLAccount.Totaling;
+                              GLEntry.SETFILTER("G/L Account No.",GLAccountsFilterText);
+                              PAGE.RUN(0,GLEntry);
+                            END;
+                             }
 
   }
   CODE
@@ -88,7 +100,6 @@
     LOCAL PROCEDURE GetGLAccount@1();
     BEGIN
       CLEAR(GLAccount);
-
       IF GLAccount.GET("Account No.") THEN
         GLAccount.CALCFIELDS(Balance);
     END;

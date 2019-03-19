@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,9 @@
           BEGIN
             UnapplyCostApplication("No.");
             CreateCopyDocument(Rec,SalesHeader,SalesHeader."Document Type"::"Credit Memo",FALSE);
+
+            IF SalesInvoiceLinesContainJob("No.") THEN
+              CreateAndProcessJobPlanningLines(SalesHeader);
 
             CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader);
             SetTrackInfoForCancellation(Rec);
@@ -72,7 +75,9 @@
       CreatingCreditMemoFailedNothingCreatedErr@1022 : TextConst 'DEU=Das Stornieren der Rechnung schlug aufgrund des folgenden Fehlers fehl: \\%1;ENU=Canceling the invoice failed because of the following error: \\%1.';
       ErrorType@1024 : 'IsPaid,CustomerBlocked,ItemBlocked,AccountBlocked,IsCorrected,IsCorrective,SerieNumInv,SerieNumCM,SerieNumPostCM,ItemIsReturned,FromOrder,PostingNotAllowed,LineFromOrder,WrongItemType,LineFromJob,DimErr,DimCombErr,DimCombHeaderErr,ExtDocErr,InventoryPostClosed';
       WrongDocumentTypeForCopyDocumentErr@1043 : TextConst 'DEU=Sie können diesen Belegtyp nicht korrigieren oder stornieren.;ENU=You cannot correct or cancel this type of document.';
+      CheckPrepaymentErr@1045 : TextConst 'DEU=Sie können gebuchte Vorauszahlungsrechnungen nicht korrigieren oder stornieren.\\Öffnen Sie den entsprechenden Verkaufsauftrag und wählen Sie "Vorauszahlungsgutschrift buchen" aus.;ENU=You cannot correct or cancel a posted sales prepayment invoice.\\Open the related sales order and choose the Post Prepayment Credit Memo.';
 
+    [Internal]
     PROCEDURE CancelPostedInvoice@4(VAR SalesInvoiceHeader@1000 : Record 112) : Boolean;
     BEGIN
       CancellingOnly := TRUE;
@@ -125,12 +130,50 @@
       CopyDocMgt.CopySalesDocForInvoiceCancelling(SalesInvoiceHeader."No.",SalesHeader);
     END;
 
+    [External]
     PROCEDURE CreateCreditMemoCopyDocument@16(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1001 : Record 36);
     BEGIN
       TestNoFixedAssetInSalesInvoice(SalesInvoiceHeader);
+      TestNotSalesPrepaymentlInvoice(SalesInvoiceHeader);
       CreateCopyDocument(SalesInvoiceHeader,SalesHeader,SalesHeader."Document Type"::"Credit Memo",FALSE);
     END;
 
+    LOCAL PROCEDURE CreateAndProcessJobPlanningLines@36(SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETFILTER("Job Contract Entry No.",'<>0');
+      IF SalesLine.FINDSET THEN
+        REPEAT
+          SalesLine."Job Contract Entry No." := CreateJobPlanningLine(SalesHeader,SalesLine);
+          SalesLine.MODIFY;
+        UNTIL SalesLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateJobPlanningLine@49(SalesHeader@1005 : Record 36;SalesLine@1000 : Record 37) : Integer;
+    VAR
+      FromJobPlanningLine@1001 : Record 1003;
+      ToJobPlanningLine@1002 : Record 1003;
+      JobPlanningLineInvoice@1004 : Record 1022;
+    BEGIN
+      FromJobPlanningLine.SETCURRENTKEY("Job Contract Entry No.");
+      FromJobPlanningLine.SETRANGE("Job Contract Entry No.",SalesLine."Job Contract Entry No.");
+      FromJobPlanningLine.FINDFIRST;
+
+      ToJobPlanningLine.InitFromJobPlanningLine(FromJobPlanningLine,-SalesLine.Quantity);
+      JobPlanningLineInvoice.InitFromJobPlanningLine(ToJobPlanningLine);
+      JobPlanningLineInvoice.InitFromSales(SalesHeader,SalesHeader."Posting Date",SalesLine."Line No.");
+      JobPlanningLineInvoice.INSERT;
+
+      ToJobPlanningLine.UpdateQtyToTransfer;
+      ToJobPlanningLine.INSERT;
+
+      EXIT(ToJobPlanningLine."Job Contract Entry No.");
+    END;
+
+    [Internal]
     PROCEDURE CancelPostedInvoiceStartNewInvoice@1(VAR SalesInvoiceHeader@1000 : Record 112;VAR SalesHeader@1002 : Record 36);
     BEGIN
       CancellingOnly := FALSE;
@@ -141,6 +184,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestCorrectInvoiceIsAllowed@5(VAR SalesInvoiceHeader@1000 : Record 112;Cancelling@1001 : Boolean);
     BEGIN
       CancellingOnly := Cancelling;
@@ -153,12 +197,14 @@
       TestIfInvoiceIsPaid(SalesInvoiceHeader);
       TestIfCustomerIsBlocked(SalesInvoiceHeader,SalesInvoiceHeader."Sell-to Customer No.");
       TestIfCustomerIsBlocked(SalesInvoiceHeader,SalesInvoiceHeader."Bill-to Customer No.");
+      TestIfJobPostingIsAllowed(SalesInvoiceHeader."No.");
       TestCustomerDimension(SalesInvoiceHeader,SalesInvoiceHeader."Bill-to Customer No.");
       TestDimensionOnHeader(SalesInvoiceHeader);
       TestSalesLines(SalesInvoiceHeader);
       TestIfAnyFreeNumberSeries(SalesInvoiceHeader);
       TestExternalDocument(SalesInvoiceHeader);
       TestInventoryPostingClosed(SalesInvoiceHeader);
+      TestNotSalesPrepaymentlInvoice(SalesInvoiceHeader);
     END;
 
     LOCAL PROCEDURE SetTrackInfoForCancellation@2(VAR SalesInvoiceHeader@1000 : Record 112);
@@ -169,6 +215,15 @@
       SalesCrMemoHeader.SETRANGE("Applies-to Doc. No.",SalesInvoiceHeader."No.");
       IF SalesCrMemoHeader.FINDLAST THEN
         CancelledDocument.InsertSalesInvToCrMemoCancelledDocument(SalesInvoiceHeader."No.",SalesCrMemoHeader."No.");
+    END;
+
+    LOCAL PROCEDURE SalesInvoiceLinesContainJob@35(InvoiceNo@1001 : Code[20]) : Boolean;
+    VAR
+      SalesInvoiceLine@1002 : Record 113;
+    BEGIN
+      SalesInvoiceLine.SETRANGE("Document No.",InvoiceNo);
+      SalesInvoiceLine.SETFILTER("Job No.",'<>%1','');
+      EXIT(NOT SalesInvoiceLine.ISEMPTY);
     END;
 
     LOCAL PROCEDURE TestDimensionOnHeader@15(SalesInvoiceHeader@1000 : Record 112);
@@ -223,7 +278,7 @@
                 ErrorHelperLine(ErrorType::LineFromOrder,SalesInvoiceLine);
             END;
 
-            TestSalesLineType(SalesInvoiceLine,SalesInvoiceHeader."Customer Posting Group");
+            TestSalesLineType(SalesInvoiceLine);
 
             IF SalesInvoiceLine.Type = SalesInvoiceLine.Type::Item THEN BEGIN
               IF (SalesInvoiceLine.Quantity > 0) AND (SalesInvoiceLine."Job No." = '') AND
@@ -330,6 +385,20 @@
         ErrorHelperHeader(ErrorType::SerieNumInv,SalesInvoiceHeader);
     END;
 
+    LOCAL PROCEDURE TestIfJobPostingIsAllowed@32(SalesInvoiceNo@1000 : Code[20]);
+    VAR
+      SalesInvoiceLine@1001 : Record 113;
+      Job@1002 : Record 167;
+    BEGIN
+      SalesInvoiceLine.SETFILTER("Document No.",SalesInvoiceNo);
+      SalesInvoiceLine.SETFILTER("Job No.",'<>%1','');
+      IF SalesInvoiceLine.FINDSET THEN
+        REPEAT
+          Job.GET(SalesInvoiceLine."Job No.");
+          Job.TestBlocked;
+        UNTIL SalesInvoiceLine.NEXT = 0;
+    END;
+
     LOCAL PROCEDURE TestExternalDocument@8(SalesInvoiceHeader@1000 : Record 112);
     VAR
       SalesReceivablesSetup@1001 : Record 311;
@@ -349,23 +418,15 @@
         ErrorHelperHeader(ErrorType::InventoryPostClosed,SalesInvoiceHeader);
     END;
 
-    LOCAL PROCEDURE TestSalesLineType@19(SalesInvoiceLine@1000 : Record 113;CustPostingGroupCode@1001 : Code[10]);
+    LOCAL PROCEDURE TestSalesLineType@19(SalesInvoiceLine@1000 : Record 113);
     BEGIN
-      IF SalesInvoiceLine."Job No." = '' THEN BEGIN
-        IF SalesInvoiceLine.Type IN [SalesInvoiceLine.Type::" ",SalesInvoiceLine.Type::Item] THEN
-          EXIT;
-        IF IsInvRndAccount(CustPostingGroupCode,SalesInvoiceLine) THEN
-          EXIT;
-      END ELSE BEGIN
-        IF SalesInvoiceLine.Type IN [SalesInvoiceLine.Type::" ",
-                                     SalesInvoiceLine.Type::Item,
-                                     SalesInvoiceLine.Type::"G/L Account",
-                                     SalesInvoiceLine.Type::Resource]
-        THEN
-          EXIT;
-      END;
+      IF SalesInvoiceLine.IsCancellationSupported THEN
+        EXIT;
 
-      ErrorHelperLine(ErrorType::WrongItemType,SalesInvoiceLine)
+      IF (SalesInvoiceLine."Job No." <> '') AND (SalesInvoiceLine.Type = SalesInvoiceLine.Type::Resource) THEN
+        EXIT;
+
+      ErrorHelperLine(ErrorType::WrongItemType,SalesInvoiceLine);
     END;
 
     LOCAL PROCEDURE TestGenPostingSetup@20(SalesInvoiceLine@1000 : Record 113);
@@ -387,7 +448,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TestCustomerPostingGroup@27(SalesInvoiceLine@1000 : Record 113;CustomerPostingGr@1002 : Code[10]);
+    LOCAL PROCEDURE TestCustomerPostingGroup@27(SalesInvoiceLine@1000 : Record 113;CustomerPostingGr@1002 : Code[20]);
     VAR
       CustomerPostingGroup@1001 : Record 92;
     BEGIN
@@ -440,6 +501,12 @@
         ERROR(FixedAssetNotPossibleToCreateCreditMemoErr);
     END;
 
+    LOCAL PROCEDURE TestNotSalesPrepaymentlInvoice@37(SalesInvoiceHeader@1001 : Record 112);
+    BEGIN
+      IF SalesInvoiceHeader."Prepayment Invoice" THEN
+        ERROR(CheckPrepaymentErr);
+    END;
+
     LOCAL PROCEDURE IsCommentLine@18(SalesInvoiceLine@1000 : Record 113) : Boolean;
     BEGIN
       EXIT((SalesInvoiceLine.Type = SalesInvoiceLine.Type::" ") OR (SalesInvoiceLine."No." = ''));
@@ -452,17 +519,6 @@
       SalesCrMemoHeader.SETRANGE("Applies-to Doc. Type",SalesCrMemoHeader."Applies-to Doc. Type"::Invoice);
       SalesCrMemoHeader.SETRANGE("Applies-to Doc. No.",InvNo);
       EXIT(SalesCrMemoHeader.ISEMPTY);
-    END;
-
-    LOCAL PROCEDURE IsInvRndAccount@32(CustPostingGroupCode@1000 : Code[10];SalesInvLine@1003 : Record 113) : Boolean;
-    VAR
-      CustPostingGroup@1001 : Record 92;
-    BEGIN
-      IF SalesInvLine.Type <> SalesInvLine.Type::"G/L Account" THEN
-        EXIT(FALSE);
-
-      CustPostingGroup.GET(CustPostingGroupCode);
-      EXIT((CustPostingGroup."Invoice Rounding Account" = SalesInvLine."No.") AND SalesInvLine."System-Created Entry");
     END;
 
     LOCAL PROCEDURE UnapplyCostApplication@25(InvNo@1000 : Code[20]);

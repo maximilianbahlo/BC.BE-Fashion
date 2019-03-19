@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,10 +15,20 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Account Schedule Name;Code10       ;CaptionML=[DEU=Kontenschemaname;
-                                                              ENU=Account Schedule Name] }
-    { 3   ;   ;Column Layout Name  ;Code10        ;CaptionML=[DEU=Spaltenlayoutname;
-                                                              ENU=Column Layout Name] }
+    { 2   ;   ;Account Schedule Name;Code10       ;TableRelation="Acc. Schedule Name".Name;
+                                                   OnValidate=BEGIN
+                                                                IF xRec."Account Schedule Name" <> "Account Schedule Name" THEN
+                                                                  IF AccScheduleName.GET("Account Schedule Name") THEN
+                                                                    VALIDATE("Column Layout Name",AccScheduleName."Default Column Layout");
+                                                              END;
+
+                                                   CaptionML=[DEU=Kontenschemaname;
+                                                              ENU=Account Schedule Name];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Column Layout Name  ;Code10        ;TableRelation="Column Layout Name".Name;
+                                                   CaptionML=[DEU=Spaltenlayoutname;
+                                                              ENU=Column Layout Name];
+                                                   NotBlank=Yes }
   }
   KEYS
   {
@@ -29,6 +39,8 @@
   }
   CODE
   {
+    VAR
+      AccScheduleName@1001 : Record 84;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
     VAR
       ExpOvhdCost@1001 : Decimal;
 
+    [External]
     PROCEDURE ResourceCostPerUnit@44(No@1005 : Code[20];VAR DirUnitCost@1004 : Decimal;VAR IndirCostPct@1003 : Decimal;VAR OvhdRate@1002 : Decimal;VAR UnitCost@1001 : Decimal);
     VAR
       Resource@1000 : Record 156;
@@ -30,7 +31,8 @@
       UnitCost := Resource."Unit Cost";
     END;
 
-    PROCEDURE RoutingCostPerUnit@7(Type@1000 : 'Work Center,Machine Center, ';No@1001 : Code[20];VAR DirUnitCost@1002 : Decimal;VAR IndirCostPct@1003 : Decimal;VAR OvhdRate@1004 : Decimal;VAR UnitCost@1005 : Decimal;VAR UnitCostCalculation@1006 : 'Time,Unit');
+    [External]
+    PROCEDURE RoutingCostPerUnit@7(Type@1000 : 'Work Center,Machine Center';No@1001 : Code[20];VAR DirUnitCost@1002 : Decimal;VAR IndirCostPct@1003 : Decimal;VAR OvhdRate@1004 : Decimal;VAR UnitCost@1005 : Decimal;VAR UnitCostCalculation@1006 : 'Time,Unit');
     VAR
       WorkCenter@1007 : Record 99000754;
       MachineCenter@1008 : Record 99000758;
@@ -44,7 +46,8 @@
       RoutingCostPerUnit2(Type,DirUnitCost,IndirCostPct,OvhdRate,UnitCost,UnitCostCalculation,WorkCenter,MachineCenter);
     END;
 
-    PROCEDURE RoutingCostPerUnit2@20(Type@1000 : 'Work Center,Machine Center, ';VAR DirUnitCost@1002 : Decimal;VAR IndirCostPct@1003 : Decimal;VAR OvhdRate@1004 : Decimal;VAR UnitCost@1005 : Decimal;VAR UnitCostCalculation@1006 : 'Time,Unit';WorkCenter@1009 : Record 99000754;MachineCenter@1010 : Record 99000758);
+    [External]
+    PROCEDURE RoutingCostPerUnit2@20(Type@1000 : 'Work Center,Machine Center';VAR DirUnitCost@1002 : Decimal;VAR IndirCostPct@1003 : Decimal;VAR OvhdRate@1004 : Decimal;VAR UnitCost@1005 : Decimal;VAR UnitCostCalculation@1006 : 'Time,Unit';WorkCenter@1009 : Record 99000754;MachineCenter@1010 : Record 99000758);
     BEGIN
       UnitCostCalculation := UnitCostCalculation::Time;
       CASE Type OF
@@ -71,6 +74,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcShareOfTotalCapCost@8(ProdOrderLine@1000 : Record 5406;VAR ShareOfTotalCapCost@1002 : Decimal);
     VAR
       Qty@1001 : Decimal;
@@ -96,6 +100,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcProdOrderLineStdCost@16(ProdOrderLine@1000 : Record 5406;CurrencyFactor@1007 : Decimal;RndgPrec@1006 : Decimal;VAR StdMatCost@1005 : Decimal;VAR StdCapDirCost@1004 : Decimal;VAR StdSubDirCost@1008 : Decimal;VAR StdCapOvhdCost@1003 : Decimal;VAR StdMfgOvhdCost@1002 : Decimal);
     VAR
       Item@1001 : Record 27;
@@ -130,6 +135,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcProdOrderLineExpCost@15(ProdOrderLine@1001 : Record 5406;ShareOfTotalCapCost@1009 : Decimal;VAR ExpMatCost@1010 : Decimal;VAR ExpCapDirCost@1008 : Decimal;VAR ExpSubDirCost@1007 : Decimal;VAR ExpCapOvhdCost@1006 : Decimal;VAR ExpMfgOvhdCost@1002 : Decimal);
     VAR
       WorkCenter@1005 : Record 99000754;
@@ -184,6 +190,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcProdOrderLineActCost@22(ProdOrderLine@1000 : Record 5406;VAR ActMatCost@1018 : Decimal;VAR ActCapDirCost@1007 : Decimal;VAR ActSubDirCost@1020 : Decimal;VAR ActCapOvhdCost@1008 : Decimal;VAR ActMfgOvhdCost@1010 : Decimal;VAR ActMatCostCostACY@1019 : Decimal;VAR ActCapDirCostACY@1016 : Decimal;VAR ActSubDirCostACY@1006 : Decimal;VAR ActCapOvhdCostACY@1015 : Decimal;VAR ActMfgOvhdCostACY@1013 : Decimal);
     VAR
       TempSourceInvtAdjmtEntryOrder@1027 : TEMPORARY Record 5896;
@@ -222,6 +229,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcProdOrderExpCapNeed@17(ProdOrder@1001 : Record 5405;DrillDown@1002 : Boolean) : Decimal;
     VAR
       ProdOrderRtngLine@1003 : Record 5409;
@@ -281,6 +289,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE CalcProdOrderActTimeUsed@19(ProdOrder@1001 : Record 5405;DrillDown@1002 : Boolean) : Decimal;
     VAR
       CapLedgEntry@1003 : Record 5832;
@@ -331,6 +340,7 @@
         CapacityLedgerEntry."Cap. Unit of Measure Code" := WorkCenter."Unit of Measure Code";
     END;
 
+    [External]
     PROCEDURE CalcOutputQtyBaseOnPurchOrder@6(ProdOrderLine@1000 : Record 5406;ProdOrderRtngLine@1001 : Record 5409) : Decimal;
     VAR
       PurchLine@1002 : Record 39;
@@ -359,6 +369,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcActOutputQtyBase@5(ProdOrderLine@1000 : Record 5406;ProdOrderRtngLine@1001 : Record 5409) : Decimal;
     VAR
       CapLedgEntry@1002 : Record 5832;
@@ -380,6 +391,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcActOperOutputAndScrap@13(ProdOrderLine@1002 : Record 5406;ProdOrderRtngLine@1001 : Record 5409) OutputQtyBase : Decimal;
     VAR
       CapLedgEntry@1000 : Record 5832;
@@ -405,6 +417,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcActNeededQtyBase@18(ProdOrderLine@1000 : Record 5406;ProdOrderComp@1001 : Record 5407;OutputQtyBase@1004 : Decimal) : Decimal;
     VAR
       CompQtyBasePerMfgQtyBase@1002 : Decimal;
@@ -413,6 +426,7 @@
       EXIT(CalcQtyAdjdForBOMScrap(OutputQtyBase * CompQtyBasePerMfgQtyBase,ProdOrderComp."Scrap %"));
     END;
 
+    [External]
     PROCEDURE CalcActTimeAndQtyBase@25(ProdOrderLine@1007 : Record 5406;OperationNo@1000 : Code[10];VAR ActRunTime@1004 : Decimal;VAR ActSetupTime@1003 : Decimal;VAR ActOutputQty@1002 : Decimal;VAR ActScrapQty@1001 : Decimal);
     VAR
       CapLedgEntry@1005 : Record 5832;
@@ -439,6 +453,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCompItemQtyBase@12(ProdBOMComponent@1000 : Record 99000772;CalculationDate@1008 : Date;MfgItemQtyBase@1001 : Decimal;RtngNo@1002 : Code[20];AdjdForRtngScrap@1003 : Boolean) : Decimal;
     VAR
       RtngLine@1004 : Record 99000764;
@@ -454,6 +469,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCostTime@3(MfgItemQtyBase@1001 : Decimal;SetupTime@1002 : Decimal;SetupTimeUOMCode@1003 : Code[10];RunTime@1004 : Decimal;RunTimeUOMCode@1005 : Code[10];RtngLotSize@1006 : Decimal;ScrapFactorPctAccum@1007 : Decimal;FixedScrapQtyAccum@1008 : Decimal;WorkCenterNo@1009 : Code[20];UnitCostCalculation@1010 : 'Time,Unit';CostInclSetup@1011 : Boolean;ConcurrentCapacities@1014 : Decimal) CostTime@1000 : Decimal;
     VAR
       CalendarMgt@1012 : Codeunit 99000755;
@@ -490,36 +506,43 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcQtyAdjdForBOMScrap@4(Qty@1000 : Decimal;ScrapPct@1001 : Decimal) : Decimal;
     BEGIN
       EXIT(Qty * (1 + ScrapPct / 100));
     END;
 
+    [External]
     PROCEDURE CalcQtyAdjdForRoutingScrap@1(Qty@1000 : Decimal;ScrapFactorPctAccum@1001 : Decimal;FixedScrapQtyAccum@1002 : Decimal) : Decimal;
     BEGIN
       EXIT(Qty * (1 + ScrapFactorPctAccum) + FixedScrapQtyAccum);
     END;
 
+    [External]
     PROCEDURE CalcDirCost@11(Cost@1000 : Decimal;OvhdCost@1001 : Decimal;VarPurchCost@1002 : Decimal) : Decimal;
     BEGIN
       EXIT(Cost - OvhdCost - VarPurchCost);
     END;
 
+    [External]
     PROCEDURE CalcDirUnitCost@21(UnitCost@1000 : Decimal;OvhdRate@1001 : Decimal;IndirCostPct@1002 : Decimal) : Decimal;
     BEGIN
       EXIT((UnitCost - OvhdRate) / (1 + IndirCostPct / 100));
     END;
 
+    [External]
     PROCEDURE CalcOvhdCost@10(DirCost@1000 : Decimal;IndirCostPct@1001 : Decimal;OvhdRate@1002 : Decimal;QtyBase@1003 : Decimal) : Decimal;
     BEGIN
       EXIT(DirCost * IndirCostPct / 100 + OvhdRate * QtyBase);
     END;
 
+    [External]
     PROCEDURE CalcUnitCost@14(DirCost@1000 : Decimal;IndirCostPct@1001 : Decimal;OvhdRate@1002 : Decimal;RndgPrec@1003 : Decimal) : Decimal;
     BEGIN
       EXIT(ROUND(DirCost * (1 + IndirCostPct / 100) + OvhdRate,RndgPrec));
     END;
 
+    [External]
     PROCEDURE FindRountingLine@35(VAR RoutingLine@1001 : Record 99000764;ProdBOMLine@1000 : Record 99000772;CalculationDate@1002 : Date;RoutingNo@1003 : Code[20]) RecFound : Boolean;
     VAR
       VersionMgt@1004 : Codeunit 99000756;
@@ -543,6 +566,7 @@
       EXIT(RecFound);
     END;
 
+    [External]
     PROCEDURE GetRndgSetup@2(VAR GLSetup@1000 : Record 98;VAR Currency@1001 : Record 4;VAR RndgSetupRead@1002 : Boolean);
     BEGIN
       IF RndgSetupRead THEN
@@ -558,6 +582,7 @@
       RndgSetupRead := TRUE;
     END;
 
+    [External]
     PROCEDURE TransferCost@9(VAR Cost@1000 : Decimal;VAR UnitCost@1001 : Decimal;SrcCost@1002 : Decimal;Qty@1003 : Decimal;UnitAmtRndgPrec@1004 : Decimal);
     BEGIN
       Cost := SrcCost;
@@ -565,6 +590,7 @@
         UnitCost := ROUND(Cost / Qty,UnitAmtRndgPrec);
     END;
 
+    [External]
     PROCEDURE SplitItemLedgerEntriesExist@24(VAR TempItemLedgEntry@1002 : TEMPORARY Record 32;QtyBase@1004 : Decimal;ItemLedgEntryNo@1000 : Integer) : Boolean;
     VAR
       ItemLedgEntry@1001 : Record 32;
@@ -606,6 +632,7 @@
           (Quantity = "Invoiced Quantity"));
     END;
 
+    [External]
     PROCEDURE CalcSalesLineCostLCY@32(SalesLine@1000 : Record 37;QtyType@1005 : 'General,Invoicing') TotalAdjCostLCY : Decimal;
     VAR
       PostedQtyBase@1001 : Decimal;
@@ -816,6 +843,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcSalesInvLineCostLCY@23(SalesInvLine@1000 : Record 113) AdjCostLCY : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -832,6 +860,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcSalesCrMemoLineCostLCY@81(SalesCrMemoLine@1002 : Record 115) AdjCostLCY : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -848,6 +877,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcServCrMemoLineCostLCY@41(ServCrMemoLine@1002 : Record 5995) AdjCostLCY : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -864,6 +894,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCustLedgAdjmtCostLCY@28(CustLedgEntry@1000 : Record 21) : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -889,6 +920,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCustAdjmtCostLCY@27(VAR Customer@1000 : Record 18) : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -907,6 +939,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCustLedgActualCostLCY@128(CustLedgEntry@1000 : Record 21) : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -932,6 +965,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCustActualCostLCY@127(VAR Customer@1000 : Record 18) CostAmt : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -959,6 +993,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE NonInvtblCostAmt@29(VAR Customer@1001 : Record 18) : Decimal;
     VAR
       ValueEntry@1002 : Record 5802;
@@ -974,6 +1009,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SumValueEntriesCostAmt@30(VAR ValueEntry@1000 : Record 5802) CostAmt : Decimal;
     BEGIN
       WITH ValueEntry DO
@@ -984,6 +1020,7 @@
       EXIT(CostAmt);
     END;
 
+    [External]
     PROCEDURE GetDocType@26(TableNo@1000 : Integer) : Integer;
     VAR
       ItemLedgEntry@1001 : Record 32;
@@ -1015,6 +1052,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE CalcServLineCostLCY@39(ServLine@1000 : Record 5902;QtyType@1005 : 'General,Invoicing,Shipping,Consuming,ServLineItems,ServLineResources,ServLineCosts') TotalAdjCostLCY : Decimal;
     VAR
       PostedQtyBase@1001 : Decimal;
@@ -1119,6 +1157,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcServInvLineCostLCY@40(ServInvLine@1000 : Record 5993) AdjCostLCY : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
@@ -1135,6 +1174,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AdjustForRevNegCon@42(VAR ActMatCost@1000 : Decimal;VAR ActMatCostCostACY@1001 : Decimal;VAR ItemLedgEntry@1002 : Record 32);
     VAR
       ValueEntry@1003 : Record 5802;

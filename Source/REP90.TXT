@@ -2,19 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Konsol. von DB importieren;
-               ENU=Import Consolidation from DB];
+    CaptionML=[DEU=Konsolidierungsbericht;
+               ENU=Consolidation Report];
     ProcessingOnly=Yes;
     OnPreReport=BEGIN
                   DimSelectionBuf.CompareDimText(
                     3,REPORT::"Import Consolidation from DB",'',ColumnDim,Text020);
                 END;
+
+    OnPostReport=BEGIN
+                   COMMIT;
+                   REPORT.RUN(REPORT::"Consolidated Trial Balance");
+                 END;
 
   }
   DATASET
@@ -198,6 +203,11 @@
     {
       SaveValues=Yes;
       OnOpenPage=BEGIN
+                   IF ConsolidStartDate = 0D THEN
+                     ConsolidStartDate := WORKDATE;
+                   IF ConsolidEndDate = 0D THEN
+                     ConsolidEndDate := WORKDATE;
+
                    IF ParentCurrencyCode = '' THEN BEGIN
                      GLSetup.GET;
                      ParentCurrencyCode := GLSetup."LCY Code";
@@ -222,6 +232,9 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Startdatum an.;
+                             ENU=Specifies the starting date.];
+                  ApplicationArea=#Suite;
                   ClosingDates=Yes;
                   SourceExpr=ConsolidStartDate }
 
@@ -229,6 +242,9 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum an.;
+                             ENU=Specifies the ending date.];
+                  ApplicationArea=#Suite;
                   ClosingDates=Yes;
                   SourceExpr=ConsolidEndDate }
 
@@ -239,6 +255,9 @@
       { 7   ;3   ;Field     ;
                   CaptionML=[DEU=Dimensionen kopieren;
                              ENU=Copy Dimensions];
+                  ToolTipML=[DEU=Gibt an, ob die Posten beim Transfer nach Dimensionen klassifiziert werden sollen.;
+                             ENU=Specifies if you want the entries to be classified by dimensions when they are transferred.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -250,11 +269,17 @@
                   Name=DocumentNo;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die FIBU-Belegnummer an.;
+                             ENU=Specifies the G/L document number.];
+                  ApplicationArea=#Suite;
                   SourceExpr=GLDocNo }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Übergeordneter Währungscode;
                              ENU=Parent Currency Code];
+                  ToolTipML=[DEU=Gibt den übergeordneten Währungscode an.;
+                             ENU=Specifies the parent currency code.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ParentCurrencyCode }
 
     }

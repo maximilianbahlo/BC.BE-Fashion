@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       DebuggerUrlTok@1008 : TextConst '@@@={Locked};DEU=debug;ENU=debug';
       ClientAddinDescriptionTxt@1009 : TextConst '@@@=%1 - product name;DEU=%1-Codeviewer-Steuerungs-Add-In;ENU=%1 Code Viewer control add-in';
 
+    [Internal]
     PROCEDURE OpenDebuggerTaskPage@2();
     BEGIN
       IF NOT CodeViewerControlRegistered THEN BEGIN
@@ -54,6 +55,7 @@
         DebuggerTaskPage.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ProcessDebuggerBreak@3(ErrorMessage@1000 : Text);
     BEGIN
       LastErrorMessage := ErrorMessage;
@@ -71,6 +73,7 @@
         ERROR(Text000Err);
     END;
 
+    [External]
     PROCEDURE GetLastErrorMessage@4(VAR IsNew@1000 : Boolean) Message : Text;
     BEGIN
       Message := LastErrorMessage;
@@ -78,11 +81,13 @@
       LastErrorMesssageIsNew := FALSE;
     END;
 
+    [External]
     PROCEDURE RefreshDebuggerTaskPage@1();
     BEGIN
       DebuggerTaskPage.ACTIVATE(TRUE);
     END;
 
+    [External]
     PROCEDURE AddWatch@5(Path@1000 : Text[1024];Refresh@1002 : Boolean);
     VAR
       DebuggerWatch@1001 : Record 2000000104;
@@ -130,6 +135,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE RemoveQuotes@7(Variable@1000 : Text[1024]) VarWithoutQuotes : Text[1024];
     BEGIN
       IF Variable = '' THEN
@@ -182,6 +188,7 @@
       EXIT(LOWERCASE(CurrentContext) = LOWERCASE(Record));
     END;
 
+    [External]
     PROCEDURE ShouldBeInTooltip@10(Path@1000 : Text[1024];LeftContext@1001 : Text) : Boolean;
     BEGIN
       EXIT((STRPOS(Path,'."<Globals>"') = 0) AND (STRPOS(Path,'.Keys.') = 0) AND
@@ -189,36 +196,43 @@
         IsInRecordContext(Path,LeftContext));
     END;
 
+    [Internal]
     PROCEDURE GetDebuggedSession@11(VAR DebuggedSessionRec@1000 : Record 2000000110);
     BEGIN
       DebuggedSessionRec := DebuggedSession;
     END;
 
+    [External]
     PROCEDURE SetDebuggedSession@12(DebuggedSessionRec@1000 : Record 2000000110);
     BEGIN
       DebuggedSession := DebuggedSessionRec;
     END;
 
+    [External]
     PROCEDURE SetRunningCodeAction@13();
     BEGIN
       ActionState := ActionState::RunningCodeAction;
     END;
 
+    [External]
     PROCEDURE SetCodeTrackingAction@16();
     BEGIN
       ActionState := ActionState::CodeTrackingAction;
     END;
 
+    [External]
     PROCEDURE IsBreakAfterRunningCodeAction@14() : Boolean;
     BEGIN
       EXIT(ActionState = ActionState::BreakAfterRunningCodeAction);
     END;
 
+    [External]
     PROCEDURE IsBreakAfterCodeTrackingAction@17() : Boolean;
     BEGIN
       EXIT(ActionState = ActionState::BreakAfterCodeTrackingAction);
     END;
 
+    [External]
     PROCEDURE ResetActionState@15();
     BEGIN
       ActionState := ActionState::None;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,11 @@
                                                               ENU=Text Padding Required] }
     { 16  ;   ;Pad Character       ;Text1         ;CaptionML=[DEU=Füllzeichen;
                                                               ENU=Pad Character] }
+    { 17  ;   ;Justification       ;Option        ;CaptionML=[DEU=Ausrichtung;
+                                                              ENU=Justification];
+                                                   OptionCaptionML=[DEU=Rechts,Links;
+                                                                    ENU=Right,Left];
+                                                   OptionString=Right,Left }
   }
   KEYS
   {
@@ -88,6 +93,7 @@
     VAR
       DeleteFieldMappingQst@1001 : TextConst 'DEU=Das Element des Typs "%1", das Sie löschen möchten, wird für Elemente des Typs "%2" verwendet, die ebenfalls gelöscht werden. \\Möchten Sie fortfahren?;ENU=The %1 that you are about to delete is used for one or more %2, which will also be deleted. \\Do you want to continue?';
 
+    [External]
     PROCEDURE InsertRec@7(DataExchDefCode@1000 : Code[20];DataExchLineDefCode@1007 : Code[20];ColumnNo@1001 : Integer;NewName@1002 : Text[250];NewShow@1003 : Boolean;DataType@1004 : Option;DataTypeFormatting@1005 : Text[100];DataFormattingCulture@1006 : Text[10];NewDescription@1008 : Text[50]);
     BEGIN
       INIT;
@@ -103,6 +109,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecForExport@2(DataExchDefCode@1000 : Code[20];DataExchLineDefCode@1002 : Code[20];ColumnNo@1001 : Integer;NewName@1003 : Text[250];DataType@1005 : Option;DataFormat@1006 : Text[100];NewLength@1009 : Integer;NewConstant@1004 : Text[30]);
     BEGIN
       INIT;
@@ -117,6 +124,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecForImport@3(DataExchDefCode@1020 : Code[20];DataExchLineDefCode@1019 : Code[20];ColumnNo@1018 : Integer;NewName@1017 : Text[250];NewDescription@1016 : Text[50];NewShow@1015 : Boolean;DataType@1014 : Option;DataFormat@1013 : Text[100];DataFormattingCulture@1012 : Text[10]);
     BEGIN
       INIT;
@@ -132,6 +140,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE ValidateRec@1();
     VAR
       DataExchDef@1000 : Record 1222;
@@ -151,6 +160,7 @@
         TESTFIELD("Data Formatting Culture");
     END;
 
+    [External]
     PROCEDURE IsDataFormatRequired@12() : Boolean;
     VAR
       DataExchDef@1000 : Record 1222;
@@ -170,6 +180,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsDataFormattingCultureRequired@4() : Boolean;
     VAR
       DataExchDef@1000 : Record 1222;
@@ -196,6 +207,7 @@
       EXIT(DataExchDef."File Type" = DataExchDef."File Type"::Json);
     END;
 
+    [External]
     PROCEDURE SetXMLDataFormattingValues@21(SimpleDataType@1000 : Text);
     VAR
       DataExchColDef@1001 : Record 1223;
@@ -211,6 +223,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE IsOfDataLine@10() : Boolean;
     VAR
       DataExchLineDef@1000 : Record 1227;

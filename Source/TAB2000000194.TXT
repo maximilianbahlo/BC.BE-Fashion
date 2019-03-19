@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -20,7 +20,7 @@
                                                               ENU=Sequence Number] }
     { 3   ;   ;Subscription ID     ;Text150       ;CaptionML=[DEU=Abonnement-ID;
                                                               ENU=Subscription ID] }
-    { 4   ;   ;Resource ID         ;Text200       ;CaptionML=[DEU=Ressourcen-ID;
+    { 4   ;   ;Resource ID         ;Text250       ;CaptionML=[DEU=Ressourcen-ID;
                                                               ENU=Resource ID] }
     { 5   ;   ;Change Type         ;Text50        ;CaptionML=[DEU=Art ändern;
                                                               ENU=Change Type] }

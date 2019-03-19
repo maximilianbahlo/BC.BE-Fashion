@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -296,24 +296,12 @@
                                                    CaptionML=[DEU=Version Number;
                                                               ENU=Version Number];
                                                    Description=Version number of the invoice product line item. }
-    { 48  ;   ;OwningUser          ;GUID          ;ExternalName=owninguser;
-                                                   ExternalType=Uniqueidentifier;
-                                                   ExternalAccess=Read;
-                                                   CaptionML=[DEU=Owning User;
-                                                              ENU=Owning User];
-                                                   Description=Unique identifier of the user who owns the invoice product line item. }
     { 49  ;   ;InvoiceIsPriceLocked;Boolean       ;ExternalName=invoiceispricelocked;
                                                    ExternalType=Boolean;
                                                    ExternalAccess=Read;
                                                    CaptionML=[DEU=Invoice Is Price Locked;
                                                               ENU=Invoice Is Price Locked];
                                                    Description=Information about whether invoice product pricing is locked. }
-    { 50  ;   ;OwningBusinessUnit  ;GUID          ;ExternalName=owningbusinessunit;
-                                                   ExternalType=Uniqueidentifier;
-                                                   ExternalAccess=Read;
-                                                   CaptionML=[DEU=Owning Business Unit;
-                                                              ENU=Owning Business Unit];
-                                                   Description=Unique identifier of the business unit that owns the invoice product line item. }
     { 51  ;   ;ExchangeRate        ;Decimal       ;ExternalName=exchangerate;
                                                    ExternalType=Decimal;
                                                    ExternalAccess=Read;

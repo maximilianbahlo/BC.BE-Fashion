@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -129,6 +129,9 @@
     { 43  ;   ;IC General Journal  ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=IC-Fibu Buch.-Blatt;
                                                               ENU=IC General Journal] }
+    { 44  ;   ;Unapplied Empl. Entry Appln.;Code10;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Ni. gebucht. Mitarbeiterposten-Ausgl.;
+                                                              ENU=Unapplied Empl. Entry Appln.] }
     { 45  ;   ;Unapplied Sales Entry Appln.;Code10;TableRelation="Source Code";
                                                    CaptionML=[DEU=Ni. gebucht. VK-Posten-Ausgl.;
                                                               ENU=Unapplied Sales Entry Appln.] }
@@ -139,6 +142,9 @@
     { 47  ;   ;Reversal            ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=Storno;
                                                               ENU=Reversal] }
+    { 48  ;   ;Employee Entry Application;Code10  ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Mitarbeiterpostenausgleich;
+                                                              ENU=Employee Entry Application] }
     { 49  ;   ;Payment Reconciliation Journal;Code10;
                                                    TableRelation="Source Code";
                                                    CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blatt;
@@ -238,7 +244,7 @@
                                                    CaptionML=[DEU=Lagerplatzposten kompr.;
                                                               ENU=Compress Whse. Entries] }
     { 5005270;;Delivery Reminder   ;Code10        ;TableRelation="Source Code";
-                                                   CaptionML=[DEU=Lieferanmahnung;
+                                                   CaptionML=[DEU=Lieferbenachrichtigung;
                                                               ENU=Delivery Reminder] }
     { 5005350;;Phys. Invt. Order   ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=Inventurauftrag;

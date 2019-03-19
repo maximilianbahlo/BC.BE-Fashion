@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -35,6 +35,9 @@
       { 28      ;1   ;Action    ;
                       CaptionML=[DEU=Warnungen anzeigen;
                                  ENU=Show Warnings];
+                      ToolTipML=[DEU=Zeigt Details über Engpässe an.;
+                                 ENU=View details about bottlenecks.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ErrorLog;
@@ -48,6 +51,9 @@
       { 42      ;1   ;Action    ;
                       CaptionML=[DEU=Stückliste - Kostenanteilsverteilung;
                                  ENU=BOM Cost Share Distribution];
+                      ToolTipML=[DEU=Zeigt eine Grafik der Kostenverteilung in einer zugehörigen Stückliste eines montierten oder gefertigten Artikels an. Das erste Diagramm zeigt den Gesamteinstandspreis der übergeordneten Artikelkomponenten und Arbeitsressourcen in bis zu fünf verschiedene Kostenanteile unterteilt. Das Kreisdiagramm "Nach Material/Arbeit" zeigt die proportionale Verteilung der übergeordneten Material- und Arbeitskosten des Artikels sowie dessen Produktionsgemeinkosten. Der Kostenanteil enthält die Materialkosten. Der Arbeitskostenanteil enthält Kapazität, Kapazitätsgemeinkosten und Fremdarbeitskosten. Das Kreisdiagramm "Nach direkt/indirekt" zeigt die proportionale Verteilung der übergeordneten direkten und indirekten Artikelkosten. Der direkte Kostenanteil enthält die Material-, Kapazitäts- und Fremdarbeitskosten des Artikels.;
+                                 ENU=Get a graphical overview of how an assembled or produced item's cost is distributed through its BOM. The first chart shows the total unit cost of the parent item's components and labor resources broken down in up to five different cost shares. The pie chart labeled By Material/Labor shows the proportional distribution between the parent item's material and labor costs, as well as its own manufacturing overhead. The material cost share includes the item's material costs. The labor cost share includes capacity, capacity overhead and subcontracted costs. The pie chart labeled By Direct/Indirect shows the proportional distribution between the parent item's direct and indirect costs. The direct cost share includes the item's material, capacity, and subcontracted costs.];
+                      ApplicationArea=#Assembly;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -72,7 +78,8 @@
                 CaptionML=[DEU=Artikelfilter;
                            ENU=Item Filter];
                 ToolTipML=[DEU=Gibt die Artikel an, die im Fenster "Stücklisten-Kostenanteile" angezeigt werden.;
-                           ENU=Specifies the items shown in the BOM Cost Shares window.];
+                           ENU=Specifies the items that are shown in the BOM Cost Shares window.];
+                ApplicationArea=#Assembly;
                 SourceExpr=ItemFilter;
                 OnValidate=BEGIN
                              RefreshPage;
@@ -102,13 +109,15 @@
                 GroupType=Repeater }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Position des Artikels in der Stücklistenhierarchie an. Artikel auf einer niedrigeren Ebene werden unter den übergeordneten Artikeln eingerückt.;
-                           ENU=Specifies the item's position in the BOM hierarchy. Lower-level items are indented under their parents.];
+                ToolTipML=[DEU=Gibt die Position des Artikels in der Stücklistenstruktur an. Artikel auf einer niedrigeren Ebene werden unter den übergeordneten Artikeln eingerückt.;
+                           ENU=Specifies the item's position in the BOM structure. Lower-level items are indented under their parents.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Type }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
-                           ENU=Specifies the number of the item.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Assembly;
                 SourceExpr="No.";
                 Editable=FALSE;
                 Style=Strong;
@@ -117,6 +126,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
                            ENU=Specifies the item's description.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Description;
                 Editable=FALSE;
                 Style=Strong;
@@ -125,8 +135,9 @@
     { 30  ;2   ;Field     ;
                 CaptionML=[DEU=Warnung;
                            ENU=Warning];
-                ToolTipML=[DEU=Gibt an, ob die Stücklistenzeile Einrichtungs- oder Datenprobleme aufweist.;
-                           ENU=Specifies if the BOM line has setup or data issues.];
+                ToolTipML=[DEU=Gibt an, ob das Feld ausgewählt werden kann, um das Fenster "Stücklistenwarnung - Protokoll" zu öffnen und eine Beschreibung des Problems anzuzeigen.;
+                           ENU=Specifies if the field can be chosen to open the BOM Warning Log window to see a description of the issue.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr=HasWarning;
                 Editable=FALSE;
@@ -141,72 +152,88 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Variantencode an, den Sie im Feld "Variantenfilter" im Fenster "Artikelverfügbarkeit nach Stücklistenebene" eingegeben haben.;
                            ENU=Specifies the variant code that you entered in the Variant Filter field in the Item Availability by BOM Level window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um eine Einheit des übergeordneten Artikels zu montieren oder herzustellen.;
                            ENU=Specifies how many units of the component are required to assemble or produce one unit of the parent.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 SourceExpr="Qty. per Parent" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um eine Einheit des Artikels auf der höchsten Ebene zu montieren oder herzustellen.;
                            ENU=Specifies how many units of the component are required to assemble or produce one unit of the top item.];
+                ApplicationArea=#Assembly;
                 DecimalPlaces=0:5;
                 SourceExpr="Qty. per Top Item";
                 Editable=FALSE }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um eine Einheit des Artikels aus der Stücklistenzeile zu montieren oder herzustellen.;
+                           ENU=Specifies how many units of the component are required to assemble or produce one unit of the item on the BOM line.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr="Qty. per BOM Line";
                 Editable=FALSE }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Maßeinheit des Artikels an.;
-                           ENU=Specifies the item's unit of measure.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Unit of Measure Code";
                 Editable=FALSE }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt den Maßeinheitencode des Stücklistenartikels an. ";
+                           ENU="Specifies the unit of measure of the BOM item. "];
+                ApplicationArea=#Assembly;
                 SourceExpr="BOM Unit of Measure Code";
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschaffungsmethode des Artikels an.;
                            ENU=Specifies the item's replenishment system.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Replenishment System";
                 Editable=FALSE }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der einzelnen Kostenanteile an.;
-                           ENU=Specifies the sum of the individual cost shares.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Assembly;
                 BlankZero=Yes;
                 SourceExpr="Unit Cost";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Prozentsatz des übergeordneten Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
-                           ENU=Specifies the percentage of the parent item that you expect to be scrapped in the production process.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
+                           ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap %";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels als Ausschuss identifiziert werden, um die oberste Artikelmenge auszugeben.;
                            ENU=Specifies how many units of the item are scrapped to output the top item quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap Qty. per Parent";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels als Ausschuss identifiziert werden, um die übergeordnete Artikelmenge auszugeben.;
                            ENU=Specifies how many units of the item are scrapped to output the parent item quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap Qty. per Top Item";
                 Visible=FALSE }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Prozentsatz der indirekten Kosten des Artikels oder der Ressource an.;
-                           ENU=Specifies the indirect cost percent of the item or resource.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE;
@@ -215,6 +242,7 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gemeinkostensatz des Artikels an.;
                            ENU=Specifies the item's overhead rate.];
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr="Overhead Rate";
                 Visible=FALSE;
@@ -223,60 +251,71 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargengröße des Artikels an. Der Wert wird aus dem Feld "Chargengröße" auf der Artikelkarte kopiert.;
                            ENU=Specifies the item's lot size. The value is copied from the Lot Size field on the item card.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Lot Size";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Fertigungsstückliste des Artikels an.;
-                           ENU=Specifies the item's production BOM number.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels in der Fertigungsstückliste an.;
+                           ENU=Specifies the number of the production BOM that the item represents.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Production BOM No.";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Produktionsbestellung des Artikels an.;
                            ENU=Specifies the number of the item's production order routing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing No.";
                 Visible=FALSE }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Kosten der Ressource in der Montagestückliste während der Montage zugeordnet werden.;
                            ENU=Specifies how the cost of the resource on the assembly BOM is allocated during assembly.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Resource Usage Type";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Materialkosten aller Artikel auf allen Ebenen der Stückliste des übergeordneten Artikels an, zuzüglich zu den Materialkosten des Artikels selbst.;
                            ENU=Specifies the material cost of all items at all levels of the parent item's BOM, added to the material cost of the item itself.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Rolled-up Material Cost" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kapazitätskosten an, die mit dem übergeordneten Artikel und anderen Artikeln in der Stückliste des übergeordneten Artikels verbunden sind.;
                            ENU=Specifies the capacity costs related to the item's parent item and other items in the parent item's BOM.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Rolled-up Capacity Cost" }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die einstufigen Kosten durch Outsourcen von Arbeitsgängen an Fremdarbeitsunternehmen an.;
                            ENU=Specifies the single-level cost of outsourcing operations to a subcontractor.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Rolled-up Subcontracted Cost" }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kapazitätsgemeinkosten des Artikels mehrstufig beginnend mit den zugrunde liegenden Artikelebenen an.;
                            ENU=Specifies the item's overhead capacity cost rolled up from underlying item levels.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Rolled-up Mfg. Ovhd Cost" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die mehrstufigen Produktionsgemeinkosten des Artikels an.;
                            ENU=Specifies the rolled-up manufacturing overhead cost of the item.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Rolled-up Capacity Ovhd. Cost" }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten aller Komponentenmaterialien an, die letztendlich zu Ausschuss werden, um den übergeordneten Artikel zu fertigen.;
                            ENU=Specifies the cost of all component material that will eventually be scrapped to produce the parent item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Rolled-up Scrap Cost" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtmaterialkosten aller Komponenten der Stückliste des übergeordneten Artikels an.;
                            ENU=Specifies the total material cost of all components on the parent item's BOM.];
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr="Single-Level Material Cost";
                 Visible=FALSE;
@@ -285,6 +324,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kapazitätskosten an, die nur mit dem übergeordneten Artikel des Artikels verbunden sind.;
                            ENU=Specifies the capacity costs related to the item's parent item only.];
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr="Single-Level Capacity Cost";
                 Visible=FALSE;
@@ -293,6 +333,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die einstufigen Kosten durch Outsourcen von Arbeitsgängen an Fremdarbeitsunternehmen an.;
                            ENU=Specifies the single-level cost of outsourcing operations to a subcontractor.];
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr="Single-Level Subcontrd. Cost";
                 Visible=FALSE;
@@ -301,6 +342,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die einstufigen Kapazitätsgemeinkosten an.;
                            ENU=Specifies the single-level capacity overhead cost.];
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr="Single-Level Cap. Ovhd Cost";
                 Visible=FALSE;
@@ -309,6 +351,7 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die einstufigen Produktionsgemeinkosten an.;
                            ENU=Specifies the single-level manufacturing overhead cost.];
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr="Single-Level Mfg. Ovhd Cost";
                 Visible=FALSE;
@@ -317,12 +360,14 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kosten der Materialien auf dieser Stücklistenebene an, die letztendlich zu Ausschuss werden, um den übergeordneten Artikel zu fertigen.;
                            ENU=Specifies the cost of material at this BOM level that will eventually be scrapped in order to produce the parent item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Single-Level Scrap Cost";
                 Visible=FALSE }
 
     { 33  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird nur intern verwendet.;
-                           ENU=This field is intended for internal use.];
+                ToolTipML=[DEU=Gibt die Summe aller Kosten auf dieser Stücklistenebene an.;
+                           ENU=Specifies the sum of all cost at this BOM level.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Total Cost" }
 
   }
@@ -339,6 +384,7 @@
       Text001@1001 : TextConst 'DEU=Es sind keine Warnungen vorhanden.;ENU=There are no warnings.';
       HasWarning@1003 : Boolean INDATASET;
 
+    [External]
     PROCEDURE InitItem@1(VAR NewItem@1000 : Record 27);
     BEGIN
       Item.COPY(NewItem);
@@ -346,12 +392,14 @@
       ShowBy := ShowBy::Item;
     END;
 
+    [External]
     PROCEDURE InitAsmOrder@5(NewAsmHeader@1000 : Record 900);
     BEGIN
       AsmHeader := NewAsmHeader;
       ShowBy := ShowBy::Assembly;
     END;
 
+    [External]
     PROCEDURE InitProdOrder@6(NewProdOrderLine@1000 : Record 5406);
     BEGIN
       ProdOrderLine := NewProdOrderLine;

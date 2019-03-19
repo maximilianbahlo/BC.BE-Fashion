@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -59,6 +59,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetSelectedDim@9(UserID2@1000 : Code[50];ObjectType@1001 : Integer;ObjectID@1002 : Integer;AnalysisArea@1005 : Integer;AnalysisViewCode@1003 : Code[10];VAR TempAnalysisSelectedDim@1004 : TEMPORARY Record 7159);
     BEGIN
       SETRANGE("User ID",UserID2);

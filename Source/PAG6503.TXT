@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Beleg anzeigen;
                                  ENU=&Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, aus dem die Informationen in der Zeile stammen.;
+                                 ENU=Open the document that the information on the line comes from.];
+                      ApplicationArea=#ItemTracking;
                       Image=View;
                       OnAction=BEGIN
                                  ReservMgt.LookupDocument("Source Type","Source Subtype","Source ID",
@@ -59,6 +62,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierung stornieren;
                                  ENU=&Cancel Reservation];
+                      ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Cancel the reservation that exists for the document line that you opened this window for.];
+                      ApplicationArea=#ItemTracking;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT EnableReservations THEN
@@ -73,6 +79,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Beleg anzeigen;
                                  ENU=&Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, aus dem die Informationen in der Zeile stammen.;
+                                 ENU=Open the document that the information on the line comes from.];
+                      ApplicationArea=#ItemTracking;
                       Image=View;
                       OnAction=BEGIN
                                  ReservMgt.LookupDocument("Source Type","Source Subtype","Source ID",
@@ -92,59 +101,76 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Reservierung an.;
                            ENU=Specifies the status of the reservation.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Reservation Status";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Belegart;
                            ENU=Document Type];
+                ToolTipML=[DEU=Gibt die Art des Belegs an.;
+                           ENU=Specifies the type of document.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=TextCaption }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunftsart der Reservierungsposten verknüpft ist.;
                            ENU=Specifies for which source type the reservation entry is related to.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Source Type";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, mit welcher Herkunfts-ID der Reservierungsposten verknüpft ist.;
                            ENU=Specifies which source ID the reservation entry is related to.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Source ID" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort der Artikel an, die in diesem Posten reserviert wurden.;
                            ENU=Specifies the Location of the items that have been reserved in the entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Location Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Artikels an, der in der Belegzeile bearbeitet wird.;
                            ENU=Specifies the serial number of the item that is being handled on the document line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer des Artikels an, der mit der zugehörigen Belegzeile bearbeitet wird.;
                            ENU=Specifies the lot number of the item that is being handled with the associated document line.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Lagerzugang der reservierten Artikel erwartet wird.;
                            ENU=Specifies the date on which the reserved items are expected to enter inventory.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expected Receipt Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, der im Posten reserviert wurde.;
                            ENU=Specifies the quantity of the item that has been reserved in the entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Quantity (Base)" }
 
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Reservierte Menge (Basis);
                            ENU=Reserved Qty. (Base)];
+                ToolTipML=[DEU=Gibt die Menge an, die für den Artikel reserviert wurde.;
+                           ENU=Specifies the quantity that has been reserved for the item.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr=ReservedQtyBase;
                 Editable=FALSE }
 
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbare Menge;
                            ENU=Available Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die für Reservierungen verfügbar ist.;
+                           ENU=Specifies the quantity of the item that is available for reservation.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserve;
                 Editable=FALSE }
@@ -152,6 +178,9 @@
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Aktuell reservierte Menge;
                            ENU=Current Reserved Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, der für den Belegtyp reserviert ist.;
+                           ENU=Specifies the quantity of the item that is reserved for the document type.];
+                ApplicationArea=#ItemTracking;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine }
 
@@ -159,11 +188,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#ItemTracking;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -206,6 +237,7 @@
       FunctionButton1Visible@19004938 : Boolean INDATASET;
       FunctionButton2Visible@19075899 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetSalesLine@24(VAR CurrentSalesLine@1000 : Record 37;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentSalesLine.TESTFIELD(Type,CurrentSalesLine.Type::Item);
@@ -219,6 +251,7 @@
       CaptionText := ReserveSalesLine.Caption(SalesLine);
     END;
 
+    [External]
     PROCEDURE SetReqLine@23(VAR CurrentReqLine@1000 : Record 246;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ReqLine := CurrentReqLine;
@@ -231,6 +264,7 @@
       CaptionText := ReserveReqLine.Caption(ReqLine);
     END;
 
+    [External]
     PROCEDURE SetPurchLine@22(VAR CurrentPurchLine@1000 : Record 39;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentPurchLine.TESTFIELD(Type,CurrentPurchLine.Type::Item);
@@ -244,6 +278,7 @@
       CaptionText := ReservePurchLine.Caption(PurchLine);
     END;
 
+    [External]
     PROCEDURE SetItemJnlLine@21(VAR CurrentItemJnlLine@1000 : Record 83;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ItemJnlLine := CurrentItemJnlLine;
@@ -256,6 +291,7 @@
       CaptionText := ReserveItemJnlLine.Caption(ItemJnlLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@19(VAR CurrentProdOrderLine@1000 : Record 5406;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderLine := CurrentProdOrderLine;
@@ -268,6 +304,7 @@
       CaptionText := ReserveProdOrderLine.Caption(ProdOrderLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@1(VAR CurrentProdOrderComp@1000 : Record 5407;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderComp := CurrentProdOrderComp;
@@ -280,6 +317,7 @@
       CaptionText := ReserveProdOrderComp.Caption(ProdOrderComp);
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@15(VAR CurrentPlanningComponent@1000 : Record 99000829;CurrentReservEntry@1001 : Record 337);
     BEGIN
       PlanningComponent := CurrentPlanningComponent;
@@ -292,6 +330,7 @@
       CaptionText := ReservePlanningComponent.Caption(PlanningComponent);
     END;
 
+    [External]
     PROCEDURE SetTransferLine@16(VAR CurrentTransLine@1000 : Record 5741;CurrentReservEntry@1001 : Record 337;Direction@1002 : 'Outbound,Inbound');
     BEGIN
       TransLine := CurrentTransLine;
@@ -304,6 +343,7 @@
       CaptionText := ReserveTransLine.Caption(TransLine);
     END;
 
+    [External]
     PROCEDURE SetServiceInvLine@8(VAR CurrentServiceInvLine@1000 : Record 5902;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentServiceInvLine.TESTFIELD(Type,CurrentServiceInvLine.Type::Item);
@@ -317,6 +357,7 @@
       CaptionText := ReserveServiceInvLine.Caption(ServiceInvLine);
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@9(VAR CurrentJobPlanningLine@1000 : Record 1003;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentJobPlanningLine.TESTFIELD(Type,CurrentJobPlanningLine.Type::Item);
@@ -330,6 +371,7 @@
       CaptionText := JobPlanningLineReserve.Caption(JobPlanningLine);
     END;
 
+    [External]
     PROCEDURE SetItemTrackingLine@3(LookupType@1000 : Integer;LookupSubtype@1002 : Integer;CurrentReservEntry@1001 : Record 337;SearchForSupply@1004 : Boolean;AvailabilityDate@1003 : Date);
     BEGIN
       ReservMgt.SetMatchFilter(CurrentReservEntry,Rec,SearchForSupply,AvailabilityDate);
@@ -404,6 +446,7 @@
       // This procedure is intentionally left blank.
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@4(VAR CurrentAsmLine@1002 : Record 901;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentAsmLine.TESTFIELD(Type,CurrentAsmLine.Type::Item);
@@ -417,6 +460,7 @@
       CaptionText := AssemblyLineReserve.Caption(AssemblyLine);
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@7(VAR CurrentAsmHeader@1000 : Record 900;CurrentReservEntry@1001 : Record 337);
     BEGIN
       AssemblyHeader := CurrentAsmHeader;

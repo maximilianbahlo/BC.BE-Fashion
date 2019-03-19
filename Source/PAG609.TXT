@@ -2,16 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02,IC;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=IC-Partnerkarte;
-               ENU=IC Partner Card];
+    CaptionML=[DEU=Intercompanypartner;
+               ENU=Intercompany Partner];
     SourceTable=Table413;
     PageType=Card;
+    OnAfterGetRecord=BEGIN
+                       SetInboxDetailsCaption;
+                     END;
+
+    OnNewRecord=BEGIN
+                  SetInboxDetailsCaption;
+                END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -26,10 +34,14 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(413),
                                   No.=FIELD(Code);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
     }
   }
   CONTROLS
@@ -42,46 +54,122 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Intercompanypartnercode fest.;
+                           ENU=Specifies the intercompany partner code.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Namen des Intercompanypartners fest.;
+                           ENU=Specifies the name of the intercompany partner.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die im Posten verwendete Währung an.;
+                           ENU=Specifies the currency that is used on the entry.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Currency Code" }
 
     { 8   ;2   ;Field     ;
-                SourceExpr="Inbox Type" }
+                CaptionML=[DEU=Transfertyp;
+                           ENU=Transfer Type];
+                ToolTipML=[DEU=Gibt an, welche Art von Posteingang der Intercompanypartner verwendet. Dateispeicherort. Sie senden dem Partner eine Datei mit Intercompanytransaktionen. Datenbank: Der Partner ist als anderes Unternehmen in derselben Datenbank eingerichtet. E-Mail-Adresse: Sie senden dem Partner Transaktionen per E-Mail.;
+                           ENU=Specifies what type of inbox the intercompany partner has. File Location. You send the partner a file containing intercompany transactions. Database: The partner is set up as another company in the same database. Email: You send the partner transactions by email.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Inbox Type";
+                OnValidate=BEGIN
+                             SetInboxDetailsCaption;
+                           END;
+                            }
 
     { 10  ;2   ;Field     ;
-                SourceExpr="Inbox Details" }
+                ToolTipML=[DEU=Legt die Details zum Posteingang des Intercompanypartners fest.;
+                           ENU=Specifies the details of the intercompany partner's inbox.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Inbox Details";
+                CaptionClass=TransferTypeLbl;
+                Enabled=EnableInboxDetails;
+                Editable=EnableInboxDetails }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Transaktionen autom. akzeptieren;
+                           ENU=Auto. Accept Transactions];
+                ToolTipML=[DEU=Gibt an, dass Transaktionen von diesem Intercompanypartner automatisch akzeptiert werden.;
+                           ENU=Specifies that transactions from this intercompany partner are automatically accepted.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Auto. Accept Transactions";
+                Enabled="Inbox Type" = "Inbox Type"::Database;
+                Editable="Inbox Type" = "Inbox Type"::Database }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
+                ApplicationArea=#Intercompany;
                 SourceExpr=Blocked }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Customer No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Vendor No." }
-
     { 1904784501;1;Group  ;
-                CaptionML=[DEU=Buchung;
-                           ENU=Posting] }
+                CaptionML=[DEU=Verkaufstransaktion;
+                           ENU=Sales Transaction];
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Debitorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
+                           ENU=Specifies the customer number that this intercompany partner is linked to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Customer No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                             PropagateCustomerICPartner(xRec."Customer No.","Customer No.",Code);
+                             FIND;
+                           END;
+                            }
 
     { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Forderungen von Debitoren in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post receivables from customers in this posting group.];
+                ApplicationArea=#Intercompany;
                 SourceExpr="Receivables Account" }
 
-    { 20  ;2   ;Field     ;
-                SourceExpr="Payables Account" }
-
     { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Art von Artikelnummer im IC-Partnerreferenz-Feld für Artikel auf Einkaufszeilen eingegeben wird, die Sie an diesen IC-Partner senden.;
+                           ENU=Specifies what type of item number is entered in the IC Partner Reference field for items on purchase lines that you send to this IC partner.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Outbound Sales Item No. Type" }
 
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Einkaufstransaktion;
+                           ENU=Purchase Transaction];
+                GroupType=Group }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kreditorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
+                           ENU=Specifies the vendor number that this intercompany partner is linked to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Vendor No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                             PropagateVendorICPartner(xRec."Vendor No.","Vendor No.",Code);
+                             FIND;
+                           END;
+                            }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Verbindlichkeiten gegenüber Kreditoren in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post payables due to vendors in this posting group.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Payables Account" }
+
     { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Art von Artikelnummer im IC-Partnerreferenz-Feld für Artikel auf Einkaufszeilen eingegeben wird, die Sie an diesen IC-Partner senden.;
+                           ENU=Specifies what type of item number is entered in the IC Partner Reference field for items on purchase lines that you send to this IC partner.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Outbound Purch. Item No. Type" }
 
     { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Kosten in der Mandantenwährung einem oder mehreren IC-Partnern zugeordnet werden.;
+                           ENU=Specifies whether costs are allocated in local currency to one or several IC partners.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Cost Distribution in LCY" }
 
     { 1900000007;0;Container;
@@ -93,18 +181,37 @@
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
-                Visible=TRUE;
+                Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
 
   }
   CODE
   {
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+      TransferTypeLbl@1001 : Text;
+      CompanyNameTransferTypeTxt@1002 : TextConst 'DEU=Unternehmensname;ENU=Company Name';
+      FolderPathTransferTypeTxt@1003 : TextConst 'DEU=Ordnerpfad;ENU=Folder Path';
+      EmailAddressTransferTypeTxt@1004 : TextConst 'DEU=E-Mail-Adresse;ENU=Email Address';
+      EnableInboxDetails@1006 : Boolean;
+
+    LOCAL PROCEDURE SetInboxDetailsCaption@2();
+    BEGIN
+      EnableInboxDetails :=
+        ("Inbox Type" <> "Inbox Type"::"No IC Transfer") AND
+        NOT (("Inbox Type" = "Inbox Type"::"File Location") AND PermissionManager.SoftwareAsAService);
+      CASE "Inbox Type" OF
+        "Inbox Type"::Database:
+          TransferTypeLbl := CompanyNameTransferTypeTxt;
+        "Inbox Type"::"File Location":
+          TransferTypeLbl := FolderPathTransferTypeTxt;
+        "Inbox Type"::Email:
+          TransferTypeLbl := EmailAddressTransferTypeTxt;
+      END;
+    END;
 
     BEGIN
-    {
-      Fashion IC: Felder Debitor/Kreditor eingeblendet
-    }
     END.
   }
 }

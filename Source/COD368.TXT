@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,12 +22,15 @@
       TotalExclVATTxt@1001 : TextConst '@@@="%1 = Currency Code";DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
       GLSetup@1004 : Record 98;
       COPYTxt@1006 : TextConst '@@@=COPY;DEU=KOPIE;ENU=COPY';
+      AutoFormatManagement@1007 : Codeunit 45;
 
+    [External]
     PROCEDURE GetCOPYText@10() : Text[30];
     BEGIN
       EXIT(' ' + COPYTxt);
     END;
 
+    [External]
     PROCEDURE ParseComment@11(Comment@1000 : Text[80];VAR Description@1001 : Text[50];VAR Description2@1002 : Text[50]);
     VAR
       SpacePointer@1003 : Integer;
@@ -46,6 +49,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetTotalLabels@8(CurrencyCode@1005 : Code[10];VAR TotalText@1002 : Text[50];VAR TotalInclVATText@1001 : Text[50];VAR TotalExclVATText@1000 : Text[50]);
     BEGIN
       IF CurrencyCode = '' THEN BEGIN
@@ -61,6 +65,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetLogoPosition@1(LogoPosition@1000 : 'No Logo,Left,Center,Right';VAR CompanyInfo1@1001 : Record 79;VAR CompanyInfo2@1002 : Record 79;VAR CompanyInfo3@1003 : Record 79);
     BEGIN
       CASE LogoPosition OF
@@ -84,6 +89,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPaymentMethod@6(VAR PaymentMethod@1000 : Record 289;Code@1001 : Code[10]);
     BEGIN
       IF Code = '' THEN
@@ -92,6 +98,7 @@
         PaymentMethod.GET(Code);
     END;
 
+    [External]
     PROCEDURE SetPaymentTerms@2(VAR PaymentTerms@1000 : Record 3;Code@1001 : Code[10];LanguageCode@1002 : Code[10]);
     BEGIN
       IF Code = '' THEN
@@ -102,7 +109,8 @@
       END;
     END;
 
-    PROCEDURE SetPurchaser@7(VAR SalespersonPurchaser@1000 : Record 13;Code@1001 : Code[10];VAR PurchaserText@1002 : Text[50]);
+    [External]
+    PROCEDURE SetPurchaser@7(VAR SalespersonPurchaser@1000 : Record 13;Code@1001 : Code[20];VAR PurchaserText@1002 : Text[50]);
     BEGIN
       IF Code = '' THEN BEGIN
         SalespersonPurchaser.INIT;
@@ -113,6 +121,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetShipmentMethod@3(VAR ShipmentMethod@1000 : Record 10;Code@1001 : Code[10];LanguageCode@1002 : Code[10]);
     BEGIN
       IF Code = '' THEN
@@ -123,7 +132,8 @@
       END;
     END;
 
-    PROCEDURE SetSalesPerson@5(VAR SalespersonPurchaser@1000 : Record 13;Code@1001 : Code[10];VAR SalesPersonText@1002 : Text[50]);
+    [External]
+    PROCEDURE SetSalesPerson@5(VAR SalespersonPurchaser@1000 : Record 13;Code@1001 : Code[20];VAR SalesPersonText@1002 : Text[50]);
     BEGIN
       IF Code = '' THEN BEGIN
         SalespersonPurchaser.INIT;
@@ -134,12 +144,80 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetText@4(Condition@1000 : Boolean;Caption@1002 : Text[80]) : Text[80];
     BEGIN
       IF Condition THEN
         EXIT(Caption);
 
       EXIT('');
+    END;
+
+    [External]
+    PROCEDURE SetSalesInvoiceLine@17(VAR SalesInvoiceLine@1000 : Record 113;VAR FormattedQuantity@1004 : Text;VAR FormattedUnitPrice@1003 : Text;VAR FormattedVATPercentage@1001 : Text);
+    BEGIN
+      SetSalesPurchaseLine(SalesInvoiceLine.Type = SalesInvoiceLine.Type::" ",
+        SalesInvoiceLine.Quantity,
+        SalesInvoiceLine."Unit Price",
+        SalesInvoiceLine."VAT %",
+        SalesInvoiceLine.GetCurrencyCode,
+        FormattedQuantity,
+        FormattedUnitPrice,
+        FormattedVATPercentage);
+    END;
+
+    [External]
+    PROCEDURE SetSalesLine@18(VAR SalesLine@1000 : Record 37;VAR FormattedQuantity@1004 : Text;VAR FormattedUnitPrice@1003 : Text;VAR FormattedVATPercentage@1001 : Text);
+    BEGIN
+      SetSalesPurchaseLine(SalesLine.Type = SalesLine.Type::" ",
+        SalesLine.Quantity,
+        SalesLine."Unit Price",
+        SalesLine."VAT %",
+        SalesLine."Currency Code",
+        FormattedQuantity,
+        FormattedUnitPrice,
+        FormattedVATPercentage);
+    END;
+
+    [External]
+    PROCEDURE SetSalesCrMemoLine@9(VAR SalesCrMemoLine@1000 : Record 115;VAR FormattedQuantity@1004 : Text;VAR FormattedUnitPrice@1003 : Text;VAR FormattedVATPercentage@1001 : Text);
+    BEGIN
+      SetSalesPurchaseLine(SalesCrMemoLine.Type = SalesCrMemoLine.Type::" ",
+        SalesCrMemoLine.Quantity,
+        SalesCrMemoLine."Unit Price",
+        SalesCrMemoLine."VAT %",
+        SalesCrMemoLine.GetCurrencyCode,
+        FormattedQuantity,
+        FormattedUnitPrice,
+        FormattedVATPercentage);
+    END;
+
+    [External]
+    PROCEDURE SetPurchaseLine@19(VAR PurchaseLine@1000 : Record 39;VAR FormattedQuantity@1004 : Text;VAR FormattedDirectUnitCost@1003 : Text);
+    VAR
+      TempVatPct@1001 : Text;
+    BEGIN
+      SetSalesPurchaseLine(PurchaseLine.Type = PurchaseLine.Type::" ",
+        PurchaseLine.Quantity,
+        PurchaseLine."Direct Unit Cost",
+        PurchaseLine."VAT %",
+        PurchaseLine."Currency Code",
+        FormattedQuantity,
+        FormattedDirectUnitCost,
+        TempVatPct);
+    END;
+
+    LOCAL PROCEDURE SetSalesPurchaseLine@12(CommentLine@1006 : Boolean;Quantity@1005 : Decimal;UnitPrice@1004 : Decimal;VATPercentage@1003 : Decimal;CurrencyCode@1007 : Code[10];VAR FormattedQuantity@1002 : Text;VAR FormattedUnitPrice@1001 : Text;VAR FormattedVATPercentage@1000 : Text);
+    BEGIN
+      IF CommentLine THEN BEGIN
+        FormattedQuantity := '';
+        FormattedUnitPrice := '';
+        FormattedVATPercentage := '';
+      END ELSE BEGIN
+        FormattedQuantity := FORMAT(Quantity);
+        FormattedUnitPrice := FORMAT(UnitPrice,0,AutoFormatManagement.AutoFormatTranslate(2,CurrencyCode));
+        FormattedVATPercentage := FORMAT(VATPercentage);
+      END;
     END;
 
     BEGIN

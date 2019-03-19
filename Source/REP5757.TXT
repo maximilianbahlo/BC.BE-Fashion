@@ -1,15 +1,15 @@
-﻿OBJECT Report 5757 Check on Negative Inventory
+﻿OBJECT Report 5757 Items with Negative Inventory
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Neg. Lagerbestände ermitteln;
-               ENU=Check on Negative Inventory];
+    CaptionML=[DEU=Artikel mit negativem Lagerbestand;
+               ENU=Items with Negative Inventory];
     OnPreReport=BEGIN
                   IF LocCode = '' THEN
                     ERROR(Text001);
@@ -163,7 +163,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;LocationCode        ;
                SourceExpr=STRSUBSTNO('%1: %2',ItemLedgEntry.FIELDCAPTION("Location Code"),LocCode) }
@@ -191,7 +191,7 @@
                SourceExpr=ItemLedgEntryBuffer."Variant Code" }
 
     { 2   ;1   ;Column  ;Check_on_Negative_InventoryCaption;
-               SourceExpr=Check_on_Negative_InventoryCaptionLbl }
+               SourceExpr=Items_with_Negative_InventoryLbl }
 
     { 5   ;1   ;Column  ;CurrReport_PAGENOCaption;
                SourceExpr=CurrReport_PAGENOCaptionLbl }
@@ -254,6 +254,9 @@
                   Name=LocationCode;
                   CaptionML=[DEU=Lagerortcode;
                              ENU=Location Code];
+                  ToolTipML=[DEU=Gibt den Lagerort für Artikel mit negativem Lagerbestand an.;
+                             ENU=Specifies the location for items with negative inventory.];
+                  ApplicationArea=#Location;
                   SourceExpr=LocCode;
                   OnValidate=BEGIN
                                Location.GET(LocCode);
@@ -298,7 +301,7 @@
       ErrorText@1013 : ARRAY [5] OF Text[250];
       Text006@1019 : TextConst 'DEU=Für %2 %3 ist ein %1 vorhanden. Dieser muss registriert oder gelöscht werden, bevor die Stapelverarbeitung "Lagerort erstellen" ausgeführt werden kann.;ENU=A %1 exists for %2 %3. It must be either registered or deleted before running the Create Whse. Location batch job.';
       Text007@1020 : TextConst 'DEU=Für %2 %3 ist ein %1 vorhanden. Diese muss gelöscht werden, bevor die Stapelverarbeitung "Lagerort erstellen" ausgeführt werden kann.;ENU=A %1 exists for %2 %3. It must be deleted before running the Create Whse. Location batch job.';
-      Check_on_Negative_InventoryCaptionLbl@9610 : TextConst 'DEU=Neg. Lagerbestände ermitteln;ENU=Check on Negative Inventory';
+      Items_with_Negative_InventoryLbl@9610 : TextConst 'DEU=Artikel mit negativem Lagerbestand;ENU=Items with Negative Inventory';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
       ItemLedgEntryBufferRemainQtyCaptionLbl@2470 : TextConst 'DEU=Menge;ENU=Quantity';
       ItemLedgEntryBufferLotNoCaptionLbl@4245 : TextConst 'DEU=Chargennr.;ENU=Lot No.';
@@ -332,7 +335,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN7.05;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -121,7 +121,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 6   ;2   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;2   ;Column  ;USERID              ;
                SourceExpr=USERID }
@@ -381,6 +381,8 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Intrastat-Buchungsblattzeilen anzeigen;
                              ENU=Show Intrastat Journal Lines];
+                  ToolTipML=[DEU=Gibt an, ob im Bericht nur die Informationen angezeigt werden, die an die Steuerbehörden gemeldet werden müssen, statt der Daten der Buchungsblattzeilen.;
+                             ENU=Specifies if the report only displays the information that must be reported to the tax authorities and not the lines in the journal.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PrintJnlLines;
                   MultiLine=Yes }
@@ -409,7 +411,7 @@
       OldJournalBatchName@1140004 : Code[10];
       OldType@1140005 : Integer;
       OldCountry_RegionCode@1140006 : Code[10];
-      OldTariffNo@1140001 : Code[20];
+      OldTariffNo@1140001 : Code[10];
       OldTransactionType@1140008 : Code[10];
       OldTransportMethod@1140009 : Code[10];
       OldArea@1140010 : Code[10];
@@ -433,15 +435,12 @@
       NoOfRecords_Control62CaptionLbl@1758 : TextConst 'DEU=Anzahl Posten;ENU=No. of Entries';
 
     BEGIN
-    {
-      Fashion OldTariffNo von 10 auf 20 Feldlänge geändert
-    }
     END.
   }
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

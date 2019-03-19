@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                 DrillDown=No;
                 CaptionML=[DEU=Benutzer-ID;
                            ENU=User ID];
-                ToolTipML=[DEU=Gibt die Benutzer-ID eines Benutzers an, der sich mithilfe der Datenbankserver Authentifizierung bei Dynamics NAV anmeldet.;
+                ToolTipML=[DEU=Gibt die Benutzer-ID eines Benutzers an, der sich mithilfe der Datenbankserver-Authentifizierung bei Dynamics NAV anmeldet.;
                            ENU=Specifies the user ID of a user who is using Database Server Authentication to log on to Dynamics NAV.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
@@ -43,13 +43,20 @@
                 ToolTipML=[DEU=Gibt die ID des Profils an, das mit dem aktuellen Benutzer verknüpft ist.;
                            ENU=Specifies the ID of the profile that is associated with the current user.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Profile ID" }
+                SourceExpr="Profile ID";
+                OnValidate=VAR
+                             UserPersonalizationCard@1000 : Page 9172;
+                           BEGIN
+                             UserPersonalizationCard.SetExperienceToSuite("Profile ID");
+                           END;
+                            }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Sprach-ID;
                            ENU=Language ID];
                 ToolTipML=[DEU=Gibt die ID der Sprache an, in der Microsoft Windows für den ausgewählten Benutzer eingerichtet wurde.;
                            ENU=Specifies the ID of the language that Microsoft Windows is set up to run for the selected user.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="Language ID" }
 
@@ -58,6 +65,7 @@
                            ENU=Locale ID];
                 ToolTipML=[DEU=Gibt die ID des Gebietsschemas an, in dem Microsoft Windows für den ausgewählten Benutzer eingerichtet wurde.;
                            ENU=Specifies the ID of the locale that Microsoft Windows is set up to run for the selected user.];
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr="Locale ID";
                 Visible=FALSE }
@@ -67,6 +75,7 @@
                            ENU=Time Zone];
                 ToolTipML=[DEU=Gibt die Zeitzone an, in der Microsoft Windows für den ausgewählten Benutzer eingerichtet wurde.;
                            ENU=Specifies the time zone that Microsoft Windows is set up to run for the selected user.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Time Zone";
                 Visible=FALSE }
 

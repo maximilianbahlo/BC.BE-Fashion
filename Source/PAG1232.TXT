@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,8 +30,8 @@
                 SourceExpr="Bank Account No." }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Positive Pay-Postens an.;
-                           ENU=Specifies the number of the Positive Pay entry.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
 
@@ -54,8 +54,8 @@
                 SourceExpr="Document Type" }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum des Belegs in der Zeile an.;
-                           ENU=Specifies the posting date of the document on the line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#Suite;
                 SourceExpr="Document Date" }
 
@@ -72,8 +72,8 @@
                 SourceExpr=Payee }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Scheckposten gebucht hat.;
-                           ENU=Specifies the ID of the user that posted the check ledger entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Suite;
                 SourceExpr="User ID" }
 

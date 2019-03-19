@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,11 @@
             MatchBankPayments@1000 : Codeunit 1255;
           BEGIN
             BankAccReconciliationLine.FilterBankRecLines(Rec);
-            MatchBankPayments.SetApplyEntries(TRUE);
-            MatchBankPayments.RUN(BankAccReconciliationLine);
+            IF BankAccReconciliationLine.FINDFIRST THEN BEGIN
+              MatchBankPayments.SetApplyEntries(TRUE);
+              MatchBankPayments.RUN(BankAccReconciliationLine);
+            END;
+            OnAfterMatchBankPayments(Rec);
           END;
 
   }
@@ -22,6 +25,18 @@
   {
     VAR
       BankAccReconciliationLine@1001 : Record 274;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMatchBankPayments@1(VAR BankAccReconciliation@1000 : Record 273);
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,8631,OnDoesTableHaveCustomRuleInRapidStart)]
+    PROCEDURE CheckBankAccRecOnDoesTableHaveCustomRuleInRapidStart@2(TableID@1000 : Integer;VAR Result@1001 : Boolean);
+    BEGIN
+      IF TableID = DATABASE::"Bank Acc. Reconciliation" THEN
+        Result := TRUE;
+    END;
 
     BEGIN
     END.

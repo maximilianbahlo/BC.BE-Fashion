@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
     VAR
       ProgressWindowMsg@1000 : TextConst 'DEU=Warten Sie, bis der Vorgang abgeschlossen ist.;ENU=Please wait while the operation is being completed.';
 
+    [Internal]
     PROCEDURE ImportBankStatement@6(BankAccRecon@1004 : Record 273;DataExch@1003 : Record 1220) : Boolean;
     VAR
       BankAcc@1000 : Record 270;
@@ -67,7 +68,7 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE CreateBankAccRecLineTemplate@9(VAR BankAccReconLine@1000 : Record 274;BankAccRecon@1002 : Record 273;DataExch@1001 : Record 1220);
+    PROCEDURE CreateBankAccRecLineTemplate@9(VAR BankAccReconLine@1000 : Record 274;BankAccRecon@1002 : Record 273;DataExch@1001 : Record 1220);
     BEGIN
       BankAccReconLine.INIT;
       BankAccReconLine."Statement Type" := BankAccRecon."Statement Type";

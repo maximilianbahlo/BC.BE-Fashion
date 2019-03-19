@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
                                  }
 
     { 1160008;2;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1160010;2;Column  ;FORMAT_TODAY_0_4_   ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -252,6 +252,8 @@
                   Name=Selection;
                   CaptionML=[DEU=Statistik zu;
                              ENU=Statistic on];
+                  ToolTipML=[DEU=Gibt die Art des Berichts an, die erstellt werden soll. Wählen Sie "Länder", um die Beträge nach Ländern/Regionen aufzulisten. Wählen Sie "Art der Leistung", um die Beträge nach der Produktbuchungsgruppe aufzulisten. Wählen Sie "Beides", um beide Listen zu erstellen.;
+                             ENU=Specifies the type of report that you want to create. Select Countries to list amounts by countries/regions. Select Type of Services to list amounts by the general product posting group. Select Both to create two lists.];
                   OptionCaptionML=[DEU=Länder,Art der Leistung,Beide;
                                    ENU=Countries,Type of Services,Both];
                   ApplicationArea=#Basic,#Suite;
@@ -261,6 +263,8 @@
                   Name=UseAmtsInAddCurr;
                   CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                              ENU=Show Amounts in Add. Reporting Currency];
+                  ToolTipML=[DEU=Gibt an, ob die Berichtsbeträge in der zusätzlichen Berichtswährung angezeigt werden sollen.;
+                             ENU=Specifies if you want report amounts to be shown in the additional reporting currency.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=UseAmtsInAddCurr;
                   MultiLine=Yes }
@@ -311,7 +315,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -319,6 +323,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>9acbe8d3-58b0-4003-bf16-3e14e238ca60</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -2344,6 +2349,19 @@
       <Prompt>Crossborder_Services_CaptionLbl</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Crossborder_Services_CaptionLbl</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

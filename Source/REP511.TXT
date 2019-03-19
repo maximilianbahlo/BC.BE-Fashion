@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.02,IC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,6 @@
                                   HandledInboxTransaction2@1001 : Record 420;
                                   ICCommentLine@1002 : Record 424;
                                   ICPartner@1003 : Record 413;
-                                  ICPostingMgt_LC@5079200 : Codeunit 5232605;
                                 BEGIN
                                   IF "Line Action" = "Line Action"::"No Action" THEN
                                     CurrReport.SKIP;
@@ -48,28 +47,6 @@
                                      ICPartner.GET(InboxTransaction2."IC Partner Code")
                                   THEN
                                     ICPartner.TESTFIELD(Blocked,FALSE);
-
-                                  // Fashion IC...
-                                  CASE TRUE OF
-                                    ICPostingMgt_LC.CheckIfInboxTransIsSalesOrder(InboxTransaction2) :
-                                      ICPostingMgt_LC.UpdateICDocsFromSourceDoc(InboxTransaction2);
-                                    ICPostingMgt_LC.CheckIfInboxTransIsPurchRcpt(InboxTransaction2) :
-                                      ICPostingMgt_LC.CreateWhseRcptFromInboxTrans(InboxTransaction2);
-                                    ICPostingMgt_LC.CheckIfInboxTransIsInvoice(InboxTransaction2) :
-                                      ICPostingMgt_LC.CreatePurchInvFromInboxTrans(InboxTransaction2);
-                                    ICPostingMgt_LC.CheckIfInboxTransIsRetRcpt(InboxTransaction2) :
-                                      ICPostingMgt_LC.CreateRetOrderFromInboxTrans(InboxTransaction2);
-                                    ICPostingMgt_LC.CheckIfInboxTransIsRetShpmt(InboxTransaction2) :
-                                      ICPostingMgt_LC.UndoRetShpmtFromInboxTrans(InboxTransaction2);
-                                    ICPostingMgt_LC.CheckIfInboxTransIsCrMemo(InboxTransaction2) :
-                                      ICPostingMgt_LC.CreatePurchCrMemFromInboxTrans(InboxTransaction2);
-                                    ICPostingMgt_LC.CheckIfInboxTransIsPurchOrder(InboxTransaction2) :
-                                      ICPostingMgt_LC.UpdateICDocsFromDestinationDoc(InboxTransaction2);
-                                  END;
-                                  InboxTransaction2.GET(InboxTransaction2."Transaction No.",InboxTransaction2."IC Partner Code",
-                                    InboxTransaction2."Transaction Source",InboxTransaction2."Document Type");
-                                  // ...Fashion IC
-
                                   HandledInboxTransaction2.TRANSFERFIELDS(InboxTransaction2);
                                   CASE InboxTransaction2."Line Action" OF
                                     InboxTransaction2."Line Action"::Accept:
@@ -267,6 +244,9 @@
       { 4   ;3   ;Field     ;
                   CaptionML=[DEU=IC-Fibu Buch.-Blattvorlage;
                              ENU=IC Gen. Journal Template];
+                  ToolTipML=[DEU=Gibt die Buch.-Blattvorlage an, in der die Buch.-Blattzeilen erstellt werden sollen.;
+                             ENU=Specifies the journal template in which you want to create the journal lines.];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=TempGenJnlLine."Journal Template Name";
                   TableRelation="Gen. Journal Template";
                   OnValidate=BEGIN
@@ -286,6 +266,9 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Fibu Buch.-Blattname;
                              ENU=Gen. Journal Batch];
+                  ToolTipML=[DEU=Gibt den Buch.-Blattnamen an, in dem die Buch.-Blattzeilen erstellt werden sollen.;
+                             ENU=Specifies the journal batch in which you want to create the journal lines.];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=TempGenJnlLine."Journal Batch Name";
                   OnValidate=BEGIN
                                IF TempGenJnlLine."Journal Batch Name" <> '' THEN BEGIN
@@ -313,12 +296,18 @@
       { 1   ;3   ;Field     ;
                   CaptionML=[DEU=Start von Belegnr.;
                              ENU=Starting Document No.];
+                  ToolTipML=[DEU="Gibt die nächste verfügbare Nummer in der Nummernserie für das Buch.-Blatt an, das mit dem Zahlungsausgangs-Buch.-Blatt verknüpft ist. Wenn Sie die Stapelverarbeitung ausführen, ist dies die Belegnummer, die in der ersten Buchungsblattzeile für den Zahlungsausgang erscheint. Durch die Stapelverarbeitung wird dieses Feld automatisch ausgefüllt. Sie können dieses Feld aber auch manuell ausfüllen. ";
+                             ENU="Specifies the next available number in the number series for the journal batch that is linked to the payment journal. When you run the batch job, this is the document number that appears on the first payment journal line. The batch job automatically fills in this field, but you can also fill in this field manually. "];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=TempGenJnlLine."Document No." }
 
       { 9   ;3   ;Field     ;
                   Name=Replace Posting Date;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Buch.-Blätter durch das im Feld "Buchungsdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the journals' posting date with the date that is entered in the Posting Date field.];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -334,6 +323,9 @@
                   Name=Posting Date;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU="Gibt das Datum an, das verwendet wird, wenn Sie buchen, sofern Sie das Feld ""Buchungsdatum ersetzen"" ausgewählt haben. Wenn das Buchungsdatum auf einem Beleg leer ist, wird das Datum im Feld ""Buchungsdatum"" verwendet, selbst wenn Sie es nicht ausgewählt haben. ";
+                             ENU="Specifies the date that will be used when you post, if you have selected the Replace Posting Date field. If the posting date on a document is blank, the date in the Posting Date field is used even if you have not selected it. "];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=TempGenJnlLine."Posting Date";
                   Editable=PostingDateEditable;
                   OnValidate=BEGIN
@@ -349,6 +341,9 @@
                   Name=ReplaceDocPostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Buch.-Blätter durch das im Feld "Buchungsdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the journals' posting date with the date that is entered in the Posting Date field.];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=ReplaceDocPostingDate;
                   OnValidate=BEGIN
                                IF ReplaceDocPostingDate THEN BEGIN
@@ -366,6 +361,7 @@
                              ENU=Posting Date];
                   ToolTipML=[DEU=Gibt das Buchungsdatum an.;
                              ENU=Specifies Posting Date.];
+                  ApplicationArea=#Intercompany;
                   SourceExpr=DocPostingDate;
                   Editable=DocPostingDateEditable }
 
@@ -426,9 +422,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
   RDLDATA

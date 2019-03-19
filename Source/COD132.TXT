@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
       CancelOrCompleteToReopenDocErr@1003 : TextConst 'DEU=Zum erneuten Öffnen dieses Dokuments muss der Genehmigungsprozess abgebrochen oder abgeschlossen werden.;ENU=The approval process must be cancelled or completed to reopen this document.';
       CanReleasedIfStatusErr@1000 : TextConst '@@@="%1 = status released, %2 = status pending approval";DEU=Das Dokument kann nur freigegeben, wenn es den Status %1, %2 oder %3 aufweist.;ENU=It is only possible to release the document when the status is %1, %2 or %3.';
 
+    [External]
     PROCEDURE Reopen@1(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -53,6 +54,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Reject@8(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -65,6 +67,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Fail@6(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -80,6 +83,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Create@7(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       WITH IncomingDocument DO BEGIN
@@ -94,6 +98,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE PerformManualRelease@2(VAR IncomingDocument@1002 : Record 130);
     VAR
       ApprovalsMgmt@1000 : Codeunit 1535;
@@ -106,6 +111,7 @@
       CODEUNIT.RUN(CODEUNIT::"Release Incoming Document",IncomingDocument);
     END;
 
+    [External]
     PROCEDURE PerformManualReopen@3(VAR IncomingDocument@1002 : Record 130);
     BEGIN
       IF IncomingDocument.Status = IncomingDocument.Status::"Pending Approval" THEN
@@ -114,6 +120,7 @@
       Reopen(IncomingDocument);
     END;
 
+    [External]
     PROCEDURE PerformManualReject@5(VAR IncomingDocument@1000 : Record 130);
     BEGIN
       IF IncomingDocument.Status = IncomingDocument.Status::"Pending Approval" THEN
@@ -130,16 +137,19 @@
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnAfterReleaseIncomingDoc@4(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnAfterCreateDocFromIncomingDocSuccess@9(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnAfterCreateDocFromIncomingDocFail@10(VAR IncomingDocument@1000 : Record 130);
     BEGIN
     END;

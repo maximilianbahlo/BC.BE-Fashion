@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN9.02,MDE,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lagerplatzumlagerung;
                ENU=Warehouse Movement];
     SaveValues=Yes;
+    InsertAllowed=No;
     SourceTable=Table5766;
     SourceTableView=WHERE(Type=FILTER(Movement));
     PageType=Document;
@@ -29,21 +30,7 @@
 
     OnAfterGetRecord=BEGIN
                        CurrentLocationCode := "Location Code";
-
-                       // Fashion MDE FL 17.03.16...
-                       ShowWhseMovRequests_G := (Type = Type::Movement) AND ("Process Type" = "Process Type"::"Whse. Replenishment");
-                       EditWhseMovRequests_G := ShowWhseMovRequests_G AND ("Whse. Replenishment No." = '');
-                       ShowWhsePickRequests_G := (Type = Type::Movement) AND ("Process Type" = "Process Type"::Pick);
-                       CurrPage.UPDATE(FALSE);
-                       // ...Fashion MDE FL 17.03.16
                      END;
-
-    OnNewRecord=BEGIN
-                  // Fashion FL 30.03.16...
-                  Type := Type::Movement;
-                  "Process Type" := "Process Type"::"Whse. Replenishment"
-                  // ...Fashion FL 30.03.16
-                END;
 
     OnDeleteRecord=BEGIN
                      CurrPage.UPDATE;
@@ -61,6 +48,9 @@
                       ShortCutKey=Shift+Ctrl+L;
                       CaptionML=[DEU=Übersicht;
                                  ENU=List];
+                      ToolTipML=[DEU=Zeigt alle vorhandenen Logistikbelege dieses Typs.;
+                                 ENU=View all warehouse documents of this type that exist.];
+                      ApplicationArea=#Warehouse;
                       Image=OpportunitiesList;
                       OnAction=BEGIN
                                  LookupActivityHeader(CurrentLocationCode,Rec);
@@ -69,6 +59,9 @@
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Whse. Activity Header),
                                   Type=FIELD(Type),
@@ -77,6 +70,9 @@
       { 11      ;2   ;Action    ;
                       CaptionML=[DEU=Registr. Lagerpl.-Umlagerungen;
                                  ENU=Registered Movements];
+                      ToolTipML=[DEU=Zeigt die Mengen an, die bereits verschoben wurden.;
+                                 ENU=View any quantities that have already been moved.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5797;
                       RunPageView=SORTING(Whse. Activity No.);
                       RunPageLink=Type=FIELD(Type),
@@ -91,6 +87,9 @@
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=&Bewegungsmenge autom. ausfüllen;
                                  ENU=&Autofill Qty. to Handle];
+                      ToolTipML=[DEU=Die ausstehenden Mengen werden vom System im Feld "Bewegungsmge." angegeben.;
+                                 ENU=Have the system enter the outstanding quantity in the Qty. to Handle field.];
+                      ApplicationArea=#Warehouse;
                       Image=AutofillQtyToHandle;
                       OnAction=BEGIN
                                  AutofillQtyToHandle;
@@ -99,12 +98,14 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Bewegungsmenge &löschen;
                                  ENU=&Delete Qty. to Handle];
+                      ToolTipML=[DEU="Der Wert im Feld ""Bewegungsmge."" wird vom System gelöscht. ";
+                                 ENU="Have the system clear the value in the Qty. To Handle field. "];
+                      ApplicationArea=#Warehouse;
                       Image=DeleteQtyToHandle;
                       OnAction=BEGIN
                                  DeleteQtyToHandle;
                                END;
                                 }
-      { 4       ;2   ;Separator  }
       { 16      ;1   ;ActionGroup;
                       CaptionML=[DEU=Registriere&n;
                                  ENU=&Registering];
@@ -113,6 +114,9 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=&Lagerplatzumlag. registrieren;
                                  ENU=&Register Movement];
+                      ToolTipML=[DEU=Die Verlagerung von Artikeln zwischen Lagerplätzen in einer erweiterten Lagerkonfiguration registrieren.;
+                                 ENU=Register the movement of items between bins in an advanced warehouse configuration.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=RegisterPutAway;
@@ -125,6 +129,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -148,6 +155,7 @@
                            ENU=No.];
                 ToolTipML=[DEU=Gibt die Nummer des Lagerkopfes an.;
                            ENU=Specifies the number of the warehouse header.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No.";
                 Editable=FALSE;
                 OnAssistEdit=BEGIN
@@ -156,22 +164,21 @@
                              END;
                               }
 
-    { 5079207;2;Field     ;
-                SourceExpr="Location Code";
-                Editable=EditWhseMovRequests_G }
-
     { 28  ;2   ;Field     ;
                 Lookup=No;
                 CaptionML=[DEU=Lagerortcode;
                            ENU=Location Code];
+                ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem die Lageraktivität erfolgt.;
+                           ENU=Specifies the code for the location where the warehouse activity takes place.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentLocationCode;
                 Editable=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass die Zwischenzeilen für Lagerentnahme und Einlagerung nicht als Einlagerungs-, Kommissionier- oder Umlagerungszeilen angezeigt werden, solange die Gesamtmenge in der größeren Einheit vollständig eingelagert, kommissioniert oder umgelagert wird.;
                            ENU=Specifies that the intermediate Take and Place lines will not show as put-away, pick, or movement lines, when the quantity in the larger unit of measure is being put-away, picked or moved completely.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Breakbulk Filter";
-                Visible=false;
                 OnValidate=BEGIN
                              BreakbulkFilterOnAfterValidate;
                            END;
@@ -180,17 +187,20 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assigned User ID" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
                            ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Date";
                 Editable=FALSE }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
                            ENU=Specifies the time when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Time";
                 Editable=FALSE }
 
@@ -199,79 +209,28 @@
                            ENU=Specifies the method by which the lines are sorted on the warehouse header, such as Item or Document.];
                 OptionCaptionML=[DEU=" ,Artikel,,Lagerplatzcode,Fälligkeitsdatum,,Lagerplatzpriorität,Aktionsart";
                                  ENU=" ,Item,,Bin Code,Due Date,,Bin Ranking,Action Type"];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sorting Method";
                 OnValidate=BEGIN
                              SortingMethodOnAfterValidate;
                            END;
                             }
 
-    { 5232650;2;Field     ;
-                SourceExpr="Process Type";
-                Editable=false }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Whse. Replenishment No.";
-                Editable=false }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transport Medium" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transport Medium Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Whse. Status" }
-
-    { 5232654;2;Group     ;
-                Name=User;
-                CaptionML=[DEU=Benutzer;
-                           ENU=User];
-                GroupType=Group }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Created Date";
-                Importance=Additional }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Created Time";
-                Importance=Additional }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Created by user";
-                Importance=Additional }
-
-    { 5079211;1;Part      ;
-                Name=WhseMovRequests;
-                SubPageView=SORTING(Activity Type,No.,Line No.);
-                SubPageLink=Activity Type=FIELD(Type),
-                            No.=FIELD(No.);
-                PagePartID=Page5407712;
-                Visible=ShowWhseMovRequests_G;
-                Editable=EditWhseMovRequests_G;
-                PartType=Page }
-
-    { 5079210;1;Part      ;
-                Name=WhseMovRequests2;
-                SubPageView=SORTING(Activity Type,No.,Line No.);
-                SubPageLink=Activity Type=FIELD(Type),
-                            No.=FIELD(No.);
-                PagePartID=Page5407724;
-                Visible=ShowWhsePickRequests_G;
-                Editable=false;
-                PartType=Page }
-
     { 97  ;1   ;Part      ;
                 Name=WhseMovLines;
+                ApplicationArea=#Warehouse;
                 SubPageView=SORTING(Activity Type,No.,Sorting Sequence No.)
                             WHERE(Breakbulk=CONST(No));
                 SubPageLink=Activity Type=FIELD(Type),
                             No.=FIELD(No.);
-                PagePartID=Page7316 }
+                PagePartID=Page7316;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1901796907;1;Part   ;
+                ApplicationArea=#Warehouse;
                 SubPageLink=No.=FIELD(Item No.);
                 PagePartID=Page9109;
                 ProviderID=97;
@@ -279,6 +238,7 @@
                 PartType=Page }
 
     { 5   ;1   ;Part      ;
+                ApplicationArea=#ItemTracking;
                 SubPageLink=Item No.=FIELD(Item No.),
                             Variant Code=FIELD(Variant Code),
                             Location Code=FIELD(Location Code);
@@ -303,10 +263,6 @@
     VAR
       WhseActPrint@1000 : Codeunit 5776;
       CurrentLocationCode@1001 : Code[10];
-      "---MDE----"@5079200 : Integer;
-      ShowWhseMovRequests_G@5079201 : Boolean;
-      EditWhseMovRequests_G@5079202 : Boolean;
-      ShowWhsePickRequests_G@5079203 : Boolean;
 
     LOCAL PROCEDURE AutofillQtyToHandle@1();
     BEGIN
@@ -334,11 +290,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
-      Fashion MDE FL 17.03.16 Request Page aus/einblenden
-    }
     END.
   }
 }

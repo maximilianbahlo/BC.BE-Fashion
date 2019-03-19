@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,6 +104,7 @@
     VAR
       RecRef@1000 : RecordRef;
 
+    [External]
     PROCEDURE TransferFromSales@1(SalesLine@1000 : Record 37);
     VAR
       SalesLineReserve@1002 : Codeunit 99000832;
@@ -132,6 +133,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferFromSalesReturn@15(SalesLine@1000 : Record 37);
     VAR
       SalesLineReserve@1002 : Codeunit 99000832;
@@ -160,6 +162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferFromProdComp@2(ProdOrderComp@1000 : Record 5407);
     BEGIN
       INIT;
@@ -176,6 +179,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromJobNeed@3(JobPlanningLine@1000 : Record 1003);
     BEGIN
       IF JobPlanningLine.Type <> JobPlanningLine.Type::Item THEN
@@ -195,6 +199,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromServiceNeed@4(ServLine@1000 : Record 5902);
     VAR
       ServLineReserve@1002 : Codeunit 99000842;
@@ -218,6 +223,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromOutboundTransOrder@9(TransLine@1000 : Record 5741);
     BEGIN
       INIT;
@@ -235,6 +241,7 @@
       "Transfer Direction" := "Transfer Direction"::Outbound;
     END;
 
+    [External]
     PROCEDURE TransferFromPlanProdComp@5(PlngComp@1000 : Record 99000829);
     VAR
       ReqLine@1001 : Record 246;
@@ -257,6 +264,7 @@
       "Ref. Order Type" := GetRefOrderTypeFromReqLine(ReqLine."Ref. Order Type");
     END;
 
+    [External]
     PROCEDURE TransferFromReqLineTransDemand@16(ReqLine@1000 : Record 246);
     BEGIN
       IF ReqLine.Type <> ReqLine.Type::Item THEN
@@ -281,6 +289,7 @@
       "Transfer Direction" := 1;
     END;
 
+    [External]
     PROCEDURE TransferInventoryQty@6(ItemLedgEntry@1001 : Record 32);
     BEGIN
       INIT;
@@ -298,6 +307,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromPurchase@7(PurchLine@1002 : Record 39);
     VAR
       PurchLineReserve@1001 : Codeunit 99000834;
@@ -319,6 +329,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromPurchReturn@17(PurchLine@1002 : Record 39);
     VAR
       PurchLineReserve@1001 : Codeunit 99000834;
@@ -340,6 +351,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromProdOrder@8(ProdOrderLine@1000 : Record 5406);
     BEGIN
       INIT;
@@ -356,6 +368,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromInboundTransOrder@14(TransLine@1000 : Record 5741);
     BEGIN
       INIT;
@@ -373,6 +386,7 @@
       "Transfer Direction" := "Transfer Direction"::Inbound;
     END;
 
+    [External]
     PROCEDURE TransferFromReqLine@10(ReqLine@1000 : Record 246;AtLocation@1001 : Code[10];AtDate@1002 : Date;DeltaQtyBase@1003 : Decimal;RecID@1004 : RecordID);
     BEGIN
       IF ReqLine.Type <> ReqLine.Type::Item THEN
@@ -394,6 +408,7 @@
       "Ref. Order Type" := GetRefOrderTypeFromReqLine(ReqLine."Ref. Order Type");
     END;
 
+    [External]
     PROCEDURE TransferFromForecast@11(ProdForecastEntry@1000 : Record 99000852;UnconsumedQtyBase@1001 : Decimal;ForecastOnLocation@1003 : Boolean);
     BEGIN
       INIT;
@@ -417,6 +432,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromSalesBlanketOrder@12(SalesLine@1000 : Record 37;UnconsumedQtyBase@1003 : Decimal);
     BEGIN
       IF SalesLine.Type <> SalesLine.Type::Item THEN
@@ -436,6 +452,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE PlanRevertEntry@13(InvtEventBuf@1000 : Record 5530;ParentActionMessage@1001 : Option);
     BEGIN
       Rec := InvtEventBuf;
@@ -447,6 +464,7 @@
       "Attached to Line No." := InvtEventBuf."Entry No.";
     END;
 
+    [External]
     PROCEDURE TransferFromAsmOrder@18(AssemblyHeader@1000 : Record 900);
     BEGIN
       INIT;
@@ -463,6 +481,7 @@
       Positive := NOT ("Remaining Quantity (Base)" < 0);
     END;
 
+    [External]
     PROCEDURE TransferFromAsmOrderLine@19(AssemblyLine@1000 : Record 901);
     BEGIN
       INIT;
@@ -497,6 +516,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcReservedQuantity@22(ItemLedgEntry@1000 : Record 32) : Decimal;
     VAR
       ReservEntry@1001 : Record 337;

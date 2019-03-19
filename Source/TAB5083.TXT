@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,11 +29,11 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Next To-do Date     ;Date          ;FieldClass=FlowField;
+    { 3   ;   ;Next Task Date      ;Date          ;FieldClass=FlowField;
                                                    CalcFormula=Min(To-do.Date WHERE (Team Code=FIELD(Code),
                                                                                      Closed=CONST(No)));
-                                                   CaptionML=[DEU=Nächste Aufgabe am;
-                                                              ENU=Next To-do Date];
+                                                   CaptionML=[DEU=Datum der nächsten Aufgabe;
+                                                              ENU=Next Task Date];
                                                    Editable=No }
     { 4   ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
@@ -46,22 +46,22 @@
                                                    TableRelation=Contact WHERE (Type=CONST(Company));
                                                    CaptionML=[DEU=Filter Kontaktunternehmen;
                                                               ENU=Contact Company Filter] }
-    { 7   ;   ;To-do Status Filter ;Option        ;FieldClass=FlowFilter;
+    { 7   ;   ;Task Status Filter  ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Aufgabenstatusfilter;
-                                                              ENU=To-do Status Filter];
+                                                              ENU=Task Status Filter];
                                                    OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,Zurückgestellt;
                                                                     ENU=Not Started,In Progress,Completed,Waiting,Postponed];
                                                    OptionString=Not Started,In Progress,Completed,Waiting,Postponed }
-    { 8   ;   ;To-do Closed Filter ;Boolean       ;FieldClass=FlowFilter;
-                                                   CaptionML=[DEU=Abgeschlossene Aufgaben Filter;
-                                                              ENU=To-do Closed Filter] }
+    { 8   ;   ;Task Closed Filter  ;Boolean       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter für abgeschlossene Aufgabe;
+                                                              ENU=Task Closed Filter] }
     { 9   ;   ;Priority Filter     ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Prioritätenfilter;
                                                               ENU=Priority Filter];
                                                    OptionCaptionML=[DEU=Niedrig,Normal,Hoch;
                                                                     ENU=Low,Normal,High];
                                                    OptionString=Low,Normal,High }
-    { 11  ;   ;Salesperson Filter  ;Code10        ;FieldClass=FlowFilter;
+    { 11  ;   ;Salesperson Filter  ;Code20        ;FieldClass=FlowFilter;
                                                    TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäuferfilter;
                                                               ENU=Salesperson Filter] }
@@ -69,18 +69,18 @@
                                                    TableRelation=Campaign;
                                                    CaptionML=[DEU=Kampagnenfilter;
                                                               ENU=Campaign Filter] }
-    { 13  ;   ;To-do Entry Exists  ;Boolean       ;FieldClass=FlowField;
+    { 13  ;   ;Task Entry Exists   ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist(To-do WHERE (Team Code=FIELD(Code),
                                                                                   Contact No.=FIELD(Contact Filter),
                                                                                   Contact Company No.=FIELD(Contact Company Filter),
                                                                                   Salesperson Code=FIELD(Salesperson Filter),
                                                                                   Campaign No.=FIELD(Campaign Filter),
-                                                                                  Status=FIELD(To-do Status Filter),
-                                                                                  Closed=FIELD(To-do Closed Filter),
+                                                                                  Status=FIELD(Task Status Filter),
+                                                                                  Closed=FIELD(Task Closed Filter),
                                                                                   Priority=FIELD(Priority Filter),
                                                                                   Date=FIELD(Date Filter)));
-                                                   CaptionML=[DEU=Aufgabenposten vorhanden;
-                                                              ENU=To-do Entry Exists];
+                                                   CaptionML=[DEU=Aufgabenposten ist vorhanden;
+                                                              ENU=Task Entry Exists];
                                                    Editable=No }
   }
   KEYS

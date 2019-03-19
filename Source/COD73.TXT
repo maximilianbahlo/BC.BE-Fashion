@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -118,7 +118,7 @@
                     0.00001));
               END;
             FromBOMComp.Type::Resource:
-              ToPurchLine.Type := ToPurchLine.Type::"3"; // Resource
+              ToPurchLine.Type := 3; // Resource
           END;
 
           IF (FromBOMComp.Type <> FromBOMComp.Type::" ") AND
@@ -131,7 +131,7 @@
           ELSE
             IF NOT ItemTranslation.GET(FromBOMComp."No.",FromBOMComp."Variant Code",PurchHeader."Language Code") THEN
               ToPurchLine.Description := FromBOMComp.Description;
-          IF ToPurchLine.Type = ToPurchLine.Type::"3" THEN // Resource
+          IF ToPurchLine.Type = 3 THEN // Resource
             MESSAGE(
               Text004,
               FromBOMComp."No.")

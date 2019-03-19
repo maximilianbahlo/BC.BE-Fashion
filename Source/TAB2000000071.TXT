@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -41,6 +41,9 @@
                                                               ENU=Object Subtype] }
     { 34  ;   ;Has Subscribers     ;Boolean       ;CaptionML=[DEU=Hat Abonnenten;
                                                               ENU=Has Subscribers] }
+    { 35  ;   ;Symbol Reference    ;BLOB          ;Volatile=Yes;
+                                                   CaptionML=[DEU=Symbolreferenz;
+                                                              ENU=Symbol Reference] }
   }
   KEYS
   {

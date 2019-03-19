@@ -1,0 +1,39 @@
+﻿OBJECT Table 2822 Native - Export Invoices
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Native - Export Invoices;
+               ENU=Native - Export Invoices];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 3   ;   ;End Date            ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=End Date] }
+    { 4   ;   ;E-mail              ;Text80        ;CaptionML=[DEU=E-Mail;
+                                                              ENU=E-mail] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

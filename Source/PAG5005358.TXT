@@ -2,31 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN8.02;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchter Inventurauftrag;
                ENU=Posted Phys. Invt. Order];
     InsertAllowed=No;
-    DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table5005354;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -109,67 +95,66 @@
 
     { 1140000;1;Group     ;
                 CaptionML=[DEU=Allgemein;
-                           ENU=General];
-                Editable=FALSE }
+                           ENU=General] }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Enthält die Nummer der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the No. of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the No. of the table physical inventory order header.];
                 SourceExpr="No.";
                 Editable=FALSE }
 
     { 1140021;2;Field     ;
-                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Description of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt die Beschreibung der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Description of the table physical inventory order header.];
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 1140015;2;Field     ;
-                ToolTipML=[DEU=Enthält den Lagerortcode der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Location Code of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt den Lagerortcode der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Location Code of the table physical inventory order header.];
                 SourceExpr="Location Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Person Responsible of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt die für die Tabelle "Inventurauftragskopf" verantwortliche Person an.;
+                           ENU=Specifies the Person Responsible of the table physical inventory order header.];
                 SourceExpr="Person Responsible";
                 Editable=FALSE }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Enthält die Anzahl beendete Erfassungen.;
-                           ENU=Contains the No. Finished Recordings.];
+                ToolTipML=[DEU=Gibt die Anzahl beendeter Erfassungen an.;
+                           ENU=Specifies the No. Finished Recordings.];
                 SourceExpr="No. Finished Recordings";
                 Editable=FALSE }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Enthält das Bestelldatum der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Order Date of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt das Bestelldatum der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Order Date of the table physical inventory order header.];
                 SourceExpr="Order Date";
                 Editable=FALSE }
 
     { 1140009;2;Field     ;
-                ToolTipML=[DEU=Enthält das Buchungsdatum der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Posting Date of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt das Buchungsdatum der Tabelle "Inventurauftragskopf" an.;
+                           ENU=Specifies the Posting Date of the table physical inventory order header.];
                 SourceExpr="Posting Date";
                 Editable=FALSE }
 
     { 1140019;2;Field     ;
-                ToolTipML=[DEU=Enthält die Nummer des Inventurauftragskopfes, von dem aus der Inventurauftrag gebucht wurde.;
-                           ENU=Contains the number of the physical inventory header, from which the posted physical inventory order was posted.];
+                ToolTipML=[DEU=Gibt die Nummer des Inventurauftragskopfes an, von dem aus der Inventurauftrag gebucht wurde.;
+                           ENU=Specifies the number of the physical inventory header, from which the posted physical inventory order was posted.];
                 SourceExpr="Pre-Assigned No.";
                 Editable=FALSE }
 
     { 1140011;2;Field     ;
-                ToolTipML=[DEU=Enthält den Shortcutdimensionencode 1 der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Shortcut Dimension 1 Code of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 SourceExpr="Shortcut Dimension 1 Code";
                 Editable=FALSE }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Enthält den Shortcutdimensionencode 2 der Tabelle "Inventurauftragskopf".;
-                           ENU=Contains the Shortcut Dimension 2 Code of the table physical inventory order header.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
@@ -186,10 +171,6 @@
       PrintDocumentComfort@1140001 : Codeunit 5005396;
 
     BEGIN
-    {
-      Fashion INV
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    }
     END.
   }
 }

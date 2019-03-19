@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       Text004@1014 : TextConst 'DEU=" %1: %2= %3, %4= %5.";ENU=" %1: %2= %3, %4= %5."';
       Text005@1015 : TextConst 'DEU="Sie müssen mehr Verbrauch buchen oder den Verkauf von %1 %2 in %3 %4 gutschreiben, bevor Sie die Einkaufsgutschrift %5 %6 = %7 buchen können.";ENU="You must post more usage or credit the sale of %1 %2 in %3 %4 before you can post purchase credit memo %5 %6 = %7."';
 
+    [External]
     PROCEDURE InsertPlLineFromLedgEntry@2(JobLedgEntry@1003 : Record 169);
     VAR
       JobPlanningLine@1002 : Record 1003;
@@ -93,10 +94,10 @@
     PROCEDURE PostInvoiceContractLine@14(SalesHeader@1006 : Record 36;SalesLine@1000 : Record 37);
     VAR
       Job@1003 : Record 167;
-      JobLedgEntry@1007 : Record 169;
       JobPlanningLine@1001 : Record 1003;
       JobPlanningLineInvoice@1009 : Record 1022;
       EntryType@1010 : 'Usage,Sale';
+      JobLedgEntryNo@1004 : Integer;
     BEGIN
       JobPlanningLine.SETCURRENTKEY("Job Contract Entry No.");
       JobPlanningLine.SETRANGE("Job Contract Entry No.",SalesLine."Job Contract Entry No.");
@@ -128,6 +129,7 @@
             JobPlanningLineInvoice.DELETE(TRUE);
             JobPlanningLineInvoice."Document Type" := JobPlanningLineInvoice."Document Type"::"Posted Invoice";
             JobPlanningLineInvoice."Document No." := SalesLine."Document No.";
+            JobLedgEntryNo := FindNextJobLedgEntryNo(JobPlanningLineInvoice);
             JobPlanningLineInvoice.INSERT(TRUE);
 
             JobPlanningLineInvoice."Invoiced Date" := SalesHeader."Posting Date";
@@ -135,10 +137,7 @@
               CalcLineAmountLCY(JobPlanningLine,JobPlanningLineInvoice."Quantity Transferred");
             JobPlanningLineInvoice."Invoiced Cost Amount (LCY)" :=
               JobPlanningLineInvoice."Quantity Transferred" * JobPlanningLine."Unit Cost (LCY)";
-            IF JobLedgEntry.FINDLAST THEN
-              JobPlanningLineInvoice."Job Ledger Entry No." := JobLedgEntry."Entry No." + 1
-            ELSE
-              JobPlanningLineInvoice."Job Ledger Entry No." := 1;
+            JobPlanningLineInvoice."Job Ledger Entry No." := JobLedgEntryNo;
             JobPlanningLineInvoice.MODIFY;
           END;
         SalesHeader."Document Type"::"Credit Memo":
@@ -148,6 +147,7 @@
             JobPlanningLineInvoice.DELETE(TRUE);
             JobPlanningLineInvoice."Document Type" := JobPlanningLineInvoice."Document Type"::"Posted Credit Memo";
             JobPlanningLineInvoice."Document No." := SalesLine."Document No.";
+            JobLedgEntryNo := FindNextJobLedgEntryNo(JobPlanningLineInvoice);
             JobPlanningLineInvoice.INSERT(TRUE);
 
             JobPlanningLineInvoice."Invoiced Date" := SalesHeader."Posting Date";
@@ -155,10 +155,7 @@
               CalcLineAmountLCY(JobPlanningLine,JobPlanningLineInvoice."Quantity Transferred");
             JobPlanningLineInvoice."Invoiced Cost Amount (LCY)" :=
               JobPlanningLineInvoice."Quantity Transferred" * JobPlanningLine."Unit Cost (LCY)";
-            IF JobLedgEntry.FINDLAST THEN
-              JobPlanningLineInvoice."Job Ledger Entry No." := JobLedgEntry."Entry No." + 1
-            ELSE
-              JobPlanningLineInvoice."Job Ledger Entry No." := 1;
+            JobPlanningLineInvoice."Job Ledger Entry No." := JobLedgEntryNo;
             JobPlanningLineInvoice.MODIFY;
           END;
       END;
@@ -223,7 +220,7 @@
     VAR
       JobJnlLine@1001 : Record 210;
     BEGIN
-      JobTransferLine.FromPlanningSalesLinetoJnlLine(JobPlanningLine,SalesHeader,SalesLine,JobJnlLine,EntryType);
+      JobTransferLine.FromPlanningSalesLineToJnlLine(JobPlanningLine,SalesHeader,SalesLine,JobJnlLine,EntryType);
       IF SalesLine.Type = SalesLine.Type::"G/L Account" THEN BEGIN
         TempSalesLineJob := SalesLine;
         TempSalesLineJob.INSERT;
@@ -276,6 +273,8 @@
       Job@1001 : Record 167;
       JobTask@1002 : Record 1001;
     BEGIN
+      OnBeforePostJobOnPurchaseLine(PurchHeader,PurchInvHeader,PurchCrMemoHdr,PurchLine,JobJnlLine);
+
       IF (PurchLine.Type <> PurchLine.Type::Item) AND (PurchLine.Type <> PurchLine.Type::"G/L Account") THEN
         EXIT;
       CLEAR(JobJnlLine);
@@ -298,6 +297,7 @@
         JobJnlPostLine.RunWithCheck(JobJnlLine);
     END;
 
+    [External]
     PROCEDURE TestSalesLine@11(VAR SalesLine@1000 : Record 37);
     VAR
       JT@1003 : Record 1001;
@@ -343,6 +343,7 @@
       JobPlanningLine."Gen. Prod. Posting Group" := GLAcc."Gen. Prod. Posting Group";
     END;
 
+    [External]
     PROCEDURE CheckItemQuantityPurchCredit@15(VAR PurchaseHeader@1006 : Record 38;VAR PurchaseLine@1001 : Record 39);
     VAR
       Item@1003 : Record 27;
@@ -409,6 +410,25 @@
       TempJobJournalLine := JobJournalLine;
       TempJobJournalLine."Line No." := LineNo;
       TempJobJournalLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE FindNextJobLedgEntryNo@3(JobPlanningLineInvoice@1001 : Record 1022) : Integer;
+    VAR
+      RelatedJobPlanningLineInvoice@1000 : Record 1022;
+      JobLedgEntry@1002 : Record 169;
+    BEGIN
+      RelatedJobPlanningLineInvoice.SETRANGE("Document Type",JobPlanningLineInvoice."Document Type");
+      RelatedJobPlanningLineInvoice.SETRANGE("Document No.",JobPlanningLineInvoice."Document No.");
+      IF RelatedJobPlanningLineInvoice.FINDLAST THEN
+        EXIT(RelatedJobPlanningLineInvoice."Job Ledger Entry No." + 1);
+      IF JobLedgEntry.FINDLAST THEN
+        EXIT(JobLedgEntry."Entry No." + 1);
+      EXIT(1);
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnBeforePostJobOnPurchaseLine@24(VAR PurchHeader@1000 : Record 38;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR PurchLine@1004 : Record 39;VAR JobJnlLine@1005 : Record 210);
+    BEGIN
     END;
 
     BEGIN

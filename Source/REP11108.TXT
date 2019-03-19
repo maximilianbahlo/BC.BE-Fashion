@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -115,7 +115,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 27  ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 5   ;1   ;Column  ;RepPeriodFrom       ;
                SourceExpr=FORMAT(RepPeriodFrom) }
@@ -313,12 +313,16 @@
       { 3   ;3   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
+                             ENU=Specifies the date from which the report or batch job processes information.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=RepPeriodFrom }
 
       { 5   ;3   ;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, für das der Bericht Daten enthält.;
+                             ENU=Specifies the last date that the report includes data for.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=RepPeriodTo }
 
@@ -326,6 +330,8 @@
                   Name=ReportingDate;
                   CaptionML=[DEU=Berichtsdatum;
                              ENU=Reporting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, an dem die zusammenfassende Meldung erstellt wird.;
+                             ENU=Specifies the date when the VAT-VIES declaration is created.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=Reportingdate }
 
@@ -333,6 +339,8 @@
                   Name=ReportingType;
                   CaptionML=[DEU=Berichtstyp;
                              ENU=Reporting Type];
+                  ToolTipML=[DEU=Gibt an, was exportiert wird. Wählen Sie "Normale Übertragung" aus, um eine vollständige zusammenfassende Meldung zu exportieren, oder wählen Sie die Option "Erneutes Aufrufen eines früheren Berichts" aus.;
+                             ENU=Specifies what is exported. Select Normal transmission to export a full VAT-VIES declaration, or select Recall of an earlier report.];
                   OptionCaptionML=[DEU=Normale Übertragung,Rückruf eines früheren Berichts;
                                    ENU=Normal transmission,Recall of an earlier report];
                   ApplicationArea=#Basic,#Suite;
@@ -343,6 +351,8 @@
                   Lookup=Yes;
                   CaptionML=[DEU=Nummernserie;
                              ENU=No. Series];
+                  ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern verwendet wurde.;
+                             ENU=Specifies the code for the number series that was used to assign numbers.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=NoSeries.Code;
                   TableRelation="No. Series" }
@@ -350,6 +360,8 @@
       { 15  ;2   ;Field     ;
                   CaptionML=[DEU=Beträge in Berichtswährung ausgeben;
                              ENU=Show Amounts in Add. Reporting Currency];
+                  ToolTipML=[DEU=Gibt an, ob die Berichtsbeträge in der zusätzlichen Berichtswährung angezeigt werden sollen.;
+                             ENU=Specifies if you want report amounts to be shown in the additional reporting currency.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=AmountsInReportCurrency;
                   MultiLine=Yes }
@@ -506,7 +518,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -514,6 +526,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>3182e67e-b220-4236-893f-afae50f11e51</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -700,7 +713,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!VAT__VIES_Declaration_DiskCaption.Value</Value>
+                                  <Value>=Fields!VAT__VIES_Declaration_DiskCaption.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -735,7 +748,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -764,7 +777,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!FORMAT_TODAY_0_4_.Value</Value>
+                                  <Value>=Fields!FORMAT_TODAY_0_4_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -801,7 +814,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!COMPANYNAME.Value</Value>
+                                  <Value>=Fields!COMPANYNAME.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -834,7 +847,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -864,7 +877,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!USERID.Value</Value>
+                                  <Value>=Fields!USERID.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -899,7 +912,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -940,7 +953,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Reportingperiod_fromCaption.Value</Value>
+                                  <Value>=Fields!Reportingperiod_fromCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -972,7 +985,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!RepPeriodFrom.Value</Value>
+                                  <Value>=Fields!RepPeriodFrom.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1003,7 +1016,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1039,7 +1052,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Reportingperiod_toCaption.Value</Value>
+                                  <Value>=Fields!Reportingperiod_toCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1071,7 +1084,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!RepPeriodTo.Value</Value>
+                                  <Value>=Fields!RepPeriodTo.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1102,7 +1115,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1138,7 +1151,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!FilterCaption.Value</Value>
+                                  <Value>=Fields!FilterCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1170,7 +1183,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Filter.Value</Value>
+                                  <Value>=Fields!Filter.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1211,7 +1224,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!PaketNrCaption.Value</Value>
+                                  <Value>=Fields!PaketNrCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1242,7 +1255,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!PaketNr.Value</Value>
+                                  <Value>=Fields!PaketNr.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1282,7 +1295,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1323,7 +1336,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Country_Region_Code_Caption.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Country_Region_Code_Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1352,7 +1365,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__VAT_Registration_No__Caption.Value</Value>
+                                  <Value>=Fields!tempVATEntry__VAT_Registration_No__Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1382,7 +1395,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Bill_to_Pay_to_No__Caption.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Bill_to_Pay_to_No__Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1414,7 +1427,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Customer_NameCaption.Value</Value>
+                                  <Value>=Fields!Customer_NameCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1446,7 +1459,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!SumPrnCaption.Value</Value>
+                                  <Value>=Fields!SumPrnCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1478,7 +1491,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!SumPrn_Control1160019Caption.Value</Value>
+                                  <Value>=Fields!SumPrn_Control1160019Caption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1512,7 +1525,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!SumPrn_EUServiceCaption.Value</Value>
+                                  <Value>=Fields!SumPrn_EUServiceCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1550,7 +1563,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1679,7 +1692,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Country_Region_Code_.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Country_Region_Code_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1706,7 +1719,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__VAT_Registration_No__.Value</Value>
+                                  <Value>=Fields!tempVATEntry__VAT_Registration_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1734,7 +1747,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Bill_to_Pay_to_No__.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Bill_to_Pay_to_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1764,7 +1777,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Customer_Name.Value</Value>
+                                  <Value>=Fields!Customer_Name.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1793,7 +1806,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!SumPrn.Value</Value>
+                                  <Value>=Fields!SumPrn.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!SumPrnFormat.Value</Format>
@@ -1822,7 +1835,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1848,7 +1861,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1878,7 +1891,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Country_Region_Code_.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Country_Region_Code_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1905,7 +1918,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__VAT_Registration_No__.Value</Value>
+                                  <Value>=Fields!tempVATEntry__VAT_Registration_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1933,7 +1946,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Bill_to_Pay_to_No__.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Bill_to_Pay_to_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1963,7 +1976,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Customer_Name.Value</Value>
+                                  <Value>=Fields!Customer_Name.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1991,7 +2004,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2017,7 +2030,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!SumPrn.Value</Value>
+                                  <Value>=Fields!SumPrn.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!SumPrnFormat.Value</Format>
@@ -2047,7 +2060,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2081,7 +2094,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Country_Region_Code_.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Country_Region_Code_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2110,7 +2123,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__VAT_Registration_No__.Value</Value>
+                                  <Value>=Fields!tempVATEntry__VAT_Registration_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2140,7 +2153,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!tempVATEntry__Bill_to_Pay_to_No__.Value</Value>
+                                  <Value>=Fields!tempVATEntry__Bill_to_Pay_to_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2172,7 +2185,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!Customer_Name.Value</Value>
+                                  <Value>=Fields!Customer_Name.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2202,7 +2215,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2228,7 +2241,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -2257,7 +2270,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!SumPrn.Value</Value>
+                                  <Value>=Fields!SumPrn.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!SumPrnFormat.Value</Format>
@@ -2370,7 +2383,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto" />
+                                  <Value />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2395,7 +2408,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalSumCaption.Value)</Value>
+                                  <Value>=Last(Fields!TotalSumCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2424,7 +2437,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalSum.Value)</Value>
+                                  <Value>=Last(Fields!TotalSum.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2454,7 +2467,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalSumEU3PartyTrade.Value)</Value>
+                                  <Value>=Last(Fields!TotalSumEU3PartyTrade.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2486,7 +2499,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!TotalSumEUService.Value)</Value>
+                                  <Value>=Last(Fields!TotalSumEUService.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>

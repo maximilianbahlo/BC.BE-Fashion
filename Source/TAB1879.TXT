@@ -1,0 +1,78 @@
+﻿OBJECT Table 1879 VAT Assisted Setup Bus. Grp.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geschäftsgr. für unterstütztes MwSt.-Setup;
+               ENU=VAT Assisted Setup Bus. Grp.];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Selected            ;Boolean       ;CaptionML=[DEU=Ausgewählt;
+                                                              ENU=Selected] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Code001Tok@1601 : TextConst '@@@={Locked};DEU=DOMESTIC;ENU=DOMESTIC';
+      Code002Tok@1602 : TextConst '@@@={Locked};DEU=EU;ENU=EU';
+      Code003Tok@1603 : TextConst '@@@={Locked};DEU=EXPORT;ENU=EXPORT';
+      Text001Txt@1607 : TextConst 'DEU=Inländische Debitoren und Kreditoren;ENU=Domestic customers and vendors';
+      Text002Txt@1608 : TextConst 'DEU=Debitoren und Kreditoren in EU;ENU=Customers and vendors in EU';
+      Text003Txt@1609 : TextConst 'DEU=Sonstige Debitoren und Kreditoren (nicht EU);ENU=Other customers and vendors (not EU)';
+
+    PROCEDURE PopulateVATBusGrp@1();
+    BEGIN
+      DELETEALL;
+      InsertBusPostingGrp(Code001Tok,Text001Txt);
+      InsertBusPostingGrp(Code002Tok,Text002Txt);
+      InsertBusPostingGrp(Code003Tok,Text003Txt);
+    END;
+
+    PROCEDURE InsertBusPostingGrp@10(GrpCode@1002 : Code[10];GrpDesc@1003 : Text[50]);
+    BEGIN
+      INIT;
+      Code := GrpCode;
+      Description := GrpDesc;
+      Selected := TRUE;
+      INSERT;
+    END;
+
+    PROCEDURE ValidateVATBusGrp@2() : Boolean;
+    BEGIN
+      SETRANGE(Selected,TRUE);
+      EXIT(NOT ISEMPTY);
+    END;
+
+    PROCEDURE CheckExistingCustomersAndVendorsWithVAT@3(VATBusPostingGroupCode@1002 : Code[20]) : Boolean;
+    VAR
+      Customer@1000 : Record 18;
+      Vendor@1001 : Record 23;
+    BEGIN
+      Customer.SETRANGE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+      Vendor.SETRANGE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+      EXIT((NOT Vendor.ISEMPTY) OR (NOT Customer.ISEMPTY));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

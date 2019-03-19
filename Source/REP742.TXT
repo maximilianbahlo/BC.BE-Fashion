@@ -1,0 +1,120 @@
+﻿OBJECT Report 742 VAT Report Request Page
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00,NAVDE11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Berichtsanfrageseite;
+               ENU=VAT Report Request Page];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1   ;    ;DataItem;                    ;
+               DataItemTable=Table740 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      ShowFilter=No;
+      OnOpenPage=BEGIN
+                   "VAT Report Header".FINDFIRST;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1   ;    ;Container ;
+                  Name=RequestPage;
+                  ContainerType=ContentArea }
+
+      { 2   ;1   ;Field     ;
+                  Name=Include VAT entries1;
+                  CaptionML=[DEU=MwSt.-Posten einschließen;
+                             ENU=Include VAT entries];
+                  ToolTipML=[DEU="Gibt an, ob die MwSt.-Posten, basierend auf ihrem Status eingeschlossen werden (""Offen"" kann z. B. verwendet werden, wenn zum ersten Mal übermittelt wird; ""Offen und geschlossen"" kann verwendet werden, wenn erneut übermittelt werden soll).";
+                             ENU=Specifies whether to include VAT entries based on their status. For example, Open is useful when submitting for the first time, Open and Closed is useful when resubmitting.];
+                  OptionCaptionML=[DEU=Offen,Geschlossen,Offen und geschlossen;
+                                   ENU=Open,Closed,Open and Closed];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=Selection }
+
+      { 3   ;1   ;Field     ;
+                  Name=Include VAT entries2;
+                  CaptionML=[DEU=MwSt.-Posten einschließen;
+                             ENU=Include VAT entries];
+                  ToolTipML=[DEU=Gibt an, ob nur die MwSt.-Posten aus der festgelegten Periode oder auch die aus früheren Perioden im angegebenen Jahr eingeschlossen werden sollen.;
+                             ENU=Specifies whether to include VAT entries only from the specified period, or also from previous periods within the specified year.];
+                  OptionCaptionML=[DEU=Vor und innerhalb Periode,Innerhalb Periode;
+                                   ENU=Before and Within Period,Within Period];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PeriodSelection }
+
+      { 4   ;1   ;Field     ;
+                  CaptionML=[DEU=Periodenjahr;
+                             ENU=Period Year];
+                  ToolTipML=[DEU=Gibt das Jahr der Berichtsperiode an.;
+                             ENU=Specifies the year of the reporting period.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr="VAT Report Header"."Report Year" }
+
+      { 5   ;1   ;Field     ;
+                  CaptionML=[DEU=Periodentyp;
+                             ENU=Period Type];
+                  ToolTipML=[DEU=Gibt die Länge der Berichtsperiode an.;
+                             ENU=Specifies the length of the reporting period.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr="VAT Report Header"."Report Period Type" }
+
+      { 6   ;1   ;Field     ;
+                  CaptionML=[DEU=Periodennr.;
+                             ENU=Period No.];
+                  ToolTipML=[DEU=Gibt die zu verwendende Berichtsperiode an.;
+                             ENU=Specifies the specific reporting period to use.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr="VAT Report Header"."Report Period No." }
+
+      { 7   ;1   ;Field     ;
+                  CaptionML=[DEU=Startdatum;
+                             ENU=Start Date];
+                  ToolTipML=[DEU=Gibt das erste Datum der Berichtsperiode an.;
+                             ENU=Specifies the first date of the reporting period.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr="VAT Report Header"."Start Date";
+                  Importance=Additional }
+
+      { 8   ;1   ;Field     ;
+                  CaptionML=[DEU=Enddatum;
+                             ENU=End Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum der Berichtsperiode an.;
+                             ENU=Specifies the last date of the reporting period.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr="VAT Report Header"."End Date";
+                  Importance=Additional }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Selection@1001 : 'Open,Closed,Open and Closed';
+      PeriodSelection@1000 : 'Before and Within Period,Within Period';
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

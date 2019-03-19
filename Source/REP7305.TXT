@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -516,6 +516,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
                              ENU=Assigned User ID];
+                  ToolTipML=[DEU=Gibt die ID des zugewiesenen Benutzers für die Kommissionieranweisung an.;
+                             ENU=Specifies the ID of the assigned user to perform the pick instruction.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=AssignedID;
                   TableRelation="Warehouse Employee";
                   OnValidate=VAR
@@ -544,24 +547,36 @@
                   Name=SortingMethodForActivityLines;
                   CaptionML=[DEU=Sortiermethode für Lageraktivitätszeilen;
                              ENU=Sorting Method for Activity Lines];
+                  ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen in der Anweisung sortiert werden. Die Optionen sind nach Artikel, Beleg, Regal oder Lagerplatz (wenn der Lagerort Lagerplätze verwendet, ist dies der Lagerplatzcode), Fälligkeitsdatum, Lagerplatzpriorität oder Aktionsart.;
+                             ENU=Specifies the method by which the lines in the instruction will be sorted. The options are by item, document, shelf or bin (when the location uses bins, this is the bin code), due date, bin ranking, or action type.];
                   OptionCaptionML=[DEU=" ,Artikel,Beleg,Regalnummer oder Lagerplatz,Fälligkeitsdatum,,Lagerplatzpriorität,Aktionsart";
                                    ENU=" ,Item,Document,Shelf or Bin,Due Date,,Bin Ranking,Action Type"];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SortActivity;
                   MultiLine=Yes }
 
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Gebindeanbruchsfilter verw.;
                              ENU=Set Breakbulk Filter];
+                  ToolTipML=[DEU=Gibt an, ob das Programm die Gebindeanbruch-Zwischenzeilen ausblenden soll, wenn eine gesamte größere Maßeinheit in eine kleinere Maßeinheit konvertiert wird und vollständig kommissioniert wird.;
+                             ENU=Specifies if you want the program to hide intermediate break-bulk lines when an entire larger unit of measure is converted to a smaller unit of measure and picked completely.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BreakbulkFilter }
 
       { 11  ;2   ;Field     ;
                   CaptionML=[DEU=Bewegungsmenge nicht ausfüllen;
                              ENU=Do Not Fill Qty. to Handle];
+                  ToolTipML=[DEU=Gibt an, ob das Feld "Zu bearbeitende Menge" in jeder Arbeitsblattzeile manuell ausgefüllt werden soll.;
+                             ENU=Specifies if you want to manually fill in the Quantity to Handle field on each line.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=DoNotFillQtytoHandle }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Beleg drucken;
                              ENU=Print Document];
+                  ToolTipML=[DEU=Gibt an, ob die Anweisungen gedruckt werden sollen. Andernfalls können Sie diese zu einem späteren Zeitpunkt aus dem Lageranweisungsfenster ausdrucken.;
+                             ENU=Specifies if you want the instructions to be printed. Otherwise, you can print it later from the warehouse instruction window.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PrintDoc }
 
     }
@@ -600,6 +615,7 @@
       Text004@1018 : TextConst 'DEU="Sie können eine Lagerplatzumlagerung für die verfügbare Menge nur in der %1 %2 = %3, %4 = %5, %6 = %7, %8 = %9 erstellen.";ENU="You can create a Movement only for the available quantity in %1 %2 = %3,%4 = %5,%6 = %7,%8 = %9."';
       BreakbulkFilter@1029 : Boolean;
 
+    [External]
     PROCEDURE SetPostedWhseReceiptLine@8(VAR PostedWhseReceiptLine2@1000 : Record 7319;AssignedID2@1001 : Code[50]);
     BEGIN
       PostedWhseReceiptLine.COPY(PostedWhseReceiptLine2);
@@ -608,6 +624,7 @@
       AssignedID := AssignedID2;
     END;
 
+    [External]
     PROCEDURE SetWhseWkshLine@4(VAR WhseWkshLine2@1000 : Record 7326);
     BEGIN
       WhseWkshLine.COPY(WhseWkshLine2);
@@ -620,6 +637,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetWhseInternalPickLine@5(VAR WhseInternalPickLine2@1001 : Record 7334;AssignedID2@1000 : Code[50]);
     BEGIN
       WhseInternalPickLine.COPY(WhseInternalPickLine2);
@@ -628,6 +646,7 @@
       AssignedID := AssignedID2;
     END;
 
+    [External]
     PROCEDURE SetWhseInternalPutAway@2(VAR WhseInternalPutAwayHeader2@1000 : Record 7331);
     BEGIN
       WhseInternalPutAwayHeader.COPY(WhseInternalPutAwayHeader2);
@@ -636,6 +655,7 @@
       AssignedID := WhseInternalPutAwayHeader2."Assigned User ID";
     END;
 
+    [External]
     PROCEDURE SetProdOrder@6(VAR ProdOrderHeader2@1001 : Record 5405);
     BEGIN
       ProdOrderHeader.COPY(ProdOrderHeader2);
@@ -643,6 +663,7 @@
       SourceTableCaption := ProdOrderHeader.TABLECAPTION;
     END;
 
+    [External]
     PROCEDURE SetAssemblyOrder@15(VAR AssemblyHeader2@1001 : Record 900);
     BEGIN
       AssemblyHeader.COPY(AssemblyHeader2);
@@ -650,6 +671,7 @@
       SourceTableCaption := AssemblyHeader.TABLECAPTION;
     END;
 
+    [External]
     PROCEDURE GetResultMessage@3(WhseDocType@1000 : Option) : Boolean;
     VAR
       WhseActivHeader@1001 : Record 5766;
@@ -683,6 +705,7 @@
       EXIT(EverythingHandled);
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -697,6 +720,7 @@
           Location.GET(LocationCode);
     END;
 
+    [External]
     PROCEDURE Initialize@9(AssignedID2@1004 : Code[50];SortActivity2@1002 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';PrintDoc2@1001 : Boolean;DoNotFillQtytoHandle2@1000 : Boolean;BreakbulkFilter2@1003 : Boolean);
     BEGIN
       AssignedID := AssignedID2;
@@ -706,6 +730,7 @@
       BreakbulkFilter := BreakbulkFilter2;
     END;
 
+    [External]
     PROCEDURE SetQuantity@10(VAR PostedWhseRcptLine@1001 : Record 7319;SourceType@1002 : Integer;VAR QtyToHandleBase@1003 : Decimal);
     VAR
       WhseItemTrackingLine@1000 : Record 6550;
@@ -730,6 +755,7 @@
       END
     END;
 
+    [External]
     PROCEDURE UpdateWhseItemTrkgLines@11(PostedWhseRcptLine@1000 : Record 7319;SourceType@1002 : Integer;VAR TempWhseItemTrkgLine@1003 : Record 6550);
     VAR
       WhseItemTrackingLine@1001 : Record 6550;
@@ -760,6 +786,7 @@
       END
     END;
 
+    [External]
     PROCEDURE CreatePutAwayFromDiffSource@12(PostedWhseRcptLine@1001 : Record 7319;SourceType@1000 : Integer);
     VAR
       TempPostedWhseRcptLine@1006 : TEMPORARY Record 7319;
@@ -788,6 +815,7 @@
         UNTIL TempPostedWhseRcptLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FEFOLocation@1200(LocCode@1201 : Code[10]) : Boolean;
     VAR
       Location2@1202 : Record 14;
@@ -799,6 +827,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ItemTracking@1203(ItemNo@1204 : Code[20]) : Boolean;
     VAR
       Item@1205 : Record 27;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,8 @@
   CODE
   {
 
-    PROCEDURE CopyFromFAJnlLine@1(VAR FALedgEntry@1000 : Record 5601;VAR FAJnlLine@1001 : Record 5621);
+    [External]
+    PROCEDURE CopyFromFAJnlLine@1(VAR FALedgEntry@1000 : Record 5601;FAJnlLine@1001 : Record 5621);
     BEGIN
       WITH FALedgEntry DO BEGIN
         INIT;
@@ -49,9 +50,12 @@
         "FA Posting Type" := FAJnlLine.ConvertToLedgEntry(FAJnlLine);
         "No. Series" := FAJnlLine."Posting No. Series";
       END;
+
+      OnAfterCopyFromFAJnlLine(FALedgEntry,FAJnlLine);
     END;
 
-    PROCEDURE CopyFromGenJnlLine@2(VAR FALedgEntry@1000 : Record 5601;VAR GenJnlLine@1001 : Record 81);
+    [External]
+    PROCEDURE CopyFromGenJnlLine@2(VAR FALedgEntry@1000 : Record 5601;GenJnlLine@1001 : Record 81);
     VAR
       FAJnlLine@1002 : Record 5621;
     BEGIN
@@ -98,8 +102,11 @@
         FAJnlLine."FA Posting Type" := GenJnlLine."FA Posting Type" - 1;
         "FA Posting Type" := FAJnlLine.ConvertToLedgEntry(FAJnlLine);
       END;
+
+      OnAfterCopyFromGenJnlLine(FALedgEntry,GenJnlLine);
     END;
 
+    [External]
     PROCEDURE CopyFromFACard@3(VAR FALedgEntry@1000 : Record 5601;VAR FA@1001 : Record 5600;VAR FADeprBook@1002 : Record 5612);
     BEGIN
       WITH FALedgEntry DO BEGIN
@@ -123,6 +130,23 @@
         "Depr. % this year (Custom 1)" := FADeprBook."Depr. This Year % (Custom 1)";
         "Property Class (Custom 1)" := FADeprBook."Property Class (Custom 1)";
       END;
+
+      OnAfterCopyFromFACard(FALedgEntry,FA,FADeprBook);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromFAJnlLine@4(VAR FALedgerEntry@1001 : Record 5601;FAJournalLine@1000 : Record 5621);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromGenJnlLine@5(VAR FALedgerEntry@1001 : Record 5601;GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromFACard@6(VAR FALedgerEntry@1000 : Record 5601;FixedAsset@1001 : Record 5600;FADepreciationBook@1002 : Record 5612);
+    BEGIN
     END;
 
     BEGIN

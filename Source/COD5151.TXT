@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetDeletedIntegrationItems@2(VAR IntegrationRecords@1000 : XMLport 5151;FromDateTime@1001 : DateTime;MaxRecords@1002 : Integer;PageID@1003 : Integer);
     VAR
       IntegrationRecord@1004 : Record 5151;
@@ -29,6 +30,7 @@
       IntegrationRecords.SETTABLEVIEW(IntegrationRecord);
     END;
 
+    [External]
     PROCEDURE GetModifiedIntegrationItems@3(VAR IntegrationRecords@1000 : XMLport 5151;FromDateTime@1001 : DateTime;MaxRecords@1002 : Integer;PageID@1003 : Integer);
     VAR
       IntegrationRecord@1004 : Record 5151;
@@ -42,6 +44,7 @@
       IntegrationRecords.SETTABLEVIEW(IntegrationRecord);
     END;
 
+    [External]
     PROCEDURE UpdateIntegrationID@4(RecIDIn@1000 : Text[1024];IntegrationID@1001 : GUID);
     VAR
       IntegrationRecord@1002 : Record 5151;
@@ -53,6 +56,7 @@
       IntegrationRecord.RENAME(IntegrationID);
     END;
 
+    [External]
     PROCEDURE GetRecIDFromIntegrationID@5(IntegrationID@1000 : GUID) : Text[1024];
     VAR
       IntegrationRecord@1001 : Record 5151;
@@ -61,6 +65,7 @@
         EXIT(FORMAT(IntegrationRecord."Record ID"));
     END;
 
+    [External]
     PROCEDURE GetIntegrationIDFromRecID@6(RecIDIn@1000 : Text[1024]) : GUID;
     VAR
       IntegrationRecord@1001 : Record 5151;
@@ -72,6 +77,7 @@
       EXIT(IntegrationRecord."Integration ID");
     END;
 
+    [External]
     PROCEDURE GetVersion@7() : Text[30];
     BEGIN
       EXIT('1.0.0.0');

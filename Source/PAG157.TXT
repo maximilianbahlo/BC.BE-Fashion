@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,33 +43,20 @@
       { 2       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
-                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und die voraussichtliche Lagerebene eines Artikels im Zeitverlauf gemäß den Angebots- und Nachfrageereignissen entwickelt.;
-                                 ENU=View how the actual and projected inventory level of an item will develop over time according to supply and demand events.];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByEvent);
                                END;
                                 }
-      { 22      ;3   ;Action    ;
-                      CaptionML=[DEU=Periode;
-                                 ENU=Period];
-                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels im Lauf der Zeit gemäß einem angegebenen Zeitintervall an, wie etwa nach Tag, Woche oder Monat.;
-                                 ENU=Show the actual and projected quantity of an item over time according to a specified time interval, such as by day, week or month.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 157;
-                      RunPageLink=No.=FIELD(No.),
-                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
-                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
-                                  Location Filter=FIELD(Location Filter),
-                                  Drop Shipment Filter=FIELD(Drop Shipment Filter),
-                                  Variant Filter=FIELD(Variant Filter);
-                      Image=Period }
       { 23      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
-                      ToolTipML=[DEU=Zeigen Sie die tatsächliche und die voraussichtliche Menge eines Artikels im Lauf der Zeit gemäß einer festgelegten Variante an.;
-                                 ENU=Show the actual and projected quantity of an item over time according to a specified variant.];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5414;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -81,6 +68,9 @@
       { 24      ;3   ;Action    ;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       RunObject=Page 492;
                       RunPageLink=No.=FIELD(No.),
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
@@ -92,8 +82,9 @@
       { 3       ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
-                      ToolTipML=[DEU=Zeigen Sie Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
-                                 ENU=Show the availability figures for BOM items that indicate how many units of a parent you can make based on the availability of child items.];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Assembly;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromItem(Rec,ItemAvailFormsMgt.ByBOM);
@@ -142,7 +133,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              IF AmountType = AmountType::"Balance at Date" THEN
@@ -171,6 +162,7 @@
       CurrPage.ItemAvailLines.PAGE.Set(Rec,PeriodType,AmountType);
     END;
 
+    [External]
     PROCEDURE GetLastDate@2() : Date;
     BEGIN
       EXIT(LastDate);

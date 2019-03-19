@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -423,11 +423,11 @@
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code];
                                                    Editable=No }
-    { 80  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 80  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group];
                                                    Editable=No }
-    { 81  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 81  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group];
                                                    Editable=No }
@@ -1016,6 +1016,7 @@
         Job.GET("Job No.");
     END;
 
+    [Internal]
     PROCEDURE UpdateCurrencyFactor@17();
     BEGIN
       IF "Currency Code" <> '' THEN BEGIN
@@ -1084,6 +1085,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Caption@8() : Text[250];
     VAR
       Job@1000 : Record 167;
@@ -1100,6 +1102,7 @@
           JobTask.Description));
     END;
 
+    [Internal]
     PROCEDURE SetUpNewLine@9(LastJobPlanningLine@1000 : Record 1003);
     BEGIN
       "Document Date" := LastJobPlanningLine."Planning Date";
@@ -1113,6 +1116,7 @@
         VALIDATE("Planning Date",LastJobPlanningLine."Planning Date");
     END;
 
+    [Internal]
     PROCEDURE InitJobPlanningLine@4();
     VAR
       JobJnlManagement@1000 : Codeunit 1020;
@@ -1412,6 +1416,7 @@
           AmountRoundingPrecision);
     END;
 
+    [Internal]
     PROCEDURE Use@30(PostedQty@1001 : Decimal;PostedTotalCost@1000 : Decimal;PostedLineAmount@1002 : Decimal);
     BEGIN
       IF "Usage Link" THEN BEGIN
@@ -1476,6 +1481,7 @@
         ClearValues;
     END;
 
+    [External]
     PROCEDURE UpdateQtyToTransfer@29();
     BEGIN
       IF "Contract Line" THEN BEGIN
@@ -1485,6 +1491,7 @@
         VALIDATE("Qty. to Transfer to Invoice",0);
     END;
 
+    [External]
     PROCEDURE UpdateQtyToInvoice@28();
     BEGIN
       IF "Contract Line" THEN BEGIN
@@ -1494,6 +1501,7 @@
         VALIDATE("Qty. to Invoice",0);
     END;
 
+    [External]
     PROCEDURE UpdatePostedTotalCost@33(AdjustJobCost@1000 : Decimal;AdjustJobCostLCY@1001 : Decimal);
     BEGIN
       IF "Usage Link" THEN BEGIN
@@ -1561,6 +1569,7 @@
       EXIT(TotalPrice - ROUND(TotalPrice * "Line Discount %" / 100,AmountRoundingPrecisionFCY));
     END;
 
+    [External]
     PROCEDURE Overdue@27() : Boolean;
     BEGIN
       IF ("Planning Date" < WORKDATE) AND ("Remaining Qty." > 0) THEN
@@ -1568,6 +1577,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SetBypassQtyValidation@32(Bypass@1000 : Boolean);
     BEGIN
       BypassQtyValidation := Bypass;
@@ -1614,6 +1624,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowReservation@74();
     VAR
       Reservation@1000 : Page 498;
@@ -1626,6 +1637,7 @@
       Reservation.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowReservationEntries@72(Modal@1000 : Boolean);
     VAR
       ReservEntry@1003 : Record 337;
@@ -1641,6 +1653,7 @@
         PAGE.RUN(PAGE::"Reservation Entries",ReservEntry);
     END;
 
+    [External]
     PROCEDURE AutoReserve@73();
     VAR
       ReservMgt@1000 : Codeunit 99000845;
@@ -1669,6 +1682,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowTracking@16();
     VAR
       OrderTrackingForm@1000 : Page 99000822;
@@ -1677,6 +1691,7 @@
       OrderTrackingForm.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE ShowOrderPromisingLine@64();
     VAR
       OrderPromisingLine@1000 : Record 99000880;
@@ -1692,6 +1707,7 @@
       OrderPromisingLines.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE FilterLinesWithItemToPlan@70(VAR Item@1000 : Record 27);
     BEGIN
       RESET;
@@ -1705,18 +1721,21 @@
       SETFILTER("Remaining Qty. (Base)",'<>0');
     END;
 
+    [External]
     PROCEDURE FindLinesWithItemToPlan@68(VAR Item@1000 : Record 27) : Boolean;
     BEGIN
       FilterLinesWithItemToPlan(Item);
       EXIT(FIND('-'));
     END;
 
+    [External]
     PROCEDURE LinesWithItemToPlanExist@67(VAR Item@1000 : Record 27) : Boolean;
     BEGIN
       FilterLinesWithItemToPlan(Item);
       EXIT(NOT ISEMPTY);
     END;
 
+    [External]
     PROCEDURE DrillDownJobInvoices@34();
     VAR
       JobInvoices@1000 : Page 1029;
@@ -1737,6 +1756,7 @@
         ERROR(NotPossibleJobPlanningLineErr);
     END;
 
+    [External]
     PROCEDURE RowID1@44() : Text[250];
     VAR
       ItemTrackingMgt@1000 : Codeunit 6500;
@@ -1746,6 +1766,7 @@
           "Job No.",'',0,"Job Contract Entry No."));
     END;
 
+    [External]
     PROCEDURE UpdatePlanned@37() : Boolean;
     BEGIN
       CALCFIELDS("Reserved Quantity");
@@ -1755,7 +1776,7 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE ClearValues@46();
+    PROCEDURE ClearValues@46();
     BEGIN
       VALIDATE("Remaining Qty.",0);
       "Remaining Total Cost" := 0;
@@ -1768,6 +1789,41 @@
       "Posted Total Cost (LCY)" := 0;
       "Posted Line Amount" := 0;
       "Posted Line Amount (LCY)" := 0;
+    END;
+
+    PROCEDURE InitFromJobPlanningLine@39(FromJobPlanningLine@1000 : Record 1003;NewQuantity@1001 : Decimal);
+    VAR
+      ToJobPlanningLine@1003 : Record 1003;
+      JobJnlManagement@1002 : Codeunit 1020;
+    BEGIN
+      ToJobPlanningLine := Rec;
+
+      ToJobPlanningLine.INIT;
+      ToJobPlanningLine.TRANSFERFIELDS(FromJobPlanningLine);
+      ToJobPlanningLine."Line No." := GetNextJobLineNo(FromJobPlanningLine);
+      ToJobPlanningLine.VALIDATE("Line Type","Line Type"::Billable);
+      ToJobPlanningLine.ClearValues;
+      ToJobPlanningLine."Job Contract Entry No." := JobJnlManagement.GetNextEntryNo;
+      IF ToJobPlanningLine.Type <> ToJobPlanningLine.Type::Text THEN BEGIN
+        ToJobPlanningLine.VALIDATE(Quantity,NewQuantity);
+        ToJobPlanningLine.VALIDATE("Currency Code",FromJobPlanningLine."Currency Code");
+        ToJobPlanningLine.VALIDATE("Currency Date",FromJobPlanningLine."Currency Date");
+        ToJobPlanningLine.VALIDATE("Currency Factor",FromJobPlanningLine."Currency Factor");
+        ToJobPlanningLine.VALIDATE("Unit Cost",FromJobPlanningLine."Unit Cost");
+        ToJobPlanningLine.VALIDATE("Unit Price",FromJobPlanningLine."Unit Price");
+      END;
+
+      Rec := ToJobPlanningLine;
+    END;
+
+    LOCAL PROCEDURE GetNextJobLineNo@41(FromJobPlanningLine@1000 : Record 1003) : Integer;
+    VAR
+      JobPlanningLine@1001 : Record 1003;
+    BEGIN
+      JobPlanningLine.SETRANGE("Job No.",FromJobPlanningLine."Job No.");
+      JobPlanningLine.SETRANGE("Job Task No.",FromJobPlanningLine."Job Task No.");
+      IF JobPlanningLine.FINDLAST THEN;
+      EXIT(JobPlanningLine."Line No." + 10000);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
                       Promoted=Yes;
                       Image=NewDocument;
                       OnAction=BEGIN
-                                 InsertBuiltInLayout;
+                                 CopyBuiltInLayout;
                                END;
                                 }
       { 15      ;1   ;Action    ;
@@ -172,23 +172,23 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
-                           ENU=Specifies the Code. This field is intended only for internal use.];
+                ToolTipML=[DEU=Gibt den Code an.;
+                           ENU=Specifies the Code.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code;
                 Visible=FALSE;
                 Editable=IsNotBuiltIn }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Berichts an, für den das Berichtslayout verwendet wird.;
-                           ENU=Specifies the ID of the report that uses the report layout.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report ID";
                 Enabled=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an, für den das Berichtslayout gilt.;
-                           ENU=Specifies the name of the report that the report layout applies to.];
+                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
+                           ENU=Specifies the name of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Name";
                 Enabled=FALSE }
@@ -200,10 +200,17 @@
                 SourceExpr=Description }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Microsoft Dynamics NAV-Unternehmen an, für das das Berichtslayout gilt. Dies ermöglicht Ihnen die Erstellung von Berichtslayouts, die nur in Berichten verwendet werden können, wenn sie für ein bestimmtes Unternehmen ausgeführt werden. Wenn das Feld leer ist, ist das Layout zur Verwendung in allen Unternehmen verfügbar.;
-                           ENU=Specifies the Microsoft Dynamics NAV company that the report layout applies to. You to create report layouts that can only be used on reports when they are run for a specific to a company. If the field is blank, then the layout will be available for use in all companies.];
+                ToolTipML=[DEU=Gibt das Dynamics NAV-Unternehmen an, für das das Berichtslayout gilt. Dies ermöglicht Ihnen die Erstellung von Berichtslayouts, die nur in Berichten, die für ein bestimmtes Unternehmen ausgeführt werden, verwendet werden können. Wenn das Feld leer ist, ist das Layout zur Verwendung in allen Unternehmen verfügbar.;
+                           ENU=Specifies the Dynamics NAV company that the report layout applies to. You to create report layouts that can only be used on reports when they are run for a specific to a company. If the field is blank, then the layout will be available for use in all companies.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Company Name" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Berichtslayout integriert ist.;
+                           ENU=Specifies if the report layout is built-in or not.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Built-In";
+                Enabled=FALSE }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dateityp des Berichtslayouts an. Die folgende Tabelle enthält die verfügbaren Typen:;
@@ -215,12 +222,14 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der letzten Änderung des Berichtslayoutpostens an.;
                            ENU=Specifies the date and time of the last change to the report layout entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Last Modified";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Microsoft Dynamics NAV-Benutzer an, der die letzte Änderung am Berichtslayoutposten vorgenommen hat.;
-                           ENU=Specifies the Microsoft Dynamics NAV user who made the last change to the report layout entry.];
+                ToolTipML=[DEU=Gibt den Benutzer an, der die letzte Änderung am Berichtslayoutposten vorgenommen hat.;
+                           ENU=Specifies the user who made the last change to the report layout entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Last Modified by User";
                 Visible=FALSE }
 

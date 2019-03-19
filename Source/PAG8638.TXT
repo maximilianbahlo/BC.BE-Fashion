@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,8 +18,12 @@
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichtung;
                                 ENU=New,Process,Report,Setup];
     ShowFilter=No;
+    OnInit=BEGIN
+             YourProfileCode := "Your Profile Code";
+           END;
+
     OnClosePage=BEGIN
-                  SelectDefaultRoleCenter("Your Profile Code");
+                  SelectDefaultRoleCenter("Your Profile Code","Your Profile App ID","Your Profile Scope");
                 END;
 
     ActionList=ACTIONS
@@ -67,19 +71,38 @@
                 GroupType=Group }
 
     { 5   ;3   ;Field     ;
+                Name=BeforeSetupCloseMessage;
                 CaptionML=[DEU=Falls Sie die Einrichtung Ihres Unternehmens abgeschlossen haben, wählen Sie das Profil aus, das Sie standardmäßig verwenden möchten, und klicken Sie auf die Schaltfläche 'OK', um die Seite zu schließen. Starten Sie dann den Microsoft Dynamics NAV-Client, um die Änderungen zu übernehmen.;
                            ENU=If you have finished setting up the company, select the profile that you want to use as your default, and then choose the OK button to close the page. Then restart the Microsoft Dynamics NAV client to apply the changes.];
+                ToolTipML=[DEU=Gibt an, wie Sie die Einrichtung Ihres Unternehmens abschließen.;
+                           ENU=Specifies how to finish setting up your company.];
                 ApplicationArea=#Basic,#Suite }
 
     { 3   ;3   ;Field     ;
+                Name=Your Profile Code;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Profilcode für die Konfigurationslösung und das Konfigurationspaket an.;
                            ENU=Specifies the profile code for your configuration solution and package.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Your Profile Code" }
+                SourceExpr=YourProfileCode;
+                Editable=False;
+                OnAssistEdit=VAR
+                               AllProfileTable@1000 : Record 2000000178;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"Available Profiles",AllProfileTable) = ACTION::LookupOK THEN BEGIN
+                                 YourProfileCode := AllProfileTable."Profile ID";
+                                 "Your Profile Code" := AllProfileTable."Profile ID";
+                                 "Your Profile App ID" := AllProfileTable."App ID";
+                                 "Your Profile Scope" := AllProfileTable.Scope;
+                               END;
+                             END;
+                              }
 
   }
   CODE
   {
+    VAR
+      YourProfileCode@1000 : Code[30];
 
     BEGIN
     END.

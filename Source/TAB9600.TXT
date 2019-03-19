@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
     VAR
       ReplaceQst@1000 : TextConst 'DEU=Möchten Sie die bestehende Definition ersetzen?;ENU=Do you want to replace the existing definition?';
 
+    [Internal]
     PROCEDURE LoadSchema@4();
     VAR
       TempBlob@1004 : Record 99008535;
@@ -109,6 +110,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE ExportSchema@6(ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -121,6 +123,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetSchemaContext@1() : Text;
     VAR
       XMLSchemaElement@1000 : Record 9610;
@@ -141,6 +144,7 @@
         UNTIL XMLSchemaElement.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetTopSchemaCode@32(XMLSchema@1000 : Record 9600) : Code[20];
     VAR
       TopElementCode@1001 : Text;

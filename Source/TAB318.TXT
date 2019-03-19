@@ -2,13 +2,30 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnModify=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnDelete=BEGIN
+               IF IsTaxAreaInUse THEN
+                 ERROR(TaxAreaInUseErr);
+             END;
+
+    OnRename=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     CaptionML=[DEU=Steuergebiet;
                ENU=Tax Area];
     LookupPageID=Page469;
@@ -20,6 +37,11 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
+    { 10  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
   }
   KEYS
   {
@@ -30,13 +52,16 @@
   }
   CODE
   {
+    VAR
+      TaxAreaInUseErr@1000 : TextConst 'DEU=Dieser Steuersatz kann nicht gelöscht werden, da er in mindestens einem vorhandenen Beleg verwendet wird.;ENU=You cannot delete this tax rate because it is used on one or more existing documents.';
 
+    [External]
     PROCEDURE CreateTaxArea@1(NewTaxAreaCode@1000 : Code[20];City@1001 : Text[50];State@1002 : Text[50]);
     BEGIN
       INIT;
       Code := NewTaxAreaCode;
       Description := NewTaxAreaCode;
-      INSERT;
+      IF INSERT THEN;
 
       IF City <> '' THEN
         CreateTaxAreaLine(Code,COPYSTR(City,1,10));
@@ -58,6 +83,42 @@
       TaxAreaLine."Tax Jurisdiction Code" := NewJurisdictionCode;
       TaxAreaLine.INSERT;
       TaxJurisdiction.CreateTaxJurisdiction(NewJurisdictionCode);
+    END;
+
+    PROCEDURE GetDescriptionInCurrentLanguage@5() : Text[50];
+    VAR
+      TaxAreaTranslation@1001 : Record 316;
+      Language@1002 : Record 8;
+    BEGIN
+      IF TaxAreaTranslation.GET(Code,Language.GetUserLanguage) THEN
+        EXIT(TaxAreaTranslation.Description);
+      EXIT(Description);
+    END;
+
+    LOCAL PROCEDURE SetLastModifiedDateTime@16();
+    BEGIN
+      "Last Modified Date Time" := CURRENTDATETIME;
+    END;
+
+    LOCAL PROCEDURE IsTaxAreaInUse@2() : Boolean;
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesInvoiceHeader@1001 : Record 112;
+      Customer@1002 : Record 18;
+    BEGIN
+      Customer.SETRANGE("Tax Area Code",Code);
+      IF NOT Customer.ISEMPTY THEN
+        EXIT(TRUE);
+
+      SalesHeader.SETRANGE("Tax Area Code",Code);
+      IF NOT SalesHeader.ISEMPTY THEN
+        EXIT(TRUE);
+
+      SalesInvoiceHeader.SETRANGE("Tax Area Code",Code);
+      IF NOT SalesInvoiceHeader.ISEMPTY THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
     END;
 
     BEGIN

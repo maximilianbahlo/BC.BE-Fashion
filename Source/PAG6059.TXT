@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -97,30 +97,45 @@
     { 19  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierter Betrag;
                            ENU=Invoiced Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller fakturierten Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the net amount of all invoiced service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Income[1];
                 AutoFormatType=1 }
 
     { 13  ;4   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag;
                            ENU=Discount Amount];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Vertrag angewendet wird.;
+                           ENU=Specifies the amount of discount being applied for the contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalDiscount[1];
                 AutoFormatType=1 }
 
     { 29  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Cost Amount];
+                ToolTipML=[DEU=Gibt den gesamten Einstandsbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of costs for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalCost[1];
                 AutoFormatType=1 }
 
     { 34  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, nachdem der Einstandsbetrag vom Gesamtbetrag abgezogen wurde.;
+                           ENU=Specifies the amount of profit, after the cost amount has been subtracted from the total amount.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitAmount[1];
                 AutoFormatType=1 }
 
     { 38  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitAmountPercent[1];
                 AutoFormatType=1 }
@@ -128,24 +143,36 @@
     { 25  ;4   ;Field     ;
                 CaptionML=[DEU=Vorausbezahlter Betrag;
                            ENU=Prepaid Amount];
+                ToolTipML=[DEU=Gibt die Summe aller Beträge an, die vorausbezahlt wurden.;
+                           ENU=Specifies the sum of all amounts that have been prepaid.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 44  ;4   ;Field     ;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU=Gibt die Summe der fakturierten Beträge und der vorausbezahlten Beträge an.;
+                           ENU=Specifies the sum of the invoiced amount and the prepaid amount.];
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 48  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, nachdem der Einstandsbetrag vom Gesamtbetrag abgezogen wurde.;
+                           ENU=Specifies the amount of profit, after the cost amount has been subtracted from the total amount.];
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 52  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as a percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -156,47 +183,66 @@
     { 21  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierter Betrag;
                            ENU=Invoiced Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller fakturierten Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the net amount of all invoiced service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Income[2];
                 AutoFormatType=1 }
 
     { 14  ;4   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag;
                            ENU=Discount Amount];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Vertrag angewendet wird.;
+                           ENU=Specifies the amount of discount being applied for the contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalDiscount[2];
                 AutoFormatType=1 }
 
     { 30  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Cost Amount];
+                ToolTipML=[DEU=Gibt den gesamten Einstandsbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of costs for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalCost[2];
                 AutoFormatType=1 }
 
     { 35  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, nachdem der Einstandsbetrag vom Gesamtbetrag abgezogen wurde.;
+                           ENU=Specifies the amount of profit, after the cost amount has been subtracted from the total amount.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitAmount[2];
                 AutoFormatType=1 }
 
     { 39  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as a percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitAmountPercent[2];
                 AutoFormatType=1 }
 
     { 28  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 45  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 49  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 53  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -207,47 +253,66 @@
     { 22  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierter Betrag;
                            ENU=Invoiced Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller fakturierten Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the net amount of all invoiced service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Income[3];
                 AutoFormatType=1 }
 
     { 15  ;4   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag;
                            ENU=Discount Amount];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Vertrag angewendet wird.;
+                           ENU=Specifies the amount of discount being applied for the contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalDiscount[3];
                 AutoFormatType=1 }
 
     { 31  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Cost Amount];
+                ToolTipML=[DEU=Gibt den gesamten Einstandsbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of costs for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalCost[3];
                 AutoFormatType=1 }
 
     { 36  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, nachdem der Einstandsbetrag vom Gesamtbetrag abgezogen wurde.;
+                           ENU=Specifies the amount of profit, after the cost amount has been subtracted from the total amount.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitAmount[3];
                 AutoFormatType=1 }
 
     { 40  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as a percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitAmountPercent[3];
                 AutoFormatType=1 }
 
     { 42  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 46  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 50  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 54  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -258,30 +323,45 @@
     { 26  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierter Betrag;
                            ENU=Invoiced Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller fakturierten Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the net amount of all invoiced service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Income[4];
                 AutoFormatType=1 }
 
     { 27  ;4   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag;
                            ENU=Discount Amount];
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für den Vertrag angewendet wird.;
+                           ENU=Specifies the amount of discount being applied for the contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalDiscount[4];
                 AutoFormatType=1 }
 
     { 32  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Cost Amount];
+                ToolTipML=[DEU=Gibt den gesamten Einstandsbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of costs for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalCost[4];
                 AutoFormatType=1 }
 
     { 37  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, nachdem der Einstandsbetrag vom Gesamtbetrag abgezogen wurde.;
+                           ENU=Specifies the amount of profit, after the cost amount has been subtracted from the total amount.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitAmount[4];
                 AutoFormatType=1 }
 
     { 41  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitAmountPercent[4];
                 AutoFormatType=1 }
@@ -289,18 +369,24 @@
     { 43  ;4   ;Field     ;
                 CaptionML=[DEU=Vorausbezahlter Betrag;
                            ENU=Prepaid Amount];
+                ToolTipML=[DEU=Gibt die Summe aller Beträge an, die vorausbezahlt wurden.;
+                           ENU=Specifies the sum of all amounts that have been prepaid.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepaidIncome;
                 AutoFormatType=1 }
 
     { 47  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 51  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
     { 55  ;4   ;Field     ;
+                ApplicationArea=#Service;
                 SourceExpr=Text000;
                 Visible=FALSE }
 
@@ -311,30 +397,45 @@
     { 23  ;4   ;Field     ;
                 CaptionML=[DEU=Fakturierter Betrag (Total);
                            ENU=Total Invoiced Amount];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag aller fakturierten Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of all invoiced service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Income[5];
                 AutoFormatType=1 }
 
     { 20  ;4   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag (Total);
                            ENU=Total Discount Amount];
+                ToolTipML=[DEU=Gibt den gesamten Rabattbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of discounts for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalDiscount[5];
                 AutoFormatType=1 }
 
     { 33  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag (gesamt);
                            ENU=Total Cost Amount];
+                ToolTipML=[DEU=Gibt den gesamten Einstandsbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of costs for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalCost[5];
                 AutoFormatType=1 }
 
     { 64  ;4   ;Field     ;
                 CaptionML=[DEU=DB (Total);
                            ENU=Total Profit Amount];
+                ToolTipML=[DEU=Gibt den Gesamtdeckungsbetrag für alle Serviceartikelzeilen des Servicevertrages an.;
+                           ENU=Specifies the total amount of profit for all service item lines in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=ProfitAmount[5];
                 AutoFormatType=1 }
 
     { 69  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as a percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=ProfitAmountPercent[5];
                 AutoFormatType=1 }
@@ -343,24 +444,36 @@
                 Name=PrepaidIncome2;
                 CaptionML=[DEU=Vorausbez. Betrag (Total);
                            ENU=Total Prepaid Amount];
+                ToolTipML=[DEU=Gibt die Summe aller Beträge an, die vorausbezahlt wurden.;
+                           ENU=Specifies the sum of all amounts that have been prepaid.];
+                ApplicationArea=#Prepayments;
                 SourceExpr=PrepaidIncome;
                 AutoFormatType=1 }
 
     { 8   ;4   ;Field     ;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU=Gibt die Summe der fakturierten Beträge und der vorausbezahlten Beträge an.;
+                           ENU=Specifies the sum of the invoiced amount and the prepaid amount.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalIncome;
                 AutoFormatType=1 }
 
     { 16  ;4   ;Field     ;
                 CaptionML=[DEU=DB;
                            ENU=Profit Amount];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, nachdem der Einstandsbetrag vom Gesamtbetrag abgezogen wurde.;
+                           ENU=Specifies the amount of profit, after the cost amount has been subtracted from the total amount.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalProfit;
                 AutoFormatType=1 }
 
     { 17  ;4   ;Field     ;
                 CaptionML=[DEU=DB %;
                            ENU=Profit %];
+                ToolTipML=[DEU=Gibt den Deckungsbetrag an, ausgedrückt als Prozentsatz des fakturierten Betrages.;
+                           ENU=Specifies the amount of profit as percentage of the invoiced amount.];
+                ApplicationArea=#Service;
                 DecimalPlaces=1:1;
                 SourceExpr=TotalProfitPct;
                 AutoFormatType=1 }

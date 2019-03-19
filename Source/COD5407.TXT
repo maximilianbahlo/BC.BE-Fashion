@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
     PROCEDURE ChangeStatusOnProdOrder@10(ProdOrder@1000 : Record 5405;NewStatus@1003 : 'Quote,Planned,Firm Planned,Released,Finished';NewPostingDate@1004 : Date;NewUpdateUnitCost@1005 : Boolean);
     BEGIN
       SetPostingInfo(NewStatus,NewPostingDate,NewUpdateUnitCost);
+      OnBeforeChangeStatusOnProdOrder(ProdOrder,NewStatus);
       IF NewStatus = NewStatus::Finished THEN BEGIN
         CheckBeforeFinishProdOrder(ProdOrder);
         FlushProdOrder(ProdOrder,NewStatus,NewPostingDate);
@@ -82,6 +83,8 @@
         FlushProdOrder(ProdOrder,NewStatus,NewPostingDate);
         WhseProdRelease.Release(ProdOrder);
       END;
+      OnAfterChangeStatusOnProdOrder(ProdOrder,ToProdOrder);
+
       COMMIT;
 
       CLEAR(InvtAdjmt);
@@ -125,6 +128,7 @@
         ToProdOrder."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
         ToProdOrder."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
         ToProdOrder."Dimension Set ID" := "Dimension Set ID";
+        OnCopyFromProdOrder(ToProdOrder,FromProdOrder);
         ToProdOrder.MODIFY;
 
         TransProdOrderLine(FromProdOrder);
@@ -137,6 +141,7 @@
         TransProdOrderRtngCmtLn(FromProdOrder);
         TransProdOrderBOMCmtLine(FromProdOrder);
         TransProdOrderCapNeed(FromProdOrder);
+        OnAfterTransProdOrder(FromProdOrder,ToProdOrder);
         DELETE;
         FromProdOrder := ToProdOrder;
       END;
@@ -186,8 +191,10 @@
               ReserveProdOrderLine.TransferPOLineToPOLine(FromProdOrderLine,ToProdOrderLine,0,TRUE);
             END;
             ToProdOrderLine.VALIDATE("Unit Cost","Unit Cost");
+            OnCopyFromProdOrderLine(ToProdOrderLine,FromProdOrderLine);
             ToProdOrderLine.MODIFY;
           UNTIL NEXT = 0;
+          OnAfterTransProdOrderLines(FromProdOrder,ToProdOrder);
           DELETEALL;
         END;
       END;
@@ -220,6 +227,7 @@
               ProdOrderCapNeed.CALCSUMS("Needed Time (ms)");
               ToProdOrderRtngLine."Expected Capacity Need" := ProdOrderCapNeed."Needed Time (ms)";
             END;
+            OnCopyFromProdOrderRoutingLine(ToProdOrderRtngLine,FromProdOrderRtngLine);
             ToProdOrderRtngLine.INSERT;
           UNTIL NEXT = 0;
           DELETEALL;
@@ -268,8 +276,10 @@
               IF ToProdOrderComp.Status IN [ToProdOrderComp.Status::"Firm Planned",ToProdOrderComp.Status::Released] THEN
                 ToProdOrderComp.AutoReserve;
             END;
+            OnCopyFromProdOrderComp(ToProdOrderComp,FromProdOrderComp);
             ToProdOrderComp.MODIFY;
           UNTIL NEXT = 0;
+          OnAfterTransProdOrderComp(FromProdOrder,ToProdOrder);
           DELETEALL;
         END;
       END;
@@ -422,6 +432,7 @@
               ToProdOrderCapNeed.Status := ToProdOrder.Status;
               ToProdOrderCapNeed."Prod. Order No." := ToProdOrder."No.";
               ToProdOrderCapNeed."Allocated Time" := ToProdOrderCapNeed."Needed Time";
+              OnCopyFromProdOrderCapacityNeed(ToProdOrderCapNeed,FromProdOrderCapNeed);
               ToProdOrderCapNeed.INSERT;
             UNTIL NEXT = 0;
             DELETEALL;
@@ -694,6 +705,7 @@
       SourceCodeSetupRead := TRUE;
     END;
 
+    [External]
     PROCEDURE SetPostingInfo@2(Status@1002 : 'Quote,Planned,Firm Planned,Released,Finished';PostingDate@1001 : Date;UpdateUnitCost@1000 : Boolean);
     BEGIN
       NewStatus := Status;
@@ -782,6 +794,56 @@
             ProdOrderRtngLine."Work Center No.",0,FALSE,0));
         ItemJnlLine.VALIDATE("Output Quantity",OutputQty);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransProdOrder@31(VAR FromProdOrder@1000 : Record 5405;VAR ToProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransProdOrderLines@32(VAR FromProdOrder@1000 : Record 5405;VAR ToProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransProdOrderComp@35(VAR FromProdOrder@1000 : Record 5405;VAR ToProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterChangeStatusOnProdOrder@33(VAR ProdOrder@1000 : Record 5405;VAR ToProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeChangeStatusOnProdOrder@34(VAR ProductionOrder@1000 : Record 5405;NewStatus@1001 : 'Quote,Planned,Firm Planned,Released,Finished');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromProdOrder@5(VAR ToProdOrder@1000 : Record 5405;FromProdOrder@1001 : Record 5405);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromProdOrderLine@19(VAR ToProdOrderLine@1000 : Record 5406;FromProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromProdOrderRoutingLine@25(VAR ToProdOrderRoutingLine@1000 : Record 5409;FromProdOrderRoutingLine@1001 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromProdOrderComp@26(VAR ToProdOrderComp@1000 : Record 5407;FromProdOrderComp@1001 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyFromProdOrderCapacityNeed@30(VAR ToProdOrderCapacityNeed@1000 : Record 5410;FromProdOrderCapacityNeed@1001 : Record 5410);
+    BEGIN
     END;
 
     BEGIN

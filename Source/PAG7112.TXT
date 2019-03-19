@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                                  ENU=&Lines];
                       ToolTipML=[DEU=Gibt die Zeilen in der Analyseansicht an, die Daten anzeigt.;
                                  ENU=Specifies the lines in the analysis view that shows data.];
+                      ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                       Promoted=Yes;
                       Image=AllLines;
                       PromotedCategory=Process;
@@ -49,22 +50,26 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysezeilenvorlage an.;
                            ENU=Specifies the name of the analysis line template.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr=Name }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Analysezeilenvorlage an.;
                            ENU=Specifies a description of the analysis line template.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr=Description }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den für diesen Analysebericht eingerichteten Spaltenvorlagennamen an.;
                            ENU=Specifies the column template name that you have set up for this analysis report.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr="Default Column Template Name";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analyseansicht an, auf der der Analysebericht basiert.;
                            ENU=Specifies the name of the analysis view that the analysis report is based on.];
+                ApplicationArea=#SalesAnalysis,#PurchaseAnalysis;
                 SourceExpr="Item Analysis View Code";
                 OnLookup=VAR
                            ItemAnalysisView@1000 : Record 7152;

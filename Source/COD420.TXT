@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       Text002@1014 : TextConst 'DEU=Geschäftsjahr;ENU=Fiscal Year';
       Text003@1015 : TextConst 'DEU=Bei %1 handelt es sich nicht um ein Periodenstartdatum.;ENU=%1 is not a period start date.';
 
+    [Internal]
     PROCEDURE AddAttribute@2(DOMNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";Name@1002 : Text[250];Value@1003 : Text[250]);
     VAR
       TempAttribute@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -36,6 +37,7 @@
       CLEAR(TempAttribute);
     END;
 
+    [Internal]
     PROCEDURE AddAttributeWithNamespace@8(DOMNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";Name@1002 : Text[250];Value@1003 : Text[250];Prefix@1000 : Text[250];Namespace@1005 : Text[250]);
     VAR
       TempAttribute@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -47,6 +49,7 @@
       CLEAR(TempAttribute);
     END;
 
+    [External]
     PROCEDURE CalcConstant@5(VAR XBRLTaxonomyLine@1000 : Record 395) : Decimal;
     VAR
       XBRLLineConst@1001 : Record 408;
@@ -63,6 +66,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcAmount@9(VAR XBRLTaxonomyLine@1000 : Record 395) : Decimal;
     VAR
       GLEntry@1001 : Record 17;
@@ -175,6 +179,7 @@
       EXIT(Amount);
     END;
 
+    [External]
     PROCEDURE CalcRollup@4(VAR XBRLTaxonomyLine@1000 : Record 395) : Decimal;
     VAR
       XBRLTaxonomyLine2@1003 : Record 395;
@@ -228,6 +233,7 @@
       EXIT(AccountingPeriodRec."Starting Date");
     END;
 
+    [External]
     PROCEDURE ExpandString@19(Description@1001 : Text[200]) : Text[250];
     VAR
       Parameters@1002 : ARRAY [25] OF Text[50];
@@ -284,11 +290,13 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE FormatAmount2@3(Amount@1000 : Decimal) : Text[30];
     BEGIN
       EXIT(CONVERTSTR(FORMAT(Amount,0,1),',','.'));
     END;
 
+    [External]
     PROCEDURE InitializeOptions@6(NumOfPeriods@1001 : Integer;PerOption@1003 : 'Accounting Period,Fiscal Year');
     BEGIN
       PeriodOption := PerOption;
@@ -299,6 +307,7 @@
       NoOfPeriods := NumOfPeriods;
     END;
 
+    [External]
     PROCEDURE SetPeriodDates@15(StartingDate@1000 : Date;EndDate@1002 : Date;VAR XBRLTaxonomyLine@1001 : Record 395);
     BEGIN
       IF EndDate = 0D THEN

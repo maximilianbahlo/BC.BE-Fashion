@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -103,13 +103,19 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Belegart;
                              ENU=Document Type];
+                  ToolTipML=[DEU=Gibt die Art des Belegs in der Buch.-Blattzeile an.;
+                             ENU=Specifies the document type of the journal line.];
                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                  ApplicationArea=#Advanced;
                   SourceExpr=DocumentTypes }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum der Buchungsblattzeile an.;
+                             ENU=Specifies the posting date of the journal line.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostingDate;
                   OnValidate=BEGIN
                                CheckPostingDate;
@@ -119,6 +125,9 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Buch.-Blattvorlage;
                              ENU=Journal Template];
+                  ToolTipML=[DEU=Gibt den Namen des Buch.-Blatts an, dem die Zeilen hinzugefügt werden.;
+                             ENU=Specifies the name of journal to which the lines will be added.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=JournalTemplate;
                   TableRelation="Gen. Journal Batch".Name;
                   OnValidate=BEGIN
@@ -145,6 +154,9 @@
       { 8   ;2   ;Field     ;
                   CaptionML=[DEU=Buch.-Blattname;
                              ENU=Batch Name];
+                  ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                             ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=BatchName;
                   TableRelation="Gen. Journal Batch".Name;
                   OnValidate=BEGIN
@@ -171,6 +183,9 @@
       { 10  ;2   ;Field     ;
                   CaptionML=[DEU=Standard Fibu Buch.-Blatt;
                              ENU=Standard General Journal];
+                  ToolTipML=[DEU=Gibt das Fibu Buch.-Blatt an, für das Sie Zeilen erstellen.;
+                             ENU=Specifies the general journal for which you are creating lines.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=TemplateCode;
                   TableRelation="Standard General Journal".Code;
                   OnLookup=VAR
@@ -225,6 +240,7 @@
       EXIT(StdGenJounalLine.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE Initialize@15(VAR StdGenJnl@1001 : Record 750;JnlBatchName@1000 : Code[10]);
     BEGIN
       GenJnlLine."Journal Template Name" := StdGenJnl."Journal Template Name";
@@ -277,6 +293,7 @@
       LastGenJnlLine := GenJnlLine;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(DocumentTypesFrom@1000 : Option;PostingDateFrom@1001 : Date;JournalTemplateFrom@1002 : Text[10];BatchNameFrom@1003 : Code[10];StandardTemplateCodeFrom@1004 : Code[20]);
     BEGIN
       DocumentTypes := DocumentTypesFrom;

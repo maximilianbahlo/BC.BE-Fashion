@@ -1,0 +1,95 @@
+﻿OBJECT Page 2194 O365 Units of Measure
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einen Artikel auswählen;
+               ENU=Select a unit];
+    SourceTable=Table204;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 IF ISEMPTY THEN
+                   CreateListInCurrentLangauage(Rec);
+               END;
+
+    OnInsertRecord=VAR
+                     UnitOfMeasure@1001 : Record 204;
+                   BEGIN
+                     IF Code = '' THEN
+                       Code := UPPERCASE(Description);
+                     IF Code = '' THEN
+                       EXIT(FALSE);
+                     UnitOfMeasure := Rec;
+                     UnitOfMeasure.INSERT;
+                   END;
+
+    OnModifyRecord=VAR
+                     UnitOfMeasure@1000 : Record 204;
+                   BEGIN
+                     UnitOfMeasure.LOCKTABLE;
+                     UnitOfMeasure.GET(Code);
+                     UnitOfMeasure := Rec;
+                     UnitOfMeasure.MODIFY;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einheit;
+                                 ENU=&Unit];
+                      Image=UnitOfMeasure }
+      { 22      ;2   ;Action    ;
+                      CaptionML=[DEU=Übersetzungen;
+                                 ENU=Translations];
+                      ToolTipML=[DEU=Zeigen Sie Beschreibungen jeder Maßeinheit in verschiedenen Sprachen an, oder bearbeiten Sie sie.;
+                                 ENU=View or edit descriptions for each unit of measure in different languages.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5402;
+                      RunPageLink=Code=FIELD(Code);
+                      Image=Translations }
+    }
+  }
+  CONTROLS
+  {
+    { 3   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Maßeinheit an, die Sie auf Artikel- oder Ressourcenkarten auswählen können, von wo aus sie kopiert wird.;
+                           ENU=Specifies a code for the unit of measure, which you can select on item and resource cards from where it is copied to.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Code;
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Maßeinheit an.;
+                           ENU=Specifies a description of the unit of measure.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Code = '' THEN
+                               Code := UPPERCASE(Description);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

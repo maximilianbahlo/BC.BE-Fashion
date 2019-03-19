@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,10 +29,24 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5       ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
+                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ApplicationArea=#Dimensions;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -40,6 +54,9 @@
       { 45      ;1   ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -61,110 +78,137 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie das Inventur Buch.-Blatt, das den Posten erstellt hat, gebucht haben.;
                            ENU=Specifies the date on which you posted the Physical Inventory Journal that created this ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Transaktionsart an, die aus dem Inventur Buch.-Blatt gebucht wurde, das den Posten erstellt hat.;
                            ENU=Specifies the type of transaction that was posted from the Physical Inventory Journal that created the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry Type" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer im Inventurposten an.;
                            ENU=Specifies the document number on the physical inventory ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels im Posten an.;
                            ENU=Specifies the number of the item in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No." }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für die Artikel an.;
-                           ENU=Specifies the variant code for the items.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels im Posten an.;
                            ENU=Specifies a description of the item in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the dimension value code that the ledger entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
-                           ENU=Specifies the dimension value code that the ledger entry is linked to.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerortcode des Artikels im Posten an.;
                            ENU=Specifies the code of the location for the item in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code";
                 Visible=TRUE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den von der Anwendung berechneten Lagerbestand des Artikels im Posten an.;
                            ENU=Specifies the quantity on hand, as calculated by the program, of the item in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. (Calculated)" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den tatsächlichen, durch Inventur festgestellten Lagerbestand des Artikels im Posten an.;
                            ENU=Specifies the actual quantity on hand, as determined by taking a physical inventory, of the item in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. (Phys. Inventory)" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Differenz zwischen den Mengen in den Feldern "Menge (berechnet)" und "Menge (Inventur)" des Postens an.;
                            ENU=Specifies the difference between the quantities in the Quantity (Calculated) field and the Quantity (Physical Inventory) field for ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Quantity }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag für eine Einheit des Artikels im Posten an.;
                            ENU=Specifies the amount for one unit of the item in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit Amount";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag für die Artikel im Posten an.;
                            ENU=Specifies the total amount for the items in the ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amount }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den EK-Preis des Artikels im Posten an.;
-                           ENU=Specifies the direct unit cost of the item in the ledger entry.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit Cost" }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der dem Posten zugeordnet ist.;
-                           ENU=Specifies the ID of the user who is associated with the ledger entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der dem Posten zugeordnet ist.;
-                           ENU=Specifies the source code associated with the ledger entry.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode im Posten an.;
-                           ENU=Specifies the reason code in the ledger entry.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des letzten Artikelpostens an, der als Grundlage für den Inventurposten diente.;
                            ENU=Specifies the number of the last item ledger entry that provided the basis for the physical inventory ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Last Item Ledger Entry No." }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer an, die dem Posten zugeordnet ist.;
-                           ENU=Specifies the entry number assigned to the ledger entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No." }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -184,6 +228,7 @@
   {
     VAR
       Navigate@1000 : Page 344;
+      DimensionSetIDFilter@1001 : Page 481;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       InvtSetupRead@1007 : Boolean;
       GLSetupRead@1008 : Boolean;
 
+    [External]
     PROCEDURE UpdateUnitCost@7(VAR Item@1000 : Record 27;LocationCode@1001 : Code[10];VariantCode@1002 : Code[10];LastDirectCost@1003 : Decimal;NewStdCost@1004 : Decimal;UpdateSKU@1005 : Boolean;FilterSKU@1006 : Boolean;RecalcStdCost@1007 : Boolean;CalledByFieldNo@1009 : Integer);
     VAR
       CheckItem@1008 : Record 27;
@@ -77,6 +78,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateStdCostShares@2(FromItem@1000 : Record 27);
     VAR
       Item@1001 : Record 27;
@@ -99,6 +101,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateUnitCostSKU@4(Item@1010 : Record 27;VAR SKU@1001 : Record 5700;LastDirectCost@1007 : Decimal;NewStdCost@1006 : Decimal;MatchSKU@1000 : Boolean;CalledByFieldNo@1004 : Integer);
     VAR
       ValueEntry@1005 : Record 5802;
@@ -218,6 +221,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateAverageCost@5801(VAR Item@1000 : Record 27;VAR AverageCost@1001 : Decimal;VAR AverageCostACY@1002 : Decimal) : Boolean;
     VAR
       AverageQty@1004 : Decimal;
@@ -270,6 +274,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetFilters@1(VAR ValueEntry@1000 : Record 5802;VAR Item@1001 : Record 27);
     BEGIN
       WITH ValueEntry DO BEGIN
@@ -388,6 +393,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetProperties@6(NewCalledFromAdjustment@1000 : Boolean;NewInvoicedQty@1001 : Decimal);
     BEGIN
       CalledFromAdjustment := NewCalledFromAdjustment;
@@ -408,6 +414,7 @@
       GLSetupRead := TRUE;
     END;
 
+    [External]
     PROCEDURE FindUpdateUnitCostSKU@12(Item@1000 : Record 27;LocationCode@1001 : Code[10];VariantCode@1002 : Code[10];FilterSKU@1003 : Boolean;LastDirectCost@1004 : Decimal);
     VAR
       SKU@1005 : Record 5700;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177,NAVDE10.00.00.16177;
+    Version List=NAVW111.00,NAVDACH11.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
             ApplicationLaunchMgt@1001 : Codeunit 403;
             AddOnIntegrMgt@1000 : Codeunit 5403;
             WorkflowSetup@1004 : Codeunit 1502;
+            VATRegistrationLogMgt@1006 : Codeunit 249;
             Window@1002 : Dialog;
           BEGIN
             Window.OPEN(Text000);
@@ -41,10 +42,11 @@
             BankPmtApplRule.InsertDefaultMatchingRules;
             ApplicationLaunchMgt.InsertStyleSheets;
             InsertClientAddIns;
-            InitVATRegNrValidationSetup;
+            VATRegistrationLogMgt.InitServiceSetup;
             WorkflowSetup.InitWorkflow;
             TransformationRule.CreateDefaultTransformations;
             InitElectronicFormats;
+            InitApplicationAreasForSaaS;
 
             OnCompanyInitialize;
 
@@ -86,6 +88,8 @@
       PaymentReconJnlTok@1169 : TextConst '@@@=Payment Reconciliation Journal Code;DEU=ZAABBUBLCO;ENU=PAYMTRECON';
       Text026@1025 : TextConst 'DEU=EINKAUSGL;ENU=PURCHAPPL';
       Text027@1026 : TextConst 'DEU=Eink.-Posten ausgleichen;ENU=Purchase Entry Application';
+      EmployeeEntryApplicationCodeTxt@1175 : TextConst '@@@=EMPL stands for employee, APPL stands for application;DEU=GEBMITAG;ENU=EMPLAPPL';
+      EmployeeEntryApplicationTxt@1174 : TextConst 'DEU=Mitarbeiterpostenausgleich;ENU=Employee Entry Application';
       Text028@1027 : TextConst 'DEU=MWSTABR;ENU=VATSTMT';
       Text029@1028 : TextConst 'DEU=KOMPRSACHP;ENU=COMPRGL';
       Text030@1029 : TextConst 'DEU=KOMPRMWST;ENU=COMPRVAT';
@@ -141,6 +145,8 @@
       Text085@1108 : TextConst 'DEU=Intercompany;ENU=Intercompany';
       Text086@1114 : TextConst 'DEU=NIGEBVKABG;ENU=UNAPPSALES';
       Text087@1113 : TextConst 'DEU=Nicht gebucht. VK-Posten-Ausgl;ENU=Unapplied Sales Entry Application';
+      UnappliedEmplEntryApplnCodeTxt@1173 : TextConst '@@@=EMPL stands for employee, UNAPP stands for unapply;DEU=NIGEBMITAG;ENU=UNAPPEMPL';
+      UnappliedEmplEntryApplnTxt@1059 : TextConst 'DEU=Nicht gebucht. Mitarbeiterposten-Ausgl;ENU=Unapplied Employee Entry Application';
       Text088@1112 : TextConst 'DEU=NIGEBEKABG;ENU=UNAPPPURCH';
       Text089@1111 : TextConst 'DEU=Nicht gebucht. EK-Posten-Ausgl;ENU=Unapplied Purchase Entry Application';
       Text090@1110 : TextConst 'DEU=STORNO;ENU=REVERSAL';
@@ -174,7 +180,7 @@
       Text1140007@1140007 : TextConst 'DEU=INVAUFTR;ENU=PHYINVORD';
       Text1140003@1140003 : TextConst 'DEU=Inventuraufträge;ENU=Phys. Invt. Orders';
       Text1140004@1140004 : TextConst 'DEU=LIEFANM;ENU=DELREM';
-      Text1140005@1140005 : TextConst 'DEU=Lieferanmahnungen;ENU=Delivery Reminders';
+      Text1140005@1140005 : TextConst 'DEU=Lieferbenachrichtigungen;ENU=Delivery Reminders';
       BankClearingStandardCode1Tok@1085 : TextConst '@@@={Locked};DEU=AustrianBankleitzahl;ENU=AustrianBankleitzahl';
       BankClearingStandardDesc1Txt@1086 : TextConst 'DEU=Österreichische BLZ;ENU=Austrian BLZ number';
       BankClearingStandardCode2Tok@1088 : TextConst '@@@={Locked};DEU=CanadianPaymentsARN;ENU=CanadianPaymentsARN';
@@ -234,7 +240,7 @@
       PEPPOL20_ElectronicFormatTxt@1172 : TextConst '@@@={Locked};DEU=PEPPOL 2.0;ENU=PEPPOL 2.0';
       PEPPOL20_ElectronicFormatDescriptionTxt@1171 : TextConst 'DEU=PEPPOL 2.0-Format (Pan-European Public Procurement Online);ENU=PEPPOL 2.0 Format (Pan-European Public Procurement Online)';
 
-    LOCAL PROCEDURE InitSetupTables@3();
+    PROCEDURE InitSetupTables@3();
     VAR
       GLSetup@1025 : Record 98;
       SalesSetup@1024 : Record 311;
@@ -438,8 +444,10 @@
           InsertSourceCode("Sales Entry Application",Text024,Text025);
           InsertSourceCode("Unapplied Sales Entry Appln.",Text086,Text087);
           InsertSourceCode("Unapplied Purch. Entry Appln.",Text088,Text089);
+          InsertSourceCode("Unapplied Empl. Entry Appln.",UnappliedEmplEntryApplnCodeTxt,UnappliedEmplEntryApplnTxt);
           InsertSourceCode(Reversal,Text090,Text091);
           InsertSourceCode("Purchase Entry Application",Text026,Text027);
+          InsertSourceCode("Employee Entry Application",EmployeeEntryApplicationCodeTxt,EmployeeEntryApplicationTxt);
           InsertSourceCode("VAT Settlement",Text028,ReportName(REPORT::"Calc. and Post VAT Settlement"));
           InsertSourceCode("Compress G/L",Text029,ReportName(REPORT::"Date Compress General Ledger"));
           InsertSourceCode("Compress VAT Entries",Text030,ReportName(REPORT::"Date Compress VAT Entries"));
@@ -502,14 +510,15 @@
     BEGIN
       WITH ReportSelections DO
         IF NOT FINDFIRST THEN BEGIN
+          InsertRepSelection(Usage::"Pro Forma S. Invoice",'1',REPORT::"Standard Sales - Pro Forma Inv");
           InsertRepSelection(Usage::"S.Invoice Draft",'1',REPORT::"Standard Sales - Draft Invoice");
-          InsertRepSelection(Usage::"S.Quote",'1',REPORT::"Standard Sales - Quote");
+          InsertRepSelection(Usage::"S.Quote",'1',REPORT::"Sales - Quote");
           InsertRepSelection(Usage::"S.Blanket",'1',REPORT::"Blanket Sales Order");
-          InsertRepSelection(Usage::"S.Order",'1',REPORT::"Standard Sales - Order Conf.");
+          InsertRepSelection(Usage::"S.Order",'1',REPORT::"Order Confirmation");
           InsertRepSelection(Usage::"S.Work Order",'1',REPORT::"Work Order");
-          InsertRepSelection(Usage::"S.Invoice",'1',REPORT::"Standard Sales - Invoice");
+          InsertRepSelection(Usage::"S.Invoice",'1',REPORT::"Sales - Invoice");
           InsertRepSelection(Usage::"S.Return",'1',REPORT::"Return Order Confirmation");
-          InsertRepSelection(Usage::"S.Cr.Memo",'1',REPORT::"Standard Sales - Credit Memo");
+          InsertRepSelection(Usage::"S.Cr.Memo",'1',REPORT::"Sales - Credit Memo");
           InsertRepSelection(Usage::"S.Shipment",'1',REPORT::"Sales - Shipment");
           InsertRepSelection(Usage::"S.Ret.Rcpt.",'1',REPORT::"Sales - Return Receipt");
           InsertRepSelection(Usage::"S.Test",'1',REPORT::"Sales Document - Test");
@@ -556,7 +565,7 @@
           InsertRepSelection(Usage::"P. Arch. Return Order",'1',REPORT::"Arch.Purch. Return Order");
           InsertRepSelection(Usage::"S. Arch. Return Order",'1',REPORT::"Arch. Sales Return Order");
           InsertRepSelection(Usage::"S.Order Pick Instruction",'1',REPORT::"Pick Instruction");
-          InsertRepSelection(Usage::"C.Statement",'1',REPORT::"Standard Statement");
+          InsertRepSelection(Usage::"C.Statement",'1',REPORT::Statement);
         END;
     END;
 
@@ -646,11 +655,16 @@
     VAR
       BankDataConvServiceSetup@1000 : Record 1260;
     BEGIN
-      WITH BankDataConvServiceSetup DO
+      WITH BankDataConvServiceSetup DO BEGIN
         IF NOT GET THEN BEGIN
           INIT;
           INSERT(TRUE);
         END;
+        IF "Sign-up URL" = 'http://www.amcbanking.dk/nav/register' THEN BEGIN
+          "Sign-up URL" := 'https://amcbanking.com/store/amc-banking/microsoft-dynamics-nav/version-2015-2016/';
+          MODIFY;
+        END;
+      END;
     END;
 
     LOCAL PROCEDURE InitDocExchServiceSetup@25();
@@ -682,69 +696,57 @@
       END;
     END;
 
-    LOCAL PROCEDURE InitVATRegNrValidationSetup@22();
-    VAR
-      GeneralLedgerSetup@1000 : Record 98;
-      VATLookupExtDataHndl@1001 : Codeunit 248;
-    BEGIN
-      IF GeneralLedgerSetup.GET THEN
-        IF GeneralLedgerSetup."VAT Reg. No. Validation URL" = '' THEN BEGIN
-          GeneralLedgerSetup."VAT Reg. No. Validation URL" := VATLookupExtDataHndl.GetVATRegNrValidationWebServiceURL;
-          GeneralLedgerSetup.MODIFY;
-        END;
-    END;
-
     LOCAL PROCEDURE InitElectronicFormats@23();
     VAR
       ElectronicDocumentFormat@1000 : Record 61;
     BEGIN
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL21_ElectronicFormatTxt,PEPPOL21_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Export Sales Inv. - PEPPOL 2.1",ElectronicDocumentFormat.Usage::"Sales Invoice");
+        CODEUNIT::"Export Sales Inv. - PEPPOL 2.1",0,ElectronicDocumentFormat.Usage::"Sales Invoice");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL21_ElectronicFormatTxt,PEPPOL21_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Export Sales Cr.M. - PEPPOL2.1",ElectronicDocumentFormat.Usage::"Sales Credit Memo");
+        CODEUNIT::"Export Sales Cr.M. - PEPPOL2.1",0,ElectronicDocumentFormat.Usage::"Sales Credit Memo");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL21_ElectronicFormatTxt,PEPPOL21_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Export Serv. Inv. - PEPPOL 2.1",ElectronicDocumentFormat.Usage::"Service Invoice");
+        CODEUNIT::"Export Serv. Inv. - PEPPOL 2.1",0,ElectronicDocumentFormat.Usage::"Service Invoice");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL21_ElectronicFormatTxt,PEPPOL21_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Exp. Service Cr.M. - PEPPOL2.1",ElectronicDocumentFormat.Usage::"Service Credit Memo");
+        CODEUNIT::"Exp. Service Cr.M. - PEPPOL2.1",0,ElectronicDocumentFormat.Usage::"Service Credit Memo");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL21_ElectronicFormatTxt,PEPPOL21_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"PEPPOL Validation",ElectronicDocumentFormat.Usage::"Sales Validation");
+        CODEUNIT::"PEPPOL Validation",0,ElectronicDocumentFormat.Usage::"Sales Validation");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL21_ElectronicFormatTxt,PEPPOL21_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"PEPPOL Service Validation",ElectronicDocumentFormat.Usage::"Service Validation");
+        CODEUNIT::"PEPPOL Service Validation",0,ElectronicDocumentFormat.Usage::"Service Validation");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Export Sales Inv. - PEPPOL 2.0",ElectronicDocumentFormat.Usage::"Sales Invoice");
+        CODEUNIT::"Export Sales Inv. - PEPPOL 2.0",0,ElectronicDocumentFormat.Usage::"Sales Invoice");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Export Sales Cr.M. - PEPPOL2.0",ElectronicDocumentFormat.Usage::"Sales Credit Memo");
+        CODEUNIT::"Export Sales Cr.M. - PEPPOL2.0",0,ElectronicDocumentFormat.Usage::"Sales Credit Memo");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Export Serv. Inv. - PEPPOL 2.0",ElectronicDocumentFormat.Usage::"Service Invoice");
+        CODEUNIT::"Export Serv. Inv. - PEPPOL 2.0",0,ElectronicDocumentFormat.Usage::"Service Invoice");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"Exp. Service Cr.M. - PEPPOL2.0",ElectronicDocumentFormat.Usage::"Service Credit Memo");
+        CODEUNIT::"Exp. Service Cr.M. - PEPPOL2.0",0,ElectronicDocumentFormat.Usage::"Service Credit Memo");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"PEPPOL Validation",ElectronicDocumentFormat.Usage::"Sales Validation");
+        CODEUNIT::"PEPPOL Validation",0,ElectronicDocumentFormat.Usage::"Sales Validation");
 
-      InsertElectronicFormat(
+      ElectronicDocumentFormat.InsertElectronicFormat(
         PEPPOL20_ElectronicFormatTxt,PEPPOL20_ElectronicFormatDescriptionTxt,
-        CODEUNIT::"PEPPOL Service Validation",ElectronicDocumentFormat.Usage::"Service Validation");
+        CODEUNIT::"PEPPOL Service Validation",0,ElectronicDocumentFormat.Usage::"Service Validation");
     END;
 
     LOCAL PROCEDURE InsertSourceCode@1(VAR SourceCodeDefCode@1000 : Code[10];Code@1001 : Code[10];Description@1002 : Text[50]);
@@ -839,6 +841,11 @@
         ClientAddIn.Category::"JavaScript Control Add-in",
         'Microsoft OAuth Integration control add-in',
         APPLICATIONPATH + 'Add-ins\OAuthIntegration\Microsoft.Dynamics.Nav.Client.OAuthIntegration.zip');
+      InsertClientAddIn(
+        'Microsoft.Dynamics.Nav.Client.FlowIntegration','31bf3856ad364e35','',
+        ClientAddIn.Category::"JavaScript Control Add-in",
+        'Microsoft Flow Integration control add-in',
+        APPLICATIONPATH + 'Add-ins\FlowIntegration\Microsoft.Dynamics.Nav.Client.FlowIntegration.zip');
     END;
 
     LOCAL PROCEDURE InsertClientAddIn@17(ControlAddInName@1000 : Text[220];PublicKeyToken@1001 : Text[20];Version@1002 : Text[25];Category@1006 : Option;Description@1003 : Text[250];ResourceFilePath@1005 : Text[250]);
@@ -928,24 +935,43 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertElectronicFormat@24(Code@1000 : Code[20];Description@1001 : Text[250];CodeunitID@1002 : Integer;Usage@1004 : Option);
+    LOCAL PROCEDURE InitApplicationAreasForSaaS@22();
     VAR
-      ElectronicDocumentFormat@1003 : Record 61;
+      ApplicationAreaSetup@1001 : Record 9178;
+      PermissionManager@1000 : Codeunit 9002;
     BEGIN
-      IF ElectronicDocumentFormat.GET(Code,Usage) THEN
-        EXIT;
-
-      ElectronicDocumentFormat.INIT;
-      ElectronicDocumentFormat.Code := Code;
-      ElectronicDocumentFormat.Description := Description;
-      ElectronicDocumentFormat."Codeunit ID" := CodeunitID;
-      ElectronicDocumentFormat.Usage := Usage;
-      ElectronicDocumentFormat.INSERT;
+      IF PermissionManager.SoftwareAsAService THEN
+        ApplicationAreaSetup.ResetNonSelectableApplicationAreas;
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnCompanyInitialize@27();
     BEGIN
+    END;
+
+    [EventSubscriber(Table,2000000006,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterCompanyDeleteRemoveReferences@10(VAR Rec@1000 : Record 2000000006;RunTrigger@1001 : Boolean);
+    VAR
+      AssistedCompanySetupStatus@1002 : Record 1802;
+      UserGroupMember@1003 : Record 9001;
+      UserGroupAccessControl@1004 : Record 9002;
+      ApplicationAreaSetup@1005 : Record 9178;
+      CustomReportLayout@1006 : Record 9650;
+      ReportLayoutSelection@1007 : Record 9651;
+    BEGIN
+      AssistedCompanySetupStatus.SETRANGE("Company Name",Rec.Name);
+      AssistedCompanySetupStatus.DELETEALL;
+      UserGroupMember.SETRANGE("Company Name",Rec.Name);
+      UserGroupMember.DELETEALL;
+      UserGroupAccessControl.SETRANGE("Company Name",Rec.Name);
+      UserGroupAccessControl.DELETEALL;
+      ApplicationAreaSetup.SETRANGE("Company Name",Rec.Name);
+      ApplicationAreaSetup.DELETEALL;
+      CustomReportLayout.SETRANGE("Company Name",Rec.Name);
+      CustomReportLayout.DELETEALL;
+      ReportLayoutSelection.SETRANGE("Company Name",Rec.Name);
+      ReportLayoutSelection.DELETEALL;
     END;
 
     BEGIN

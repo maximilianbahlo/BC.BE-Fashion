@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,NAVDACH9.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,15 @@
     OnModify=BEGIN
                IntrastatJnlBatch.GET("Journal Template Name","Journal Batch Name");
                IntrastatJnlBatch.TESTFIELD(Reported,FALSE);
+             END;
+
+    OnDelete=VAR
+               ErrorMessage@1000 : Record 700;
+               IntrastatJnlBatch@1001 : Record 262;
+             BEGIN
+               IntrastatJnlBatch.GET("Journal Template Name","Journal Batch Name");
+               ErrorMessage.SetContext(IntrastatJnlBatch);
+               ErrorMessage.ClearLogRec(Rec);
              END;
 
     OnRename=BEGIN
@@ -136,10 +145,8 @@
 
                                                                 IF "Item No." = '' THEN
                                                                   CLEAR(Item)
-                                                                ELSE BEGIN
+                                                                ELSE
                                                                   Item.GET("Item No.");
-                                                                  Item.TESTFIELD("Tariff No.");
-                                                                END;
 
                                                                 Name := Item.Description;
                                                                 "Tariff No." := Item."Tariff No.";
@@ -199,6 +206,7 @@
     {    ;Journal Template Name,Journal Batch Name,Type,Internal Ref. No. }
     {    ;Journal Template Name,Journal Batch Name,Type,Country/Region Code,Tariff No.,Transaction Type,Transport Method,Area,Transaction Specification,Country/Region of Origin Code }
     {    ;Type,Internal Ref. No.                   }
+    {    ;Document No.                             }
   }
   FIELDGROUPS
   {
@@ -221,6 +229,7 @@
         "Item Description" := '';
     END;
 
+    [External]
     PROCEDURE IsOpenedFromBatch@42() : Boolean;
     VAR
       IntrastatJnlBatch@1002 : Record 262;

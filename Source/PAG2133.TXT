@@ -1,0 +1,83 @@
+﻿OBJECT Page 2133 O365 Tax Payments Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Steuer und Zahlungen;
+               ENU=Tax & Payments];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2132;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 InsertMenuItems;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 6       ;1   ;Action    ;
+                      Name=Open;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnen Sie die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Image=DocumentEdit;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 OpenPage;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Title }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Steuerzahlung-Einstellung an.;
+                           ENU=Specifies a description of the tax payment setting.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentTitleLbl@1003 : TextConst 'DEU=Zahlungen;ENU=Payments';
+      PaymentnDescriptionLbl@1002 : TextConst 'DEU=Richten Sie Ihre Zahlungsmethode und -bedingungen ein.;ENU=Set up your payment method and terms.';
+      VATProdPostingGroupLbl@1004 : TextConst 'DEU=MwSt.-Sätze;ENU=VAT Rates';
+      VATProdPostingGroupDescriptionLbl@1005 : TextConst 'DEU=Richtet den MwSt.-Satz und eine Beschreibung ein.;ENU=Set up the VAT rate and description.';
+      O365SalesInitialSetup@1010 : Record 2110;
+
+    LOCAL PROCEDURE InsertMenuItems@1();
+    BEGIN
+      InsertPageMenuItem(PAGE::"O365 Payments Settings",PaymentTitleLbl,PaymentnDescriptionLbl);
+      IF O365SalesInitialSetup.IsUsingVAT THEN
+        InsertPageMenuItem(PAGE::"O365 VAT Posting Setup List",VATProdPostingGroupLbl,VATProdPostingGroupDescriptionLbl);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

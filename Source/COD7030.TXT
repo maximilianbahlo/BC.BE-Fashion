@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       Text007@1007 : TextConst 'DEU=Segmentszeilen                @1@@@@@@@@@@;ENU=Segment Lines  @1@@@@@@@@@@';
       Text008@1012 : TextConst 'DEU=Protokollierte Segmentszeilen @1@@@@@@@@@@;ENU=Logged Segment Lines  @1@@@@@@@@@@';
 
+    [External]
     PROCEDURE ActivateCampaign@1(VAR Campaign@1000 : Record 5071);
     VAR
       SalesPrice@1002 : Record 7002;
@@ -99,6 +100,7 @@
         ERROR(Text002,SegLine.TABLECAPTION,Campaign.TABLECAPTION,SegLine.FIELDCAPTION("Campaign Target"));
     END;
 
+    [External]
     PROCEDURE DeactivateCampaign@2(VAR Campaign@1000 : Record 5071;ShowMessage@1001 : Boolean);
     BEGIN
       CampaignTargetGr.LOCKTABLE;
@@ -113,6 +115,7 @@
         MESSAGE(Text001,Campaign.TABLECAPTION,Campaign."No.");
     END;
 
+    [External]
     PROCEDURE AddSegLinetoTargetGr@3(SegLine@1001 : Record 5077);
     BEGIN
       WITH SegLine DO
@@ -129,6 +132,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE DeleteSegfromTargetGr@5(SegLine@1001 : Record 5077);
     VAR
       SegLine2@1000 : Record 5077;
@@ -181,6 +185,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE DeleteContfromTargetGr@7(InteractLogEntry@1000 : Record 5065);
     VAR
       InteractLogEntry2@1001 : Record 5065;
@@ -217,6 +222,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ConverttoCustomer@9(Contact@1000 : Record 5050;Customer@1002 : Record 18);
     VAR
       CampaignTargetGr2@1001 : Record 7030;
@@ -233,6 +239,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ConverttoContact@8(Cust@1000 : Record 18;CompanyContNo@1001 : Code[20]);
     VAR
       CampaignTargetGr2@1002 : Record 7030;

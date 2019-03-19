@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,FN7.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
       LastItemBudgetEntryNo@1029 : Integer;
       LastEntryNoIsInitialized@1037 : Boolean;
 
+    [External]
     PROCEDURE InitLastEntryNo@20();
     BEGIN
       ValueEntry.RESET;
@@ -79,17 +80,11 @@
       LastEntryNoIsInitialized := TRUE;
     END;
 
+    [External]
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       ItemAnalysisView2@1002 : Record 7152;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion..
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable Item Analysis View" THEN
-        EXIT;
-      // .. Fashion
-
       ItemAnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         ItemAnalysisView2.SETRANGE("Update on Posting",TRUE);
@@ -109,6 +104,7 @@
         UNTIL ItemAnalysisView2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE Update@23(VAR NewItemAnalysisView@1000 : Record 7152;Which@1001 : 'Ledger Entries,Budget Entries,Both';ShowWindow@1002 : Boolean);
     BEGIN
       NewItemAnalysisView.LOCKTABLE;
@@ -492,6 +488,7 @@
       WinTime2 := WinTime0;
     END;
 
+    [External]
     PROCEDURE SetLastBudgetEntryNo@16(NewLastBudgetEntryNo@1000 : Integer);
     VAR
       ItemAnalysisView2@1001 : Record 7152;
@@ -524,6 +521,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DimSetIDInFilter@2(DimSetID@1000 : Integer;VAR ItemAnalysisView@1002 : Record 7152) : Boolean;
     VAR
       InFilters@1001 : Boolean;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,7 +63,7 @@
                ReqFilterFields=No.,Cost Classification,Type,Date Filter }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 35  ;1   ;Column  ;FilterTxt           ;
                SourceExpr=FilterTxt }
@@ -159,6 +159,9 @@
                   Name=CostCenter1;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[1].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -170,6 +173,9 @@
                   Name=CostObject1;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[1].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -185,6 +191,9 @@
                   Name=CostCenter2;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[2].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -196,6 +205,9 @@
                   Name=CostObject2;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[2].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -211,6 +223,9 @@
                   Name=CostCenter3;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[3].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -222,6 +237,9 @@
                   Name=CostObject3;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[3].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -237,6 +255,9 @@
                   Name=CostCenter4;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[4].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -248,6 +269,9 @@
                   Name=CostObject4;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[4].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -263,6 +287,9 @@
                   Name=CostCenter5;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[5].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -274,6 +301,9 @@
                   Name=CostObject5;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[5].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -289,6 +319,9 @@
                   Name=CostCenter6;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[6].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -300,6 +333,9 @@
                   Name=CostObject6;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[6].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -315,6 +351,9 @@
                   Name=CostCenter7;
                   CaptionML=[DEU=Kostenstelle;
                              ENU=Cost Center];
+                  ToolTipML=[DEU=Gibt die Kostenstelle an, die in der Kostenrechnungsanalyse berücksichtigt werden soll.;
+                             ENU=Specifies the cost center to be included in the cost accounting analysis.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenter[7].Code;
                   TableRelation="Cost Center";
                   OnValidate=BEGIN
@@ -326,6 +365,9 @@
                   Name=CostObject7;
                   CaptionML=[DEU=Kostenträger;
                              ENU=Cost Object];
+                  ToolTipML=[DEU=Gibt den Kostenträger für die jeweilige Kostenstelle an.;
+                             ENU=Specifies the cost object relating to the applicable cost center.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObject[7].Code;
                   TableRelation="Cost Object";
                   OnValidate=BEGIN
@@ -337,6 +379,9 @@
                   Name=SuppressCostTypesWithoutAmount;
                   CaptionML=[DEU=Kostenarten ohne Betrag unterdrücken;
                              ENU=Suppress cost types without amount];
+                  ToolTipML=[DEU=Gibt an, dass Konten, die über keinen Betrag verfügen, nicht gedruckt werden.;
+                             ENU=Specifies that accounts that do not have an amount will not be printed.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=SuppressWoAmt }
 
     }
@@ -381,7 +426,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -2398,6 +2443,19 @@
       <Prompt>No_CostTypeCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>No_CostTypeCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

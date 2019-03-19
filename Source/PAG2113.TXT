@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -13,13 +13,53 @@
                ENU=Sent Invoice];
     SourceTable=Table112;
     PageType=Document;
-    OnAfterGetRecord=VAR
-                       DummyCustLedgerEntry@1002 : Record 21;
-                       O365SalesInvoicePayment@1001 : Codeunit 2105;
-                     BEGIN
-                       IsFullyPaid := O365SalesInvoicePayment.GetPaymentCustLedgerEntry(DummyCustLedgerEntry,"No.");
-                       WorkDescription := GetWorkDescription;
-                     END;
+    RefreshOnActivate=Yes;
+    OnInit=VAR
+             O365SalesInitialSetup@6115 : Record 2110;
+           BEGIN
+             IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+           END;
+
+    OnAfterGetCurrRecord=VAR
+                           DummyCustLedgerEntry@1001 : Record 21;
+                           Customer@1002 : Record 18;
+                           Currency@1003 : Record 4;
+                           O365PostedCouponClaim@1008 : Record 2117;
+                           GLSetup@1004 : Record 98;
+                           TaxArea@1007 : Record 318;
+                           TempStandardAddress@1006 : TEMPORARY Record 730;
+                           O365SalesInvoicePayment@1000 : Codeunit 2105;
+                           O365DocumentSendMgt@1009 : Codeunit 2158;
+                           CurrencySymbol@1005 : Text[10];
+                         BEGIN
+                           IsFullyPaid := O365SalesInvoicePayment.GetPaymentCustLedgerEntry(DummyCustLedgerEntry,"No.");
+                           WorkDescription := GetWorkDescription;
+                           UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.GetNoOfAttachments(Rec));
+                           InvoiceCancelled := O365SalesCancelInvoice.IsInvoiceCanceled(Rec);
+
+                           IF Customer.GET("Sell-to Customer No.") THEN
+                             CustomerEmail := Customer."E-Mail";
+
+                           IF "Currency Code" = '' THEN BEGIN
+                             GLSetup.GET;
+                             CurrencySymbol := GLSetup.GetCurrencySymbol;
+                           END ELSE BEGIN
+                             IF Currency.GET("Currency Code") THEN;
+                             CurrencySymbol := Currency.GetCurrencySymbol;
+                           END;
+                           CurrencyFormat := STRSUBSTNO('%1<precision, 2:2><standard format, 0>',CurrencySymbol);
+
+                           IF TaxArea.GET("Tax Area Code") THEN
+                             TaxAreaDescription := TaxArea.GetDescriptionInCurrentLanguage;
+
+                           TempStandardAddress.CopyFromSalesInvoiceHeaderSellTo(Rec);
+                           FullAddress := TempStandardAddress.ToString;
+                           CalcInvoiceDiscount;
+                           DiscountVisible := InvoiceDiscountAmount <> 0;
+                           CouponCodes := O365PostedCouponClaim.GetAppliedClaimsForSalesInvoice(Rec);
+
+                           O365DocumentSendMgt.ShowInvoiceFailedNotificationOnOpenPage(Rec);
+                         END;
 
     ActionList=ACTIONS
     {
@@ -27,88 +67,116 @@
                       CaptionML=[DEU=Rechnung;
                                  ENU=Invoice];
                       ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=MarkAsPaid;
+                      CaptionML=[DEU=Zahlung registrieren;
+                                 ENU=Register payment];
+                      ToolTipML=[DEU=Die Rechnung wird so gezahlt, wie es in der Standardeinrichtung der Zahlungsregistrierung festgelegt ist.;
+                                 ENU=Pay the invoice as specified in the default Payment Registration Setup.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Visible=NOT IsFullyPaid AND NOT InvoiceCancelled AND (Amount <> 0);
+                      Image=Invoicing-Payment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF O365SalesInvoicePayment.MarkAsPaid("No.") THEN
+                                   CurrPage.CLOSE;
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      Name=MarkAsUnpaid;
+                      CaptionML=[DEU=Zahlungsregistrierung abbrechen;
+                                 ENU=Cancel payment registration];
+                      ToolTipML=[DEU=Zahlungsregistrierungen für diese Rechnung abbrechen.;
+                                 ENU=Cancel payment registrations for this invoice.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Visible=IsFullyPaid AND NOT InvoiceCancelled AND (Amount <> 0);
+                      Image=Invoicing-Payment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF O365SalesInvoicePayment.CancelSalesInvoicePayment("No.") THEN
+                                   CurrPage.CLOSE;
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      Name=ShowPayments;
+                      CaptionML=[DEU=Zahlungen anzeigen;
+                                 ENU=Show payments];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste der Zahlungen für diese Rechnung an.;
+                                 ENU=Show a list of payments made for this invoice.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Visible=NOT InvoiceCancelled AND (Amount <> 0);
+                      Image=Invoicing-ViewPayment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 O365SalesInvoicePayment.ShowHistory("No.");
+                               END;
+                                }
+      { 20      ;1   ;Action    ;
+                      Name=CancelInvoice;
+                      CaptionML=[DEU=Rechnung stornieren;
+                                 ENU=Cancel invoice];
+                      ToolTipML=[DEU=Storniert die Rechnung.;
+                                 ENU=Cancels the invoice.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Visible=NOT InvoiceCancelled;
+                      Image=Invoicing-Cancel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SalesInvoiceHeader@1001 : Record 112;
+                                 O365SalesCancelInvoice@1000 : Codeunit 2103;
+                                 O365DocumentSendMgt@1002 : Codeunit 2158;
+                               BEGIN
+                                 IF SalesInvoiceHeader.GET("No.") THEN BEGIN
+                                   SalesInvoiceHeader.SETRECFILTER;
+                                   O365SalesCancelInvoice.CancelInvoice(SalesInvoiceHeader);
+                                 END;
+
+                                 SalesInvoiceHeader.CALCFIELDS(Cancelled);
+                                 IF SalesInvoiceHeader.Cancelled THEN
+                                   O365DocumentSendMgt.RecallEmailFailedNotificationForInvoice;
+                               END;
+                                }
       { 23      ;1   ;Action    ;
                       Name=Send;
                       CaptionML=[DEU=Per E-Mail erneut senden;
                                  ENU=Resend by email];
                       ToolTipML=[DEU=Sendet die Rechnung als PDF per E-Mail.;
                                  ENU=Sends the invoice as pdf by email.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Image=Email;
+                      Visible=NOT InvoiceCancelled;
+                      Image=Invoicing-Send;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 SETRECFILTER;
-                                 LOCKTABLE;
-                                 FIND;
-                                 EmailRecords(FALSE);
-                                 FIND;
+                      OnAction=VAR
+                                 O365SendResendInvoice@1000 : Codeunit 2104;
+                               BEGIN
+                                 O365SendResendInvoice.ResendSalesInvoice(Rec);
                                END;
                                 }
       { 24      ;1   ;Action    ;
                       Name=ViewPdf;
                       CaptionML=[DEU=Rechnung anzeigen;
-                                 ENU=View Invoice];
+                                 ENU=View invoice];
                       ToolTipML=[DEU=Zeigt die endgültige Rechnung als PDF an.;
                                  ENU=View the final invoice as pdf.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
                       Promoted=Yes;
-                      Image=View;
+                      Image=Invoicing-View;
                       PromotedCategory=Process;
                       OnAction=VAR
                                  ReportSelections@1001 : Record 77;
-                                 ReportViewer@1000 : Page 2115;
+                                 DocumentPath@1002 : Text[250];
                                BEGIN
                                  SETRECFILTER;
                                  LOCKTABLE;
                                  FIND;
-                                 ReportViewer.SetDocument(Rec,ReportSelections.Usage::"S.Invoice","Sell-to Customer No.");
-                                 ReportViewer.RUN;
+                                 ReportSelections.GetPdfReport(DocumentPath,ReportSelections.Usage::"S.Invoice",Rec,"Sell-to Customer No.");
+                                 DOWNLOAD(DocumentPath,'','','',DocumentPath);
                                  FIND;
-                               END;
-                                }
-      { 27      ;1   ;Action    ;
-                      Name=ShowPayments;
-                      CaptionML=[DEU=Zahlungen anzeigen;
-                                 ENU=Show Payments];
-                      ToolTipML=[DEU=Zeigen Sie eine Liste der Zahlungen für diese Rechnung an.;
-                                 ENU=Show a list of payments made for this invoice.];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Image=Payment;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 O365SalesInvoicePayment.ShowHistory("No.");
-                               END;
-                                }
-      { 26      ;1   ;Action    ;
-                      Name=MarkAsPaid;
-                      CaptionML=[DEU=Als bezahlt markieren;
-                                 ENU=Mark as paid];
-                      ToolTipML=[DEU=Die Rechnung wird so gezahlt, wie es in der Standardeinrichtung der Zahlungsregistrierung festgelegt ist.;
-                                 ENU=Pay the invoice as specified in the default Payment Registration Setup.];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=NOT IsFullyPaid;
-                      Image=Payment;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 O365SalesInvoicePayment.MarkAsPaid("No.");
-                               END;
-                                }
-      { 25      ;1   ;Action    ;
-                      Name=MarkAsUnpaid;
-                      CaptionML=[DEU=Als nicht bezahlt markieren;
-                                 ENU=Mark as unpaid];
-                      ToolTipML=[DEU=Markiert die Rechnung als nicht bezahlt.;
-                                 ENU=Mark the invoice as unpaid.];
-                      ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      Visible=IsFullyPaid;
-                      Image=Cancel;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 O365SalesInvoicePayment.CancelSalesInvoicePayment("No.");
                                END;
                                 }
     }
@@ -118,171 +186,260 @@
     { 1   ;0   ;Container ;
                 ContainerType=ContentArea }
 
-    { 2   ;1   ;Group     ;
+    { 25  ;1   ;Group     ;
                 GroupType=Group }
 
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
-                           ENU=Specifies the number of the record.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="No.";
-                Importance=Additional }
+    { 29  ;2   ;Group     ;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell to];
+                GroupType=Group }
 
-    { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird. Wenn Sie dieses Feld ausfüllen, werden die meisten anderen Felder auf dem Beleg aus der Debitorenkarte ausgefüllt.;
-                           ENU=Specifies the number of the customer who will receive the products and be billed by default. When you fill this field, most of the other fields on the document are filled from the customer card.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Customer No.";
-                Importance=Additional;
-                Visible=FALSE }
-
-    { 9   ;2   ;Field     ;
-                CaptionML=[DEU=Kundenname;
+    { 26  ;3   ;Field     ;
+                CaptionML=[DEU=Debitorenname;
                            ENU=Customer Name];
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Sell-to Customer Name";
-                Importance=Promoted }
-
-    { 10  ;2   ;Field     ;
-                CaptionML=[DEU=Adresse;
-                           ENU=Address];
-                ToolTipML=[DEU=Gibt die Verk. an Adresse des Debitors an.;
-                           ENU=Specifies the customer's sell-to address.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Address";
-                Importance=Additional }
-
-    { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Zusatz zur Adresse des Debitors an, an den die Artikel verkauft wurden.;
-                           ENU=Specifies an additional part of the address of the customer that the items were sold to.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Address 2";
-                Importance=Additional;
-                Visible=FALSE }
-
-    { 12  ;2   ;Field     ;
-                CaptionML=[DEU=Ort;
-                           ENU=City];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to City";
-                Importance=Additional }
-
-    { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kunden an, an die die Artikel verkauft wurden.;
-                           ENU=Specifies the name of the person to contact at the customer that the items were sold to.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Contact";
-                Visible=FALSE }
-
-    { 14  ;2   ;Field     ;
-                CaptionML=[DEU=" PLZ";
-                           ENU=" Post Code"];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Post Code";
-                Importance=Additional }
-
-    { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Land des Debitors an, an den die Artikel verkauft wurden.;
-                           ENU=Specifies the county of the customer that the items were sold to.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to County";
-                Importance=Additional;
-                Visible=FALSE }
-
-    { 16  ;2   ;Field     ;
-                CaptionML=[DEU=Länder-/Regionscode;
-                           ENU=Country/Region Code];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Country/Region Code" }
-
-    { 17  ;2   ;Field     ;
-                CaptionML=[DEU=Rechnungsdatum;
-                           ENU=Invoice Date];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Document Date" }
-
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum des Datensatzes an.;
-                           ENU=Specifies the posting date of the record.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Posting Date";
-                Importance=Additional;
-                Visible=FALSE }
-
-    { 6   ;2   ;Field     ;
-                CaptionML=[DEU=Fälligkeitsdatum;
-                           ENU=Due Date];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Due Date" }
-
-    { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Steuergebietscode, der zur Berechnung und Buchung der Verkaufssteuer verwendet wird.;
-                           ENU=Specifies the tax area code that is used to calculate and post sales tax.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Tax Area Code";
-                Importance=Additional }
-
-    { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob die Verkaufsrechnung Verkaufssteuer enthält.;
-                           ENU=Specifies if the sales invoice contains sales tax.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Tax Liable";
-                Importance=Additional }
-
-    { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Verkaufsangebots an, aus dem der Verkaufsauftrag erstellt wurde. Sie können die Nummer zu Verkaufsangebotsbelegen nachverfolgen, die Sie ausgedruckt, gespeichert oder per E-Mail gesendet haben.;
-                           ENU=Specifies the number of the sales quote that the sales order was created from. You can track the number to sales quote documents that you have printed, saved, or emailed.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Quote No.";
-                Importance=Additional;
-                Visible=FALSE }
-
-    { 30  ;2   ;Group     ;
-                CaptionML=[DEU=Arbeitsbeschreibung;
-                           ENU=Work Description];
-                GroupType=Group }
-
-    { 29  ;3   ;Field     ;
-                ToolTipML=[DEU=Legt die angebotenen Produkte oder den Dienst fest.;
-                           ENU=Specifies the products or service being offered];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=WorkDescription;
-                Importance=Additional;
-                Editable=FALSE;
-                MultiLine=Yes;
                 ShowCaption=No }
 
+    { 9   ;3   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=E-Mail;
+                           ENU=Email];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=CustomerEmail;
+                ShowCaption=No }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Rechnungsdetails;
+                           ENU=Invoice Details];
+                GroupType=Group }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Fälligkeitsdatum;
+                           ENU=Due Date];
+                ToolTipML=[DEU=Gibt an, wann die gebuchte Verkaufsrechnung bezahlt werden muss.;
+                           ENU=Specifies when the posted sales invoice must be paid.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Due Date" }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Rechnungsdatum;
+                           ENU=Invoice Date];
+                ToolTipML=[DEU=Gibt an, wann die gebuchte Verkaufsrechnung erstellt wurde.;
+                           ENU=Specifies when the posted sales invoice was created.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Document Date";
+                Importance=Additional }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Rechnungsnr.;
+                           ENU=Invoice No.];
+                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
+                           ENU=Specifies the number of the record.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="No." }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Debitor ist steuerpflichtig;
+                           ENU=Customer is tax liable];
+                ToolTipML=[DEU=Gibt an, ob die Verkaufsrechnung Mehrwertsteuer enthält.;
+                           ENU=Specifies if the sales invoice contains sales tax.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Tax Liable";
+                Importance=Additional;
+                Visible=NOT IsUsingVAT }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Steuersatz des Debitors;
+                           ENU=Customer tax rate];
+                ToolTipML=[DEU=Gibt den Steuergebietscode, der zur Berechnung und Buchung der Verkaufssteuer verwendet wird.;
+                           ENU=Specifies the tax area code that is used to calculate and post sales tax.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=TaxAreaDescription;
+                Importance=Additional;
+                Visible=NOT IsUsingVAT }
+
+    { 37  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="VAT Registration No.";
+                Importance=Additional;
+                Visible=IsUsingVAT }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=FullAddress;
+                Importance=Additional;
+                QuickEntry=FALSE }
+
     { 21  ;1   ;Part      ;
-                CaptionML=[DEU=Zeilen;
-                           ENU=Lines];
-                ApplicationArea=#Basic,#Suite;
+                Name=Lines;
+                CaptionML=[DEU=Artikel;
+                           ENU=Line Items];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
                 SubPageLink=Document No.=FIELD(No.);
                 PagePartID=Page2114;
                 PartType=Page }
 
-    { 7   ;1   ;Field     ;
-                CaptionML=[DEU=Netto gesamt;
-                           ENU=Net Total];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount;
+    { 11  ;1   ;Group     ;
+                Visible=DiscountVisible;
+                GroupType=Group }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Zwischensumme;
+                           ENU=Subtotal];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=SubTotalAmount;
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat }
+
+    { 10  ;2   ;Field     ;
+                Name=InvoiceDiscountAmount;
+                CaptionML=[DEU=Rabatt;
+                           ENU=Discount];
+                ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Total inkl. MwSt." abgezogen wird. Sie können den Betrag eingeben oder manuell ändern.;
+                           ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=InvoiceDiscountAmount;
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat;
                 Importance=Promoted;
                 Enabled=FALSE }
 
-    { 8   ;1   ;Field     ;
-                CaptionML=[DEU=Summe einschl. Steuern;
-                           ENU=Total Including Tax];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Including VAT";
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Netto gesamt;
+                           ENU=Net Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag in der Verkaufsrechnung ohne Steuern an.;
+                           ENU=Specifies the total amount on the sales invoice excluding tax.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Amount;
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat;
                 Importance=Promoted;
                 Enabled=FALSE }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Summe einschl. MwSt.;
+                           ENU=Total Including VAT];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag in der Verkaufsrechnung einschließlich Steuern an.;
+                           ENU=Specifies the total amount on the sales invoice including tax.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Amount Including VAT";
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat;
+                Importance=Promoted;
+                Enabled=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 16  ;1   ;Group     ;
+                Visible=NOT DiscountVisible;
+                GroupType=Group }
+
+    { 14  ;2   ;Field     ;
+                Name=Amount2;
+                CaptionML=[DEU=Netto gesamt;
+                           ENU=Net Total];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag in der Verkaufsrechnung ohne Steuern an.;
+                           ENU=Specifies the total amount on the sales invoice excluding tax.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Amount;
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat;
+                Importance=Promoted;
+                Enabled=FALSE }
+
+    { 12  ;2   ;Field     ;
+                Name=AmountIncludingVAT2;
+                CaptionML=[DEU=Summe einschl. MwSt.;
+                           ENU=Total Including VAT];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag in der Verkaufsrechnung einschließlich Steuern an.;
+                           ENU=Specifies the total amount on the sales invoice including tax.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Amount Including VAT";
+                AutoFormatType=10;
+                AutoFormatExpr=CurrencyFormat;
+                Importance=Promoted;
+                Enabled=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 56  ;1   ;Field     ;
+                Name=NoOfAttachments;
+                DrillDown=Yes;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=NoOfAttachmentsValueTxt;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              UpdateNoOfAttachmentsLabel(O365SalesAttachmentMgt.EditAttachments(Rec));
+                            END;
+
+                ShowCaption=No }
+
+    { 18  ;1   ;Field     ;
+                Name=CouponCodes;
+                CaptionML=[DEU=Coupons;
+                           ENU=Coupons];
+                ToolTipML=[DEU=Gibt die Coupon-Codes an, die für diese Rechnung verwendet werden.;
+                           ENU=Specifies the coupon codes used on this invoice.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=CouponCodes;
+                QuickEntry=FALSE }
+
+    { 28  ;1   ;Field     ;
+                CaptionML=[DEU=Hinweis für Debitor;
+                           ENU=Note for customer];
+                ToolTipML=[DEU=Legt die angebotenen Produkte oder den Dienst fest.;
+                           ENU=Specifies the products or service being offered];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=WorkDescription;
+                Importance=Additional;
+                Editable=FALSE;
+                MultiLine=Yes }
 
   }
   CODE
   {
     VAR
       O365SalesInvoicePayment@1002 : Codeunit 2105;
-      IsFullyPaid@1000 : Boolean;
-      WorkDescription@1001 : Text;
+      O365SalesCancelInvoice@1007 : Codeunit 2103;
+      NoOfAttachmentsTxt@1003 : TextConst '@@@="%1=an integer number, starting at 0";DEU=Anhänge (%1);ENU=Attachments (%1)';
+      O365SalesAttachmentMgt@1011 : Codeunit 2112;
+      WorkDescription@1018 : Text;
+      NoOfAttachmentsValueTxt@1017 : Text;
+      CustomerEmail@1016 : Text;
+      FullAddress@1000 : Text;
+      InvoiceCancelled@1015 : Boolean;
+      IsFullyPaid@1014 : Boolean;
+      IsUsingVAT@1013 : Boolean;
+      CurrencyFormat@1012 : Text;
+      InvoiceDiscountAmount@1001 : Decimal;
+      AddAttachmentTxt@1004 : TextConst 'DEU=Anhang hinzufügen;ENU=Add attachment';
+      SubTotalAmount@1005 : Decimal;
+      DiscountVisible@1006 : Boolean;
+      TaxAreaDescription@1008 : Text[50];
+      CouponCodes@1009 : Text;
+
+    LOCAL PROCEDURE CalcInvoiceDiscount@3();
+    VAR
+      SalesInvoiceLine@1000 : Record 113;
+    BEGIN
+      SalesInvoiceLine.SETRANGE("Document No.","No.");
+      SalesInvoiceLine.CALCSUMS("Inv. Discount Amount","Line Amount");
+      InvoiceDiscountAmount := SalesInvoiceLine."Inv. Discount Amount";
+      SubTotalAmount := SalesInvoiceLine."Line Amount";
+    END;
+
+    LOCAL PROCEDURE UpdateNoOfAttachmentsLabel@7(NoOfAttachments@1000 : Integer);
+    BEGIN
+      IF NoOfAttachments = 0 THEN
+        NoOfAttachmentsValueTxt := AddAttachmentTxt
+      ELSE
+        NoOfAttachmentsValueTxt := STRSUBSTNO(NoOfAttachmentsTxt,NoOfAttachments);
+    END;
 
     BEGIN
     END.

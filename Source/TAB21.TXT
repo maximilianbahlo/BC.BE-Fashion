@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -92,7 +92,7 @@
     { 21  ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
                                                    CaptionML=[DEU=Verk. an Deb.-Nr.;
                                                               ENU=Sell-to Customer No.] }
-    { 22  ;   ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+    { 22  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
                                                               ENU=Customer Posting Group] }
     { 23  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -103,7 +103,7 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 25  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 25  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 27  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
@@ -133,7 +133,7 @@
                                                               ENU=Open] }
     { 37  ;   ;Due Date            ;Date          ;OnValidate=VAR
                                                                 ReminderEntry@1000 : Record 300;
-                                                                ReminderIssue@1102601000 : Codeunit 393;
+                                                                ReminderIssue@1565 : Codeunit 393;
                                                               BEGIN
                                                                 TESTFIELD(Open,TRUE);
                                                                 IF "Due Date" <> xRec."Due Date" THEN BEGIN
@@ -248,7 +248,7 @@
                                                               ENU=Calculate Interest] }
     { 65  ;   ;Closing Interest Calculated;Boolean;CaptionML=[DEU=Abschlusszinsen berechnet;
                                                               ENU=Closing Interest Calculated] }
-    { 66  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 66  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 67  ;   ;Closed by Currency Code;Code10     ;TableRelation=Currency;
@@ -368,7 +368,7 @@
                                                               ENU=Payment Method Code] }
     { 173 ;   ;Applies-to Ext. Doc. No.;Code35    ;CaptionML=[DEU=Ausgleich ext. Belegnr.;
                                                               ENU=Applies-to Ext. Doc. No.] }
-    { 288 ;   ;Recipient Bank Account;Code10      ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Customer No.));
+    { 288 ;   ;Recipient Bank Account;Code20      ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Customer No.));
                                                    CaptionML=[DEU=Bankkonto Empfänger;
                                                               ENU=Recipient Bank Account] }
     { 289 ;   ;Message to Recipient;Text140       ;OnValidate=BEGIN
@@ -391,56 +391,6 @@
     { 1200;   ;Direct Debit Mandate ID;Code35     ;TableRelation="SEPA Direct Debit Mandate" WHERE (Customer No.=FIELD(Customer No.));
                                                    CaptionML=[DEU=Lastschrift-Mandat-ID;
                                                               ENU=Direct Debit Mandate ID] }
-    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157803;;Original Pmt. Discount %;Decimal   ;CaptionML=[DEU=Urspr. Skonto %;
-                                                              ENU=Original Pmt. Discount %];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157804;;Orig. Pmt. Disc.Possible (LCY);Decimal;
-                                                   CaptionML=[DEU=Urspr. Skonto möglich (MW);
-                                                              ENU=Original Pmt. Disc. Possible (LCY)];
-                                                   Description=EA;
-                                                   Editable=No;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5157805;;Reopen-to ID        ;Code20        ;CaptionML=[DEU=Öffnen-ID;
-                                                              ENU=Reopen-to ID];
-                                                   Description=EA }
-    { 5157806;;Payback             ;Boolean       ;CaptionML=[DEU=Rücklastschrift;
-                                                              ENU=Payback];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157807;;Posted on           ;Date          ;CaptionML=[DEU=Gebucht am;
-                                                              ENU=Posted on];
-                                                   Description=EA }
-    { 5157842;;Association No.     ;Code20        ;CaptionML=[DEU=Verbandsnr.;
-                                                              ENU=Association No.];
-                                                   Description=EXT }
-    { 5157862;;Entry Comment       ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("Ledger Entry Comment Line" WHERE (Table Name=CONST(Customer),
-                                                                                                        No.=FIELD(Customer No.),
-                                                                                                        Entry No.=FIELD(Entry No.)));
-                                                   CaptionML=[DEU=Postenbemerkung;
-                                                              ENU=Entry Comment];
-                                                   Description=VAL;
-                                                   Editable=No }
-    { 5157863;;Search Amount (LCY) ;Decimal       ;CaptionML=[DEU=Suchbetrag (MW);
-                                                              ENU=Search Amount (LCY)];
-                                                   Description=VAL }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                            Account No.=FIELD(Customer No.));
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
-    { 5483207;;Installment Show Control;Boolean   ;CaptionML=[DEU=Ratenzahlungsanzeigeparameter;
-                                                              ENU=Installment Show Control];
-                                                   Description=INS }
-    { 5483208;;Installment Entry   ;Boolean       ;CaptionML=[DEU=Ratenzahlungsposten;
-                                                              ENU=Installment Entry];
-                                                   Description=INS }
   }
   KEYS
   {
@@ -466,21 +416,6 @@
     { No ;Document Type,Customer No.,Global Dimension 1 Code,Global Dimension 2 Code,Posting Date,Currency Code }
     {    ;Customer No.,Applies-to ID,Open,Positive,Due Date }
     {    ;Document Type,Posting Date              ;SumIndexFields=Sales (LCY) }
-    {    ;Document Type,Customer No.,Open          }
-    {    ;Customer No.,Document No.               ;KeyGroups=EA }
-    {    ;Customer No.,Open,Document Date         ;KeyGroups=EA }
-    {    ;Open,Customer No.,Document Date         ;KeyGroups=EA }
-    {    ;Open,Document No.,Customer No.          ;KeyGroups=EA }
-    {    ;Customer No.,Reopen-to ID,Open          ;KeyGroups=EA }
-    {    ;Customer No.,Posting Date               ;KeyGroups=EA }
-    {    ;Document No.,Document Type,Customer No. ;KeyGroups=EA }
-    {    ;Association No.,Open,Document Date      ;KeyGroups=EXT }
-    {    ;Association No.,Open,Document No.       ;KeyGroups=EXT }
-    {    ;Document Date,Document No.              ;KeyGroups=VAL }
-    {    ;Document No.,Customer No.               ;KeyGroups=VAL }
-    {    ;Search Amount (LCY)                     ;KeyGroups=VAL }
-    {    ;Association No.,Customer No.,Open,Positive,Due Date,Currency Code;
-                                                   KeyGroups=EXT }
   }
   FIELDGROUPS
   {
@@ -493,6 +428,7 @@
       Text000@1000 : TextConst 'DEU=muss dasselbe Vorzeichen haben wie %1;ENU=must have the same sign as %1';
       Text001@1001 : TextConst 'DEU=darf nicht größer sein als %1;ENU=must not be larger than %1';
 
+    [External]
     PROCEDURE ShowDoc@7() : Boolean;
     VAR
       SalesInvoiceHdr@1003 : Record 112;
@@ -526,6 +462,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DrillDownOnEntries@1(VAR DtldCustLedgEntry@1000 : Record 379);
     VAR
       CustLedgEntry@1001 : Record 21;
@@ -540,6 +477,7 @@
       PAGE.RUN(0,CustLedgEntry);
     END;
 
+    [External]
     PROCEDURE DrillDownOnOverdueEntries@4(VAR DtldCustLedgEntry@1000 : Record 379);
     VAR
       CustLedgEntry@1001 : Record 21;
@@ -556,6 +494,7 @@
       PAGE.RUN(0,CustLedgEntry);
     END;
 
+    [External]
     PROCEDURE GetOriginalCurrencyFactor@2() : Decimal;
     BEGIN
       IF "Original Currency Factor" = 0 THEN
@@ -563,6 +502,7 @@
       EXIT("Original Currency Factor");
     END;
 
+    [External]
     PROCEDURE ShowDimensions@3();
     VAR
       DimMgt@1000 : Codeunit 408;
@@ -570,6 +510,7 @@
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
     END;
 
+    [External]
     PROCEDURE SetStyle@5() : Text;
     BEGIN
       IF Open THEN BEGIN
@@ -581,6 +522,51 @@
       EXIT('');
     END;
 
+    [External]
+    PROCEDURE SetApplyToFilters@9(CustomerNo@1000 : Code[20];ApplyDocType@1001 : Option;ApplyDocNo@1002 : Code[20];ApplyAmount@1003 : Decimal);
+    BEGIN
+      SETCURRENTKEY("Customer No.",Open,Positive,"Due Date");
+      SETRANGE("Customer No.",CustomerNo);
+      SETRANGE(Open,TRUE);
+      IF ApplyDocNo <> '' THEN BEGIN
+        SETRANGE("Document Type",ApplyDocType);
+        SETRANGE("Document No.",ApplyDocNo);
+        IF FINDFIRST THEN;
+        SETRANGE("Document Type");
+        SETRANGE("Document No.");
+      END ELSE
+        IF ApplyDocType <> 0 THEN BEGIN
+          SETRANGE("Document Type",ApplyDocType);
+          IF FINDFIRST THEN;
+          SETRANGE("Document Type");
+        END ELSE
+          IF ApplyAmount <> 0 THEN BEGIN
+            SETRANGE(Positive,ApplyAmount < 0);
+            IF FINDFIRST THEN;
+            SETRANGE(Positive);
+          END;
+    END;
+
+    [External]
+    PROCEDURE SetAmountToApply@35(AppliesToDocNo@1000 : Code[20];CustomerNo@1001 : Code[20]);
+    BEGIN
+      SETCURRENTKEY("Document No.");
+      SETRANGE("Document No.",AppliesToDocNo);
+      SETRANGE("Customer No.",CustomerNo);
+      SETRANGE(Open,TRUE);
+      IF FINDFIRST THEN BEGIN
+        IF "Amount to Apply" = 0 THEN BEGIN
+          CALCFIELDS("Remaining Amount");
+          "Amount to Apply" := "Remaining Amount";
+        END ELSE
+          "Amount to Apply" := 0;
+        "Accepted Payment Tolerance" := 0;
+        "Accepted Pmt. Disc. Tolerance" := FALSE;
+        CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",Rec);
+      END;
+    END;
+
+    [External]
     PROCEDURE CopyFromGenJnlLine@6(GenJnlLine@1000 : Record 81);
     BEGIN
       "Customer No." := GenJnlLine."Account No.";
@@ -625,6 +611,7 @@
       OnAfterCopyCustLedgerEntryFromGenJnlLine(Rec,GenJnlLine);
     END;
 
+    [External]
     PROCEDURE CopyFromCVLedgEntryBuffer@10(VAR CVLedgerEntryBuffer@1000 : Record 382);
     BEGIN
       TRANSFERFIELDS(CVLedgerEntryBuffer);
@@ -634,6 +621,8 @@
       "Remaining Amt. (LCY)" := CVLedgerEntryBuffer."Remaining Amt. (LCY)";
       "Original Amount" := CVLedgerEntryBuffer."Original Amount";
       "Original Amt. (LCY)" := CVLedgerEntryBuffer."Original Amt. (LCY)";
+
+      OnAfterCopyCustLedgerEntryFromCVLedgEntryBuffer(Rec,CVLedgerEntryBuffer);
     END;
 
     PROCEDURE RecalculateAmounts@26(FromCurrencyCode@1001 : Code[10];ToCurrencyCode@1002 : Code[10];PostingDate@1003 : Date);
@@ -654,32 +643,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyCustLedgerEntryFromGenJnlLine@8(VAR CustLedgerEntry@1000 : Record 21;VAR GenJournalLine@1001 : Record 81);
+    [External]
+    LOCAL PROCEDURE OnAfterCopyCustLedgerEntryFromGenJnlLine@8(VAR CustLedgerEntry@1000 : Record 21;GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyCustLedgerEntryFromCVLedgEntryBuffer@11(VAR CustLedgerEntry@1001 : Record 21;CVLedgerEntryBuffer@1000 : Record 382);
     BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.08   OPplus Granules
-                      - New Fields added
-                      - New Keys added
-      INS  24.11.16       OPplus Installments
-      -----------------------------------------------------
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.08   OPplus Granules
-                      - New Fields added
-                      - New Keys added
-      -----------------------------------------------------
-    }
     END.
   }
 }

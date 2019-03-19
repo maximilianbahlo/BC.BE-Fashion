@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -212,6 +212,7 @@
       LastLineNo@1012 : Integer;
       ItemTrackingErr@1005 : TextConst '@@@=Item tracking numbers should not be higher than the item quantity.;DEU=Artikelverfolgungsnummern, die für den Artikel %1 in %2 definiert sind, sind höher als die Artikelmenge.\\Regulieren Sie die Artikelverfolgungsnummern und erhöhen Sie dann ggf. die Artikelmenge.;ENU=Item tracking numbers defined for item %1 in the %2 are higher than the item quantity.\\Adjust the item tracking numbers and then increase the item quantity, if relevant.';
 
+    [External]
     PROCEDURE SetUpNewLine@3(LastInternalMovementLine@1000 : Record 7347);
     VAR
       InternalMovementLine@1001 : Record 7347;
@@ -374,6 +375,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenItemTrackingLines@6500();
     VAR
       WhseWorksheetLine@1001 : Record 7326;
@@ -514,6 +516,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE SetItemTrackingLines@19(SerialNo@1000 : Code[20];LotNo@1001 : Code[20];ExpirationDate@1005 : Date;QtyToEmpty@1002 : Decimal);
     VAR
       WhseWorksheetLine@1004 : Record 7326;

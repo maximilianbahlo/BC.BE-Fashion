@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,11 +24,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code an, um den Grund für den Ausschuss eines Artikels zu identifizieren.;
                            ENU=Specifies a code to identify why an item has been scrapped.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für den Ausschusscode an.;
                            ENU=Specifies a description for the scrap code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

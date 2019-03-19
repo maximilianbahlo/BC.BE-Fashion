@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -127,6 +127,9 @@
                 SourceExpr="Use for Email Body" }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die ID des verwendeten E-Mail-Text-Layouts fest.;
+                           ENU=Specifies the ID of the email body layout that is used.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Email Body Layout Code";
                 Visible=FALSE }
 

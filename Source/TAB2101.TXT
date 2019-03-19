@@ -1,0 +1,94 @@
+﻿OBJECT Table 2101 O365 Item Basket Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Warenkorbposten;
+               ENU=O365 Item Basket Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.] }
+    { 3   ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
+                                                                UpdateAmounts;
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 4   ;   ;Unit Price          ;Decimal       ;OnValidate=BEGIN
+                                                                UpdateAmounts;
+                                                              END;
+
+                                                   CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   DecimalPlaces=2:5 }
+    { 5   ;   ;Line Total          ;Decimal       ;CaptionML=[DEU=Zeilensumme;
+                                                              ENU=Line Total] }
+    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 8   ;   ;Base Unit of Measure;Code10        ;TableRelation="Unit of Measure";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Basiseinheit;
+                                                              ENU=Base Unit of Measure] }
+    { 92  ;   ;Picture             ;MediaSet      ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture] }
+    { 150 ;   ;Brick Text 1        ;Text30        ;CaptionML=[DEU=Blocktext 1;
+                                                              ENU=Brick Text 1] }
+    { 151 ;   ;Brick Text 2        ;Text30        ;CaptionML=[DEU=Zeilenbetrag;
+                                                              ENU=Line Amount] }
+  }
+  KEYS
+  {
+    {    ;Item No.                                ;Clustered=Yes }
+    {    ;Description                              }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;Description,Item No.,Quantity,Unit Price,Brick Text 2,Picture }
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE UpdateAmounts@4();
+    BEGIN
+      "Line Total" := ROUND(Quantity * "Unit Price");
+      "Brick Text 2" := FORMAT("Line Total",0,'<Precision,2><Standard Format,0>');
+    END;
+
+    [External]
+    PROCEDURE CreateSalesDocument@1(DocumentType@1002 : Option;CustomerNo@1003 : Code[20];VAR SalesHeader@1001 : Record 36);
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader."Document Type" := DocumentType;
+      SalesHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+      SalesHeader.INSERT(TRUE);
+
+      IF NOT FINDSET THEN
+        EXIT;
+      REPEAT
+        SalesLine.INIT;
+        SalesLine."Document Type" := SalesHeader."Document Type";
+        SalesLine."Document No." := SalesHeader."No.";
+        SalesLine."Line No." += 10000;
+        SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+        SalesLine."Sell-to Customer No." := SalesHeader."Sell-to Customer No.";
+        SalesLine.VALIDATE("No.","Item No.");
+        SalesLine.VALIDATE(Quantity,Quantity);
+        SalesLine.INSERT;
+      UNTIL NEXT = 0;
+      DELETEALL(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

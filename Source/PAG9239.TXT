@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
     LinksAllowed=No;
     SourceTable=Table367;
     PageType=ListPart;
+    RefreshOnActivate=Yes;
     OnInit=BEGIN
              QuantityVisible := TRUE;
              AmountVisible := TRUE;
@@ -85,7 +86,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode für die im Feld "Zeilenansicht" ausgewählte Dimension an.;
                            ENU=Specifies the dimension value code for the dimension selected in the Show as Lines field.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 SourceExpr=Code;
                 Editable=FALSE;
                 StyleExpr='Strong' }
@@ -93,7 +94,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Dimensionswerts in der Zeile an.;
                            ENU=Specifies the name of the dimension value on the line.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 SourceExpr=Name;
                 Editable=FALSE;
                 StyleExpr='Strong' }
@@ -102,9 +103,9 @@
                 Name=Quantity;
                 CaptionML=[DEU=Budgetierte Menge;
                            ENU=Budgeted Quantity];
-                ToolTipML=[DEU=Gibt die Gesamtmenge der Verkaufsbudgetposten für den Artikel an.;
-                           ENU=Specifies the total quantity of the sales budget entries for the item.];
-                ApplicationArea=#All;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Verkaufsbudgetposten an.;
+                           ENU=Specifies the total quantity of the sales budget entries.];
+                ApplicationArea=#SalesBudget;
                 SourceExpr=+Quantity;
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -120,9 +121,9 @@
                 Name=Amount;
                 CaptionML=[DEU=Budgetierter Verkaufsbetrag;
                            ENU=Budgeted Sales Amount];
-                ToolTipML=[DEU=Gibt den Verkaufsbetrag der Verkaufsbudgetposten für den Artikel an.;
-                           ENU=Specifies the sales amount of the sales budget entries for the item.];
-                ApplicationArea=#All;
+                ToolTipML=[DEU=Gibt den Gesamtverkaufsbetrag der Verkaufsbudgetposten an.;
+                           ENU=Specifies the total sales amount of the sales budget entries.];
+                ApplicationArea=#SalesBudget;
                 SourceExpr=+Amount;
                 AutoFormatType=10;
                 AutoFormatExpr=FormatStr;
@@ -135,7 +136,7 @@
 
     { 1012;2   ;Field     ;
                 Name=Field1;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
                 AutoFormatType=10;
@@ -153,7 +154,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field2;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
                 AutoFormatType=10;
@@ -171,7 +172,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field3;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
                 AutoFormatType=10;
@@ -189,7 +190,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field4;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
                 AutoFormatType=10;
@@ -207,7 +208,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field5;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
                 AutoFormatType=10;
@@ -225,7 +226,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field6;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
                 AutoFormatType=10;
@@ -243,7 +244,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field7;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
                 AutoFormatType=10;
@@ -261,7 +262,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field8;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
                 AutoFormatType=10;
@@ -279,7 +280,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field9;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
                 AutoFormatType=10;
@@ -297,7 +298,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field10;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
                 AutoFormatType=10;
@@ -315,7 +316,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field11;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 AutoFormatType=10;
@@ -333,7 +334,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field12;
-                ApplicationArea=#Suite;
+                ApplicationArea=#SalesBudget;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 AutoFormatType=10;
@@ -420,6 +421,7 @@
         OnlyLines);
     END;
 
+    [External]
     PROCEDURE Load@1132(MatrixColumns1@1005 : ARRAY [32] OF Text[80];VAR MatrixRecords1@1006 : ARRAY [12] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;_CurrentBudgetName@1000 : Code[10];_LineDimOption@1001 : Integer;_ColumnDimOption@1002 : Integer;_RoundingFactor@1003 : Integer;_ValueType@1004 : Integer;_PeriodType@1100 : 'Day,Week,Month,Quarter,Year,Accounting Period');
     VAR
       i@1008 : Integer;
@@ -444,6 +446,7 @@
       RoundingFactorFormatString := MatrixMgt.GetFormatString(RoundingFactor,FALSE);
     END;
 
+    [External]
     PROCEDURE SetFilters@1102601000(_DateFilter@1102601001 : Text;_ItemFilter@1102601000 : Text;_SourceNoFilter@1102601007 : Text;_GlobalDim1Filter@1102601002 : Text;_GlobalDim2Filter@1102601003 : Text;_BudgetDim1Filter@1102601004 : Text;_BudgetDim2Filter@1102601005 : Text;_BudgetDim3Filter@1102601006 : Text);
     BEGIN
       DateFilter := _DateFilter;

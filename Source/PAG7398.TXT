@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,9 @@
       { 1901742304;2 ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhaltsübersicht;
                                  ENU=Bin Contents List];
+                      ToolTipML=[DEU=Zeigt den Inhalt des ausgewählten Lagerplatzes sowie die Parameter an, die definieren, wie Artikel im Lagerplatz weitergeleitet werden.;
+                                 ENU=View the contents of the selected bin and the parameters that define how items are routed through the bin.];
+                      ApplicationArea=#Warehouse;
                       Image=BinContent;
                       OnAction=BEGIN
                                  ShowBinContent;
@@ -39,6 +42,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Ar&tikelverfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLinesForm;
@@ -57,6 +63,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der am Lagerplatz für eine Umlagerung zur Verfügung steht.;
                            ENU=Specifies the number of the item that is available to move from the bin.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No.";
                 OnValidate=BEGIN
                              ItemNoOnAfterValidate;
@@ -66,34 +73,40 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
                            ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die zweite Beschreibung des Artikels an.;
                            ENU=Specifies the second description of the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld enthält den Lagerortcode, der auf die interne Umlagerungszeile angewendet wird.;
-                           ENU=This field contains the location code that applies to the internal movement line.];
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die interne Umlagerung ausgeführt wird.;
+                           ENU=Specifies the code of the location where the internal movement is being performed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Regalnummer an, die auf der Artikelkarte oder auf der Lagerhaltungsdatenkarte des Artikels erfasst ist, der umgelagert wird.;
                            ENU=Specifies the shelf number that is recorded on the item card or on the stockkeeping unit card of the item that is being moved.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shelf No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem die Artikel bei der internen Umlagerung kommissioniert werden.;
                            ENU=Specifies the code of the bin that the items on the internal movement are picked from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="From Bin Code";
                 OnValidate=BEGIN
                              FromBinCodeOnAfterValidate;
@@ -103,22 +116,26 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel dieser internen Umlagerung bei der Kommissionierung abgelegt werden sollen.;
                            ENU=Specifies the bin where you want items on this internal movement to be placed when they are picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Bin Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die umgelagert werden sollen. Die Menge darf nicht höher als der Lagerplatzinhalt sein.;
                            ENU=Specifies the quantity of items to be moved. The quantity must be lower than or equal to the bin content.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der umzulagernden Einheiten an.;
                            ENU=Specifies the quantity of units to be moved.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
-                           ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Lageraktivität abgeschlossen sein muss.;
+                           ENU=Specifies the date when the warehouse activity must be completed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Due Date";
                 OnValidate=BEGIN
                              DueDateOnAfterValidate;
@@ -126,13 +143,15 @@
                             }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
-                           ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
                            ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 

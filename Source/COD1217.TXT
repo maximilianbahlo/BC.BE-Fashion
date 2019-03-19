@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -1251,6 +1251,7 @@
       EXIT(DocumentType)
     END;
 
+    [Internal]
     PROCEDURE GetDocumentTypeOptionString@37(OptionIndex@1000 : Integer) : Text[250];
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -1262,6 +1263,7 @@
       EXIT(UPPERCASE(SELECTSTR(OptionIndex + 1,DocumentTypeFieldRef.OPTIONSTRING)));
     END;
 
+    [Internal]
     PROCEDURE GetDocumentTypeOptionCaption@27(OptionIndex@1000 : Integer) : Text[250];
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -1273,6 +1275,7 @@
       EXIT(UPPERCASE(SELECTSTR(OptionIndex + 1,DocumentTypeFieldRef.OPTIONCAPTION)));
     END;
 
+    [Internal]
     PROCEDURE ConstructDocumenttypeUnknownErr@13() : Text;
     VAR
       PurchaseHeader@1002 : Record 38;
@@ -1290,6 +1293,7 @@
           PurchaseHeader.TABLECAPTION));
     END;
 
+    [External]
     PROCEDURE FindAppropriateGLAccount@28(EntryNo@1003 : Integer;HeaderRecordNo@1006 : Integer;LineDescription@1001 : Text[250];LineDirectUnitCost@1000 : Decimal;VendorNo@1009 : Code[20]) : Code[20];
     VAR
       PurchasesPayablesSetup@1002 : Record 312;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -125,6 +125,7 @@
       Posting@1015 : ' ,Payment Tolerance Accounts,Remaining Amount';
       NewPostingAction@1005 : Integer;
 
+    [External]
     PROCEDURE SetValues@1(ShowPostingDate@1000 : Date;ShowCustVendNo@1001 : Code[20];ShowDocNo@1003 : Code[20];ShowCurrencyCode@1002 : Code[10];ShowAmount@1004 : Decimal;ShowAppliedAmount@1005 : Decimal;ShowBalance@1007 : Decimal);
     BEGIN
       PostingDate := ShowPostingDate;
@@ -136,6 +137,7 @@
       BalanceAmount := ShowBalance;
     END;
 
+    [External]
     PROCEDURE GetValues@2(VAR PostingAction@1001 : Integer);
     BEGIN
       PostingAction := NewPostingAction
@@ -155,6 +157,7 @@
       NewPostingAction := 3;
     END;
 
+    [External]
     PROCEDURE InitializeOption@3(OptionValue@1000 : Integer);
     BEGIN
       NewPostingAction := OptionValue;

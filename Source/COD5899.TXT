@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       ErrorCounter@1007 : Integer;
       Text020@1011 : TextConst 'DEU=Offener ausgehender Posten ''%1'' gefunden.;ENU=Open Outbound Entry %1 found.';
 
+    [External]
     PROCEDURE SetProperties@1(NewPostingDate@1000 : Date;NewCalculatePer@1003 : Option;NewByLocation@1002 : Boolean;NewByVariant@1001 : Boolean;NewShowDialog@1005 : Boolean;NewTestMode@1006 : Boolean);
     BEGIN
       TempErrorBuf.DELETEALL;
@@ -50,6 +51,7 @@
       InvtSetup.GET;
     END;
 
+    [External]
     PROCEDURE RunCheck@3(VAR Item@1000 : Record 27;VAR NewErrorBuf@1002 : Record 5890);
     VAR
       Item2@1004 : Record 27;

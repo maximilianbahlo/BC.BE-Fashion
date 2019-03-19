@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,13 +15,11 @@
     PageType=Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Bankname,Verschlüsselung;
                                 ENU=New,Process,Page,Bank Name,Encryption];
-    OnOpenPage=VAR
-                 BankDataConvServiceSetup@1000 : Record 1260;
-               BEGIN
+    OnOpenPage=BEGIN
                  CheckedEncryption := FALSE;
-                 IF NOT BankDataConvServiceSetup.GET THEN BEGIN
-                   BankDataConvServiceSetup.INIT;
-                   BankDataConvServiceSetup.INSERT(TRUE);
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
                  END;
                END;
 
@@ -70,7 +68,7 @@
                                  ENU=Encryption Management];
                       ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
                                  ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
-                      ApplicationArea=#Basic,#Suite;
+                      ApplicationArea=#Advanced;
                       RunObject=Page 9905;
                       Promoted=Yes;
                       PromotedIsBig=Yes;

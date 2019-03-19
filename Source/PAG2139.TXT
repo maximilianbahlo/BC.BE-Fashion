@@ -1,0 +1,91 @@
+﻿OBJECT Page 2139 O365 Language Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sprache;
+               ENU=Language];
+    DeleteAllowed=No;
+    OnOpenPage=VAR
+                 UserPersonalization@1000 : Record 2000000073;
+               BEGIN
+                 WITH UserPersonalization DO BEGIN
+                   GET(USERSECURITYID);
+                   LanguageID := "Language ID";
+                 END;
+                 Language := GetLanguage;
+               END;
+
+    OnQueryClosePage=VAR
+                       UserPersonalization@1000 : Record 2000000073;
+                     BEGIN
+                       WITH UserPersonalization DO BEGIN
+                         GET(USERSECURITYID);
+                         IF "Language ID" <> LanguageID THEN BEGIN
+                           VALIDATE("Language ID",LanguageID);
+                           MODIFY(TRUE);
+                           MESSAGE(ReSignInMsg);
+                         END;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie Ihre Sprache aus. Sie müssen sich abmelden und wieder anmelden, damit die Änderung übernommen wird.;
+                                     ENU=Select your language. You must sign out and then sign in again for the change to take effect.] }
+
+    { 2   ;2   ;Field     ;
+                Name=Language;
+                CaptionML=[DEU=Sprache;
+                           ENU=Language];
+                ToolTipML=[DEU=Gibt die Anzeigesprache auf allen Geräten an. Sie müssen sich abmelden und wieder anmelden, damit die Änderung übernommen wird.;
+                           ENU=Specifies the display language, on all devices. You must sign out and then sign in again for the change to take effect.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Language;
+                Importance=Promoted;
+                OnAssistEdit=VAR
+                               LanguageManagement@1000 : Codeunit 43;
+                             BEGIN
+                               LanguageManagement.LookupApplicationLanguage(LanguageID);
+                               Language := GetLanguage;
+                             END;
+
+                QuickEntry=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      LanguageID@1008 : Integer;
+      ReSignInMsg@1000 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Dynamics NAV client.";DEU=Melden Sie sich ab und anschließend wieder an, damit die Änderung übernommen wird.;ENU=You must sign out and then sign in again for the change to take effect.';
+      Language@1002 : Text;
+
+    LOCAL PROCEDURE GetLanguage@20() : Text;
+    BEGIN
+      EXIT(GetWindowsLanguageNameFromID(LanguageID));
+    END;
+
+    LOCAL PROCEDURE GetWindowsLanguageNameFromID@12(ID@1000 : Integer) : Text;
+    VAR
+      WindowsLanguage@1001 : Record 2000000045;
+    BEGIN
+      IF WindowsLanguage.GET(ID) THEN
+        EXIT(WindowsLanguage.Name);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

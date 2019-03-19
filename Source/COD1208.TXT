@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ProgressMsg@1001 : TextConst 'DEU=Zeilennummer #1###### wird verarbeitet...;ENU=Processing line no. #1######.';
       PaymentExportMgt@1000 : Codeunit 1210;
 
+    [Internal]
     PROCEDURE ExportCustPaymentFileYN@7(VAR CustLedgerEntry@1000 : Record 21);
     BEGIN
       IF IsCustLedgerEntryExported(CustLedgerEntry) OR IsAppliedToCustPaymentExported(CustLedgerEntry) THEN
@@ -79,6 +80,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ExportCustPaymentFile@112(VAR CustLedgerEntry@1000 : Record 21);
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Pmt. Export Cust. Ledger Check",CustLedgerEntry);
@@ -86,12 +88,18 @@
       SetExportFlagOnCustLedgerEntries(CustLedgerEntry);
     END;
 
+    [Internal]
     PROCEDURE ExportCustLedgerEntry@19(VAR CustLedgerEntry@1000 : Record 21);
     VAR
       CustLedgerEntry2@1004 : Record 21;
       DataExch@1001 : Record 1220;
       Window@1003 : Dialog;
       LineNo@1002 : Integer;
+      LineAmount@1050 : Decimal;
+      TransferDate@1051 : Date;
+      TotalAmount@1052 : Decimal;
+      HandledGenJnlDataExchLine@1053 : Boolean;
+      HandledPaymentExportVendLedgerEntry@1054 : Boolean;
     BEGIN
       CustLedgerEntry2.COPY(CustLedgerEntry);
       PaymentExportMgt.CreateDataExch(DataExch,CustLedgerEntry2."Bal. Account No.");
@@ -99,10 +107,16 @@
       REPEAT
         LineNo += 1;
         Window.UPDATE(1,LineNo);
-        CreateCustLedgerDataExchLine(DataExch."Entry No.",CustLedgerEntry2,LineNo);
+        OnBeforeCreateCustLedgerDataExchLine(DataExch,CustLedgerEntry2,LineNo,LineAmount,
+          TotalAmount,TransferDate,HandledGenJnlDataExchLine);
+        IF NOT HandledGenJnlDataExchLine THEN
+          CreateCustLedgerDataExchLine(DataExch."Entry No.",CustLedgerEntry2,LineNo);
       UNTIL CustLedgerEntry2.NEXT = 0;
       Window.CLOSE;
-      PaymentExportMgt.ExportToFile(DataExch."Entry No.")
+      OnBeforePaymentExportCustLedgerEntry(CustLedgerEntry."Bal. Account No.",DataExch."Entry No.",
+        LineNo,TotalAmount,TransferDate,HandledPaymentExportVendLedgerEntry);
+      IF NOT HandledPaymentExportVendLedgerEntry THEN
+        PaymentExportMgt.ExportToFile(DataExch."Entry No.")
     END;
 
     LOCAL PROCEDURE CreateCustLedgerDataExchLine@20(DataExchEntryNo@1000 : Integer;CustLedgerEntry@1001 : Record 21;LineNo@1002 : Integer);
@@ -115,6 +129,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PreparePaymentExportDataCLE@14(VAR TempPaymentExportData@1000 : TEMPORARY Record 1226;CustLedgerEntry@1001 : Record 21;DataExchEntryNo@1003 : Integer;LineNo@1007 : Integer);
     VAR
       Customer@1006 : Record 18;
@@ -173,11 +188,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE EnableExportToServerTempFile@27(SilentServerMode@1000 : Boolean;ServerFileExtension@1001 : Text[3]);
     BEGIN
       PaymentExportMgt.EnableExportToServerTempFile(SilentServerMode,ServerFileExtension);
     END;
 
+    [External]
     PROCEDURE GetServerTempFileName@29() : Text[1024];
     BEGIN
       EXIT(PaymentExportMgt.GetServerTempFileName);
@@ -194,6 +211,16 @@
           CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgerEntry2);
         UNTIL NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforePaymentExportCustLedgerEntry@1214(BalAccountNo@1213 : Code[20];DataExchEntryNo@1214 : Integer;LineCount@1215 : Integer;TotalAmount@1216 : Decimal;TransferDate@1217 : Date;VAR Handled@1218 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeCreateCustLedgerDataExchLine@1213(DataExch@1219 : Record 1220;CustLedgerEntry@1218 : Record 21;LineNo@1217 : Integer;VAR LineAmount@1216 : Decimal;VAR TotalAmount@1215 : Decimal;VAR TransferDate@1214 : Date;VAR Handled@1213 : Boolean);
+    BEGIN
     END;
 
     BEGIN

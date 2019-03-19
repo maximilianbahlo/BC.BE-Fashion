@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=14.08.09;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,56 +31,86 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Tabellennr.;
                            ENU=Table No.];
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle an.;
+                           ENU=Specifies the number of the table.];
+                ApplicationArea=#Advanced;
                 SourceExpr=TableNo;
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Tabellenname;
                            ENU=Table Name];
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an.;
+                           ENU=Specifies the name of the table.];
+                ApplicationArea=#Advanced;
                 SourceExpr=TableName;
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Nr.;
                            ENU=No.];
+                ToolTipML=[DEU=Gibt die Nummer des Felds an.;
+                           ENU=Specifies the number of the field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No." }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Feldbezeichnung;
                            ENU=Field Caption];
+                ToolTipML=[DEU=Gibt die Bezeichnung des Felds an (der Name, der in der Benutzeroberfläche angezeigt wird).;
+                           ENU=Specifies the caption of the field, that is, the name that will be shown in the user interface.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Field Caption" }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Feldname;
                            ENU=Field Name];
+                ToolTipML=[DEU=Gibt den Namen des Felds an, das synchronisiert werden soll.;
+                           ENU=Specifies the name of the field that will be synchronized.];
+                ApplicationArea=#Advanced;
                 SourceExpr=FieldName;
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Klasse;
                            ENU=Class];
+                ToolTipML=[DEU=Gibt die Klasse des Felds an, das synchronisiert werden soll.;
+                           ENU=Specifies the class of the field that will be synchronized.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Class }
 
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Datentyp;
                            ENU=Type Name];
+                ToolTipML=[DEU=Gibt den Typ des Felds an, das synchronisiert werden soll.;
+                           ENU=Specifies the type name of the field that will be synchronized.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Type Name" }
 
     { 22  ;2   ;Field     ;
                 CaptionML=[DEU=Relationstabellennr.;
                            ENU=Relation Table No.];
+                ToolTipML=[DEU=Gibt die Anzahl aller zugehörigen Tabellen an.;
+                           ENU=Specifies the number of any related table.];
+                ApplicationArea=#Advanced;
                 SourceExpr=RelationTableNo;
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 CaptionML=[DEU=Relationsfeldnr.;
                            ENU=Relation Field No.];
+                ToolTipML=[DEU=Gibt die Anzahl aller zugehörigen Felder an.;
+                           ENU=Specifies the number of any related field.];
+                ApplicationArea=#Advanced;
                 SourceExpr=RelationFieldNo;
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 CaptionML=[DEU=SQL-Datentyp;
                            ENU=SQL Data Type];
+                ToolTipML=[DEU=Gibt den SQL-Datentyp an.;
+                           ENU=Specifies the SQL data type.];
+                ApplicationArea=#Advanced;
                 SourceExpr=SQLDataType;
                 Visible=FALSE }
 
@@ -101,6 +131,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetFormCaption@2() : Text[80];
     BEGIN
       EXIT(STRSUBSTNO('%1 %2',TableNo,TableName));

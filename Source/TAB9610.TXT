@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -96,6 +96,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE IsLeaf@1063() : Boolean;
     VAR
       ChildXMLSchemaElement@1061 : Record 9610;
@@ -106,6 +107,7 @@
       EXIT(ChildXMLSchemaElement.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE GetFullPath@1() : Text;
     VAR
       ParentXMLSchemaElement@1000 : Record 9610;
@@ -123,6 +125,7 @@
       EXIT(Prefix + "Node Name" + Suffix);
     END;
 
+    [External]
     PROCEDURE SelectMandatoryNodes@3();
     VAR
       XMLSchemaElement@1000 : Record 9610;

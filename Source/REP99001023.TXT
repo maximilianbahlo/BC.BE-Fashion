@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,12 +63,7 @@
                                   ActionMessageEntry.SETRANGE("Item No.","No.");
                                   IF ActionMessageEntry.FIND('-') THEN
                                     REPEAT
-                                      ActionMessageEntry.SETRANGE("Source Type",ActionMessageEntry."Source Type");
-                                      ActionMessageEntry.SETRANGE("Source Subtype",ActionMessageEntry."Source Subtype");
-                                      ActionMessageEntry.SETRANGE("Source ID",ActionMessageEntry."Source ID");
-                                      ActionMessageEntry.SETRANGE("Source Batch Name",ActionMessageEntry."Source Batch Name");
-                                      ActionMessageEntry.SETRANGE("Source Prod. Order Line",ActionMessageEntry."Source Prod. Order Line");
-                                      ActionMessageEntry.SETRANGE("Source Ref. No.",ActionMessageEntry."Source Ref. No.");
+                                      ActionMessageEntry.SetSourceFilterFromActionEntry(ActionMessageEntry);
                                       ActionMessageEntry.SETRANGE("Location Code",ActionMessageEntry."Location Code");
                                       ActionMessageEntry.SETRANGE("Bin Code",ActionMessageEntry."Bin Code");
                                       ActionMessageEntry.SETRANGE("Variant Code",ActionMessageEntry."Variant Code");
@@ -104,12 +99,7 @@
                                             ActionMessageEntry."Location Code",ActionMessageEntry."Bin Code",
                                             ActionMessageEntry."Variant Code",ActionMessageEntry."Item No.",0D);
                                       END;
-                                      ActionMessageEntry.SETRANGE("Source Type");
-                                      ActionMessageEntry.SETRANGE("Source Subtype");
-                                      ActionMessageEntry.SETRANGE("Source ID");
-                                      ActionMessageEntry.SETRANGE("Source Batch Name");
-                                      ActionMessageEntry.SETRANGE("Source Prod. Order Line");
-                                      ActionMessageEntry.SETRANGE("Source Ref. No.");
+                                      ActionMessageEntry.ClearSourceFilter;
                                       ActionMessageEntry.SETRANGE("Location Code");
                                       ActionMessageEntry.SETRANGE("Bin Code");
                                       ActionMessageEntry.SETRANGE("Variant Code");
@@ -204,47 +194,40 @@
       CurrWorksheetName@1027 : Code[10];
       PlanningLinesInserted@1028 : Boolean;
 
+    [External]
     PROCEDURE SetTemplAndWorksheet@2(TemplateName@1000 : Code[10];WorksheetName@1001 : Code[10]);
     BEGIN
       CurrTemplateName := TemplateName;
       CurrWorksheetName := WorksheetName;
     END;
 
+    [External]
     PROCEDURE UpdateActionMsgList@1(ForType@1000 : Integer;ForSubtype@1001 : Integer;ForID@1002 : Code[20];ForBatchName@1003 : Code[10];ForProdOrderLine@1004 : Integer;ForRefNo@1005 : Integer;ForLocation@1006 : Code[10];ForBin@1007 : Code[10];ForVariant@1008 : Code[10];ForItem@1009 : Code[20];OrderDate@1010 : Date);
     BEGIN
-      TempActionMsgEntry.SETRANGE("Source Type",ForType);
-      TempActionMsgEntry.SETRANGE("Source Subtype",ForSubtype);
-      TempActionMsgEntry.SETRANGE("Source ID",ForID);
-      TempActionMsgEntry.SETRANGE("Source Batch Name",ForBatchName);
-      TempActionMsgEntry.SETRANGE("Source Prod. Order Line",ForProdOrderLine);
-      TempActionMsgEntry.SETRANGE("Source Ref. No.",ForRefNo);
-      TempActionMsgEntry.SETRANGE("Location Code",ForLocation);
-      TempActionMsgEntry.SETRANGE("Bin Code",ForBin);
-      TempActionMsgEntry.SETRANGE("Variant Code",ForVariant);
-      TempActionMsgEntry.SETRANGE("Item No.",ForItem);
-      TempActionMsgEntry.SETRANGE("New Date",OrderDate);
+      WITH TempActionMsgEntry DO BEGIN
+        SetSourceFilter(ForType,ForSubtype,ForID,ForRefNo,FALSE);
+        SetSourceFilter2(ForBatchName,ForProdOrderLine);
+        SETRANGE("Location Code",ForLocation);
+        SETRANGE("Bin Code",ForBin);
+        SETRANGE("Variant Code",ForVariant);
+        SETRANGE("Item No.",ForItem);
+        SETRANGE("New Date",OrderDate);
+        IF FIND('-') THEN
+          EXIT;
 
-      IF TempActionMsgEntry.FIND('-') THEN
-        EXIT;
-
-      TempActionMsgEntry."Source Type" := ForType;
-      TempActionMsgEntry."Source Subtype" := ForSubtype;
-      TempActionMsgEntry."Source ID" := ForID;
-      TempActionMsgEntry."Source Batch Name" := ForBatchName;
-      TempActionMsgEntry."Source Prod. Order Line" := ForProdOrderLine;
-      TempActionMsgEntry."Source Ref. No." := ForRefNo;
-      TempActionMsgEntry."Location Code" := ForLocation;
-      TempActionMsgEntry."Bin Code" := ForBin;
-      TempActionMsgEntry."Variant Code" := ForVariant;
-      TempActionMsgEntry."Item No." := ForItem;
-      TempActionMsgEntry."New Date" := OrderDate;
-
-      NextEntryNo := NextEntryNo + 1;
-
-      TempActionMsgEntry."Entry No." := NextEntryNo;
-      TempActionMsgEntry.INSERT;
+        SetSource(ForType,ForSubtype,ForID,ForRefNo,ForBatchName,ForProdOrderLine);
+        "Location Code" := ForLocation;
+        "Bin Code" := ForBin;
+        "Variant Code" := ForVariant;
+        "Item No." := ForItem;
+        "New Date" := OrderDate;
+        NextEntryNo := NextEntryNo + 1;
+        "Entry No." := NextEntryNo;
+        INSERT;
+      END;
     END;
 
+    [Internal]
     PROCEDURE GetActionMessages@10(ActionMsgEntry@1000 : Record 99000849);
     VAR
       ReqLine@1003 : Record 246;
@@ -253,12 +236,7 @@
       IF ActionMsgEntry."Source ID" = '' THEN BEGIN // Not related to existing order.
         ActionMessageEntry := ActionMsgEntry;
       END ELSE BEGIN
-        ActionMessageEntry.SETRANGE("Source Type",ActionMsgEntry."Source Type");
-        ActionMessageEntry.SETRANGE("Source Subtype",ActionMsgEntry."Source Subtype");
-        ActionMessageEntry.SETRANGE("Source ID",ActionMsgEntry."Source ID");
-        ActionMessageEntry.SETRANGE("Source Batch Name",ActionMsgEntry."Source Batch Name");
-        ActionMessageEntry.SETRANGE("Source Prod. Order Line",ActionMsgEntry."Source Prod. Order Line");
-        ActionMessageEntry.SETRANGE("Source Ref. No.",ActionMsgEntry."Source Ref. No.");
+        ActionMessageEntry.SetSourceFilterFromActionEntry(ActionMsgEntry);
         ActionMessageEntry.SETRANGE("Location Code",ActionMsgEntry."Location Code");
         ActionMessageEntry.SETRANGE("Bin Code",ActionMsgEntry."Bin Code");
         ActionMessageEntry.SETRANGE("Variant Code",ActionMsgEntry."Variant Code");
@@ -272,7 +250,6 @@
         InsertNew := FALSE;
         ReqLine."Worksheet Template Name" := CurrTemplateName;
         ReqLine."Journal Batch Name" := CurrWorksheetName;
-
         ReqLine."Line No." += 10000;
         WHILE NOT ReqLine.INSERT DO
           ReqLine."Line No." += 10000;
@@ -296,13 +273,13 @@
                 Quantity := 0;
         IF (Quantity = 0) AND ("New Date" = 0D) THEN
           EXIT;
+
         ReqLine."Original Quantity" := ReqLine.Quantity;
         ReqLine."Quantity (Base)" += Quantity;
         ReqLine.Quantity := ROUND(ReqLine."Quantity (Base)" / ReqLine."Qty. per Unit of Measure",0.00001);
         ReqLine."Remaining Quantity" := ReqLine.Quantity - ReqLine."Finished Quantity";
         ReqLine."Remaining Qty. (Base)" :=
           ROUND(ReqLine."Remaining Quantity" / ReqLine."Qty. per Unit of Measure",0.00001);
-
         IF InsertNew THEN
           Type := Type::New;
         IF "New Date" <> 0D THEN BEGIN
@@ -310,19 +287,16 @@
             ReqLine."Original Due Date" := ReqLine."Due Date";
           ReqLine."Due Date" := "New Date";
           ReqLine."Starting Date" := 0D;
-
           IF BoundToComponent THEN BEGIN
             ReqLine."Ending Date" := ComponentDueDate;
             ReqLine."Ending Time" := ComponentDueTime;
           END ELSE
             ReqLine."Ending Date" := 0D;
         END;
-
         IF ReqLine.Quantity = 0 THEN BEGIN
           ReqLine."Action Message" := ReqLine."Action Message"::Cancel;
         END ELSE
           ReqLine."Action Message" := Type;
-
         ReqLine."Planning Line Origin" := ReqLine."Planning Line Origin"::"Action Message";
         ReqLine."Accept Action Message" := TRUE;
         ReqLine.MODIFY;

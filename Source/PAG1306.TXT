@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
 
     OnOpenPage=BEGIN
                  CurrentPage := 1;
-                 IF UserTours.IsAvailable THEN BEGIN
+                 IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN BEGIN
                    UserTours := UserTours.Create;
                    UserTours.StopUserTour;
                  END;
@@ -81,7 +81,7 @@
                 CaptionML=[DEU=Bild1;
                            ENU=Image1];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=ImageO365GettingStartedPageData.Image;
+                SourceExpr=ImagePageDataMediaResources."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -106,7 +106,9 @@
   {
     VAR
       ImageO365GettingStartedPageData@1000 : Record 1308;
-      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      ImagePageDataMediaResources@1006 : Record 2000000182;
+      O365GettingStartedMgt@1004 : Codeunit 1309;
+      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       BodyText@1005 : BigText;
       ExitWizardQst@1002 : TextConst 'DEU=Möchten Sie die Erste-Schritte-Tour wirklich beenden?;ENU=Are you sure that you want to exit the Getting Started tour?';
       ExitWizardInstructionTxt@1016 : TextConst 'DEU=\\Sie können die Erste Schritte-Tour später jederzeit über die Startseite fortsetzen.;ENU=\\You can always resume the Getting Started tour later from the Home page.';
@@ -119,7 +121,7 @@
       "Tour Completed" := TRUE;
       MODIFY;
 
-      IF UserTours.IsAvailable THEN BEGIN
+      IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN BEGIN
         UserTours := UserTours.Create;
         UserTours.StopNotifyShowTourWizard;
       END;
@@ -140,15 +142,19 @@
     LOCAL PROCEDURE UpdateImageAndBodyText@25();
     VAR
       BodyTextO365GettingStartedPageData@1000 : Record 1308;
-      TextInStream@1001 : InStream;
+      MediaResourcesMgt@1001 : Codeunit 9755;
+      TempBodyText@1002 : Text;
     BEGIN
       ImageO365GettingStartedPageData.GetPageImage(
         ImageO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete");
-      IF BodyTextO365GettingStartedPageData.GetPageBodyText(
-           BodyTextO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete")
-      THEN BEGIN
-        BodyTextO365GettingStartedPageData."Body Text".CREATEINSTREAM(TextInStream,TEXTENCODING::UTF8);
-        BodyText.READ(TextInStream);
+      IF ImagePageDataMediaResources.GET(ImageO365GettingStartedPageData."Media Resources Ref") THEN;
+
+      IF BodyTextO365GettingStartedPageData.GetPageBodyText(BodyTextO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete") THEN BEGIN
+        TempBodyText := MediaResourcesMgt.ReadTextFromMediaResource(BodyTextO365GettingStartedPageData."Media Resources Ref");
+        IF TempBodyText = '' THEN
+          EXIT;
+        CLEAR(BodyText);
+        BodyText.ADDTEXT(STRSUBSTNO(TempBodyText,PRODUCTNAME.MARKETING));
       END;
     END;
 

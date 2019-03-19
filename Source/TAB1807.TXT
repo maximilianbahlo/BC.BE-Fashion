@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Protokoll der unterstützten Einrichtung;
+    CaptionML=[DEU=Protokoll des unterstützten Setup;
                ENU=Assisted Setup Log];
   }
   FIELDS
@@ -23,7 +23,7 @@
                                                               ENU=Date Time] }
     { 11  ;   ;Invoked Action      ;Option        ;CaptionML=[DEU=Aufgerufene Aktion;
                                                               ENU=Invoked Action];
-                                                   OptionCaptionML=[DEU=" ,Video,Hilfe,Tour,Unterstützte Einrichtung";
+                                                   OptionCaptionML=[DEU=" ,Video,Hilfe,Tour,Unterstütztes Setup";
                                                                     ENU=" ,Video,Help,Tour,Assisted Setup"];
                                                    OptionString=[ ,Video,Help,Tour,Assisted Setup] }
   }
@@ -37,6 +37,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Log@1(EnteryNo@1000 : Integer;InvokedActionType@1001 : Option);
     BEGIN
       "Date Time" := CURRENTDATETIME;

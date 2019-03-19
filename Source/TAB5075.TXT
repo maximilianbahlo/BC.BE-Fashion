@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
       Text005@1004 : TextConst 'DEU=Möchten Sie die Markierung von den gewählten %1 entfernen?;ENU=Do you wish to remove the checkmark from the selected %1 lines?';
       Text006@1003 : TextConst 'DEU="Möchten Sie die ausgewählten %1 als %2 kennzeichnen? ";ENU="Do you wish to mark the selected %1 lines as %2? "';
 
+    [External]
     PROCEDURE ToggleCanceledCheckmark@2();
     VAR
       MasterCanceledCheckmark@1000 : Boolean;
@@ -78,6 +79,7 @@
       END
     END;
 
+    [External]
     PROCEDURE SetCanceledCheckmark@1(CanceledCheckmark@1002 : Boolean);
     VAR
       InteractLogEntry@1000 : Record 5065;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,17 +49,26 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt eine Reihe von Daten entsprechend dem ausgewählten Zeitraum an.;
+                           ENU=Specifies a series of dates according to the selected time interval.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Start" }
 
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
+                           ENU=Specifies the name of the period shown in the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
                 Name=Capacity;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
+                ToolTipML=[DEU=Gibt die Gesamtkapazität des entsprechenden Zeitraums an.;
+                           ENU=Specifies the total capacity for the corresponding time period.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=Res.Capacity;
                 OnDrillDown=VAR
@@ -74,6 +83,9 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Menge in Serviceauftrag;
                            ENU=Qty. on Service Order];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels Serviceaufträgen zugeordnet sind, d. h. in ausstehenden Serviceauftragszeilen aufgelistet sind.;
+                           ENU=Specifies how many units of the item are allocated to service orders, meaning listed on outstanding service order lines.];
+                ApplicationArea=#Service;
                 DecimalPlaces=0:5;
                 SourceExpr=Res."Qty. on Service Order";
                 OnDrillDown=BEGIN
@@ -90,6 +102,9 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Netto verfügbar;
                            ENU=Net Availability];
+                ToolTipML=[DEU=Gibt die Kapazität abzüglich der Menge im Auftrag minus der Projektangebotszuordnung an.;
+                           ENU=Specifies capacity, minus the quantity on order, minus the jobs quotes allocation.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=NetAvailability }
 
@@ -106,6 +121,7 @@
       PeriodType@1005 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       AmountType@1006 : 'Net Change,Balance at Date';
 
+    [External]
     PROCEDURE Set@1(VAR NewRes@1000 : Record 156;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       Res.COPY(NewRes);

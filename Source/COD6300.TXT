@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       O365ResourceNameTxt@1010 : TextConst '@@@={Locked};DEU=Office 365 Services;ENU=Office 365 Services';
       OAuthLandingPageTxt@1007 : TextConst '@@@={Locked};DEU=OAuthLanding.htm;ENU=OAuthLanding.htm';
 
+    [Internal]
     PROCEDURE GetAuthCodeUrl@1(ResourceName@1002 : Text) AuthCodeUrl : Text;
     BEGIN
       // Pass ResourceName as empty string if you want to authorize all azure resources.
@@ -42,7 +43,7 @@
       AzureADAuthFlow@1002 : Codeunit 6303;
     BEGIN
       // This will return access token and also cache it for future use.
-      AzureADAuthFlow.Initialize(USERSECURITYID,GetRedirectUrl);
+      AzureADAuthFlow.Initialize(GetRedirectUrl);
 
       IF IsSaaS THEN
         AccessToken := AzureADAuthFlow.AcquireTokenByAuthorizationCode(AuthorizationCode,ResourceUrl)
@@ -56,6 +57,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetAccessToken@5(ResourceUrl@1001 : Text;ResourceName@1004 : Text;ShowDialog@1003 : Boolean) AccessToken : Text;
     VAR
       AzureADAccessDialog@1005 : Page 6302;
@@ -81,13 +83,23 @@
         AccessToken := AcquireTokenByAuthorizationCode(AuthorizationCode,ResourceUrl);
     END;
 
-    PROCEDURE GetAccessTokenForUser@13(ResourceUrl@1000 : Text;UserName@1001 : Code[50]) AccessToken : Text;
-    VAR
-      User@1003 : Record 2000000120;
+    [Internal]
+    PROCEDURE GetGuestAccessToken@13(ResourceUrl@1000 : Text;GuestTenantId@1002 : Text) AccessToken : Text;
     BEGIN
-      User.SETRANGE("User Name",UserName);
-      User.FINDFIRST;
-      IF NOT AcquireTokenForUser(ResourceUrl,User."User Security ID",AccessToken) THEN;
+      // Gets an access token for a guest user on a different tenant
+      IF AcquireGuestToken(ResourceUrl,GuestTenantId,AccessToken) THEN BEGIN
+        IF AccessToken <> '' THEN
+          EXIT(AccessToken);
+      END;
+    END;
+
+    [Internal]
+    PROCEDURE GetOnBehalfAccessToken@12(ResourceUrl@1001 : Text) : Text;
+    VAR
+      AzureADAuthFlow@1002 : Codeunit 6303;
+    BEGIN
+      AzureADAuthFlow.Initialize(GetRedirectUrl);
+      EXIT(AzureADAuthFlow.AcquireOnBehalfOfToken(ResourceUrl));
     END;
 
     LOCAL PROCEDURE UrlEncode@7(UrlComponent@1000 : Text) : Text;
@@ -97,6 +109,7 @@
       EXIT(HttpUtility.UrlEncode(UrlComponent));
     END;
 
+    [External]
     PROCEDURE GetAzureADAuthEndpoint@3() : Text;
     BEGIN
       IF IsPPE THEN
@@ -105,18 +118,12 @@
       EXIT(AzureADAuthEndpointTxt);
     END;
 
-    PROCEDURE GetRedirectUrl@4() : Text[150];
+    [Internal]
+    PROCEDURE GetDefaultRedirectUrl@18() : Text[150];
     VAR
       UriBuilder@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.UriBuilder";
       PathString@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
     BEGIN
-      IF NOT IsSaaS AND NOT AzureADAppSetup.ISEMPTY THEN BEGIN
-        // Use existing redirect URL if already in table - necessary for Windows client which would otherwise
-        // generate a different URL for each computer and thus not match the company's Azure application.
-        AzureADAppSetup.FINDFIRST;
-        EXIT(AzureADAppSetup."Redirect URL");
-      END;
-
       // Due to a bug in ADAL 2.9, it will not consider URI's to be equal if one URI specified the default port number (ex: 443 for HTTPS)
       // and the other did not. UriBuilder(...).Uri.ToString() is a way to remove any protocol-default port numbers, such as 80 for HTTP
       // and 443 for HTTPS. This bug appears to be fixed in ADAL 3.1+.
@@ -135,6 +142,20 @@
       EXIT(UriBuilder.Uri.ToString);
     END;
 
+    [Internal]
+    PROCEDURE GetRedirectUrl@4() : Text[150];
+    BEGIN
+      IF NOT IsSaaS AND NOT AzureADAppSetup.ISEMPTY THEN BEGIN
+        // Use existing redirect URL if already in table - necessary for Windows client which would otherwise
+        // generate a different URL for each computer and thus not match the company's Azure application.
+        AzureADAppSetup.FINDFIRST;
+        EXIT(AzureADAppSetup."Redirect URL");
+      END;
+
+      EXIT(GetDefaultRedirectUrl);
+    END;
+
+    [External]
     PROCEDURE GetO365Resource@15() Resource : Text;
     BEGIN
       IF IsPPE THEN
@@ -143,11 +164,13 @@
         Resource := O365ResourceTxt;
     END;
 
+    [External]
     PROCEDURE GetO365ResourceName@17() : Text;
     BEGIN
       EXIT(O365ResourceNameTxt);
     END;
 
+    [External]
     PROCEDURE IsSaaS@6() : Boolean;
     VAR
       PermissionManager@1000 : Codeunit 9002;
@@ -160,7 +183,7 @@
       AzureADAuthFlow@1001 : Codeunit 6303;
     BEGIN
       IF IsSaaS THEN BEGIN
-        AzureADAuthFlow.Initialize(USERSECURITYID,GetRedirectUrl);
+        AzureADAuthFlow.Initialize(GetRedirectUrl);
         ClientID := AzureADAuthFlow.GetSaasClientId;
       END ELSE BEGIN
         IF AzureADAppSetup.ISEMPTY THEN
@@ -171,6 +194,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsAzureADAppSetupDone@8() : Boolean;
     BEGIN
       IF (NOT IsSaaS) AND AzureADAppSetup.ISEMPTY THEN
@@ -180,6 +204,7 @@
     END;
 
     [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
+    [External]
     PROCEDURE CreateAssistedSetup@9();
     VAR
       AssistedSetup@1000 : Record 1803;
@@ -208,7 +233,8 @@
       AssistedSetup.INSERT(TRUE);
     END;
 
-    PROCEDURE CreateExchangeServiceWrapperWithToken@14(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
+    [Internal]
+    PROCEDURE CreateExchangeServiceWrapperWithToken@14(Token@1000 : Text;VAR Service@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper");
     VAR
       AzureADAuthFlow@1001 : Codeunit 6303;
     BEGIN
@@ -216,13 +242,20 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE AcquireToken@12(ResourceName@1001 : Text;VAR AccessToken@1007 : Text);
+    LOCAL PROCEDURE AcquireGuestToken@19(ResourceName@1000 : Text;GuestTenantId@1001 : Text;VAR AccessToken@1002 : Text);
+    VAR
+      AzureADAuthFlow@1003 : Codeunit 6303;
     BEGIN
-      AcquireTokenForUser(ResourceName,USERSECURITYID,AccessToken);
+      IF IsSaaS THEN BEGIN
+        // This is SaaS-only functionality at this point, so On-Prem/PaaS will not retrieve an access token
+        AzureADAuthFlow.Initialize(GetRedirectUrl);
+        AccessToken := AzureADAuthFlow.AcquireGuestToken(ResourceName,GuestTenantId);
+      END ELSE
+        AccessToken := '';
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE AcquireTokenForUser@16(ResourceName@1001 : Text;SecurityID@1004 : GUID;VAR AccessToken@1007 : Text);
+    LOCAL PROCEDURE AcquireToken@16(ResourceName@1001 : Text;VAR AccessToken@1007 : Text);
     VAR
       AzureADAuthFlow@1000 : Codeunit 6303;
     BEGIN
@@ -230,7 +263,7 @@
       // Need to run the Azure AD Setup wizard before calling into this.
       // Returns empty string if access token not available
 
-      AzureADAuthFlow.Initialize(SecurityID,GetRedirectUrl);
+      AzureADAuthFlow.Initialize(GetRedirectUrl);
 
       IF IsSaaS THEN
         AccessToken := AzureADAuthFlow.AcquireTokenFromCache(ResourceName)
@@ -245,9 +278,9 @@
 
     LOCAL PROCEDURE IsPPE@10() : Boolean;
     VAR
-      ExchangeWebServicesServer@1000 : Codeunit 5321;
+      EnvironmentMgt@1000 : Codeunit 9005;
     BEGIN
-      EXIT(ExchangeWebServicesServer.IsPPE);
+      EXIT(EnvironmentMgt.IsPPE);
     END;
 
     BEGIN

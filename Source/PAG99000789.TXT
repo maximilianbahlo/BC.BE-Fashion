@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,6 +27,9 @@
       { 1901991904;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowComment;
@@ -35,6 +38,9 @@
       { 1901313404;2 ;Action    ;
                       CaptionML=[DEU=Verwendung;
                                  ENU=Where-Used];
+                      ToolTipML=[DEU=Zeigt eine Liste der Stücklisten an, in denen der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Manufacturing;
                       Image=Where-Used;
                       OnAction=BEGIN
                                  ShowWhereUsed;
@@ -53,107 +59,126 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ der Fert.-Stücklistenzeile an.;
                            ENU=Specifies the type of production BOM line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer abhängig von der ausgewählten Option im Feld "Art" an.;
-                           ENU=Specifies the number depending on the type selected in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode an, falls die Komponente eine spezielle Artikelvariante ist.;
-                           ENU=Specifies a variant code if the component is a specific item variant.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Fert.-Stücklistenzeile an.;
                            ENU=Specifies a description of the production BOM line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie das Feld "Menge" berechnet wird.;
                            ENU=Specifies how to calculate the Quantity field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Calculation Formula";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Länge des benötigten Artikels an.;
-                           ENU=Specifies the length of the required item.];
+                ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the length of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Length;
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Breite des benötigten Artikels an.;
-                           ENU=Specifies the width of the required item.];
+                ToolTipML=[DEU=Gibt die Breite einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the width of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Width;
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Höhe des benötigten Artikels an.;
-                           ENU=Specifies the height of the required item.];
+                ToolTipML=[DEU=Gibt die Tiefe einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the depth of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Depth;
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gewicht des benötigten Artikels an.;
-                           ENU=Specifies the weight of the required item.];
+                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Weight;
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die für den Montageartikel benötigte Menge an.;
-                           ENU=Specifies the quantity required to make an assembly item.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um den übergeordneten Artikel herzustellen.;
+                           ENU=Specifies how many units of the component are required to produce the parent item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Quantity per" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit an, auf die sich die Fertigungsstücklistenzeile bezieht.;
-                           ENU=Specifies the unit of measure that the production BOM line refers to.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ausschuss der Fert.-Stücklistenzeile in Prozent an.;
-                           ENU=Specifies the scrap percentage of the production BOM line.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
+                           ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap %" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verbindungscode an.;
                            ENU=Specifies the routing link code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing Link Code" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Komponenten an einer bestimmten Position innerhalb der Stückliste erscheinen sollen, damit ein bestimmter Prozess dargestellt wird.;
-                           ENU=Specifies whether the components are to appear at a certain position in the BOM to represent a specific process.];
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Stückliste an.;
+                           ENU=Specifies the position of the component on the bill of material.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Position;
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt genauer an, ob die Komponente an einer bestimmten Position innerhalb der Stückliste erscheinen soll, damit ein bestimmter Verarbeitungsablauf dargestellt wird.;
                            ENU=Specifies more exactly whether the component is to appear at a certain position in the BOM to represent a certain production process.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Position 2";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt noch genauer an, ob die Komponente an einer bestimmten Position in der Stückliste erscheinen soll.;
-                           ENU=Specifies even more exactly whether the component is to appear at a certain position in the BOM.];
+                ToolTipML=[DEU=Gibt eine dritte Referenznummer für die Komponentenposition in der Stückliste an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
+                           ENU=Specifies the third reference number for the component position on a bill of material, such as the alternate position number of a component on a print card.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Position 3";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Tage für die Herstellung dieses Artikels an.;
                            ENU=Specifies the total number of days required to produce this item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Lead-Time Offset";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem diese Fertigungsstückliste gilt.;
                            ENU=Specifies the date from which this production BOM is valid.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, ab dem diese Fertigungsstückliste nicht mehr gilt.;
                            ENU=Specifies the date from which this production BOM is no longer valid.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Date";
                 Visible=FALSE }
 

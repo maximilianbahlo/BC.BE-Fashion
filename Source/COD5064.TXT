@@ -2,17 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=472;
     OnRun=VAR
             MarketingSetup@1003 : Record 5079;
-            StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
-            QueueFolder@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
+            StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
+            QueueFolder@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";
             WebCredentials@1002 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials";
           BEGIN
             IF ISNULLGUID(ID) THEN
@@ -61,6 +61,7 @@
       Text109@1014 : TextConst 'DEU=Die Aktivitätenvorlage für E-Mail-Nachrichten wurde im Fenster ''Aktivitätenvorlage Einrichtung'' nicht angegeben.;ENU=The interaction template for email messages has not been specified in the Interaction Template Setup window.';
       Text110@1013 : TextConst 'DEU=Im Fenster ''Aktivitätenvorlage Einrichtung'' wurde eine Aktivitätenvorlage für E-Mail-Nachrichten angegeben, aber die Vorlage ist nicht vorhanden.;ENU=An interaction template for email messages has been specified in the Interaction Template Setup window, but the template does not exist.';
 
+    [Internal]
     PROCEDURE CheckSetup@18(VAR MarketingSetup@1001 : Record 5079);
     VAR
       ErrorMsg@1000 : Text;
@@ -75,11 +76,12 @@
       MarketingSetup.TESTFIELD("Autodiscovery E-Mail Address");
     END;
 
-    PROCEDURE RunEMailBatch@2(BatchSize@1000 : Integer;VAR QueueFolder@1009 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR StorageFolder@1008 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
+    [Internal]
+    PROCEDURE RunEMailBatch@2(BatchSize@1000 : Integer;VAR QueueFolder@1009 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR StorageFolder@1008 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
     VAR
-      QueueFindResults@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
+      QueueFindResults@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
       QueueEnumerator@1003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      QueueMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+      QueueMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
       EmailsLeftInBatch@1005 : Integer;
       PageSize@1001 : Integer;
     BEGIN
@@ -105,16 +107,19 @@
       UNTIL (NOT QueueFindResults.MoreAvailable) OR ((BatchSize <> 0) AND (EmailsLeftInBatch <= 0));
     END;
 
+    [External]
     PROCEDURE GetErrorContext@1() : Text;
     BEGIN
       EXIT(ErrorContext);
     END;
 
+    [External]
     PROCEDURE SetErrorContext@5(NewContext@1000 : Text);
     BEGIN
       ErrorContext := NewContext;
     END;
 
+    [External]
     PROCEDURE ItemLinkedFromAttachment@10(MessageId@1002 : Text;VAR Attachment@1000 : Record 5062) : Boolean;
     BEGIN
       Attachment.SETRANGE("Email Message Checksum",Attachment.Checksum(MessageId));
@@ -128,6 +133,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE AttachmentRecordAlreadyExists@17(AttachmentNo@1002 : Text;VAR Attachment@1003 : Record 5062) : Boolean;
     VAR
       No@1001 : Integer;
@@ -137,10 +143,10 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE SalespersonRecipients@12(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
+    LOCAL PROCEDURE SalespersonRecipients@12(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
     VAR
       RecepientEnumerator@1002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      Recepient@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
+      Recepient@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
       RecepientAddress@1007 : Text;
     BEGIN
       RecepientEnumerator := Message.Recipients.GetEnumerator;
@@ -155,10 +161,10 @@
       EXIT(NOT SegLine.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE ContactRecipients@11(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
+    LOCAL PROCEDURE ContactRecipients@11(Message@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";VAR SegLine@1001 : Record 5077) : Boolean;
     VAR
       RecepientEnumerator@1004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      RecepientAddress@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
+      RecepientAddress@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
     BEGIN
       RecepientEnumerator := Message.Recipients.GetEnumerator;
       WHILE RecepientEnumerator.MoveNext DO BEGIN
@@ -171,10 +177,10 @@
       EXIT(NOT SegLine.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE IsMessageToLog@3(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1003 : Record 5077;VAR Attachment@1008 : Record 5062) : Boolean;
+    LOCAL PROCEDURE IsMessageToLog@3(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1003 : Record 5077;VAR Attachment@1008 : Record 5062) : Boolean;
     VAR
-      StorageMessage@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
-      Sender@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
+      StorageMessage@1007 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+      Sender@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailAddress";
       SenderAddress@1001 : Text;
       MessageId@1006 : Text;
     BEGIN
@@ -213,6 +219,7 @@
       EXIT(NOT SegLine.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE UpdateSegLine@15(VAR SegLine@1000 : Record 5077;Emails@1001 : Code[10];Subject@1002 : Text;DateSent@1005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";DateReceived@1006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";AttachmentNo@1003 : Integer);
     VAR
       LineDate@1007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DateTime";
@@ -244,11 +251,11 @@
       SegLine.MODIFY;
     END;
 
-    LOCAL PROCEDURE LogMessageAsInteraction@4(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1002 : Record 5077;VAR Attachment@1006 : Record 5062);
+    LOCAL PROCEDURE LogMessageAsInteraction@4(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR SegLine@1002 : Record 5077;VAR Attachment@1006 : Record 5062);
     VAR
       InteractLogEntry@1009 : Record 5065;
       InteractionTemplateSetup@1011 : Record 5122;
-      StorageMessage@1012 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+      StorageMessage@1012 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
       OStream@1004 : OutStream;
       Subject@1003 : Text;
       EMailMessageUrl@1007 : Text;
@@ -305,20 +312,21 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertInteractionLogEntry@7(SegLine@1000 : Record 5077;EntryNo@1001 : Integer);
     VAR
       InteractLogEntry@1002 : Record 5065;
-      SegManagement@1003 : Codeunit 5051;
     BEGIN
       InteractLogEntry.INIT;
       InteractLogEntry."Entry No." := EntryNo;
       InteractLogEntry."Correspondence Type" := InteractLogEntry."Correspondence Type"::Email;
-      SegManagement.CopyFieldsToInteractLogEntry(InteractLogEntry,SegLine);
+      InteractLogEntry.CopyFromSegment(SegLine);
       InteractLogEntry."E-Mail Logged" := TRUE;
       InteractLogEntry.INSERT;
     END;
 
-    PROCEDURE IsSalesperson@16(Email@1000 : Text;VAR SalespersonCode@1001 : Code[10]) : Boolean;
+    [External]
+    PROCEDURE IsSalesperson@16(Email@1000 : Text;VAR SalespersonCode@1001 : Code[20]) : Boolean;
     VAR
       Salesperson@1002 : Record 13;
     BEGIN
@@ -337,6 +345,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsContact@19(EMail@1002 : Text;VAR SegLine@1000 : Record 5077) : Boolean;
     VAR
       Cont@1003 : Record 5050;
@@ -373,7 +382,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE ProcessMessage@20(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
+    LOCAL PROCEDURE ProcessMessage@20(QueueMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";StorageFolder@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder");
     VAR
       TempSegLine@1001 : TEMPORARY Record 5077;
       Attachment@1003 : Record 5062;
@@ -391,6 +400,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckInteractionTemplateSetup@21(VAR ErrorMsg@1000 : Text) : Boolean;
     VAR
       InteractionTemplateSetup@1001 : Record 5122;

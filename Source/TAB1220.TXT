@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -54,7 +54,11 @@
   {
     VAR
       ProgressWindowMsg@1000 : TextConst 'DEU=Warten Sie, bis der Vorgang abgeschlossen ist.;ENU=Please wait while the operation is being completed.';
+      TxtExtTok@1002 : TextConst '@@@={Locked};DEU=.txt;ENU=.txt';
+      XmlExtTok@1001 : TextConst '@@@={Locked};DEU=.xml;ENU=.xml';
+      JsonExtTok@1003 : TextConst '@@@={Locked};DEU=.json;ENU=.json';
 
+    [External]
     PROCEDURE InsertRec@1(FileName@1001 : Text[250];VAR FileContent@1002 : InStream;DataExchDefCode@1003 : Code[20]);
     VAR
       DataExchLineDef@1000 : Record 1227;
@@ -71,6 +75,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE ImportFileContent@5(DataExchDef@1000 : Record 1222) : Boolean;
     VAR
       DataExchLineDef@1001 : Record 1227;
@@ -95,6 +100,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ImportToDataExch@2(DataExchDef@1000 : Record 1222) : Boolean;
     VAR
       Source@1001 : InStream;
@@ -120,6 +126,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ExportFromDataExch@3(DataExchMapping@1000 : Record 1224);
     VAR
       DataExchDef@1001 : Record 1222;
@@ -144,6 +151,22 @@
 
       IF DataExchDef."User Feedback Codeunit" > 0 THEN
         CODEUNIT.RUN(DataExchDef."User Feedback Codeunit",Rec);
+    END;
+
+    [External]
+    PROCEDURE GetFileExtension@8() : Text;
+    VAR
+      DataExchDef@1000 : Record 1222;
+    BEGIN
+      DataExchDef.GET("Data Exch. Def Code");
+      CASE DataExchDef."File Type" OF
+        DataExchDef."File Type"::Xml:
+          EXIT(XmlExtTok);
+        DataExchDef."File Type"::Json:
+          EXIT(JsonExtTok);
+        ELSE
+          EXIT(TxtExtTok);
+      END;
     END;
 
     BEGIN

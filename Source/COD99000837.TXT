@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
       Text007@1017 : TextConst 'DEU=%1 %2 %3 weist Komponenten mit Artikelverfolgung auf. Trotzdem löschen?;ENU=The %1 %2 %3 has components with item tracking. Do you want to delete it anyway?';
       Text008@1022 : TextConst 'DEU=%1 %2 %3 und Komponenten davon weisen Artikelverfolgung auf. Trotzdem löschen?;ENU=The %1 %2 %3 and its components have item tracking. Do you want to delete them anyway?';
 
+    [External]
     PROCEDURE CreateReservation@1(VAR ProdOrderLine@1000 : Record 5406;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[20];ForLotNo@1005 : Code[20]);
     VAR
       ShipmentDate@1007 : Date;
@@ -83,6 +84,7 @@
       SetFromType := 0;
     END;
 
+    [External]
     PROCEDURE CreateReservationSetFrom@9(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -100,16 +102,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE FilterReservFor@12(VAR FilterReservEntry@1000 : Record 337;ProdOrderLine@1001 : Record 5406);
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Prod. Order Line");
-      FilterReservEntry.SETRANGE("Source Subtype",ProdOrderLine.Status);
-      FilterReservEntry.SETRANGE("Source ID",ProdOrderLine."Prod. Order No.");
-      FilterReservEntry.SETRANGE("Source Batch Name",'');
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",ProdOrderLine."Line No.");
-      FilterReservEntry.SETRANGE("Source Ref. No.",0);
+      FilterReservEntry.SetSourceFilter(DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",0,FALSE);
+      FilterReservEntry.SetSourceFilter2('',ProdOrderLine."Line No.");
     END;
 
+    [External]
     PROCEDURE Caption@30(ProdOrderLine@1001 : Record 5406) CaptionText@1000 : Text[80];
     BEGIN
       CaptionText :=
@@ -117,6 +117,7 @@
           ProdOrderLine.Status,ProdOrderLine.TABLECAPTION,ProdOrderLine."Prod. Order No.",ProdOrderLine."Item No.");
     END;
 
+    [External]
     PROCEDURE FindReservEntry@4(ProdOrderLine@1000 : Record 5406;VAR ReservEntry@1001 : Record 337) : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -124,6 +125,7 @@
       EXIT(ReservEntry.FINDLAST);
     END;
 
+    [External]
     PROCEDURE VerifyChange@59(VAR NewProdOrderLine@1000 : Record 5406;VAR OldProdOrderLine@1001 : Record 5406);
     VAR
       ProdOrderLine@1005 : Record 5406;
@@ -196,6 +198,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@5(VAR NewProdOrderLine@1000 : Record 5406;VAR OldProdOrderLine@1001 : Record 5406);
     VAR
       ProdOrderLine@1002 : Record 5406;
@@ -222,6 +225,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdatePlanningFlexibility@2(VAR ProdOrderLine@1000 : Record 5406);
     VAR
       ReservEntry@1001 : Record 337;
@@ -230,80 +234,25 @@
         ReservEntry.MODIFYALL("Planning Flexibility",ProdOrderLine."Planning Flexibility");
     END;
 
+    [External]
     PROCEDURE TransferPOLineToPOLine@31(VAR OldProdOrderLine@1000 : Record 5406;VAR NewProdOrderLine@1001 : Record 5406;TransferQty@1002 : Decimal;TransferAll@1003 : Boolean);
     VAR
       OldReservEntry@1004 : Record 337;
-      OldReservEntry2@1005 : Record 337;
-      NewReservEntry@1006 : Record 337;
-      ActionMessageEntry@1007 : Record 99000849;
-      ActionMessageEntry2@1008 : Record 99000849;
-      Status@1009 : 'Reservation,Tracking,Surplus,Prospect';
     BEGIN
       IF NOT FindReservEntry(OldProdOrderLine,OldReservEntry) THEN
         EXIT;
 
       OldReservEntry.Lock;
 
-      NewProdOrderLine.TESTFIELD("Item No.",OldProdOrderLine."Item No.");
-      NewProdOrderLine.TESTFIELD("Variant Code",OldProdOrderLine."Variant Code");
-      NewProdOrderLine.TESTFIELD("Location Code",OldProdOrderLine."Location Code");
+      NewProdOrderLine.TestItemFields(OldProdOrderLine."Item No.",OldProdOrderLine."Variant Code",OldProdOrderLine."Location Code");
 
-      IF TransferAll THEN BEGIN
-        OldReservEntry.FINDSET;
-        OldReservEntry.TESTFIELD("Qty. per Unit of Measure",NewProdOrderLine."Qty. per Unit of Measure");
-        REPEAT
-          OldReservEntry.TESTFIELD("Item No.",OldProdOrderLine."Item No.");
-          OldReservEntry.TESTFIELD("Variant Code",OldProdOrderLine."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",OldProdOrderLine."Location Code");
-
-          NewReservEntry := OldReservEntry;
-          NewReservEntry."Source Type" := DATABASE::"Prod. Order Line";
-          NewReservEntry."Source Subtype" := NewProdOrderLine.Status;
-          NewReservEntry."Source ID" := NewProdOrderLine."Prod. Order No.";
-          NewReservEntry."Source Batch Name" := '';
-          NewReservEntry."Source Prod. Order Line" := NewProdOrderLine."Line No.";
-          NewReservEntry."Source Ref. No." := 0;
-
-          IF OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Surplus THEN BEGIN
-            NewReservEntry.MODIFY;
-            ActionMessageEntry.FilterFromReservEntry(OldReservEntry);
-            IF ActionMessageEntry.FINDSET THEN
-              REPEAT
-                ActionMessageEntry2 := ActionMessageEntry;
-                ActionMessageEntry2.TransferFromReservEntry(NewReservEntry);
-                ActionMessageEntry2.MODIFY;
-              UNTIL ActionMessageEntry.NEXT = 0;
-          END ELSE
-            IF OldReservEntry2.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive) THEN BEGIN
-              IF CreateReservEntry.HasSamePointer(OldReservEntry2,NewReservEntry) THEN BEGIN
-                OldReservEntry2.DELETE;
-                NewReservEntry.DELETE;
-              END ELSE
-                NewReservEntry.MODIFY;
-            END ELSE
-              NewReservEntry.MODIFY;
-
-        UNTIL (OldReservEntry.NEXT = 0);
-      END ELSE
-        FOR Status := Status::Reservation TO Status::Prospect DO BEGIN
-          IF TransferQty = 0 THEN
-            EXIT;
-          OldReservEntry.SETRANGE("Reservation Status",Status);
-
-          IF OldReservEntry.FINDSET THEN
-            REPEAT
-              OldReservEntry.TESTFIELD("Item No.",OldProdOrderLine."Item No.");
-              OldReservEntry.TESTFIELD("Variant Code",OldProdOrderLine."Variant Code");
-              OldReservEntry.TESTFIELD("Location Code",OldProdOrderLine."Location Code");
-
-              TransferQty := CreateReservEntry.TransferReservEntry(DATABASE::"Prod. Order Line",
-                  NewProdOrderLine.Status,NewProdOrderLine."Prod. Order No.",'',NewProdOrderLine."Line No.",0,
-                  NewProdOrderLine."Qty. per Unit of Measure",OldReservEntry,TransferQty);
-
-            UNTIL (OldReservEntry.NEXT = 0) OR (TransferQty = 0);
-        END; // DO
+      OldReservEntry.TransferReservations(
+        OldReservEntry,OldProdOrderLine."Item No.",OldProdOrderLine."Variant Code",OldProdOrderLine."Location Code",
+        TransferAll,TransferQty,NewProdOrderLine."Qty. per Unit of Measure",
+        DATABASE::"Prod. Order Line",NewProdOrderLine.Status,NewProdOrderLine."Prod. Order No.",'',NewProdOrderLine."Line No.",0);
     END;
 
+    [External]
     PROCEDURE TransferPOLineToItemJnlLine@3(VAR OldProdOrderLine@1000 : Record 5406;VAR NewItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal);
     VAR
       OldReservEntry@1003 : Record 337;
@@ -320,18 +269,14 @@
       IF NewItemJnlLine."Entry Type" = NewItemJnlLine."Entry Type"::Output THEN
         IF NewItemJnlLine.TrackingExists THEN BEGIN
           // Try to match against Item Tracking on the prod. order line:
-          OldReservEntry.SETRANGE("Serial No.",NewItemJnlLine."Serial No.");
-          OldReservEntry.SETRANGE("Lot No.",NewItemJnlLine."Lot No.");
-          IF OldReservEntry.ISEMPTY THEN BEGIN
-            OldReservEntry.SETRANGE("Serial No.");
-            OldReservEntry.SETRANGE("Lot No.");
-          END ELSE
+          OldReservEntry.SetTrackingFilterFromItemJnlLine(NewItemJnlLine);
+          IF OldReservEntry.ISEMPTY THEN
+            OldReservEntry.ClearTrackingFilter
+          ELSE
             ItemTrackingFilterIsSet := TRUE;
         END;
 
-      NewItemJnlLine.TESTFIELD("Item No.",OldProdOrderLine."Item No.");
-      NewItemJnlLine.TESTFIELD("Variant Code",OldProdOrderLine."Variant Code");
-      NewItemJnlLine.TESTFIELD("Location Code",OldProdOrderLine."Location Code");
+      NewItemJnlLine.TestItemFields(OldProdOrderLine."Item No.",OldProdOrderLine."Variant Code",OldProdOrderLine."Location Code");
 
       IF TransferQty = 0 THEN
         EXIT;
@@ -340,9 +285,7 @@
         REPEAT
           IF NewItemJnlLine.TrackingExists THEN
             CreateReservEntry.SetNewSerialLotNo(NewItemJnlLine."Serial No.",NewItemJnlLine."Lot No.");
-          OldReservEntry.TESTFIELD("Item No.",OldProdOrderLine."Item No.");
-          OldReservEntry.TESTFIELD("Variant Code",OldProdOrderLine."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",OldProdOrderLine."Location Code");
+          OldReservEntry.TestItemFields(OldProdOrderLine."Item No.",OldProdOrderLine."Variant Code",OldProdOrderLine."Location Code");
 
           TransferQty := CreateReservEntry.TransferReservEntry(DATABASE::"Item Journal Line",
               NewItemJnlLine."Entry Type",NewItemJnlLine."Journal Template Name",NewItemJnlLine."Journal Batch Name",0,
@@ -350,8 +293,7 @@
 
           IF ReservEngineMgt.NEXTRecord(OldReservEntry) = 0 THEN
             IF ItemTrackingFilterIsSet THEN BEGIN
-              OldReservEntry.SETRANGE("Serial No.");
-              OldReservEntry.SETRANGE("Lot No.");
+              OldReservEntry.ClearTrackingFilter;
               ItemTrackingFilterIsSet := FALSE;
               EndLoop := NOT ReservEngineMgt.InitRecordSet(OldReservEntry);
             END ELSE
@@ -360,6 +302,7 @@
         UNTIL EndLoop OR (TransferQty = 0);
     END;
 
+    [External]
     PROCEDURE DeleteLineConfirm@20(VAR ProdOrderLine@1000 : Record 5406) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
@@ -409,6 +352,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE DeleteLine@6(VAR ProdOrderLine@1000 : Record 5406);
     BEGIN
       IF Blocked THEN
@@ -423,6 +367,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssignForPlanning@7(VAR ProdOrderLine@1000 : Record 5406);
     VAR
       PlanningAssignment@1001 : Record 99000850;
@@ -435,11 +380,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE Block@8(SetBlocked@1000 : Boolean);
     BEGIN
       Blocked := SetBlocked;
     END;
 
+    [External]
     PROCEDURE CallItemTracking@14(VAR ProdOrderLine@1003 : Record 5406);
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -458,18 +405,15 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateItemTrackingAfterPosting@11(ProdOrderLine@1000 : Record 5406);
     VAR
       ReservEntry@1001 : Record 337;
       CreateReservEntry@1002 : Codeunit 99000830;
     BEGIN
       // Used for updating Quantity to Handle after posting;
-      ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
-      ReservEntry.SETRANGE("Source Type",DATABASE::"Prod. Order Line");
-      ReservEntry.SETRANGE("Source Subtype",ProdOrderLine.Status);
-      ReservEntry.SETRANGE("Source ID",ProdOrderLine."Prod. Order No.");
-      ReservEntry.SETRANGE("Source Batch Name",'');
-      ReservEntry.SETRANGE("Source Prod. Order Line",ProdOrderLine."Line No.");
+      ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Line",ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",-1,TRUE);
+      ReservEntry.SetSourceFilter2('',ProdOrderLine."Line No.");
       CreateReservEntry.UpdateItemTrackingAfterPosting(ReservEntry);
     END;
 

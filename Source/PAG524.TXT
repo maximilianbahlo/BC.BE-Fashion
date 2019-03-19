@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Report Selection - Reminder];
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
                END;
@@ -30,8 +30,11 @@
     { 11  ;1   ;Field     ;
                 CaptionML=[DEU=Verwendung;
                            ENU=Usage];
+                ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
+                           ENU=Specifies which type of document the report is used for.];
                 OptionCaptionML=[DEU=Mahnung,Zinsrechnung,Mahnung-Test,Zinsrechnung-Test;
                                  ENU=Reminder,Fin. Charge,Reminder Test,Fin. Charge Test];
+                ApplicationArea=#Advanced;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
                              SetUsageFilter(TRUE);
@@ -44,20 +47,55 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer an, die die Position des Berichts in der Druckreihenfolge anzeigt.;
                            ENU=Specifies a number that indicates where this report is in the printing order.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Sequence }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Berichts an, der gedruckt wird.;
-                           ENU=Specifies the ID of the report that will print.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
-                           ENU=Specifies the name of the report.];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
+                           ENU=Specifies the display name of the report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Report Caption";
                 LookupPageID=Objects }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob zusammengefasste Informationen, z. B. Rechnungsnummer, Fälligkeitsdatum in den Text der gesendeten E-Mail eingefügt werden sollen.;
+                           ENU=Specifies whether to insert summarized information, such as invoice number, due date in the body of the email that you send.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use for Email Body" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der zugehörige Beleg an die E-Mail angehängt werden soll.;
+                           ENU=Specifies whether to attach the related document to the email.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use for Email Attachment" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die ID des verwendeten E-Mail-Text-Layouts fest.;
+                           ENU=Specifies the ID of the email body layout that is used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Email Body Layout Code";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des verwendeten Layouts für den E-Mail-Text an.;
+                           ENU=Specifies a description of the email body layout that is used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Email Body Layout Description";
+                OnDrillDown=VAR
+                              CustomReportLayout@1000 : Record 9650;
+                            BEGIN
+                              IF CustomReportLayout.LookupLayoutOK("Report ID") THEN
+                                VALIDATE("Email Body Layout Code",CustomReportLayout.Code);
+                            END;
+                             }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -98,9 +136,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

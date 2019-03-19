@@ -1,0 +1,553 @@
+﻿OBJECT Table 5475 Sales Invoice Entity Aggregate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+               UpdateReferencedRecordIds;
+             END;
+
+    OnModify=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+               UpdateReferencedRecordIds;
+             END;
+
+    OnRename=BEGIN
+               IF Posted AND (NOT IsRenameAllowed) THEN
+                 ERROR(CannotModifyPostedInvioceErr);
+
+               "Last Modified Date Time" := CURRENTDATETIME;
+               UpdateReferencedRecordIds;
+             END;
+
+    CaptionML=[DEU=Verkaufsrechnungs-Entitätszusammenführung;
+               ENU=Sales Invoice Entity Aggregate];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;InitValue=Invoice;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenbestellung,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=BEGIN
+                                                                UpdateCustomerId;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 11  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 20  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   OnValidate=BEGIN
+                                                                UpdatePaymentTermsId;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code] }
+    { 24  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 27  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
+                                                   OnValidate=BEGIN
+                                                                UpdateShipmentMethodId;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lieferbedingungscode;
+                                                              ENU=Shipment Method Code] }
+    { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
+                                                   CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group] }
+    { 32  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   OnValidate=BEGIN
+                                                                UpdateCurrencyId;
+                                                              END;
+
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 35  ;   ;Prices Including VAT;Boolean       ;CaptionML=[DEU=Preise inkl. MwSt.;
+                                                              ENU=Prices Including VAT] }
+    { 43  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
+    { 44  ;   ;Order No.           ;Code20        ;OnValidate=BEGIN
+                                                                UpdateOrderId;
+                                                              END;
+
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 56  ;   ;Recalculate Invoice Disc.;Boolean  ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Sales Line" WHERE (Document Type=CONST(Invoice),
+                                                                                         Document No.=FIELD(No.),
+                                                                                         Recalculate Invoice Disc.=CONST(Yes)));
+                                                   CaptionML=[DEU=Rechnungsrabatt neu berechnen;
+                                                              ENU=Recalculate Invoice Disc.];
+                                                   Editable=No }
+    { 60  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 61  ;   ;Amount Including VAT;Decimal       ;CaptionML=[DEU=Betrag inklusive MwSt.;
+                                                              ENU=Amount Including VAT];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 70  ;   ;VAT Registration No.;Text20        ;CaptionML=[DEU=USt-ID;
+                                                              ENU=VAT Registration No.] }
+    { 79  ;   ;Sell-to Customer Name;Text50       ;TableRelation=Customer;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Verk. an Name;
+                                                              ENU=Sell-to Customer Name] }
+    { 81  ;   ;Sell-to Address     ;Text50        ;CaptionML=[DEU=Verk. an Adresse;
+                                                              ENU=Sell-to Address] }
+    { 82  ;   ;Sell-to Address 2   ;Text50        ;CaptionML=[DEU=Verk. an Adresse 2;
+                                                              ENU=Sell-to Address 2] }
+    { 83  ;   ;Sell-to City        ;Text30        ;TableRelation=IF (Sell-to Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Sell-to Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Sell-to Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verk. an Ort;
+                                                              ENU=Sell-to City] }
+    { 84  ;   ;Sell-to Contact     ;Text50        ;CaptionML=[DEU=Verk. an Kontakt;
+                                                              ENU=Sell-to Contact] }
+    { 88  ;   ;Sell-to Post Code   ;Code20        ;TableRelation=IF (Sell-to Country/Region Code=CONST()) "Post Code"
+                                                                 ELSE IF (Sell-to Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Sell-to Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verk. an PLZ-Code;
+                                                              ENU=Sell-to Post Code] }
+    { 89  ;   ;Sell-to County      ;Text30        ;CaptionML=[DEU=Verk. an Bundesregion;
+                                                              ENU=Sell-to County] }
+    { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Verk. an Länder-/Regionscode;
+                                                              ENU=Sell-to Country/Region Code] }
+    { 99  ;   ;Document Date       ;Date          ;OnValidate=BEGIN
+                                                                VALIDATE("Posting Date","Document Date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 100 ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 114 ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
+                                                   OnValidate=BEGIN
+                                                                IF IsUsingVAT THEN
+                                                                  ERROR(SalesTaxOnlyFieldErr,FIELDCAPTION("Tax Area Code"));
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Steuergebietscode;
+                                                              ENU=Tax Area Code] }
+    { 115 ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+                                                              ENU=Tax Liable] }
+    { 116 ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF NOT IsUsingVAT THEN
+                                                                  ERROR(VATOnlyFieldErr,FIELDCAPTION("VAT Bus. Posting Group"));
+                                                              END;
+
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 121 ;   ;Invoice Discount Calculation;Option;CaptionML=[DEU=Rechnungsrabattberechnung;
+                                                              ENU=Invoice Discount Calculation];
+                                                   OptionCaptionML=[DEU=Kein,%,Betrag;
+                                                                    ENU=None,%,Amount];
+                                                   OptionString=None,%,Amount }
+    { 122 ;   ;Invoice Discount Value;Decimal     ;CaptionML=[DEU=Rechnungsrabattwert;
+                                                              ENU=Invoice Discount Value];
+                                                   AutoFormatType=1 }
+    { 167 ;   ;Last Email Sent Status;Option      ;CaptionML=[DEU=Status der letzten gesendeten E-Mail;
+                                                              ENU=Last Email Sent Status];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=Not Sent,In Process,Finished,Error;
+                                                                    ENU=Not Sent,In Process,Finished,Error];
+                                                   OptionString=Not Sent,In Process,Finished,Error }
+    { 1304;   ;Cust. Ledger Entry No.;Integer     ;TableRelation="Cust. Ledger Entry"."Entry No.";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Debitorenposten Lfd. Nr.;
+                                                              ENU=Cust. Ledger Entry No.] }
+    { 1305;   ;Invoice Discount Amount;Decimal    ;CaptionML=[DEU=Rechnungsrab.-Betrag;
+                                                              ENU=Invoice Discount Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5052;   ;Sell-to Contact No. ;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Verk. an Kontaktnr.;
+                                                              ENU=Sell-to Contact No.] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 9600;   ;Total Tax Amount    ;Decimal       ;CaptionML=[DEU=Gesamter Steuerbetrag;
+                                                              ENU=Total Tax Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 9601;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=" ,Draft,In Review,Open,Paid,Canceled,Corrective";
+                                                                    ENU=" ,Draft,In Review,Open,Paid,Canceled,Corrective"];
+                                                   OptionString=[ ,Draft,In Review,Open,Paid,Canceled,Corrective] }
+    { 9602;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
+                                                              ENU=Posted] }
+    { 9603;   ;Subtotal Amount     ;Decimal       ;CaptionML=[DEU=Zwischensummenbetrag;
+                                                              ENU=Subtotal Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 9624;   ;Discount Applied Before Tax;Boolean;CaptionML=[DEU=Rabatt vor Steuern;
+                                                              ENU=Discount Applied Before Tax] }
+    { 9630;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 9631;   ;Customer Id         ;GUID          ;TableRelation=Customer.Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateCustomerNo;
+                                                              END;
+
+                                                   CaptionML=[DEU=Debitoren-ID;
+                                                              ENU=Customer Id] }
+    { 9632;   ;Order Id            ;GUID          ;OnValidate=BEGIN
+                                                                UpdateOrderNo;
+                                                              END;
+
+                                                   CaptionML=[DEU=Auftrags-ID;
+                                                              ENU=Order Id] }
+    { 9633;   ;Contact Graph Id    ;Text250       ;CaptionML=[DEU=Kontakt-Graph-ID;
+                                                              ENU=Contact Graph Id] }
+    { 9634;   ;Currency Id         ;GUID          ;TableRelation=Currency.Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateCurrencyCode;
+                                                              END;
+
+                                                   CaptionML=[DEU=Währungskennung;
+                                                              ENU=Currency Id] }
+    { 9635;   ;Payment Terms Id    ;GUID          ;TableRelation="Payment Terms".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdatePaymentTermsCode;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungsbedingungskennung;
+                                                              ENU=Payment Terms Id] }
+    { 9636;   ;Shipment Method Id  ;GUID          ;TableRelation="Shipment Method".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateShipmentMethodCode;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lieferbedingungskennung;
+                                                              ENU=Shipment Method Id] }
+    { 9637;   ;Tax Area ID         ;GUID          ;OnValidate=BEGIN
+                                                                IF IsUsingVAT THEN
+                                                                  UpdateVATBusinessPostingGroupCode
+                                                                ELSE
+                                                                  UpdateTaxAreaCode;
+                                                              END;
+
+                                                   CaptionML=[DEU=Steuergebiet-ID;
+                                                              ENU=Tax Area ID] }
+  }
+  KEYS
+  {
+    {    ;No.,Posted                               }
+    {    ;Id                                      ;Clustered=Yes }
+    {    ;Cust. Ledger Entry No.                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CannotModifyPostedInvioceErr@1001 : TextConst '@@@={Locked};DEU=The invoice has been posted and can no longer be modified.;ENU=The invoice has been posted and can no longer be modified.';
+      IsRenameAllowed@1000 : Boolean;
+      SalesTaxOnlyFieldErr@1002 : TextConst '@@@=%1 - Name of the field, e.g. Tax Liable, Tax Group Code, VAT Business posting group;DEU=Die aktuelle Steuereinrichtung ist auf "MwSt." festgelegt.Feld %1 kann nur mit Umsatzsteuer verwendet werden.;ENU=Current Tax setup is set to VAT. Field %1 can only be used with Sales Tax.';
+      VATOnlyFieldErr@1003 : TextConst '@@@=%1 - Name of the field, e.g. Tax Liable, Tax Group Code, VAT Business posting group;DEU=Die aktuelle Steuereinrichtung ist auf "Umsatzsteuer" festgelegt.Feld %1 kann nur mit MwSt. verwendet werden.;ENU=Current Tax setup is set to Sales Tax. Field %1 can only be used with VAT.';
+
+    LOCAL PROCEDURE UpdateCustomerId@2();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      IF "Sell-to Customer No." = '' THEN BEGIN
+        CLEAR("Customer Id");
+        EXIT;
+      END;
+
+      IF NOT Customer.GET("Sell-to Customer No.") THEN
+        EXIT;
+
+      "Customer Id" := Customer.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateOrderId@3();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      IF NOT SalesHeader.GET(SalesHeader."Document Type"::Order,"Order No.") THEN
+        EXIT;
+
+      "Order Id" := SalesHeader.Id;
+    END;
+
+    PROCEDURE UpdateCurrencyId@9();
+    VAR
+      Currency@1000 : Record 4;
+    BEGIN
+      IF "Currency Code" = '' THEN BEGIN
+        CLEAR("Currency Id");
+        EXIT;
+      END;
+
+      IF NOT Currency.GET("Currency Code") THEN
+        EXIT;
+
+      "Currency Id" := Currency.Id;
+    END;
+
+    PROCEDURE UpdatePaymentTermsId@57();
+    VAR
+      PaymentTerms@1000 : Record 3;
+    BEGIN
+      IF "Payment Terms Code" = '' THEN BEGIN
+        CLEAR("Payment Terms Id");
+        EXIT;
+      END;
+
+      IF NOT PaymentTerms.GET("Payment Terms Code") THEN
+        EXIT;
+
+      "Payment Terms Id" := PaymentTerms.Id;
+    END;
+
+    PROCEDURE UpdateShipmentMethodId@59();
+    VAR
+      ShipmentMethod@1000 : Record 10;
+    BEGIN
+      IF "Shipment Method Code" = '' THEN BEGIN
+        CLEAR("Shipment Method Id");
+        EXIT;
+      END;
+
+      IF NOT ShipmentMethod.GET("Shipment Method Code") THEN
+        EXIT;
+
+      "Shipment Method Id" := ShipmentMethod.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateCustomerNo@1();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      IF NOT ISNULLGUID("Customer Id") THEN BEGIN
+        Customer.SETRANGE(Id,"Customer Id");
+        Customer.FINDFIRST;
+      END;
+
+      VALIDATE("Sell-to Customer No.",Customer."No.");
+    END;
+
+    LOCAL PROCEDURE UpdateOrderNo@4();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      IF ISNULLGUID("Order Id") THEN BEGIN
+        VALIDATE("Order No.",'');
+        EXIT;
+      END;
+
+      SalesHeader.SETRANGE(Id,"Order Id");
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
+
+      // Order gets deleted after fullfiled, so do not blank the Order No
+      IF NOT SalesHeader.FINDFIRST THEN
+        EXIT;
+
+      VALIDATE("Order No.",SalesHeader."No.");
+    END;
+
+    LOCAL PROCEDURE UpdateCurrencyCode@10();
+    VAR
+      Currency@1000 : Record 4;
+    BEGIN
+      IF NOT ISNULLGUID("Currency Id") THEN BEGIN
+        Currency.SETRANGE(Id,"Currency Id");
+        Currency.FINDFIRST;
+      END;
+
+      VALIDATE("Currency Code",Currency.Code);
+    END;
+
+    LOCAL PROCEDURE UpdatePaymentTermsCode@56();
+    VAR
+      PaymentTerms@1001 : Record 3;
+    BEGIN
+      IF NOT ISNULLGUID("Payment Terms Id") THEN BEGIN
+        PaymentTerms.SETRANGE(Id,"Payment Terms Id");
+        PaymentTerms.FINDFIRST;
+      END;
+
+      VALIDATE("Payment Terms Code",PaymentTerms.Code);
+    END;
+
+    LOCAL PROCEDURE UpdateShipmentMethodCode@58();
+    VAR
+      ShipmentMethod@1001 : Record 10;
+    BEGIN
+      IF NOT ISNULLGUID("Shipment Method Id") THEN BEGIN
+        ShipmentMethod.SETRANGE(Id,"Shipment Method Id");
+        ShipmentMethod.FINDFIRST;
+      END;
+
+      VALIDATE("Shipment Method Code",ShipmentMethod.Code);
+    END;
+
+    PROCEDURE UpdateReferencedRecordIds@5();
+    BEGIN
+      UpdateCustomerId;
+      UpdateCurrencyId;
+      UpdatePaymentTermsId;
+      UpdateShipmentMethodId;
+
+      IF ("Order No." <> '') AND ISNULLGUID("Order Id") THEN
+        UpdateOrderId;
+
+      UpdateGraphContactId;
+      UpdateTaxAreaId;
+    END;
+
+    PROCEDURE UpdateGraphContactId@6();
+    VAR
+      contactFound@1003 : Boolean;
+    BEGIN
+      IF "Sell-to Contact No." = '' THEN
+        contactFound := UpdateContactIdFromCustomer
+      ELSE
+        contactFound := UpdateContactIdFromSellToContactNo;
+
+      IF NOT contactFound THEN
+        CLEAR("Contact Graph Id");
+    END;
+
+    LOCAL PROCEDURE UpdateContactIdFromCustomer@7() : Boolean;
+    VAR
+      Customer@1001 : Record 18;
+      Contact@1002 : Record 5050;
+      GraphIntContact@1000 : Codeunit 5461;
+      GraphID@1003 : Text[250];
+    BEGIN
+      IF ISNULLGUID("Customer Id") THEN
+        EXIT(FALSE);
+
+      Customer.SETRANGE(Id,"Customer Id");
+      IF NOT Customer.FINDFIRST THEN
+        EXIT(FALSE);
+
+      IF NOT GraphIntContact.FindGraphContactIdFromCustomer(GraphID,Customer,Contact) THEN
+        EXIT(FALSE);
+
+      "Contact Graph Id" := GraphID;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateContactIdFromSellToContactNo@8() : Boolean;
+    VAR
+      Contact@1002 : Record 5050;
+      GraphIntegrationRecord@1001 : Record 5451;
+      GraphID@1000 : Text[250];
+    BEGIN
+      IF NOT Contact.GET("Sell-to Contact No.") THEN
+        EXIT(FALSE);
+
+      IF NOT GraphIntegrationRecord.FindIDFromRecordID(Contact.RECORDID,GraphID) THEN
+        EXIT(FALSE);
+
+      "Contact Graph Id" := GraphID;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateTaxAreaId@65();
+    VAR
+      TaxArea@1000 : Record 318;
+      VATBusinessPostingGroup@1001 : Record 323;
+    BEGIN
+      IF IsUsingVAT THEN BEGIN
+        IF "VAT Bus. Posting Group" <> '' THEN BEGIN
+          VATBusinessPostingGroup.SETRANGE(Code,"VAT Bus. Posting Group");
+          IF VATBusinessPostingGroup.FINDFIRST THEN BEGIN
+            "Tax Area ID" := VATBusinessPostingGroup.Id;
+            EXIT;
+          END;
+        END;
+
+        CLEAR("Tax Area ID");
+        EXIT;
+      END;
+
+      IF "Tax Area Code" <> '' THEN BEGIN
+        TaxArea.SETRANGE(Code,"Tax Area Code");
+        IF TaxArea.FINDFIRST THEN BEGIN
+          "Tax Area ID" := TaxArea.Id;
+          EXIT;
+        END;
+      END;
+
+      CLEAR("Tax Area ID");
+    END;
+
+    LOCAL PROCEDURE UpdateTaxAreaCode@66();
+    VAR
+      TaxArea@1000 : Record 318;
+    BEGIN
+      IF NOT ISNULLGUID("Tax Area ID") THEN BEGIN
+        TaxArea.SETRANGE(Id,"Tax Area ID");
+        IF TaxArea.FINDFIRST THEN BEGIN
+          VALIDATE("Tax Area Code",TaxArea.Code);
+          EXIT;
+        END;
+      END;
+
+      CLEAR("Tax Area Code");
+    END;
+
+    LOCAL PROCEDURE UpdateVATBusinessPostingGroupCode@15();
+    VAR
+      VATBusinessPostingGroup@1000 : Record 323;
+    BEGIN
+      IF NOT ISNULLGUID("Tax Area ID") THEN BEGIN
+        VATBusinessPostingGroup.SETRANGE(Id,"Tax Area ID");
+        IF VATBusinessPostingGroup.FINDFIRST THEN BEGIN
+          VALIDATE("VAT Bus. Posting Group",VATBusinessPostingGroup.Code);
+          EXIT;
+        END;
+      END;
+
+      CLEAR("VAT Bus. Posting Group");
+    END;
+
+    PROCEDURE IsUsingVAT@12() : Boolean;
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+    BEGIN
+      EXIT(GeneralLedgerSetup.UseVat);
+    END;
+
+    PROCEDURE SetIsRenameAllowed@11(RenameAllowed@1000 : Boolean);
+    BEGIN
+      IsRenameAllowed := RenameAllowed;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,23 +24,27 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Abkürzungscode aus einem oder zwei Buchstaben für die Sprache der Beschriftung an. Es gibt keine Verbindung zum Windows-Sprach-ID-Code.;
                            ENU=Specifies a one or two-letter abbreviation code for the language of the label. There is no connection to the Windows Language ID code.];
+                ApplicationArea=#XBRL;
                 SourceExpr="XML Language Identifier" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Windows-Sprache an, die mit dem Sprachcode verbunden ist, den Sie in dieser Zeile eingerichtet haben.;
                            ENU=Specifies the ID of the Windows language associated with the language code you have set up in this line.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Windows Language ID";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Sie eine ID im Feld "Windows-Sprach-ID" eingeben.;
                            ENU=Specifies if you enter an ID in the Windows Language ID field.];
+                ApplicationArea=#XBRL;
                 SourceExpr="Windows Language Name";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das für den Anwender lesbare Element der Taxonomie an.;
                            ENU=Specifies the user-readable element of the taxonomy.];
+                ApplicationArea=#XBRL;
                 SourceExpr=Label }
 
     { 1900000007;0;Container;

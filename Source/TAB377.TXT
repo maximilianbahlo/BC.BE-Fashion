@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE TranslateObject@2(ObjectType@1000 : ' ,Table,Form,Report,,Codeunit,XMLPort,MenuSuite,Page';ObjectID@1001 : Integer) : Text[250];
     VAR
       Object@1002 : Record 2000000058;

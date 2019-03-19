@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,18 +16,18 @@
   {
     VAR
       AddinDeploymentHelper@1001 : Codeunit 1640;
-      OfficeHostType@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
+      OfficeHostType@1004 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
       UploadSuccessMsg@1000 : TextConst '@@@="%1=number of documents";DEU=%1 Beleg(e) wurde(n) erfolgreich an den OCR-Dienst gesendet.;ENU=Sent %1 document(s) to the OCR service successfully.';
       CodeUnitNotFoundErr@1002 : TextConst 'DEU=Das Objekt, das die Integration in Office abwickelt, wird nicht gefunden.;ENU=Cannot find the object that handles integration with Office.';
 
-    PROCEDURE InitializeHost@3(NewOfficeHost@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1003 : Text);
+    PROCEDURE InitializeHost@1003(NewOfficeHost@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1003 : Text);
     VAR
       OfficeHostManagement@1002 : Codeunit 1631;
     BEGIN
       OfficeHostManagement.InitializeHost(NewOfficeHost,NewHostType);
     END;
 
-    PROCEDURE InitializeContext@6(TempNewOfficeAddinContext@1000 : TEMPORARY Record 1600);
+    PROCEDURE InitializeContext@1006(TempNewOfficeAddinContext@1000 : TEMPORARY Record 1600);
     VAR
       OfficeHostManagement@1002 : Codeunit 1631;
     BEGIN
@@ -37,7 +37,7 @@
         HandleRedirection(TempNewOfficeAddinContext);
     END;
 
-    LOCAL PROCEDURE HandleRedirection@9(TempOfficeAddinContext@1000 : TEMPORARY Record 1600);
+    LOCAL PROCEDURE HandleRedirection@1009(TempOfficeAddinContext@1000 : TEMPORARY Record 1600);
     VAR
       HandlerCodeunitID@1001 : Integer;
     BEGIN
@@ -45,12 +45,14 @@
       CODEUNIT.RUN(HandlerCodeunitID,TempOfficeAddinContext);
     END;
 
-    PROCEDURE AddRecipient@5(Name@1000 : Text[50];Email@1001 : Text[80]);
+    [External]
+    PROCEDURE AddRecipient@1005(Name@1000 : Text[50];Email@1001 : Text[80]);
     BEGIN
-      InvokeExtension('addRecipient',Name,Email,'');
+      InvokeExtension('addRecipient',Name,Email,'','');
     END;
 
-    PROCEDURE AttachAvailable@4() : Boolean;
+    [External]
+    PROCEDURE AttachAvailable@1004() : Boolean;
     VAR
       OfficeAddinContext@1000 : Record 1600;
     BEGIN
@@ -62,30 +64,59 @@
                              OfficeHostType.OutlookTaskPane]);
     END;
 
-    PROCEDURE AttachDocument@14(ServerFilePath@1007 : Text;FileName@1000 : Text;BodyText@1002 : Text);
+    [External]
+    PROCEDURE AttachDocument@1014(ServerFilePath@1007 : Text;FileName@1000 : Text;BodyText@1002 : Text;Subject@1004 : Text);
     VAR
       OfficeAttachmentManager@1003 : Codeunit 1629;
+      MailMgt@1006 : Codeunit 9520;
       FileUrl@1001 : Text;
     BEGIN
-      FileUrl := GetAuthenticatedUrl(ServerFilePath);
-      WITH OfficeAttachmentManager DO BEGIN
-        Add(FileUrl,FileName,BodyText);
-        IF Ready THEN BEGIN
-          COMMIT;
-          InvokeExtension('sendAttachment',GetUrl,GetName,GetBody);
-          Done;
+      IF ServerFilePath <> '' THEN BEGIN
+        FileUrl := GetAuthenticatedUrl(ServerFilePath);
+        WITH OfficeAttachmentManager DO BEGIN
+          Add(FileUrl,FileName,BodyText);
+          IF Ready THEN BEGIN
+            COMMIT;
+            InvokeExtension('sendAttachment',GetUrl,GetName,GetBody,Subject);
+            Done;
+          END;
+        END;
+      END ELSE
+        InvokeExtension('sendAttachment','','',MailMgt.ImageBase64ToUrl(BodyText),Subject);
+    END;
+
+    PROCEDURE CheckForExistingInvoice@1017(CustNo@1002 : Code[20]) : Boolean;
+    VAR
+      TempOfficeAddinContext@1001 : TEMPORARY Record 1600;
+      OfficeInvoice@1000 : Record 1606;
+      OfficeInvoiceSelection@1003 : Page 1632;
+    BEGIN
+      IF IsAvailable THEN BEGIN
+        GetContext(TempOfficeAddinContext);
+        OfficeInvoice.SETRANGE("Item ID",TempOfficeAddinContext."Item ID");
+        IF NOT OfficeInvoice.ISEMPTY THEN BEGIN
+          OfficeInvoiceSelection.SETTABLEVIEW(OfficeInvoice);
+          OfficeInvoiceSelection.SetCustomerNo(CustNo);
+          OfficeInvoiceSelection.RUN;
+          EXIT(TRUE);
         END;
       END;
     END;
 
-    PROCEDURE CurrPageCloseWorkaround@20();
+    PROCEDURE CloseEnginePage@1020();
     VAR
       OfficeHostManagement@1000 : Codeunit 1631;
     BEGIN
       OfficeHostManagement.CloseCurrentPage;
     END;
 
-    PROCEDURE GetContact@10(VAR Contact@1000 : Record 5050;LinkToNo@1001 : Code[20]) : Boolean;
+    PROCEDURE DisplayOCRUploadSuccessMessage@1012(UploadedDocumentCount@1000 : Integer);
+    BEGIN
+      MESSAGE(STRSUBSTNO(UploadSuccessMsg,UploadedDocumentCount));
+    END;
+
+    [External]
+    PROCEDURE GetContact@1010(VAR Contact@1000 : Record 5050;LinkToNo@1001 : Code[20]) : Boolean;
     VAR
       TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
       ContactBusinessRelation@1003 : Record 5054;
@@ -94,7 +125,7 @@
         GetContext(TempOfficeAddinContext);
         Contact.SETCURRENTKEY("E-Mail");
         Contact.SETRANGE("E-Mail",TempOfficeAddinContext.Email);
-        IF (Contact.COUNT > 1) AND (LinkToNo <> '') THEN BEGIN
+        IF NOT Contact.ISEMPTY AND (LinkToNo <> '') THEN BEGIN
           ContactBusinessRelation.SETRANGE("No.",LinkToNo);
           IF ContactBusinessRelation.FINDSET THEN
             REPEAT
@@ -105,14 +136,41 @@
       END;
     END;
 
-    PROCEDURE GetContext@24(VAR TempOfficeAddinContext@1000 : TEMPORARY Record 1600);
+    [External]
+    PROCEDURE GetContext@1024(VAR TempOfficeAddinContext@1000 : TEMPORARY Record 1600);
     VAR
       OfficeHostManagement@1001 : Codeunit 1631;
     BEGIN
       OfficeHostManagement.GetTempOfficeAddinContext(TempOfficeAddinContext);
     END;
 
-    PROCEDURE InitiateSendToOCR@13(VendorNumber@1003 : Code[20]);
+    PROCEDURE GetEmailBody@2(OfficeAddinContext@1001 : Record 1600) : Text;
+    VAR
+      OfficeHostManagement@1000 : Codeunit 1631;
+    BEGIN
+      EXIT(OfficeHostManagement.GetEmailBody(OfficeAddinContext));
+    END;
+
+    PROCEDURE GetFinancialsDocument@10() DocumentJSON : Text;
+    VAR
+      TempOfficeAddinContext@1001 : TEMPORARY Record 1600;
+      OfficeHostManagement@1000 : Codeunit 1631;
+    BEGIN
+      GetContext(TempOfficeAddinContext);
+      DocumentJSON := OfficeHostManagement.GetFinancialsDocument(TempOfficeAddinContext);
+    END;
+
+    [External]
+    PROCEDURE EmailHasAttachments@1007() : Boolean;
+    VAR
+      OfficeHostManagement@1000 : Codeunit 1631;
+    BEGIN
+      IF OCRAvailable THEN
+        EXIT(OfficeHostManagement.EmailHasAttachments);
+    END;
+
+    [External]
+    PROCEDURE InitiateSendToOCR@1013(VendorNumber@1003 : Code[20]);
     VAR
       TempExchangeObject@1000 : TEMPORARY Record 1602;
       OfficeHostManagement@1001 : Codeunit 1631;
@@ -126,7 +184,8 @@
         PAGE.RUN(PAGE::"Office OCR Incoming Documents",TempExchangeObject);
     END;
 
-    PROCEDURE InitiateSendToIncomingDocumentsWithPurchaseHeaderLink@23(PurchaseHeader@1002 : Record 38;VendorNumber@1003 : Code[20]);
+    [External]
+    PROCEDURE InitiateSendToIncomingDocumentsWithPurchaseHeaderLink@1023(PurchaseHeader@1002 : Record 38;VendorNumber@1003 : Code[20]);
     VAR
       TempExchangeObject@1000 : TEMPORARY Record 1602;
       IncomingDocumentAttachment@1005 : Record 133;
@@ -150,7 +209,8 @@
       END;
     END;
 
-    PROCEDURE InitiateSendToIncomingDocuments@29(VendorNumber@1003 : Code[20]);
+    [External]
+    PROCEDURE InitiateSendToIncomingDocuments@1029(VendorNumber@1003 : Code[20]);
     VAR
       TempExchangeObject@1000 : TEMPORARY Record 1602;
       OfficeHostManagement@1001 : Codeunit 1631;
@@ -164,7 +224,8 @@
         PAGE.RUN(PAGE::"Office OCR Incoming Documents",TempExchangeObject);
     END;
 
-    PROCEDURE InitiateSendApprovalRequest@30(VendorNumber@1003 : Code[20]);
+    [External]
+    PROCEDURE InitiateSendApprovalRequest@1030(VendorNumber@1003 : Code[20]);
     VAR
       TempExchangeObject@1000 : TEMPORARY Record 1602;
       OfficeHostManagement@1001 : Codeunit 1631;
@@ -178,78 +239,35 @@
         PAGE.RUN(PAGE::"Office OCR Incoming Documents",TempExchangeObject);
     END;
 
-    PROCEDURE IsAvailable@1() : Boolean;
+    [External]
+    PROCEDURE IsAvailable@1001() : Boolean;
     VAR
       OfficeHostManagement@1000 : Codeunit 1631;
     BEGIN
       EXIT(OfficeHostManagement.IsAvailable);
     END;
 
-    LOCAL PROCEDURE GetAuthenticatedUrl@15(ServerFilePath@1000 : Text) FileUrl : Text;
-    VAR
-      TempBlob@1002 : Record 99008535;
-      FileMgt@1001 : Codeunit 419;
-      DocStream@1003 : InStream;
-      MediaId@1004 : GUID;
+    PROCEDURE IsOutlookMobileApp@1019() : Boolean;
     BEGIN
-      FileMgt.BLOBImportFromServerFile(TempBlob,ServerFilePath);
-      TempBlob.Blob.CREATEINSTREAM(DocStream);
-      MediaId := IMPORTSTREAMWITHURLACCESS(DocStream,FileMgt.GetFileName(ServerFilePath));
-      FileUrl := GETDOCUMENTURL(MediaId);
+      IF IsAvailable THEN
+        EXIT(GetHostType = OfficeHostType.OutlookMobileApp);
     END;
 
-    LOCAL PROCEDURE GetHandlerCodeunit@2(OfficeAddinContext@1002 : Record 1600) : Integer;
-    VAR
-      OfficeJobsHandler@1000 : Codeunit 1638;
+    [External]
+    PROCEDURE IsPopOut@1() : Boolean;
     BEGIN
-      IF OfficeJobsHandler.IsJobsHostType(OfficeAddinContext) THEN
-        EXIT(CODEUNIT::"Office Jobs Handler");
-
-      CASE GetHostType OF
-        OfficeHostType.OutlookItemRead,OfficeHostType.OutlookItemEdit,OfficeHostType.OutlookTaskPane,OfficeHostType.OutlookMobileApp:
-          EXIT(CODEUNIT::"Office Contact Handler");
-        OfficeHostType.OutlookHyperlink:
-          EXIT(CODEUNIT::"Office Document Handler");
-      END;
-
-      ERROR(CodeUnitNotFoundErr);
+      IF IsAvailable THEN
+        EXIT(GetHostType = OfficeHostType.OutlookPopOut);
     END;
 
-    LOCAL PROCEDURE GetHostType@48() : Text;
-    VAR
-      OfficeHostManagement@1000 : Codeunit 1631;
+    PROCEDURE OCRAvailable@1011() : Boolean;
     BEGIN
-      EXIT(OfficeHostManagement.GetHostType);
+      IF IsAvailable THEN
+        EXIT(NOT (GetHostType IN [OfficeHostType.OutlookPopOut,
+                                  OfficeHostType.OutlookMobileApp]));
     END;
 
-    LOCAL PROCEDURE InvokeExtension@16(FunctionName@1000 : Text;Parameter1@1001 : Variant;Parameter2@1002 : Variant;Parameter3@1003 : Variant);
-    VAR
-      OfficeHostManagement@1004 : Codeunit 1631;
-    BEGIN
-      OfficeHostManagement.InvokeExtension(FunctionName,Parameter1,Parameter2,Parameter3);
-    END;
-
-    [EventSubscriber(Table,5050,OnAfterDeleteEvent)]
-    LOCAL PROCEDURE OnDeleteContact@31(VAR Rec@1000 : Record 5050;RunTrigger@1001 : Boolean);
-    VAR
-      TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
-    BEGIN
-      // User has deleted the contact that was just created. Prevent user seeing a blank screen.
-      IF IsAvailable THEN BEGIN
-        GetContext(TempOfficeAddinContext);
-        IF (Rec."E-Mail" = TempOfficeAddinContext.Email) AND (Rec.Type = Rec.Type::Person) AND (NOT Rec.FIND) THEN
-          PAGE.RUN(PAGE::"Office New Contact Dlg")
-      END;
-    END;
-
-    PROCEDURE SendToOCR@8(VAR IncomingDocument@1000 : Record 130);
-    VAR
-      OfficeHostManagement@1005 : Codeunit 1631;
-    BEGIN
-      OfficeHostManagement.SendToOCR(IncomingDocument);
-    END;
-
-    PROCEDURE SendApprovalRequest@22(VAR IncomingDocument@1000 : Record 130);
+    PROCEDURE SendApprovalRequest@1022(VAR IncomingDocument@1000 : Record 130);
     VAR
       ApprovalsMgmt@1006 : Codeunit 1535;
     BEGIN
@@ -258,7 +276,8 @@
         ApprovalsMgmt.OnSendIncomingDocForApproval(IncomingDocument);
     END;
 
-    PROCEDURE SendToIncomingDocument@18(VAR TempExchangeObject@1000 : TEMPORARY Record 1602;VAR IncomingDocument@1007 : Record 130;VAR IncomingDocAttachment@1006 : Record 133) : Boolean;
+    [Internal]
+    PROCEDURE SendToIncomingDocument@1018(VAR TempExchangeObject@1000 : TEMPORARY Record 1602;VAR IncomingDocument@1007 : Record 130;VAR IncomingDocAttachment@1006 : Record 133) : Boolean;
     VAR
       Vendor@1005 : Record 23;
       IncomingDocumentAttachment@1003 : Record 133;
@@ -298,46 +317,85 @@
       END;
     END;
 
-    PROCEDURE EmailHasAttachments@7() : Boolean;
+    PROCEDURE SendToOCR@1008(VAR IncomingDocument@1000 : Record 130);
+    VAR
+      OfficeHostManagement@1005 : Codeunit 1631;
+    BEGIN
+      OfficeHostManagement.SendToOCR(IncomingDocument);
+    END;
+
+    PROCEDURE TraceCategory@3() : Text;
+    BEGIN
+      EXIT('AL Office Add-in');
+    END;
+
+    LOCAL PROCEDURE GetAuthenticatedUrl@1015(ServerFilePath@1000 : Text) FileUrl : Text;
+    VAR
+      TempBlob@1002 : Record 99008535;
+      FileMgt@1001 : Codeunit 419;
+      DocStream@1003 : InStream;
+      MediaId@1004 : GUID;
+    BEGIN
+      FileMgt.BLOBImportFromServerFile(TempBlob,ServerFilePath);
+      TempBlob.Blob.CREATEINSTREAM(DocStream);
+      MediaId := IMPORTSTREAMWITHURLACCESS(DocStream,FileMgt.GetFileName(ServerFilePath));
+      FileUrl := GETDOCUMENTURL(MediaId);
+    END;
+
+    LOCAL PROCEDURE GetHandlerCodeunit@1002(OfficeAddinContext@1002 : Record 1600) : Integer;
+    VAR
+      OfficeJobsHandler@1000 : Codeunit 1638;
+      HostType@1003 : Text;
+      ExternalHandler@1001 : Integer;
+    BEGIN
+      IF OfficeJobsHandler.IsJobsHostType(OfficeAddinContext) THEN
+        EXIT(CODEUNIT::"Office Jobs Handler");
+
+      HostType := GetHostType;
+      CASE HostType OF
+        OfficeHostType.OutlookItemRead,OfficeHostType.OutlookItemEdit,OfficeHostType.OutlookTaskPane,OfficeHostType.OutlookMobileApp:
+          EXIT(CODEUNIT::"Office Contact Handler");
+        OfficeHostType.OutlookHyperlink:
+          EXIT(CODEUNIT::"Office Document Handler");
+      END;
+
+      OnGetExternalHandlerCodeunit(OfficeAddinContext,HostType,ExternalHandler);
+      IF ExternalHandler > 0 THEN
+        EXIT(ExternalHandler);
+
+      ERROR(CodeUnitNotFoundErr);
+    END;
+
+    LOCAL PROCEDURE GetHostType@1048() : Text;
     VAR
       OfficeHostManagement@1000 : Codeunit 1631;
     BEGIN
-      IF OCRAvailable THEN
-        EXIT(OfficeHostManagement.EmailHasAttachments);
+      EXIT(OfficeHostManagement.GetHostType);
     END;
 
-    PROCEDURE CheckForExistingInvoice@17(CustNo@1002 : Code[20]) : Boolean;
+    LOCAL PROCEDURE InvokeExtension@1016(FunctionName@1000 : Text;Parameter1@1001 : Variant;Parameter2@1002 : Variant;Parameter3@1003 : Variant;Parameter4@1005 : Variant);
     VAR
-      TempOfficeAddinContext@1001 : TEMPORARY Record 1600;
-      OfficeInvoice@1000 : Record 1606;
+      OfficeHostManagement@1004 : Codeunit 1631;
     BEGIN
+      OfficeHostManagement.InvokeExtension(FunctionName,Parameter1,Parameter2,Parameter3,Parameter4);
+    END;
+
+    [EventSubscriber(Table,5050,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnDeleteContact@1031(VAR Rec@1000 : Record 5050;RunTrigger@1001 : Boolean);
+    VAR
+      TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
+    BEGIN
+      // User has deleted the contact that was just created. Prevent user seeing a blank screen.
       IF IsAvailable THEN BEGIN
         GetContext(TempOfficeAddinContext);
-        OfficeInvoice.SETRANGE("Item ID",TempOfficeAddinContext."Item ID");
-        IF NOT OfficeInvoice.ISEMPTY THEN BEGIN
-          OfficeInvoice.SetCustomer(CustNo);
-          PAGE.RUN(PAGE::"Office Invoice Selection",OfficeInvoice);
-          EXIT(TRUE);
-        END;
+        IF (Rec."E-Mail" = TempOfficeAddinContext.Email) AND (Rec.Type = Rec.Type::Person) AND (NOT Rec.FIND) THEN
+          PAGE.RUN(PAGE::"Office New Contact Dlg")
       END;
     END;
 
-    PROCEDURE DisplayOCRUploadSuccessMessage@12(UploadedDocumentCount@1000 : Integer);
+    [Integration]
+    LOCAL PROCEDURE OnGetExternalHandlerCodeunit@1025(OfficeAddinContext@1000 : Record 1600;HostType@1001 : Text;VAR HandlerCodeunit@1002 : Integer);
     BEGIN
-      MESSAGE(STRSUBSTNO(UploadSuccessMsg,UploadedDocumentCount));
-    END;
-
-    PROCEDURE OCRAvailable@11() : Boolean;
-    BEGIN
-      IF IsAvailable THEN
-        EXIT(NOT (GetHostType IN [OfficeHostType.OutlookPopOut,
-                                  OfficeHostType.OutlookMobileApp]));
-    END;
-
-    PROCEDURE IsOutlookMobileApp@19() : Boolean;
-    BEGIN
-      IF IsAvailable THEN
-        EXIT(GetHostType = OfficeHostType.OutlookMobileApp);
     END;
 
     BEGIN

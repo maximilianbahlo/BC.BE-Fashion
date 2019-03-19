@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
                                  ENU=Human Res. Units of Measure];
                       ToolTipML=[DEU=Richtet die Einheiten wie TAG oder STUNDE ein. Aus diesen Einheiten können Sie im Fenster "Personalwesen Einrichtung" auswählen, um festzulegen, wie die Beschäftigungszeit erfasst wird.;
                                  ENU=Set up the units of measure, such as DAY or HOUR, that you can select from in the Human Resources Setup window to define how employment time is recorded.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5236;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -43,6 +44,7 @@
                                  ENU=Causes of Absence];
                       ToolTipML=[DEU=Richtet Gründe für die Abwesenheit von Mitarbeitern ein.;
                                  ENU=Set up reasons why an employee can be absent.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5210;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -53,6 +55,7 @@
                                  ENU=Causes of Inactivity];
                       ToolTipML=[DEU=Richtet Gründe für die Inaktivität von Mitarbeitern ein.;
                                  ENU=Set up reasons why an employee can be inactive.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5214;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -63,6 +66,7 @@
                                  ENU=Grounds for Termination];
                       ToolTipML=[DEU=Richtet Gründe für das Beschäftigungsende ein.;
                                  ENU=Set up reasons why an employment can be terminated.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5215;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -73,6 +77,7 @@
                                  ENU=Unions];
                       ToolTipML=[DEU=Richtet verschiedene Gewerkschaften ein, denen Mitarbeiter angehören können, sodass Sie sie auf der Mitarbeiterkarte auswählen können.;
                                  ENU=Set up different worker unions that employees may be members of, so that you can select it on the employee card.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5213;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -83,6 +88,7 @@
                                  ENU=Employment Contracts];
                       ToolTipML=[DEU=Richtet verschiedene Vertragsarten wie Verwaltung oder Produktion ein, unter denen Mitarbeiter beschäftigt werden können.;
                                  ENU=Set up the different types of contracts that employees can be employed under, such as Administration or Production.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5217;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -93,6 +99,7 @@
                                  ENU=Relatives];
                       ToolTipML=[DEU=Richtet die Verwandtschaftsgrade ein, die auf Mitarbeiterkarten zur Auswahl stehen sollen.;
                                  ENU=Set up the types of relatives that you can select from on employee cards.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5208;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -103,6 +110,7 @@
                                  ENU=Misc. Articles];
                       ToolTipML=[DEU=Richtet Arten der von Mitarbeitern verwendeten Unternehmensressourcen wie AUTO oder COMPUTER ein, die Sie auf Mitarbeiterkarten auswählen können.;
                                  ENU=Set up types of company assets that employees use, such as CAR or COMPUTER, that you can select from on employee cards.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5218;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -113,6 +121,7 @@
                                  ENU=Confidential];
                       ToolTipML=[DEU=Richtet Arten von vertraulichen Informationen wie GEHALT oder VERSICHERUNG ein, die Sie auf Mitarbeiterkarten auswählen können.;
                                  ENU=Set up types of confidential information, such as SALARY or INSURANCE, that you can select from on employee cards.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5220;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -123,6 +132,7 @@
                                  ENU=Qualifications];
                       ToolTipML=[DEU=Richtet Arten von Qualifikationen wie DESIGN oder BUCHHALTER ein, die Sie auf Mitarbeiterkarten auswählen können.;
                                  ENU=Set up types of qualifications, such as DESIGN or ACCOUNTANT, that you can select from on employee cards.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5205;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -133,6 +143,7 @@
                                  ENU=Employee Statistics Groups];
                       ToolTipML=[DEU=Richtet Gehaltsarten wie STÜNDLICH oder MONATLICH ein, die Sie für statistische Zwecke verwenden.;
                                  ENU=Set up salary types, such as HOURLY or MONTHLY, that you use for statistical purposes.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5216;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -152,11 +163,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Nummernseriencode an, der bei der Zuordnung von Nummern zu Mitarbeitern verwendet werden soll.;
                            ENU=Specifies the number series code to use when assigning numbers to employees.];
+                ApplicationArea=#BasicHR;
                 SourceExpr="Employee Nos." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Basiseinheit wie Stunde oder Tag an.;
                            ENU=Specifies the base unit of measure, such as hour or day.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Base Unit of Measure" }
 
     { 1900000007;0;Container;

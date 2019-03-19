@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,24 +74,28 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kontenschemanamen an.;
                            ENU=Specifies the account schedule name.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account Schedule Name";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kontenschemazeile an, auf der das Diagramm basiert.;
                            ENU=Specifies the number of the account schedule line that the chart is based on.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account Schedule Line No.";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the name. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Column Layout Name";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the line number. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Column Layout Line No.";
                 Visible=FALSE }
 
@@ -133,6 +137,7 @@
       Show@1000 : Boolean;
       IsMeasure@1001 : Boolean;
 
+    [External]
     PROCEDURE SetViewAsMeasure@1(Value@1000 : Boolean);
     BEGIN
       IsMeasure := Value;

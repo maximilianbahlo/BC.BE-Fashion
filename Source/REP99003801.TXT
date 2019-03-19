@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,9 @@
                   Name=Overwrite;
                   CaptionML=[DEU=Überschreiben;
                              ENU=Overwrite];
+                  ToolTipML=[DEU=Gibt an, ob alle vorhandenen Abwesenheitsposten zu diesem speziellen Zeitpunkt für den jeweiligen Arbeitsplatz oder die jeweilige Arbeitsplatzgruppe überschrieben werden sollen.;
+                             ENU=Specifies if you want to overwrite any existing absence entries on this particular date and time, for the machine center or work center in question.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=Overwrite }
 
     }

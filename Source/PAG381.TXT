@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -14,6 +14,14 @@
     DeleteAllowed=No;
     SourceTable=Table271;
     PageType=ListPart;
+    OnInit=BEGIN
+             AmountVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 ShowAmounts;
+               END;
+
     OnAfterGetRecord=BEGIN
                        LineApplied := IsApplied;
                        SetUserInteractions;
@@ -84,7 +92,22 @@
                            ENU=Specifies the amount of the entry denominated in the applicable foreign currency.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount;
+                Visible=AmountVisible;
                 Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die negative Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent debits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Amount";
+                Visible=DebitCreditVisible }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge der Posten an, die positive Beträge darstellen.;
+                           ENU=Specifies the total of the ledger entries that represent credits.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Amount";
+                Visible=DebitCreditVisible }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den noch auszugleichenden Restbetrag an. Der Betrag wird in der jeweiligen Fremdwährung angezeigt.;
@@ -102,36 +125,41 @@
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt an, ob der Bankposten positiv ist.;
+                           ENU=Specifies if the bank ledger entry is positive.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Positive;
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des im Posten verwendeten Gegenkontos an.;
-                           ENU=Specifies the type of balancing account used in the entry.];
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das ein Gegenposten gebucht wird, z. B. BANK für ein Kassenkonto.;
+                           ENU=Specifies the type of account that a balancing entry is posted to, such as BANK for a cash account.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Account Type";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des im Posten verwendeten Gegenkontos an.;
-                           ENU=Specifies the number of the balancing account used in the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das der Gegenposten gebucht wird, z. B. ein Kassenkonto für Bareinkäufe.;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account that the balancing entry is posted to, such as a cash account for cash purchases.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Bal. Account No.";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt den Auszugsstatus des Bankpostens an.;
+                           ENU=Specifies the statement status of the bank account ledger entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Statement Status";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt den Bankkontoauszug an, mit dem der Sachkontoposten ausgeglichen wurde, wenn der Auszugsstatus "Bankpostenausgleich" ist.;
+                           ENU=Specifies the bank account statement that the ledger entry has been applied to, if the Statement Status is Bank Account Ledger Applied.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Statement No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -139,6 +167,7 @@
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Auszugszeile an, die mit dieser Postenzeile ausgeglichen wurde.;
                            ENU=Specifies the number of the statement line that has been applied to by this ledger entry line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Statement Line No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -150,15 +179,17 @@
                 SourceExpr="Check Ledger Entries" }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the code for the dimension value linked to the entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the code for the dimension value linked to the entry.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
+                ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -209,7 +240,10 @@
       Balance@1002 : Decimal;
       CheckBalance@1003 : Decimal;
       BalanceToReconcile@1005 : Decimal;
+      AmountVisible@1007 : Boolean;
+      DebitCreditVisible@1006 : Boolean;
 
+    [External]
     PROCEDURE GetSelectedRecords@2(VAR TempBankAccLedgerEntry@1000 : TEMPORARY Record 271);
     VAR
       BankAccLedgerEntry@1001 : Record 271;
@@ -222,6 +256,7 @@
         UNTIL BankAccLedgerEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetUserInteractions@3();
     BEGIN
       StyleTxt := SetStyle;
@@ -237,6 +272,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ToggleMatchedFilter@5(SetFilterOn@1000 : Boolean);
     BEGIN
       IF SetFilterOn THEN BEGIN
@@ -255,6 +291,15 @@
       BankAccountLedgerEntry.COPYFILTERS(Rec);
       BankAccountLedgerEntry.CALCSUMS(Amount);
       EXIT(BankAccountLedgerEntry.Amount);
+    END;
+
+    LOCAL PROCEDURE ShowAmounts@8();
+    VAR
+      GLSetup@1000 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      AmountVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
+      DebitCreditVisible := NOT (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
     END;
 
     BEGIN

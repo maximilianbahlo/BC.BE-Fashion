@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetLongestCommonSubstring@12(FirstString@1000 : Text;SecondString@1001 : Text) : Text;
     VAR
       Result@1002 : Text;
@@ -44,6 +45,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE CalculateStringNearness@15(FirstString@1002 : Text;SecondString@1001 : Text;Threshold@1004 : Integer;NormalizingFactor@1000 : Integer) : Integer;
     VAR
       Result@1006 : Text;
@@ -69,6 +71,7 @@
       EXIT(NormalizingFactor * TotalMatchedChars DIV MinLength);
     END;
 
+    [External]
     PROCEDURE Trim@1060(InputString@1061 : Text) : Text;
     BEGIN
       EXIT(DELCHR(DELCHR(InputString,'<'),'>'));

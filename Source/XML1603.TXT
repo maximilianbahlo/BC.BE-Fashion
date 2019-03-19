@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -1419,6 +1419,7 @@
       UnSupportedTableTypeErr@1009 : TextConst '@@@=%1 is the table.;DEU=Die Tabelle %1 wird nicht unterstützt.;ENU=The %1 table is not supported.';
       ProcessedDocType@1008 : 'Sale,Service';
 
+    [External]
     PROCEDURE GetTotals@39();
     BEGIN
       CASE ProcessedDocType OF
@@ -1516,6 +1517,7 @@
       EXIT(VATAmtLine.NEXT <> 0);
     END;
 
+    [External]
     PROCEDURE Initialize@1(DocVariant@1000 : Variant);
     VAR
       RecRef@1001 : RecordRef;

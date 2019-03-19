@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.12.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE PrintPickHeader@1(WhseActivHeader@1000 : Record 5766);
     VAR
       WhsePick@1001 : Report 5752;
@@ -25,6 +26,7 @@
       WhsePick.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE PrintPutAwayHeader@2(WhseActivHeader@1000 : Record 5766);
     VAR
       WhsePutAway@1001 : Report 5751;
@@ -35,6 +37,7 @@
       WhsePutAway.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE PrintMovementHeader@4(WhseActivHeader@1000 : Record 5766);
     VAR
       MovementList@1001 : Report 7301;
@@ -45,6 +48,7 @@
       MovementList.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE PrintInvtPickHeader@9(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
     VAR
       WhsePick@1001 : Report 5752;
@@ -57,6 +61,7 @@
       WhsePick.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE PrintInvtPutAwayHeader@8(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
     VAR
       WhsePutAway@1001 : Report 5751;
@@ -69,6 +74,7 @@
       WhsePutAway.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE PrintInvtMovementHeader@10(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
     VAR
       MovementList@1001 : Report 7301;
@@ -81,34 +87,32 @@
       MovementList.RUNMODAL;
     END;
 
+    [External]
     PROCEDURE PrintRcptHeader@6(RcptHeader@1000 : Record 7316);
     BEGIN
       RcptHeader.SETRANGE("No.",RcptHeader."No.");
-      //REPORT.RUN(REPORT::"Whse. - Receipt",TRUE,FALSE,RcptHeader);
-      REPORT.RUN(REPORT::"Whse. - Receipt FN",TRUE,FALSE,RcptHeader); // FN TB 16.07.14
+      REPORT.RUN(REPORT::"Whse. - Receipt",TRUE,FALSE,RcptHeader);
     END;
 
+    [External]
     PROCEDURE PrintPostedRcptHeader@3(PostedRcptHeader@1000 : Record 7318);
     BEGIN
       PostedRcptHeader.SETRANGE("No.",PostedRcptHeader."No.");
-      //REPORT.RUN(REPORT::"Whse. - Posted Receipt",TRUE,FALSE,PostedRcptHeader);
-      REPORT.RUN(REPORT::"Whse. - Posted Receipt FN",TRUE,FALSE,PostedRcptHeader); // FN TB 16.07.14
+      REPORT.RUN(REPORT::"Whse. - Posted Receipt",TRUE,FALSE,PostedRcptHeader);
     END;
 
+    [External]
     PROCEDURE PrintShptHeader@7(ShptHeader@1000 : Record 7320);
     BEGIN
       ShptHeader.SETRANGE("No.",ShptHeader."No.");
       REPORT.RUN(REPORT::"Whse. - Shipment",TRUE,FALSE,ShptHeader);
     END;
 
+    [External]
     PROCEDURE PrintPostedShptHeader@5(PostedShptHeader@1000 : Record 7322);
     BEGIN
       PostedShptHeader.SETRANGE("No.",PostedShptHeader."No.");
-
-      // Fashion...
-      // statt:REPORT.RUN(REPORT::"Whse. - Posted Shipment",TRUE,FALSE,PostedShptHeader);
-      REPORT.RUN(REPORT::"Whse. - Posted Shipment FN",TRUE,FALSE,PostedShptHeader);
-      // ...Fashion
+      REPORT.RUN(REPORT::"Whse. - Posted Shipment",TRUE,FALSE,PostedShptHeader);
     END;
 
     BEGIN

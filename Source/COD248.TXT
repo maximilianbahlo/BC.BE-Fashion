@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       VATRegistrationLogMgt@1002 : Codeunit 249;
       VatRegNrValidationWebServiceURLTxt@1001 : TextConst '@@@={Locked};DEU=http://ec.europa.eu/taxation_customs/vies/services/checkVatService;ENU=http://ec.europa.eu/taxation_customs/vies/services/checkVatService';
       MissingWebServiceURLErr@1004 : TextConst 'DEU=Die USt-IdNr. Überprüfungs-URL ist im Fenster "Finanzbuchhaltung Einrichtung" nicht angegeben.;ENU=The VAT Registration No. Validation URL is not specified in the General Ledger Setup window.';
+      VATRegistrationURL@1005 : Text;
 
     LOCAL PROCEDURE LookupVatRegistrationFromWebService@7(ShowErrors@1000 : Boolean);
     VAR
@@ -43,7 +44,7 @@
 
     LOCAL PROCEDURE SendRequestToVatRegistrationService@1(VAR BodyTempBlob@1004 : Record 99008535;ShowErrors@1003 : Boolean);
     VAR
-      GeneralLedgerSetup@1005 : Record 98;
+      VATRegNoSrvConfig@1005 : Record 248;
       SOAPWebServiceRequestMgt@1001 : Codeunit 1290;
       ResponseInStream@1002 : InStream;
       InStream@1006 : InStream;
@@ -52,11 +53,10 @@
       PrepareSOAPRequestBody(BodyTempBlob);
 
       BodyTempBlob.Blob.CREATEINSTREAM(InStream);
-
-      GeneralLedgerSetup.GET;
-      IF GeneralLedgerSetup."VAT Reg. No. Validation URL" = '' THEN
+      VATRegistrationURL := VATRegNoSrvConfig.GetVATRegNoURL;
+      IF VATRegistrationURL = '' THEN
         ERROR(MissingWebServiceURLErr);
-      SOAPWebServiceRequestMgt.SetGlobals(InStream,GeneralLedgerSetup."VAT Reg. No. Validation URL",'','');
+      SOAPWebServiceRequestMgt.SetGlobals(InStream,VATRegistrationURL,'','');
       SOAPWebServiceRequestMgt.DisableHttpsCheck;
       SOAPWebServiceRequestMgt.SetTimeout(60000);
 
@@ -82,7 +82,7 @@
       BodyTempBlob.Blob.CREATEINSTREAM(BodyContentInputStream);
       BodyContentXmlDoc := BodyContentXmlDoc.XmlDocument;
 
-      XMLDOMMgt.AddRootElementWithPrefix(BodyContentXmlDoc,'checkVat','',NamespaceTxt,EnvelopeXmlNode);
+      XMLDOMMgt.AddRootElementWithPrefix(BodyContentXmlDoc,'checkVatApprox','',NamespaceTxt,EnvelopeXmlNode);
       XMLDOMMgt.AddElement(EnvelopeXmlNode,'countryCode',VATRegistrationLog.GetCountryCode,NamespaceTxt,CreatedXmlNode);
       XMLDOMMgt.AddElement(EnvelopeXmlNode,'vatNumber',VATRegistrationLog.GetVATRegNo,NamespaceTxt,CreatedXmlNode);
 
@@ -103,6 +103,7 @@
       VATRegistrationLogMgt.LogVerification(VATRegistrationLog,XMLDocOut,NamespaceTxt);
     END;
 
+    [External]
     PROCEDURE GetVATRegNrValidationWebServiceURL@5() : Text[250];
     BEGIN
       EXIT(VatRegNrValidationWebServiceURLTxt);

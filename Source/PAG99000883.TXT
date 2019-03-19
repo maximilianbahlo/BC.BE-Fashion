@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
                       Image=EditLines }
@@ -39,6 +42,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=&Posten;
                                  ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.,Open,Variant Code);
                       RunPageLink=Item No.=FIELD(Item No.),
@@ -53,6 +59,9 @@
                       Name=<Action6>;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Event;
                       PromotedCategory=Process;
@@ -67,12 +76,18 @@
                       Name=<Action31>;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 157;
                       RunPageLink=No.=FIELD(Item No.);
                       Image=Period }
       { 10      ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Advanced;
                       Image=BOMLevel;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -86,6 +101,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -108,6 +126,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Warenausgangsdatum aktualisieren;
                                  ENU=Update &Shipment Dates];
+                      ToolTipML=[DEU=Das Feld "Warenausg.-Datum" in Zeilen mit Änderungen aktualisieren, die vorgenommen wurden, nachdem Sie das Fenster "Verkaufsauftragsplanung" geöffnet haben.;
+                                 ENU=Update the Shipment Date field on lines with any changes that were made since you opened the Sales Order Planning window.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=UpdateShipment;
@@ -155,6 +176,9 @@
                       AccessByPermission=TableData 5405=R;
                       CaptionML=[DEU=&FA erstellen;
                                  ENU=&Create Prod. Order];
+                      ToolTipML=[DEU=Bereiten Sie einen Fertigungsauftrag vor, um den Verkaufsbedarf zu erfüllen.;
+                                 ENU=Prepare to create a production order to fulfill the sales demand.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=CreateDocument;
@@ -167,6 +191,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=OrderTracking;
@@ -198,32 +225,38 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer in der Verkaufszeile an.;
                            ENU=Specifies the item number of the sales order line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No." }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode des tatsächlichen Artikels an.;
-                           ENU=Specifies the variant code of the actual item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Planung des Fertigungsauftrags, der zu diesem Verkaufsauftrag erstellt wurde.;
                            ENU=Specifies the planning status of the production order, depending on the actual sales order.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Planning Status" }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels in der Verkaufszeile an.;
                            ENU=Specifies the description of the item in the sales order line.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Warenausgangsdatum an.;
-                           ENU=Specifies the shipment date.];
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipment Date" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die geplante Menge in dieser Zeile an.;
                            ENU=Specifies the quantity planned in this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Planned Quantity";
                 Visible=FALSE;
                 OnLookup=VAR
@@ -239,22 +272,26 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele tatsächliche Artikel verfügbar sind.;
                            ENU=Specifies how many of the actual items are available.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=Available }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das nächste Planungsdatum an.;
                            ENU=Specifies the next planning date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Next Planning Date" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Warenausgangsdatum an.;
                            ENU=Specifies the expected delivery date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Expected Delivery Date" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob es notwendig ist, eine Neuplanung für diese Zeile durchzuführen.;
                            ENU=Specifies if it is necessary or not to reschedule this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Needs Replanning";
                 Visible=FALSE }
 
@@ -272,11 +309,13 @@
       NewStatus@1007 : 'Simulated,Planned,Firm Planned,Released';
       NewOrderType@1008 : 'ItemOrder,ProjectOrder';
 
+    [External]
     PROCEDURE SetSalesOrder@2(SalesOrderNo@1000 : Code[20]);
     BEGIN
       SalesHeader.GET(SalesHeader."Document Type"::Order,SalesOrderNo);
     END;
 
+    [External]
     PROCEDURE BuildForm@3();
     BEGIN
       RESET;
@@ -464,6 +503,7 @@
       EXIT(STRSUBSTNO('%1 %2',SalesHeader."No.",SalesHeader."Bill-to Name"));
     END;
 
+    [External]
     PROCEDURE CreateProdOrder@8();
     VAR
       CreateOrderForm@1000 : Page 99000884;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,28 +26,33 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Logistik Buch.-Blattvorlage an.;
                            ENU=Specifies the name of the warehouse journal template.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Logistik Buch.-Blattvorlage an.;
                            ENU=Specifies a description of the warehouse journal template.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Logistik Buch.-Blatt verknüpft ist.;
-                           ENU=Specifies the source code linked to the warehouse journal.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode an, der mit dem Logistik Buch.-Blatt verknüpft ist.;
-                           ENU=Specifies the reason code linked to the warehouse journal.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fensters an, die für diese Logistik Buch.-Blattvorlage verwendet wird.;
-                           ENU=Specifies the number of the window used by the program for this warehouse journal template.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -55,6 +60,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Testberichts an, der gedruckt wird, wenn Sie auf "Registrieren", "Testbericht" klicken.;
                            ENU=Specifies the number of the test report that is printed when you click Registering, Test Report.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Test Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -62,6 +68,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Registrierungsberichts an, der gedruckt wird, wenn Sie auf "Registrieren", "Registrieren und drucken" klicken.;
                            ENU=Specifies the number of the registering report that is printed when you click Registering, Register and Print.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Registering Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -69,6 +76,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass automatisch ein Registrierungsbericht gedruckt wird, wenn Posten im Buch.-Blatt registriert werden.;
                            ENU=Specifies that a registering report is printed automatically when you register entries from the journal.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Force Registering Report";
                 Visible=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -145,6 +145,8 @@
                                                    OptionCaptionML=[DEU=Version 4.00 oder höher (.xml),Version 3.70 oder früher (.txt);
                                                                     ENU=Version 4.00 or Later (.xml),Version 3.70 or Earlier (.txt)];
                                                    OptionString=Version 4.00 or Later (.xml),Version 3.70 or Earlier (.txt) }
+    { 24  ;   ;Last Run            ;Date          ;CaptionML=[DEU=Letzte Ausführung;
+                                                              ENU=Last Run] }
   }
   KEYS
   {

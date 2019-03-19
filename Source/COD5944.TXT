@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,12 +25,8 @@
       ToServContractLine@1033 : Record 5964;
       ServContractAccGr@1003 : Record 5973;
       FiledServContractHeader@1016 : Record 5970;
-      FromContractServDisc@1037 : Record 5972;
-      ToContractServDisc@1036 : Record 5972;
       ContractChangeLog@1029 : Record 5967;
       ContractGainLossEntry@1038 : Record 5969;
-      FromServHour@1051 : Record 5910;
-      ToServHour@1052 : Record 5910;
       ServContractMgt@1000 : Codeunit 5940;
       ServLogMgt@1035 : Codeunit 5906;
       Window@1001 : Dialog;
@@ -64,6 +60,7 @@
       Text023@1010 : TextConst 'DEU=Sie können einen Servicevertrag nicht unterzeichnen, falls sein %1 nicht mit dem Wert %2 übereinstimmt.;ENU=You cannot sign a service contract if its %1 is not equal to the %2 value.';
       Text024@1011 : TextConst 'DEU=Sie können keinen stornierten Servicevertrag unterzeichnen.;ENU=You cannot sign a canceled service contract.';
 
+    [External]
     PROCEDURE SignContractQuote@2(FromServContractHeader@1000 : Record 5965);
     VAR
       FromServContractLine@1008 : Record 5964;
@@ -71,6 +68,8 @@
       FiledServContractHeader2@1009 : Record 5970;
       RecordLinkManagement@1001 : Codeunit 447;
     BEGIN
+      OnBeforeSignContractQuote(FromServContractHeader);
+
       IF NOT HideDialog THEN
         CLEARALL;
       CheckServContractQuote(FromServContractHeader);
@@ -168,22 +167,10 @@
         CreateServiceLinesLedgerEntries(ToServContractHeader,FALSE);
       END;
 
-      FromContractServDisc.RESET;
-      FromContractServDisc.SETRANGE("Contract Type",FromServContractHeader."Contract Type");
-      FromContractServDisc.SETRANGE("Contract No.",FromServContractHeader."Contract No.");
-      IF FromContractServDisc.FINDSET THEN
-        REPEAT
-          ToContractServDisc.COPY(FromContractServDisc);
-          ToContractServDisc."Contract Type" := FromContractServDisc."Contract Type"::Contract;
-          ToContractServDisc."Contract No." := ToServContractHeader."Contract No.";
-          IF ToContractServDisc.INSERT THEN;
-          FromContractServDisc.DELETE;
-        UNTIL FromContractServDisc.NEXT = 0;
+      CopyContractServDiscounts(FromServContractHeader,ToServContractHeader);
 
       ContractGainLossEntry.AddEntry(
-        2,ToServContractHeader."Contract Type",
-        ToServContractHeader."Contract No.",
-        FromServContractHeader."Annual Amount",'');
+        2,ToServContractHeader."Contract Type",ToServContractHeader."Contract No.",FromServContractHeader."Annual Amount",'');
 
       ToServContractLine.RESET;
       ToServContractLine.SETRANGE("Contract Type",ToServContractHeader."Contract Type");
@@ -200,18 +187,7 @@
       FromServContractLine.DELETEALL;
       FromServContractHeader.DELETE;
 
-      FromServHour.RESET;
-      FromServHour.SETRANGE("Service Contract Type",FromServHour."Service Contract Type"::Quote);
-      FromServHour.SETRANGE("Service Contract No.",ToServContractHeader."Contract No.");
-      IF FromServHour.FINDSET THEN
-        REPEAT
-          ToServHour := FromServHour;
-          ToServHour."Service Contract Type" := FromServHour."Service Contract Type"::Contract;
-          ToServHour."Service Contract No." := ToServContractHeader."Contract No.";
-          ToServHour.INSERT;
-        UNTIL FromServHour.NEXT = 0;
-
-      FromServHour.DELETEALL;
+      CopyServHours(ToServContractHeader);
 
       Window.CLOSE;
 
@@ -220,12 +196,15 @@
           MESSAGE(Text016,ServHeaderNo);
     END;
 
+    [External]
     PROCEDURE SignContract@1(FromServContractHeader@1000 : Record 5965);
     VAR
       ServContractLine@1008 : Record 5964;
       ServContractHeader@1007 : Record 5965;
       LockOpenServContract@1001 : Codeunit 5943;
     BEGIN
+      OnBeforeSignContract(FromServContractHeader);
+
       IF NOT HideDialog THEN
         CLEARALL;
 
@@ -241,9 +220,7 @@
         EXIT;
       END;
 
-      Window.OPEN(
-        Text012 +
-        Text013);
+      Window.OPEN(Text012 + Text013);
 
       FiledServContractHeader.FileQuotationBeforeSigning(ServContractHeader);
 
@@ -317,6 +294,7 @@
           MESSAGE(Text016,ServHeaderNo);
     END;
 
+    [Internal]
     PROCEDURE AddendumToContract@4(ServContractHeader@1000 : Record 5965);
     VAR
       Currency@1001 : Record 4;
@@ -384,9 +362,7 @@
             ERROR('');
       END;
 
-      Window.OPEN(
-        Text012 +
-        Text013);
+      Window.OPEN(Text012 + Text013);
 
       FiledServContractHeader.FileQuotationBeforeSigning(FromServContractHeader);
 
@@ -623,6 +599,7 @@
           MESSAGE(Text016,ServHeaderNo);
     END;
 
+    [External]
     PROCEDURE SetHideDialog@3(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;
@@ -742,6 +719,7 @@
         CheckServContractNextPlannedServiceDate(FromServContractHeader);
     END;
 
+    [External]
     PROCEDURE CheckServContract@14(VAR ServContractHeader@1002 : Record 5965);
     VAR
       ServContractLine@1001 : Record 5964;
@@ -931,6 +909,53 @@
           ToServCommentLine.INSERT;
         UNTIL FromServCommentLine.NEXT = 0;
       FromServCommentLine.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE CopyServHours@13(ToServContractHeader@1001 : Record 5965);
+    VAR
+      FromServHour@1000 : Record 5910;
+      ToServHour@1002 : Record 5910;
+    BEGIN
+      FromServHour.RESET;
+      FromServHour.SETRANGE("Service Contract Type",FromServHour."Service Contract Type"::Quote);
+      FromServHour.SETRANGE("Service Contract No.",ToServContractHeader."Contract No.");
+      IF FromServHour.FINDSET THEN
+        REPEAT
+          ToServHour := FromServHour;
+          ToServHour."Service Contract Type" := FromServHour."Service Contract Type"::Contract;
+          ToServHour."Service Contract No." := ToServContractHeader."Contract No.";
+          ToServHour.INSERT;
+        UNTIL FromServHour.NEXT = 0;
+
+      FromServHour.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE CopyContractServDiscounts@10(FromServContractHeader@1001 : Record 5965;ToServContractHeader@1000 : Record 5965);
+    VAR
+      FromContractServDisc@1003 : Record 5972;
+      ToContractServDisc@1002 : Record 5972;
+    BEGIN
+      FromContractServDisc.RESET;
+      FromContractServDisc.SETRANGE("Contract Type",FromServContractHeader."Contract Type");
+      FromContractServDisc.SETRANGE("Contract No.",FromServContractHeader."Contract No.");
+      IF FromContractServDisc.FINDSET THEN
+        REPEAT
+          ToContractServDisc.COPY(FromContractServDisc);
+          ToContractServDisc."Contract Type" := FromContractServDisc."Contract Type"::Contract;
+          ToContractServDisc."Contract No." := ToServContractHeader."Contract No.";
+          IF ToContractServDisc.INSERT THEN;
+          FromContractServDisc.DELETE;
+        UNTIL FromContractServDisc.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSignContract@9(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSignContractQuote@7(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
     END;
 
     BEGIN

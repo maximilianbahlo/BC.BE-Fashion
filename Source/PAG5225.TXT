@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
                       Name=ShowMatrix;
                       CaptionML=[DEU=&Matrix anzeigen;
                                  ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -47,6 +50,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -60,6 +64,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -83,6 +88,9 @@
                 Name=Cause Of Absence Filter;
                 CaptionML=[DEU=Abwesenheitsgrundfilter;
                            ENU=Cause of Absence Filter];
+                ToolTipML=[DEU=Gibt die Abwesenheitsgründe an, die in der Übersicht berücksichtigt werden sollen.;
+                           ENU=Specifies the absence causes that will be included in the overview.];
+                ApplicationArea=#Advanced;
                 SourceExpr=CauseOfAbsenceFilter;
                 TableRelation="Cause of Absence" }
 
@@ -97,6 +105,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#Advanced;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              SetColumns(SetWanted::Initial);
@@ -110,11 +119,15 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
                                  ENU=Net Change,Balance at Date];
+                ApplicationArea=#Advanced;
                 SourceExpr=QtyType }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column Set];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ColumnSet;
                 Editable=FALSE }
 
@@ -132,6 +145,7 @@
       PKFirstRecInCurrSet@1008 : Text[100];
       CurrSetLength@1004 : Integer;
 
+    [Internal]
     PROCEDURE SetColumns@11(SetWanted@1001 : 'Initial,Previous,Same,Next');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

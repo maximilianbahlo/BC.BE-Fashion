@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Herkunftscode;
                            ENU=Source Code];
+                ToolTipML=[DEU=Gibt die Herkunft an.;
+                           ENU=Specifies the source.];
+                ApplicationArea=#Suite;
                 SourceExpr=CurrentSourceCode;
                 TableRelation="Source Code".Code;
                 OnValidate=VAR
@@ -59,6 +62,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Tabellen-ID für die Kontoart fest, wenn Sie einer Kontenart eine Priorität zuordnen möchten.;
                            ENU=Specifies the table ID for the account type, if you want to prioritize an account type.];
+                ApplicationArea=#Suite;
                 SourceExpr="Table ID";
                 OnValidate=BEGIN
                              TableIDOnAfterValidate;
@@ -69,11 +73,13 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Tabellennamen der Kontenart an, der eine Priorität zugeordnet werden soll.;
                            ENU=Specifies the table name for the account type you wish to prioritize.];
+                ApplicationArea=#Suite;
                 SourceExpr="Table Caption" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Priorität einer Kontenart fest. Die höchste Priorität lautet 1.;
                            ENU=Specifies the priority of an account type, with the highest priority being 1.];
+                ApplicationArea=#Suite;
                 SourceExpr=Priority;
                 OnValidate=BEGIN
                              PriorityOnAfterValidate;
@@ -122,6 +128,7 @@
           ERROR(Text001);
     END;
 
+    [External]
     PROCEDURE SetSourceCode@5(CurrentSourceCode@1000 : Code[20];VAR DefaultDimPriority@1001 : Record 354);
     BEGIN
       WITH DefaultDimPriority DO BEGIN

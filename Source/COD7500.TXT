@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,8 +16,9 @@
   {
     VAR
       DeleteAttributesInheritedFromOldCategoryQst@1000 : TextConst '@@@=%1 - item category code;DEU=Möchten Sie die Attribute löschen, die aus der Artikelkategorie ''%1'' geerbt werden?;ENU=Do you want to delete the attributes that are inherited from item category ''%1''?';
-      DeleteItemInheritedParentCategoryAttributesQst@1001 : TextConst '@@@=%1 - item category code,%2 - item category code;DEU=Mindestens ein Artikel gehört zur Artikelkategorie ''''%1'''', einem untergeordneten Element der Artikelkategorie "%2".\\Möchten Sie die vererbten Artikelattribute für die betreffenden Artikel löschen?;ENU=One or more items belong to item category ''''%1'''', which is a child of item category ''''%2''''.\\Do you want to delete the inherited item attributes for the items in question?';
+      DeleteItemInheritedParentCategoryAttributesQst@1001 : TextConst '@@@=%1 - item category code,%2 - item category code;DEU=Mindestens ein Artikel gehört zur Artikelkategorie "%1", einem untergeordneten Element der Artikelkategorie "%2".\\Möchten Sie die vererbten Artikelattribute für die betreffenden Artikel löschen?;ENU=One or more items belong to item category ''''%1'''', which is a child of item category ''''%2''''.\\Do you want to delete the inherited item attributes for the items in question?';
 
+    [Internal]
     PROCEDURE FindItemsByAttribute@1(VAR FilterItemAttributesBuffer@1001 : Record 7506) ItemFilter : Text;
     VAR
       ItemAttributeValueMapping@1003 : Record 7505;
@@ -50,6 +51,7 @@
       ItemFilter := CurrentItemFilter;
     END;
 
+    [External]
     PROCEDURE FindItemsByAttributes@50(VAR FilterItemAttributesBuffer@1001 : Record 7506;VAR TempFilteredItem@1004 : TEMPORARY Record 27);
     VAR
       ItemAttributeValueMapping@1003 : Record 7505;
@@ -137,6 +139,7 @@
       ItemAttributeValueMapping.SETRANGE("No.");
     END;
 
+    [External]
     PROCEDURE GetItemNoFilterText@12(VAR TempFilteredItem@1000 : TEMPORARY Record 27;VAR ParameterCount@1004 : Integer) FilterText : Text;
     VAR
       NextItem@1002 : Record 27;
@@ -180,6 +183,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InheritAttributesFromItemCategory@13(Item@1007 : Record 27;NewItemCategoryCode@1002 : Code[20];OldItemCategoryCode@1003 : Code[20]);
     VAR
       TempItemAttributeValueToInsert@1005 : TEMPORARY Record 7501;
@@ -199,6 +203,7 @@
         InsertItemAttributeValueMapping(Item,TempItemAttributeValueToInsert);
     END;
 
+    [External]
     PROCEDURE UpdateCategoryAttributesAfterChangingParentCategory@2(ItemCategoryCode@1000 : Code[20];NewParentItemCategory@1001 : Code[20];OldParentItemCategory@1002 : Code[20]);
     VAR
       TempNewParentItemAttributeValue@1007 : TEMPORARY Record 7501;
@@ -234,6 +239,7 @@
         UNTIL TempFirstItemAttributeValue.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DeleteItemAttributeValueMapping@29(Item@1002 : Record 27;VAR TempItemAttributeValueToRemove@1000 : TEMPORARY Record 7501);
     VAR
       ItemAttributeValueMapping@1001 : Record 7505;
@@ -267,6 +273,7 @@
         UNTIL TempItemAttributeValueToInsert.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateCategoryItemsAttributeValueMapping@4(VAR TempNewItemAttributeValue@1003 : TEMPORARY Record 7501;VAR TempOldItemAttributeValue@1002 : TEMPORARY Record 7501;ItemCategoryCode@1004 : Code[20];OldItemCategoryCode@1005 : Code[20]);
     VAR
       TempItemAttributeValueToInsert@1001 : TEMPORARY Record 7501;
@@ -286,6 +293,7 @@
         InsertCategoryItemsAttributeValueMapping(TempItemAttributeValueToInsert,ItemCategoryCode);
     END;
 
+    [External]
     PROCEDURE DeleteCategoryItemsAttributeValueMapping@8(VAR TempItemAttributeValueToRemove@1000 : TEMPORARY Record 7501;CategoryCode@1002 : Code[20]);
     VAR
       Item@1003 : Record 27;
@@ -304,6 +312,7 @@
         UNTIL ItemCategory.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertCategoryItemsAttributeValueMapping@7(VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501;CategoryCode@1002 : Code[20]);
     VAR
       Item@1003 : Record 27;
@@ -322,6 +331,7 @@
         UNTIL ItemCategory.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertCategoryItemsBufferedAttributeValueMapping@10(VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501;VAR TempInsertedItemAttributeValueMapping@1004 : TEMPORARY Record 7505;CategoryCode@1002 : Code[20]);
     VAR
       Item@1003 : Record 27;
@@ -358,6 +368,7 @@
         UNTIL TempItemAttributeValueToInsert.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SearchCategoryItemsForAttribute@3(CategoryCode@1002 : Code[20];AttributeID@1003 : Integer) : Boolean;
     VAR
       Item@1001 : Record 27;
@@ -380,6 +391,14 @@
           IF SearchCategoryItemsForAttribute(ItemCategory.Code,AttributeID) THEN
             EXIT(TRUE);
         UNTIL ItemCategory.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE DoesValueExistInItemAttributeValues@14(Text@1001 : Text[250];VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
+    BEGIN
+      ItemAttributeValue.RESET;
+      ItemAttributeValue.SETFILTER(Value,'@' + Text);
+      EXIT(ItemAttributeValue.FINDSET);
     END;
 
     BEGIN

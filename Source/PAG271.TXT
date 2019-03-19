@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,34 +26,40 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen dieses Buch.-Blatts an.;
                            ENU=Specifies the name of this journal.];
+                ApplicationArea=#Jobs;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Vorlage zur leichteren Identifizierung an.;
                            ENU=Specifies a description of the template for easy identification.];
+                ApplicationArea=#Jobs;
                 SourceExpr=Description }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob dieses Buch.-Blatt wiederkehrende Posten enthalten wird.;
                            ENU=Specifies if this journal will contain recurring entries.];
+                ApplicationArea=#Jobs;
                 SourceExpr=Recurring;
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit der Buch.-Blattvorlage verknüpft ist.;
-                           ENU=Specifies the source code that is linked to the journal template.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Ursachencode an, der in die Buch.-Blattzeilen eingefügt wird.;
-                           ENU=Specifies a reason code that is inserted on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Seitenzahl an, die angezeigt werden soll, wenn der Benutzer dieses Buch.-Blatt auswählt.;
-                           ENU=Specifies the number of the page that you want to be displayed when the user selects this journal.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -61,6 +67,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Testbericht an, der gedruckt wird, wenn Sie auf der Registerkarte "Aktionen" in der Buchungsgruppe die Option "Testbericht" auswählen.;
                            ENU=Specifies the test report that is printed when, on the Actions tab in the Posting group, you choose Test Report.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Test Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -68,13 +75,15 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Buchungsbericht an, der diesem Buch.-Blatt zugeordnet werden soll.;
                            ENU=Specifies the posting report that you want associated with this journal.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Posting Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass bei jeder Buchung von Posten in diesem Buch.-Blatt ein aktualisierter Buchungsbericht gedruckt wird.;
-                           ENU=Specifies that an updated posting report is printed each time entries in this journal are posted.];
+                ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
+                           ENU=Specifies whether a report is printed automatically when you post.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Force Posting Report";
                 Visible=FALSE }
 

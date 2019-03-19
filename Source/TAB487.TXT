@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InitSetupPage@3(PageID@1001 : Integer);
     BEGIN
       IF GET(USERID,"Object Type"::Page,PageID) THEN
@@ -54,6 +55,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE InitSetupCU@2(CodeunitID@1000 : Integer);
     BEGIN
       IF GET(USERID,"Object Type"::Codeunit,CodeunitID) THEN
@@ -69,6 +71,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE SaveSetupPage@4(BusChartUserSetup@1000 : Record 487;PageID@1001 : Integer);
     BEGIN
       IF NOT GET(USERID,"Object Type"::Page,PageID) THEN
@@ -77,6 +80,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SaveSetupCU@5(BusChartUserSetup@1001 : Record 487;CodeunitID@1000 : Integer);
     BEGIN
       IF NOT GET(USERID,"Object Type"::Codeunit,CodeunitID) THEN

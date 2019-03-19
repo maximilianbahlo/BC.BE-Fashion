@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       TempSelectedDim2@1004 : TEMPORARY Record 369;
       TempSelectedDim3@1005 : TEMPORARY Record 369;
 
+    [External]
     PROCEDURE GetSelectedDim@2(VAR SelectedDim@1000 : Record 369);
     BEGIN
       CLEAR(TempSelectedDim);
@@ -33,6 +34,7 @@
         UNTIL SelectedDim.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetDimensions@4(VAR DimBuf@1000 : Record 360);
     BEGIN
       IF TempSelectedDim2.FIND('-') THEN
@@ -43,6 +45,7 @@
         UNTIL TempSelectedDim2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckFAAllocDim@5(VAR FAAlloc@1000 : Record 5615;DimSetID@1002 : Integer);
     VAR
       DimMgt@1001 : Codeunit 408;
@@ -65,6 +68,7 @@
           DimMgt.GetDimValuePostingErr);
     END;
 
+    [External]
     PROCEDURE GetFALedgEntryDimID@1(Type@1000 : Integer;DimSetID@1001 : Integer);
     VAR
       DimSetEntry@1002 : Record 480;
@@ -100,6 +104,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestEqualFALedgEntryDimID@3(DimSetID@1000 : Integer) : Boolean;
     BEGIN
       GetFALedgEntryDimID(1,DimSetID);

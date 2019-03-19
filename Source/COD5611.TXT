@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,7 @@
       Text008@1052 : TextConst 'DEU="%1 darf nicht zusammen mit %2 = %3 für %4 verwendet werden.";ENU="%1 must not be used together with %2 = %3 for %4."';
       Year365Days@1053 : Boolean;
 
+    [External]
     PROCEDURE Calculate@1(VAR DeprAmount@1000 : Decimal;VAR NumberOfDays4@1001 : Integer;FANo@1002 : Code[20];DeprBookCode2@1003 : Code[10];UntilDate2@1004 : Date;EntryAmounts2@1005 : ARRAY [4] OF Decimal;DateFromProjection2@1006 : Date;DaysInPeriod2@1007 : Integer);
     VAR
       i@1008 : Integer;

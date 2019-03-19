@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
                       Name=Start;
                       CaptionML=[DEU=Starten;
                                  ENU=Start];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       Enabled=NOT CodeCoverageRunning;
                       PromotedIsBig=Yes;
@@ -82,6 +83,9 @@
                       Name=Refresh;
                       CaptionML=[DEU=Aktualisieren;
                                  ENU=Refresh];
+                      ToolTipML=[DEU=Die Seite aktualisieren.;
+                                 ENU=Refresh the page.];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       Enabled=CodeCoverageRunning;
                       PromotedIsBig=Yes;
@@ -95,6 +99,7 @@
                       Name=Stop;
                       CaptionML=[DEU=Stopp;
                                  ENU=Stop];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       Enabled=CodeCoverageRunning;
                       PromotedIsBig=Yes;
@@ -113,6 +118,7 @@
                       Name=Load objects;
                       CaptionML=[DEU=Objekte laden;
                                  ENU=Load objects];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=AddContacts;
@@ -124,6 +130,7 @@
       { 21      ;1   ;Action    ;
                       CaptionML=[DEU=Landesobjekte laden;
                                  ENU=Load country objects];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=AddContacts;
@@ -141,6 +148,7 @@
                       Name=DeleteNonMarked;
                       CaptionML=[DEU=Zeilen für nicht markierte Objekte löschen;
                                  ENU=Delete Lines for Non-Marked Objects];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Delete;
@@ -156,6 +164,7 @@
                       Name=Export to XML;
                       CaptionML=[DEU=In XML exportieren;
                                  ENU=Export to XML];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Export;
@@ -173,6 +182,9 @@
                       Name=Backup/Restore;
                       CaptionML=[DEU=Sichern/Wiederherstellen;
                                  ENU=Backup/Restore];
+                      ToolTipML=[DEU=Datenbank sichern oder wiederherstellen.;
+                                 ENU=Back up or restore the database.];
+                      ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Export;
@@ -197,6 +209,9 @@
                 Name=ObjectIdFilter;
                 CaptionML=[DEU=Object-ID-Filter;
                            ENU=Object Id Filter];
+                ToolTipML=[DEU=Gibt den Objekt-ID-Filter an, der bei der Nachverfolgung der Teile des Codes angewendet wird, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the object ID filter that applies when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=ObjectIdFilter;
                 OnValidate=BEGIN
                              SETFILTER("Object ID",ObjectIdFilter);
@@ -209,6 +224,9 @@
                 Name=ObjectTypeFilter;
                 CaptionML=[DEU=Objekttypfilter;
                            ENU=Object Type Filter];
+                ToolTipML=[DEU=Gibt den Objekttypfilter an, der bei der Nachverfolgung der Teile des Codes angewendet wird, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the object type filter that applies when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=ObjectTypeFilter;
                 OnValidate=BEGIN
                              SETFILTER("Object Type",ObjectTypeFilter);
@@ -221,6 +239,9 @@
                 Name=RequiredCoverage;
                 CaptionML=[DEU=Erforderliche Deckung in %;
                            ENU=Required Coverage %];
+                ToolTipML=[DEU=Gibt an, inwieweit der Code der Anwendung durch Tests abgedeckt wird.;
+                           ENU=Specifies the extent to which the application code is covered by tests.];
+                ApplicationArea=#All;
                 SourceExpr=RequiredCoveragePercent;
                 OnValidate=BEGIN
                              CurrPage.UPDATE(FALSE);
@@ -231,6 +252,9 @@
                 Name=TotalNoofLines;
                 CaptionML=[DEU=Anzahl Zeilen gesamt;
                            ENU=Total # Lines];
+                ToolTipML=[DEU=Gibt die Gesamtanzahl von Zeilen bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the total number of lines, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=TotalNoofLines;
                 Editable=FALSE }
 
@@ -238,6 +262,9 @@
                 Name=TotalCoveragePercent;
                 CaptionML=[DEU=Gesamtabdeckung in %;
                            ENU=Total Coverage %];
+                ToolTipML=[DEU=Gibt an, inwieweit der Code der Anwendung durch Tests abgedeckt wird.;
+                           ENU=Specifies the extent to which the application code is covered by tests.];
+                ApplicationArea=#All;
                 DecimalPlaces=2:2;
                 SourceExpr=TotalCoveragePercent;
                 Editable=FALSE }
@@ -254,12 +281,18 @@
                 Name=CodeLine;
                 CaptionML=[DEU=Code;
                            ENU=Code];
+                ToolTipML=[DEU=Gibt an, welcher Teil des Anwendungscodes während der Testaktivität ausgeführt wurde.;
+                           ENU=Specifies which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=CodeLine }
 
     { 6   ;2   ;Field     ;
                 Name=CoveragePercent;
                 CaptionML=[DEU=Abdeckung in %;
                            ENU=Coverage %];
+                ToolTipML=[DEU=Gibt den Prozentsatz an, der auf die Code Coverage-Zeile angewendet wird.;
+                           ENU=Specifies the percentage applied to the code coverage line.];
+                ApplicationArea=#All;
                 SourceExpr=CoveragePercent;
                 StyleExpr=CoveragePercentStyle }
 
@@ -267,48 +300,72 @@
                 Name=LineType;
                 CaptionML=[DEU=Zeilenart;
                            ENU=Line Type];
+                ToolTipML=[DEU=Gibt den Zeilentyp bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the line type, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr="Line Type" }
 
     { 3   ;2   ;Field     ;
                 Name=ObjectType;
                 CaptionML=[DEU=Objektart;
                            ENU=Object Type];
+                ToolTipML=[DEU=Gibt durchschnittliche Abdeckung aller Codezeilen innerhalb des Objekts bei der Nachverfolgung der Teile des Codes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the average coverage of all code lines inside the object, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr="Object Type" }
 
     { 4   ;2   ;Field     ;
                 Name=ObjectID;
                 CaptionML=[DEU=Objekt-ID;
                            ENU=Object ID];
+                ToolTipML=[DEU=Gibt die ID des Objekts an.;
+                           ENU=Specifies the ID of the object.];
+                ApplicationArea=#All;
                 SourceExpr="Object ID" }
 
     { 5   ;2   ;Field     ;
                 Name=LineNo;
                 CaptionML=[DEU=Zeilennr.;
                            ENU=Line No.];
+                ToolTipML=[DEU=Gibt die Zeilennummer bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the line number, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr="Line No." }
 
     { 20  ;2   ;Field     ;
                 Name=NoofLines;
                 CaptionML=[DEU=Anzahl Zeilen;
                            ENU=No. of Lines];
+                ToolTipML=[DEU=Gibt die Anzahl an Zeilen bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the number of lines, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=NoofLines }
 
     { 8   ;2   ;Field     ;
                 Name=No. of Hits;
                 CaptionML=[DEU=Trefferanzahl;
                            ENU=No. of Hits];
+                ToolTipML=[DEU=Gibt die Anzahl der Treffer bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the number of hits, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr="No. of Hits" }
 
     { 28  ;2   ;Field     ;
                 Name=LinesHit;
                 CaptionML=[DEU=Anzahl übereinstimmender Zeilen;
                            ENU=No. of Hit Lines];
+                ToolTipML=[DEU=Gibt die Anzahl der Trefferzeilen bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the number of hit lines, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=LinesHit }
 
     { 27  ;2   ;Field     ;
                 Name=LinesNotHit;
                 CaptionML=[DEU=Anzahl übersprungener Zeilen;
                            ENU=No. of Skipped Lines];
+                ToolTipML=[DEU=Gibt die Anzahl der übersprungenen Zeilen bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the number of skipped lines, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=LinesNotHit }
 
   }

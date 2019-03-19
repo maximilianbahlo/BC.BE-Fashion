@@ -1,20 +1,20 @@
-﻿OBJECT Page 5096 To-do List
+﻿OBJECT Page 5096 Task List
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Aufgabenübersicht;
-               ENU=To-do List];
+    CaptionML=[DEU=Aufgabenliste;
+               ENU=Task List];
     SourceTable=Table5080;
     DataCaptionExpr=Caption;
     PageType=List;
-    CardPageID=To-do Card;
+    CardPageID=Task Card;
     OnFindRecord=BEGIN
                    RecordsFound := FIND(Which);
                    EXIT(RecordsFound);
@@ -33,15 +33,16 @@
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 31      ;1   ;ActionGroup;
-                      Name=Todo;
-                      CaptionML=[DEU=Auf&gabe;
-                                 ENU=To-&do];
+                      Name=Task;
+                      CaptionML=[DEU=Aufgabe;
+                                 ENU=Task];
                       Image=Task }
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkung;
                                  ENU=Co&mment];
                       ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
                                  ENU=View or add comments.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(To-do),
                                   No.=FIELD(Organizer To-do No.),
@@ -52,7 +53,8 @@
                       CaptionML=[DEU=Aktivit&ätenprotokollposten;
                                  ENU=Interaction Log E&ntries];
                       ToolTipML=[DEU=Zeigt Aktivitätenprotokollposten für die Aufgabe an.;
-                                 ENU=View interaction log entries for the to-do.];
+                                 ENU=View interaction log entries for the task.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5076;
                       RunPageView=SORTING(To-do No.);
                       RunPageLink=To-do No.=FIELD(Organizer To-do No.);
@@ -61,7 +63,8 @@
                       CaptionML=[DEU=Zurückgestellte &Aktivitäten;
                                  ENU=Postponed &Interactions];
                       ToolTipML=[DEU=Zeigt zurückgestellte Aktivitäten für die Aufgabe an.;
-                                 ENU=View postponed interactions for the to-do.];
+                                 ENU=View postponed interactions for the task.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5082;
                       RunPageView=SORTING(To-do No.);
                       RunPageLink=To-do No.=FIELD(Organizer To-do No.);
@@ -71,12 +74,13 @@
                                  ENU=A&ttendee Scheduling];
                       ToolTipML=[DEU=Zeigt den Status einer geplanten Besprechung an.;
                                  ENU=View the status of a scheduled meeting.];
+                      ApplicationArea=#Advanced;
                       Image=ProfileCalender;
                       OnAction=VAR
-                                 Todo@1001 : Record 5080;
+                                 Task@1001 : Record 5080;
                                BEGIN
-                                 Todo.GET("Organizer To-do No.");
-                                 PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Todo)
+                                 Task.GET("Organizer To-do No.");
+                                 PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Task);
                                END;
                                 }
       { 1900000004;0 ;ActionContainer;
@@ -88,23 +92,26 @@
       { 46      ;2   ;Action    ;
                       CaptionML=[DEU=Aktionen zuordnen;
                                  ENU=Assign Activities];
-                      ToolTipML=[DEU=Zeigt alle Aufgaben an, die Verkäufern und Teams zugewiesen wurden. Eine Aufgabe kann darin bestehen, Besprechungen zu organisieren, Anrufe zu tätigen usw.;
-                                 ENU=View all the to-dos that have been assigned to salespeople and teams. A to-do can be organizing meetings, making phone calls, and so on.];
+                      ToolTipML=[DEU=Zeigt alle Aufgaben an, die Verkäufern und Teams zugewiesen wurden. Eine Aufgabe kann zum Beispiel darin bestehen, Besprechungen zu organisieren oder Anrufe zu tätigen.;
+                                 ENU=View all the tasks that have been assigned to salespeople and teams. A task can be organizing meetings, making phone calls, and so on.];
+                      ApplicationArea=#RelationshipMgmt;
                       Image=Allocate;
                       OnAction=VAR
-                                 TempToDo@1001 : TEMPORARY Record 5080;
+                                 TempTask@1001 : TEMPORARY Record 5080;
                                BEGIN
-                                 TempToDo.AssignActivityFromToDo(Rec);
+                                 TempTask.AssignActivityFromTask(Rec);
                                END;
                                 }
       { 42      ;2   ;Action    ;
+                      Name=MakePhoneCall;
                       CaptionML=[DEU=&Telefonverbindung herstellen;
                                  ENU=Make &Phone Call];
                       ToolTipML=[DEU=Ruft den ausgewählten Kontakt an.;
                                  ENU=Call the selected contact.];
+                      ApplicationArea=#Advanced;
                       Image=Calls;
                       OnAction=VAR
-                                 SegLine@1001 : Record 5077;
+                                 TempSegmentLine@1001 : TEMPORARY Record 5077;
                                  ContactNo@1002 : Code[10];
                                  ContCompanyNo@1003 : Code[10];
                                BEGIN
@@ -121,40 +128,39 @@
                                      ERROR(Text004);
                                    ERROR(Text005);
                                  END;
-                                 SegLine."To-do No." := "No.";
-                                 SegLine."Contact No." := ContactNo;
-                                 SegLine."Contact Company No." := ContCompanyNo;
-                                 SegLine."Campaign No." := "Campaign No.";
-
-                                 SegLine.CreateCall;
+                                 TempSegmentLine."To-do No." := "No.";
+                                 TempSegmentLine."Contact No." := ContactNo;
+                                 TempSegmentLine."Contact Company No." := ContCompanyNo;
+                                 TempSegmentLine."Campaign No." := "Campaign No.";
+                                 TempSegmentLine."Salesperson Code" := "Salesperson Code";
+                                 TempSegmentLine.CreatePhoneCall;
                                END;
                                 }
       { 33      ;1   ;Action    ;
-                      CaptionML=[DEU=Aufgabe &erstellen;
-                                 ENU=&Create To-do];
-                      ToolTipML=[DEU=Erstellt eine neue Aufgabe.;
-                                 ENU=Create a new to-do.];
+                      CaptionML=[DEU=&Aufgabe erstellen;
+                                 ENU=&Create Task];
+                      ToolTipML=[DEU=Zum Erstellen einer neuen Aufgabe.;
+                                 ENU=Create a new task.];
                       ApplicationArea=#RelationshipMgmt;
                       Promoted=Yes;
                       Image=NewToDo;
                       PromotedCategory=Process;
                       OnAction=VAR
-                                 TempToDo@1001 : TEMPORARY Record 5080;
+                                 TempTask@1001 : TEMPORARY Record 5080;
                                BEGIN
-                                 TempToDo.CreateToDoFromToDo(Rec);
+                                 TempTask.CreateTaskFromTask(Rec);
                                END;
                                 }
       { 1034    ;1   ;Action    ;
                       CaptionML=[DEU=Organisatoraufgabe bearbeiten;
-                                 ENU=Edit Organizer To-Do];
-                      ToolTipML=[DEU=Zeigt allgemeine Informationen über die Aufgaben an wie Art, Beschreibung, Priorität und Status der Aufgabe sowie welchem Verkäufer oder welchem Team die Aufgabe zugewiesen ist.;
-                                 ENU=View general information about the to-dos such as type, description, priority and status of the to-do, as well as the salesperson or team the to-do is assigned to.];
+                                 ENU=Edit Organizer Task];
+                      ToolTipML=[DEU=Zeigt allgemeine Informationen über die Aufgaben an wie Art, Beschreibung, Priorität und Status der Aufgabe sowie, welchem Verkäufer oder welchem Team die Aufgabe zugewiesen ist.;
+                                 ENU=View general information about the task such as type, description, priority and status of the task, as well as the salesperson or team the task is assigned to.];
                       ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5098;
                       RunPageLink=No.=FIELD(Organizer To-do No.);
                       Promoted=No;
-                      Image=Edit;
-                      PromotedCategory=Process }
+                      Image=Edit }
     }
   }
   CONTROLS
@@ -168,76 +174,78 @@
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Aufgabe geschlossen ist.;
-                           ENU=Specifies that the to-do is closed.];
+                           ENU=Specifies that the task is closed.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Closed }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe beginnen soll. Es gibt bestimmte Regeln für die Eingabe von Datumsangaben. Diese finden Sie unter "Vorgehensweise: Eingeben von Datums- und Uhrzeitwerten".;
-                           ENU=Specifies the date when the to-do should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
+                           ENU=Specifies the date when the task should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Date }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
-                           ENU=Specifies the type of the to-do.];
+                           ENU=Specifies the type of the task.];
+                OptionCaptionML=[DEU=" ,,Telefonanruf";
+                                 ENU=" ,,Phone Call"];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Type }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Aufgabe an.;
-                           ENU=Specifies the description of the to-do.];
+                           ENU=Specifies the description of the task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Priorität der Aufgabe an. Es sind drei Optionen verfügbar:;
-                           ENU=Specifies the priority of the to-do. There are three options:];
+                ToolTipML=[DEU=Gibt die Priorität der Aufgabe an.;
+                           ENU=Specifies the priority of the task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Priority }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Aufgabe an. Es sind fünf Optionen verfügbar: "Nicht begonnen", "In Bearbeitung", "Abgeschlossen", "Wartet" und "Zurückgestellt".;
-                           ENU=Specifies the status of the to-do. There are five options: Not Started, In Progress, Completed, Waiting and Postponed.];
+                           ENU=Specifies the status of the task. There are five options: Not Started, In Progress, Completed, Waiting and Postponed.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Status }
 
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Aufgabe des Organisators an. Dieses Feld kann nicht bearbeitet werden.;
-                           ENU=Specifies the number of the organizer's to-do. The field is not editable.];
+                           ENU=Specifies the number of the organizer's task. The field is not editable.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Organizer To-do No." }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe geschlossen wurde.;
-                           ENU=Specifies the date the to-do was closed.];
+                           ENU=Specifies the date the task was closed.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Date Closed" }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Aufgabe storniert wurde.;
-                           ENU=Specifies that the to-do has been canceled.];
+                           ENU=Specifies that the task has been canceled.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Canceled }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Aufgabe eine Bemerkung zugewiesen wurde.;
-                           ENU=Specifies that a comment has been assigned to the to-do.];
-                ApplicationArea=#RelationshipMgmt;
+                           ENU=Specifies that a comment has been assigned to the task.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kontakts an, der mit der Aufgabe verknüpft ist.;
-                           ENU=Specifies the number of the contact linked to the to-do.];
+                           ENU=Specifies the number of the contact linked to the task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contact No.";
                 OnLookup=VAR
-                           Todo@1000 : Record 5080;
+                           Task@1000 : Record 5080;
                            Cont@1004 : Record 5050;
                          BEGIN
                            IF Type = Type::Meeting THEN BEGIN
-                             Todo.SETRANGE("No.","No.");
-                             PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Todo);
+                             Task.SETRANGE("No.","No.");
+                             PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Task);
                            END ELSE BEGIN
                              IF Cont.GET("Contact No.") THEN;
                              IF PAGE.RUNMODAL(0,Cont) = ACTION::LookupOK THEN;
@@ -247,37 +255,38 @@
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kontaktnummer des Unternehmens an, für das der Kontakt arbeitet, auf den sich die Aufgabe bezieht.;
-                           ENU=Specifies the contact number of the company for which the contact involved in the to-do works.];
+                           ENU=Specifies the contact number of the company for which the contact involved in the task works.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contact Company No.";
                 Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the salesperson assigned to the to-do.];
+                           ENU=Specifies the code of the salesperson assigned to the task.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Salesperson Code" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Teams an, dem die Aufgabe zugewiesen ist.;
-                           ENU=Specifies the code of the team to which the to-do is assigned.];
+                           ENU=Specifies the code of the team to which the task is assigned.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Team Code" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der die Aufgabe verknüpft ist.;
-                           ENU=Specifies the number of the campaign to which the to-do is linked.];
+                           ENU=Specifies the number of the campaign to which the task is linked.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No." }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Verkaufschance an, mit der die Aufgabe verknüpft ist.;
-                           ENU=Specifies the number of the opportunity to which the to-do is linked.];
+                           ENU=Specifies the number of the opportunity to which the task is linked.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Opportunity No." }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Aufgabe an.;
-                           ENU=Specifies the number of the to-do.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="No." }
 
@@ -288,14 +297,14 @@
                 CaptionML=[DEU=Kontaktname;
                            ENU=Contact Name];
                 ToolTipML=[DEU=Gibt den Namen des Kontakts an, dem diese Aufgabe zugewiesen wurde.;
-                           ENU=Specifies the name of the contact to which this to-do has been assigned.];
+                           ENU=Specifies the name of the contact to which this task has been assigned.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contact Name" }
 
     { 58  ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Unternehmens an, für das der Kontakt arbeitet, auf den sich die Aufgabe bezieht.;
-                           ENU=Specifies the name of the company for which the contact involved in the to-do works.];
+                           ENU=Specifies the name of the company for which the contact involved in the task works.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Contact Company Name" }
 
@@ -318,7 +327,7 @@
     VAR
       Cont@1000 : Record 5050;
       Contact1@1009 : Record 5050;
-      SalesPurchPerson@1001 : Record 13;
+      Salesperson@1001 : Record 13;
       Campaign@1002 : Record 5071;
       Team@1003 : Record 5083;
       Opp@1004 : Record 5092;
@@ -326,8 +335,8 @@
       RecordsFound@1008 : Boolean;
       Text000@1007 : TextConst 'DEU=(Mehrere);ENU=(Multiple)';
       Text001@1006 : TextConst 'DEU=unbenannt;ENU=untitled';
-      Text004@1010 : TextConst 'DEU=Für diese Aufgabe kann nur innerhalb des Teilnehmerplanungsfensters eine Telefonverbindung hergestellt werden.;ENU=The Make Phone Call function for this to-do is available only on the Attendee Scheduling window.';
-      Text005@1011 : TextConst 'DEU=Sie müssen eine Aufgabe zusammen mit einem dieser Aufgabe zugewiesenen Kontakt auswählen, bevor Sie eine Telefonverbindung herstellen können.;ENU=You must select a to-do with a contact assigned to it before you can use the Make Phone Call function.';
+      Text004@1010 : TextConst 'DEU=Für diese Aufgabe kann nur innerhalb des Teilnehmerplanungsfensters eine Telefonverbindung hergestellt werden.;ENU=The Make Phone Call function for this task is available only on the Attendee Scheduling window.';
+      Text005@1011 : TextConst 'DEU=Sie müssen eine Aufgabe zusammen mit einem dieser Aufgabe zugewiesenen Kontakt auswählen, bevor Sie eine Telefonverbindung herstellen können.;ENU=You must select a task with a contact assigned to it before you can use the Make Phone Call function.';
 
     LOCAL PROCEDURE Caption@1() : Text[260];
     VAR
@@ -340,8 +349,8 @@
       END;
       IF Cont.GET(GETFILTER("Contact No.")) THEN
         CaptionStr := COPYSTR(CaptionStr + ' ' + Cont."No." + ' ' + Cont.Name,1,MAXSTRLEN(CaptionStr));
-      IF SalesPurchPerson.GET(GETFILTER("Salesperson Code")) THEN
-        CaptionStr := COPYSTR(CaptionStr + ' ' + SalesPurchPerson.Code + ' ' + SalesPurchPerson.Name,1,MAXSTRLEN(CaptionStr));
+      IF Salesperson.GET(GETFILTER("Salesperson Code")) THEN
+        CaptionStr := COPYSTR(CaptionStr + ' ' + Salesperson.Code + ' ' + Salesperson.Name,1,MAXSTRLEN(CaptionStr));
       IF Team.GET(GETFILTER("Team Code")) THEN
         CaptionStr := COPYSTR(CaptionStr + ' ' + Team.Code + ' ' + Team.Name,1,MAXSTRLEN(CaptionStr));
       IF Campaign.GET(GETFILTER("Campaign No.")) THEN

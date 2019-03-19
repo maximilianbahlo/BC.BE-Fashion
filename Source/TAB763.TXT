@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -106,6 +106,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDefaultChartType@2() : Integer;
     BEGIN
       EXIT("Chart Type"::Column);

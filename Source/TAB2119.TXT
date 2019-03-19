@@ -1,0 +1,44 @@
+﻿OBJECT Table 2119 O365 Payment Service Logo
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Zahlungsverkehr-Logo;
+               ENU=O365 Payment Service Logo];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Postennr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Payment Service ID  ;Integer       ;CaptionML=[DEU=Zahlungsverkehr-ID;
+                                                              ENU=Payment Service ID] }
+    { 4   ;   ;Media Resources Ref ;Code50        ;CaptionML=[DEU=Medienressourcen-Ref.;
+                                                              ENU=Media Resources Ref] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE FindO365Logo@1(PaymentReportingArgument@1000 : Record 1062) : Boolean;
+    BEGIN
+      SETRANGE("Payment Service ID",PaymentReportingArgument."Payment Service ID");
+      EXIT(FINDFIRST);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

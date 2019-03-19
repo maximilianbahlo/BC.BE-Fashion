@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,14 +25,14 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die aktuelle Buchungsgruppe für die Konvertierung des MwSt.-Satzes fest.;
-                           ENU=Specifies the current posting group for VAT rate change conversion.];
+                ToolTipML=[DEU=Gibt die aktuelle allgemeine Produktbuchungsgruppe an, die im Zusammenhang mit der Konvertierung des MwSt.-Satzes geändert wird.;
+                           ENU=Specifies the current general product posting group that will be changed in connection with the VAT rate conversion.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="From Code" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die neue Buchungsgruppe für die Konvertierung des MwSt.-Satzes fest.;
-                           ENU=Specifies the new posting group for VAT rate change conversion.];
+                ToolTipML=[DEU=Gibt die neue allgemeine Produktbuchungsgruppe an, die aus der Konvertierung des MwSt.-Satzes entsteht.;
+                           ENU=Specifies the new general product posting group that will result from the conversion in connection with the VAT rate conversion.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="To Code" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -78,6 +78,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetGLBalAccountType@1() : Integer;
     VAR
       GenJnlLine@1000 : Record 81;
@@ -91,6 +92,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateMandatoryFields@7(ShowError@1001 : Boolean) : Boolean;
     VAR
       GenJnlBatch@1000 : Record 232;

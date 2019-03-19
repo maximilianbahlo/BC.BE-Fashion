@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -99,11 +99,17 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum der Periode an, ab dem Scheckposten vorgeschlagen werden sollen. Die Stapelverarbeitung berücksichtigt alle Posten ab diesem Datum bis zum Enddatum.;
+                             ENU=Specifies the first date of the period from which the check ledger entries are suggested. The batch job includes all entries from this date to the ending date.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum der Periode an, bis zu dem Scheckposten vorgeschlagen werden sollen. Die Stapelverarbeitung berücksichtigt alle Posten vom Startdatum bis zu diesem Datum.;
+                             ENU=Specifies the last date of the period from which the check ledger entries are suggested. The batch job includes all entries from the starting date to this date.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
     }

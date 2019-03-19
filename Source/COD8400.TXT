@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SaveSetSingleTable@2(RecordsVariant@1000 : Variant) : Integer;
     VAR
       TempRecordSetBuffer@1009 : TEMPORARY Record 8402;
@@ -44,6 +45,7 @@
       EXIT(SaveSet(TempRecordSetBuffer));
     END;
 
+    [External]
     PROCEDURE SaveSet@6(VAR TempRecordSetBuffer@1000 : TEMPORARY Record 8402) SetID : Integer;
     VAR
       RecordSetTree@1008 : Record 8401;
@@ -90,6 +92,7 @@
       TempRecordSetBuffer.COPY(TempCurrentRecordSetBuffer);
     END;
 
+    [External]
     PROCEDURE GetSet@1(VAR TempRecordSetBuffer@1000 : TEMPORARY Record 8402;SetID@1001 : Integer);
     VAR
       TempUnsortedRecordSetBuffer@1007 : TEMPORARY Record 8402;
@@ -127,6 +130,7 @@
       UNTIL TempUnsortedRecordSetBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RenameRecord@4(RecRef@1001 : RecordRef;xRecRef@1000 : RecordRef);
     VAR
       RecordSetTree@1002 : Record 8401;

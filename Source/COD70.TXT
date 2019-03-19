@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,8 +35,8 @@
       ChargeBase@1007 : Decimal;
       CurrencyDate@1009 : Date;
       UpdateHeader@1010 : Boolean;
-      DoNotCreateServiceCharge@1005 : Boolean;
 
+    [Internal]
     PROCEDURE CalculateInvoiceDiscount@1(VAR PurchHeader@1000 : Record 38;VAR PurchLine2@1001 : Record 39);
     VAR
       TempVATAmountLine@1002 : TEMPORARY Record 290;
@@ -92,11 +92,7 @@
           PurchHeader."Invoice Disc. Code",PurchHeader."Currency Code",CurrencyDate,ChargeBase);
 
         IF VendInvDisc."Service Charge" <> 0 THEN BEGIN
-          VendPostingGr.TESTFIELD("Service Charge Acc.");
-          IF PurchHeader."Currency Code" = '' THEN
-            Currency.InitRoundingPrecision
-          ELSE
-            Currency.GET(PurchHeader."Currency Code");
+          Currency.Initialize(PurchHeader."Currency Code");
           IF UpdateHeader THEN
             PurchLine2.SetPurchHeader(PurchHeader);
           IF NOT TempServiceChargeLine.ISEMPTY THEN BEGIN
@@ -111,8 +107,36 @@
             ELSE
               PurchLine2.VALIDATE("Direct Unit Cost",VendInvDisc."Service Charge");
             PurchLine2.MODIFY;
-          END ELSE
-            CreateServiceChargeLine(PurchHeader,PurchLine2);
+          END ELSE BEGIN
+            PurchLine2.RESET;
+            PurchLine2.SETRANGE("Document Type","Document Type");
+            PurchLine2.SETRANGE("Document No.","Document No.");
+            PurchLine2.FIND('+');
+            PurchLine2.INIT;
+            IF UpdateHeader THEN
+              PurchLine2.SetPurchHeader(PurchHeader);
+            PurchLine2."Line No." := PurchLine2."Line No." + 10000;
+            PurchLine2.Type := PurchLine2.Type::"G/L Account";
+            PurchLine2.VALIDATE("No.",VendPostingGr.GetServiceChargeAccount);
+            PurchLine2.Description := Text000;
+            PurchLine2.VALIDATE(Quantity,1);
+            IF PurchLine2."Document Type" IN
+               [PurchLine2."Document Type"::"Return Order",PurchLine2."Document Type"::"Credit Memo"]
+            THEN
+              PurchLine2.VALIDATE("Return Qty. to Ship",PurchLine2.Quantity)
+            ELSE
+              PurchLine2.VALIDATE("Qty. to Receive",PurchLine2.Quantity);
+            IF PurchHeader."Prices Including VAT" THEN
+              PurchLine2.VALIDATE(
+                "Direct Unit Cost",
+                ROUND(
+                  (1 + PurchLine2."VAT %" / 100) * VendInvDisc."Service Charge",
+                  Currency."Unit-Amount Rounding Precision"))
+            ELSE
+              PurchLine2.VALIDATE("Direct Unit Cost",VendInvDisc."Service Charge");
+            PurchLine2."System-Created Entry" := TRUE;
+            PurchLine2.INSERT;
+          END;
           PurchLine2.CalcVATAmountLines(0,PurchHeader,PurchLine2,TempVATAmountLine);
         END ELSE
           IF TempServiceChargeLine.FINDSET(FALSE,FALSE) THEN
@@ -154,6 +178,7 @@
       EXIT(VendInvDisc.FINDFIRST);
     END;
 
+    [Internal]
     PROCEDURE CalculateIncDiscForHeader@2(VAR PurchHeader@1002 : Record 38);
     VAR
       PurchSetup@1000 : Record 312;
@@ -168,6 +193,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CalculateInvoiceDiscountOnLine@24(VAR PurchLineToUpdate@1001 : Record 39);
     VAR
       PurchHeaderTemp@1003 : Record 38;
@@ -179,46 +205,6 @@
       CalculateInvoiceDiscount(PurchHeaderTemp,PurchLineToUpdate);
 
       PurchLineToUpdate.COPY(PurchLine);
-    END;
-
-    LOCAL PROCEDURE CreateServiceChargeLine@8(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39);
-    BEGIN
-      IF DoNotCreateServiceCharge THEN
-        EXIT;
-
-      PurchaseLine.RESET;
-      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
-      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
-      PurchaseLine.FIND('+');
-      PurchaseLine.INIT;
-      IF UpdateHeader THEN
-        PurchaseLine.SetPurchHeader(PurchaseHeader);
-      PurchaseLine."Line No." := PurchaseLine."Line No." + 10000;
-      PurchaseLine.Type := PurchaseLine.Type::"G/L Account";
-      PurchaseLine.VALIDATE("No.",VendPostingGr."Service Charge Acc.");
-      PurchaseLine.Description := Text000;
-      PurchaseLine.VALIDATE(Quantity,1);
-      IF PurchaseLine."Document Type" IN
-         [PurchaseLine."Document Type"::"Return Order",PurchaseLine."Document Type"::"Credit Memo"]
-      THEN
-        PurchaseLine.VALIDATE("Return Qty. to Ship",PurchaseLine.Quantity)
-      ELSE
-        PurchaseLine.VALIDATE("Qty. to Receive",PurchaseLine.Quantity);
-      IF PurchaseHeader."Prices Including VAT" THEN
-        PurchaseLine.VALIDATE(
-          "Direct Unit Cost",
-          ROUND(
-            (1 + PurchaseLine."VAT %" / 100) * VendInvDisc."Service Charge",
-            Currency."Unit-Amount Rounding Precision"))
-      ELSE
-        PurchaseLine.VALIDATE("Direct Unit Cost",VendInvDisc."Service Charge");
-      PurchaseLine."System-Created Entry" := TRUE;
-      PurchaseLine.INSERT;
-    END;
-
-    PROCEDURE DoNotCreateServiceChargeLine@6(DontCreateServiceCharge@1000 : Boolean);
-    BEGIN
-      DoNotCreateServiceCharge := DontCreateServiceCharge;
     END;
 
     LOCAL PROCEDURE UpdatePrepmtLineAmount@7(PurchaseHeader@1000 : Record 38);
@@ -243,11 +229,13 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnBeforeCalcPurchaseDiscount@4(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAfterCalcPurchaseDiscount@5(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;

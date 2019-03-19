@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Poste&n;
                                  ENU=E&ntries];
+                      ToolTipML=[DEU="Zeigen Sie die Einträge an, die für das Cashflowkonto vorhanden sind. ";
+                                 ENU="View the entries that exist for the cash flow account. "];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 850;
                       RunPageLink=Cash Flow Forecast No.=FIELD(No.);
@@ -35,6 +37,8 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigen Sie für die Cashflowvorhersage an, wann Sie erwarten, dass Geld für jeden Quelltyp von ihrem Unternehmen empfangen und ausgezahlt wird.;
+                                 ENU=View when you expect money for each source type to be received and paid out by your business for the cash flow forecast.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 868;
                       RunPageLink=No.=FIELD(No.);
@@ -44,6 +48,8 @@
       { 1022    ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 848;
                       RunPageLink=Table Name=CONST(Cash Flow Forecast),
@@ -55,6 +61,8 @@
       { 1024    ;2   ;Action    ;
                       CaptionML=[DEU=Cashflowverfügb&arkeit nach Perioden;
                                  ENU=CF &Availability by Periods];
+                      ToolTipML=[DEU=Zeigen Sie eine scrollbare Zusammenfassung der geplanten Beträge pro Quelltyp nach Periode an. Die Zeilen stellen einzelne Perioden dar und die Spalten stellen die Quelltypen in der Cashflowvorhersage dar.;
+                                 ENU=View a scrollable summary of the forecasted amounts per source type, by period. The rows represent individual periods, and the columns represent the source types in the cash flow forecast.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 867;
                       RunPageLink=No.=FIELD(No.);
@@ -65,6 +73,8 @@
                       Name=CashFlowWorksheet;
                       CaptionML=[DEU=Cashflowvorschlag;
                                  ENU=Cash Flow Worksheet];
+                      ToolTipML=[DEU=Rufen Sie eine Übersicht der eingehenden und ausgehenden Cashflows ab, und erstellen Sie eine kurzfristige Vorhersage, die vorhersagt, wie und wann Sie Geldempfänge und -auszahlungen Ihres Unternehmens erwarten.;
+                                 ENU=Get an overview of cash inflows and outflows and create a short-term forecast that predicts how and when you expect money to be received and paid out by your business.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 841;
                       Promoted=Yes;
@@ -79,6 +89,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Cashflow&datumsübersicht;
                                  ENU=Cash Flow &Date List];
+                      ToolTipML=[DEU=Zeigen Sie Vorhersageeinträge für einen Zeitraum an, den Sie angeben. Die registrierten Cashflow-Vorhersageeinträge werden nach Quelltypen organisiert, wie Forderungen, Verkaufsaufträge, Verbindlichkeiten und Bestellungen. Sie können die Anzahl der Perioden sowie deren Länge angeben.;
+                                 ENU=View forecast entries for a period of time that you specify. The registered cash flow forecast entries are organized by source types, such as receivables, sales orders, payables, and purchase orders. You specify the number of periods and their length.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Report;
@@ -101,14 +113,14 @@
                 GroupType=Repeater }
 
     { 1001;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
-                           ENU=Specifies the number of the record.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 1002;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen weiteren Namen für den Cashflow für Suchvorgänge an.;
-                           ENU=Specifies an additional name for the cash flow for searching purposes.];
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden können, wenn Sie sich nicht an den Wert im Feld "Name" erinnern können.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Search Name";
                 Visible=FALSE }
@@ -129,6 +141,8 @@
                 Name=ShowInChart;
                 CaptionML=[DEU=In Diagramm im Rollencenter anzeigen;
                            ENU=Show In Chart on Role Center];
+                ToolTipML=[DEU=Gibt das Cashflow-Vorhersagediagramm auf der Seite "Rollencenter" an.;
+                           ENU=Specifies the cash flow forecast chart on the Role Center page.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GetShowInChart }
 
@@ -165,8 +179,8 @@
                 Visible=FALSE }
 
     { 1015;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen der Cashflowplanung verwendet wurde.;
-                           ENU=Specifies the code for the number series that was used to assign the cash flow forecast.];
+                ToolTipML=[DEU=Gibt die Nummernserie an, aus der Posten- oder Datensatznummern neuen Posten oder Datensätze zugewiesen werden.;
+                           ENU=Specifies the number series from which entry or record numbers are assigned to new entries or records.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Series";
                 Visible=FALSE }
@@ -227,11 +241,13 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetSelection@1(VAR CashFlowAcc@1000 : Record 841);
     BEGIN
       CurrPage.SETSELECTIONFILTER(CashFlowAcc);
     END;
 
+    [Internal]
     PROCEDURE GetSelectionFilter@4() : Text;
     VAR
       CashFlowForecast@1001 : Record 840;

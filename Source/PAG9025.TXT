@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -66,7 +66,7 @@
                                   CaptionML=[DEU=Top 10 Liste (Debitoren);
                                              ENU=Customer Top 10 List];
                                   ToolTipML=[DEU=Gibt Informationen zu Einkäufen und Salden von Debitoren an.;
-                                             ENU=Specifies information on customers' purchases and balances.];
+                                             ENU=Specifies information about customers' purchases and balances.];
                                   ApplicationArea=#Basic,#Suite;
                                   OnAction=BEGIN
                                              SmallBusinessReportCatalogCU.RunCustomerTop10ListReport(FALSE);
@@ -76,8 +76,8 @@
                                   Name=VendorTop10List;
                                   CaptionML=[DEU=Händler Top-10-Liste;
                                              ENU=Vendor Top 10 List];
-                                  ToolTipML=[DEU=Gibt Informationen zu Einkäufen von Händlern an.;
-                                             ENU=Specifies information on purchases from vendors.];
+                                  ToolTipML=[DEU=Zeigt eine Liste der Kreditoren, von denen Sie am meisten kaufen und denen Sie am meisten schulden.;
+                                             ENU=View a list of the vendors from whom you purchase the most or to whom you owe the most.];
                                   ApplicationArea=#Basic,#Suite;
                                   OnAction=BEGIN
                                              SmallBusinessReportCatalogCU.RunVendorTop10ListReport(FALSE);

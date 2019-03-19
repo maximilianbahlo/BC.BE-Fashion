@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -92,7 +92,7 @@
                                                    OptionCaptionML=[DEU=Neu,Zertifiziert,In Entwicklung,Abgelaufen;
                                                                     ENU=New,Certified,Under Development,Closed];
                                                    OptionString=New,Certified,Under Development,Closed }
-    { 50  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 50  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -113,6 +113,7 @@
       NoSeriesMgt@1002 : Codeunit 396;
       Text001@1003 : TextConst 'DEU=Sie können den %1 nicht umbenennen, wenn der %2 %3 ist.;ENU=You cannot rename the %1 when %2 is %3.';
 
+    [External]
     PROCEDURE AssistEdit@2(OldProdBOMVersion@1000 : Record 99000779) : Boolean;
     BEGIN
       WITH ProdBOMVersion DO BEGIN
@@ -127,6 +128,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Caption@1() : Text[100];
     VAR
       ProdBOMHeader@1000 : Record 99000771;

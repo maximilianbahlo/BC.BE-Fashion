@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,6 +24,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Beleg anzeigen;
                                  ENU=&Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, aus dem die Informationen in der Zeile stammen.;
+                                 ENU=Open the document that the information on the line comes from.];
+                      ApplicationArea=#Assembly;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=View;
@@ -44,6 +47,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierungsposten;
                                  ENU=&Reservation Entries];
+                      ToolTipML=[DEU=Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.;
+                                 ENU=View all reservations that are made for the item, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ReservationLedger;
@@ -57,6 +63,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Ar&tikelverfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ItemTrackingLines;
@@ -78,84 +87,79 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Montagebelegs an, den der Datensatz in Auftragsmontageszenarien repräsentiert.;
                            ENU=Specifies the type of assembly document the record represents in assemble-to-order scenarios.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Document Type" }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer an, die dem Montageauftrag über die im Fenster "Montageeinrichtung" eingerichteten Nummernserien zugewiesen wurde.;
-                           ENU=Specifies the number assigned to the assembly order from the number series that you set up in the Assembly Setup window.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Assembly;
                 SourceExpr="No." }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Montageartikels an.;
                            ENU=Specifies the description of the assembly item.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Description }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der montierte Artikel verfügbar sein muss.;
                            ENU=Specifies the date when the assembled item is due to be available for use.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Due Date" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gestartet werden soll.;
                            ENU=Specifies the date when the assembly order is expected to start.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Starting Date" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag beendet werden soll.;
                            ENU=Specifies the date when the assembly order is expected to finish.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Ending Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit dem Montageauftrag montiert wird.;
                            ENU=Specifies the number of the item that is being assembled with the assembly order.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels voraussichtlich mit dem Montageauftrag montiert werden.;
                            ENU=Specifies how many units of the assembly item that you expect to assemble with the assembly order.];
+                ApplicationArea=#Assembly;
                 SourceExpr=Quantity }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis des Montageartikels an.;
-                           ENU=Specifies the unit cost of the assembly item.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Unit Cost" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, auf den die Ausgabe des Montageartikels gebucht werden soll.;
                            ENU=Specifies the location to which you want to post output of the assembly item.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
-    { 5079200;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;2;Field     ;
-                SourceExpr="EAN-Code" }
-
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Artikelvariante des Artikels an, der montiert wird.;
-                           ENU=Specifies the code of the item variant of the item that is being assembled.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem der Montageartikel als Ausgabe gebucht wird und von dem er als Einlagerung oder Lieferung entnommen wird, falls er nach Auftrag montiert wird.;
                            ENU=Specifies the bin the assembly item is posted to as output and from where it is taken to storage or shipped if it is assembled to a sales order.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels noch als ausgegebene montierte Artikel gebucht werden müssen.;
                            ENU=Specifies how many units of the assembly item remain to be posted as assembled output.];
+                ApplicationArea=#Assembly;
                 SourceExpr="Remaining Quantity" }
 
     { 102 ;0   ;Container ;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,24 +74,36 @@
                   Name=Ship;
                   CaptionML=[DEU=Warenausgang;
                              ENU=Ship];
+                  ToolTipML=[DEU=Gibt an, ob die Aufträge beim Buchen versendet werden. Wenn Sie dieses Kontrollkästchen aktivieren, gilt dies für alle Aufträge, die gebucht werden.;
+                             ENU=Specifies if the orders are shipped when posted. When you select this check box, it applies to all the orders that are posted.];
+                  ApplicationArea=#Service;
                   SourceExpr=ShipReq }
 
       { 2   ;2   ;Field     ;
                   Name=Invoice;
                   CaptionML=[DEU=Rechnung;
                              ENU=Invoice];
+                  ToolTipML=[DEU=Gibt an, ob die Aufträge beim Buchen fakturiert werden. Wenn Sie dieses Kontrollkästchen aktivieren, gilt dies für alle Aufträge, die gebucht werden.;
+                             ENU=Specifies if the orders are invoiced when posted. If you select this check box, it applies to all the orders that are posted.];
+                  ApplicationArea=#Service;
                   SourceExpr=InvReq }
 
       { 3   ;2   ;Field     ;
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das beim Buchen als Belegdatum oder Buchungsdatum verwendet werden soll, sofern Sie das Kontrollkästchen "Belegdatum ersetzen" oder "Buchungsdatum ersetzen" aktivieren.;
+                             ENU=Specifies the date that is to be used as the document date or the posting date when you post if you select the Replace Document Date check box or the Replace Posting Date check box.];
+                  ApplicationArea=#Service;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
                   Name=ReplacePostingDate_Option;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Serviceaufträge durch das im Feld "Buchungsdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the posting date of the service orders with the date that is entered in the Posting Date field.];
+                  ApplicationArea=#Service;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -103,12 +115,18 @@
                   Name=ReplaceDocumentDate_Option;
                   CaptionML=[DEU=Belegdatum ersetzen;
                              ENU=Replace Document Date];
+                  ToolTipML=[DEU=Gibt an, ob das Belegdatum der Serviceaufträge durch das Datum im Feld "Buchungsdatum" ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the document date of the service orders with the date in the Posting Date field.];
+                  ApplicationArea=#Service;
                   SourceExpr=ReplaceDocumentDate }
 
       { 7   ;2   ;Field     ;
                   Name=CalcInvDiscount;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag vor dem Buchen automatisch für die Aufträge berechnet wird.;
+                             ENU=Specifies if you want the invoice discount amount to be automatically calculated on the orders before posting.];
+                  ApplicationArea=#Service;
                   SourceExpr=CalcInvDisc;
                   OnValidate=BEGIN
                                SalesSetup.GET;

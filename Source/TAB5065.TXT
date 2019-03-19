@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996,NAVDACH10.00.00.16996;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -101,8 +101,8 @@
                                                               ENU=Attempt Failed] }
     { 23  ;   ;To-do No.           ;Code20        ;TableRelation=To-do;
                                                    CaptionML=[DEU=Aufgabennr.;
-                                                              ENU=To-do No.] }
-    { 24  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                              ENU=Task No.] }
+    { 24  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 25  ;   ;Delivery Status     ;Option        ;CaptionML=[DEU=Übermittlungsstatus;
@@ -215,6 +215,7 @@
       Text010@1008 : TextConst 'DEU=Möchten Sie die eindeutigen Anhänge für die gewählten Zeilen entfernen?;ENU=Do you want to remove unique Attachments for the selected lines?';
       Text011@1009 : TextConst 'DEU=Sehr positiv,Positiv,Neutral,Negativ,Sehr negativ;ENU=Very Positive,Positive,Neutral,Negative,Very Negative';
 
+    [External]
     PROCEDURE AssignNewOpportunity@15();
     VAR
       Opportunity@1000 : Record 5092;
@@ -226,25 +227,66 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE CanCreateOpportunity@13() : Boolean;
     BEGIN
       EXIT(NOT Canceled AND ("Opportunity No." = ''));
     END;
 
+    PROCEDURE CopyFromSegment@14(SegLine@1001 : Record 5077);
+    BEGIN
+      "Contact No." := SegLine."Contact No.";
+      "Contact Company No." := SegLine."Contact Company No.";
+      Date := SegLine.Date;
+      Description := SegLine.Description;
+      "Information Flow" := SegLine."Information Flow";
+      "Initiated By" := SegLine."Initiated By";
+      "Attachment No." := SegLine."Attachment No.";
+      "Cost (LCY)" := SegLine."Cost (LCY)";
+      "Duration (Min.)" := SegLine."Duration (Min.)";
+      "User ID" := USERID;
+      "Interaction Group Code" := SegLine."Interaction Group Code";
+      "Interaction Template Code" := SegLine."Interaction Template Code";
+      "Interaction Language Code" := SegLine."Language Code";
+      Subject := SegLine.Subject;
+      "Campaign No." := SegLine."Campaign No.";
+      "Campaign Entry No." := SegLine."Campaign Entry No.";
+      "Campaign Response" := SegLine."Campaign Response";
+      "Campaign Target" := SegLine."Campaign Target";
+      "Segment No." := SegLine."Segment No.";
+      Evaluation := SegLine.Evaluation;
+      "Time of Interaction" := SegLine."Time of Interaction";
+      "Attempt Failed" := SegLine."Attempt Failed";
+      "To-do No." := SegLine."To-do No.";
+      "Salesperson Code" := SegLine."Salesperson Code";
+      "Correspondence Type" := SegLine."Correspondence Type";
+      "Contact Alt. Address Code" := SegLine."Contact Alt. Address Code";
+      "Document Type" := SegLine."Document Type";
+      "Document No." := SegLine."Document No.";
+      "Doc. No. Occurrence" := SegLine."Doc. No. Occurrence";
+      "Version No." := SegLine."Version No.";
+      "Send Word Docs. as Attmt." := SegLine."Send Word Doc. As Attmt.";
+      "Contact Via" := SegLine."Contact Via";
+      "Opportunity No." := SegLine."Opportunity No.";
+    END;
+
+    [External]
     PROCEDURE CreateInteraction@10();
     VAR
       TempSegLine@1000 : TEMPORARY Record 5077;
     BEGIN
-      TempSegLine.CreateInteractionFromIntLogEnt(Rec);
+      TempSegLine.CreateInteractionFromInteractLogEntry(Rec);
     END;
 
-    PROCEDURE CreateTodo@8();
+    [External]
+    PROCEDURE CreateTask@8();
     VAR
-      TempTodo@1000 : TEMPORARY Record 5080;
+      TempTask@1000 : TEMPORARY Record 5080;
     BEGIN
-      TempTodo.CreateToDoFromInteractLogEntry(Rec)
+      TempTask.CreateTaskFromInteractLogEntry(Rec)
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@5();
     VAR
       Attachment@1000 : Record 5062;
@@ -279,6 +321,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ToggleCanceledCheckmark@7();
     VAR
       ErrorTxt@1004 : Text[80];
@@ -299,6 +342,7 @@
       END
     END;
 
+    [Internal]
     PROCEDURE SetCanceledCheckmark@2(CanceledCheckmark@1003 : Boolean;RemoveUniqueAttachment@1004 : Boolean);
     VAR
       CampaignEntry@1000 : Record 5072;
@@ -348,6 +392,7 @@
           Text006,TRUE,TABLECAPTION,FIELDCAPTION(Canceled)));
     END;
 
+    [External]
     PROCEDURE UniqueAttachment@4() IsUnique@1000 : Boolean;
     VAR
       InteractLogEntry@1001 : Record 5065;
@@ -368,6 +413,7 @@
         UNTIL (NEXT = 0) OR IsUnique
     END;
 
+    [External]
     PROCEDURE ShowDocument@1();
     VAR
       SalesHeader@1000 : Record 36;
@@ -561,6 +607,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE EvaluateInteraction@9();
     VAR
       Selected@1000 : Integer;
@@ -575,23 +622,23 @@
       END;
     END;
 
+    [External]
     PROCEDURE ResumeInteraction@11();
     VAR
       TempSegLine@1000 : TEMPORARY Record 5077;
       Cont@1006 : Record 5050;
       Salesperson@1005 : Record 13;
       Campaign@1004 : Record 5071;
-      Todo@1003 : Record 5080;
+      Task@1003 : Record 5080;
       Opportunity@1002 : Record 5092;
-      SegManagement@1001 : Codeunit 5051;
     BEGIN
       TempSegLine.DELETEALL;
       TempSegLine.INIT;
-      SegManagement.CopyFieldsFromInteractLogEntry(TempSegLine,Rec);
       TempSegLine.VALIDATE(Date,WORKDATE);
+      CopyFromSegment(TempSegLine);
 
-      IF Todo.GET(GETFILTER("To-do No.")) THEN
-        TempSegLine.SETRANGE("To-do No.",Todo."No.");
+      IF Task.GET(GETFILTER("To-do No.")) THEN
+        TempSegLine.SETRANGE("To-do No.",Task."No.");
       IF Cont.GET(GETFILTER("Contact Company No.")) THEN
         TempSegLine.SETRANGE("Contact Company No.",Cont."No.");
       IF Cont.GET(GETFILTER("Contact No.")) THEN

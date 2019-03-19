@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 337=rimd;
+    Permissions=TableData 337=rimd,
+                TableData 99000850=rimd;
     OnRun=BEGIN
           END;
 
@@ -37,6 +38,7 @@
       SetFromQtyPerUOM@1020 : Decimal;
       DeleteItemTracking@1004 : Boolean;
 
+    [External]
     PROCEDURE CreateReservation@4(VAR TransLine@1000 : Record 5741;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[20];ForLotNo@1004 : Code[20];Direction@1007 : 'Outbound,Inbound');
     VAR
       ShipmentDate@1008 : Date;
@@ -91,6 +93,7 @@
       SetFromType := 0;
     END;
 
+    [External]
     PROCEDURE CreateReservationSetFrom@7(TrackingSpecificationFrom@1000 : Record 336);
     BEGIN
       WITH TrackingSpecificationFrom DO BEGIN
@@ -108,16 +111,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE FilterReservFor@9(VAR FilterReservEntry@1000 : Record 337;TransLine@1001 : Record 5741;Direction@1002 : 'Outbound,Inbound');
     BEGIN
-      FilterReservEntry.SETRANGE("Source Type",DATABASE::"Transfer Line");
-      FilterReservEntry.SETRANGE("Source Subtype",Direction);
-      FilterReservEntry.SETRANGE("Source ID",TransLine."Document No.");
-      FilterReservEntry.SETRANGE("Source Batch Name",'');
-      FilterReservEntry.SETRANGE("Source Prod. Order Line",TransLine."Derived From Line No.");
-      FilterReservEntry.SETRANGE("Source Ref. No.",TransLine."Line No.");
+      FilterReservEntry.SetSourceFilter(DATABASE::"Transfer Line",Direction,TransLine."Document No.",TransLine."Line No.",FALSE);
+      FilterReservEntry.SetSourceFilter2('',TransLine."Derived From Line No.");
     END;
 
+    [External]
     PROCEDURE Caption@27(TransLine@1001 : Record 5741) CaptionText@1000 : Text[80];
     BEGIN
       CaptionText :=
@@ -126,6 +127,7 @@
           TransLine."Item No.");
     END;
 
+    [External]
     PROCEDURE FindReservEntry@1(TransLine@1000 : Record 5741;VAR ReservEntry@1001 : Record 337;Direction@1002 : 'Outbound,Inbound') : Boolean;
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
@@ -143,6 +145,7 @@
       EXIT(NOT ReservEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE VerifyChange@62(VAR NewTransLine@1000 : Record 5741;VAR OldTransLine@1001 : Record 5741);
     VAR
       TransLine@1007 : Record 5741;
@@ -256,6 +259,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE VerifyQuantity@3(VAR NewTransLine@1000 : Record 5741;VAR OldTransLine@1001 : Record 5741);
     VAR
       TransLine@1003 : Record 5741;
@@ -283,6 +287,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdatePlanningFlexibility@23(VAR TransLine@1000 : Record 5741);
     VAR
       ReservEntry@1001 : Record 337;
@@ -293,6 +298,7 @@
         ReservEntry.MODIFYALL("Planning Flexibility",TransLine."Planning Flexibility");
     END;
 
+    [External]
     PROCEDURE TransferTransferToItemJnlLine@35(VAR TransLine@1000 : Record 5741;VAR ItemJnlLine@1001 : Record 83;TransferQty@1002 : Decimal;Direction@1003 : 'Outbound,Inbound');
     VAR
       OldReservEntry@1004 : Record 337;
@@ -323,9 +329,7 @@
         EXIT;
       IF ReservEngineMgt.InitRecordSet(OldReservEntry) THEN
         REPEAT
-          OldReservEntry.TESTFIELD("Item No.",TransLine."Item No.");
-          OldReservEntry.TESTFIELD("Variant Code",TransLine."Variant Code");
-          OldReservEntry.TESTFIELD("Location Code",TransferLocation);
+          OldReservEntry.TestItemFields(TransLine."Item No.",TransLine."Variant Code",TransferLocation);
           OldReservEntry."New Serial No." := OldReservEntry."Serial No.";
           OldReservEntry."New Lot No." := OldReservEntry."Lot No.";
 
@@ -338,6 +342,7 @@
         UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
     END;
 
+    [External]
     PROCEDURE TransferTransferToTransfer@31(VAR OldTransLine@1000 : Record 5741;VAR NewTransLine@1001 : Record 5741;TransferQty@1002 : Decimal;Direction@1003 : 'Outbound,Inbound';VAR TrackingSpecification@1007 : Record 336);
     VAR
       OldReservEntry@1004 : Record 337;
@@ -348,8 +353,7 @@
       IF NOT FindReservEntry(OldTransLine,OldReservEntry,Direction) THEN
         EXIT;
 
-      OldReservEntry.SETRANGE("Serial No.",TrackingSpecification."Serial No.");
-      OldReservEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+      OldReservEntry.SetTrackingFilterFromSpec(TrackingSpecification);
       IF OldReservEntry.ISEMPTY THEN
         EXIT;
 
@@ -377,9 +381,7 @@
         OldReservEntry.SETRANGE("Reservation Status",Status);
         IF OldReservEntry.FINDSET THEN
           REPEAT
-            OldReservEntry.TESTFIELD("Item No.",OldTransLine."Item No.");
-            OldReservEntry.TESTFIELD("Variant Code",OldTransLine."Variant Code");
-            OldReservEntry.TESTFIELD("Location Code",TransferLocation);
+            OldReservEntry.TestItemFields(OldTransLine."Item No.",OldTransLine."Variant Code",TransferLocation);
 
             TransferQty :=
               CreateReservEntry.TransferReservEntry(DATABASE::"Transfer Line",
@@ -390,6 +392,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteLineConfirm@20(VAR TransLine@1000 : Record 5741) : Boolean;
     BEGIN
       WITH TransLine DO BEGIN
@@ -404,6 +407,7 @@
       EXIT(DeleteItemTracking);
     END;
 
+    [External]
     PROCEDURE DeleteLine@2(VAR TransLine@1000 : Record 5741);
     BEGIN
       IF Blocked THEN
@@ -438,11 +442,13 @@
           END;
     END;
 
+    [External]
     PROCEDURE Block@14(SetBlocked@1000 : Boolean);
     BEGIN
       Blocked := SetBlocked;
     END;
 
+    [External]
     PROCEDURE CallItemTracking@6(VAR TransLine@1000 : Record 5741;Direction@1003 : 'Outbound,Inbound');
     VAR
       TrackingSpecification@1001 : Record 336;
@@ -453,8 +459,10 @@
       ItemTrackingLines.SetSourceSpec(TrackingSpecification,AvalabilityDate);
       ItemTrackingLines.SetInbound(TransLine.IsInbound);
       ItemTrackingLines.RUNMODAL;
+      OnAfterCallItemTracking(TransLine);
     END;
 
+    [External]
     PROCEDURE CallItemTracking2@15(VAR TransLine@1000 : Record 5741;Direction@1004 : 'Outbound,Inbound';SecondSourceQuantityArray@1001 : ARRAY [3] OF Decimal);
     VAR
       TrackingSpecification@1002 : Record 336;
@@ -465,8 +473,10 @@
       ItemTrackingLines.SetSourceSpec(TrackingSpecification,AvailabilityDate);
       ItemTrackingLines.SetSecondSourceQuantity(SecondSourceQuantityArray);
       ItemTrackingLines.RUNMODAL;
+      OnAfterCallItemTracking(TransLine);
     END;
 
+    [External]
     PROCEDURE UpdateItemTrackingAfterPosting@11(TransHeader@1001 : Record 5740;Direction@1000 : 'Outbound,Inbound');
     VAR
       ReservEntry@1003 : Record 337;
@@ -474,10 +484,7 @@
       CreateReservEntry@1004 : Codeunit 99000830;
     BEGIN
       // Used for updating Quantity to Handle after posting;
-      ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
-      ReservEntry.SETRANGE("Source Type",DATABASE::"Transfer Line");
-      ReservEntry.SETRANGE("Source Subtype",Direction);
-      ReservEntry.SETRANGE("Source ID",TransHeader."No.");
+      ReservEntry.SetSourceFilter(DATABASE::"Transfer Line",Direction,TransHeader."No.",-1,TRUE);
       ReservEntry.SETRANGE("Source Batch Name",'');
       IF Direction = Direction::Outbound THEN
         ReservEntry.SETRANGE("Source Prod. Order Line",0)
@@ -487,12 +494,12 @@
       IF Direction = Direction::Outbound THEN BEGIN
         ReservEntry2.COPY(ReservEntry);
         ReservEntry2.SETRANGE("Source Subtype",Direction::Inbound);
-        ReservEntry2.SETRANGE("Lot No.",ReservEntry."Lot No.");
-        ReservEntry2.SETRANGE("Serial No.",ReservEntry."Serial No.");
+        ReservEntry2.SetTrackingFilterFromReservEntry(ReservEntry);
         CreateReservEntry.UpdateItemTrackingAfterPosting(ReservEntry2);
       END;
     END;
 
+    [External]
     PROCEDURE RegisterBinContentItemTracking@1203(VAR TransferLine@1003 : Record 5741;VAR TempTrackingSpecification@1200 : TEMPORARY Record 336);
     VAR
       SourceTrackingSpecification@1202 : Record 336;
@@ -583,6 +590,11 @@
         END;
         ReservMgt.AutoTrack(NewTransLine."Outstanding Qty. (Base)");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCallItemTracking@172(VAR TransferLine@1000 : Record 5741);
+    BEGIN
     END;
 
     BEGIN

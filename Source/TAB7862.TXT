@@ -1,0 +1,87 @@
+﻿OBJECT Table 7862 MS- PayPal Transaction
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MS-PayPal-Transaktionen;
+               ENU=MS- PayPal Transaction];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Account ID          ;Code127       ;CaptionML=[DEU=Konto-ID;
+                                                              ENU=Account ID] }
+    { 2   ;   ;Transaction ID      ;Text19        ;CaptionML=[DEU=Transaktions-ID;
+                                                              ENU=Transaction ID] }
+    { 3   ;   ;Transaction Status  ;Code10        ;CaptionML=[DEU=Transaktionsstatus;
+                                                              ENU=Transaction Status] }
+    { 4   ;   ;Transaction Date    ;DateTime      ;CaptionML=[DEU=Transaktionsdatum;
+                                                              ENU=Transaction Date] }
+    { 6   ;   ;Transaction Type    ;Code28        ;CaptionML=[DEU=Transaktionsart;
+                                                              ENU=Transaction Type] }
+    { 7   ;   ;Currency Code       ;Code3         ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 8   ;   ;Gross Amount        ;Decimal       ;CaptionML=[DEU=Bruttobetrag;
+                                                              ENU=Gross Amount] }
+    { 9   ;   ;Net Amount          ;Decimal       ;CaptionML=[DEU=Nettobetrag;
+                                                              ENU=Net Amount] }
+    { 10  ;   ;Fee Amount          ;Decimal       ;CaptionML=[DEU=Gebührenbetrag;
+                                                              ENU=Fee Amount] }
+    { 11  ;   ;Payer E-mail        ;Text127       ;CaptionML=[DEU=E-Mail des Zahlenden;
+                                                              ENU=Payer E-mail] }
+    { 12  ;   ;Payer Name          ;Text127       ;CaptionML=[DEU=Name des Zahlenden;
+                                                              ENU=Payer Name] }
+    { 13  ;   ;Payer Address       ;Text100       ;CaptionML=[DEU=Adresse des Zahlenden;
+                                                              ENU=Payer Address] }
+    { 14  ;   ;Note                ;Text250       ;CaptionML=[DEU=Hinweis;
+                                                              ENU=Note] }
+    { 15  ;   ;Custom              ;Text250       ;CaptionML=[DEU=Benutzerdefiniert;
+                                                              ENU=Custom] }
+    { 16  ;   ;Invoice No.         ;Code20        ;CaptionML=[DEU=Rechnungsnr.;
+                                                              ENU=Invoice No.] }
+    { 101 ;   ;Response Date       ;DateTime      ;CaptionML=[DEU=Reagieren bis (Datum);
+                                                              ENU=Response Date] }
+    { 200 ;   ;Details             ;BLOB          ;CaptionML=[DEU=Details;
+                                                              ENU=Details] }
+  }
+  KEYS
+  {
+    {    ;Account ID,Transaction ID               ;Clustered=Yes }
+    {    ;Transaction Date                         }
+    {    ;Currency Code                            }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetDetails@1(DetailsText@1000 : Text);
+    VAR
+      OutStream@1001 : OutStream;
+    BEGIN
+      CLEAR(Details);
+      Details.CREATEOUTSTREAM(OutStream);
+      OutStream.WRITETEXT(DetailsText);
+    END;
+
+    PROCEDURE GetDetails@2() : Text;
+    VAR
+      InStream@1000 : InStream;
+      DetailsText@1001 : Text;
+    BEGIN
+      CALCFIELDS(Details);
+      Details.CREATEINSTREAM(InStream);
+      InStream.READTEXT(DetailsText);
+      EXIT(DetailsText);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

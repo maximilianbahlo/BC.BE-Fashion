@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -67,6 +67,9 @@
       { 1102601007;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5776;
                       RunPageLink=Table Name=CONST(Internal Pick),
                                   Type=CONST(" "),
@@ -75,6 +78,9 @@
       { 1102601008;2 ;Action    ;
                       CaptionML=[DEU=Kommissionierzeilen;
                                  ENU=Pick Lines];
+                      ToolTipML=[DEU=Die verknüpften Kommissionierungen anzeigen.;
+                                 ENU=View the related picks.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5785;
                       RunPageView=SORTING(Whse. Document No.,Whse. Document Type,Activity Type)
                                   WHERE(Activity Type=CONST(Pick));
@@ -89,6 +95,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Warehouse;
                       Image=EditLines;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"Whse. Internal Pick",Rec);
@@ -104,6 +113,9 @@
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=&Freigeben;
                                  ENU=Re&lease];
+                      ToolTipML=[DEU=Gibt den Beleg für die nächste Stufe der Verarbeitung frei. Wenn ein Beleg freigegeben wird, wird er in alle Verfügbarkeitsberechnungen ab dem erwarteten Eingangsdatum der Artikel einbezogen. Sie müssen den Beleg erneut öffnen, bevor Sie an Ihm Änderungen vornehmen können.;
+                                 ENU=Release the document to the next stage of processing. When a document is released, it will be included in all availability calculations from the expected receipt date of the items. You must reopen the document before you can make changes to it.];
+                      ApplicationArea=#Warehouse;
                       Image=ReleaseDoc;
                       OnAction=VAR
                                  ReleaseWhseInternalPick@1000 : Codeunit 7315;
@@ -116,6 +128,9 @@
       { 1102601002;2 ;Action    ;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
+                      ToolTipML=[DEU=Öffnet den Beleg für zusätzliche Lageraktivität erneut.;
+                                 ENU=Reopen the document for additional warehouse activity.];
+                      ApplicationArea=#Warehouse;
                       Image=ReOpen;
                       OnAction=VAR
                                  ReleaseWhseInternalPick@1000 : Codeunit 7315;
@@ -134,57 +149,67 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des internen Kommissionierkopfs an, die erstellt wurde, als Sie mit der Planung dieser internen Kommissionierung begonnen haben.;
-                           ENU=Specifies the number of the warehouse internal pick header, created when you started to plan this internal pick.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die interne Kommissionierung ausgeführt wird.;
                            ENU=Specifies the code of the location where the internal pick is being performed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assigned User ID" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Methode an, nach der die internen Kommissionierzeilen sortiert werden.;
                            ENU=Specifies the method by which the warehouse internal pick lines are sorted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sorting Method" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die interne Einlagerung offen oder freigegeben ist.;
-                           ENU=Indicates whether the internal pick is open or released.];
+                           ENU=Specifies whether the internal pick is open or released.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Status }
 
     { 1102601003;2;Field  ;
                 ToolTipML=[DEU=Gibt die Zone an, in der die Artikel nach der Kommissionierung abgelegt werden sollen.;
-                           ENU=Indicates the zone in which you want the items to be placed when they are picked.];
+                           ENU=Specifies the zone in which you want the items to be placed when they are picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Zone Code";
                 Visible=FALSE }
 
     { 1102601006;2;Field  ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel bei der Kommissionierung abgelegt werden sollen.;
-                           ENU=Indicates the bin in which you want the items to be placed when they are picked.];
+                           ENU=Specifies the bin in which you want the items to be placed when they are picked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="To Bin Code";
                 Visible=FALSE }
 
     { 1102601010;2;Field  ;
                 ToolTipML=[DEU=Gibt den Belegstatus der internen Kommissionierung an.;
                            ENU=Specifies the document status of the internal pick.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Document Status";
                 Visible=FALSE }
 
     { 1102601012;2;Field  ;
-                ToolTipML=[DEU=Gibt das Fälligkeitsdatum des Belegs an.;
-                           ENU=Specifies the due date of the document.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Lageraktivität abgeschlossen sein muss.;
+                           ENU=Specifies the date when the warehouse activity must be completed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Due Date";
                 Visible=FALSE }
 
     { 1102601014;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg dem Benutzer zugewiesen wurde.;
-                           ENU=Specifies the date when the document was assigned to the user.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date when the user was assigned the activity.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Assignment Date";
                 Visible=FALSE }
 

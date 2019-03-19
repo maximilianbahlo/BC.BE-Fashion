@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,13 @@
                                                                     ENU=0,1,2,3,4,5,6,7,8,9];
                                                    OptionString=0,1,2,3,4,5,6,7,8,9;
                                                    Editable=No }
-    { 4   ;   ;Demand Order No.    ;Code20        ;OnValidate=BEGIN
+    { 4   ;   ;Demand Order No.    ;Code20        ;OnValidate=VAR
+                                                                SalesHeader@1004 : Record 36;
+                                                                ProdOrder@1003 : Record 5405;
+                                                                ServHeader@1002 : Record 5900;
+                                                                Job@1001 : Record 167;
+                                                                AsmHeader@1000 : Record 900;
+                                                              BEGIN
                                                                 "Sell-to Customer No." := '';
                                                                 Description := '';
 
@@ -133,12 +139,25 @@
   }
   CODE
   {
-    VAR
-      SalesHeader@1000 : Record 36;
-      ProdOrder@1001 : Record 5405;
-      ServHeader@1002 : Record 5900;
-      Job@1003 : Record 167;
-      AsmHeader@1004 : Record 900;
+
+    [External]
+    PROCEDURE InitRecord@1(DemandLineNo@1009 : Integer;DemandRefNo@1010 : Integer;ItemNo@1000 : Code[20];ItemDescription@1001 : Text[50];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10];BinCode@1004 : Code[20];UoMCode@1005 : Code[10];QtyPerUoM@1006 : Decimal;QtyBase@1007 : Decimal;DemandDate@1008 : Date);
+    BEGIN
+      "Demand Line No." := DemandLineNo;
+      "Demand Ref. No." := DemandRefNo;
+      "Item No." := ItemNo;
+      Description := ItemDescription;
+      "Variant Code" := VariantCode;
+      "Location Code" := LocationCode;
+      "Bin Code" := BinCode;
+      "Unit of Measure Code" := UoMCode;
+      "Qty. per Unit of Measure" := QtyPerUoM;
+      "Quantity (Base)" := QtyBase;
+      "Demand Date" := DemandDate;
+      IF "Demand Date" = 0D THEN
+        "Demand Date" := WORKDATE;
+      Level := 1;
+    END;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -72,30 +72,40 @@
     { 1140012;2;Field     ;
                 CaptionML=[DEU=Zeilennr.;
                            ENU=Line No.];
+                ToolTipML=[DEU=Gibt die Nummer der verfolgten Zeile an.;
+                           ENU=Specifies the number of the tracked line.];
                 SourceExpr=DocumentLineNo;
                 Editable=FALSE }
 
     { 1140014;2;Field     ;
                 CaptionML=[DEU=Typ;
                            ENU=Type];
+                ToolTipML=[DEU="Gibt die Art des verfolgten Belegs an. ";
+                           ENU="Specifies the type of the tracked document. "];
                 SourceExpr=DocumentLineType;
                 Editable=FALSE }
 
     { 1140021;2;Field     ;
                 CaptionML=[DEU=Nr.;
                            ENU=No.];
+                ToolTipML=[DEU=Gibt die Nummer der verfolgten Belegzeile an.;
+                           ENU=Specifies the number of the tracked document line.];
                 SourceExpr=DocLineNo;
                 Editable=FALSE }
 
     { 1140017;2;Field     ;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                           ENU=Specifies a description of the record.];
                 SourceExpr=DocLineDescription;
                 Editable=FALSE }
 
     { 1140019;2;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge der verfolgten Belegzeile an.;
+                           ENU=Specifies the quantity on the tracked document line.];
                 DecimalPlaces=0:5;
                 SourceExpr=DocumentLineQuantity;
                 Editable=FALSE }
@@ -103,6 +113,8 @@
     { 1140022;2;Field     ;
                 CaptionML=[DEU=Einheitencode;
                            ENU=Unit of Measure Code];
+                ToolTipML=[DEU=Gibt die Maßeinheit an, in der der Artikel angezeigt wird.;
+                           ENU=Specifies the unit of measure that the item is shown in.];
                 SourceExpr=DocumentLineUnit;
                 Editable=FALSE }
 
@@ -111,19 +123,27 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die dem Posten zugeordnet ist.;
+                           ENU=Specifies the number that is assigned to the entry.];
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
     { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, in der die verfolgte Belegzeile gespeichert wird.;
+                           ENU=Specifies the ID of the table that stores the tracked document line.];
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
     { 1140005;2;Field     ;
                 Name=Table Name;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, in der die verfolgte Belegzeile gespeichert wird.;
+                           ENU=Specifies the name of the table that stores the tracked document line.];
                 SourceExpr="Table Name" }
 
     { 1140007;2;Field     ;
                 DrillDown=Yes;
+                ToolTipML=[DEU=Gibt an, wie viele Datensätze die verfolgte Belegzeile enthalten.;
+                           ENU=Specifies how many records contain the tracked document line.];
                 SourceExpr="No. of Records";
                 OnDrillDown=BEGIN
                               ShowRecords;

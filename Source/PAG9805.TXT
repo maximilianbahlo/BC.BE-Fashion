@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -97,6 +97,7 @@
       "Field Caption" := Field."Field Caption";
     END;
 
+    [External]
     PROCEDURE SetSourceTable@2(TableFilterText@1000 : Text;NewTableNumber@1001 : Integer;NewTableCaption@1003 : Text);
     VAR
       AllObj@1002 : Record 2000000038;
@@ -216,6 +217,7 @@
       EXIT(TextValue2);
     END;
 
+    [External]
     PROCEDURE CreateTextTableFilter@8(CurrentLineOnly@1000 : Boolean) : Text;
     VAR
       TextTableFilter@1001 : Text;
@@ -227,6 +229,7 @@
       EXIT(TextTableFilter);
     END;
 
+    [External]
     PROCEDURE CreateTextTableFilterWithoutTableName@17(CurrentLineOnly@1003 : Boolean) : Text;
     VAR
       TextTableFilter@1002 : Text;

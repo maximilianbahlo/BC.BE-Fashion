@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -24,8 +24,8 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kreditübertragungspostens in der Tabelle "Kreditübertragungsposten" an.;
-                           ENU=Specifies the number of the credit transfer entry in the Credit Transfer Entry table.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No." }
 
@@ -161,6 +161,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditübertragungsjournalpostens im Fenster "Kreditübertragungsjournale" an, auf den sich der Kreditübertragungsposten bezieht.;
                            ENU=Specifies the number of the credit-transfer register entry in the Credit Transfer Registers window that the credit transfer entry relates to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Credit Transfer Register No.";
                 Visible=FALSE }
 

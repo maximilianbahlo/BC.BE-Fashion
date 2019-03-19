@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
                                                 IF SalesOrderLine.HASLINKS THEN
                                                   SalesOrderLine.DELETELINKS;
                                                 SalesOrderLine.DELETE;
+                                                OnAfterDeleteSalesLine(SalesOrderLine);
                                               END ELSE
                                                 AllLinesDeleted := FALSE;
                                               UpdateAssPurchOrder;
@@ -156,6 +157,11 @@
           MODIFY;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteSalesLine@1000(VAR SalesLine@1000 : Record 37);
+    BEGIN
     END;
 
     BEGIN

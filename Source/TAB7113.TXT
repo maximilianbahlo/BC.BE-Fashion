@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -134,6 +134,7 @@
       Text055@1055 : TextConst 'DEU=Die Standardanalysearten wurden neu erstellt.;ENU=The default Analysis Types have been recreated.';
       AnalysisRepMgmt@1056 : Codeunit 7110;
 
+    [External]
     PROCEDURE ResetDefaultAnalysisTypes@1(ShowMessage@1000 : Boolean);
     VAR
       ItemStatBuf@1001 : Record 5821;

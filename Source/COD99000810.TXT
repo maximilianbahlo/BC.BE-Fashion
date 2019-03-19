@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -872,6 +872,7 @@
       PlanningRoutingLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE CalculateRouteLine@2(VAR PlanningRoutingLine2@1000 : Record 99000830;Direction@1001 : 'Forward,Backward';CalcStartEndDate@1002 : Boolean;ReqLine2@1004 : Record 246);
     VAR
       ProdOrderCapNeed@1003 : Record 5410;
@@ -1281,12 +1282,14 @@
       EXIT(Number2);
     END;
 
+    [External]
     PROCEDURE SetResiliencyOn@48(WkshTemplName@1001 : Code[10];JnlBatchName@1000 : Code[10];ItemNo@1002 : Code[20]);
     BEGIN
       PlanningResiliency := TRUE;
       TempPlanningErrorLog.SetJnlBatch(WkshTemplName,JnlBatchName,ItemNo);
     END;
 
+    [External]
     PROCEDURE GetResiliencyError@47(VAR PlanningErrorLog@1000 : Record 5430) : Boolean;
     BEGIN
       EXIT(TempPlanningErrorLog.GetError(PlanningErrorLog));

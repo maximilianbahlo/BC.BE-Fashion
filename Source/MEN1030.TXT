@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDE10.00;
+    Version List=NAVDE11.00;
   }
   PROPERTIES
   {
@@ -84,7 +84,7 @@
                                                                 NextNodeID=[{AD837DA9-676E-4361-9F06-8C564AC3A7D2}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{F17F96B7-D5DF-4C82-B90E-D172A36E4942}] ;Name=Incoming Documents Setup;
-                                                                CaptionML=[DEU=Einrichtung für eingehende Dokumente;
+                                                                CaptionML=[DEU=Einrichtung für eingehende Belege;
                                                                            ENU=Incoming Documents Setup];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 RunObjectType=Page;

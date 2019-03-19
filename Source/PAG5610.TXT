@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,NAVDACH10.00.00.17501;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -40,11 +40,6 @@
                       RunObject=Page 5609;
                       RunPageLink=Depreciation Book Code=FIELD(Code);
                       Image=JournalSetup }
-      { 5483220 ;2   ;Separator  }
-      { 5483221 ;2   ;Action    ;
-                      CaptionML=[DEU=OPplus Anlagen Setup;
-                                 ENU=OPplus FA Setup];
-                      Image=Setup }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 40      ;1   ;ActionGroup;
@@ -82,6 +77,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=A&nlagenposten in Finanzbudget kop.;
                                  ENU=Co&py FA Entries to G/L Budget];
+                      ToolTipML=[DEU=Kopieren Sie die Anlagenposten zu Budgetposten.;
+                                 ENU=Copy the fixed asset ledger entries to budget entries.];
                       ApplicationArea=#Suite;
                       RunObject=Report 5684;
                       Image=CopyLedgerToBudget }
@@ -133,6 +130,8 @@
                 SourceExpr="Subtract Disc. in Purch. Inv." }
 
     { 1140000;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie die Abschreibung von Sonderabschreibungsposten nutzen möchten, sodass Sie festlegen können, wie Sonderabschreibungen im Anlagen-AfA-Buch behandelt werden.;
+                           ENU=Specifies if you want to use depreciation of Custom 1 entries, so that you can define how to handle custom 1 depreciation in the FA depreciation book.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Use Custom 1 Depreciation" }
 
@@ -307,7 +306,7 @@
     { 12  ;3   ;Field     ;
                 CaptionML=[DEU=Wechselkurs (BW) - Anschaffung;
                            ENU=Add-Curr Exch Rate - Acq. Cost];
-                ToolTipML=[DEU=Legt fest, dass die Anschaffungstransaktionen im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung angegeben werden können.;
+                ToolTipML=[DEU=Gibt an, dass die Anschaffungstransaktionen in der Finanzbuchhaltung sowohl in MW als auch in jeder zusätzlichen Berichtswährung vorliegen kann.;
                            ENU=Specifies that acquisition transactions in the general ledger can be in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr Exch Rate - Acq. Cost" }
@@ -315,31 +314,31 @@
     { 14  ;3   ;Field     ;
                 CaptionML=[DEU=Normal-AfA;
                            ENU=Depreciation];
-                ToolTipML=[DEU=Erfasst die Transaktionen der Abschreibung im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
-                           ENU=Records depreciation transactions in the general ledger in both LCY and any additional reporting currency.];
+                ToolTipML=[DEU=Gibt die Transaktionen der Abschreibung in der Finanzbuchhaltung in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung an.;
+                           ENU=Specifies depreciation transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add.-Curr. Exch. Rate - Depr." }
 
     { 15  ;3   ;Field     ;
                 CaptionML=[DEU=Erhöhte AfA;
                            ENU=Write-Down];
-                ToolTipML=[DEU=Erfasst die Transaktionen der AfA im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
-                           ENU=Records write-down transactions in the general ledger in both LCY and any additional reporting currency.];
+                ToolTipML=[DEU=Gibt Transaktionen der AfA in der Finanzbuchhaltung in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung an.;
+                           ENU=Specifies write-down transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr Exch Rate -Write-Down" }
 
     { 33  ;3   ;Field     ;
                 CaptionML=[DEU=Wechselkurs (BW) - Zuschreib.;
                            ENU=Add-Curr. Exch. Rate - Apprec.];
-                ToolTipML=[DEU=Erfasst die Transaktionen der Zuschreibung im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
-                           ENU=Records appreciation transactions in the general ledger in both LCY and any additional reporting currency.];
+                ToolTipML=[DEU=Gibt die Transaktionen der Zuschreibung in der Finanzbuchhaltung in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung an.;
+                           ENU=Specifies appreciation transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr. Exch. Rate - Apprec." }
 
     { 47  ;3   ;Field     ;
                 CaptionML=[DEU=Sonder-AfA;
                            ENU=Custom 1];
-                ToolTipML=[DEU=Legt fest, dass die Sonderabschreibungstransaktionen im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung angegeben werden können.;
+                ToolTipML=[DEU=Gibt an, dass die Sonderabschreibungstransaktionen in der Finanzbuchhaltung sowohl in MW als auch in jeder zusätzlichen Berichtswährung vorliegen kann.;
                            ENU=Specifies that custom 1 transactions in the general ledger can be in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr. Exch Rate - Custom 1" }
@@ -347,24 +346,24 @@
     { 48  ;3   ;Field     ;
                 CaptionML=[DEU=Benutzerdef. AfA;
                            ENU=Custom 2];
-                ToolTipML=[DEU=Erfasst die Transaktionen der benutzerdefinierten AfA im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
-                           ENU=Records custom 2 transactions in the general ledger in both LCY and any additional reporting currency.];
+                ToolTipML=[DEU=Gibt benutzerdefinierte AfA-Transaktionen in der Finanzbuchhaltung in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung an.;
+                           ENU=Specifies custom 2 transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add-Curr. Exch Rate - Custom 2" }
 
     { 51  ;3   ;Field     ;
                 CaptionML=[DEU=Verkauf;
                            ENU=Disposal];
-                ToolTipML=[DEU=Erfasst Verkaufstransaktionen im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
-                           ENU=Records disposal transactions in the general ledger in both LCY and any additional reporting currency.];
+                ToolTipML=[DEU=Gibt Verkaufstransaktionen in der Finanzbuchhaltung in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung an.;
+                           ENU=Specifies disposal transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add.-Curr. Exch. Rate - Disp." }
 
     { 52  ;3   ;Field     ;
                 CaptionML=[DEU=Wartung;
                            ENU=Maintenance];
-                ToolTipML=[DEU=Erfasst die Wartungstransaktionen im Sachposten in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung.;
-                           ENU=Records maintenance transactions in the general ledger in both LCY and any additional reporting currency.];
+                ToolTipML=[DEU=Gibt die Wartungstransaktionen in der Finanzbuchhaltung in Mandantenwährung sowie in jeder zusätzlichen Berichtswährung an.;
+                           ENU=Specifies maintenance transactions in the general ledger in both LCY and any additional reporting currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Add.-Curr. Exch. Rate - Maint." }
 
@@ -386,15 +385,6 @@
   {
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

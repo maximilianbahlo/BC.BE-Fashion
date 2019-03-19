@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -962,6 +962,7 @@
       ProdOrderRoutingLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE CalculateRoutingLine@2(VAR ProdOrderRoutingLine2@1000 : Record 5409;Direction@1001 : 'Forward,Backward';CalcStartEndDate@1002 : Boolean);
     VAR
       ProdOrderCapNeed@1003 : Record 5410;
@@ -1079,6 +1080,8 @@
         ELSE
           CalcRoutingLineForward(CalcStartEndDate);
       END;
+
+      OnAfterCalculateRoutingLine(ProdOrderRoutingLine);
 
       ProdOrderRoutingLine2 := ProdOrderRoutingLine;
     END;
@@ -1530,6 +1533,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE ReturnNextCalendarEntry@26(VAR CalendarEntry2@1000 : Record 99000757;OldCalendarEntry@1001 : Record 99000757;Direction@1002 : 'Backward,Forward');
     BEGIN
       CalendarEntry2 := OldCalendarEntry;
@@ -1616,6 +1620,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcAvailCapBaseAndDampTime@47(CapacityConstrainedResource@1010 : Record 99000866;VAR AvailCap@1000 : Decimal;VAR DampTime@1001 : Decimal;CapEffectiveBase@1002 : Decimal;LoadBase@1004 : Decimal;TimeFactor@1011 : Decimal;Rounding@1009 : Decimal);
     VAR
       AvailCapBase@1008 : Decimal;
@@ -1642,6 +1647,7 @@
       DampTime := ROUND(Max(0,DampTime),1);
     END;
 
+    [External]
     PROCEDURE CalcAvailQtyBase@30(VAR CalendarEntry@1016 : Record 99000757;ProdStartDate@1003 : Date;ProdStartTime@1002 : Time;TimeType@1005 : 'Setup Time,Run Time,Wait Time,Move Time,Queue Time';ConCurrCap@1007 : Decimal;IsForward@1004 : Boolean;TimeFactor@1011 : Decimal;Rounding@1008 : Decimal) AvQtyBase : Decimal;
     VAR
       CalendarStartTime@1001 : Time;
@@ -1756,6 +1762,11 @@
         SETRANGE("Routing No.",ProdOrderRoutingLine."Routing No.");
         SETFILTER("Routing Status",'<>%1',"Routing Status"::Finished);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateRoutingLine@32(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
     END;
 
     BEGIN

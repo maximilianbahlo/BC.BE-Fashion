@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -46,6 +47,9 @@
                       Name=PreviousColumn;
                       CaptionML=[DEU=Vorherige Spalte;
                                  ENU=Previous Column];
+                      ToolTipML=[DEU=Wechselt zur vorherigen Spalte.;
+                                 ENU=Go to the previous column.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
@@ -59,6 +63,9 @@
                       Name=NextColumn;
                       CaptionML=[DEU=Nächste Spalte;
                                  ENU=Next Column];
+                      ToolTipML=[DEU=Navigieren Sie zur nächsten Spalte.;
+                                 ENU=Go to the next column.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextRecord;
@@ -74,6 +81,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -97,6 +105,9 @@
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Kostenstellenfilter;
                            ENU=Cost Center Filter];
+                ToolTipML=[DEU=Gibt eine Kostenstelle an, für die Budgetbeträge angezeigt werden sollen.;
+                           ENU=Specifies a cost center for which you want to view budget amounts.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=CostCenterFilter;
                 TableRelation="Cost Center";
                 OnValidate=BEGIN
@@ -107,6 +118,9 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Kostenträgerfilter;
                            ENU=Cost Object Filter];
+                ToolTipML=[DEU=Gibt einen Kostenträger an, für den Budgetbeträge angezeigt werden sollen.;
+                           ENU=Specifies a cost object for which you want to view budget amounts.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=CostObjectFilter;
                 TableRelation="Cost Object";
                 OnValidate=BEGIN
@@ -121,6 +135,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              SetColumns(SetWanted::First);
@@ -135,6 +150,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Saldo bis Datum,Bewegung;
                                  ENU=Balance at Date,Net Change];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              UpdateMatrixSubform;
@@ -144,8 +160,11 @@
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Rundungsfaktor;
                            ENU=Rounding Factor];
+                ToolTipML=[DEU=Gibt den Faktor an, der zum Runden der Beträge verwendet wird.;
+                           ENU=Specifies the factor that is used to round the amounts.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=RoundingFactor;
                 OnValidate=BEGIN
                              UpdateMatrixSubform;
@@ -154,6 +173,7 @@
 
     { 20  ;1   ;Part      ;
                 Name=MatrixForm;
+                ApplicationArea=#CostAccounting;
                 PagePartID=Page1130 }
 
   }
@@ -172,6 +192,7 @@
       SetWanted@1015 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
       CurrSetLength@1016 : Integer;
 
+    [Internal]
     PROCEDURE SetColumns@1(SetWanted@1000 : Option);
     VAR
       MatrixMgt@1001 : Codeunit 9200;

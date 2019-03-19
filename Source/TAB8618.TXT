@@ -2,18 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
-    OnDelete=BEGIN
+    OnDelete=VAR
+               ConfigTmplSelectionRules@1000 : Record 8620;
+             BEGIN
                CALCFIELDS("Used In Hierarchy");
                IF NOT "Used In Hierarchy" THEN BEGIN
                  ConfigTemplateLine.SETRANGE("Data Template Code",Code);
                  ConfigTemplateLine.DELETEALL;
                END;
+
+               ConfigTmplSelectionRules.SETRANGE("Template Code",Code);
+               ConfigTmplSelectionRules.DELETEALL;
              END;
 
     OnRename=BEGIN
@@ -72,7 +77,7 @@
     { 7   ;   ;Enabled             ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
-    { 8   ;   ;Instance No. Series ;Code10        ;TableRelation="No. Series";
+    { 8   ;   ;Instance No. Series ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Instance No. Series;
                                                               ENU=Instance No. Series] }
   }
@@ -101,6 +106,7 @@
           ERROR(Text000,xRec."Table ID");
     END;
 
+    [External]
     PROCEDURE ConfirmNewInstance@2(VAR RecRef@1000 : RecordRef);
     VAR
       KeyRef@1004 : KeyRef;
@@ -117,13 +123,15 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetTemplateEnabled@3(IsEnabled@1000 : Boolean);
     BEGIN
       VALIDATE(Enabled,IsEnabled);
       MODIFY(TRUE);
     END;
 
-    PROCEDURE SetNoSeries@4(NoSeries@1000 : Code[10]);
+    [External]
+    PROCEDURE SetNoSeries@4(NoSeries@1000 : Code[20]);
     BEGIN
       VALIDATE("Instance No. Series",NoSeries);
       MODIFY(TRUE);

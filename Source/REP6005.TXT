@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -76,12 +76,18 @@
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das das Programm beim Buchen als Buchungs- oder Belegdatum verwendet, sofern Sie das Feld "Buchungsdatum ersetzen" oder "Belegdatum ersetzen" oder beide Felder auswählen.;
+                             ENU=Specifies the date that the program uses as the posting date or document date when you post, if you select the Replace Posting Date field or the Replace Document Date field or both.];
+                  ApplicationArea=#Service;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
                   Name=ReplacePostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Gutschrift durch das im Feld "Buchungsdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the posting date of the credit memo with the date that you entered in the Posting Date field.];
+                  ApplicationArea=#Service;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -92,11 +98,17 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Belegdatum ersetzen;
                              ENU=Replace Document Date];
+                  ToolTipML=[DEU=Gibt an, ob das Belegdatum der Gutschrift durch das Datum im Feld "Buchungsdatum" ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the document date of the credit memo with the date in the Posting Date field.];
+                  ApplicationArea=#Service;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob der Lagerbestandrabatt berechnet werden soll.;
+                             ENU=Specifies whether the inventory discount should be calculated.];
+                  ApplicationArea=#Service;
                   SourceExpr=CalcInvDisc;
                   OnValidate=BEGIN
                                SalesSetup.GET;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -87,11 +87,11 @@
                                                    Editable=No }
     { 32  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 37  ;   ;Pre-Assigned No. Series;Code10     ;TableRelation="No. Series";
+    { 37  ;   ;Pre-Assigned No. Series;Code20     ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Zugeordnete Nr. Serie;
                                                               ENU=Pre-Assigned No. Series];
                                                    Editable=No }
-    { 38  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 38  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 39  ;   ;Pre-Assigned No.    ;Code20        ;CaptionML=[DEU=Zugeordnete Nr.;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       ValueMismatchMsg@1002 : TextConst 'DEU=Der aktuelle Wert des Felds unterscheidet sich von dem Wert vor der Änderung.;ENU=The current value of the field is different from the value before the change.';
       NoRecordChangesFoundMsg@1000 : TextConst 'DEU=Keine Datensatzänderungen zum Anwenden der gespeicherten Werte zum Verwenden der aktuellen Optionen vorhanden.;ENU=No record changes exist to apply the saved values to using the current options.';
 
+    [External]
     PROCEDURE RevertValueForField@51(VAR Variant@1000 : Variant;xVariant@1001 : Variant;WorkflowStepInstance@1002 : Record 1504);
     VAR
       WorkflowStepArgument@1004 : Record 1523;
@@ -46,6 +47,7 @@
       RecRef.SETTABLE(Variant);
     END;
 
+    [External]
     PROCEDURE ApplyNewValues@65(Variant@1000 : Variant;WorkflowStepInstance@1002 : Record 1504);
     VAR
       ApprovalEntry@1004 : Record 454;
@@ -91,6 +93,7 @@
         MESSAGE(NoRecordChangesFoundMsg);
     END;
 
+    [External]
     PROCEDURE DiscardNewValues@1(Variant@1001 : Variant;WorkflowStepInstance@1000 : Record 1504);
     VAR
       ApprovalEntry@1004 : Record 454;

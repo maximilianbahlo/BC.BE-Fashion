@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,23 @@
     SourceTable=Table2000000006;
     PageType=List;
     SourceTableTemporary=Yes;
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             SoftwareAsAService := PermissionManager.SoftwareAsAService;
+           END;
+
+    OnAfterGetRecord=VAR
+                       AssistedCompanySetupStatus@1000 : Record 1802;
+                     BEGIN
+                       CompanyDisplayName := GetCompanyDisplayNameDefaulted(Rec);
+                       SetupStatus := AssistedCompanySetupStatus.GetCompanySetupStatus(Name);
+                       IF SetupStatus = SetupStatus::"In Progress" THEN
+                         NameStyleExpr := 'Subordinate'
+                       ELSE
+                         NameStyleExpr := '';
+                     END;
+
     ActionList=ACTIONS
     {
       { 4       ;    ;ActionContainer;
@@ -25,8 +42,9 @@
                                  ENU=Create New Company];
                       ToolTipML=[DEU=Erhalten Sie Unterstützung beim Erstellen eines neuen Unternehmens.;
                                  ENU=Get assistance with creating a new company.];
-                      ApplicationArea=#Suite;
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=SoftwareAsAService;
                       PromotedIsBig=Yes;
                       Image=Company;
                       PromotedOnly=Yes;
@@ -48,20 +66,49 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen eines Mandanten an, der in der aktuellen Datenbank erstellt wurde.;
-                           ENU=Specifies the name of a company that has been created in the current database.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Name }
+                Name=CompanyDisplayName;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Anzeigenamen an, der für den Mandanten definiert ist. Wenn kein Anzeigename definiert ist, wird der Mandantenname verwendet.;
+                           ENU=Specifies the display name that is defined for the company. If a display name is not defined, then the company name is used.];
+                ApplicationArea=#All;
+                SourceExpr=CompanyDisplayName;
+                StyleExpr=NameStyleExpr }
 
     { 6   ;2   ;Field     ;
-                ApplicationArea=#Basic,#Suite;
+                ToolTipML=[DEU=Gibt an, dass das Unternehmen nur Testzwecken dient und dass kein Abonnement eingekauft wurde.;
+                           ENU=Specifies that the company is for trial purposes only, and that a subscription has not been purchased.];
+                ApplicationArea=#All;
                 SourceExpr="Evaluation Company";
                 Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                Name=SetupStatus;
+                CaptionML=[DEU=Einrichtungsstatus;
+                           ENU=Setup Status];
+                ToolTipML=[DEU=Gibt den Einrichtungsstatus des Unternehmens an.;
+                           ENU=Specifies the setup status of the company.];
+                OptionCaptionML=[DEU=" ,Abgeschlossen,In Bearbeitung,Fehler";
+                                 ENU=" ,Completed,In Progress,Error"];
+                ApplicationArea=#All;
+                SourceExpr=SetupStatus;
+                OnDrillDown=VAR
+                              AssistedCompanySetupStatus@1000 : Record 1802;
+                            BEGIN
+                              AssistedCompanySetupStatus.DrillDownSetupStatus(Name);
+                            END;
+                             }
 
   }
   CODE
   {
+    VAR
+      CompanyDisplayName@1000 : Text[250];
+      SoftwareAsAService@1001 : Boolean;
+      SetupStatus@1002 : ' ,Completed,In Progress,Error';
+      NameStyleExpr@1004 : Text;
 
+    [External]
     PROCEDURE Initialize@1();
     VAR
       Company@1001 : Record 2000000006;
@@ -78,6 +125,14 @@
             INSERT;
           END;
         UNTIL Company.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE GetCompanyDisplayNameDefaulted@2(Company@1000 : Record 2000000006) : Text[250];
+    BEGIN
+      IF Company."Display Name" <> '' THEN
+        EXIT(Company."Display Name");
+      EXIT(Company.Name)
     END;
 
     BEGIN

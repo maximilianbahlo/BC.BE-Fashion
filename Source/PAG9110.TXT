@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,36 @@
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
                  SETAUTOCALCFIELDS("Attribute Name");
-                 TranslatedValuesVisible := CURRENTCLIENTTYPE <> CLIENTTYPE::Phone;
+                 TranslatedValuesVisible := ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone;
                END;
 
+    ActionList=ACTIONS
+    {
+      { 7       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=Edit;
+                      AccessByPermission=TableData 7500=R;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      ToolTipML=[DEU=Bearbeitet Attribute des Artikels, wie Farbe, Größe oder andere Eigenschaften, die bei der Beschreibung des Artikels helfen.;
+                                 ENU=Edit item's attributes, such as color, size, or other characteristics that help to describe the item.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=IsItem;
+                      Image=Edit;
+                      OnAction=VAR
+                                 Item@1000 : Record 27;
+                               BEGIN
+                                 IF NOT IsItem THEN
+                                   EXIT;
+                                 IF NOT Item.GET(ContextValue) THEN
+                                   EXIT;
+                                 PAGE.RUNMODAL(PAGE::"Item Attribute Value Editor",Item);
+                                 CurrPage.SAVERECORD;
+                                 LoadItemAttributesData(ContextValue);
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -74,18 +101,33 @@
   CODE
   {
     VAR
+      ClientTypeManagement@1077 : Codeunit 4;
       TranslatedValuesVisible@1000 : Boolean;
+      ContextType@1001 : 'None,Item,Category';
+      ContextValue@1002 : Code[20];
+      IsItem@1003 : Boolean;
 
+    [External]
     PROCEDURE LoadItemAttributesData@15(KeyValue@1000 : Code[20]);
     BEGIN
       LoadItemAttributesFactBoxData(KeyValue);
+      SetContext(ContextType::Item,KeyValue);
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE LoadCategoryAttributesData@1(CategoryCode@1000 : Code[20]);
     BEGIN
       LoadCategoryAttributesFactBoxData(CategoryCode);
+      SetContext(ContextType::Category,CategoryCode);
       CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE SetContext@2(NewType@1000 : Option;NewValue@1001 : Code[20]);
+    BEGIN
+      ContextType := NewType;
+      ContextValue := NewValue;
+      IsItem := ContextType = ContextType::Item;
     END;
 
     BEGIN

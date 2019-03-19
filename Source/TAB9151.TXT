@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,13 +51,15 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetVendorFields@3();
     VAR
       Vendor@1000 : Record 23;
     BEGIN
-      Vendor.GET("Vendor No.");
-      Name := Vendor.Name;
-      "Phone No." := Vendor."Phone No.";
+      IF Vendor.GET("Vendor No.") THEN BEGIN
+        Name := Vendor.Name;
+        "Phone No." := Vendor."Phone No.";
+      END;
     END;
 
     BEGIN

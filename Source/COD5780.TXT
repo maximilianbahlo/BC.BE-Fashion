@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       NameNo@1013 : Code[20];
       LocationCode@1012 : Code[10];
 
+    [External]
     PROCEDURE GetUseCrossDock@1(VAR UseCrossDock@1000 : Boolean;LocationCode@1001 : Code[10];ItemNo@1002 : Code[20]);
     VAR
       Item@1003 : Record 27;
@@ -40,6 +41,7 @@
         UseCrossDock := FALSE;
     END;
 
+    [External]
     PROCEDURE CalculateCrossDockLines@12(VAR WhseCrossDockOpp@1000 : Record 5768;NewTemplateName@1001 : Code[10];NewNameNo@1002 : Code[20];NewLocationCode@1003 : Code[10]);
     VAR
       TempWhseRcptLineNoSpecOrder@1005 : TEMPORARY Record 7317;
@@ -137,6 +139,7 @@
         QtyToCrossDockBase := 0;
     END;
 
+    [External]
     PROCEDURE CalculateCrossDockLine@3(VAR CrossDockOpp@1000 : Record 5768;ItemNo@1004 : Code[20];VariantCode@1003 : Code[10];VAR QtyNeededBase@1006 : Decimal;VAR QtyToCrossDockBase@1005 : Decimal;VAR QtyOnCrossDockBase@1001 : Decimal;LineNo@1010 : Integer;QtyToHandleBase@1011 : Decimal);
     VAR
       QtyOnPickBase@1007 : Decimal;
@@ -225,6 +228,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowCrossDock@6(VAR CrossDockOpp@1000 : Record 5768;SourceTemplateName@1001 : Code[10];SourceNameNo@1002 : Code[20];SourceLineNo@1003 : Integer;LocationCode@1004 : Code[10];ItemNo@1006 : Code[20];VariantCode@1007 : Code[10]);
     VAR
       ReceiptLine@1009 : Record 7317;
@@ -253,6 +257,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCrossDockedItems@7(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];UOMCode@1002 : Code[10];LocationCode@1003 : Code[10];VAR QtyCrossDockedUOMBase@1007 : Decimal;VAR QtyCrossDockedAllUOMBase@1005 : Decimal);
     VAR
       BinContent@1004 : Record 7302;
@@ -276,6 +281,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCrossDockReceivedNotCrossDocked@22(LocationCode@1002 : Code[10];ItemNo@1000 : Code[20];VariantCode@1001 : Code[10]) ReceivedNotCrossDockedQty : Decimal;
     VAR
       PostedWhseReceiptLine@1004 : Record 7319;
@@ -301,6 +307,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowBinContentsCrossDocked@8(ItemNo@1003 : Code[20];VariantCode@1004 : Code[10];UOMCode@1005 : Code[10];LocationCode@1002 : Code[10];FilterOnUOM@1006 : Boolean);
     VAR
       BinContent@1000 : Record 7302;
@@ -357,6 +364,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetTemplate@10(NewTemplateName@1002 : Code[10];NewNameNo@1001 : Code[20];NewLocationCode@1000 : Code[10]);
     BEGIN
       TemplateName := NewTemplateName;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -43,8 +43,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Ressourcenjournals an.;
-                           ENU=Specifies the number of the resource register.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Jobs;
                 SourceExpr="No." }
 
@@ -55,26 +55,26 @@
                 SourceExpr="Creation Date" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Posten gebucht und das Ressourcenjournal erstellt hat.;
-                           ENU=Specifies the ID of the user who posted the entries and created the resource register.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Jobs;
                 SourceExpr="User ID" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Herkunft des Postens an.;
-                           ENU=Specifies the source of the entry.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Source Code" }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Buch.-Blattnamen an, der diesem Buch.-Blatt zugewiesen wurde.;
-                           ENU=Specifies the batch name that is assigned to this journal.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Journal Batch Name" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die erste Postennummer im Journal an.;
-                           ENU=Specifies the first entry number in the register.];
+                ToolTipML=[DEU=Gibt die erste Artikelposten Lfd. Nr. im Journal an.;
+                           ENU=Specifies the first item entry number in the register.];
                 ApplicationArea=#Jobs;
                 SourceExpr="From Entry No." }
 

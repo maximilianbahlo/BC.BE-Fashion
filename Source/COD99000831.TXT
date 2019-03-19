@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
       Text008@1020 : TextConst 'DEU="%1 oder %2 kann nicht für eine Nachfrage angegeben werden, wenn eine Verknüpfung mit einem Angebot von %3 = %4 besteht.";ENU="You cannot state %1 or %2 on a demand when it is linked to a supply by %3 = %4."';
       ReservationsModified@1021 : Boolean;
 
+    [External]
     PROCEDURE CancelReservation@9(ReservEntry@1002 : Record 337);
     VAR
       ReservEntry3@1003 : Record 337;
@@ -142,6 +143,7 @@
       ReservEntry."Shipment Date" := ShipmentDate;
     END;
 
+    [External]
     PROCEDURE CloseReservEntry@20(ReservEntry@1000 : Record 337;ReTrack@1001 : Boolean;DeleteAll@1002 : Boolean);
     VAR
       ReservEntry2@1003 : Record 337;
@@ -203,6 +205,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CloseSurplusTrackingEntry@33(ReservEntry@1000 : Record 337);
     VAR
       ReservEntry2@1003 : Record 337;
@@ -226,6 +229,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ModifyReservEntry@68(ReservEntry@1000 : Record 337;NewQuantity@1001 : Decimal;NewDescription@1002 : Text[50];ModifyReserved@1003 : Boolean);
     VAR
       TotalQty@1004 : Decimal;
@@ -268,6 +272,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateForText@70(ReservEntry@1000 : Record 337) : Text[80];
     BEGIN
       IF ReservEntry.GET(ReservEntry."Entry No.",FALSE) THEN
@@ -276,6 +281,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE CreateFromText@69(ReservEntry@1000 : Record 337) : Text[80];
     BEGIN
       IF ReservEntry.GET(ReservEntry."Entry No.",TRUE) THEN
@@ -389,6 +395,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ModifyShipmentDate@78(VAR ReservEntry@1000 : Record 337;NewShipmentDate@1001 : Date);
     VAR
       ReservEntry2@1002 : Record 337;
@@ -419,6 +426,7 @@
             ReservMgt.ModifyActionMessage(ReservEntry."Entry No.",0,TRUE); // Delete related action messages
     END;
 
+    [External]
     PROCEDURE ModifyExpectedReceiptDate@79(VAR ReservEntry@1000 : Record 337;NewExpectedReceiptDate@1001 : Date);
     VAR
       ReservEntry2@1002 : Record 337;
@@ -437,6 +445,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitFilterAndSortingFor@19(VAR FilterReservEntry@1000 : Record 337;SetFilters@1001 : Boolean);
     BEGIN
       FilterReservEntry.RESET;
@@ -447,6 +456,7 @@
         FilterReservEntry.SETRANGE("Reservation Status",FilterReservEntry."Reservation Status"::Reservation);
     END;
 
+    [External]
     PROCEDURE InitFilterAndSortingLookupFor@64(VAR FilterReservEntry@1000 : Record 337;SetFilters@1001 : Boolean);
     BEGIN
       FilterReservEntry.RESET;
@@ -458,6 +468,7 @@
         FilterReservEntry.SETRANGE("Reservation Status",FilterReservEntry."Reservation Status"::Reservation);
     END;
 
+    [External]
     PROCEDURE ModifyUnitOfMeasure@2(VAR ReservEntry@1000 : Record 337;NewQtyPerUnitOfMeasure@1001 : Decimal);
     VAR
       ReservEntry2@1002 : Record 337;
@@ -484,6 +495,7 @@
           UNTIL ReservEntry2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ModifyActionMessageDating@3(VAR ReservEntry@1000 : Record 337);
     VAR
       ReservEntry2@1001 : Record 337;
@@ -516,7 +528,7 @@
       ActionMessageEntry.SETRANGE(Quantity,0);
 
       ReservEntry2.COPY(ReservEntry);
-      ReservMgt.SetPointerFilter(ReservEntry2);
+      ReservEntry2.SetPointerFilter;
       ReservEntry2.SETRANGE(
         "Reservation Status",ReservEntry2."Reservation Status"::Reservation,ReservEntry2."Reservation Status"::Tracking);
       FirstDate := ReservMgt.FindDate(ReservEntry2,0,TRUE);
@@ -555,6 +567,7 @@
         ActionMessageEntry."Entry No." += 1;
     END;
 
+    [External]
     PROCEDURE AddItemTrackingToTempRecSet@4(VAR TempReservEntry@1007 : TEMPORARY Record 337;VAR TrackingSpecification@1001 : Record 336;QtyToAdd@1002 : Decimal;VAR QtyToAddAsBlank@1005 : Decimal;SNSpecific@1004 : Boolean;LotSpecific@1003 : Boolean) : Decimal;
     VAR
       ReservStatus@1000 : Integer;
@@ -635,6 +648,7 @@
         ReservEntry2."Warranty Date" := TrackingSpecification."Warranty Date";
         ReservEntry2."Expiration Date" := TrackingSpecification."Expiration Date";
         ReservEntry2."Entry No." := LastEntryNo;
+        OnBeforeUpdateItemTracking(ReservEntry2,TrackingSpecification);
         ReservEntry2.UpdateItemTracking;
         IF EntryMismatch THEN BEGIN
           IF NOT CalledRecursively THEN
@@ -789,6 +803,7 @@
         TempSurplusEntry.MODIFY;
     END;
 
+    [External]
     PROCEDURE CollectAffectedSurplusEntries@16(VAR TempReservEntry@1002 : TEMPORARY Record 337) : Boolean;
     BEGIN
       TempSurplusEntry.RESET;
@@ -807,6 +822,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE UpdateOrderTracking@26(VAR TempReservEntry@1000 : TEMPORARY Record 337);
     VAR
       ReservEntry@1004 : Record 337;
@@ -853,6 +869,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateActionMessages@10(SurplusEntry@1000 : Record 337);
     VAR
       DummyReservEntry@1002 : Record 337;
@@ -900,11 +917,13 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE InitRecordSet@24(VAR ReservEntry@1000 : Record 337) : Boolean;
     BEGIN
       EXIT(InitRecordSet2(ReservEntry,'',''));
     END;
 
+    [External]
     PROCEDURE InitRecordSet2@14(VAR ReservEntry@1000 : Record 337;CurrSerialNo@1003 : Code[20];CurrLotNo@1004 : Code[20]) : Boolean;
     VAR
       IsDemand@1002 : Boolean;
@@ -958,6 +977,7 @@
       EXIT(NEXTRecord(ReservEntry) <> 0);
     END;
 
+    [External]
     PROCEDURE NEXTRecord@13(VAR ReservEntry@1000 : Record 337) : Integer;
     VAR
       Found@1001 : Boolean;
@@ -1012,9 +1032,10 @@
         "Shipment Date","Expected Receipt Date");
 
       IF ReservEntry.FINDFIRST THEN
-        ReservMgt.SetPointerFilter(ReservEntry);
+        ReservEntry.SetPointerFilter;
     END;
 
+    [External]
     PROCEDURE RenamePointer@15(TableID@1005 : Integer;OldSubtype@1004 : Integer;OldID@1003 : Code[20];OldBatchName@1002 : Code[10];OldProdOrderLine@1001 : Integer;OldRefNo@1000 : Integer;NewSubtype@1010 : Integer;NewID@1009 : Code[20];NewBatchName@1008 : Code[10];NewProdOrderLine@1007 : Integer;NewRefNo@1006 : Integer);
     VAR
       ReservEntry@1011 : Record 337;
@@ -1148,6 +1169,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SplitTrackingConnection@18(ReservEntry2@1002 : Record 337;NewDate@1000 : Date);
     VAR
       ActionMessageEntry@1001 : Record 99000849;
@@ -1197,6 +1219,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RetrieveLostReservQty@21(VAR LostQuantity@1000 : Decimal) ReservEntriesHaveBeenModified : Boolean;
     BEGIN
       LostQuantity := LostReservationQty;
@@ -1225,6 +1248,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ResvExistsForSalesHeader@27(VAR SalesHeader@1000 : Record 36) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
@@ -1240,6 +1264,7 @@
       EXIT(ResvExistsForHeader(ReservEntry));
     END;
 
+    [External]
     PROCEDURE ResvExistsForPurchHeader@28(VAR PurchHeader@1000 : Record 38) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
@@ -1255,6 +1280,7 @@
       EXIT(ResvExistsForHeader(ReservEntry));
     END;
 
+    [External]
     PROCEDURE ResvExistsForTransHeader@29(VAR TransHeader@1000 : Record 5740) : Boolean;
     VAR
       ReservEntry@1001 : Record 337;
@@ -1305,6 +1331,11 @@
             (TrackingSpecification."Lot No." <> TrackingSpecification2."Lot No.");
       END;
       EXIT(LotMismatch OR SNMismatch);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateItemTracking@36(VAR ReservEntry@1001 : Record 337;VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
     END;
 
     BEGIN

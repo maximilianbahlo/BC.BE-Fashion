@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,15 +15,13 @@
   CODE
   {
     VAR
-      Service@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
+      Service@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
       ProdEndpointTxt@1002 : TextConst '@@@={Locked};DEU=https://outlook.office365.com/EWS/Exchange.asmx;ENU=https://outlook.office365.com/EWS/Exchange.asmx';
-      PPEEndpointTxt@1001 : TextConst '@@@={Locked};DEU=https://edgesdf.outlook.com/EWS/Exchange.asmx;ENU=https://edgesdf.outlook.com/EWS/Exchange.asmx';
       ExpiredTokenErr@1003 : TextConst 'DEU=Fehler beim Wiederherstellen der Verbindung. Schließen Sie das Add-In und öffnen Sie es wieder.;ENU=Trying to reconnect. Please close and reopen the add-in.';
-      TestMessageIdTxt@1005 : TextConst '@@@={Locked};DEU=1234;ENU=1234';
 
     LOCAL PROCEDURE InitializeForVersion@26(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean;ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion") Result : Boolean;
     VAR
-      ServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
+      ServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
     BEGIN
       IF ISNULL(Service) THEN
         Service := ServiceFactory.CreateServiceWrapperForVersion(ExchangeVersion);
@@ -41,6 +39,7 @@
         Result := TRUE;
     END;
 
+    [Internal]
     PROCEDURE Initialize@3(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean) Result : Boolean;
     VAR
       ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion";
@@ -48,6 +47,7 @@
       Result := InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,Rediscover,ExchangeVersion.Exchange2013);
     END;
 
+    [Internal]
     PROCEDURE Initialize2010@23(AutodiscoveryEmail@1000 : Text[250];ServiceUri@1003 : Text;Credentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";Rediscover@1001 : Boolean) Result : Boolean;
     VAR
       ExchangeVersion@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeVersion";
@@ -55,14 +55,16 @@
       Result := InitializeForVersion(AutodiscoveryEmail,ServiceUri,Credentials,Rediscover,ExchangeVersion.Exchange2010);
     END;
 
+    [Internal]
     PROCEDURE InitializeWithCertificate@6(ApplicationID@1000 : GUID;Thumbprint@1001 : Text[40];AuthenticationEndpoint@1002 : Text[250];ExchangeEndpoint@1003 : Text[250];ResourceUri@1005 : Text[250]);
     VAR
-      ServiceFactory@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
+      ServiceFactory@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
     BEGIN
       Service := ServiceFactory.CreateServiceWrapperWithCertificate(ApplicationID,Thumbprint,AuthenticationEndpoint,ResourceUri);
       Service.ExchangeServiceUrl := ExchangeEndpoint;
     END;
 
+    [Internal]
     PROCEDURE InitializeWithOAuthToken@8(Token@1000 : Text;ExchangeEndpoint@1002 : Text);
     VAR
       AzureADMgt@1001 : Codeunit 6300;
@@ -72,12 +74,10 @@
 
       AzureADMgt.CreateExchangeServiceWrapperWithToken(Token,Service);
       Service.ExchangeServiceUrl := ExchangeEndpoint;
-      IF IsPPE THEN
-        IF NOT ValidEndpoint THEN
-          Service.ExchangeServiceUrl := ProdEndpoint;
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE ValidCredentials@7();
     VAR
       AzureADAuthFlow@1000 : Codeunit 6303;
@@ -87,46 +87,54 @@
           ERROR('');
     END;
 
+    [Internal]
     PROCEDURE SetImpersonatedIdentity@1(Email@1000 : Text[250]);
     BEGIN
       Service.SetImpersonatedIdentity(Email);
     END;
 
+    [Internal]
     PROCEDURE InstallApp@2(ManifestPath@1000 : InStream);
     BEGIN
       Service.InstallApp(ManifestPath);
     END;
 
-    PROCEDURE CreateAppointment@19(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
+    [Internal]
+    PROCEDURE CreateAppointment@19(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
     BEGIN
       Appointment := Service.CreateAppointment;
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE SendEmailMessageWithAttachment@22(Subject@1000 : Text;RecipientAddress@1001 : Text;BodyHTML@1004 : Text;AttachmentPath@1002 : Text;SenderAddress@1003 : Text);
     BEGIN
       Service.SendMessageAndSaveToSentItems(Subject,RecipientAddress,BodyHTML,AttachmentPath,SenderAddress,'');
     END;
 
+    [Internal]
     PROCEDURE SaveEmailToInbox@5(EmailMessage@1005 : Text);
     BEGIN
       Service.SaveEmlMessageToInbox(EmailMessage);
     END;
 
+    [Internal]
     PROCEDURE SaveHTMLEmailToInbox@21(EmailSubject@1000 : Text;EmailBodyHTML@1001 : Text;SenderAddress@1002 : Text;SenderName@1003 : Text;RecipientAddress@1004 : Text);
     BEGIN
       Service.SaveHtmlMessageToInbox(EmailSubject,EmailBodyHTML,SenderAddress,SenderName,RecipientAddress);
     END;
 
-    PROCEDURE GetEmailFolder@4(FolderId@1000 : Text;VAR Folder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder") : Boolean;
+    [Internal]
+    PROCEDURE GetEmailFolder@4(FolderId@1000 : Text;VAR Folder@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder") : Boolean;
     BEGIN
       Folder := Service.GetEmailFolder(FolderId);
       EXIT(NOT ISNULL(Folder));
     END;
 
-    PROCEDURE IdenticalMailExists@9(SampleMessage@1006 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";TargetFolder@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR TargetMessage@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage") : Boolean;
+    [Internal]
+    PROCEDURE IdenticalMailExists@9(SampleMessage@1006 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";TargetFolder@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailFolder";VAR TargetMessage@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage") : Boolean;
     VAR
-      FindResults@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
+      FindResults@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IFindEmailsResults";
       Enumerator@1003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
       FolderOffset@1002 : Integer;
     BEGIN
@@ -151,12 +159,12 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE CompareEmailAttachments@10(LeftMsg@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";RightMsg@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage") : Boolean;
+    LOCAL PROCEDURE CompareEmailAttachments@10(LeftMsg@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";RightMsg@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage") : Boolean;
     VAR
       LeftEnum@1007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
       RightEnum@1006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
-      LeftAttrib@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAttachment";
-      RightAttrib@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAttachment";
+      LeftAttrib@1005 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAttachment";
+      RightAttrib@1004 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAttachment";
       LeftFlag@1003 : Boolean;
       RightFlag@1002 : Boolean;
     BEGIN
@@ -179,16 +187,17 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryGetEmailWithAttachments@15(VAR EmailMessage@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";ItemID@1000 : Text[250]);
+    LOCAL PROCEDURE TryGetEmailWithAttachments@15(VAR EmailMessage@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";ItemID@1000 : Text[250]);
     BEGIN
       EmailMessage := Service.GetEmailWithAttachments(ItemID);
     END;
 
+    [Internal]
     PROCEDURE GetEmailAndAttachments@14(ItemID@1000 : Text[250];VAR TempExchangeObject@1001 : TEMPORARY Record 1602;Action@1003 : 'InitiateSendToOCR,InitiateSendToIncomingDocuments,InitiateSendToWorkFlow';VendorNumber@1004 : Code[20]);
     VAR
-      EmailMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+      EmailMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
       Attachments@1007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerable";
-      Attachment@1008 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAttachment";
+      Attachment@1008 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAttachment";
     BEGIN
       IF TryGetEmailWithAttachments(EmailMessage,ItemID) THEN BEGIN
         IF NOT ISNULL(EmailMessage) THEN
@@ -225,12 +234,24 @@
         ERROR(ExpiredTokenErr)
     END;
 
+    [Internal]
+    PROCEDURE GetEmailBody@12(ItemID@1000 : Text[250]) EmailBody : Text;
+    VAR
+      EmailMessage@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IEmailMessage";
+    BEGIN
+      IF TryGetEmailWithAttachments(EmailMessage,ItemID) AND NOT ISNULL(EmailMessage) THEN
+        EmailBody := EmailMessage.TextBody
+      ELSE
+        ERROR(ExpiredTokenErr)
+    END;
+
     [TryFunction]
     LOCAL PROCEDURE TryEmailHasAttachments@17(VAR HasAttachments@1001 : Boolean;ItemID@1000 : Text[250]);
     BEGIN
       HasAttachments := Service.AttachmentsExists(ItemID);
     END;
 
+    [Internal]
     PROCEDURE EmailHasAttachments@16(ItemID@1000 : Text[250]) : Boolean;
     VAR
       HasAttachments@1001 : Boolean;
@@ -240,39 +261,19 @@
       EXIT(HasAttachments)
     END;
 
+    [External]
     PROCEDURE GetEndpoint@11() Endpoint : Text;
     BEGIN
-      IF IsPPE THEN
-        Endpoint := PPEEndpoint
-      ELSE
-        Endpoint := ProdEndpoint;
+      Endpoint := ProdEndpoint;
     END;
 
-    PROCEDURE IsPPE@18() : Boolean;
-    VAR
-      Url@1000 : Text[250];
-    BEGIN
-      Url := LOWERCASE(GETURL(CLIENTTYPE::Web));
-      EXIT((STRPOS(Url,'projectmadeira-test') <> 0) OR (STRPOS(Url,'projectmadeira-ppe') <> 0) OR
-        (STRPOS(Url,'financials.dynamics-tie.com') <> 0) OR (STRPOS(Url,'financials.dynamics-ppe.com') <> 0))
-    END;
-
-    PROCEDURE PPEEndpoint@12() : Text;
-    BEGIN
-      EXIT(PPEEndpointTxt);
-    END;
-
+    [External]
     PROCEDURE ProdEndpoint@13() : Text;
     BEGIN
       EXIT(ProdEndpointTxt);
     END;
 
-    [TryFunction]
-    LOCAL PROCEDURE ValidEndpoint@34();
-    BEGIN
-      Service.AttachmentsExists(TestMessageIdTxt);
-    END;
-
+    [Internal]
     PROCEDURE GetCurrentUserTimeZone@20() : Text;
     BEGIN
       EXIT(Service.GetExchangeUserTimeZone);

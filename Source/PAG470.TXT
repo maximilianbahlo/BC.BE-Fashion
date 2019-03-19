@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -38,14 +38,14 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Code für die Gruppe an.;
-                           ENU=Specifies a code for the group.];
+                ToolTipML=[DEU=Gibt einen Code für die Buchungsgruppe an, der bestimmt, wie die MwSt. für Debitoren und Kreditoren berechnet und gebucht wird. Die Nummer der MwSt.-Buchungsgruppen, die Sie eingerichtet haben, kann von der lokalen Rechtsprechung und davon abhängen, ob Sie im Inland und international Handel treiben.;
+                           ENU=Specifies a code for the posting group that determines how to calculate and post VAT for customers and vendors. The number of VAT posting groups that you set up can depend on local legislation and whether you trade both domestically and internationally.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung für die MwSt.-Geschäftsbuchungsgruppe an.;
-                           ENU=Specifies a description for the VAT business posting group.];
+                ToolTipML=[DEU=Gibt eine Beschreibung der Buchungsgruppe an, die bestimmt, wie die MwSt. für Debitoren und Kreditoren berechnet und gebucht wird. Die Nummer der MwSt.-Buchungsgruppen, die Sie eingerichtet haben, kann von der lokalen Rechtsprechung und davon abhängen, ob Sie im Inland und international Handel treiben.;
+                           ENU=Specifies a description of the posting group that determines how to calculate and post VAT for customers and vendors. The number of VAT posting groups that you set up can depend on local legislation and whether you trade both domestically and internationally.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       WhseMgt@1001 : Codeunit 5775;
       CalledFromTransferOrder@1002 : Boolean;
 
+    [External]
     PROCEDURE Release@1(TransHeader@1000 : Record 5740);
     VAR
       WhseRqst@1001 : Record 5765;
@@ -35,6 +36,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Reopen@2(TransHeader@1000 : Record 5740);
     VAR
       WhseRqst@1001 : Record 5765;
@@ -78,6 +80,7 @@
         "Shipment Method Code" := TransferHeader."Shipment Method Code";
         "Shipping Agent Code" := TransferHeader."Shipping Agent Code";
         "Destination No." := TransferHeader."Transfer-to Code";
+        OnBeforeCreateWhseRequest(WarehouseRequest,TransferHeader);
         IF CalledFromTransferOrder THEN BEGIN
           IF MODIFY THEN;
         END ELSE
@@ -103,6 +106,7 @@
         "Shipping Advice" := TransferHeader."Shipping Advice";
         "Shipment Date" := TransferHeader."Shipment Date";
         "Destination No." := TransferHeader."Transfer-from Code";
+        OnBeforeCreateWhseRequest(WarehouseRequest,TransferHeader);
         IF NOT INSERT THEN
           MODIFY;
       END;
@@ -122,6 +126,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCallFromTransferOrder@3(CalledFromTransferOrder2@1000 : Boolean);
     BEGIN
       CalledFromTransferOrder := CalledFromTransferOrder2;
@@ -136,6 +141,11 @@
       TransLine.SETFILTER("Item No.",'<>%1','');
       IF TransLine.FINDFIRST THEN
         TransLine.TESTFIELD("Unit of Measure Code");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseRequest@4(VAR WarehouseRequest@1000 : Record 5765;TransferHeader@1001 : Record 5740);
+    BEGIN
     END;
 
     BEGIN

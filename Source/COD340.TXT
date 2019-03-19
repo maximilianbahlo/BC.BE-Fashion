@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Text003@1003 : TextConst 'DEU=Standard Abrechnung;ENU=Default Statement';
       OpenFromBatch@1004 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1003 : Integer;VAR VATStmtLine@1002 : Record 256;VAR StmtSelected@1001 : Boolean);
     VAR
       VATStmtTmpl@1000 : Record 255;
@@ -58,6 +59,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@9(VAR VATStmtName@1003 : Record 257);
     VAR
       VATStmtLine@1000 : Record 256;
@@ -77,6 +79,7 @@
       PAGE.RUN(VATStmtTmpl."Page ID",VATStmtLine);
     END;
 
+    [External]
     PROCEDURE OpenStmt@2(VAR CurrentStmtName@1000 : Code[10];VAR VATStmtLine@1001 : Record 256);
     BEGIN
       CheckTemplateName(VATStmtLine.GETRANGEMAX("Statement Template Name"),CurrentStmtName);
@@ -85,6 +88,7 @@
       VATStmtLine.FILTERGROUP(0);
     END;
 
+    [External]
     PROCEDURE OpenStmtBatch@10(VAR VATStmtName@1005 : Record 257);
     VAR
       VATStmtTmpl@1004 : Record 255;
@@ -144,6 +148,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentStmtName@1000 : Code[10];VAR VATStmtLine@1001 : Record 256);
     VAR
       VATStmtName@1002 : Record 257;
@@ -151,6 +156,7 @@
       VATStmtName.GET(VATStmtLine.GETRANGEMAX("Statement Template Name"),CurrentStmtName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CurrentStmtName@1000 : Code[10];VAR VATStmtLine@1001 : Record 256);
     BEGIN
       VATStmtLine.FILTERGROUP(2);
@@ -159,6 +165,7 @@
       IF VATStmtLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@6(CurrentStmtTemplateName@1000 : Code[10];CurrentStmtName@1001 : Code[10];VAR EntrdStmtName@1002 : Text[10]) : Boolean;
     VAR
       VATStmtName@1003 : Record 257;

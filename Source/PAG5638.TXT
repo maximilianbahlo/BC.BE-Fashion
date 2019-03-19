@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,16 +35,16 @@
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Fensters an, das für Buch.-Blattnamen unter dieser Buch.-Blattvorlage verwendet wird.;
-                           ENU=Specifies the ID of the window used for batches under this journal template.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Page ID";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des von Ihnen im Feld "Seiten-ID" angegebenen Fensters an.;
-                           ENU=Specifies the name of the window that is specified in the Page ID field.];
+                ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
+                           ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Page Caption";
                 Visible=FALSE }

@@ -1,0 +1,40 @@
+﻿OBJECT Table 2000000176 NAV App Resource
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.12.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=NAV-App-Ressource;
+               ENU=NAV App Resource];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Package ID          ;GUID          ;CaptionML=[DEU=Paket-ID;
+                                                              ENU=Package ID] }
+    { 2   ;   ;Type                ;Integer       ;CaptionML=[DEU=Typ;
+                                                              ENU=Type] }
+    { 3   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 4   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
+                                                              ENU=Content] }
+  }
+  KEYS
+  {
+    {    ;Package ID,Type,Name                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -158,8 +158,8 @@
                       Name=AccSchedules;
                       CaptionML=[DEU=Kontenschemata;
                                  ENU=Account Schedules];
-                      ToolTipML=[DEU=Dient zum Einrichten des Kontenschemas zum Analysieren der Werte auf Sachkonten oder zum Vergleichen von Sachposten mit Finanzbudgetposten.;
-                                 ENU=Set up the account schedule to analyze figures in general ledger accounts or to compare general ledger entries with general ledger budget entries.];
+                      ToolTipML=[DEU=Öffnet Ihre Kontenschemata zum Analysieren der Werte auf Sachkonten oder zum Vergleichen von Sachposten mit Sachkonto-Budgetposten.;
+                                 ENU=Open your account schedules to analyze figures in general ledger accounts or to compare general ledger entries with general ledger budget entries.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 103;
                       Promoted=Yes;
@@ -215,7 +215,7 @@
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Attribute an, die zum Erstellen des Cashflowauszugs verwendet werden.;
-                           ENU=Specifies additional attributes that are used to create the cashflow statement.];
+                           ENU=Specifies additional attributes that are used to create the cash flow statement.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Additional Report Definition" }
 

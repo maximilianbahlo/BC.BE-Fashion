@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -144,7 +144,7 @@
     { 10  ;   ;Allow Invoice Disc. ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Rech.-Rabatt zulassen;
                                                               ENU=Allow Invoice Disc.] }
-    { 11  ;   ;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
+    { 11  ;   ;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
                                                               ENU=VAT Bus. Posting Gr. (Price)] }
     { 13  ;   ;Sales Type          ;Option        ;OnValidate=BEGIN
@@ -176,9 +176,9 @@
 
                                                    CaptionML=[DEU=Verkaufsart;
                                                               ENU=Sales Type];
-                                                   OptionCaptionML=[DEU=Debitor,Debitorenpreis-/rabattgruppe,Alle Debitoren;
-                                                                    ENU=Customer,Customer Price/Disc. Group,All Customers];
-                                                   OptionString=Customer,Customer Price/Disc. Group,All Customers }
+                                                   OptionCaptionML=[DEU=Debitor,Preis-/rabattgruppe für Debitor,Alle Debitoren,Kampagne;
+                                                                    ENU=Customer,Customer Price/Disc. Group,All Customers,Campaign];
+                                                   OptionString=Customer,Customer Price/Disc. Group,All Customers,Campaign }
     { 14  ;   ;Minimum Quantity    ;Decimal       ;CaptionML=[DEU=Mindestmenge;
                                                               ENU=Minimum Quantity];
                                                    MinValue=0 }
@@ -296,6 +296,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LoadDataForItem@7(Item@1000 : Record 27);
     VAR
       SalesPrice@1002 : Record 7002;
@@ -320,6 +321,7 @@
       IF FINDFIRST THEN;
     END;
 
+    [External]
     PROCEDURE LoadDataForCustomer@2(Customer@1000 : Record 18);
     BEGIN
       RESET;
@@ -336,6 +338,8 @@
       LoadSalesLineDiscForCustomer;
       LoadSalesLineDiscForAllCustomers;
       LoadSalesLineDiscForCustDiscGr;
+
+      GetCustomerCampaignSalesPrice;
     END;
 
     LOCAL PROCEDURE LoadSalesLineDiscForCustomer@20();
@@ -537,6 +541,7 @@
       SalesLineDiscount.SETFILTER("Sales Type",'<> %1',SalesLineDiscount."Sales Type"::Campaign);
     END;
 
+    [External]
     PROCEDURE FilterToActualRecords@10();
     BEGIN
       SETFILTER("Ending Date",'%1|%2..',0D,TODAY)
@@ -595,6 +600,7 @@
         InsertNewPriceLine
     END;
 
+    [External]
     PROCEDURE CustHasLines@25(Cust@1000 : Record 18) : Boolean;
     VAR
       SalesLineDiscount@1001 : Record 7004;
@@ -638,6 +644,34 @@
       EXIT(FALSE);
     END;
 
+    [External]
+    PROCEDURE ItemHasLines@26(Item@1000 : Record 27) : Boolean;
+    VAR
+      SalesLineDiscount@1001 : Record 7004;
+      SalesPrice@1002 : Record 7002;
+    BEGIN
+      RESET;
+
+      "Loaded Item No." := Item."No.";
+      "Loaded Disc. Group" := Item."Item Disc. Group";
+
+      SetFiltersOnSalesPrice(SalesPrice);
+      IF NOT SalesPrice.ISEMPTY THEN
+        EXIT(TRUE);
+
+      SetFiltersOnSalesLineDiscountItem(SalesLineDiscount);
+      IF NOT SalesLineDiscount.ISEMPTY THEN
+        EXIT(TRUE);
+      CLEAR(SalesLineDiscount);
+
+      SetFiltersOnSalesLineDiscountItemGroup(SalesLineDiscount);
+      IF NOT SalesLineDiscount.ISEMPTY THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    [External]
     PROCEDURE UpdatePriceIncludesVatAndPrices@6(Item@1002 : Record 27;IncludesVat@1000 : Boolean);
     VAR
       VATPostingSetup@1001 : Record 325;
@@ -671,6 +705,52 @@
 
         MODIFY(TRUE);
       UNTIL NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetCustomerCampaignSalesPrice@3();
+    VAR
+      ContactBusinessRelation@1000 : Record 5054;
+      SalesPrice@1003 : Record 7002;
+      TempCampaign@1002 : TEMPORARY Record 5071;
+    BEGIN
+      ContactBusinessRelation.FindByRelation(ContactBusinessRelation."Link to Table"::Customer,"Loaded Customer No.");
+      GetContactCampaigns(TempCampaign,ContactBusinessRelation."Contact No.");
+
+      TempCampaign.SETAUTOCALCFIELDS(Activated);
+      IF TempCampaign.FINDSET THEN
+        REPEAT
+          IF TempCampaign.Activated THEN BEGIN
+            SalesPrice.SETRANGE("Sales Type",SalesPrice."Sales Type"::Campaign);
+            SalesPrice.SETRANGE("Sales Code",TempCampaign."No.");
+            LoadSalesPrice(SalesPrice);
+          END;
+        UNTIL TempCampaign.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetContactCampaigns@27(VAR TempCampaign@1001 : TEMPORARY Record 5071;CompanyContactNo@1000 : Code[20]);
+    VAR
+      Contact@1002 : Record 5050;
+      SegmentLine@1003 : Record 5077;
+    BEGIN
+      Contact.SETRANGE("Company No.",CompanyContactNo);
+      IF Contact.FINDSET THEN BEGIN
+        SegmentLine.SETFILTER("Campaign No.",'<>%1','');
+        SegmentLine.SETRANGE("Campaign Target",TRUE);
+        REPEAT
+          SegmentLine.SETRANGE("Contact No.",Contact."No.");
+          InsertTempCampaignFromSegmentLines(TempCampaign,SegmentLine);
+        UNTIL Contact.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertTempCampaignFromSegmentLines@48(VAR TempCampaign@1000 : TEMPORARY Record 5071;SegmentLine@1001 : Record 5077);
+    BEGIN
+      IF SegmentLine.FINDSET THEN
+        REPEAT
+          TempCampaign.INIT;
+          TempCampaign."No." := SegmentLine."Campaign No.";
+          IF TempCampaign.INSERT THEN;
+        UNTIL SegmentLine.NEXT = 0;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -182,6 +182,7 @@
       CancelledErr@1004 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
       ConfirmDeleteLinksQst@1003 : TextConst 'DEU=Falls Sie diese Workflowreaktion löschen, hört mindestens eine weitere verknüpfte Workflowreaktion auf zu funktionieren.\\Möchten Sie fortfahren?;ENU=If you delete this workflow response, one or more other, linked workflow responses may stop working.\\Do you want to continue?';
 
+    [External]
     PROCEDURE CreateInstance@27(WorkflowInstanceID@1002 : GUID;WorkflowCode@1004 : Code[20];PreviousWorkflowStepID@1006 : Integer;SubWorkflowStep@1005 : Record 1502);
     VAR
       WorkflowStepArgument@1000 : Record 1523;
@@ -209,6 +210,7 @@
       InstantiateStepRules(WorkflowStepInstance.ID);
     END;
 
+    [Internal]
     PROCEDURE ConvertEventConditionsToFilters@7(RecRef@1005 : RecordRef);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -228,6 +230,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteEventConditions@4();
     VAR
       WorkflowStepArgument@1000 : Record 1523;
@@ -247,6 +250,7 @@
       DeleteStepRules;
     END;
 
+    [Internal]
     PROCEDURE OpenEventConditions@17();
     VAR
       WorkflowEvent@1000 : Record 1520;
@@ -278,6 +282,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenAdvancedEventConditions@20();
     VAR
       WorkflowEvent@1000 : Record 1520;
@@ -313,6 +318,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CompareEventConditions@5(WorkflowStep@1000 : Record 1502) : Boolean;
     VAR
       OtherWorkflowEvent@1004 : Record 1520;
@@ -333,6 +339,7 @@
       EXIT(ThisRecRef.GETFILTERS = OtherRecRef.GETFILTERS);
     END;
 
+    [External]
     PROCEDURE CompareEventRule@21(WorkflowStep@1000 : Record 1502) : Boolean;
     VAR
       OtherWorkflowRule@1004 : Record 1524;
@@ -351,6 +358,7 @@
         (ThisWorkflowRule.Operator = OtherWorkflowRule.Operator))
     END;
 
+    [External]
     PROCEDURE InsertAfterStep@15(VAR NewWorkflowStep@1000 : Record 1502);
     VAR
       ChildWorkflowStep@1002 : Record 1502;
@@ -376,6 +384,7 @@
       WorkflowStep.MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE LookupOtherWorkflowStepID@8(VAR LookupID@1001 : Integer) : Boolean;
     VAR
       TempWorkflowStepBuffer@1002 : TEMPORARY Record 1507;
@@ -391,6 +400,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDescription@1() : Text[250];
     VAR
       WorkflowStep@1000 : Record 1502;
@@ -417,11 +427,13 @@
       Workflow.CheckEditingIsAllowed;
     END;
 
+    [External]
     PROCEDURE ToString@2() : Text;
     BEGIN
       EXIT(STRSUBSTNO('%1,%2,%3',"Workflow Code",ID,Type));
     END;
 
+    [External]
     PROCEDURE FindByAttributes@14(WorkflowStepAttributes@1001 : Text);
     BEGIN
       SETFILTER("Workflow Code",'%1',SELECTSTR(1,WorkflowStepAttributes));
@@ -430,6 +442,7 @@
       FINDFIRST;
     END;
 
+    [Internal]
     PROCEDURE GetConditionAsDisplayText@11() : Text;
     VAR
       WorkflowEvent@1000 : Record 1520;
@@ -453,6 +466,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetRuleAsDisplayText@22() : Text;
     VAR
       WorkflowRule@1002 : Record 1524;
@@ -496,6 +510,7 @@
       EXIT(WorkflowStepArgument."Event Conditions".HASVALUE);
     END;
 
+    [External]
     PROCEDURE HasEventsInSubtree@32(VAR ChildWorkflowStep@1001 : Record 1502) : Boolean;
     BEGIN
       ChildWorkflowStep.SETRANGE("Workflow Code","Workflow Code");
@@ -540,6 +555,7 @@
         UNTIL WorkflowRule.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FindWorkflowRules@19(VAR WorkflowRule@1000 : Record 1524) : Boolean;
     VAR
       ZeroGuid@1001 : GUID;
@@ -552,6 +568,7 @@
       EXIT(WorkflowRule.FINDSET);
     END;
 
+    [External]
     PROCEDURE HasParentEvent@23(VAR WorkflowStep@1000 : Record 1502) : Boolean;
     BEGIN
       WorkflowStep.SETRANGE(ID,"Previous Workflow Step ID");

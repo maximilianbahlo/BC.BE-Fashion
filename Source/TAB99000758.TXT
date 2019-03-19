@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -396,7 +396,7 @@
                                                    TableRelation=Scrap;
                                                    CaptionML=[DEU=Ausschusscodefilter;
                                                               ENU=Scrap Code Filter] }
-    { 80  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 80  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -407,7 +407,7 @@
                                                    CaptionML=[DEU=Gemeinkostensatz;
                                                               ENU=Overhead Rate];
                                                    AutoFormatType=2 }
-    { 82  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 82  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 83  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
@@ -521,6 +521,7 @@
       Text008@1021 : TextConst 'DEU=''%1'' für ''%2'' kann nur geändert werden, wenn eine Verknüpfung mit einem Element vom Typ ''%3'' besteht.;ENU=You cannot change the %1 on %2 unless it is linked to a %3.';
       Text009@1022 : TextConst 'DEU=Wenn Sie ''%1'' ändern, werden alle Lagerplatzcodes für ''%2'' entfernt. Möchten Sie den Vorgang wirklich fortsetzen?;ENU=If you change the %1, then all bin codes on the %2 will be removed. Are you sure that you want to continue?';
 
+    [External]
     PROCEDURE AssistEdit@2(OldMachineCenter@1000 : Record 99000758) : Boolean;
     BEGIN
       WITH MachineCenter DO BEGIN
@@ -553,6 +554,7 @@
       EXIT(AutoUpdate);
     END;
 
+    [External]
     PROCEDURE GetBinCode@9(UseFlushingMethod@1000 : Boolean;FlushingMethod@1001 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward') : Code[20];
     BEGIN
       IF NOT UseFlushingMethod THEN

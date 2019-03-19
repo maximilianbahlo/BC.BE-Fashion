@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -35,6 +35,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Beleg anzeigen;
                                  ENU=Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      ApplicationArea=#Location;
                       Image=View;
                       OnAction=VAR
                                  TransRcptHeader@1001 : Record 5746;
@@ -50,6 +53,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Location;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -68,6 +72,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer der Umlagerungszeile an.;
                            ENU=Specifies the document number associated with this transfer line.];
+                ApplicationArea=#Location;
                 SourceExpr="Document No.";
                 HideValue=DocumentNoHideValue;
                 StyleExpr='Strong' }
@@ -75,26 +80,31 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, den Sie umlagern möchten.;
                            ENU=Specifies the number of the item that you want to transfer.];
+                ApplicationArea=#Location;
                 SourceExpr="Item No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an, der gerade umgelagert wird.;
                            ENU=Specifies the description of the item being transferred.];
+                ApplicationArea=#Location;
                 SourceExpr=Description }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des in der Zeile angegebenen Artikels an.;
                            ENU=Specifies the quantity of the item specified on the line.];
+                ApplicationArea=#Location;
                 SourceExpr=Quantity }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode des Artikels an.;
-                           ENU=Specifies the unit of measure code of the item.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Location;
                 SourceExpr="Unit of Measure" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Wareneingangsdatum der Umlagerungseingangszeile an.;
                            ENU=Specifies the receipt date of the transfer receipt line.];
+                ApplicationArea=#Location;
                 SourceExpr="Receipt Date" }
 
     { 1900000007;0;Container;
@@ -122,6 +132,7 @@
       CreateCostDistrib@1005 : Boolean;
       DocumentNoHideValue@19020538 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Initialize@1(NewItemChargeAssgntPurch@1000 : Record 5805;NewUnitCost@1001 : Decimal);
     BEGIN
       ItemChargeAssgntPurch := NewItemChargeAssgntPurch;

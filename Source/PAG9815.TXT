@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -93,6 +93,7 @@
       GetPasswordCaptionTxt@1010 : TextConst 'DEU=Kennwort eingeben;ENU=Enter Password';
       RequiresPasswordConfirmation@1011 : Boolean;
 
+    [External]
     PROCEDURE GetPasswordValue@1() : Text;
     BEGIN
       IF ValidPassword = TRUE THEN
@@ -101,17 +102,20 @@
       ERROR(PasswordNotValidatedErr);
     END;
 
+    [External]
     PROCEDURE EnableBlankPassword@2(enable@1000 : Boolean);
     BEGIN
       EnableBlankPasswordState := enable;
     END;
 
+    [External]
     PROCEDURE EnableGetPasswordMode@3(NewValidatePassword@1000 : Boolean);
     BEGIN
       ValidatePassword := NewValidatePassword;
       CurrPage.CAPTION := GetPasswordCaptionTxt;
     END;
 
+    [External]
     PROCEDURE DisablePasswordConfirmation@5();
     BEGIN
       RequiresPasswordConfirmation := FALSE;

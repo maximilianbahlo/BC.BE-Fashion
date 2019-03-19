@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       ResourceUnitOfMeasure@1001 : Record 205;
       Text001@1002 : TextConst 'DEU=Die Menge pro Einheit muss angegeben werden.;ENU=Quantity per unit of measure must be defined.';
 
+    [External]
     PROCEDURE GetQtyPerUnitOfMeasure@1(Item@1000 : Record 27;UnitOfMeasureCode@1001 : Code[10]) : Decimal;
     BEGIN
       Item.TESTFIELD("No.");
@@ -32,6 +33,7 @@
       EXIT(ItemUnitOfMeasure."Qty. per Unit of Measure");
     END;
 
+    [External]
     PROCEDURE GetResQtyPerUnitOfMeasure@2(Resource@1000 : Record 156;UnitOfMeasureCode@1001 : Code[10]) : Decimal;
     BEGIN
       Resource.TESTFIELD("No.");
@@ -45,6 +47,7 @@
       EXIT(ResourceUnitOfMeasure."Qty. per Unit of Measure");
     END;
 
+    [External]
     PROCEDURE CalcBaseQty@3(Qty@1001 : Decimal;QtyPerUOM@1000 : Decimal) : Decimal;
     BEGIN
       IF QtyPerUOM = 0 THEN
@@ -53,6 +56,7 @@
       EXIT(RoundQty(Qty * QtyPerUOM));
     END;
 
+    [External]
     PROCEDURE CalcQtyFromBase@10(QtyBase@1001 : Decimal;QtyPerUOM@1000 : Decimal) : Decimal;
     BEGIN
       IF QtyPerUOM = 0 THEN
@@ -61,11 +65,13 @@
       EXIT(RoundQty(QtyBase / QtyPerUOM));
     END;
 
+    [External]
     PROCEDURE RoundQty@11(Qty@1000 : Decimal) : Decimal;
     BEGIN
       EXIT(ROUND(Qty,QtyRndPrecision));
     END;
 
+    [External]
     PROCEDURE QtyRndPrecision@4() : Decimal;
     BEGIN
       EXIT(0.00001);

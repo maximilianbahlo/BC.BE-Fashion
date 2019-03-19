@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -110,6 +110,7 @@
       SkipPassed@1000 : Boolean;
       LastTestRun@1002 : Boolean;
 
+    [External]
     PROCEDURE SetParam@2(NewSkipPassed@1000 : Boolean;NewLastTestRun@1002 : Boolean);
     BEGIN
       SkipPassed := NewSkipPassed;

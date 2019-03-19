@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -115,6 +115,7 @@
       Text004@1006 : TextConst 'DEU=Es wurde keine Kostenstelle oder kein Kostenträger angegeben. Definieren Sie im Fenster ''Budget'' einen entsprechenden Filter.;ENU=A cost center or cost object is missing. Define a corresponding filter in the Budget window.';
       Text005@1007 : TextConst 'DEU=Kostenstelle und Kostenträger können nicht gemeinsam angegeben werden.;ENU=You cannot define both cost center and cost object.';
 
+    [External]
     PROCEDURE CompressBudgetEntries@1(BudName@1000 : Code[20]);
     VAR
       CostBudgetEntrySource@1001 : Record 1109;
@@ -178,6 +179,7 @@
       MESSAGE(Text003,NoProcessed,BudName,NoCompressed);
     END;
 
+    [External]
     PROCEDURE CheckEntries@2();
     BEGIN
       TESTFIELD(Date);
@@ -218,16 +220,19 @@
         CostAccMgt.UpdateCostBudgetRegister(CurrRegNo,"Entry No.",Amount);
     END;
 
+    [External]
     PROCEDURE SetCostBudgetRegNo@7(RegNo@1000 : Integer);
     BEGIN
       CurrRegNo := RegNo;
     END;
 
+    [External]
     PROCEDURE GetCostBudgetRegNo@6() : Integer;
     BEGIN
       EXIT(CurrRegNo);
     END;
 
+    [External]
     PROCEDURE GetFirstCostType@11(CostTypeFilter@1000 : Text[250]) : Text[20];
     VAR
       CostType@1001 : Record 1103;
@@ -238,6 +243,7 @@
       EXIT('')
     END;
 
+    [External]
     PROCEDURE GetFirstDate@10(DateFilter@1000 : Text) : Date;
     VAR
       Period@1001 : Record 2000000007;
@@ -261,6 +267,7 @@
       EXIT(0D)
     END;
 
+    [External]
     PROCEDURE GetFirstCostCenter@9(CostCenterFilter@1000 : Text[250]) : Code[20];
     VAR
       CostCenter@1001 : Record 1112;
@@ -271,6 +278,7 @@
       EXIT('')
     END;
 
+    [External]
     PROCEDURE GetFirstCostObject@8(CostObjectFilter@1000 : Text[250]) : Code[20];
     VAR
       CostObject@1001 : Record 1113;

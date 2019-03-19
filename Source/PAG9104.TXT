@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetFilterFromApprovalEntry@1(ApprovalEntry@1000 : Record 454) : Boolean;
     BEGIN
       SETRANGE("Record ID to Approve",ApprovalEntry."Record ID to Approve");

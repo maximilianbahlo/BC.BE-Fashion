@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -160,8 +160,8 @@
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=Drucken;
                                  ENU=Print];
-                      ToolTipML=[DEU=Zeigt eine gedruckte Kopie der Fragen in der Profilbefragung.;
-                                 ENU=View a printed copy of the questions that are within the profile questionnaire.];
+                      ToolTipML=[DEU=Druckt die Informationen im Fenster. Ein Druckanforderungsfenster wird geöffnet, in dem Sie angeben können, was der Ausdruck enthalten soll.;
+                                 ENU=Print the information in the window. A print request window opens where you can specify what to include on the print-out.];
                       ApplicationArea=#RelationshipMgmt;
                       Image=Print;
                       OnAction=VAR
@@ -297,7 +297,7 @@
       Text000@1000 : TextConst 'DEU=Details sind nur für Fragen verfügbar.;ENU=Details only available for questions.';
       ProfileQuestnHeader@1001 : Record 5087;
       ProfileManagement@1002 : Codeunit 5059;
-      CurrentQuestionsChecklistCode@1003 : Code[10];
+      CurrentQuestionsChecklistCode@1003 : Code[20];
       Text001@1004 : TextConst 'DEU=Details sind nur für Antworten verfügbar.;ENU=Where-Used only available for answers.';
       CaptionExpr@1102601000 : Text[100];
       ProfileQuestionnaireCodeNameVi@19036386 : Boolean INDATASET;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -142,7 +142,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 29  ;2   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 31  ;2   ;Column  ;STRSUBSTNO_Text001_PurchHeaderFilter_;
                SourceExpr=STRSUBSTNO(Text001,PurchHeaderFilter) }
@@ -929,14 +929,20 @@
                   Name=PrepaymentDocumentType;
                   CaptionML=[DEU=Belegart Vorauszahlung;
                              ENU=Prepayment Document Type];
+                  ToolTipML=[DEU=Gibt die Art des Vorauszahlungsbelegs an: Rechnung oder Gutschrift.;
+                             ENU=Specifies the type of prepayment document: invoice or credit memo.];
                   OptionCaptionML=[DEU=Rechnung,Gutschrift;
                                    ENU=Invoice,Credit Memo];
+                  ApplicationArea=#Prepayments;
                   SourceExpr=DocumentType }
 
       { 1   ;2   ;Field     ;
                   Name=ShowDimensions;
                   CaptionML=[DEU=Dimensionen anzeigen;
                              ENU=Show Dimensions];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht die Dimensionsinformationen zu den Buchungsblattzeilen enthalten soll.;
+                             ENU=Specifies if you want dimensions information for the journal lines to be included in the report.];
+                  ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
     }
@@ -1071,7 +1077,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -6589,7 +6595,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>#ff0000</Color>

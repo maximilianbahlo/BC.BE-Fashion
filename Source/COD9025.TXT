@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       ToFileNameTxt@1000 : TextConst 'DEU=DetailTrialBalance.xlsx;ENU=DetailTrialBalance.xlsx';
 
+    [External]
     PROCEDURE RunAgedAccountsReceivableReport@1(UseRequestPage@1004 : Boolean);
     VAR
       AgedAccountsReceivable@1003 : Report 120;
@@ -32,6 +33,7 @@
       AgedAccountsReceivable.RUN;
     END;
 
+    [External]
     PROCEDURE RunAgedAccountsPayableReport@2(UseRequestPage@1004 : Boolean);
     VAR
       AgedAccountsPayable@1003 : Report 322;
@@ -47,6 +49,7 @@
       AgedAccountsPayable.RUN;
     END;
 
+    [External]
     PROCEDURE RunCustomerTop10ListReport@3(UseRequestPage@1003 : Boolean);
     VAR
       CustomerTop10ListReport@1002 : Report 111;
@@ -58,6 +61,7 @@
       CustomerTop10ListReport.RUN;
     END;
 
+    [External]
     PROCEDURE RunVendorTop10ListReport@4(UseRequestPage@1002 : Boolean);
     VAR
       VendorTop10ListReport@1001 : Report 311;
@@ -68,6 +72,7 @@
       VendorTop10ListReport.RUN;
     END;
 
+    [External]
     PROCEDURE RunCustomerStatementReport@5(UseRequestPage@1014 : Boolean);
     VAR
       CustomerStatementReport@1013 : Report 116;
@@ -107,6 +112,7 @@
       CustomerStatementReport.RUN;
     END;
 
+    [External]
     PROCEDURE RunTrialBalanceReport@7(UseRequestPage@1001 : Boolean);
     VAR
       TrialBalance@1000 : Report 6;
@@ -116,6 +122,7 @@
       TrialBalance.RUN;
     END;
 
+    [Internal]
     PROCEDURE RunDetailTrialBalanceReport@6(UseRequestPage@1001 : Boolean);
     VAR
       DetailTrialBalance@1000 : Report 4;

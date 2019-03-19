@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 5065=rimd;
     OnRun=BEGIN
           END;
 
@@ -21,8 +22,10 @@
       InteractionTmplSetup@1003 : Record 5122;
       Text003@1004 : TextConst 'DEU=Der Aktivitätenvorlage %1 ist die Aktivitätenvorlagensprache %2 zugeordnet.\Es ist nicht erlaubt, Sprachen für Vorlagen zuzuordnen, die für die Protokollierung der Systembelege verwendet werden.;ENU=Interaction Template %1 has assigned Interaction Template Language %2.\It is not allowed to have languages assigned to templates used for system document logging.';
       Text004@1006 : TextConst 'DEU=Aktivitäten;ENU=Interactions';
-      InterTemplateSalesInvoicesNotSpecifiedErr@1005 : TextConst 'DEU=Im Fenster ''Aktivitätenvorlage Einrichtung'' muss im Inforegister ''Verkauf'' das Feld ''Rechnungen'' ausgefüllt werden.;ENU=The Invoices field on the Sales FastTab in the Interaction Template Setup window must be filled in.';
+      InterTemplateSalesInvoicesNotSpecifiedErr@1007 : TextConst 'DEU=Im Fenster "Aktivitätenvorlage Einrichtung" muss im Inforegister "Verkauf" das Feld "Rechnungen" ausgefüllt werden.;ENU=The Invoices field on the Sales FastTab in the Interaction Template Setup window must be filled in.';
+      InteractionMgt@1005 : Codeunit 5067;
 
+    [Internal]
     PROCEDURE LogSegment@3(SegHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
     VAR
       SegLine@1003 : Record 5077;
@@ -108,7 +111,7 @@
           InteractLogEntry.INIT;
           InteractLogEntry."Entry No." := NextInteractLogEntryNo;
           InteractLogEntry."Logged Segment Entry No." := LoggedSeg."Entry No.";
-          CopyFieldsToInteractLogEntry(InteractLogEntry,SegLine);
+          InteractLogEntry.CopyFromSegment(SegLine);
           IF Deliver AND ((SegLine."Correspondence Type" <> 0) OR (InteractTemplate."Correspondence Type (Default)" <> 0)) THEN BEGIN
             InteractLogEntry."Delivery Status" := InteractLogEntry."Delivery Status"::"In Progress";
             SegLine.TESTFIELD("Attachment No.");
@@ -146,6 +149,7 @@
         AttachmentManagement.Send(DeliverySorterTemp);
     END;
 
+    [Internal]
     PROCEDURE LogInteraction@4(SegLine@1000 : Record 5077;VAR AttachmentTemp@1001 : Record 5062;VAR InterLogEntryCommentLineTmp@1010 : Record 5123;Deliver@1002 : Boolean;Postponed@1012 : Boolean) NextInteractLogEntryNo : Integer;
     VAR
       CampaignEntry@1003 : Record 5072;
@@ -219,12 +223,12 @@
 
         InteractLogEntry.INIT;
         InteractLogEntry."Entry No." := NextInteractLogEntryNo;
-        CopyFieldsToInteractLogEntry(InteractLogEntry,SegLine);
+        InteractLogEntry.CopyFromSegment(SegLine);
         InteractLogEntry.Postponed := Postponed;
         InteractLogEntry.INSERT
       END ELSE BEGIN
         InteractLogEntry.GET(SegLine."Line No.");
-        CopyFieldsToInteractLogEntry(InteractLogEntry,SegLine);
+        InteractLogEntry.CopyFromSegment(SegLine);
         InteractLogEntry.Postponed := Postponed;
         InteractLogEntry.MODIFY;
         InterLogEntryCommentLine.SETRANGE("Entry No.",InteractLogEntry."Entry No.");
@@ -252,7 +256,8 @@
       END;
     END;
 
-    PROCEDURE LogDocument@2(DocumentType@1000 : Integer;DocumentNo@1001 : Code[20];DocNoOccurrence@1015 : Integer;VersionNo@1016 : Integer;AccountTableNo@1002 : Integer;AccountNo@1003 : Code[20];SalespersonCode@1004 : Code[10];CampaignNo@1018 : Code[20];Description@1005 : Text[50];OpportunityNo@1019 : Code[20]);
+    [External]
+    PROCEDURE LogDocument@2(DocumentType@1000 : Integer;DocumentNo@1001 : Code[20];DocNoOccurrence@1015 : Integer;VersionNo@1016 : Integer;AccountTableNo@1002 : Integer;AccountNo@1003 : Code[20];SalespersonCode@1004 : Code[20];CampaignNo@1018 : Code[20];Description@1005 : Text[50];OpportunityNo@1019 : Code[20]);
     VAR
       InteractTmpl@1006 : Record 5064;
       SegLine@1007 : TEMPORARY Record 5077;
@@ -320,6 +325,7 @@
       LogInteraction(SegLine,Attachment,InterLogEntryCommentLine,FALSE,FALSE);
     END;
 
+    [External]
     PROCEDURE FindInteractTmplCode@7(DocumentType@1000 : Integer) InteractTmplCode@1001 : Code[10];
     BEGIN
       IF InteractionTmplSetup.GET THEN
@@ -375,7 +381,15 @@
           25:
             InteractTmplCode := InteractionTmplSetup."Service Quote";
         END;
+      IF EmailDraftLogging THEN
+        InteractTmplCode := FindEmailDraftInteractTmplCode;
       EXIT(InteractTmplCode);
+    END;
+
+    LOCAL PROCEDURE FindEmailDraftInteractTmplCode@14() : Code[10];
+    BEGIN
+      InteractionTmplSetup.GET;
+      EXIT(InteractionTmplSetup."E-Mail Draft");
     END;
 
     LOCAL PROCEDURE TestFields@5(VAR SegLine@1000 : Record 5077);
@@ -400,67 +414,32 @@
           Campaign.GET("Campaign No.");
         CASE "Correspondence Type" OF
           "Correspondence Type"::Email:
-            IF "Contact Alt. Address Code" <> '' THEN BEGIN
-              ContAltAddr.GET("Contact No.","Contact Alt. Address Code");
-              IF ContAltAddr."E-Mail" = '' THEN
-                Cont.TESTFIELD("E-Mail");
-            END ELSE
-              Cont.TESTFIELD("E-Mail");
+            BEGIN
+              IF Cont."E-Mail" = '' THEN
+                "Correspondence Type" := "Correspondence Type"::" ";
+
+              IF ContAltAddr.GET("Contact No.","Contact Alt. Address Code") THEN
+                IF ContAltAddr."E-Mail" <> '' THEN
+                  "Correspondence Type" := "Correspondence Type"::Email;
+            END;
           "Correspondence Type"::Fax:
-            IF "Contact Alt. Address Code" <> '' THEN BEGIN
-              ContAltAddr.GET("Contact No.","Contact Alt. Address Code");
-              IF ContAltAddr."Fax No." = '' THEN
-                Cont.TESTFIELD("Fax No.");
-            END ELSE
-              Cont.TESTFIELD("Fax No.");
+            BEGIN
+              IF Cont."Fax No." = '' THEN
+                "Correspondence Type" := "Correspondence Type"::" ";
+
+              IF ContAltAddr.GET("Contact No.","Contact Alt. Address Code") THEN
+                IF ContAltAddr."Fax No." <> '' THEN
+                  "Correspondence Type" := "Correspondence Type"::Fax;
+            END;
         END;
       END;
-    END;
-
-    PROCEDURE CopyFieldsToInteractLogEntry@1(VAR InteractLogEntry@1000 : Record 5065;VAR SegLine@1001 : Record 5077);
-    BEGIN
-      InteractLogEntry."Contact No." := SegLine."Contact No.";
-      InteractLogEntry."Contact Company No." := SegLine."Contact Company No.";
-      InteractLogEntry.Date := SegLine.Date;
-      InteractLogEntry.Description := SegLine.Description;
-      InteractLogEntry."Information Flow" := SegLine."Information Flow";
-      InteractLogEntry."Initiated By" := SegLine."Initiated By";
-      InteractLogEntry."Attachment No." := SegLine."Attachment No.";
-      InteractLogEntry."Cost (LCY)" := SegLine."Cost (LCY)";
-      InteractLogEntry."Duration (Min.)" := SegLine."Duration (Min.)";
-      InteractLogEntry."User ID" := USERID;
-      InteractLogEntry."Interaction Group Code" := SegLine."Interaction Group Code";
-      InteractLogEntry."Interaction Template Code" := SegLine."Interaction Template Code";
-      InteractLogEntry."Interaction Language Code" := SegLine."Language Code";
-      InteractLogEntry.Subject := SegLine.Subject;
-      InteractLogEntry."Campaign No." := SegLine."Campaign No.";
-      InteractLogEntry."Campaign Entry No." := SegLine."Campaign Entry No.";
-      InteractLogEntry."Campaign Response" := SegLine."Campaign Response";
-      InteractLogEntry."Campaign Target" := SegLine."Campaign Target";
-      InteractLogEntry."Segment No." := SegLine."Segment No.";
-      InteractLogEntry.Evaluation := SegLine.Evaluation;
-      InteractLogEntry."Time of Interaction" := SegLine."Time of Interaction";
-      InteractLogEntry."Attempt Failed" := SegLine."Attempt Failed";
-      InteractLogEntry."To-do No." := SegLine."To-do No.";
-      InteractLogEntry."Salesperson Code" := SegLine."Salesperson Code";
-      InteractLogEntry."Correspondence Type" := SegLine."Correspondence Type";
-      InteractLogEntry."Contact Alt. Address Code" := SegLine."Contact Alt. Address Code";
-      InteractLogEntry."Document Type" := SegLine."Document Type";
-      InteractLogEntry."Document No." := SegLine."Document No.";
-      InteractLogEntry."Doc. No. Occurrence" := SegLine."Doc. No. Occurrence";
-      InteractLogEntry."Version No." := SegLine."Version No.";
-      InteractLogEntry."Send Word Docs. as Attmt." := SegLine."Send Word Doc. As Attmt.";
-      InteractLogEntry."Contact Via" := SegLine."Contact Via";
-      InteractLogEntry."Opportunity No." := SegLine."Opportunity No.";
     END;
 
     LOCAL PROCEDURE CopyFieldsToCampaignEntry@11(VAR CampaignEntry@1000 : Record 5072;VAR SegLine@1001 : Record 5077);
     VAR
       SegHeader@1002 : Record 5076;
     BEGIN
-      CampaignEntry."Campaign No." := SegLine."Campaign No.";
-      CampaignEntry.Date := SegLine.Date;
-      CampaignEntry."Segment No." := SegLine."Segment No.";
+      CampaignEntry.CopyFromSegment(SegLine);
       IF SegLine."Segment No." <> '' THEN BEGIN
         SegHeader.GET(SegLine."Segment No.");
         CampaignEntry.Description := SegHeader.Description;
@@ -470,9 +449,6 @@
         IF CampaignEntry.Description = '' THEN
           CampaignEntry.Description := Text004;
       END;
-      CampaignEntry."Salesperson Code" := SegLine."Salesperson Code";
-      CampaignEntry."User ID" := USERID;
-      CampaignEntry."Document Type" := SegLine."Document Type";
     END;
 
     LOCAL PROCEDURE FindInteractTmplSetupCaption@6(DocumentType@1000 : Integer) InteractTmplSetupCaption@1001 : Text[80];
@@ -533,43 +509,6 @@
       EXIT(InteractTmplSetupCaption);
     END;
 
-    PROCEDURE CopyFieldsFromInteractLogEntry@8(VAR SegLine@1000 : Record 5077;VAR InteractLogEntry@1001 : Record 5065);
-    BEGIN
-      SegLine."Line No." := InteractLogEntry."Entry No.";
-      SegLine."Contact No." := InteractLogEntry."Contact No.";
-      SegLine."Contact Company No." := InteractLogEntry."Contact Company No.";
-      SegLine.Date := InteractLogEntry.Date;
-      SegLine.Description := InteractLogEntry.Description;
-      SegLine."Information Flow" := InteractLogEntry."Information Flow";
-      SegLine."Initiated By" := InteractLogEntry."Initiated By";
-      SegLine."Attachment No." := InteractLogEntry."Attachment No.";
-      SegLine."Cost (LCY)" := InteractLogEntry."Cost (LCY)";
-      SegLine."Duration (Min.)" := InteractLogEntry."Duration (Min.)";
-      SegLine."Interaction Group Code" := InteractLogEntry."Interaction Group Code";
-      SegLine."Interaction Template Code" := InteractLogEntry."Interaction Template Code";
-      SegLine."Language Code" := InteractLogEntry."Interaction Language Code";
-      SegLine.Subject := InteractLogEntry.Subject;
-      SegLine."Campaign No." := InteractLogEntry."Campaign No.";
-      SegLine."Campaign Entry No." := InteractLogEntry."Campaign Entry No.";
-      SegLine."Campaign Response" := InteractLogEntry."Campaign Response";
-      SegLine."Campaign Target" := InteractLogEntry."Campaign Target";
-      SegLine."Segment No." := InteractLogEntry."Segment No.";
-      SegLine.Evaluation := InteractLogEntry.Evaluation;
-      SegLine."Time of Interaction" := InteractLogEntry."Time of Interaction";
-      SegLine."Attempt Failed" := InteractLogEntry."Attempt Failed";
-      SegLine."To-do No." := InteractLogEntry."To-do No.";
-      SegLine."Salesperson Code" := InteractLogEntry."Salesperson Code";
-      SegLine."Correspondence Type" := InteractLogEntry."Correspondence Type";
-      SegLine."Contact Alt. Address Code" := InteractLogEntry."Contact Alt. Address Code";
-      SegLine."Document Type" := InteractLogEntry."Document Type";
-      SegLine."Document No." := InteractLogEntry."Document No.";
-      SegLine."Doc. No. Occurrence" := InteractLogEntry."Doc. No. Occurrence";
-      SegLine."Version No." := InteractLogEntry."Version No.";
-      SegLine."Send Word Doc. As Attmt." := InteractLogEntry."Send Word Docs. as Attmt.";
-      SegLine."Contact Via" := InteractLogEntry."Contact Via";
-      SegLine."Opportunity No." := InteractLogEntry."Opportunity No.";
-    END;
-
     LOCAL PROCEDURE FindContactFromContBusRelation@13(LinkToTable@1000 : Option;AccountNo@1001 : Code[20]) : Code[20];
     VAR
       ContBusRel@1002 : Record 5054;
@@ -622,14 +561,21 @@
       END;
     END;
 
+    [External]
     PROCEDURE SalesOrderConfirmInterDocType@10() : Integer;
     BEGIN
       EXIT(3);
     END;
 
+    [External]
     PROCEDURE SalesInvoiceInterDocType@15() : Integer;
     BEGIN
       EXIT(4);
+    END;
+
+    LOCAL PROCEDURE EmailDraftLogging@12() : Boolean;
+    BEGIN
+      EXIT(InteractionMgt.GetEmailDraftLogging);
     END;
 
     BEGIN

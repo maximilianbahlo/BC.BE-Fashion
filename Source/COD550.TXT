@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -338,8 +338,8 @@
       VATRateChangeLogEntry@1002 : Record 552;
       RecRef@1001 : RecordRef;
       SalesHeaderStatusChanged@1005 : Boolean;
-      NewVATProdPotingGroup@1007 : Code[10];
-      NewGenProdPostingGroup@1008 : Code[10];
+      NewVATProdPotingGroup@1007 : Code[20];
+      NewGenProdPostingGroup@1008 : Code[20];
       ConvertVATProdPostingGroup@1009 : Boolean;
       ConvertGenProdPostingGroup@1006 : Boolean;
       RoundingPrecision@1010 : Decimal;
@@ -469,7 +469,7 @@
       WriteLogEntry(VATRateChangeLogEntry);
     END;
 
-    LOCAL PROCEDURE AddNewSalesLine@1000(SalesLine@1022 : Record 37;VATProdPostingGroup@1001 : Code[10];GenProdPostingGroup@1002 : Code[10]);
+    LOCAL PROCEDURE AddNewSalesLine@1000(SalesLine@1022 : Record 37;VATProdPostingGroup@1001 : Code[20];GenProdPostingGroup@1002 : Code[20]);
     VAR
       NewSalesLine@1004 : Record 37;
       OldSalesLine@1005 : Record 37;
@@ -661,8 +661,8 @@
       PurchaseLineOld@1010 : Record 39;
       VATRateChangeLogEntry@1002 : Record 552;
       RecRef@1001 : RecordRef;
-      NewVatProdPotingGroup@1007 : Code[10];
-      NewGenProdPostingGroup@1008 : Code[10];
+      NewVATProdPotingGroup@1007 : Code[20];
+      NewGenProdPostingGroup@1008 : Code[20];
       StatusChanged@1005 : Boolean;
       ConvertVATProdPostingGroup@1009 : Boolean;
       ConvertGenProdPostingGroup@1006 : Boolean;
@@ -721,19 +721,19 @@
                         END;
                       END ELSE
                         IF VATRateChangeSetup."Perform Conversion" AND (PurchaseLine."Outstanding Quantity" <> 0) THEN BEGIN
-                          NewVatProdPotingGroup := PurchaseLine."VAT Prod. Posting Group";
+                          NewVATProdPotingGroup := PurchaseLine."VAT Prod. Posting Group";
                           NewGenProdPostingGroup := PurchaseLine."Gen. Prod. Posting Group";
                           IF ConvertVATProdPostingGroup THEN
                             IF VATRateChangeConversion.GET(
                                  VATRateChangeConversion.Type::"VAT Prod. Posting Group",PurchaseLine."VAT Prod. Posting Group")
                             THEN
-                              NewVatProdPotingGroup := VATRateChangeConversion."To Code";
+                              NewVATProdPotingGroup := VATRateChangeConversion."To Code";
                           IF ConvertGenProdPostingGroup THEN
                             IF VATRateChangeConversion.GET(
                                  VATRateChangeConversion.Type::"Gen. Prod. Posting Group",PurchaseLine."Gen. Prod. Posting Group")
                             THEN
                               NewGenProdPostingGroup := VATRateChangeConversion."To Code";
-                          AddNewPurchaseLine(PurchaseLine,NewVatProdPotingGroup,NewGenProdPostingGroup);
+                          AddNewPurchaseLine(PurchaseLine,NewVATProdPotingGroup,NewGenProdPostingGroup);
                         END ELSE BEGIN
                           RecRef.GETTABLE(PurchaseLine);
                           InitVATRateChangeLogEntry(
@@ -796,7 +796,7 @@
       WriteLogEntry(VATRateChangeLogEntry);
     END;
 
-    LOCAL PROCEDURE AddNewPurchaseLine@17(PurchaseLine@1001 : Record 39;VATProdPostingGroup@1000 : Code[10];GenProdPostingGroup@1002 : Code[10]);
+    LOCAL PROCEDURE AddNewPurchaseLine@17(PurchaseLine@1001 : Record 39;VATProdPostingGroup@1000 : Code[20];GenProdPostingGroup@1002 : Code[20]);
     VAR
       NewPurchaseLine@1004 : Record 39;
       OldPurchaseLine@1005 : Record 39;
@@ -955,6 +955,7 @@
       OldPurchaseLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE GetNextPurchaseLineNo@18(PurchaseLine@1001 : Record 39;VAR NextLineNo@1002 : Integer) : Boolean;
     VAR
       PurchaseLine2@1000 : Record 39;
@@ -1005,7 +1006,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE LineInScope@13(GenProdPostingGroup@1000 : Code[10];VATProdPostingGroup@1001 : Code[10];ConvertGenProdPostingGroup@1002 : Boolean;ConvertVATProdPostingGroup@1003 : Boolean) : Boolean;
+    LOCAL PROCEDURE LineInScope@13(GenProdPostingGroup@1000 : Code[20];VATProdPostingGroup@1001 : Code[20];ConvertGenProdPostingGroup@1002 : Boolean;ConvertVATProdPostingGroup@1003 : Boolean) : Boolean;
     BEGIN
       IF ConvertGenProdPostingGroup THEN
         IF VATRateChangeConversion.GET(VATRateChangeConversion.Type::"Gen. Prod. Posting Group",GenProdPostingGroup) THEN
@@ -1016,6 +1017,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetNextSalesLineNo@1050(SalesLine@1000 : Record 37;VAR NextLineNo@1001 : Integer) : Boolean;
     VAR
       SalesLine2@1002 : Record 37;
@@ -1114,8 +1116,8 @@
       ServiceLineOld@1007 : Record 5902;
       VATRateChangeLogEntry@1004 : Record 552;
       RecRef@1001 : RecordRef;
-      NewVatProdPotingGroup@1003 : Code[10];
-      NewGenProdPostingGroup@1002 : Code[10];
+      NewVATProdPotingGroup@1003 : Code[20];
+      NewGenProdPostingGroup@1002 : Code[20];
       ConvertVATProdPostingGroup@1006 : Boolean;
       ConvertGenProdPostingGroup@1005 : Boolean;
       RoundingPrecision@1009 : Decimal;
@@ -1156,19 +1158,19 @@
                   END;
                 END ELSE
                   IF VATRateChangeSetup."Perform Conversion" AND ("Outstanding Quantity" <> 0) THEN BEGIN
-                    NewVatProdPotingGroup := "VAT Prod. Posting Group";
+                    NewVATProdPotingGroup := "VAT Prod. Posting Group";
                     NewGenProdPostingGroup := "Gen. Prod. Posting Group";
                     IF ConvertVATProdPostingGroup THEN
                       IF VATRateChangeConversion.GET(
                            VATRateChangeConversion.Type::"VAT Prod. Posting Group","VAT Prod. Posting Group")
                       THEN
-                        NewVatProdPotingGroup := VATRateChangeConversion."To Code";
+                        NewVATProdPotingGroup := VATRateChangeConversion."To Code";
                     IF ConvertGenProdPostingGroup THEN
                       IF VATRateChangeConversion.GET(
                            VATRateChangeConversion.Type::"Gen. Prod. Posting Group","Gen. Prod. Posting Group")
                       THEN
                         NewGenProdPostingGroup := VATRateChangeConversion."To Code";
-                    AddNewServiceLine(ServiceLine,NewVatProdPotingGroup,NewGenProdPostingGroup);
+                    AddNewServiceLine(ServiceLine,NewVATProdPotingGroup,NewGenProdPostingGroup);
                   END ELSE BEGIN
                     RecRef.GETTABLE(ServiceLine);
                     InitVATRateChangeLogEntry(VATRateChangeLogEntry,RecRef,"Outstanding Quantity","Line No.");
@@ -1182,7 +1184,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE AddNewServiceLine@27(ServiceLine@1022 : Record 5902;VATProdPostingGroup@1001 : Code[10];GenProdPostingGroup@1002 : Code[10]);
+    LOCAL PROCEDURE AddNewServiceLine@27(ServiceLine@1022 : Record 5902;VATProdPostingGroup@1001 : Code[20];GenProdPostingGroup@1002 : Code[20]);
     VAR
       NewServiceLine@1003 : Record 5902;
       OldServiceLine@1005 : Record 5902;
@@ -1309,6 +1311,7 @@
       OldServiceLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE GetNextServiceLineNo@31(ServiceLine@1000 : Record 5902;VAR NextLineNo@1001 : Integer) : Boolean;
     VAR
       ServiceLine2@1002 : Record 5902;

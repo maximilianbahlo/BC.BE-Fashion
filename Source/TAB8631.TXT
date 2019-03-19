@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,7 +70,7 @@
   CODE
   {
 
-    LOCAL PROCEDURE CheckAction@12();
+    LOCAL PROCEDURE CheckAction@1012();
     BEGIN
       TESTFIELD(Action);
       IF Action = Action::Custom THEN
@@ -79,14 +79,15 @@
         TESTFIELD("Custom Processing Codeunit ID",0);
     END;
 
-    LOCAL PROCEDURE FilterProcessingFilters@7(VAR ConfigPackageFilter@1000 : Record 8626);
+    LOCAL PROCEDURE FilterProcessingFilters@1007(VAR ConfigPackageFilter@1000 : Record 8626);
     BEGIN
       ConfigPackageFilter.SETRANGE("Package Code","Package Code");
       ConfigPackageFilter.SETRANGE("Table ID","Table ID");
       ConfigPackageFilter.SETRANGE("Processing Rule No.","Rule No.");
     END;
 
-    PROCEDURE FindTableRules@2(ConfigPackageTable@1000 : Record 8613) : Boolean;
+    [External]
+    PROCEDURE FindTableRules@1002(ConfigPackageTable@1000 : Record 8613) : Boolean;
     BEGIN
       RESET;
       SETRANGE("Package Code",ConfigPackageTable."Package Code");
@@ -94,7 +95,8 @@
       EXIT(FINDSET);
     END;
 
-    PROCEDURE GetFilterInfo@5() FilterInfo : Text;
+    [External]
+    PROCEDURE GetFilterInfo@1005() FilterInfo : Text;
     VAR
       ConfigPackageFilter@1000 : Record 8626;
       Separator@1001 : Text[2];
@@ -111,7 +113,7 @@
         UNTIL ConfigPackageFilter.NEXT = 0
     END;
 
-    LOCAL PROCEDURE IsActionAllowed@1() : Boolean;
+    LOCAL PROCEDURE IsActionAllowed@1001() : Boolean;
     BEGIN
       IF Action = Action::Custom THEN
         EXIT(TRUE);
@@ -125,26 +127,27 @@
           EXIT(Action = Action::Post);
         DATABASE::"Custom Report Layout":
           EXIT(Action = Action::Post);
+        DATABASE::"Transfer Header":
+          EXIT(Action IN [Action::Ship,Action::Receive]);
+        DATABASE::Item:
+          EXIT(Action IN [Action::Post]);
       END;
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE DoesTableHaveCustomHandler@14() : Boolean;
+    LOCAL PROCEDURE DoesTableHaveCustomRuleInRapidStart@1014() Result : Boolean;
     BEGIN
-      EXIT(
-        "Table ID" IN
-        [DATABASE::"Sales Header",
-         DATABASE::"Purchase Header",
-         DATABASE::"Bank Acc. Reconciliation"])
+      OnDoesTableHaveCustomRuleInRapidStart("Table ID",Result);
     END;
 
-    PROCEDURE Process@4(ConfigRecordForProcessing@1000 : Record 8632) : Boolean;
+    [External]
+    PROCEDURE Process@1004(ConfigRecordForProcessing@1000 : Record 8632) : Boolean;
     VAR
       ConfigPackageRecord@1002 : Record 8614;
       RecRef@1001 : RecordRef;
     BEGIN
       ConfigRecordForProcessing.FindConfigRule(Rec);
-      IF (Action = Action::Custom) AND NOT DoesTableHaveCustomHandler THEN BEGIN
+      IF (Action = Action::Custom) AND NOT DoesTableHaveCustomRuleInRapidStart THEN BEGIN
         IF ConfigRecordForProcessing.FindConfigRecord(ConfigPackageRecord) THEN
           EXIT(CODEUNIT.RUN("Custom Processing Codeunit ID",ConfigPackageRecord));
         EXIT(FALSE);
@@ -153,7 +156,8 @@
         EXIT(RunActionOnInsertedRecord(RecRef));
     END;
 
-    PROCEDURE RunActionOnInsertedRecord@6(RecRef@1000 : RecordRef) : Boolean;
+    [External]
+    PROCEDURE RunActionOnInsertedRecord@1006(RecRef@1000 : RecordRef) : Boolean;
     BEGIN
       CASE "Table ID" OF
         DATABASE::"Sales Header":
@@ -164,25 +168,29 @@
           EXIT(RunActionOnGenJnlLine(RecRef));
         DATABASE::"Gen. Journal Batch":
           EXIT(RunActionOnGenJnlBatch(RecRef));
-        DATABASE::"Bank Acc. Reconciliation":
-          EXIT(RunActionOnBankReconciliation(RecRef));
         DATABASE::"Custom Report Layout":
           EXIT(RunActionOnCustomReportLayout(RecRef));
+        DATABASE::"Transfer Header":
+          EXIT(RunActionOnTransferHeader(RecRef));
+        DATABASE::Item:
+          EXIT(RunActionOnItem(RecRef));
+        ELSE
+          EXIT(RunCustomActionOnRecRef(RecRef));
       END;
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE RunActionOnBankReconciliation@13(RecRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE RunCustomActionOnRecRef@1013(RecRef@1000 : RecordRef) : Boolean;
     VAR
-      BankAccReconciliation@1001 : Record 273;
+      RecRefVariant@1002 : Variant;
     BEGIN
       IF Action = Action::Custom THEN BEGIN
-        RecRef.SETTABLE(BankAccReconciliation);
-        EXIT(CODEUNIT.RUN("Custom Processing Codeunit ID",BankAccReconciliation));
+        RecRefVariant := RecRef;
+        EXIT(CODEUNIT.RUN("Custom Processing Codeunit ID",RecRefVariant));
       END;
     END;
 
-    LOCAL PROCEDURE RunActionOnGenJnlBatch@3(RecRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE RunActionOnGenJnlBatch@1003(RecRef@1000 : RecordRef) : Boolean;
     VAR
       GenJnlBatch@1001 : Record 232;
       GenJnlLine@1002 : Record 81;
@@ -198,7 +206,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE RunActionOnGenJnlLine@8(RecRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE RunActionOnGenJnlLine@1008(RecRef@1000 : RecordRef) : Boolean;
     VAR
       GenJnlLine@1001 : Record 81;
     BEGIN
@@ -213,7 +221,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE RunActionOnPurchHeader@9(RecRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE RunActionOnPurchHeader@1009(RecRef@1000 : RecordRef) : Boolean;
     VAR
       PurchHeader@1001 : Record 38;
     BEGIN
@@ -238,7 +246,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE RunActionOnSalesHeader@11(RecRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE RunActionOnSalesHeader@1011(RecRef@1000 : RecordRef) : Boolean;
     VAR
       SalesHeader@1001 : Record 36;
     BEGIN
@@ -263,7 +271,30 @@
       EXIT(FALSE);
     END;
 
-    PROCEDURE ShowFilters@10();
+    LOCAL PROCEDURE RunActionOnTransferHeader@1018(RecRef@1000 : RecordRef) : Boolean;
+    VAR
+      TransferHeader@1001 : Record 5740;
+      TransferOrderPostShipment@1002 : Codeunit 5704;
+      TransferOrderPostReceipt@1003 : Codeunit 5705;
+    BEGIN
+      RecRef.SETTABLE(TransferHeader);
+      CASE Action OF
+        Action::Ship:
+          BEGIN
+            TransferOrderPostShipment.SetHideValidationDialog(TRUE);
+            EXIT(TransferOrderPostShipment.RUN(TransferHeader));
+          END;
+        Action::Receive:
+          BEGIN
+            TransferOrderPostReceipt.SetHideValidationDialog(TRUE);
+            EXIT(TransferOrderPostReceipt.RUN(TransferHeader));
+          END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE ShowFilters@1010();
     VAR
       ConfigPackageFilter@1001 : Record 8626;
       ConfigPackageFilters@1000 : Page 8623;
@@ -276,7 +307,7 @@
       CLEAR(ConfigPackageFilters);
     END;
 
-    LOCAL PROCEDURE RunActionOnCustomReportLayout@15(RecRef@1000 : RecordRef) : Boolean;
+    LOCAL PROCEDURE RunActionOnCustomReportLayout@1015(RecRef@1000 : RecordRef) : Boolean;
     VAR
       CustomReportLayout@1001 : Record 9650;
       ReportLayoutSelection@1002 : Record 9651;
@@ -291,10 +322,25 @@
             ReportLayoutSelection.VALIDATE("Company Name",COMPANYNAME);
             ReportLayoutSelection.VALIDATE(Type,ReportLayoutSelection.Type::"Custom Layout");
             ReportLayoutSelection.VALIDATE("Custom Report Layout Code",CustomReportLayout.Code);
-            IF NOT ReportLayoutSelection.INSERT(TRUE) THEN
-              ReportLayoutSelection.MODIFY(TRUE);
+            IF ReportLayoutSelection.INSERT(TRUE) THEN;
             EXIT(TRUE);
           END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDoesTableHaveCustomRuleInRapidStart@1(TableID@1000 : Integer;VAR Result@1001 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE RunActionOnItem@4(RecRef@1001 : RecordRef) : Boolean;
+    VAR
+      Item@1002 : Record 27;
+    BEGIN
+      IF Action = Action::Post THEN BEGIN
+        RecRef.SETTABLE(Item);
+        EXIT(CODEUNIT.RUN(CODEUNIT::"Setup Item Costing Method",Item));
       END;
       EXIT(FALSE);
     END;

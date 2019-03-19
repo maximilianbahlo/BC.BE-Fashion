@@ -1,0 +1,55 @@
+﻿OBJECT Table 5499 Aged Report Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsentität - Rückblick;
+               ENU=Aged Report Entity];
+  }
+  FIELDS
+  {
+    { 1   ;   ;AccountId           ;GUID          ;CaptionML=[DEU=AccountId;
+                                                              ENU=AccountId] }
+    { 2   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 4   ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 5   ;   ;Before              ;Decimal       ;CaptionML=[DEU=Vor;
+                                                              ENU=Before] }
+    { 6   ;   ;Period 1            ;Decimal       ;CaptionML=[DEU=Periode 1;
+                                                              ENU=Period 1] }
+    { 7   ;   ;Period 2            ;Decimal       ;CaptionML=[DEU=Periode 2;
+                                                              ENU=Period 2] }
+    { 8   ;   ;Period 3            ;Decimal       ;CaptionML=[DEU=Periode 3;
+                                                              ENU=Period 3] }
+    { 9   ;   ;After               ;Decimal       ;CaptionML=[DEU=Nach;
+                                                              ENU=After] }
+    { 10  ;   ;Balance             ;Decimal       ;CaptionML=[DEU=Bilanz;
+                                                              ENU=Balance] }
+    { 11  ;   ;Period Start Date   ;Date          ;CaptionML=[DEU=Periodenstartdatum;
+                                                              ENU=Period Start Date] }
+    { 12  ;   ;Period Length       ;Text10        ;CaptionML=[DEU=Periodenlänge;
+                                                              ENU=Period Length] }
+  }
+  KEYS
+  {
+    {    ;AccountId                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

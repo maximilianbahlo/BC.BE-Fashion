@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetContactSalutation@1() : Text[260];
     VAR
       Cont@1000 : Record 5050;

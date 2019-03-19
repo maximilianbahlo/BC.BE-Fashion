@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,12 @@
     OnRun=VAR
             Cust@1001 : Record 18;
             TempSalesLine@1002 : TEMPORARY Record 37;
+            SalesCommentLine@1011 : Record 44;
             ATOLink@1000 : Record 904;
             PrepmtMgt@1004 : Codeunit 441;
+            RecordLinkManagement@1009 : Codeunit 447;
             SalesCalcDiscountByType@1003 : Codeunit 56;
+            SalesLineReserve@1010 : Codeunit 99000832;
             Reservation@1005 : Page 498;
             ShouldRedistributeInvoiceAmount@1006 : Boolean;
             CreditLimitExceeded@1008 : Boolean;
@@ -92,7 +95,7 @@
                     SalesOrderLine.VALIDATE("Line Discount %",BlanketOrderSalesLine."Line Discount %");
                     IF SalesOrderLine.Quantity <> 0 THEN
                       SalesOrderLine.VALIDATE("Inv. Discount Amount",BlanketOrderSalesLine."Inv. Discount Amount");
-                    ReserveSalesLine.TransferSaleLineToSalesLine(
+                    SalesLineReserve.TransferSaleLineToSalesLine(
                       BlanketOrderSalesLine,SalesOrderLine,BlanketOrderSalesLine."Outstanding Qty. (Base)");
                   END;
 
@@ -109,8 +112,11 @@
                     SalesOrderLine."Qty. to Asm. to Order (Base)" := SalesOrderLine."Quantity (Base)";
                   END;
                   SalesOrderLine.DefaultDeferralCode;
-                  IF IsSalesOrderLineToBeInserted(SalesOrderLine) THEN
+                  IF IsSalesOrderLineToBeInserted(SalesOrderLine) THEN BEGIN
+                    OnBeforeInsertSalesOrderLine(SalesOrderLine,SalesOrderHeader,BlanketOrderSalesLine,Rec);
                     SalesOrderLine.INSERT;
+                    OnAfterInsertSalesOrderLine(SalesOrderLine,SalesOrderHeader,BlanketOrderSalesLine,Rec);
+                  END;
 
                   IF ATOLink.AsmExistsForSalesLine(BlanketOrderSalesLine) THEN
                     ATOLink.MakeAsmOrderLinkedToSalesOrderLine(BlanketOrderSalesLine,SalesOrderLine);
@@ -129,7 +135,11 @@
               SalesOrderHeader.MODIFY;
             END;
 
-            CopyCommentsFromBlanketToOrder(Rec);
+            IF SalesSetup."Copy Comments Blanket to Order" THEN BEGIN
+              SalesCommentLine.CopyComments(
+                SalesCommentLine."Document Type"::"Blanket Order",SalesOrderHeader."Document Type","No.",SalesOrderHeader."No.");
+              RecordLinkManagement.CopyLinks(Rec,SalesOrderHeader);
+            END;
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               SalesCalcDiscountByType.ResetRecalculateInvoiceDisc(SalesOrderHeader);
@@ -162,18 +172,15 @@
       SalesLine@1004 : Record 37;
       SalesOrderHeader@1005 : Record 36;
       SalesOrderLine@1006 : Record 37;
-      SalesCommentLine@1007 : Record 44;
-      SalesCommentLine2@1008 : Record 44;
       SalesSetup@1009 : Record 311;
       CustCheckCreditLimit@1010 : Codeunit 312;
       ItemCheckAvail@1011 : Codeunit 311;
-      ReserveSalesLine@1012 : Codeunit 99000832;
       HideValidationDialog@1014 : Boolean;
       QuantityOnOrders@1015 : Decimal;
       Text002@1002 : TextConst 'DEU=Es gibt nichts zu erstellen.;ENU=There is nothing to create.';
       Text003@1017 : TextConst 'DEU=Eine automatische Reservierung war nicht möglich.\Artikel manuell reservieren?;ENU=Full automatic reservation was not possible.\Reserve items manually?';
 
-    LOCAL PROCEDURE CreateSalesHeader@6(SalesHeader@1000 : Record 36;PrepmtPercent@1001 : Decimal) CreditLimitExceeded : Boolean;
+    LOCAL PROCEDURE CreateSalesHeader@4(SalesHeader@1000 : Record 36;PrepmtPercent@1001 : Decimal) CreditLimitExceeded : Boolean;
     BEGIN
       WITH SalesHeader DO BEGIN
         SalesOrderHeader := SalesHeader;
@@ -204,6 +211,7 @@
 
         SalesOrderHeader."Prepayment %" := PrepmtPercent;
 
+        OnBeforeInsertSalesOrderHeader(SalesOrderHeader,SalesHeader);
         SalesOrderHeader.MODIFY;
       END;
     END;
@@ -222,11 +230,13 @@
       TempSalesLine."Outstanding Qty. (Base)" := 0;
     END;
 
+    [External]
     PROCEDURE GetSalesOrderHeader@2(VAR SalesHeader@1000 : Record 36);
     BEGIN
       SalesHeader := SalesOrderHeader;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -298,22 +308,19 @@
           SalesOrderLine."Document Type",SalesOrderLine."Document No.",SalesOrderLine."Attached to Line No."));
     END;
 
-    LOCAL PROCEDURE CopyCommentsFromBlanketToOrder@4(BlanketOrderSalesHeader@1000 : Record 36);
-    VAR
-      RecordLinkManagement@1001 : Codeunit 447;
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSalesOrderHeader@6(VAR SalesOrderHeader@1000 : Record 36;BlanketOrderSalesHeader@1001 : Record 36);
     BEGIN
-      IF SalesSetup."Copy Comments Blanket to Order" THEN BEGIN
-        SalesCommentLine.SETRANGE("Document Type",SalesCommentLine."Document Type"::"Blanket Order");
-        SalesCommentLine.SETRANGE("No.",BlanketOrderSalesHeader."No.");
-        IF SalesCommentLine.FINDSET THEN
-          REPEAT
-            SalesCommentLine2 := SalesCommentLine;
-            SalesCommentLine2."Document Type" := SalesOrderHeader."Document Type";
-            SalesCommentLine2."No." := SalesOrderHeader."No.";
-            SalesCommentLine2.INSERT;
-          UNTIL SalesCommentLine.NEXT = 0;
-        RecordLinkManagement.CopyLinks(BlanketOrderSalesHeader,SalesOrderHeader);
-      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertSalesOrderLine@8(VAR SalesOrderLine@1000 : Record 37;SalesOrderHeader@1001 : Record 36;BlanketOrderSalesLine@1002 : Record 37;BlanketOrderSalesHeader@1003 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertSalesOrderLine@7(VAR SalesOrderLine@1000 : Record 37;SalesOrderHeader@1001 : Record 36;BlanketOrderSalesLine@1002 : Record 37;BlanketOrderSalesHeader@1003 : Record 36);
+    BEGIN
     END;
 
     BEGIN

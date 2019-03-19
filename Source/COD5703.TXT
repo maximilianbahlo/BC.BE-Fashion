@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       ProdBOMHeader@1026 : Record 99000771;
       ProgWindow@1020 : Dialog;
 
+    [External]
     PROCEDURE NonstockAutoItem@2(NonStock2@1000 : Record 5718);
     BEGIN
       IF NewItem.GET(NonStock2."Item No.") THEN
@@ -110,6 +111,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE NonstockItemDel@8(VAR Item@1000 : Record 27);
     VAR
       ItemCrossReference@1001 : Record 5717;
@@ -128,6 +130,7 @@
         NonStock.MODIFYALL("Item No.",'');
     END;
 
+    [External]
     PROCEDURE NonStockSales@1(VAR SalesLine2@1000 : Record 37);
     BEGIN
       IF (SalesLine2."Document Type" IN
@@ -172,6 +175,7 @@
       ProgWindow.CLOSE;
     END;
 
+    [External]
     PROCEDURE DelNonStockSales@28(VAR SalesLine2@1000 : Record 37);
     BEGIN
       IF SalesLine2.Nonstock = FALSE THEN
@@ -184,6 +188,7 @@
       DelNonStockItem(NewItem);
     END;
 
+    [External]
     PROCEDURE DelNonStockPurch@4(VAR PurchLine2@1000 : Record 39);
     BEGIN
       IF PurchLine2.Nonstock = FALSE THEN
@@ -196,6 +201,7 @@
       DelNonStockItem(NewItem);
     END;
 
+    [External]
     PROCEDURE DelNonStockFSM@9(VAR ServInvLine2@1000 : Record 5902);
     BEGIN
       IF ServInvLine2.Nonstock = FALSE THEN
@@ -208,6 +214,7 @@
       DelNonStockItem(NewItem);
     END;
 
+    [External]
     PROCEDURE DelNonStockSalesArch@11(VAR SalesLineArchive2@1000 : Record 5108);
     BEGIN
       IF NewItem.GET(SalesLineArchive2."No.") THEN BEGIN
@@ -218,6 +225,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE NonStockFSM@6(VAR ServInvLine2@1000 : Record 5902);
     BEGIN
       NonStock.GET(ServInvLine2."No.");
@@ -257,6 +265,7 @@
       ProgWindow.CLOSE;
     END;
 
+    [External]
     PROCEDURE CreateItemFromNonstock@3(Nonstock2@1000 : Record 5718);
     BEGIN
       IF NewItem.GET(Nonstock2."Item No.") THEN

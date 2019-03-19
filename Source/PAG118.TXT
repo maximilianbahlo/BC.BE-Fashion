@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -33,26 +33,24 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 44      ;2   ;Action    ;
+                      Name=ChangeGlobalDimensions;
                       AccessByPermission=TableData 348=M;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Globale Dimensionen ändern;
                                  ENU=Change Global Dimensions];
-                      ToolTipML=[DEU=Ändern Sie entweder eine oder beide der globalen Dimensionen.;
-                                 ENU=Change either one or both of the global dimensions.];
+                      ToolTipML=[DEU=Ändern Sie eine oder beide der globalen Dimensionen.;
+                                 ENU=Change one or both of the global dimensions.];
                       ApplicationArea=#Suite;
+                      RunObject=Page 577;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ChangeDimensions;
-                      PromotedCategory=Category4;
-                      OnAction=BEGIN
-                                 REPORT.RUNMODAL(REPORT::"Change Global Dimensions");
-                               END;
-                                }
+                      PromotedCategory=Category4 }
       { 2       ;2   ;Action    ;
                       CaptionML=[DEU=Za&hlungstoleranz ändern;
                                  ENU=Change Payment &Tolerance];
-                      ToolTipML=[DEU=Ändern Sie entweder die maximale Zahlungstoleranz oder die Zahlungstoleranz in Prozent und die Filter nach Währung.;
-                                 ENU=Change either or both the maximum payment tolerance and the payment tolerance percentage and filters by currency.];
+                      ToolTipML=[DEU=Die maximale Zahlungstoleranz und/oder die Zahlungstoleranz in Prozent ändern.;
+                                 ENU=Change the maximum payment tolerance and/or the payment tolerance percentage.];
                       ApplicationArea=#Basic,#Suite;
                       Image=ChangePaymentTolerance;
                       OnAction=VAR
@@ -104,6 +102,7 @@
                                  ENU=Cash Flow Setup];
                       ToolTipML=[DEU=Richten Sie die Konten ein, in denen Cashflow-Zahlen für Verkäufe, Einkäufe und Anlagenbuchungen gespeichert werden.;
                                  ENU=Set up the accounts where cash flow figures for sales, purchase, and fixed-asset transactions are stored.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 846;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -247,6 +246,7 @@
                                  ENU=Intrastat Templates];
                       ToolTipML=[DEU=Legen Sie fest, wie Buch.-Blätter für Intrastat-Berichte eingerichtet und nachverfolgt werden sollen.;
                                  ENU=Define how you want to set up and keep track of journals to report Intrastat.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 325;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -340,6 +340,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Local Currency Symbol" }
 
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Währung an.;
+                           ENU=Specifies the description of the currency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Local Currency Description" }
+
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Skonto auf Grundlage von Beträgen berechnet wird, die MwSt. enthalten oder ausschließen.;
                            ENU=Specifies whether the payment discount is calculated based on amounts including or excluding VAT.];
@@ -364,7 +370,7 @@
     { 86  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie Sie unrealisierte MwSt. für Vorauszahlungen verarbeiten möchten.;
                            ENU=Specifies how you want to handle unrealized VAT on prepayments.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Prepayments;
                 SourceExpr="Prepayment Unrealized VAT";
                 Importance=Additional }
 
@@ -420,32 +426,39 @@
                 SourceExpr="Use Legacy G/L Entry Locking";
                 Importance=Additional }
 
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Beträge das Programm in Buch.-Blätter und auf Sachkontoposten-Seiten anzeigen.;
+                           ENU=Specifies which amounts the program show in journals and ledger entries pages.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Show Amounts";
+                Importance=Additional }
+
     { 1900309501;1;Group  ;
                 CaptionML=[DEU=Dimensionen;
                            ENU=Dimensions] }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
-                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 1 Code" }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
-                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ToolTipML=[DEU=Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.;
+                           ENU=Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.];
                 ApplicationArea=#Suite;
                 SourceExpr="Global Dimension 2 Code" }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Importance=Additional }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Importance=Additional }
@@ -511,6 +524,7 @@
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Kontenschemaname zum Generieren des Berichts "Cashflowauszug" verwendet wird.;
                            ENU=Specifies which account schedule name is used to generate the Cash Flow Statement report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Acc. Sched. for Cash Flow Stmt" }
 
     { 54  ;2   ;Field     ;
@@ -522,6 +536,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Währung an, die im Anwendungsbereich "Finanzbuchhaltung" als zusätzliche Berichtswährung verwendet wird.;
                            ENU=Specifies the currency that will be used as an additional reporting currency in the general ledger application area.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Additional Reporting Currency";
                 OnValidate=VAR
                              Confirmed@1001 : Boolean;
@@ -540,12 +555,8 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Konten für MwSt.-Buchung in der Tabelle "MwSt.-Buchungsmatrix Einr." bei Kursschwankungen angepasst werden.;
                            ENU=Specifies how the accounts set up for VAT posting in the VAT Posting Setup table will be adjusted for exchange rate fluctuations.];
+                ApplicationArea=#Advanced;
                 SourceExpr="VAT Exchange Rate Adjustment" }
-
-    { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die URL des EU-Webdiensts an, der standardmäßig verwendet wird, um Mehrwertsteuernummern zu prüfen.;
-                           ENU=Specifies the URL of the EU web service that is used by default to verify VAT registration numbers.];
-                SourceExpr="VAT Reg. No. Validation URL" }
 
     { 1904409301;1;Group  ;
                 CaptionML=[DEU=Ausgleich;
@@ -554,21 +565,25 @@
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die erlaubte Rundungsdifferenz an, wenn mit Posten in MW Posten in einer anderen Währung ausgeglichen werden sollen.;
                            ENU=Specifies the rounding difference that will be allowed when you apply entries in LCY to entries in a different currency.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Appln. Rounding Precision" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass jedes Mal eine Warnung erscheint, wenn ein Ausgleich vorgenommen wird, der im Zeitraum erfolgt, der in der Finanzbuchhaltung Einrichtung in den Feldern "Skontodatum" und "Skontotoleranzdatum" festgelegt wurde.;
                            ENU=Specifies a warning will appear every time an application occurs between the dates specified in the Payment Discount Date field and the Pmt. Disc. Tolerance Date field in the General Ledger Setup table.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Disc. Tolerance Warning" }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Buchungsmethode an, nach der Zahlungstoleranzen verbucht werden.;
                            ENU=Specifies the posting method, which the program follows when posting a payment tolerance.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Pmt. Disc. Tolerance Posting" }
 
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Tage an, die eine Zahlung oder Erstattung über dem Fälligkeitsdatum liegen kann und trotzdem Skonto gewährt wird.;
                            ENU=Specifies the number of days that a payment or refund can pass the payment discount due date and still receive payment discount.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Discount Grace Period";
                 OnValidate=VAR
                              PaymentToleranceMgt@1000 : Codeunit 426;
@@ -581,21 +596,25 @@
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Warnung erscheint, wenn ein Ausgleich einen Saldo innerhalb des Toleranzbereichs aufweist, den Sie im Feld "Maximale Zahlungstoleranz" in der Tabelle "Finanzbuchhaltung Einrichtung" angegeben haben.;
                            ENU=Specifies a warning will appear when an application has a balance within the tolerance specified in the Max. Payment Tolerance field in the General Ledger Setup table.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Tolerance Warning" }
 
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Buchungsmethoden beim Buchen einer Zahlungstoleranz an.;
                            ENU=Specifies the posting methods when posting a payment tolerance.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Tolerance Posting" }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz an, um den die Zahlung oder die Erstattung von dem Betrag auf der Rechnung oder der Gutschrift abweichen darf.;
                            ENU=Specifies the percentage that the payment or refund is allowed to be less than the amount on the invoice or credit memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Tolerance %" }
 
     { 64  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den maximalen Betrag an, um den die Zahlung oder die Erstattung von dem Betrag auf der Rechnung oder der Gutschrift abweichen darf.;
                            ENU=Specifies the maximum allowed amount that the payment or refund can differ from the amount on the invoice or credit memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Max. Payment Tolerance Amount" }
 
     { 7   ;1   ;Group     ;
@@ -607,6 +626,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Format der Lohntransaktionsdatei an, die in das Fenster "Fibu Buch.-Blatt" importiert werden kann.;
                            ENU=Specifies the format of the payroll transaction file that can be imported into the General Journal window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Payroll Trans. Import Format";
                 Visible=FALSE }
 

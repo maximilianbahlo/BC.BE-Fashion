@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       WhseMgt@1002 : Codeunit 5775;
 
+    [External]
     PROCEDURE FromWhseShptLine@9(WhseWkshTemplateName@1005 : Code[10];WhseWkshName@1001 : Code[10];WhseShptLine@1000 : Record 7321) : Boolean;
     VAR
       WhseWkshLine@1002 : Record 7326;
@@ -81,6 +82,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FromWhseInternalPickLine@1(WhseWkshTemplateName@1003 : Code[10];WhseWkshName@1001 : Code[10];LocationCode@1004 : Code[10];WhseInternalPickLine@1000 : Record 7334) : Boolean;
     VAR
       WhseWkshLine@1002 : Record 7326;
@@ -121,6 +123,7 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FromProdOrderCompLine@2(WhseWkshTemplateName@1005 : Code[10];WhseWkshName@1001 : Code[10];LocationCode@1004 : Code[10];ToBinCode@1006 : Code[20];ProdOrderCompLine@1000 : Record 5407) : Boolean;
     VAR
       Bin@1003 : Record 7354;
@@ -171,6 +174,7 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FromAssemblyLine@4(WhseWkshTemplateName@1005 : Code[10];WhseWkshName@1001 : Code[10];AssemblyLine@1000 : Record 901) : Boolean;
     VAR
       WhseWkshLine@1002 : Record 7326;
@@ -191,6 +195,7 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FromAssemblyLineInATOWhseShpt@8(WhseWkshTemplateName@1003 : Code[10];WhseWkshName@1002 : Code[10];AssemblyLine@1005 : Record 901;WhseShptLine@1000 : Record 7321) : Boolean;
     VAR
       WhseWkshLine@1004 : Record 7326;
@@ -261,6 +266,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FromWhseRcptLine@6(WhseWkshTemplateName@1003 : Code[10];WhseWkshName@1001 : Code[10];LocationCode@1004 : Code[10];PostedWhseRcptLine@1000 : Record 7319) : Boolean;
     VAR
       WhseWkshLine@1002 : Record 7326;
@@ -310,6 +316,7 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FromWhseInternalPutawayLine@5(WhseWkshTemplateName@1003 : Code[10];WhseWkshName@1001 : Code[10];LocationCode@1004 : Code[10];WhseInternalPutawayLine@1000 : Record 7332) : Boolean;
     VAR
       WhseWkshLine@1002 : Record 7326;

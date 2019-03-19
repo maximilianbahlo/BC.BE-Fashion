@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
              AddinManifestManagement@1001 : Codeunit 1652;
            BEGIN
              IF ISEMPTY THEN
-               AddinManifestManagement.CreateDefaultAddins;
+               AddinManifestManagement.CreateDefaultAddins(Rec);
            END;
 
     ActionList=ACTIONS
@@ -53,7 +53,7 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  CheckManifest(Rec);
-                                 AddInManifestManagement.DownloadManifestToClient(Rec,STRSUBSTNO('%1.xml',"Application ID"));
+                                 AddinManifestManagement.DownloadManifestToClient(Rec,STRSUBSTNO('%1.xml',Name));
                                END;
                                 }
       { 11      ;1   ;Action    ;
@@ -76,8 +76,7 @@
 
                                  AddinDeploymentHelper.InitializeAndValidate;
 
-                                 CALCFIELDS("Default Manifest",Manifest);
-                                 ProgressWindow.UPDATE(1,STRSUBSTNO(DeployingMsg,AddInManifestManagement.GetAppName(Rec)));
+                                 ProgressWindow.UPDATE(1,STRSUBSTNO(DeployingMsg,Name));
                                  ProgressWindow.UPDATE(2,6000);
 
                                  DeployManifest(Rec);
@@ -98,7 +97,7 @@
                       Image=UpdateXML;
                       PromotedCategory=Process;
                       OnAction=VAR
-                                 OfficeAddIn@1000 : Record 1610;
+                                 OfficeAddin@1000 : Record 1610;
                                  ProgressWindow@1001 : Dialog;
                                BEGIN
                                  ProgressWindow.OPEN(ProgressDialogTemplateMsg);
@@ -107,13 +106,12 @@
 
                                  AddinDeploymentHelper.InitializeAndValidate;
 
-                                 IF OfficeAddIn.FINDSET THEN
+                                 IF OfficeAddin.GetAddins THEN
                                    REPEAT
-                                     OfficeAddIn.CALCFIELDS("Default Manifest",Manifest);
-                                     ProgressWindow.UPDATE(1,STRSUBSTNO(DeployingMsg,AddInManifestManagement.GetAppName(OfficeAddIn)));
+                                     ProgressWindow.UPDATE(1,STRSUBSTNO(DeployingMsg,Name));
                                      ProgressWindow.UPDATE(2,6000);
-                                     DeployManifest(OfficeAddIn);
-                                   UNTIL OfficeAddIn.NEXT = 0;
+                                     DeployManifest(OfficeAddin);
+                                   UNTIL OfficeAddin.NEXT = 0;
                                  MESSAGE(AppsInstalledMsg);
 
                                  ProgressWindow.CLOSE;
@@ -131,11 +129,23 @@
                       Image=DeleteXML;
                       PromotedCategory=Process;
                       OnAction=BEGIN
-                                 CALCFIELDS("Default Manifest",Manifest);
                                  AddinDeploymentHelper.RemoveApp(Rec);
                                  CLEAR("Deployment Date");
                                  CurrPage.UPDATE(TRUE);
                                  MESSAGE(AppRemovedMsg);
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      Name=Reset Default Add-ins;
+                      CaptionML=[DEU=Standard-Add-Ins zurücksetzen;
+                                 ENU=Reset Default Add-ins];
+                      ToolTipML=[DEU=Die ursprünglichen Add-Ins auf ihren Standardstatus zurücksetzen.;
+                                 ENU=Reset the original add-ins to their default state.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Restore;
+                      OnAction=BEGIN
+                                 IF CONFIRM(ResetWarningQst) THEN
+                                   AddinManifestManagement.CreateDefaultAddins(Rec);
                                END;
                                 }
     }
@@ -149,6 +159,9 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Anwendung an, die hinzugefügt wird. ";
+                           ENU="Specifies the application that is being added. "];
+                ApplicationArea=#Advanced;
                 SourceExpr="Application ID";
                 Visible=false }
 
@@ -195,49 +208,48 @@
       AppInstalledMsg@1007 : TextConst 'DEU=Die Anwendung wurde ordnungsgemäß in Exchange bereitgestellt.;ENU=The application deployed correctly to Exchange.';
       AppsInstalledMsg@1002 : TextConst 'DEU=Die Anwendungen wurden ordnungsgemäß in Exchange bereitgestellt.;ENU=The applications deployed correctly to Exchange.';
       AppRemovedMsg@1005 : TextConst 'DEU=Die Anwendung wurde aus Exchange entfernt.;ENU=The application was removed from Exchange.';
-      AddInManifestManagement@1006 : Codeunit 1652;
+      AddinManifestManagement@1006 : Codeunit 1652;
       ProgressDialogTemplateMsg@1008 : TextConst '@@@={Locked};DEU=#1##########\@2@@@@@@@@@@;ENU=#1##########\@2@@@@@@@@@@';
       ConnectingMsg@1009 : TextConst '@@@=Exchange in this context is the Exchange email service.;DEU=Verbindung mit Exchange wird hergestellt.;ENU=Connecting to Exchange.';
       DeployingMsg@1010 : TextConst '@@@=%1 is the name of an Office Add-In.;DEU=%1 wird bereitgestellt.;ENU=Deploying %1.';
+      ResetWarningQst@1011 : TextConst 'DEU=Dadurch wird das ursprüngliche Add-In-Manifest für alle Standard-Add-Ins wiederhergestellt. Möchten Sie den Vorgang wirklich fortsetzen?;ENU=This will restore the original add-in manifest for each of the default add-ins. Are you sure you want to continue?';
 
-    LOCAL PROCEDURE CheckManifest@5(VAR OfficeAddIn@1000 : Record 1610);
+    LOCAL PROCEDURE CheckManifest@1005(VAR OfficeAddin@1000 : Record 1610);
     BEGIN
-      IF NOT OfficeAddIn."Default Manifest".HASVALUE THEN
-        ERROR(MissingManifestErr,OfficeAddIn.Name);
+      IF NOT OfficeAddin."Default Manifest".HASVALUE AND (OfficeAddin."Manifest Codeunit" = 0) THEN
+        ERROR(MissingManifestErr,OfficeAddin.Name);
     END;
 
-    LOCAL PROCEDURE UploadManifest@51();
+    LOCAL PROCEDURE UploadManifest@1051();
     VAR
-      OfficeAddIn@1003 : Record 1610;
-      TempOfficeAddIn@1002 : TEMPORARY Record 1610;
+      OfficeAddin@1003 : Record 1610;
+      TempOfficeAddin@1002 : TEMPORARY Record 1610;
       FileManagement@1001 : Codeunit 419;
       ManifestLocation@1000 : Text;
     BEGIN
       // Insert into a temp record so we can do some comparisons
-      TempOfficeAddIn.INIT;
+      TempOfficeAddin.INIT;
+      TempOfficeAddin.INSERT;
 
       ManifestLocation := FileManagement.UploadFile(UploadManifestTxt,'*.xml');
 
       // If the selected record is new, use that one - otherwise create a new one
-      AddInManifestManagement.UploadDefaultManifest(TempOfficeAddIn,ManifestLocation);
+      AddinManifestManagement.UploadDefaultManifest(TempOfficeAddin,ManifestLocation);
 
       // If the uploaded item already exists, overwrite, otherwise insert a new one.
-      IF NOT OfficeAddIn.GET(TempOfficeAddIn."Application ID") THEN BEGIN
-        OfficeAddIn.COPY(TempOfficeAddIn);
-        OfficeAddIn.INSERT;
+      IF NOT OfficeAddin.GET(TempOfficeAddin."Application ID") THEN BEGIN
+        OfficeAddin.COPY(TempOfficeAddin);
+        OfficeAddin.INSERT;
       END ELSE
-        IF DIALOG.CONFIRM(OverwriteManifestQst,TRUE,OfficeAddIn.Name) THEN BEGIN
-          TempOfficeAddIn.CALCFIELDS("Default Manifest");
+        IF DIALOG.CONFIRM(OverwriteManifestQst,TRUE,OfficeAddin.Name) THEN BEGIN
           // Persist codeunit and company values when overwriting
-          TempOfficeAddIn."Manifest Codeunit" := OfficeAddIn."Manifest Codeunit";
-          OfficeAddIn.COPY(TempOfficeAddIn);
-          OfficeAddIn.MODIFY;
+          TempOfficeAddin."Manifest Codeunit" := OfficeAddin."Manifest Codeunit";
+          OfficeAddin.COPY(TempOfficeAddin);
+          OfficeAddin.MODIFY;
         END;
-
-      COMMIT;
     END;
 
-    LOCAL PROCEDURE DeployManifest@3(VAR OfficeAddIn@1000 : Record 1610);
+    LOCAL PROCEDURE DeployManifest@1003(VAR OfficeAddIn@1000 : Record 1610);
     BEGIN
       CheckManifest(OfficeAddIn);
 

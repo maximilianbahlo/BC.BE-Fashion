@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -12,17 +12,23 @@
     OnRun=VAR
             CRMConnectionSetup@1002 : Record 5330;
             Field@1003 : Record 2000000041;
+            OriginalJobQueueEntry@1000 : Record 472;
             ConnectionName@1001 : Text;
+            LatestModifiedOn@1004 : ARRAY [2] OF DateTime;
           BEGIN
             ConnectionName := InitConnection;
 
             IF "Int. Table UID Field Type" = Field.Type::Option THEN
               SynchOption(Rec)
             ELSE BEGIN
+              SetOriginalCRMJobQueueEntryOnHold(Rec,OriginalJobQueueEntry);
               IF Direction IN [Direction::ToIntegrationTable,Direction::Bidirectional] THEN
-                PerformScheduledSynchToIntegrationTable(Rec);
+                LatestModifiedOn[2] := PerformScheduledSynchToIntegrationTable(Rec);
               IF Direction IN [Direction::FromIntegrationTable,Direction::Bidirectional] THEN
-                PerformScheduledSynchFromIntegrationTable(Rec,CRMConnectionSetup.GetIntegrationUserID);
+                LatestModifiedOn[1] :=
+                  PerformScheduledSynchFromIntegrationTable(Rec,CRMConnectionSetup.GetIntegrationUserID);
+              UpdateTableMappingModifiedOn(Rec,LatestModifiedOn);
+              SetOriginalCRMJobQueueEntryReady(Rec,OriginalJobQueueEntry);
             END;
 
             CloseConnection(ConnectionName);
@@ -32,12 +38,13 @@
   CODE
   {
     VAR
-      ConnectionNotEnabledErr@1005 : TextConst 'DEU=Die Microsoft Dynamics CRM-Verbindung ist nicht aktiviert.;ENU=The Microsoft Dynamics CRM connection is not enabled.';
+      ConnectionNotEnabledErr@1005 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Verbindung ist nicht aktiviert.;ENU=The %1 connection is not enabled.';
       RecordNotFoundErr@1006 : TextConst '@@@="%1 = Source table caption, %2 = The lookup value when searching for the source record";DEU=%1-Datensatz %2 kann nicht gefunden werden.;ENU=Cannot find %1 record %2.';
       SourceRecordIsNotInMappingErr@1007 : TextConst '@@@=%1 Integration Table Mapping caption, %2 Integration Table Mapping Name;DEU=Zuordnung %2 in Tabelle %1 kann nicht gefunden werden.;ENU=Cannot find the mapping %2 in table %1.';
       CannotDetermineSourceOriginErr@1009 : TextConst '@@@=%1 the value of the source id;DEU=Ursprung der Quelle kann nicht bestimmt werden: %1.;ENU=Cannot determine the source origin: %1.';
       SynchronizeEmptySetErr@1001 : TextConst 'DEU=Es wurde versucht, einen leeren Satz Datensätze zu synchronisieren.;ENU=Attempted to synchronize an empty set of records.';
       CRMIntTableSubscriber@1000 : Codeunit 5341;
+      CRMProductName@1004 : Codeunit 5344;
       SupportedSourceType@1002 : ',RecordID,GUID';
       NoMappingErr@1003 : TextConst '@@@="%1=Table Caption";DEU=Für %1 ist keine Zuordnung festgelegt.;ENU=No mapping is set for %1.';
 
@@ -47,15 +54,14 @@
     BEGIN
       CRMConnectionSetup.GET;
       IF NOT CRMConnectionSetup."Is Enabled" THEN
-        ERROR(ConnectionNotEnabledErr);
+        ERROR(STRSUBSTNO(ConnectionNotEnabledErr,CRMProductName.FULL));
+
+      ConnectionName := FORMAT(CREATEGUID);
 
       IF CRMConnectionSetup."Is User Mapping Required" THEN
         ConnectionName := CRMConnectionSetup.RegisterUserConnection
       ELSE
-        ConnectionName := RegisterTempConnectionIfNeeded(CRMConnectionSetup);
-
-      IF ConnectionName <> '' THEN
-        SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName,TRUE);
+        CRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
       ClearCache;
     END;
 
@@ -64,8 +70,7 @@
       CRMConnectionSetup@1001 : Record 5330;
     BEGIN
       ClearCache;
-      IF ConnectionName <> '' THEN
-        CRMConnectionSetup.UnregisterConnectionWithName(ConnectionName);
+      CRMConnectionSetup.UnregisterConnectionWithName(ConnectionName);
     END;
 
     LOCAL PROCEDURE ClearCache@28();
@@ -207,6 +212,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SynchOption@8(IntegrationTableMapping@1003 : Record 5335);
     VAR
       CRMOptionMapping@1007 : Record 5334;
@@ -252,46 +258,43 @@
         END;
     END;
 
-    PROCEDURE SynchRecord@1(IntegrationTableMapping@1002 : Record 5335;SourceID@1000 : Variant;IgnoreChanges@1003 : Boolean;IgnoreSynchOnlyCoupledRecords@1011 : Boolean) JobID : GUID;
+    [Internal]
+    PROCEDURE SynchRecord@1(IntegrationTableMapping@1002 : Record 5335;SourceID@1000 : Variant;ForceModify@1003 : Boolean;IgnoreSynchOnlyCoupledRecords@1011 : Boolean) JobID : GUID;
     VAR
       IntegrationTableSynch@1010 : Codeunit 5335;
       FromRecordRef@1008 : RecordRef;
       ToRecordRef@1009 : RecordRef;
-      ConnectionName@1013 : Text;
     BEGIN
-      ConnectionName := InitConnection;
-
-      IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping);
       GetSourceRecordRef(IntegrationTableMapping,SourceID,FromRecordRef);
-      IntegrationTableSynch.Synchronize(FromRecordRef,ToRecordRef,IgnoreChanges,IgnoreSynchOnlyCoupledRecords);
-      JobID := IntegrationTableSynch.EndIntegrationSynchJob;
-
-      CloseConnection(ConnectionName);
+      JobID := IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping,FromRecordRef.NUMBER);
+      IF NOT ISNULLGUID(JobID) THEN BEGIN
+        IntegrationTableSynch.Synchronize(FromRecordRef,ToRecordRef,ForceModify,IgnoreSynchOnlyCoupledRecords);
+        IntegrationTableSynch.EndIntegrationSynchJob;
+      END;
     END;
 
+    [Internal]
     PROCEDURE SynchRecordsToIntegrationTable@6(RecordsToSynchRecordRef@1002 : RecordRef;IgnoreChanges@1001 : Boolean;IgnoreSynchOnlyCoupledRecords@1000 : Boolean) JobID : GUID;
     VAR
       IntegrationTableMapping@1003 : Record 5335;
-      CRMSynchHelper@1005 : Codeunit 5342;
       IntegrationTableSynch@1010 : Codeunit 5335;
       IntegrationRecordRef@1008 : RecordRef;
-      ConnectionName@1004 : Text;
     BEGIN
-      IF RecordsToSynchRecordRef.ISEMPTY THEN
-        ERROR(SynchronizeEmptySetErr);
-
-      IF NOT CRMSynchHelper.GetMappingForTable(RecordsToSynchRecordRef.NUMBER,IntegrationTableMapping) THEN
+      IF NOT IntegrationTableMapping.FindMappingForTable(RecordsToSynchRecordRef.NUMBER) THEN
         ERROR(STRSUBSTNO(NoMappingErr,RecordsToSynchRecordRef.NAME));
 
-      ConnectionName := InitConnection;
+      IF NOT RecordsToSynchRecordRef.FINDSET THEN
+        ERROR(SynchronizeEmptySetErr);
 
-      IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping);
-      REPEAT
-        IntegrationTableSynch.Synchronize(RecordsToSynchRecordRef,IntegrationRecordRef,IgnoreChanges,IgnoreSynchOnlyCoupledRecords)
-      UNTIL RecordsToSynchRecordRef.NEXT = 0;
-      JobID := IntegrationTableSynch.EndIntegrationSynchJob;
-
-      CloseConnection(ConnectionName);
+      JobID :=
+        IntegrationTableSynch.BeginIntegrationSynchJob(
+          TABLECONNECTIONTYPE::CRM,IntegrationTableMapping,RecordsToSynchRecordRef.NUMBER);
+      IF NOT ISNULLGUID(JobID) THEN BEGIN
+        REPEAT
+          IntegrationTableSynch.Synchronize(RecordsToSynchRecordRef,IntegrationRecordRef,IgnoreChanges,IgnoreSynchOnlyCoupledRecords)
+        UNTIL RecordsToSynchRecordRef.NEXT = 0;
+        IntegrationTableSynch.EndIntegrationSynchJob;
+      END;
     END;
 
     LOCAL PROCEDURE SynchNAVTableToCRM@14(IntegrationTableMapping@1002 : Record 5335;VAR IntegrationTableSynch@1000 : Codeunit 5335) LatestModifiedOn : DateTime;
@@ -301,12 +304,14 @@
       SourceRecordRef@1008 : RecordRef;
       DestinationRecordRef@1007 : RecordRef;
       IgnoreRecord@1001 : Boolean;
+      ForceModify@1003 : Boolean;
       ModifiedOn@1005 : DateTime;
     BEGIN
       LatestModifiedOn := 0DT;
       IF FindModifiedIntegrationRecords(IntegrationRecord,IntegrationTableMapping) THEN BEGIN
         CreateCRMIntegrationRecordClone(IntegrationTableMapping."Table ID",TempCRMIntegrationRecord);
         CacheFilteredNAVTable(SourceRecordRef,IntegrationTableMapping);
+        ForceModify := IntegrationTableMapping."Delete After Synchronization";
         REPEAT
           IgnoreRecord := FALSE;
           IF SourceRecordRef.GET(IntegrationRecord."Record ID") THEN BEGIN
@@ -315,7 +320,7 @@
               IF NOT TempCRMIntegrationRecord.IsIntegrationIdCoupled(IntegrationRecord."Integration ID") THEN
                 IgnoreRecord := IntegrationTableMapping."Synch. Only Coupled Records";
               IF NOT IgnoreRecord THEN
-                IF IntegrationTableSynch.Synchronize(SourceRecordRef,DestinationRecordRef,FALSE,FALSE) THEN BEGIN
+                IF IntegrationTableSynch.Synchronize(SourceRecordRef,DestinationRecordRef,ForceModify,FALSE) THEN BEGIN
                   ModifiedOn := IntegrationTableSynch.GetRowLastModifiedOn(IntegrationTableMapping,SourceRecordRef);
                   IF ModifiedOn > LatestModifiedOn THEN
                     LatestModifiedOn := ModifiedOn;
@@ -324,6 +329,8 @@
           END;
         UNTIL IntegrationRecord.NEXT = 0;
       END;
+      IF LatestModifiedOn = 0DT THEN
+        LatestModifiedOn := IntegrationTableSynch.GetStartDateTime;
     END;
 
     LOCAL PROCEDURE SynchCRMTableToNAV@25(IntegrationTableMapping@1000 : Record 5335;IntegrationUserId@1005 : GUID;VAR IntegrationTableSynch@1003 : Codeunit 5335) LatestModifiedOn : DateTime;
@@ -333,10 +340,12 @@
       DestinationRecordRef@1007 : RecordRef;
       ModifiedOn@1004 : DateTime;
       IgnoreRecord@1001 : Boolean;
+      ForceModify@1002 : Boolean;
     BEGIN
       LatestModifiedOn := 0DT;
       CacheFilteredCRMTable(SourceRecordRef,IntegrationTableMapping,IntegrationUserId);
       CreateCRMIntegrationRecordClone(IntegrationTableMapping."Table ID",TempCRMIntegrationRecord);
+      ForceModify := IntegrationTableMapping."Delete After Synchronization";
       IF SourceRecordRef.FINDSET THEN
         REPEAT
           IgnoreRecord := FALSE;
@@ -347,13 +356,15 @@
             ELSE
               IgnoreRecord := IntegrationTableMapping."Synch. Only Coupled Records";
             IF NOT IgnoreRecord THEN
-              IF IntegrationTableSynch.Synchronize(SourceRecordRef,DestinationRecordRef,FALSE,FALSE) THEN BEGIN
+              IF IntegrationTableSynch.Synchronize(SourceRecordRef,DestinationRecordRef,ForceModify,FALSE) THEN BEGIN
                 ModifiedOn := IntegrationTableSynch.GetRowLastModifiedOn(IntegrationTableMapping,SourceRecordRef);
                 IF ModifiedOn > LatestModifiedOn THEN
                   LatestModifiedOn := ModifiedOn;
               END;
           END;
         UNTIL SourceRecordRef.NEXT = 0;
+      IF LatestModifiedOn = 0DT THEN
+        LatestModifiedOn := IntegrationTableSynch.GetStartDateTime;
     END;
 
     LOCAL PROCEDURE GetModifyByFieldNo@27(CRMTableID@1000 : Integer) : Integer;
@@ -366,32 +377,115 @@
       EXIT(Field."No.");
     END;
 
-    LOCAL PROCEDURE PerformScheduledSynchToIntegrationTable@3(VAR IntegrationTableMapping@1000 : Record 5335);
+    LOCAL PROCEDURE MarkAllFailedCRMRecordsAsModified@39(LatestModifiedOn@1002 : DateTime);
     VAR
-      IntegrationTableSynch@1001 : Codeunit 5335;
-      LatestModifiedOn@1002 : DateTime;
+      CRMIntegrationRecord@1000 : Record 5331;
     BEGIN
-      IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping);
-
-      LatestModifiedOn := SynchNAVTableToCRM(IntegrationTableMapping,IntegrationTableSynch);
-
-      IntegrationTableSynch.EndIntegrationSynchJob;
-
-      IntegrationTableMapping.SetTableModifiedOn(LatestModifiedOn);
+      WITH CRMIntegrationRecord DO BEGIN
+        SETRANGE(Skipped,FALSE);
+        SETRANGE("Last Synch. CRM Result","Last Synch. CRM Result"::Failure);
+        IF FINDSET THEN
+          REPEAT
+            SetIntegrationRecordModifiedOn("Integration ID",LatestModifiedOn);
+          UNTIL NEXT = 0;
+      END;
     END;
 
-    LOCAL PROCEDURE PerformScheduledSynchFromIntegrationTable@4(VAR IntegrationTableMapping@1000 : Record 5335;IntegrationUserId@1001 : GUID);
+    LOCAL PROCEDURE MarkAllFailedRecordsAsModified@24(LatestModifiedOn@1002 : DateTime);
     VAR
-      IntegrationTableSynch@1003 : Codeunit 5335;
-      LatestModifiedOn@1002 : DateTime;
+      CRMIntegrationRecord@1000 : Record 5331;
     BEGIN
-      IntegrationTableSynch.BeginIntegrationSynchJob(TABLECONNECTIONTYPE::CRM,IntegrationTableMapping);
+      WITH CRMIntegrationRecord DO BEGIN
+        SETRANGE(Skipped,FALSE);
+        SETRANGE("Last Synch. Result","Last Synch. Result"::Failure);
+        IF FINDSET THEN
+          REPEAT
+            SetIntegrationRecordModifiedOn("Integration ID",LatestModifiedOn);
+          UNTIL NEXT = 0;
+      END;
+    END;
 
-      LatestModifiedOn := SynchCRMTableToNAV(IntegrationTableMapping,IntegrationUserId,IntegrationTableSynch);
+    LOCAL PROCEDURE SetIntegrationRecordModifiedOn@40(IntegrationID@1000 : GUID;LatestModifiedOn@1001 : DateTime);
+    VAR
+      IntegrationRecord@1002 : Record 5151;
+    BEGIN
+      WITH IntegrationRecord DO
+        IF GET(IntegrationID) THEN
+          IF "Modified On" <= LatestModifiedOn THEN BEGIN
+            "Modified On" := LatestModifiedOn + 999;
+            MODIFY;
+          END;
+    END;
 
-      IntegrationTableSynch.EndIntegrationSynchJob;
+    LOCAL PROCEDURE PerformScheduledSynchToIntegrationTable@3(VAR IntegrationTableMapping@1000 : Record 5335) LatestModifiedOn : DateTime;
+    VAR
+      CRMFullSynchReviewLine@1004 : Record 5373;
+      IntegrationTableSynch@1001 : Codeunit 5335;
+      JobId@1003 : GUID;
+    BEGIN
+      JobId :=
+        IntegrationTableSynch.BeginIntegrationSynchJob(
+          TABLECONNECTIONTYPE::CRM,IntegrationTableMapping,IntegrationTableMapping."Table ID");
+      IF NOT ISNULLGUID(JobId) THEN BEGIN
+        CRMFullSynchReviewLine.FullSynchStarted(IntegrationTableMapping,JobId,IntegrationTableMapping.Direction::ToIntegrationTable);
+        LatestModifiedOn := SynchNAVTableToCRM(IntegrationTableMapping,IntegrationTableSynch);
+        MarkAllFailedCRMRecordsAsModified(LatestModifiedOn);
+        IntegrationTableSynch.EndIntegrationSynchJob;
+        CRMFullSynchReviewLine.FullSynchFinished(IntegrationTableMapping,IntegrationTableMapping.Direction::ToIntegrationTable);
+      END;
+    END;
 
-      IntegrationTableMapping.SetIntTableModifiedOn(LatestModifiedOn);
+    LOCAL PROCEDURE PerformScheduledSynchFromIntegrationTable@4(VAR IntegrationTableMapping@1000 : Record 5335;IntegrationUserId@1001 : GUID) LatestModifiedOn : DateTime;
+    VAR
+      CRMFullSynchReviewLine@1005 : Record 5373;
+      IntegrationTableSynch@1003 : Codeunit 5335;
+      JobId@1004 : GUID;
+    BEGIN
+      JobId :=
+        IntegrationTableSynch.BeginIntegrationSynchJob(
+          TABLECONNECTIONTYPE::CRM,IntegrationTableMapping,IntegrationTableMapping."Integration Table ID");
+      IF NOT ISNULLGUID(JobId) THEN BEGIN
+        CRMFullSynchReviewLine.FullSynchStarted(IntegrationTableMapping,JobId,IntegrationTableMapping.Direction::FromIntegrationTable);
+        LatestModifiedOn := SynchCRMTableToNAV(IntegrationTableMapping,IntegrationUserId,IntegrationTableSynch);
+        MarkAllFailedRecordsAsModified(LatestModifiedOn);
+        IntegrationTableSynch.EndIntegrationSynchJob;
+        CRMFullSynchReviewLine.FullSynchFinished(IntegrationTableMapping,IntegrationTableMapping.Direction::FromIntegrationTable);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetOriginalCRMJobQueueEntryOnHold@22(IntegrationTableMapping@1001 : Record 5335;VAR JobQueueEntry@1002 : Record 472);
+    VAR
+      OriginalIntegrationTableMapping@1000 : Record 5335;
+    BEGIN
+      IF IntegrationTableMapping."Full Sync is Running" THEN BEGIN
+        OriginalIntegrationTableMapping.GET(IntegrationTableMapping."Parent Name");
+        JobQueueEntry.SETRANGE("Record ID to Process",OriginalIntegrationTableMapping.RECORDID);
+        IF JobQueueEntry.FINDFIRST THEN
+          JobQueueEntry.SetStatus(JobQueueEntry.Status::"On Hold");
+      END;
+    END;
+
+    LOCAL PROCEDURE SetOriginalCRMJobQueueEntryReady@20(IntegrationTableMapping@1002 : Record 5335;VAR JobQueueEntry@1001 : Record 472);
+    VAR
+      OriginalIntegrationTableMapping@1000 : Record 5335;
+    BEGIN
+      IF IntegrationTableMapping."Full Sync is Running" THEN BEGIN
+        OriginalIntegrationTableMapping.GET(IntegrationTableMapping."Parent Name");
+        OriginalIntegrationTableMapping.CopyModifiedOnFilters(IntegrationTableMapping);
+        IF JobQueueEntry.FINDFIRST THEN
+          JobQueueEntry.SetStatus(JobQueueEntry.Status::Ready);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateTableMappingModifiedOn@26(VAR IntegrationTableMapping@1001 : Record 5335;ModifiedOn@1000 : ARRAY [2] OF DateTime);
+    BEGIN
+      WITH IntegrationTableMapping DO BEGIN
+        IF ModifiedOn[1] > "Synch. Modified On Filter" THEN
+          "Synch. Modified On Filter" := ModifiedOn[1];
+        IF ModifiedOn[2] > "Synch. Int. Tbl. Mod. On Fltr." THEN
+          "Synch. Int. Tbl. Mod. On Fltr." := ModifiedOn[2];
+        MODIFY(TRUE);
+      END;
     END;
 
     LOCAL PROCEDURE CreateCRMIntegrationRecordClone@5(ForTable@1000 : Integer;VAR TempCRMIntegrationRecord@1001 : TEMPORARY Record 5331);
@@ -412,20 +506,32 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnQueryPostFilterIgnoreRecord@2(SourceRecordRef@1001 : RecordRef;VAR IgnoreRecord@1002 : Boolean);
     BEGIN
     END;
 
-    LOCAL PROCEDURE RegisterTempConnectionIfNeeded@7(CRMConnectionSetup@1000 : Record 5330) ConnectionName : Text;
+    [EventSubscriber(Codeunit,5340,OnQueryPostFilterIgnoreRecord)]
+    LOCAL PROCEDURE IgnoreCompanyContactOnQueryPostFilterIgnoreRecord@19(SourceRecordRef@1000 : RecordRef;VAR IgnoreRecord@1001 : Boolean);
     VAR
-      TempNoUserMapCRMConnectionSetup@1001 : TEMPORARY Record 5330;
+      Contact@1002 : Record 5050;
     BEGIN
-      IF CRMConnectionSetup."Is User Mapping Required" THEN BEGIN
-        ConnectionName := FORMAT(CREATEGUID);
-        TempNoUserMapCRMConnectionSetup.TRANSFERFIELDS(CRMConnectionSetup);
-        TempNoUserMapCRMConnectionSetup."Is User Mapping Required" := FALSE;
-        TempNoUserMapCRMConnectionSetup.RegisterConnectionWithName(ConnectionName);
+      IF IgnoreRecord THEN
+        EXIT;
+
+      IF SourceRecordRef.NUMBER = DATABASE::Contact THEN BEGIN
+        SourceRecordRef.SETTABLE(Contact);
+        IF Contact.Type = Contact.Type::Company THEN
+          IgnoreRecord := TRUE;
       END;
+    END;
+
+    [EventSubscriber(Table,472,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyJobQueueEntry@7(VAR Rec@1000 : Record 472;VAR xRec@1001 : Record 472;RunTrigger@1002 : Boolean);
+    VAR
+      CRMFullSynchReviewLine@1003 : Record 5373;
+    BEGIN
+      CRMFullSynchReviewLine.OnBeforeModifyJobQueueEntry(Rec);
     END;
 
     BEGIN

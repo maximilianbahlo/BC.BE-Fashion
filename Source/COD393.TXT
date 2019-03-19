@@ -2,21 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Permissions=TableData 21=rm,
-                TableData 25=rm,
                 TableData 297=rimd,
                 TableData 298=rimd,
                 TableData 300=rimd;
     OnRun=VAR
             Cust@1000 : Record 18;
             CustLedgEntry@1001 : Record 21;
+            CustLedgEntry2@1004 : Record 21;
+            CustPostingGr@1003 : Record 92;
+            ReminderLine@1002 : Record 296;
+            ReminderFinChargeEntry@1007 : Record 300;
+            ReminderCommentLine@1006 : Record 299;
           BEGIN
+            OnBeforeIssueReminder(ReminderHeader);
+
             WITH ReminderHeader DO BEGIN
               UpdateReminderRounding(ReminderHeader);
               IF (PostingDate <> 0D) AND (ReplacePostingDate OR ("Posting Date" = 0D)) THEN
@@ -64,13 +70,6 @@
               ReminderLine.SETRANGE("Reminder No.","No.");
               IF ReminderLine.FIND('-') THEN
                 REPEAT
-                  // gbedv EXT -------------------------------------------------- BEGIN
-                  IF ReminderLine."Entry Type" = ReminderLine."Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-                    ReminderLine.TESTFIELD("Vendor Ledger Entry No.");
-                    ReminderInterestAmount := ReminderInterestAmount + ReminderLine.Amount;
-                    ReminderInterestVATAmount := ReminderInterestVATAmount + ReminderLine."VAT Amount";
-                  END ELSE
-                  // gbedv EXT -------------------------------------------------- END
                   CASE ReminderLine.Type OF
                     ReminderLine.Type::" ":
                       ReminderLine.TESTFIELD(Amount,0);
@@ -94,8 +93,7 @@
               IF (ReminderInterestAmount <> 0) AND "Post Interest" THEN BEGIN
                 IF ReminderInterestAmount < 0 THEN
                   ERROR(Text001);
-                CustPostingGr.TESTFIELD("Interest Account");
-                InitGenJnlLine(GenJnlLine."Account Type"::"G/L Account",CustPostingGr."Interest Account",TRUE);
+                InitGenJnlLine(GenJnlLine."Account Type"::"G/L Account",CustPostingGr.GetInterestAccount,TRUE);
                 GenJnlLine.VALIDATE("VAT Bus. Posting Group","VAT Bus. Posting Group");
                 GenJnlLine.VALIDATE(Amount,-ReminderInterestAmount - ReminderInterestVATAmount);
                 GenJnlLine.UpdateLineBalance;
@@ -150,72 +148,34 @@
                 END;
               END;
 
-              IssuedReminderHeader.TRANSFERFIELDS(ReminderHeader);
-              IssuedReminderHeader."No." := DocNo;
-              IssuedReminderHeader."Pre-Assigned No." := "No.";
-              IssuedReminderHeader."Source Code" := SrcCode;
-              IssuedReminderHeader."User ID" := USERID;
-              IssuedReminderHeader.INSERT;
+              InsertIssuedReminderHeader(ReminderHeader,IssuedReminderHeader);
 
               IF NextEntryNo = 0 THEN BEGIN
-                ReminderEntry.LOCKTABLE;
-                IF ReminderEntry.FINDLAST THEN
-                  NextEntryNo := ReminderEntry."Entry No." + 1
+                ReminderFinChargeEntry.LOCKTABLE;
+                IF ReminderFinChargeEntry.FINDLAST THEN
+                  NextEntryNo := ReminderFinChargeEntry."Entry No." + 1
                 ELSE
                   NextEntryNo := 1;
               END;
 
-              ReminderCommentLine.SETRANGE(Type,ReminderCommentLine.Type::Reminder);
-              ReminderCommentLine.SETRANGE("No.","No.");
-              IF ReminderCommentLine.FIND('-') THEN
-                REPEAT
-                  ReminderCommentLine2.TRANSFERFIELDS(ReminderCommentLine);
-                  ReminderCommentLine2.Type := ReminderCommentLine2.Type::"Issued Reminder";
-                  ReminderCommentLine2."No." := IssuedReminderHeader."No.";
-                  ReminderCommentLine2.INSERT;
-                UNTIL ReminderCommentLine.NEXT = 0;
-              ReminderCommentLine.DELETEALL;
+              ReminderCommentLine.CopyComments(
+                ReminderCommentLine.Type::Reminder,ReminderCommentLine.Type::"Issued Reminder","No.",IssuedReminderHeader."No.");
 
-              IF ReminderLine.FIND('-') THEN
+              IF ReminderLine.FINDSET THEN
                 REPEAT
                   IF (ReminderLine.Type = ReminderLine.Type::"Customer Ledger Entry") AND
                      (ReminderLine."Entry No." <> 0)
                   THEN BEGIN
-                    ReminderEntry.INIT;
-                    ReminderEntry."Entry No." := NextEntryNo;
-                    ReminderEntry.Type := ReminderEntry.Type::Reminder;
-                    ReminderEntry."No." := IssuedReminderHeader."No.";
-                    ReminderEntry."Posting Date" := "Posting Date";
-                    ReminderEntry."Document Date" := "Document Date";
-                    ReminderEntry."Due Date" := IssuedReminderHeader."Due Date";
-                    ReminderEntry."Customer No." := "Customer No.";
-                    ReminderEntry."Customer Entry No." := ReminderLine."Entry No.";
-                    ReminderEntry."Document Type" := ReminderLine."Document Type";
-                    ReminderEntry."Document No." := ReminderLine."Document No.";
-                    ReminderEntry."Reminder Level" := ReminderLine."No. of Reminders";
-                    ReminderEntry."Remaining Amount" := ReminderLine."Remaining Amount";
-                    ReminderEntry."Interest Amount" := ReminderLine.Amount;
-                    ReminderEntry."Interest Posted" :=
-                      (ReminderInterestAmount <> 0) AND "Post Interest";
-                    ReminderEntry."User ID" := USERID;
-                    ReminderEntry.INSERT;
+                    InsertReminderEntry(ReminderHeader,ReminderLine);
                     NextEntryNo := NextEntryNo + 1;
-                    IF ReminderLine."Line Type" <> ReminderLine."Line Type"::"Not Due" THEN
-                      UpdateCustLedgEntryLastIssuedReminderLevel(ReminderEntry);
                   END;
-                  // gbedv EXT -------------------------------------------------- BEGIN
-                  IF (ReminderLine."Entry Type" = ReminderLine."Entry Type"::"Vendor Ledger Entry") AND
-                     (ReminderLine."Vendor Ledger Entry No." <> 0)
-                  THEN
-                    ExtTools.VL_CreateRemEntry(ReminderHeader,ReminderLine,IssuedReminderHeader,ReminderInterestAmount,NextEntryNo);
-                  // gbedv EXT -------------------------------------------------- END
-                  IssuedReminderLine.TRANSFERFIELDS(ReminderLine);
-                  IssuedReminderLine."Reminder No." := IssuedReminderHeader."No.";
-                  IssuedReminderLine.INSERT;
+                  InsertIssuedReminderLine(ReminderLine,IssuedReminderHeader."No.");
                 UNTIL ReminderLine.NEXT = 0;
               ReminderLine.DELETEALL;
               DELETE;
             END;
+
+            OnAfterIssueReminder(ReminderHeader,IssuedReminderHeader."No.");
           END;
 
   }
@@ -227,16 +187,10 @@
       DimensionCombinationIsBlockedErr@1002 : TextConst '@@@="%1: TABLECAPTION(Reminder Header); %2: Field(No.); %3: Text GetDimCombErr";DEU=Die Kombination der in %1 %2 verwendeten Dimensionen ist gesperrt. %3.;ENU=The combination of dimensions used in %1 %2 is blocked. %3.';
       Text003@1003 : TextConst 'DEU=Eine im %1 %2 verwendete Dimension hat einen Fehler hervorgerufen. %3;ENU=A dimension used in %1 %2 has caused an error. %3';
       SourceCodeSetup@1004 : Record 242;
-      CustPostingGr@1005 : Record 92;
       FinChrgTerms@1006 : Record 5;
       ReminderHeader@1007 : Record 295;
-      ReminderLine@1008 : Record 296;
       IssuedReminderHeader@1009 : Record 297;
       IssuedReminderLine@1010 : Record 298;
-      ReminderCommentLine@1011 : Record 299;
-      ReminderCommentLine2@1012 : Record 299;
-      CustLedgEntry2@1014 : Record 21;
-      ReminderEntry@1015 : Record 300;
       GenJnlLine@1016 : TEMPORARY Record 81;
       GenJnlLine2@1017 : Record 81;
       SourceCode@1018 : Record 230;
@@ -260,9 +214,8 @@
       EntryNotOverdueErr@1037 : TextConst '@@@="%1 = Document Type, %2 = Document No., %3 = Table name. E.g. Invoice 12313 in Cust. Ledger Entry is not overdue.";DEU=%1 %2 in %3 ist nicht überfällig.;ENU=%1 %2 in %3 is not overdue.';
       LineFeeAlreadyIssuedErr@1038 : TextConst '@@@="%1 = Document Type, %2 = Document No. %3 = Reminder Level. E.g. The Line Fee for Invoice 141232 on reminder level 2 has already been issued.";DEU=Die Positionsgebühr für %1 %2 auf Mahnstufe %3 wurde bereits ausgestellt.;ENU=The Line Fee for %1 %2 on reminder level %3 has already been issued.';
       MultipleLineFeesSameDocErr@1040 : TextConst '@@@="%1 = Document Type, %2 = Document No. E.g. You cannot issue multiple line fees for the same level for the same document. Error with line fees for Invoice 1312312.";DEU=Sie können nicht mehrere Positionsgebühren für dieselbe Ebene für dasselbe Dokument ausstellen. Fehler bei Positionsgebühren für %1 %2.;ENU=You cannot issue multiple line fees for the same level for the same document. Error with line fees for %1 %2.';
-      "+++OPplus+++"@5157803 : Integer;
-      ExtTools@5157802 : Codeunit 5157820;
 
+    [External]
     PROCEDURE Set@2(VAR NewReminderHeader@1000 : Record 295;NewReplacePostingDate@1001 : Boolean;NewPostingDate@1002 : Date);
     BEGIN
       ReminderHeader := NewReminderHeader;
@@ -270,6 +223,7 @@
       PostingDate := NewPostingDate;
     END;
 
+    [External]
     PROCEDURE GetIssuedReminder@3(VAR NewIssuedReminderHeader@1000 : Record 297);
     BEGIN
       NewIssuedReminderHeader := IssuedReminderHeader;
@@ -310,6 +264,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteIssuedReminderLines@1(IssuedReminderHeader@1000 : Record 297);
     VAR
       IssuedReminderLine@1001 : Record 298;
@@ -318,6 +273,7 @@
       IssuedReminderLine.DELETEALL;
     END;
 
+    [External]
     PROCEDURE IncrNoPrinted@5(VAR IssuedReminderHeader@1000 : Record 297);
     BEGIN
       WITH IssuedReminderHeader DO BEGIN
@@ -328,6 +284,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestDeleteHeader@19(ReminderHeader@1000 : Record 295;VAR IssuedReminderHeader@1001 : Record 297);
     BEGIN
       WITH ReminderHeader DO BEGIN
@@ -351,6 +308,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteHeader@18(ReminderHeader@1000 : Record 295;VAR IssuedReminderHeader@1001 : Record 297);
     BEGIN
       WITH ReminderHeader DO BEGIN
@@ -368,10 +326,32 @@
       END;
     END;
 
+    [External]
     PROCEDURE ChangeDueDate@20(VAR ReminderEntry2@1102601000 : Record 300;NewDueDate@1102601001 : Date;OldDueDate@1102601002 : Date);
     BEGIN
       ReminderEntry2."Due Date" := ReminderEntry2."Due Date" + (NewDueDate - OldDueDate);
       ReminderEntry2.MODIFY;
+    END;
+
+    LOCAL PROCEDURE InsertIssuedReminderHeader@10(ReminderHeader@1001 : Record 295;VAR IssuedReminderHeader@1000 : Record 297);
+    BEGIN
+      IssuedReminderHeader.INIT;
+      IssuedReminderHeader.TRANSFERFIELDS(ReminderHeader);
+      IssuedReminderHeader."No." := DocNo;
+      IssuedReminderHeader."Pre-Assigned No." := ReminderHeader."No.";
+      IssuedReminderHeader."Source Code" := SrcCode;
+      IssuedReminderHeader."User ID" := USERID;
+      IssuedReminderHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE InsertIssuedReminderLine@15(ReminderLine@1000 : Record 296;IssuedReminderNo@1001 : Code[20]);
+    VAR
+      IssuedReminderLine@1002 : Record 298;
+    BEGIN
+      IssuedReminderLine.INIT;
+      IssuedReminderLine.TRANSFERFIELDS(ReminderLine);
+      IssuedReminderLine."Reminder No." := IssuedReminderNo;
+      IssuedReminderLine.INSERT;
     END;
 
     LOCAL PROCEDURE InsertGenJnlLineForFee@1000(VAR ReminderLine@1000 : Record 296);
@@ -401,6 +381,34 @@
           GenJnlLine."Bill-to/Pay-to No." := "Customer No.";
           GenJnlLine.INSERT;
         END;
+    END;
+
+    LOCAL PROCEDURE InsertReminderEntry@13(ReminderHeader@1000 : Record 295;ReminderLine@1002 : Record 296);
+    VAR
+      ReminderFinChargeEntry@1001 : Record 300;
+    BEGIN
+      WITH ReminderFinChargeEntry DO BEGIN
+        INIT;
+        "Entry No." := NextEntryNo;
+        Type := Type::Reminder;
+        "No." := IssuedReminderHeader."No.";
+        "Posting Date" := ReminderHeader."Posting Date";
+        "Document Date" := ReminderHeader."Document Date";
+        "Due Date" := IssuedReminderHeader."Due Date";
+        "Customer No." := ReminderHeader."Customer No.";
+        "Customer Entry No." := ReminderLine."Entry No.";
+        "Document Type" := ReminderLine."Document Type";
+        "Document No." := ReminderLine."Document No.";
+        "Reminder Level" := ReminderLine."No. of Reminders";
+        "Remaining Amount" := ReminderLine."Remaining Amount";
+        "Interest Amount" := ReminderLine.Amount;
+        "Interest Posted" :=
+          (ReminderInterestAmount <> 0) AND ReminderHeader."Post Interest";
+        "User ID" := USERID;
+        INSERT;
+      END;
+      IF ReminderLine."Line Type" <> ReminderLine."Line Type"::"Not Due" THEN
+        UpdateCustLedgEntryLastIssuedReminderLevel(ReminderFinChargeEntry);
     END;
 
     LOCAL PROCEDURE CheckLineFee@6(VAR ReminderLine@1000 : Record 296;VAR ReminderHeader@1001 : Record 295);
@@ -446,6 +454,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateCustLedgEntryLastIssuedReminderLevel@7(ReminderFinChargeEntry@1000 : Record 300);
     VAR
       CustLedgEntry@1001 : Record 21;
@@ -456,17 +465,17 @@
       CustLedgEntry.MODIFY;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterIssueReminder@9(VAR ReminderHeader@1000 : Record 295;IssuedReminderNo@1001 : Code[20]);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  01.11.08   Extended Application (Extension)
-                      - Allow Reminder for vendor entries
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIssueReminder@8(VAR ReminderHeader@1000 : Record 295);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

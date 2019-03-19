@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,NAVDACH9.00,NAVDE9.00;
+    Version List=NAVW111.00,NAVDACH11.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   {
     { 1   ;   ;Primary key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary key] }
-    { 2   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 2   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 3   ;   ;Modify Submitted Reports;Boolean   ;CaptionML=[DEU=Übermittelte Berichte ändern;

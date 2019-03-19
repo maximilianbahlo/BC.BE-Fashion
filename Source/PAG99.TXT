@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Objektnummer der Einrichtungstabelle an, in der das Sachkonto verwendet wird.;
                            ENU=Specifies the object number of the setup table where the G/L account is used.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 

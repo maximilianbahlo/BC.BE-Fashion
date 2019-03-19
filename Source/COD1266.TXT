@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,9 @@
       GlblTempClientFileName@1018 : Text;
       FileNameNotSetForSilentUploadErr@1019 : TextConst 'DEU=Ein Dateiname wurde nicht für den unbeaufsichtigten Upload festgelegt.;ENU=A file name was not specified for silent upload.';
       DeleteEncryptedDataConfirmQst@1002 : TextConst 'DEU=Falls Sie mit dieser Aktion fortfahren, werden alle verschlüsselten Daten gelöscht und gehen verloren.\Möchten Sie wirklich alle verschlüsselten Daten löschen?;ENU=If you continue with this action all data that is encrypted will be deleted and lost.\Are you sure you want to delete all encrypted data?';
+      EncryptionIsNotActivatedQst@1001 : TextConst 'DEU=Die Datenverschlüsselung ist nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?';
 
+    [External]
     PROCEDURE Encrypt@1(Text@1000 : Text) : Text;
     BEGIN
       AssertEncryptionPossible;
@@ -40,6 +42,7 @@
       EXIT(ENCRYPT(Text));
     END;
 
+    [External]
     PROCEDURE Decrypt@5(Text@1000 : Text) : Text;
     BEGIN
       AssertEncryptionPossible;
@@ -48,6 +51,7 @@
       EXIT(DECRYPT(Text))
     END;
 
+    [Internal]
     PROCEDURE ExportKey@4();
     VAR
       StdPasswordDialog@1000 : Page 9815;
@@ -63,6 +67,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportKey@3();
     VAR
       FileManagement@1003 : Codeunit 419;
@@ -89,6 +94,7 @@
       FileManagement.DeleteServerFile(TempKeyFilePath);
     END;
 
+    [Internal]
     PROCEDURE ChangeKey@15();
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -116,12 +122,14 @@
       FileManagement.DeleteServerFile(TempKeyFilePath);
     END;
 
+    [Internal]
     PROCEDURE EnableEncryption@2();
     BEGIN
       IF CONFIRM(EnableEncryptionConfirmTxt,TRUE) THEN
         EnableEncryptionSilently;
     END;
 
+    [Internal]
     PROCEDURE EnableEncryptionSilently@28();
     BEGIN
       // no user interaction on webservices
@@ -130,6 +138,7 @@
       EncryptDataInAllCompanies;
     END;
 
+    [Internal]
     PROCEDURE DisableEncryption@7(Silent@1000 : Boolean);
     BEGIN
       // Silent is FALSE when we want the user to take action on if the encryption should be disabled or not. In cases like import key
@@ -142,6 +151,7 @@
       DELETEENCRYPTIONKEY;
     END;
 
+    [External]
     PROCEDURE DeleteEncryptedDataInAllCompanies@14();
     VAR
       Company@1000 : Record 2000000006;
@@ -156,11 +166,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsEncryptionEnabled@20() : Boolean;
     BEGIN
       EXIT(ENCRYPTIONENABLED);
     END;
 
+    [External]
     PROCEDURE IsEncryptionPossible@27() : Boolean;
     BEGIN
       // ENCRYPTIONKEYEXISTS checks if the correct key is present, which only works if encryption is enabled
@@ -176,6 +188,7 @@
       ERROR(EncryptionCheckFailErr);
     END;
 
+    [Internal]
     PROCEDURE EncryptDataInAllCompanies@11();
     VAR
       Company@1000 : Record 2000000006;
@@ -235,6 +248,7 @@
         UNTIL ServicePassword.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DeleteServicePasswordData@16(CompanyName@1001 : Text[30]);
     VAR
       ServicePassword@1000 : Record 1261;
@@ -321,12 +335,14 @@
           '',KeyFileFilterTxt,DefaultEncryptionKeyFileNameTxt);
     END;
 
+    [External]
     PROCEDURE SetSilentFileUploadDownload@10(IsSilent@1000 : Boolean;SilentFileUploadName@1001 : Text);
     BEGIN
       GlblSilentFileUploadDownload := IsSilent;
       GlblTempClientFileName := SilentFileUploadName;
     END;
 
+    [External]
     PROCEDURE GetGlblTempClientFileName@13() : Text;
     BEGIN
       EXIT(GlblTempClientFileName);
@@ -343,6 +359,72 @@
     BEGIN
       IMPORTENCRYPTIONKEY(KeyFilePath,Password);
       MESSAGE(EncryptionKeyImportedMsg);
+    END;
+
+    PROCEDURE GetEncryptionIsNotActivatedQst@24() : Text;
+    BEGIN
+      EXIT(EncryptionIsNotActivatedQst);
+    END;
+
+    [External]
+    PROCEDURE GenerateHash@39(InputString@1000 : Text;HashAlgorithmType@1001 : 'MD5,SHA1,SHA256,SHA384,SHA512') : Text;
+    VAR
+      HashBytes@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+    BEGIN
+      IF InputString = '' THEN
+        EXIT('');
+      IF NOT TryGenerateHash(HashBytes,InputString,FORMAT(HashAlgorithmType)) THEN
+        ERROR(GETLASTERRORTEXT);
+      EXIT(ConvertByteHashToString(HashBytes));
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryGenerateHash@26(VAR HashBytes@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";InputString@1001 : Text;Algorithm@1002 : Text);
+    VAR
+      HashAlgorithm@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Security.Cryptography.HashAlgorithm";
+      Encoding@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+    BEGIN
+      HashAlgorithm := HashAlgorithm.Create(Algorithm);
+      HashBytes := HashAlgorithm.ComputeHash(Encoding.UTF8.GetBytes(InputString));
+      HashAlgorithm.Dispose;
+    END;
+
+    [External]
+    PROCEDURE GenerateKeyedHash@30(InputString@1000 : Text;Key@1005 : Text;HashAlgorithmType@1001 : 'HMACMD5,HMACSHA1,HMACSHA256,HMACSHA384,HMACSHA512') : Text;
+    VAR
+      HashBytes@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+    BEGIN
+      IF (InputString = '') OR (Key = '') THEN
+        EXIT('');
+      IF NOT TryGenerateKeyedHash(HashBytes,InputString,Key,FORMAT(HashAlgorithmType)) THEN
+        ERROR(GETLASTERRORTEXT);
+      EXIT(ConvertByteHashToString(HashBytes));
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryGenerateKeyedHash@35(VAR HashBytes@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";InputString@1001 : Text;Key@1005 : Text;Algorithm@1002 : Text);
+    VAR
+      KeyedHashAlgorithm@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Security.Cryptography.KeyedHashAlgorithm";
+      Encoding@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+    BEGIN
+      KeyedHashAlgorithm := KeyedHashAlgorithm.Create(Algorithm);
+      KeyedHashAlgorithm.Key(Encoding.UTF8.GetBytes(Key));
+      HashBytes := KeyedHashAlgorithm.ComputeHash(Encoding.UTF8.GetBytes(InputString));
+      KeyedHashAlgorithm.Dispose;
+    END;
+
+    LOCAL PROCEDURE ConvertByteHashToString@29(HashBytes@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array") : Text;
+    VAR
+      Byte@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Byte";
+      StringBuilder@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.StringBuilder";
+      I@1003 : Integer;
+    BEGIN
+      StringBuilder := StringBuilder.StringBuilder;
+      FOR I := 0 TO HashBytes.Length - 1 DO BEGIN
+        Byte := HashBytes.GetValue(I);
+        StringBuilder.Append(Byte.ToString('X2'));
+      END;
+      EXIT(StringBuilder.ToString);
     END;
 
     BEGIN

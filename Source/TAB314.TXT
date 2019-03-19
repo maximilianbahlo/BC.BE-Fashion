@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,11 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Resource Nos.       ;Code10        ;TableRelation="No. Series";
+    { 2   ;   ;Resource Nos.       ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Ressourcennummern;
                                                               ENU=Resource Nos.] }
-    { 950 ;   ;Time Sheet Nos.     ;Code10        ;TableRelation="No. Series";
-                                                   CaptionML=[DEU=Arbeitszeittabellennummern;
+    { 950 ;   ;Time Sheet Nos.     ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Arbeitszeitnachweisnummern;
                                                               ENU=Time Sheet Nos.] }
     { 951 ;   ;Time Sheet First Weekday;Option    ;OnValidate=BEGIN
                                                                 IF "Time Sheet First Weekday" <> xRec."Time Sheet First Weekday" THEN BEGIN
@@ -29,7 +29,7 @@
                                                                 END;
                                                               END;
 
-                                                   CaptionML=[DEU=Erster Wochentag für Arbeitszeittabelle;
+                                                   CaptionML=[DEU=Erster Wochentag für Arbeitszeitnachweis;
                                                               ENU=Time Sheet First Weekday];
                                                    OptionCaptionML=[DEU=Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag;
                                                                     ENU=Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday];
@@ -44,7 +44,7 @@
                                                                 END;
                                                               END;
 
-                                                   CaptionML=[DEU=Arbeitszeittabelle nach Projektgenehmigung;
+                                                   CaptionML=[DEU=Arbeitszeitnachweis nach Projektgenehmigung;
                                                               ENU=Time Sheet by Job Approval];
                                                    OptionCaptionML=[DEU=Nie,Nur Maschine,Immer;
                                                                     ENU=Never,Machine Only,Always];
@@ -62,8 +62,8 @@
     VAR
       TimeSheetHeader@1002 : Record 950;
       TimeSheetLine@1000 : Record 951;
-      Text001@1001 : TextConst 'DEU=''%1'' kann nicht geändert werden, da mindestens eine übermittelte Arbeitszeittabelle mit der Zeilenart ''Projekt'' vorhanden ist.;ENU="%1 cannot be changed, because there is at least one submitted time sheet line with Type=Job."';
-      Text002@1003 : TextConst 'DEU=''%1'' kann nicht geändert werden, da mindestens eine Arbeitszeittabelle vorhanden ist.;ENU=%1 cannot be changed, because there is at least one time sheet.';
+      Text001@1001 : TextConst 'DEU=%1'' kann nicht geändert werden, da mindestens ein übermittelter Arbeitszeitnachweis mit der Zeilenart ''Projekt'' vorhanden ist.;ENU="%1 cannot be changed, because there is at least one submitted time sheet line with Type=Job."';
+      Text002@1003 : TextConst 'DEU=%1'' kann nicht geändert werden, da mindestens ein Arbeitszeitnachweis vorhanden ist.;ENU=%1 cannot be changed, because there is at least one time sheet.';
 
     BEGIN
     END.

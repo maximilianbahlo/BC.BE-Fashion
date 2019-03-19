@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -97,7 +97,7 @@
                                 }
       { 16      ;1   ;Action    ;
                       Name=PreviousPeriod;
-                      CaptionML=[DEU=Vorherig.;
+                      CaptionML=[DEU=Zurück;
                                  ENU=Previous];
                       ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der Vorperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
@@ -159,13 +159,13 @@
       Update(CurrPage.BusinessChart);
     END;
 
-    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       SetDrillDownIndexes(point);
       AnalysisReportChartMgt.DrillDown(Rec,AnalysisReportChartSetup);
     END;
 
-    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

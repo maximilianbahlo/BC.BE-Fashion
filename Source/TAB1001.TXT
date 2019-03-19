@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -143,7 +143,7 @@
                                                    OptionCaptionML=[DEU=" ,Summe,Ausschließlich";
                                                                     ENU=" ,Total,Excluded"];
                                                    OptionString=[ ,Total,Excluded] }
-    { 7   ;   ;Job Posting Group   ;Code10        ;TableRelation="Job Posting Group";
+    { 7   ;   ;Job Posting Group   ;Code20        ;TableRelation="Job Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Job Posting Group" <> '' THEN
                                                                   TESTFIELD("Job Task Type","Job Task Type"::Posting);
@@ -385,6 +385,7 @@
       DimMgt@1001 : Codeunit 408;
       CannotModifyAssociatedEntriesErr@1005 : TextConst '@@@="%1=The job task table name.";DEU=''%1'' kann nicht geändert werden, da dem Projekt WIP-Projektposten zugeordnet sind.;ENU=The %1 cannot be modified because the job has associated job WIP entries.';
 
+    [External]
     PROCEDURE CalcEACTotalCost@6() : Decimal;
     BEGIN
       IF "Job No." <> Job."No." THEN
@@ -397,6 +398,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE CalcEACTotalPrice@7() : Decimal;
     BEGIN
       IF "Job No." <> Job."No." THEN
@@ -429,6 +431,7 @@
       EXIT(JobPlanningLine.FINDFIRST)
     END;
 
+    [External]
     PROCEDURE Caption@3() : Text[250];
     VAR
       Job@1000 : Record 167;
@@ -442,6 +445,7 @@
           Description));
     END;
 
+    [External]
     PROCEDURE InitWIPFields@13();
     VAR
       JobWIPTotal@1000 : Record 1021;
@@ -457,6 +461,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;ShortcutDimCode@1001 : Code[20]);
     VAR
       JobTask2@1002 : Record 1001;
@@ -469,6 +474,7 @@
         DimMgt.SaveJobTaskTempDim(FieldNumber,ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE ClearTempDim@1();
     BEGIN
       DimMgt.DeleteJobTaskTempDim;

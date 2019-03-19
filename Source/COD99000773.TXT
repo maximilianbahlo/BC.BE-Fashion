@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,10 +33,9 @@
       ProdOrder@1007 : Record 5405;
       ProdOrderLine@1008 : Record 5406;
       ProdOrderComp@1009 : Record 5407;
-      ProdOrderRtngLine2@1010 : Record 5409;
+      ProdOrderRoutingLine2@1010 : Record 5409;
       ProdOrderBOMCompComment@1011 : Record 5416;
-      BomComponent@1012 : ARRAY [99] OF Record 99000772;
-      ProdBOMCompComment@1013 : Record 99000776;
+      ProdBOMLine@1012 : ARRAY [99] OF Record 99000772;
       UOMMgt@1014 : Codeunit 5402;
       CostCalcMgt@1015 : Codeunit 5836;
       VersionMgt@1016 : Codeunit 99000756;
@@ -51,156 +50,162 @@
 
     LOCAL PROCEDURE TransferRouting@5();
     VAR
-      RtngHeader@1000 : Record 99000763;
-      RtngLine@1001 : Record 99000764;
-      ProdOrderRtngLine@1002 : Record 5409;
+      RoutingHeader@1000 : Record 99000763;
+      RoutingLine@1001 : Record 99000764;
+      ProdOrderRoutingLine@1002 : Record 5409;
       WorkCenter@1003 : Record 99000754;
       MachineCenter@1004 : Record 99000758;
     BEGIN
       IF ProdOrderLine."Routing No." = '' THEN
         EXIT;
 
-      RtngHeader.GET(ProdOrderLine."Routing No.");
+      RoutingHeader.GET(ProdOrderLine."Routing No.");
 
-      ProdOrderRtngLine.SETRANGE(Status,ProdOrderLine.Status);
-      ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
-      ProdOrderRtngLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
-      ProdOrderRtngLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
-      IF NOT ProdOrderRtngLine.ISEMPTY THEN
+      ProdOrderRoutingLine.SETRANGE(Status,ProdOrderLine.Status);
+      ProdOrderRoutingLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
+      ProdOrderRoutingLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
+      ProdOrderRoutingLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
+      IF NOT ProdOrderRoutingLine.ISEMPTY THEN
         EXIT;
 
-      RtngLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
-      RtngLine.SETRANGE("Version Code",ProdOrderLine."Routing Version Code");
-      IF RtngLine.FIND('-') THEN
+      RoutingLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
+      RoutingLine.SETRANGE("Version Code",ProdOrderLine."Routing Version Code");
+      IF RoutingLine.FIND('-') THEN
         REPEAT
-          RtngLine.TESTFIELD(Recalculate,FALSE);
-          ProdOrderRtngLine.INIT;
-          ProdOrderRtngLine.Status := ProdOrderLine.Status;
-          ProdOrderRtngLine."Prod. Order No." := ProdOrderLine."Prod. Order No.";
-          ProdOrderRtngLine."Routing Reference No." := ProdOrderLine."Routing Reference No.";
-          ProdOrderRtngLine."Routing No." := ProdOrderLine."Routing No.";
-          ProdOrderRtngLine."Operation No." := RtngLine."Operation No.";
-          ProdOrderRtngLine."Next Operation No." := RtngLine."Next Operation No.";
-          ProdOrderRtngLine."Previous Operation No." := RtngLine."Previous Operation No.";
-          ProdOrderRtngLine.Type := RtngLine.Type;
-          ProdOrderRtngLine."No." := RtngLine."No.";
-          ProdOrderRtngLine.FillDefaultLocationAndBins;
-          ProdOrderRtngLine."Work Center No." := RtngLine."Work Center No.";
-          ProdOrderRtngLine."Work Center Group Code" := RtngLine."Work Center Group Code";
-          ProdOrderRtngLine.Description := RtngLine.Description;
-          ProdOrderRtngLine."Setup Time" := RtngLine."Setup Time";
-          ProdOrderRtngLine."Run Time" := RtngLine."Run Time";
-          ProdOrderRtngLine."Wait Time" := RtngLine."Wait Time";
-          ProdOrderRtngLine."Move Time" := RtngLine."Move Time";
-          ProdOrderRtngLine."Fixed Scrap Quantity" := RtngLine."Fixed Scrap Quantity";
-          ProdOrderRtngLine."Lot Size" := RtngLine."Lot Size";
-          ProdOrderRtngLine."Scrap Factor %" := RtngLine."Scrap Factor %";
-          ProdOrderRtngLine."Minimum Process Time" := RtngLine."Minimum Process Time";
-          ProdOrderRtngLine."Maximum Process Time" := RtngLine."Maximum Process Time";
-          ProdOrderRtngLine."Concurrent Capacities" := RtngLine."Concurrent Capacities";
-          IF ProdOrderRtngLine."Concurrent Capacities" = 0 THEN
-            ProdOrderRtngLine."Concurrent Capacities" := 1;
-          ProdOrderRtngLine."Send-Ahead Quantity" := RtngLine."Send-Ahead Quantity";
-          ProdOrderRtngLine."Setup Time Unit of Meas. Code" := RtngLine."Setup Time Unit of Meas. Code";
-          ProdOrderRtngLine."Run Time Unit of Meas. Code" := RtngLine."Run Time Unit of Meas. Code";
-          ProdOrderRtngLine."Wait Time Unit of Meas. Code" := RtngLine."Wait Time Unit of Meas. Code";
-          ProdOrderRtngLine."Move Time Unit of Meas. Code" := RtngLine."Move Time Unit of Meas. Code";
-          ProdOrderRtngLine."Routing Link Code" := RtngLine."Routing Link Code";
-          ProdOrderRtngLine."Standard Task Code" := RtngLine."Standard Task Code";
-          ProdOrderRtngLine."Sequence No. (Forward)" := RtngLine."Sequence No. (Forward)";
-          ProdOrderRtngLine."Sequence No. (Backward)" := RtngLine."Sequence No. (Backward)";
-          ProdOrderRtngLine."Fixed Scrap Qty. (Accum.)" := RtngLine."Fixed Scrap Qty. (Accum.)";
-          ProdOrderRtngLine."Scrap Factor % (Accumulated)" := RtngLine."Scrap Factor % (Accumulated)";
-          ProdOrderRtngLine."Unit Cost per" := RtngLine."Unit Cost per";
-          CostCalcMgt.RoutingCostPerUnit(
-            ProdOrderRtngLine.Type,
-            ProdOrderRtngLine."No.",
-            ProdOrderRtngLine."Direct Unit Cost",
-            ProdOrderRtngLine."Indirect Cost %",
-            ProdOrderRtngLine."Overhead Rate",
-            ProdOrderRtngLine."Unit Cost per",
-            ProdOrderRtngLine."Unit Cost Calculation");
-          CASE ProdOrderRtngLine.Type OF
-            ProdOrderRtngLine.Type::"Work Center":
+          RoutingLine.TESTFIELD(Recalculate,FALSE);
+          ProdOrderRoutingLine.INIT;
+          ProdOrderRoutingLine.Status := ProdOrderLine.Status;
+          ProdOrderRoutingLine."Prod. Order No." := ProdOrderLine."Prod. Order No.";
+          ProdOrderRoutingLine."Routing Reference No." := ProdOrderLine."Routing Reference No.";
+          ProdOrderRoutingLine."Routing No." := ProdOrderLine."Routing No.";
+          ProdOrderRoutingLine."Operation No." := RoutingLine."Operation No.";
+          ProdOrderRoutingLine."Next Operation No." := RoutingLine."Next Operation No.";
+          ProdOrderRoutingLine."Previous Operation No." := RoutingLine."Previous Operation No.";
+          ProdOrderRoutingLine.Type := RoutingLine.Type;
+          ProdOrderRoutingLine."No." := RoutingLine."No.";
+          ProdOrderRoutingLine.FillDefaultLocationAndBins;
+          ProdOrderRoutingLine."Work Center No." := RoutingLine."Work Center No.";
+          ProdOrderRoutingLine."Work Center Group Code" := RoutingLine."Work Center Group Code";
+          ProdOrderRoutingLine.Description := RoutingLine.Description;
+          ProdOrderRoutingLine."Setup Time" := RoutingLine."Setup Time";
+          ProdOrderRoutingLine."Run Time" := RoutingLine."Run Time";
+          ProdOrderRoutingLine."Wait Time" := RoutingLine."Wait Time";
+          ProdOrderRoutingLine."Move Time" := RoutingLine."Move Time";
+          ProdOrderRoutingLine."Fixed Scrap Quantity" := RoutingLine."Fixed Scrap Quantity";
+          ProdOrderRoutingLine."Lot Size" := RoutingLine."Lot Size";
+          ProdOrderRoutingLine."Scrap Factor %" := RoutingLine."Scrap Factor %";
+          ProdOrderRoutingLine."Minimum Process Time" := RoutingLine."Minimum Process Time";
+          ProdOrderRoutingLine."Maximum Process Time" := RoutingLine."Maximum Process Time";
+          ProdOrderRoutingLine."Concurrent Capacities" := RoutingLine."Concurrent Capacities";
+          IF ProdOrderRoutingLine."Concurrent Capacities" = 0 THEN
+            ProdOrderRoutingLine."Concurrent Capacities" := 1;
+          ProdOrderRoutingLine."Send-Ahead Quantity" := RoutingLine."Send-Ahead Quantity";
+          ProdOrderRoutingLine."Setup Time Unit of Meas. Code" := RoutingLine."Setup Time Unit of Meas. Code";
+          ProdOrderRoutingLine."Run Time Unit of Meas. Code" := RoutingLine."Run Time Unit of Meas. Code";
+          ProdOrderRoutingLine."Wait Time Unit of Meas. Code" := RoutingLine."Wait Time Unit of Meas. Code";
+          ProdOrderRoutingLine."Move Time Unit of Meas. Code" := RoutingLine."Move Time Unit of Meas. Code";
+          ProdOrderRoutingLine."Routing Link Code" := RoutingLine."Routing Link Code";
+          ProdOrderRoutingLine."Standard Task Code" := RoutingLine."Standard Task Code";
+          ProdOrderRoutingLine."Sequence No. (Forward)" := RoutingLine."Sequence No. (Forward)";
+          ProdOrderRoutingLine."Sequence No. (Backward)" := RoutingLine."Sequence No. (Backward)";
+          ProdOrderRoutingLine."Fixed Scrap Qty. (Accum.)" := RoutingLine."Fixed Scrap Qty. (Accum.)";
+          ProdOrderRoutingLine."Scrap Factor % (Accumulated)" := RoutingLine."Scrap Factor % (Accumulated)";
+          ProdOrderRoutingLine."Unit Cost per" := RoutingLine."Unit Cost per";
+          CASE ProdOrderRoutingLine.Type OF
+            ProdOrderRoutingLine.Type::"Work Center":
               BEGIN
-                WorkCenter.GET(RtngLine."Work Center No.");
-                ProdOrderRtngLine."Flushing Method" := WorkCenter."Flushing Method";
+                WorkCenter.GET(RoutingLine."Work Center No.");
+                ProdOrderRoutingLine."Flushing Method" := WorkCenter."Flushing Method";
               END;
-            ProdOrderRtngLine.Type::"Machine Center":
+            ProdOrderRoutingLine.Type::"Machine Center":
               BEGIN
-                MachineCenter.GET(ProdOrderRtngLine."No.");
-                ProdOrderRtngLine."Flushing Method" := MachineCenter."Flushing Method";
+                MachineCenter.GET(ProdOrderRoutingLine."No.");
+                ProdOrderRoutingLine."Flushing Method" := MachineCenter."Flushing Method";
               END;
           END;
-          ProdOrderRtngLine.VALIDATE("Direct Unit Cost");
-          ProdOrderRtngLine."Starting Time" := ProdOrderLine."Starting Time";
-          ProdOrderRtngLine."Starting Date" := ProdOrderLine."Starting Date";
-          ProdOrderRtngLine."Ending Time" := ProdOrderLine."Ending Time";
-          ProdOrderRtngLine."Ending Date" := ProdOrderLine."Ending Date";
-          ProdOrderRtngLine.UpdateDatetime;
-          ProdOrderRtngLine.INSERT;
-          TransferTaskInfo(ProdOrderRtngLine,ProdOrderLine."Routing Version Code");
-        UNTIL RtngLine.NEXT = 0;
+          CostCalcMgt.RoutingCostPerUnit(
+            ProdOrderRoutingLine.Type,
+            ProdOrderRoutingLine."No.",
+            ProdOrderRoutingLine."Direct Unit Cost",
+            ProdOrderRoutingLine."Indirect Cost %",
+            ProdOrderRoutingLine."Overhead Rate",
+            ProdOrderRoutingLine."Unit Cost per",
+            ProdOrderRoutingLine."Unit Cost Calculation");
+          ProdOrderRoutingLine.VALIDATE("Direct Unit Cost");
+          ProdOrderRoutingLine."Starting Time" := ProdOrderLine."Starting Time";
+          ProdOrderRoutingLine."Starting Date" := ProdOrderLine."Starting Date";
+          ProdOrderRoutingLine."Ending Time" := ProdOrderLine."Ending Time";
+          ProdOrderRoutingLine."Ending Date" := ProdOrderLine."Ending Date";
+          ProdOrderRoutingLine.UpdateDatetime;
+          OnAfterTransferRoutingLine(ProdOrderLine,RoutingLine,ProdOrderRoutingLine);
+          ProdOrderRoutingLine.INSERT;
+          TransferTaskInfo(ProdOrderRoutingLine,ProdOrderLine."Routing Version Code");
+        UNTIL RoutingLine.NEXT = 0;
+
+      OnAfterTransferRouting(ProdOrderLine);
     END;
 
-    PROCEDURE TransferTaskInfo@3(VAR FromProdOrderRtngLine@1000 : Record 5409;VersionCode@1009 : Code[20]);
+    [External]
+    PROCEDURE TransferTaskInfo@3(VAR FromProdOrderRoutingLine@1000 : Record 5409;VersionCode@1009 : Code[20]);
     VAR
-      RtngLineTool@1001 : Record 99000802;
-      RtngLinePersonnel@1002 : Record 99000803;
-      RtngLineQltyMeas@1003 : Record 99000805;
-      RtngComment@1004 : Record 99000775;
-      ProdOrderRoutTool@1005 : Record 5411;
-      ProdOrderRtngPersonnel@1006 : Record 5412;
+      RoutingTool@1001 : Record 99000802;
+      RoutingPersonnel@1002 : Record 99000803;
+      RoutingQualityMeasure@1003 : Record 99000805;
+      RoutingCommentLine@1004 : Record 99000775;
+      ProdOrderRoutingTool@1005 : Record 5411;
+      ProdOrderRoutingPersonnel@1006 : Record 5412;
       ProdOrderRtngQltyMeas@1007 : Record 5413;
-      ProdOrderRtngComment@1008 : Record 5415;
+      ProdOrderRtngCommentLine@1008 : Record 5415;
     BEGIN
-      RtngLineTool.SETRANGE("Routing No.",FromProdOrderRtngLine."Routing No.");
-      RtngLineTool.SETRANGE("Operation No.",FromProdOrderRtngLine."Operation No.");
-      RtngLineTool.SETRANGE("Version Code",VersionCode);
-      IF RtngLineTool.FIND('-') THEN
+      RoutingTool.SETRANGE("Routing No.",FromProdOrderRoutingLine."Routing No.");
+      RoutingTool.SETRANGE("Operation No.",FromProdOrderRoutingLine."Operation No.");
+      RoutingTool.SETRANGE("Version Code",VersionCode);
+      IF RoutingTool.FIND('-') THEN
         REPEAT
-          ProdOrderRoutTool.TRANSFERFIELDS(RtngLineTool);
-          ProdOrderRoutTool.Status := FromProdOrderRtngLine.Status;
-          ProdOrderRoutTool."Prod. Order No." := FromProdOrderRtngLine."Prod. Order No.";
-          ProdOrderRoutTool."Routing Reference No." := FromProdOrderRtngLine."Routing Reference No.";
-          ProdOrderRoutTool.INSERT;
-        UNTIL RtngLineTool.NEXT = 0;
+          ProdOrderRoutingTool.TRANSFERFIELDS(RoutingTool);
+          ProdOrderRoutingTool.Status := FromProdOrderRoutingLine.Status;
+          ProdOrderRoutingTool."Prod. Order No." := FromProdOrderRoutingLine."Prod. Order No.";
+          ProdOrderRoutingTool."Routing Reference No." := FromProdOrderRoutingLine."Routing Reference No.";
+          ProdOrderRoutingTool.INSERT;
+        UNTIL RoutingTool.NEXT = 0;
 
-      RtngLinePersonnel.SETRANGE("Routing No.",FromProdOrderRtngLine."Routing No.");
-      RtngLinePersonnel.SETRANGE("Operation No.",FromProdOrderRtngLine."Operation No.");
-      RtngLinePersonnel.SETRANGE("Version Code",VersionCode);
-      IF RtngLinePersonnel.FIND('-') THEN
+      RoutingPersonnel.SETRANGE("Routing No.",FromProdOrderRoutingLine."Routing No.");
+      RoutingPersonnel.SETRANGE("Operation No.",FromProdOrderRoutingLine."Operation No.");
+      RoutingPersonnel.SETRANGE("Version Code",VersionCode);
+      IF RoutingPersonnel.FIND('-') THEN
         REPEAT
-          ProdOrderRtngPersonnel.TRANSFERFIELDS(RtngLinePersonnel);
-          ProdOrderRtngPersonnel.Status := FromProdOrderRtngLine.Status;
-          ProdOrderRtngPersonnel."Prod. Order No." := FromProdOrderRtngLine."Prod. Order No.";
-          ProdOrderRtngPersonnel."Routing Reference No." := FromProdOrderRtngLine."Routing Reference No.";
-          ProdOrderRtngPersonnel.INSERT;
-        UNTIL RtngLinePersonnel.NEXT = 0;
+          ProdOrderRoutingPersonnel.TRANSFERFIELDS(RoutingPersonnel);
+          ProdOrderRoutingPersonnel.Status := FromProdOrderRoutingLine.Status;
+          ProdOrderRoutingPersonnel."Prod. Order No." := FromProdOrderRoutingLine."Prod. Order No.";
+          ProdOrderRoutingPersonnel."Routing Reference No." := FromProdOrderRoutingLine."Routing Reference No.";
+          ProdOrderRoutingPersonnel.INSERT;
+        UNTIL RoutingPersonnel.NEXT = 0;
 
-      RtngLineQltyMeas.SETRANGE("Routing No.",FromProdOrderRtngLine."Routing No.");
-      RtngLineQltyMeas.SETRANGE("Operation No.",FromProdOrderRtngLine."Operation No.");
-      RtngLineQltyMeas.SETRANGE("Version Code",VersionCode);
-      IF RtngLineQltyMeas.FIND('-') THEN
+      RoutingQualityMeasure.SETRANGE("Routing No.",FromProdOrderRoutingLine."Routing No.");
+      RoutingQualityMeasure.SETRANGE("Operation No.",FromProdOrderRoutingLine."Operation No.");
+      RoutingQualityMeasure.SETRANGE("Version Code",VersionCode);
+      IF RoutingQualityMeasure.FIND('-') THEN
         REPEAT
-          ProdOrderRtngQltyMeas.TRANSFERFIELDS(RtngLineQltyMeas);
-          ProdOrderRtngQltyMeas.Status := FromProdOrderRtngLine.Status;
-          ProdOrderRtngQltyMeas."Prod. Order No." := FromProdOrderRtngLine."Prod. Order No.";
-          ProdOrderRtngQltyMeas."Routing Reference No." := FromProdOrderRtngLine."Routing Reference No.";
+          ProdOrderRtngQltyMeas.TRANSFERFIELDS(ProdOrderRtngQltyMeas);
+          ProdOrderRtngQltyMeas.Status := FromProdOrderRoutingLine.Status;
+          ProdOrderRtngQltyMeas."Prod. Order No." := FromProdOrderRoutingLine."Prod. Order No.";
+          ProdOrderRtngQltyMeas."Routing Reference No." := FromProdOrderRoutingLine."Routing Reference No.";
           ProdOrderRtngQltyMeas.INSERT;
-        UNTIL RtngLineQltyMeas.NEXT = 0;
+        UNTIL RoutingQualityMeasure.NEXT = 0;
 
-      RtngComment.SETRANGE("Routing No.",FromProdOrderRtngLine."Routing No.");
-      RtngComment.SETRANGE("Operation No.",FromProdOrderRtngLine."Operation No.");
-      RtngComment.SETRANGE("Version Code",VersionCode);
-      IF RtngComment.FIND('-') THEN
+      RoutingCommentLine.SETRANGE("Routing No.",FromProdOrderRoutingLine."Routing No.");
+      RoutingCommentLine.SETRANGE("Operation No.",FromProdOrderRoutingLine."Operation No.");
+      RoutingCommentLine.SETRANGE("Version Code",VersionCode);
+      IF RoutingCommentLine.FIND('-') THEN
         REPEAT
-          ProdOrderRtngComment.TRANSFERFIELDS(RtngComment);
-          ProdOrderRtngComment.Status := FromProdOrderRtngLine.Status;
-          ProdOrderRtngComment."Prod. Order No." := FromProdOrderRtngLine."Prod. Order No.";
-          ProdOrderRtngComment."Routing Reference No." := FromProdOrderRtngLine."Routing Reference No.";
-          ProdOrderRtngComment.INSERT;
-        UNTIL RtngComment.NEXT = 0;
+          ProdOrderRtngCommentLine.TRANSFERFIELDS(RoutingCommentLine);
+          ProdOrderRtngCommentLine.Status := FromProdOrderRoutingLine.Status;
+          ProdOrderRtngCommentLine."Prod. Order No." := FromProdOrderRoutingLine."Prod. Order No.";
+          ProdOrderRtngCommentLine."Routing Reference No." := FromProdOrderRoutingLine."Routing Reference No.";
+          ProdOrderRtngCommentLine.INSERT;
+        UNTIL RoutingCommentLine.NEXT = 0;
+
+      OnAfterTransferTaskInfo(FromProdOrderRoutingLine,VersionCode);
     END;
 
     LOCAL PROCEDURE TransferBOM@4(ProdBOMNo@1000 : Code[20];Level@1001 : Integer;LineQtyPerUOM@1002 : Decimal;ItemQtyPerUOM@1010 : Decimal) : Boolean;
@@ -209,6 +214,7 @@
       ComponentSKU@1004 : Record 5700;
       Item2@1007 : Record 27;
       ProductionBOMVersion@1009 : Record 99000779;
+      ProdBOMCommentLine@1011 : Record 99000776;
       ReqQty@1006 : Decimal;
       ErrorOccured@1005 : Boolean;
       VersionCode@1008 : Code[20];
@@ -236,57 +242,48 @@
       END ELSE
         BOMHeader.TESTFIELD(Status,BOMHeader.Status::Certified);
 
-      // Fashion...
-      BomComponent[Level].SETRANGE("Model No.",ProdOrderLine."Item No.");
-      BomComponent[Level].SETRANGE("Model Variant",ProdOrderLine."Variant Code");
-      BomComponent[Level].SETRANGE("Model Size Run",ProdOrderLine."Size Run");
-      BomComponent[Level].SETRANGE("Model Size",ProdOrderLine.Size);
-      BomComponent[Level].SETRANGE("Model Colour",ProdOrderLine.Colour);
-      // ...Fashion
-      BomComponent[Level].SETRANGE("Production BOM No.",ProdBOMNo);
-      BomComponent[Level].SETRANGE("Version Code",VersionCode);
-      BomComponent[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
-      BomComponent[Level].SETFILTER("Ending Date",'%1|%2..',0D,ProdOrderLine."Starting Date");
-      IF BomComponent[Level].FIND('-') THEN
+      ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
+      ProdBOMLine[Level].SETRANGE("Version Code",VersionCode);
+      ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
+      ProdBOMLine[Level].SETFILTER("Ending Date",'%1|%2..',0D,ProdOrderLine."Starting Date");
+      IF ProdBOMLine[Level].FIND('-') THEN
         REPEAT
-          IF BomComponent[Level]."Routing Link Code" <> '' THEN BEGIN
-            ProdOrderRtngLine2.SETRANGE(Status,ProdOrderLine.Status);
-            ProdOrderRtngLine2.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
-            ProdOrderRtngLine2.SETRANGE("Routing Link Code",BomComponent[Level]."Routing Link Code");
-            ProdOrderRtngLine2.FINDFIRST;
+          IF ProdBOMLine[Level]."Routing Link Code" <> '' THEN BEGIN
+            ProdOrderRoutingLine2.SETRANGE(Status,ProdOrderLine.Status);
+            ProdOrderRoutingLine2.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
+            ProdOrderRoutingLine2.SETRANGE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
+            ProdOrderRoutingLine2.FINDFIRST;
             ReqQty :=
-              BomComponent[Level].Quantity *
-              (1 + BomComponent[Level]."Scrap %" / 100) *
-              (1 + ProdOrderRtngLine2."Scrap Factor % (Accumulated)") *
-              LineQtyPerUOM /
-              ItemQtyPerUOM +
-              ProdOrderRtngLine2."Fixed Scrap Qty. (Accum.)";
+              ProdBOMLine[Level].Quantity *
+              (1 + ProdBOMLine[Level]."Scrap %" / 100) *
+              (1 + ProdOrderRoutingLine2."Scrap Factor % (Accumulated)") *
+              LineQtyPerUOM / ItemQtyPerUOM +
+              ProdOrderRoutingLine2."Fixed Scrap Qty. (Accum.)";
           END ELSE
             ReqQty :=
-              BomComponent[Level].Quantity *
-              (1 + BomComponent[Level]."Scrap %" / 100) *
-              LineQtyPerUOM /
-              ItemQtyPerUOM;
+              ProdBOMLine[Level].Quantity *
+              (1 + ProdBOMLine[Level]."Scrap %" / 100) *
+              LineQtyPerUOM / ItemQtyPerUOM;
 
-          CASE BomComponent[Level].Type OF
-            BomComponent[Level].Type::Item:
+          CASE ProdBOMLine[Level].Type OF
+            ProdBOMLine[Level].Type::Item:
               BEGIN
                 IF ReqQty <> 0 THEN BEGIN
                   ProdOrderComp.SETCURRENTKEY(Status,"Prod. Order No.","Prod. Order Line No.","Item No.");
                   ProdOrderComp.SETRANGE(Status,ProdOrderLine.Status);
                   ProdOrderComp.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
                   ProdOrderComp.SETRANGE("Prod. Order Line No.",ProdOrderLine."Line No.");
-                  ProdOrderComp.SETRANGE("Item No.",BomComponent[Level]."No.");
-                  ProdOrderComp.SETRANGE("Variant Code",BomComponent[Level]."Variant Code");
-                  ProdOrderComp.SETRANGE("Routing Link Code",BomComponent[Level]."Routing Link Code");
-                  ProdOrderComp.SETRANGE(Position,BomComponent[Level].Position);
-                  ProdOrderComp.SETRANGE("Position 2",BomComponent[Level]."Position 2");
-                  ProdOrderComp.SETRANGE("Position 3",BomComponent[Level]."Position 3");
-                  ProdOrderComp.SETRANGE(Length,BomComponent[Level].Length);
-                  ProdOrderComp.SETRANGE(Width,BomComponent[Level].Width);
-                  ProdOrderComp.SETRANGE(Weight,BomComponent[Level].Weight);
-                  ProdOrderComp.SETRANGE(Depth,BomComponent[Level].Depth);
-                  ProdOrderComp.SETRANGE("Unit of Measure Code",BomComponent[Level]."Unit of Measure Code");
+                  ProdOrderComp.SETRANGE("Item No.",ProdBOMLine[Level]."No.");
+                  ProdOrderComp.SETRANGE("Variant Code",ProdBOMLine[Level]."Variant Code");
+                  ProdOrderComp.SETRANGE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
+                  ProdOrderComp.SETRANGE(Position,ProdBOMLine[Level].Position);
+                  ProdOrderComp.SETRANGE("Position 2",ProdBOMLine[Level]."Position 2");
+                  ProdOrderComp.SETRANGE("Position 3",ProdBOMLine[Level]."Position 3");
+                  ProdOrderComp.SETRANGE(Length,ProdBOMLine[Level].Length);
+                  ProdOrderComp.SETRANGE(Width,ProdBOMLine[Level].Width);
+                  ProdOrderComp.SETRANGE(Weight,ProdBOMLine[Level].Weight);
+                  ProdOrderComp.SETRANGE(Depth,ProdBOMLine[Level].Depth);
+                  ProdOrderComp.SETRANGE("Unit of Measure Code",ProdBOMLine[Level]."Unit of Measure Code");
                   IF NOT ProdOrderComp.FINDFIRST THEN BEGIN
                     ProdOrderComp.RESET;
                     ProdOrderComp.SETRANGE(Status,ProdOrderLine.Status);
@@ -303,32 +300,24 @@
                     ProdOrderComp."Prod. Order No." := ProdOrderLine."Prod. Order No.";
                     ProdOrderComp."Prod. Order Line No." := ProdOrderLine."Line No.";
                     ProdOrderComp."Line No." := NextProdOrderCompLineNo;
-                    ProdOrderComp.VALIDATE("Item No.",BomComponent[Level]."No.");
-                    // Fashion: ProdOrderComp."Variant Code" := BomComponent[Level]."Variant Code";
-                    ProdOrderComp.VALIDATE("Variant Code",BomComponent[Level]."Variant Code");  // Fashion
+                    ProdOrderComp.VALIDATE("Item No.",ProdBOMLine[Level]."No.");
+                    ProdOrderComp."Variant Code" := ProdBOMLine[Level]."Variant Code";
                     ProdOrderComp."Location Code" := SKU."Components at Location";
                     ProdOrderComp."Bin Code" := GetDefaultBin;
-                    ProdOrderComp.Description := BomComponent[Level].Description;
-                    ProdOrderComp.VALIDATE("Unit of Measure Code",BomComponent[Level]."Unit of Measure Code");
-                    ProdOrderComp."Quantity per" :=
-                      BomComponent[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM;
-                    ProdOrderComp.Length := BomComponent[Level].Length;
-                    ProdOrderComp.Width := BomComponent[Level].Width;
-                    ProdOrderComp.Weight := BomComponent[Level].Weight;
-                    ProdOrderComp.Depth := BomComponent[Level].Depth;
-                    ProdOrderComp.Position := BomComponent[Level].Position;
-                    ProdOrderComp."Position 2" := BomComponent[Level]."Position 2";
-                    ProdOrderComp."Position 3" := BomComponent[Level]."Position 3";
-                    ProdOrderComp."Lead-Time Offset" := BomComponent[Level]."Lead-Time Offset";
-                    ProdOrderComp.VALIDATE("Routing Link Code",BomComponent[Level]."Routing Link Code");
-                    ProdOrderComp.VALIDATE("Scrap %",BomComponent[Level]."Scrap %");
-                    ProdOrderComp.VALIDATE("Calculation Formula",BomComponent[Level]."Calculation Formula");
-                    // Fashion...
-                    ProdOrderComp."Variant Code" := BomComponent[Level]."Variant Code";
-                    ProdOrderComp."Size Run" := BomComponent[Level]."Ingredient Size Run";
-                    ProdOrderComp.Size := BomComponent[Level]."Ingredient Size";
-                    ProdOrderComp.Colour := BomComponent[Level]."Ingredient Colour";
-                    // ...Fashion
+                    ProdOrderComp.Description := ProdBOMLine[Level].Description;
+                    ProdOrderComp.VALIDATE("Unit of Measure Code",ProdBOMLine[Level]."Unit of Measure Code");
+                    ProdOrderComp."Quantity per" := ProdBOMLine[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM;
+                    ProdOrderComp.Length := ProdBOMLine[Level].Length;
+                    ProdOrderComp.Width := ProdBOMLine[Level].Width;
+                    ProdOrderComp.Weight := ProdBOMLine[Level].Weight;
+                    ProdOrderComp.Depth := ProdBOMLine[Level].Depth;
+                    ProdOrderComp.Position := ProdBOMLine[Level].Position;
+                    ProdOrderComp."Position 2" := ProdBOMLine[Level]."Position 2";
+                    ProdOrderComp."Position 3" := ProdBOMLine[Level]."Position 3";
+                    ProdOrderComp."Lead-Time Offset" := ProdBOMLine[Level]."Lead-Time Offset";
+                    ProdOrderComp.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
+                    ProdOrderComp.VALIDATE("Scrap %",ProdBOMLine[Level]."Scrap %");
+                    ProdOrderComp.VALIDATE("Calculation Formula",ProdBOMLine[Level]."Calculation Formula");
 
                     GetPlanningParameters.AtSKU(
                       ComponentSKU,ProdOrderComp."Item No.",
@@ -345,6 +334,7 @@
                       ProdOrderComp."Item Low-Level Code" := Item2."Low-Level Code";
                     END;
                     ProdOrderComp.GetDefaultBin;
+                    OnAfterTransferBOMComponent(ProdOrderLine,ProdBOMLine[Level],ProdOrderComp);
                     ProdOrderComp.INSERT(TRUE);
                   END ELSE BEGIN
                     ProdOrderComp.SetIgnoreErrors;
@@ -352,49 +342,46 @@
                     ProdOrderComp.BlockDynamicTracking(Blocked);
                     ProdOrderComp.VALIDATE(
                       "Quantity per",
-                      ProdOrderComp."Quantity per" + BomComponent[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM);
-                    ProdOrderComp.VALIDATE("Routing Link Code",BomComponent[Level]."Routing Link Code");
+                      ProdOrderComp."Quantity per" + ProdBOMLine[Level]."Quantity per" * LineQtyPerUOM / ItemQtyPerUOM);
+                    ProdOrderComp.VALIDATE("Routing Link Code",ProdBOMLine[Level]."Routing Link Code");
                     ProdOrderComp.MODIFY;
                   END;
                   IF ProdOrderComp.HasErrorOccured THEN
                     ErrorOccured := TRUE;
                   ProdOrderComp.AutoReserve;
 
-                  ProdBOMCompComment.SETRANGE("Production BOM No.",BomComponent[Level]."Production BOM No.");
-                  ProdBOMCompComment.SETRANGE("BOM Line No.",BomComponent[Level]."Line No.");
-                  ProdBOMCompComment.SETRANGE("Version Code",BomComponent[Level]."Version Code");
-                  IF ProdBOMCompComment.FIND('-') THEN
+                  ProdBOMCommentLine.SETRANGE("Production BOM No.",ProdBOMLine[Level]."Production BOM No.");
+                  ProdBOMCommentLine.SETRANGE("BOM Line No.",ProdBOMLine[Level]."Line No.");
+                  ProdBOMCommentLine.SETRANGE("Version Code",ProdBOMLine[Level]."Version Code");
+                  IF ProdBOMCommentLine.FIND('-') THEN
                     REPEAT
-                      ProdOrderBOMCompComment.TRANSFERFIELDS(ProdBOMCompComment);
+                      ProdOrderBOMCompComment.TRANSFERFIELDS(ProdBOMCommentLine);
                       ProdOrderBOMCompComment.Status := ProdOrderComp.Status;
                       ProdOrderBOMCompComment."Prod. Order No." := ProdOrderComp."Prod. Order No.";
                       ProdOrderBOMCompComment."Prod. Order Line No." := ProdOrderComp."Prod. Order Line No.";
                       ProdOrderBOMCompComment."Prod. Order BOM Line No." := ProdOrderComp."Line No.";
                       IF NOT ProdOrderBOMCompComment.INSERT THEN
                         ProdOrderBOMCompComment.MODIFY;
-                    UNTIL ProdBOMCompComment.NEXT = 0;
+                    UNTIL ProdBOMCommentLine.NEXT = 0;
                 END;
               END;
-            BomComponent[Level].Type::"Production BOM":
+            ProdBOMLine[Level].Type::"Production BOM":
               BEGIN
-                TransferBOM(
-                  BomComponent[Level]."No.",
-                  Level + 1,
-                  ReqQty,
-                  1);
-                BomComponent[Level].SETRANGE("Production BOM No.",ProdBOMNo);
+                TransferBOM(ProdBOMLine[Level]."No.",Level + 1,ReqQty,1);
+                ProdBOMLine[Level].SETRANGE("Production BOM No.",ProdBOMNo);
                 IF Level > 1 THEN
-                  BomComponent[Level].SETRANGE("Version Code",VersionMgt.GetBOMVersion(ProdBOMNo,ProdOrderLine."Starting Date",TRUE))
+                  ProdBOMLine[Level].SETRANGE("Version Code",VersionMgt.GetBOMVersion(ProdBOMNo,ProdOrderLine."Starting Date",TRUE))
                 ELSE
-                  BomComponent[Level].SETRANGE("Version Code",ProdOrderLine."Production BOM Version Code");
-                BomComponent[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
-                BomComponent[Level].SETFILTER("Ending Date",'%1|%2..',0D,ProdOrderLine."Starting Date");
+                  ProdBOMLine[Level].SETRANGE("Version Code",ProdOrderLine."Production BOM Version Code");
+                ProdBOMLine[Level].SETFILTER("Starting Date",'%1|..%2',0D,ProdOrderLine."Starting Date");
+                ProdBOMLine[Level].SETFILTER("Ending Date",'%1|%2..',0D,ProdOrderLine."Starting Date");
               END;
           END;
-        UNTIL BomComponent[Level].NEXT = 0;
+        UNTIL ProdBOMLine[Level].NEXT = 0;
       EXIT(NOT ErrorOccured);
     END;
 
+    [External]
     PROCEDURE CalculateComponents@7();
     VAR
       ProdOrderComp@1000 : Record 5407;
@@ -411,62 +398,61 @@
         UNTIL ProdOrderComp.NEXT = 0;
     END;
 
-    PROCEDURE CalculateRoutingFromActual@11(ProdOrderRtngLine@1000 : Record 5409;Direction@1001 : 'Forward,Backward';CalcStartEndDate@1002 : Boolean);
+    [External]
+    PROCEDURE CalculateRoutingFromActual@11(ProdOrderRoutingLine@1000 : Record 5409;Direction@1001 : 'Forward,Backward';CalcStartEndDate@1002 : Boolean);
     VAR
-      CalcProdOrderRtngLine@1003 : Codeunit 99000774;
+      CalculateRoutingLine@1003 : Codeunit 99000774;
     BEGIN
       IF ProdOrderRouteMgt.NeedsCalculation(
-           ProdOrderRtngLine.Status,
-           ProdOrderRtngLine."Prod. Order No.",
-           ProdOrderRtngLine."Routing Reference No.",
-           ProdOrderRtngLine."Routing No.")
+           ProdOrderRoutingLine.Status,
+           ProdOrderRoutingLine."Prod. Order No.",
+           ProdOrderRoutingLine."Routing Reference No.",
+           ProdOrderRoutingLine."Routing No.")
       THEN BEGIN
-        ProdOrderLine.SETRANGE(Status,ProdOrderRtngLine.Status);
-        ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrderRtngLine."Prod. Order No.");
-        ProdOrderLine.SETRANGE("Routing Reference No.",ProdOrderRtngLine."Routing Reference No.");
-        ProdOrderLine.SETRANGE("Routing No.",ProdOrderRtngLine."Routing No.");
+        ProdOrderLine.SETRANGE(Status,ProdOrderRoutingLine.Status);
+        ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrderRoutingLine."Prod. Order No.");
+        ProdOrderLine.SETRANGE("Routing Reference No.",ProdOrderRoutingLine."Routing Reference No.");
+        ProdOrderLine.SETRANGE("Routing No.",ProdOrderRoutingLine."Routing No.");
         ProdOrderLine.FINDFIRST;
         ProdOrderRouteMgt.Calculate(ProdOrderLine);
-        ProdOrderRtngLine.GET(
-          ProdOrderRtngLine.Status,
-          ProdOrderRtngLine."Prod. Order No.",
-          ProdOrderRtngLine."Routing Reference No.",
-          ProdOrderRtngLine."Routing No.",
-          ProdOrderRtngLine."Operation No.");
+        ProdOrderRoutingLine.GET(
+          ProdOrderRoutingLine.Status,
+          ProdOrderRoutingLine."Prod. Order No.",
+          ProdOrderRoutingLine."Routing Reference No.",
+          ProdOrderRoutingLine."Routing No.",
+          ProdOrderRoutingLine."Operation No.");
       END;
       IF Direction = Direction::Forward THEN
-        ProdOrderRtngLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.",
+        ProdOrderRoutingLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.",
           "Routing No.","Sequence No. (Forward)")
       ELSE
-        ProdOrderRtngLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.",
+        ProdOrderRoutingLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.",
           "Routing No.","Sequence No. (Backward)");
 
-      ProdOrderRtngLine.SETRANGE(Status,ProdOrderRtngLine.Status);
-      ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrderRtngLine."Prod. Order No.");
-      ProdOrderRtngLine.SETRANGE("Routing Reference No.",ProdOrderRtngLine."Routing Reference No.");
-      ProdOrderRtngLine.SETRANGE("Routing No.",ProdOrderRtngLine."Routing No.");
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
+      ProdOrderRoutingLine.SETRANGE(Status,ProdOrderRoutingLine.Status);
+      ProdOrderRoutingLine.SETRANGE("Prod. Order No.",ProdOrderRoutingLine."Prod. Order No.");
+      ProdOrderRoutingLine.SETRANGE("Routing Reference No.",ProdOrderRoutingLine."Routing Reference No.");
+      ProdOrderRoutingLine.SETRANGE("Routing No.",ProdOrderRoutingLine."Routing No.");
+      ProdOrderRoutingLine.SETFILTER("Routing Status",'<>%1',ProdOrderRoutingLine."Routing Status"::Finished);
       REPEAT
-        IF CalcStartEndDate AND NOT ProdOrderRtngLine."Schedule Manually" THEN BEGIN
-          IF ((Direction = Direction::Forward) AND (ProdOrderRtngLine."Previous Operation No." <> '')) OR
-             ((Direction = Direction::Backward) AND (ProdOrderRtngLine."Next Operation No." <> ''))
+        IF CalcStartEndDate AND NOT ProdOrderRoutingLine."Schedule Manually" THEN BEGIN
+          IF ((Direction = Direction::Forward) AND (ProdOrderRoutingLine."Previous Operation No." <> '')) OR
+             ((Direction = Direction::Backward) AND (ProdOrderRoutingLine."Next Operation No." <> ''))
           THEN BEGIN
-            ProdOrderRtngLine."Starting Time" := 0T;
-            ProdOrderRtngLine."Starting Date" := 0D;
-            ProdOrderRtngLine."Ending Time" := 235959T;
-            ProdOrderRtngLine."Ending Date" := CalendarMgt.GetMaxDate;
+            ProdOrderRoutingLine."Starting Time" := 0T;
+            ProdOrderRoutingLine."Starting Date" := 0D;
+            ProdOrderRoutingLine."Ending Time" := 235959T;
+            ProdOrderRoutingLine."Ending Date" := CalendarMgt.GetMaxDate;
           END;
         END;
-        CalcProdOrderRtngLine.CalculateRoutingLine(
-          ProdOrderRtngLine,
-          Direction,CalcStartEndDate);
+        CalculateRoutingLine.CalculateRoutingLine(ProdOrderRoutingLine,Direction,CalcStartEndDate);
         CalcStartEndDate := TRUE;
-      UNTIL ProdOrderRtngLine.NEXT = 0;
+      UNTIL ProdOrderRoutingLine.NEXT = 0;
     END;
 
     LOCAL PROCEDURE CalculateRouting@6(Direction@1000 : 'Forward,Backward';LetDueDateDecrease@1003 : Boolean);
     VAR
-      ProdOrderRtngLine@1001 : Record 5409;
+      ProdOrderRoutingLine@1001 : Record 5409;
       LeadTime@1002 : Code[20];
     BEGIN
       IF ProdOrderRouteMgt.NeedsCalculation(
@@ -478,18 +464,18 @@
         ProdOrderRouteMgt.Calculate(ProdOrderLine);
 
       IF Direction = Direction::Forward THEN
-        ProdOrderRtngLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Routing No.",
+        ProdOrderRoutingLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Routing No.",
           "Sequence No. (Forward)")
       ELSE
-        ProdOrderRtngLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Routing No.",
+        ProdOrderRoutingLine.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Routing No.",
           "Sequence No. (Backward)");
 
-      ProdOrderRtngLine.SETRANGE(Status,ProdOrderLine.Status);
-      ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
-      ProdOrderRtngLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
-      ProdOrderRtngLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
-      IF NOT ProdOrderRtngLine.FINDFIRST THEN BEGIN
+      ProdOrderRoutingLine.SETRANGE(Status,ProdOrderLine.Status);
+      ProdOrderRoutingLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
+      ProdOrderRoutingLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
+      ProdOrderRoutingLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
+      ProdOrderRoutingLine.SETFILTER("Routing Status",'<>%1',ProdOrderRoutingLine."Routing Status"::Finished);
+      IF NOT ProdOrderRoutingLine.FINDFIRST THEN BEGIN
         LeadTime :=
           LeadTimeMgt.ManufacturingLeadTime(
             ProdOrderLine."Item No.",
@@ -523,47 +509,48 @@
       END;
 
       IF Direction = Direction::Forward THEN BEGIN
-        ProdOrderRtngLine."Starting Date" := ProdOrderLine."Starting Date";
-        ProdOrderRtngLine."Starting Time" := ProdOrderLine."Starting Time";
+        ProdOrderRoutingLine."Starting Date" := ProdOrderLine."Starting Date";
+        ProdOrderRoutingLine."Starting Time" := ProdOrderLine."Starting Time";
       END ELSE BEGIN
-        ProdOrderRtngLine."Ending Date" := ProdOrderLine."Ending Date";
-        ProdOrderRtngLine."Ending Time" := ProdOrderLine."Ending Time";
+        ProdOrderRoutingLine."Ending Date" := ProdOrderLine."Ending Date";
+        ProdOrderRoutingLine."Ending Time" := ProdOrderLine."Ending Time";
       END;
-      ProdOrderRtngLine.UpdateDatetime;
-      CalculateRoutingFromActual(ProdOrderRtngLine,Direction,FALSE);
+      ProdOrderRoutingLine.UpdateDatetime;
+      CalculateRoutingFromActual(ProdOrderRoutingLine,Direction,FALSE);
 
       CalculateProdOrderDates(ProdOrderLine,LetDueDateDecrease);
     END;
 
+    [External]
     PROCEDURE CalculateProdOrderDates@12(VAR ProdOrderLine@1000 : Record 5406;LetDueDateDecrease@1003 : Boolean);
     VAR
       ProdOrderLine2@1001 : Record 5406;
-      ProdOrderRtngLine@1002 : Record 5409;
+      ProdOrderRoutingLine@1002 : Record 5409;
       NewDueDate@1004 : Date;
     BEGIN
       ProdOrder.GET(ProdOrderLine.Status,ProdOrderLine."Prod. Order No.");
 
-      ProdOrderRtngLine.SETRANGE(Status,ProdOrderLine.Status);
-      ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
-      ProdOrderRtngLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
+      ProdOrderRoutingLine.SETRANGE(Status,ProdOrderLine.Status);
+      ProdOrderRoutingLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
+      ProdOrderRoutingLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
       IF ProdOrder."Source Type" <> ProdOrder."Source Type"::Family THEN
-        ProdOrderRtngLine.SETRANGE("Routing Reference No.",ProdOrderLine."Line No.")
+        ProdOrderRoutingLine.SETRANGE("Routing Reference No.",ProdOrderLine."Line No.")
       ELSE
-        ProdOrderRtngLine.SETRANGE("Routing Reference No.",0);
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
-      ProdOrderRtngLine.SETFILTER("Next Operation No.",'%1','');
+        ProdOrderRoutingLine.SETRANGE("Routing Reference No.",0);
+      ProdOrderRoutingLine.SETFILTER("Routing Status",'<>%1',ProdOrderRoutingLine."Routing Status"::Finished);
+      ProdOrderRoutingLine.SETFILTER("Next Operation No.",'%1','');
 
-      IF ProdOrderRtngLine.FINDFIRST THEN BEGIN
-        ProdOrderLine."Ending Date" := ProdOrderRtngLine."Ending Date";
-        ProdOrderLine."Ending Time" := ProdOrderRtngLine."Ending Time";
+      IF ProdOrderRoutingLine.FINDFIRST THEN BEGIN
+        ProdOrderLine."Ending Date" := ProdOrderRoutingLine."Ending Date";
+        ProdOrderLine."Ending Time" := ProdOrderRoutingLine."Ending Time";
       END;
 
-      ProdOrderRtngLine.SETRANGE("Next Operation No.");
-      ProdOrderRtngLine.SETFILTER("Previous Operation No.",'%1','');
+      ProdOrderRoutingLine.SETRANGE("Next Operation No.");
+      ProdOrderRoutingLine.SETFILTER("Previous Operation No.",'%1','');
 
-      IF ProdOrderRtngLine.FINDFIRST THEN BEGIN
-        ProdOrderLine."Starting Date" := ProdOrderRtngLine."Starting Date";
-        ProdOrderLine."Starting Time" := ProdOrderRtngLine."Starting Time";
+      IF ProdOrderRoutingLine.FINDFIRST THEN BEGIN
+        ProdOrderLine."Starting Date" := ProdOrderRoutingLine."Starting Date";
+        ProdOrderLine."Starting Time" := ProdOrderRoutingLine."Starting Time";
       END;
 
       IF ProdOrderLine."Planning Level Code" = 0 THEN
@@ -620,14 +607,15 @@
         ProdOrder.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE Calculate@1(ProdOrderLine2@1000 : Record 5406;Direction@1001 : 'Forward,Backward';CalcRouting@1002 : Boolean;CalcComponents@1003 : Boolean;DeleteRelations@1004 : Boolean;LetDueDateDecrease@1012 : Boolean) : Boolean;
     VAR
       CapLedgEntry@1005 : Record 5832;
       ItemLedgEntry@1009 : Record 32;
-      ProdOrderRtngLine3@1006 : Record 5409;
-      ProdOrderRtngLine4@1007 : Record 5409;
-      Routing@1008 : Record 99000763;
-      ProdOrderRtngLine@1010 : Record 5409;
+      ProdOrderRoutingLine3@1006 : Record 5409;
+      ProdOrderRoutingLine4@1007 : Record 5409;
+      RoutingHeader@1008 : Record 99000763;
+      ProdOrderRoutingLine@1010 : Record 5409;
       ErrorOccured@1011 : Boolean;
     BEGIN
       ProdOrderLine := ProdOrderLine2;
@@ -664,39 +652,39 @@
       IF CalcRouting THEN BEGIN
         TransferRouting;
         IF NOT CalcComponents THEN BEGIN // components will not be calculated later- update bin code
-          ProdOrderRtngLine.SETRANGE(Status,ProdOrderLine.Status);
-          ProdOrderRtngLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
-          ProdOrderRtngLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
-          ProdOrderRtngLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
-          IF NOT ProdOrderRouteMgt.UpdateComponentsBin(ProdOrderRtngLine,TRUE) THEN
+          ProdOrderRoutingLine.SETRANGE(Status,ProdOrderLine.Status);
+          ProdOrderRoutingLine.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
+          ProdOrderRoutingLine.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
+          ProdOrderRoutingLine.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
+          IF NOT ProdOrderRouteMgt.UpdateComponentsBin(ProdOrderRoutingLine,TRUE) THEN
             ErrorOccured := TRUE;
         END;
       END ELSE BEGIN
-        IF Routing.GET(ProdOrderLine2."Routing No.") OR (ProdOrderLine2."Routing No." = '') THEN
-          IF Routing.Type <> Routing.Type::Parallel THEN BEGIN
-            ProdOrderRtngLine3.SETRANGE(Status,ProdOrderLine2.Status);
-            ProdOrderRtngLine3.SETRANGE("Prod. Order No.",ProdOrderLine2."Prod. Order No.");
-            ProdOrderRtngLine3.SETRANGE("Routing Reference No.",ProdOrderLine2."Routing Reference No.");
-            ProdOrderRtngLine3.SETRANGE("Routing No.",ProdOrderLine2."Routing No.");
-            ProdOrderRtngLine3.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine3."Routing Status"::Finished);
-            ProdOrderRtngLine4.COPYFILTERS(ProdOrderRtngLine3);
-            IF ProdOrderRtngLine3.FIND('-') THEN
+        IF RoutingHeader.GET(ProdOrderLine2."Routing No.") OR (ProdOrderLine2."Routing No." = '') THEN
+          IF RoutingHeader.Type <> RoutingHeader.Type::Parallel THEN BEGIN
+            ProdOrderRoutingLine3.SETRANGE(Status,ProdOrderLine2.Status);
+            ProdOrderRoutingLine3.SETRANGE("Prod. Order No.",ProdOrderLine2."Prod. Order No.");
+            ProdOrderRoutingLine3.SETRANGE("Routing Reference No.",ProdOrderLine2."Routing Reference No.");
+            ProdOrderRoutingLine3.SETRANGE("Routing No.",ProdOrderLine2."Routing No.");
+            ProdOrderRoutingLine3.SETFILTER("Routing Status",'<>%1',ProdOrderRoutingLine3."Routing Status"::Finished);
+            ProdOrderRoutingLine4.COPYFILTERS(ProdOrderRoutingLine3);
+            IF ProdOrderRoutingLine3.FIND('-') THEN
               REPEAT
-                IF ProdOrderRtngLine3."Next Operation No." <> '' THEN BEGIN
-                  ProdOrderRtngLine4.SETRANGE("Operation No.",ProdOrderRtngLine3."Next Operation No.");
-                  IF ProdOrderRtngLine4.ISEMPTY THEN
+                IF ProdOrderRoutingLine3."Next Operation No." <> '' THEN BEGIN
+                  ProdOrderRoutingLine4.SETRANGE("Operation No.",ProdOrderRoutingLine3."Next Operation No.");
+                  IF ProdOrderRoutingLine4.ISEMPTY THEN
                     ERROR(
                       Text002,
-                      ProdOrderRtngLine3."Next Operation No.");
+                      ProdOrderRoutingLine3."Next Operation No.");
                 END;
-                IF ProdOrderRtngLine3."Previous Operation No." <> '' THEN BEGIN
-                  ProdOrderRtngLine4.SETRANGE("Operation No.",ProdOrderRtngLine3."Previous Operation No.");
-                  IF ProdOrderRtngLine4.ISEMPTY THEN
+                IF ProdOrderRoutingLine3."Previous Operation No." <> '' THEN BEGIN
+                  ProdOrderRoutingLine4.SETRANGE("Operation No.",ProdOrderRoutingLine3."Previous Operation No.");
+                  IF ProdOrderRoutingLine4.ISEMPTY THEN
                     ERROR(
                       Text003,
-                      ProdOrderRtngLine3."Previous Operation No.");
+                      ProdOrderRoutingLine3."Previous Operation No.");
                 END;
-              UNTIL ProdOrderRtngLine3.NEXT = 0;
+              UNTIL ProdOrderRoutingLine3.NEXT = 0;
           END;
       END;
 
@@ -726,6 +714,7 @@
       EXIT(NOT ErrorOccured);
     END;
 
+    [External]
     PROCEDURE Recalculate@2(VAR ProdOrderLine2@1000 : Record 5406;Direction@1001 : 'Forward,Backward';LetDueDateDecrease@1002 : Boolean);
     BEGIN
       ProdOrderLine := ProdOrderLine2;
@@ -736,11 +725,13 @@
       ProdOrderLine2 := ProdOrderLine;
     END;
 
+    [External]
     PROCEDURE BlockDynamicTracking@17(SetBlock@1000 : Boolean);
     BEGIN
       Blocked := SetBlock;
     END;
 
+    [External]
     PROCEDURE SetParameter@8(NewProdOrderModify@1000 : Boolean);
     BEGIN
       ProdOrderModify := NewProdOrderModify;
@@ -759,6 +750,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SetProdOrderLineBinCodeFromRoute@35(VAR ProdOrderLine@1000 : Record 5406;ParentLocationCode@1001 : Code[10];RoutingNo@1003 : Code[20]);
     VAR
       RouteBinCode@1005 : Code[20];
@@ -773,23 +765,25 @@
       SetProdOrderLineBinCode(ProdOrderLine,RouteBinCode,ParentLocationCode);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLineBinCodeFromProdRtngLines@10(VAR ProdOrderLine@1000 : Record 5406);
     VAR
-      ProdOrderRtngLinesBinCode@1005 : Code[20];
+      ProdOrderRoutingLineBinCode@1005 : Code[20];
     BEGIN
       IF ProdOrderLine."Planning Level Code" > 0 THEN
         EXIT;
 
-      ProdOrderRtngLinesBinCode :=
+      ProdOrderRoutingLineBinCode :=
         WMSManagement.GetProdRtngLastOperationFromBinCode(
           ProdOrderLine.Status,
           ProdOrderLine."Prod. Order No.",
           ProdOrderLine."Line No.",
           ProdOrderLine."Routing No.",
           ProdOrderLine."Location Code");
-      SetProdOrderLineBinCode(ProdOrderLine,ProdOrderRtngLinesBinCode,ProdOrderLine."Location Code");
+      SetProdOrderLineBinCode(ProdOrderLine,ProdOrderRoutingLineBinCode,ProdOrderLine."Location Code");
     END;
 
+    [External]
     PROCEDURE SetProdOrderLineBinCodeFromPlanningRtngLines@19(VAR ProdOrderLine@1000 : Record 5406;ReqLine@1003 : Record 246);
     VAR
       PlanningLinesBinCode@1005 : Code[20];
@@ -824,6 +818,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindAndSetProdOrderLineBinCodeFromProdRtngLines@13(ProdOrderStatus@1002 : Option;ProdOrderNo@1001 : Code[20];ProdOrderLineNo@1000 : Integer);
     BEGIN
       IF ProdOrderLine.GET(ProdOrderStatus,ProdOrderNo,ProdOrderLineNo) THEN BEGIN
@@ -832,20 +827,41 @@
       END;
     END;
 
-    PROCEDURE AssignProdOrderLineBinCodeFromProdRtngLineMachineCenter@14(VAR ProdOrderRtngLine@1001 : Record 5409);
+    [External]
+    PROCEDURE AssignProdOrderLineBinCodeFromProdRtngLineMachineCenter@14(VAR ProdOrderRoutingLine@1001 : Record 5409);
     VAR
       MachineCenter@1000 : Record 99000758;
     BEGIN
-      MachineCenter.SETRANGE("Work Center No.",ProdOrderRtngLine."Work Center No.");
+      MachineCenter.SETRANGE("Work Center No.",ProdOrderRoutingLine."Work Center No.");
       IF PAGE.RUNMODAL(PAGE::"Machine Center List",MachineCenter) = ACTION::LookupOK THEN
-        IF (ProdOrderRtngLine."No." <> MachineCenter."No.") OR
-           (ProdOrderRtngLine.Type = ProdOrderRtngLine.Type::"Work Center")
+        IF (ProdOrderRoutingLine."No." <> MachineCenter."No.") OR
+           (ProdOrderRoutingLine.Type = ProdOrderRoutingLine.Type::"Work Center")
         THEN BEGIN
-          ProdOrderRtngLine.Type := ProdOrderRtngLine.Type::"Machine Center";
-          ProdOrderRtngLine.VALIDATE("No.",MachineCenter."No.");
+          ProdOrderRoutingLine.Type := ProdOrderRoutingLine.Type::"Machine Center";
+          ProdOrderRoutingLine.VALIDATE("No.",MachineCenter."No.");
           FindAndSetProdOrderLineBinCodeFromProdRtngLines(
-            ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",ProdOrderRtngLine."Routing Reference No.");
+            ProdOrderRoutingLine.Status,ProdOrderRoutingLine."Prod. Order No.",ProdOrderRoutingLine."Routing Reference No.");
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferTaskInfo@15(VAR ProdOrderRoutingLine@1000 : Record 5409;VersionCode@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferRouting@18(VAR ProdOrderLine@1000 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferRoutingLine@22(VAR ProdOrderLine@1000 : Record 5406;VAR RoutingLine@1001 : Record 99000764;VAR ProdOrderRoutingLine@1002 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferBOMComponent@21(VAR ProdOrderLine@1000 : Record 5406;VAR ProductionBOMLine@1001 : Record 99000772;VAR ProdOrderComponent@1002 : Record 5407);
+    BEGIN
     END;
 
     BEGIN

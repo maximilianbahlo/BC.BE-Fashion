@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Add@1(MapName@1000 : Text[249];Value@1002 : Variant);
     BEGIN
       RESET;
@@ -44,6 +45,7 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE GetIndex@2(MapName@1000 : Text[249]) : Integer;
     BEGIN
       RESET;
@@ -53,12 +55,14 @@
       EXIT(-1);
     END;
 
+    [External]
     PROCEDURE GetValueString@3(Idx@1000 : Integer) : Text;
     BEGIN
       IF GET(Idx) THEN
         EXIT("Value String");
     END;
 
+    [External]
     PROCEDURE GetValueAsDate@5() : Date;
     VAR
       DateTime@1001 : DateTime;
@@ -71,6 +75,7 @@
       EXIT(0D);
     END;
 
+    [External]
     PROCEDURE GetName@4(Idx@1000 : Integer) : Text;
     BEGIN
       IF GET(Idx) THEN

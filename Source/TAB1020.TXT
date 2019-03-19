@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Create@1(JobPlanningLine@1000 : Record 1003;JobLedgerEntry@1001 : Record 169);
     BEGIN
       IF GET(JobPlanningLine."Job No.",JobPlanningLine."Job Task No.",JobPlanningLine."Line No.",JobLedgerEntry."Entry No.") THEN

@@ -1,0 +1,44 @@
+﻿OBJECT Page 6725 OData EDM Definitions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OData-EDM-Definitionen;
+               ENU=OData EDM Definitions];
+    SourceTable=Table2000000179;
+    PageType=List;
+    CardPageID=OData EDM Definition Card;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Key }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Open Data Protocol EDM-Definition an.;
+                           ENU=Specifies a description of the Open Data Protocol EDM definition.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

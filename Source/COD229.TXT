@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN10.02;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -19,14 +19,14 @@
       Text002@1002 : TextConst 'DEU=%1 für %2 fehlt in %3.;ENU=%1 for %2 is missing in %3.';
       SalesSetup@1003 : Record 311;
       PurchSetup@1004 : Record 312;
-      QuoteTxt@1000 : TextConst 'DEU=Angebot;ENU=Quote';
-      OrderTxt@1005 : TextConst 'DEU=Auftrag;ENU=Order';
 
+    [Internal]
     PROCEDURE EmailSalesHeader@12(SalesHeader@1000 : Record 36);
     BEGIN
       DoPrintSalesHeader(SalesHeader,TRUE);
     END;
 
+    [Internal]
     PROCEDURE PrintSalesHeader@1(SalesHeader@1000 : Record 36);
     BEGIN
       DoPrintSalesHeader(SalesHeader,FALSE);
@@ -35,41 +35,28 @@
     LOCAL PROCEDURE DoPrintSalesHeader@14(SalesHeader@1000 : Record 36;SendAsEmail@1002 : Boolean);
     VAR
       ReportSelections@1001 : Record 77;
-      DocName@1003 : Text[10];
     BEGIN
       SalesHeader.SETRANGE("No.",SalesHeader."No.");
       CalcSalesDisc(SalesHeader);
-      IF SendAsEmail THEN BEGIN
-        CASE SalesHeader."Document Type" OF
-          SalesHeader."Document Type"::Quote:
-            DocName := QuoteTxt;
-          SalesHeader."Document Type"::Order:
-            DocName := OrderTxt;
-        END;
+      IF SendAsEmail THEN
         ReportSelections.SendEmailToCust(
-          GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."No.",DocName,TRUE,SalesHeader."Bill-to Customer No.")
-      END ELSE
+          GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."No.",SalesHeader.GetDocTypeTxt,TRUE,SalesHeader.GetBillToNo)
+      ELSE
         ReportSelections.Print(GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."Bill-to Customer No.");
     END;
 
+    [External]
     PROCEDURE PrintPurchHeader@5(PurchHeader@1000 : Record 38);
     VAR
       ReportSelections@1001 : Record 77;
     BEGIN
-      // Fashion...
-      // Angleich an SalesHeader-Funktionen
-      // statt:
-      {
       PurchHeader.SETRANGE("No.",PurchHeader."No.");
       CalcPurchDisc(PurchHeader);
 
       ReportSelections.Print(GetPurchDocTypeUsage(PurchHeader),PurchHeader,'');
-      }
-
-      DoPrintPurchHeader_FN(PurchHeader,FALSE);
-      // ... Fashion
     END;
 
+    [External]
     PROCEDURE PrintBankAccStmt@10(BankAccStmt@1000 : Record 275);
     VAR
       ReportSelections@1001 : Record 77;
@@ -79,6 +66,7 @@
       ReportSelections.Print(ReportSelections.Usage::"B.Stmt",BankAccStmt,'');
     END;
 
+    [External]
     PROCEDURE PrintCheck@11(VAR NewGenJnlLine@1000 : Record 81);
     VAR
       GenJnlLine@1001 : Record 81;
@@ -90,6 +78,7 @@
       ReportSelections.Print(ReportSelections.Usage::"B.Check",GenJnlLine,'');
     END;
 
+    [External]
     PROCEDURE PrintTransferHeader@2(TransHeader@1000 : Record 5740);
     VAR
       ReportSelections@1001 : Record 77;
@@ -99,6 +88,7 @@
       ReportSelections.Print(ReportSelections.Usage::Inv1,TransHeader,'');
     END;
 
+    [External]
     PROCEDURE PrintServiceContract@3(ServiceContract@1000 : Record 5965);
     VAR
       ReportSelection@1001 : Record 77;
@@ -112,6 +102,7 @@
       ReportSelection.Print(GetServContractTypeUsage(ServiceContract),ServiceContract,ServiceContract."Bill-to Customer No.");
     END;
 
+    [External]
     PROCEDURE PrintServiceHeader@4(ServiceHeader@1000 : Record 5900);
     VAR
       ReportSelection@1001 : Record 77;
@@ -126,6 +117,7 @@
       ReportSelection.Print(GetServHeaderDocTypeUsage(ServiceHeader),ServiceHeader,ServiceHeader."Customer No.");
     END;
 
+    [External]
     PROCEDURE PrintAsmHeader@9(AsmHeader@1000 : Record 900);
     VAR
       ReportSelections@1001 : Record 77;
@@ -135,6 +127,7 @@
       ReportSelections.Print(GetAsmHeaderDocTypeUsage(AsmHeader),AsmHeader,'');
     END;
 
+    [External]
     PROCEDURE PrintSalesOrder@6(SalesHeader@1000 : Record 36;Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction');
     VAR
       ReportSelection@1002 : Record 77;
@@ -148,6 +141,7 @@
       ReportSelection.PrintWithGUIYesNo(GetSalesOrderUsage(Usage),SalesHeader,GUIALLOWED,SalesHeader."Bill-to Customer No.");
     END;
 
+    [External]
     PROCEDURE PrintSalesHeaderArch@7(SalesHeaderArch@1000 : Record 5107);
     VAR
       ReportSelection@1001 : Record 77;
@@ -157,6 +151,7 @@
       ReportSelection.Print(GetSalesArchDocTypeUsage(SalesHeaderArch),SalesHeaderArch,SalesHeaderArch."Bill-to Customer No.");
     END;
 
+    [External]
     PROCEDURE PrintPurchHeaderArch@8(PurchHeaderArch@1000 : Record 5109);
     VAR
       ReportSelection@1001 : Record 77;
@@ -266,6 +261,15 @@
       REPEAT
         REPORT.RUNMODAL(DACHReportSelection."Report ID",TRUE,FALSE,PurchHeaderArch)
       UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintProformaSalesInvoice@15(SalesHeader@1000 : Record 36);
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      SalesHeader.SETRECFILTER;
+      ReportSelections.Print(ReportSelections.Usage::"Pro Forma S. Invoice",SalesHeader,SalesHeader."Bill-to Customer No.");
     END;
 
     LOCAL PROCEDURE GetSalesDocTypeUsage@23(SalesHeader@1000 : Record 36) : Integer;
@@ -450,46 +454,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE "###FASHION###"@5079200();
     BEGIN
-    END;
-
-    PROCEDURE EmailPurchOrder_FN@5079201(PurchaseHeader_PT@5079200 : Record 38);
-    BEGIN
-      DoPrintPurchHeader_FN(PurchaseHeader_PT,TRUE);  // Fashion
-    END;
-
-    LOCAL PROCEDURE DoPrintPurchHeader_FN@5079202(PurchHeader_PT@1000 : Record 38;SendAsEmail_P@5079200 : Boolean);
-    VAR
-      ReportSelection_LT@1001 : Record 77;
-      DocName_L@5079203 : Text[10];
-    BEGIN
-      // Fashion...
-      PurchHeader_PT.SETRANGE("No.",PurchHeader_PT."No.");
-      CalcPurchDisc(PurchHeader_PT);
-      IF SendAsEmail_P THEN BEGIN
-        CASE PurchHeader_PT."Document Type" OF
-          PurchHeader_PT."Document Type"::Quote:
-            DocName_L := QuoteTxt;
-          PurchHeader_PT."Document Type"::"Blanket Order":
-            DocName_L := '';
-          PurchHeader_PT."Document Type"::Order:
-            DocName_L := OrderTxt;
-          PurchHeader_PT."Document Type"::"Return Order":
-            DocName_L := '';
-        END;
-        ReportSelection_LT.SendEmailToVendor(
-          GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."No.",DocName_L,TRUE,PurchHeader_PT."Buy-from Vendor No.")
-      END ELSE
-        ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."Buy-from Vendor No.");
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-      - Erweiterungen für E-Mail-Versand von Einkaufsbelegen auf Basis der Sales-Funktionen
-    }
     END.
   }
 }

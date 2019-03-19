@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
       ExcelVersion@1046 : Text[30];
       AccNoPrefix@1045 : Code[10];
 
+    [Internal]
     PROCEDURE ExportData@3(VAR ItemAnalysisViewEntry@1000 : Record 7154;Line@1002 : Text[30];Column@1005 : Text[30];AmountField@1009 : Option;PeriodType@1010 : Option;ShowName@1011 : Boolean;DateFilter@1013 : Code[250];ItemFilter@1004 : Code[250];BudgetFilter@1014 : Code[250];Dim1Filter@1015 : Code[250];Dim2Filter@1017 : Code[250];Dim3Filter@1018 : Code[250];ShowActualBudg@1024 : 'Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%';LocationFilter@1031 : Code[250];Sign@1006 : Boolean);
     VAR
       ItemAnalysisViewFilter@1028 : Record 7153;
@@ -669,6 +670,7 @@
       AddAcc(Line,ShowName AND (ItemNo <> ''),TRUE,ItemNo,Item.Description);
     END;
 
+    [External]
     PROCEDURE SetCommonFilters@10(CurrentAnalysisArea@1001 : Option;CurrentAnalysisViewCode@1002 : Code[10];VAR ItemAnalysisViewEntry@1000 : Record 7154;DateFilter@1006 : Text[30];ItemFilter@1007 : Code[250];Dim1Filter@1009 : Code[250];Dim2Filter@1010 : Code[250];Dim3Filter@1011 : Code[250];LocationFilter@1013 : Code[250]);
     BEGIN
       ItemAnalysisViewEntry.SETRANGE("Analysis Area",CurrentAnalysisArea);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -85,6 +85,9 @@
     { 22  ;2   ;Field     ;
                 CaptionML=[DEU=Startdatum;
                            ENU=Starting Date];
+                ToolTipML=[DEU=Gibt das Datum an, ab dem diese Nummernserie angewendet wird. Sie verwenden dieses Feld, wenn Sie zum Beginn einer neuen Periode mit einer neuen Nummernserie beginnen möchten. Richten Sie hierzu für jede Periode eine Nummernserienzeile ein. Die Anwendung wechselt dann automatisch am Startdatum zu der entsprechenden Serie.;
+                           ENU=Specifies the date from which you want this number series to apply. You use this field if you want to start a new series at the beginning of a new period. You set up a number series line for each period. The program will automatically switch to the new series on the starting date.];
+                ApplicationArea=#Advanced;
                 SourceExpr=StartDate;
                 Visible=FALSE;
                 Editable=FALSE;
@@ -151,6 +154,9 @@
     { 10  ;2   ;Field     ;
                 CaptionML=[DEU=Warnungsnr.;
                            ENU=Warning No.];
+                ToolTipML=[DEU=Gibt an, bei welcher Nummer Sie eine Warnung erhalten möchten, die Sie auf das Auslaufen der Serie aufmerksam macht. Geben Sie hierzu eine Nummer der Serie ein. Die Anwendung erzeugt eine Warnung, wenn diese Nummer erreicht wird. Sie können bis zu 20 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
+                           ENU=Specifies when you want to receive a warning that the number series is running out. You enter a number from the series. The program will provide a warning when this number is reached. You can enter a maximum of 20 characters, both numbers and letters.];
+                ApplicationArea=#Advanced;
                 SourceExpr=WarningNo;
                 Visible=FALSE;
                 Editable=FALSE;
@@ -162,6 +168,9 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Erhöhung um Nr.;
                            ENU=Increment-by No.];
+                ToolTipML=[DEU=Gibt den Wert für die Erhöhung des numerischen Teils der Serie an.;
+                           ENU=Specifies the value for incrementing the numeric part of the series.];
+                ApplicationArea=#Advanced;
                 SourceExpr=IncrementByNo;
                 Visible=FALSE;
                 Editable=FALSE;

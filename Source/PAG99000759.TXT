@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,64 +26,76 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Kapazität für den Kalenderposten an.;
                            ENU=Specifies the type of capacity for the calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Capacity Type" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Arbeitsplatzes oder der Arbeitsplatzgruppe an, die im Feld "Kapazitätsart" eingegeben ist.;
-                           ENU=Specifies the number of the machine center or work center entered in the Capacity Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, auf das sich die Kapazität bezieht.;
                            ENU=Specifies the date when this capacity refers to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Date;
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Schicht an, auf den sich dieser Eintrag bezieht.;
                            ENU=Specifies code for the work shift that the capacity refers to.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Work Shift Code" }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Startzeit zusammen in einem als "Startdatum/-zeit" bezeichnetem Format an.;
                            ENU=Specifies the date and the starting time, which are combined in a format called "starting date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date-Time" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit dieses Kalenderpostens an.;
                            ENU=Specifies the starting time of this calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time";
                 Visible=FALSE }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum und die Endzeit zusammen in einem als "Enddatum/-Zeit" bezeichneten Format an.;
                            ENU=Specifies the date and the ending time, which are combined in a format called "ending date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Date-Time";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit dieses Kalenderpostens an.;
                            ENU=Specifies the ending time of this calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Effizienz dieses Kalenderpostens an.;
                            ENU=Specifies the efficiency of this calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Efficiency }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kapazität dieses Kalenderpostens an.;
                            ENU=Specifies the capacity of this calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Capacity }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gesamtkapazität dieses Kalenderpostens an.;
                            ENU=Specifies the total capacity of this calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Capacity (Total)" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die effektive Kapazität dieses Kalenderpostens an.;
                            ENU=Specifies the effective capacity of this calendar entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Capacity (Effective)" }
 
     { 1900000007;0;Container;

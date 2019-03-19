@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       LastWindowText@1005 : Text;
       WindowTextCount@1006 : Integer;
 
+    [External]
     PROCEDURE Init@21(NewMaxCount@1000 : Integer;NewStepCount@1002 : Integer;WindowTitle@1001 : Text);
     BEGIN
       Counter := 0;
@@ -38,6 +39,7 @@
       Window.UPDATE(3,0);
     END;
 
+    [External]
     PROCEDURE Update@19(WindowText@1001 : Text);
     BEGIN
       IF WindowText <> '' THEN BEGIN
@@ -51,6 +53,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE UpdateCount@22(WindowText@1001 : Text;Count@1002 : Integer);
     BEGIN
       IF WindowText <> '' THEN BEGIN
@@ -65,6 +68,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Close@48();
     BEGIN
       Window.CLOSE;

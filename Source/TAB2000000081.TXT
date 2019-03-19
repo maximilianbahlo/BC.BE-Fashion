@@ -1,0 +1,40 @@
+﻿OBJECT Table 2000000081 Upgrade Blob Storage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.12.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Blobpeicher upgraden;
+               ENU=Upgrade Blob Storage];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code50        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Blob                ;BLOB          ;CaptionML=[DEU=Blob;
+                                                              ENU=Blob] }
+    { 3   ;   ;File Extension      ;Text10        ;CaptionML=[DEU=Dateierweiterung;
+                                                              ENU=File Extension] }
+    { 4   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,9 @@
       { 2   ;3   ;Field     ;
                   CaptionML=[DEU=Einst.-Pr. (fest) Vorsch.-Name;
                              ENU=Standard Cost Worksheet Name];
+                  ToolTipML=[DEU=Gibt den Namen des Arbeitsblatts an.;
+                             ENU=Specifies the name of the worksheet.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=FromStdCostWkshName.Name;
                   TableRelation="Standard Cost Worksheet Name" }
 

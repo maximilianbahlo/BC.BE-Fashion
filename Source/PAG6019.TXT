@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -59,24 +59,28 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Qualifikationsart an, die mit dem Posten verknüpft ist.;
                            ENU=Specifies the skill type associated with the entry.];
+                ApplicationArea=#Jobs;
                 SourceExpr=Type;
                 Visible=TypeVisible }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Objekt der Qualifikation an, die eine Ressourcennummer sein kann, ein Gruppencode eines Serviceartikels, eine Artikelnummer oder eine Serviceartikelnummer.;
-                           ENU=Specifies the skill's object, which can be a resource number, service item group code, item number, or service item number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Jobs;
                 SourceExpr="No.";
                 Visible=NoVisible }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code der Qualifikation fest, die Sie zuordnen möchten.;
                            ENU=Specifies the code of the skill you want to assign.];
+                ApplicationArea=#Jobs;
                 SourceExpr="Skill Code";
                 Visible=SkillCodeVisible }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Objekt fest, wie etwa Artikel- oder Serviceartikelgruppe, von dem aus der Qualifikationscode zugewiesen wurde.;
                            ENU=Specifies the object, such as item or service item group, from which the skill code was assigned.];
+                ApplicationArea=#Jobs;
                 BlankZero=Yes;
                 SourceExpr="Assigned From";
                 Editable=FALSE }

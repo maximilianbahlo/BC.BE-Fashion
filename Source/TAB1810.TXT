@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
-    CaptionML=[DEU=Unterstützte Einrichtungssymbole;
+    CaptionML=[DEU=Unterstützte Setupsymbole;
                ENU=Assisted Setup Icons];
   }
   FIELDS
@@ -18,6 +18,8 @@
                                                               ENU=No.] }
     { 2   ;   ;Image               ;Media         ;CaptionML=[DEU=Bild;
                                                               ENU=Image] }
+    { 3   ;   ;Media Resources Ref ;Code50        ;CaptionML=[DEU=Medienressourcen-Ref.;
+                                                              ENU=Media Resources Ref] }
   }
   KEYS
   {
@@ -28,6 +30,30 @@
   }
   CODE
   {
+
+    [Internal]
+    PROCEDURE SetIconFromInstream@1(MediaResourceRef@1000 : Code[50];MediaInstream@1001 : InStream);
+    VAR
+      MediaResourcesMgt@1002 : Codeunit 9755;
+    BEGIN
+      IF NOT MediaResourcesMgt.InsertMediaFromInstream(MediaResourceRef,MediaInstream) THEN
+        EXIT;
+
+      VALIDATE("Media Resources Ref",MediaResourceRef);
+      MODIFY(TRUE);
+    END;
+
+    [Internal]
+    PROCEDURE SetIconFromFile@4(MediaResourceRef@1000 : Code[50];FileName@1001 : Text);
+    VAR
+      MediaResourcesMgt@1002 : Codeunit 9755;
+    BEGIN
+      IF NOT MediaResourcesMgt.InsertMediaFromFile(MediaResourceRef,FileName) THEN
+        EXIT;
+
+      VALIDATE("Media Resources Ref",MediaResourceRef);
+      MODIFY(TRUE);
+    END;
 
     BEGIN
     END.

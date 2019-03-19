@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,NAVDACH9.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Text003@1003 : TextConst 'DEU=Standard Buch.-Blatt;ENU=Default Journal';
       OpenFromBatch@1004 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1003 : Integer;VAR IntrastatJnlLine@1002 : Record 263;VAR JnlSelected@1001 : Boolean);
     VAR
       IntraJnlTemplate@1000 : Record 261;
@@ -58,6 +59,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@9(VAR IntrastatJnlBatch@1003 : Record 262);
     VAR
       IntrastatJnlLine@1000 : Record 263;
@@ -77,6 +79,7 @@
       PAGE.RUN(IntraJnlTemplate."Page ID",IntrastatJnlLine);
     END;
 
+    [External]
     PROCEDURE OpenJnl@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR IntrastatJnlLine@1001 : Record 263);
     BEGIN
       CheckTemplateName(IntrastatJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
@@ -85,6 +88,7 @@
       IntrastatJnlLine.FILTERGROUP(0);
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@10(VAR IntrastatJnlBatch@1003 : Record 262);
     VAR
       IntraJnlTemplate@1001 : Record 261;
@@ -145,6 +149,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentJnlBatchName@1000 : Code[10];VAR IntrastatJnlLine@1001 : Record 263);
     VAR
       IntrastatJnlBatch@1002 : Record 262;
@@ -152,6 +157,7 @@
       IntrastatJnlBatch.GET(IntrastatJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@5(CurrentJnlBatchName@1000 : Code[10];VAR IntrastatJnlLine@1001 : Record 263);
     BEGIN
       IntrastatJnlLine.FILTERGROUP(2);
@@ -160,6 +166,7 @@
       IF IntrastatJnlLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@7(CurrentJnlTemplateName@1000 : Code[10];CurrentJnlBatchName@1001 : Code[10];VAR EntrdJnlBatchName@1002 : Text[10]) : Boolean;
     VAR
       IntrastatJnlBatch@1003 : Record 262;
@@ -176,6 +183,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CalcStatisticalValue@6(VAR IntrastatJnlLine@1000 : Record 263;LastIntrastatJnlLine@1001 : Record 263;VAR StatisticalValue@1002 : Decimal;VAR TotalStatisticalValue@1003 : Decimal;VAR ShowStatisticalValue@1004 : Boolean;VAR ShowTotalStatisticalValue@1005 : Boolean);
     VAR
       TempIntrastatJnlLine@1006 : Record 263;
@@ -214,6 +222,14 @@
         END ELSE
           ShowStatisticalValue := FALSE;
       END;
+    END;
+
+    PROCEDURE GetDefaultSaveFolderPath@1140000() : Text;
+    VAR
+      SystemEnvironment@1140001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Environment" RUNONCLIENT;
+      SystemEnvironmentSpecialFolder@1140002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Environment+SpecialFolder" RUNONCLIENT;
+    BEGIN
+      EXIT(SystemEnvironment.GetFolderPath(SystemEnvironmentSpecialFolder.MyDocuments));
     END;
 
     BEGIN

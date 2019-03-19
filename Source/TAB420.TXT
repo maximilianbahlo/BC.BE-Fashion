@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.12.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00,FN7.02,IC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,10 +51,9 @@
                                                    Editable=No }
     { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation,Geb. Lieferung,Geb. Rücklieferung";
-                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt"];
-                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt];
-                                                   Description=FN IC: Posted Shipment/Receipt,Posted Return Shipment/Receipt;
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order];
                                                    Editable=No }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
@@ -81,34 +80,11 @@
                                                               ENU=IC Partner G/L Acc. No.] }
     { 13  ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
                                                               ENU=Source Line No.] }
-    { 5232600;;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
-                                                              ENU=Error];
-                                                   Description=FN IC }
-    { 5232601;;Error Date          ;Date          ;CaptionML=[DEU=Fehlerdatum;
-                                                              ENU=Error Date];
-                                                   Description=FN IC }
-    { 5232602;;Error Time          ;Time          ;CaptionML=[DEU=Fehlerzeit;
-                                                              ENU=Error Time];
-                                                   Description=FN IC }
-    { 5232603;;Whse. Receipt No.   ;Code20        ;TableRelation="Warehouse Receipt Header";
-                                                   CaptionML=[DEU=Wareneingangsbelegnr.;
-                                                              ENU=Whse. Receipt No.];
-                                                   Description=FN IC }
-    { 5232604;;Delete Sales Order No.;Code20      ;CaptionML=[DEU=Lösche Verkaufsauftragsnr.;
-                                                              ENU=Delete Sales Order No.];
-                                                   Description=FN IC }
-    { 5232605;;Undo Return Shipment No.;Code20    ;CaptionML=[DEU=Storniere Rücklieferungsnr.;
-                                                              ENU=Undo Return Shipment No.];
-                                                   Description=FN IC }
-    { 5232607;;Delete Purch. Order No.;Code20     ;CaptionML=[DEU=Lösche Einkaufsbestellungsnr.;
-                                                              ENU=Delete Purch. Order No.];
-                                                   Description=FN IC }
   }
   KEYS
   {
     {    ;Transaction No.,IC Partner Code,Transaction Source,Document Type;
                                                    Clustered=Yes }
-    {    ;Whse. Receipt No.                        }
   }
   FIELDGROUPS
   {
@@ -116,39 +92,43 @@
   CODE
   {
 
+    [External]
     PROCEDURE ShowDetails@1();
     VAR
-      ComplICInBoxJnlLine@1000 : Record 421;
-      ComplICInboxSalesHeader@1001 : Record 438;
-      ComplICInboxPurchHeader@1002 : Record 440;
-      FrmComplICInBoxJnlLine@1005 : Page 618;
-      FrmComplICInboxSalesHeader@1004 : Page 648;
-      FrmComplICInboxPurchHeader@1003 : Page 650;
+      HandledICInboxJnlLine@1000 : Record 421;
+      HandledICInboxSalesHeader@1001 : Record 438;
+      HandledICInboxPurchHeader@1002 : Record 440;
+      HandledICInboxJnlLines@1005 : Page 618;
+      HandledICInboxSalesDoc@1004 : Page 648;
+      HandledICInboxPurchDoc@1003 : Page 650;
     BEGIN
       CASE "Source Type" OF
         "Source Type"::Journal:
           BEGIN
-            ComplICInBoxJnlLine.SETRANGE("Transaction No.","Transaction No.");
-            ComplICInBoxJnlLine.SETRANGE("IC Partner Code","IC Partner Code");
-            ComplICInBoxJnlLine.SETRANGE("Transaction Source","Transaction Source");
-            FrmComplICInBoxJnlLine.SETTABLEVIEW(ComplICInBoxJnlLine);
-            FrmComplICInBoxJnlLine.RUNMODAL;
+            HandledICInboxJnlLine.SETRANGE("Transaction No.","Transaction No.");
+            HandledICInboxJnlLine.SETRANGE("IC Partner Code","IC Partner Code");
+            HandledICInboxJnlLine.SETRANGE("Transaction Source","Transaction Source");
+            CLEAR(HandledICInboxJnlLines);
+            HandledICInboxJnlLines.SETTABLEVIEW(HandledICInboxJnlLine);
+            HandledICInboxJnlLines.RUNMODAL;
           END;
         "Source Type"::"Sales Document":
           BEGIN
-            ComplICInboxSalesHeader.SETRANGE("IC Transaction No.","Transaction No.");
-            ComplICInboxSalesHeader.SETRANGE("IC Partner Code","IC Partner Code");
-            ComplICInboxSalesHeader.SETRANGE("Transaction Source","Transaction Source");
-            FrmComplICInboxSalesHeader.SETTABLEVIEW(ComplICInboxSalesHeader);
-            FrmComplICInboxSalesHeader.RUNMODAL;
+            HandledICInboxSalesHeader.SETRANGE("IC Transaction No.","Transaction No.");
+            HandledICInboxSalesHeader.SETRANGE("IC Partner Code","IC Partner Code");
+            HandledICInboxSalesHeader.SETRANGE("Transaction Source","Transaction Source");
+            CLEAR(HandledICInboxSalesDoc);
+            HandledICInboxSalesDoc.SETTABLEVIEW(HandledICInboxSalesHeader);
+            HandledICInboxSalesDoc.RUNMODAL;
           END;
         "Source Type":
           BEGIN
-            ComplICInboxPurchHeader.SETRANGE("IC Partner Code","IC Partner Code");
-            ComplICInboxPurchHeader.SETRANGE("IC Transaction No.","Transaction No.");
-            ComplICInboxPurchHeader.SETRANGE("Transaction Source","Transaction Source");
-            FrmComplICInboxPurchHeader.SETTABLEVIEW(ComplICInboxPurchHeader);
-            FrmComplICInboxPurchHeader.RUNMODAL;
+            HandledICInboxPurchHeader.SETRANGE("IC Partner Code","IC Partner Code");
+            HandledICInboxPurchHeader.SETRANGE("IC Transaction No.","Transaction No.");
+            HandledICInboxPurchHeader.SETRANGE("Transaction Source","Transaction Source");
+            CLEAR(HandledICInboxPurchDoc);
+            HandledICInboxPurchDoc.SETTABLEVIEW(HandledICInboxPurchHeader);
+            HandledICInboxPurchDoc.RUNMODAL;
           END;
       END;
     END;
@@ -164,10 +144,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Whse. Receipt No.  => IC
-      Fashion IC
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,46 +15,55 @@
   CODE
   {
 
+    [External]
     PROCEDURE SaveCustTemplateSelectionForCurrentUser@9(TemplateCode@1001 : Code[10]);
     BEGIN
       SaveTemplateSelectionForCurrentUser(TemplateCode,GetCustomerTemplateSelectionCode);
     END;
 
+    [External]
     PROCEDURE GetLastCustTemplateSelection@1(VAR TemplateCode@1001 : Code[10]) : Boolean;
     BEGIN
       EXIT(GetLastTemplateSelection(TemplateCode,GetCustomerTemplateSelectionCode));
     END;
 
+    [External]
     PROCEDURE SaveVendorTemplateSelectionForCurrentUser@8(TemplateCode@1001 : Code[10]);
     BEGIN
       SaveTemplateSelectionForCurrentUser(TemplateCode,GetVendorTemplateSelectionCode);
     END;
 
+    [External]
     PROCEDURE GetLastVendorTemplateSelection@6(VAR TemplateCode@1001 : Code[10]) : Boolean;
     BEGIN
       EXIT(GetLastTemplateSelection(TemplateCode,GetVendorTemplateSelectionCode));
     END;
 
+    [External]
     PROCEDURE SaveItemTemplateSelectionForCurrentUser@12(TemplateCode@1001 : Code[10]);
     BEGIN
       SaveTemplateSelectionForCurrentUser(TemplateCode,GetItemTemplateSelectionCode);
     END;
 
+    [External]
     PROCEDURE GetLastItemTemplateSelection@10(VAR TemplateCode@1001 : Code[10]) : Boolean;
     BEGIN
       EXIT(GetLastTemplateSelection(TemplateCode,GetItemTemplateSelectionCode));
     END;
 
+    [External]
     PROCEDURE GetCustomerTemplateSelectionCode@2() : Code[20];
     BEGIN
       EXIT('LASTCUSTTEMPSEL');
     END;
 
+    [External]
     PROCEDURE GetVendorTemplateSelectionCode@3() : Code[20];
     BEGIN
       EXIT('LASTVENDTEMPSEL');
     END;
 
+    [External]
     PROCEDURE GetItemTemplateSelectionCode@5() : Code[20];
     BEGIN
       EXIT('LASTITEMTEMPSEL');

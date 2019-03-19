@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -55,8 +55,8 @@
                 SourceExpr="Item No." }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
-                           ENU=Specifies a variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -77,8 +77,8 @@
                 SourceExpr="Location Code" }
 
     { 1140015;2;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Einheit für den Artikel an (z. B. Flasche oder Stück).;
-                           ENU=Specifies the name of the unit of measure for the item (bottle, or piece, for example).];
+                ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
+                           ENU=Specifies the unit of measure used for the item, for example bottle or piece.];
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 

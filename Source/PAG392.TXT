@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.03,WHS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,13 +28,6 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  ItemJnlMgt.OpenJnl(CurrentJnlBatchName,Rec);
-                 // Fashion...
-                 IF SelectedBatchName_G <> '' THEN BEGIN
-                   CurrentJnlBatchName := SelectedBatchName_G;
-                   ItemJnlMgt.SetName(CurrentJnlBatchName,Rec);
-                   CurrPage.UPDATE(FALSE);
-                 END;
-                 // ...Fashion
                END;
 
     OnAfterGetRecord=BEGIN
@@ -72,8 +65,8 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
-                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
-                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Dimensions;
@@ -90,6 +83,7 @@
                                  ENU=Item &Tracking Lines];
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buch.-Blattzeile zugewiesen sind, an oder bearbeitet diese.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       Image=ItemTrackingLines;
                       PromotedCategory=Process;
@@ -101,8 +95,9 @@
       { 58      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
                                  ENU=Bin Contents];
-                      ToolTipML=[DEU=Zeigt den Inhalt an, wenn die aktuelle Zeile einen Lagerplatz enthält.;
-                                 ENU=Show the contents if the current line contains a bin.];
+                      ToolTipML=[DEU=Zeigt Artikel am Lagerplatz an, wenn die ausgewählte Zeile einen Lagerplatzcode enthält.;
+                                 ENU=View items in the bin if the selected line contains a bin code.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7305;
                       RunPageView=SORTING(Location Code,Item No.,Variant Code);
                       RunPageLink=Location Code=FIELD(Location Code),
@@ -118,8 +113,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den in der Buch.-Blattzeile verarbeiteten Datensatz an, oder ändern Sie sie.;
-                                 ENU=View or change detailed information about the record that is being processed on the journal line.];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
@@ -144,6 +139,7 @@
                                  ENU=Phys. In&ventory Ledger Entries];
                       ToolTipML=[DEU=Zeigen Sie Posten für die aktuelle Buch.-Blattzeile an.;
                                  ENU=Show the ledger entries for the current journal line.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 390;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.);
@@ -156,8 +152,8 @@
       { 5       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
-                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und die voraussichtliche Lagerebene eines Artikels im Zeitverlauf gemäß den Angebots- und Nachfrageereignissen entwickelt.;
-                                 ENU=View how the actual and projected inventory level of an item will develop over time according to supply and demand events.];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Event;
                       Scope=Repeater;
@@ -168,8 +164,8 @@
       { 81      ;3   ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
-                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels im Lauf der Zeit gemäß einem angegebenen Zeitintervall an, wie etwa nach Tag, Woche oder Monat.;
-                                 ENU=Show the actual and projected quantity of an item over time according to a specified time interval, such as by day, week or month.];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=Show the projected quantity of the item over time according to time periods, such as day, week, or month.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Period;
                       Scope=Repeater;
@@ -180,8 +176,9 @@
       { 82      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
-                      ToolTipML=[DEU=Zeigen Sie, wie sich die Lagerebene eines Artikels im Zeitverlauf je nach ausgewählter Variante entwickelt.;
-                                 ENU=Show how the inventory level of an item develops over time according to the variant that you select.];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       Image=ItemVariant;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -192,6 +189,9 @@
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Advanced;
                       Image=Warehouse;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -201,8 +201,9 @@
       { 3       ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
-                      ToolTipML=[DEU=Zeigt, wie sich die Lagerebene eines Artikels im Zeitverlauf je nach ausgewählter Stücklistenebene entwickelt.;
-                                 ENU=Show how the inventory level of an item develops over time according to the bill of material level that you select.];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Advanced;
                       Image=BOMLevel;
                       Scope=Repeater;
                       OnAction=BEGIN
@@ -215,13 +216,13 @@
                       CaptionML=[DEU=F&unktion;
                                  ENU=F&unctions];
                       Image=Action }
-      { 5232650 ;2   ;Action    ;
+      { 70      ;2   ;Action    ;
                       Name=CalculateInventory;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=&Lagerbestand berechnen - Nicht Stellplatzgeführt & Nicht gesteuerte Einlagerung;
+                      CaptionML=[DEU=&Lagerbestand berechnen;
                                  ENU=Calculate &Inventory];
-                      ToolTipML=[DEU=Starten Sie den Prozess der Berechnung des Lagerwerts durch Importieren von Artikeln in das Buch.-Blatt.;
-                                 ENU=Start the process of calculating inventory value by importing items into the journal.];
+                      ToolTipML=[DEU=Startet den Inventurprozess durch Auffüllen des Buch.-Blatts mit bekannten Mengen.;
+                                 ENU=Start the process of counting inventory by filling the journal with known quantities.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CalculateInventory;
@@ -231,22 +232,6 @@
                                  CalcQtyOnHand.SetItemJnlLine(Rec);
                                  CalcQtyOnHand.RUNMODAL;
                                  CLEAR(CalcQtyOnHand);
-                               END;
-                                }
-      { 5232651 ;2   ;Action    ;
-                      Name=CalcBinInventory;
-                      CaptionML=DEU=&Lagerbestand berechnen - Stellplatzgeführt & gesteuerte Einlagerung;
-                      Promoted=Yes;
-                      Image=CalculateBinReplenishment;
-                      PromotedCategory=Process;
-                      Scope=Repeater;
-                      OnAction=VAR
-                                 WHSPostMgt_LC@5232650 : Codeunit 5232651;
-                               BEGIN
-                                 // Fashion WHS...
-                                 CLEAR(WHSPostMgt_LC);
-                                 WHSPostMgt_LC.FillInvJournalLineFromAdjBins(Rec);
-                                 // ...Fashion WHS
                                END;
                                 }
       { 7380    ;2   ;Action    ;
@@ -267,25 +252,7 @@
                                  CLEAR(PhysInvtCountMgt);
                                END;
                                 }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=Inventur &erfassen;
-                                 ENU=Record Phys. Inventory];
-                      Description=FN;
-                      Visible=false;
-                      OnAction=VAR
-                                 PhysInvRecordingScanform_LP@5079202 : Page 5079309;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInvRecordingScanform_LP.SetFormParameters("Journal Template Name","Journal Batch Name",TRUE,'',0,FALSE,'',FALSE);
-                                 PhysInvRecordingScanform_LP.RUN;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079212 ;1   ;ActionGroup;
-                      CaptionML=[DEU=Drucken;
-                                 ENU=Print];
-                      Description=FN }
-      { 59      ;2   ;Action    ;
+      { 59      ;1   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
@@ -293,7 +260,6 @@
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      Visible=FALSE;
                       Image=Print;
                       PromotedCategory=Process;
                       Scope=Repeater;
@@ -303,60 +269,6 @@
                                  PhysInventoryList.SETTABLEVIEW(ItemJournalBatch);
                                  PhysInventoryList.RUNMODAL;
                                  CLEAR(PhysInventoryList);
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Inventurdifferenzliste;
-                                 ENU=Phys. Inventory Diff. List];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Print;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInventoryDiffList_LR@5079201 : Report 5079375;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInventoryDiffList_LR.SetRec(Rec);
-                                 PhysInventoryDiffList_LR.RUNMODAL;
-                                 CLEAR(PhysInventoryDiffList_LR);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079202 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Inventurliste;
-                                 ENU=Inventory List];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Print;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 ItemJournalBatch_LT@5079201 : Record 233;
-                               BEGIN
-                                 // Fashion...
-                                 ItemJournalBatch_LT.SETFILTER("Journal Template Name","Journal Template Name");
-                                 ItemJournalBatch_LT.SETFILTER(Name,"Journal Batch Name");
-                                 REPORT.RUNMODAL(REPORT::"Phys. Inventory List Fashion",TRUE,TRUE,ItemJournalBatch_LT);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Inventurliste Lagerort / Artikelkategorie;
-                                 ENU=Inventory List Location / Item Category];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=Print;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInvListLocItemCat_LR@5079201 : Report 5079377;
-                               BEGIN
-                                 // Fashion..
-                                 PhysInvListLocItemCat_LR.SetRec(Rec);
-                                 PhysInvListLocItemCat_LR.RUNMODAL;
-                                 CLEAR(PhysInvListLocItemCat_LR);
-                                 // ...Fashion
                                END;
                                 }
       { 32      ;1   ;ActionGroup;
@@ -380,7 +292,7 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
                                  ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -398,7 +310,7 @@
                       ShortCutKey=Shift+F9;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
-                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
@@ -423,8 +335,8 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Buch.-Blattname;
                            ENU=Batch Name];
-                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens des Artikel Buch.-Blatts an.;
-                           ENU=Specifies the name of the journal batch of the item journal.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, auf dem die Erfassung basiert.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the journal is based on.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
@@ -449,8 +361,8 @@
                 SourceExpr="Posting Date" }
 
     { 45  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für den Posten in der Artikel Buch.-Blattzeile dient.;
-                           ENU=Specifies the date on the document that provides the basis for the entry on the item journal line.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Visible=FALSE }
@@ -481,28 +393,11 @@
                             }
 
     { 27  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
-                           ENU=Specifies a variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079206;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079207;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Serial No." }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Lot No." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
@@ -511,20 +406,21 @@
                 SourceExpr=Description }
 
     { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 43  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -537,6 +433,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -549,6 +446,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -561,6 +459,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -573,6 +472,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -585,6 +485,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Suite;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -599,6 +500,7 @@
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem der Artikel in der Buch.-Blattzeile registriert wird.;
                            ENU=Specifies the code for the inventory location where the item on the journal line will be registered.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=TRUE;
                 OnValidate=VAR
@@ -609,8 +511,9 @@
                             }
 
     { 51  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Lagerplatzcode für den Artikel an.;
-                           ENU=Specifies a bin code for the item.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
@@ -621,14 +524,16 @@
                 SourceExpr="Salespers./Purch. Code" }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Artikel Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the general business posting group that will be used when you post the entry on the item journal line.];
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Bus. Posting Group";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, der für diesen Artikel bei der Buchung des Postens in der Artikel Buch.-Blattzeile verwendet wird.;
-                           ENU=Specifies the code of the general product posting group that will be used for this item when you post the entry on the item journal line.];
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Gen. Prod. Posting Group";
                 Visible=FALSE }
 
@@ -652,8 +557,9 @@
                 Editable=FALSE }
 
     { 60  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code an, wenn Sie das Feld "Verkaufseinheitencode" auf der Artikelkarte ausgefüllt haben.;
-                           ENU=Specifies the code if you have filled in the Sales Unit of Measure field on the item card.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
 
@@ -670,26 +576,27 @@
                 SourceExpr=Amount }
 
     { 49  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die indirekten Kosten des Artikels an.;
-                           ENU=Specifies the item indirect cost.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des letzten Einkaufspreises des Artikels an, aus dem indirekte Kosten entstehen, wie Frachtkosten, die mit dem Kauf des Artikels verknüpft sind.;
+                           ENU=Specifies the percentage of the item's last purchase cost that includes indirect costs, such as freight that is associated with the purchase of the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Indirect Cost %";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis des Artikels in der Zeile an.;
-                           ENU=Specifies the unit cost of the item on the line.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit Cost" }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Menge in der Artikel Buch.-Blattzeile mit einem bereits gebuchten Beleg ausgeglichen werden soll.;
-                           ENU=Specifies if the quantity in the item journal line should be applied to an already-posted document.];
+                ToolTipML=[DEU=Gibt an, ob die Menge in der Buch.-Blattzeile mit einem bereits gebuchten Posten ausgeglichen werden muss. In diesem Fall geben Sie die Postennummer ein, mit der die Menge ausgeglichen werden soll.;
+                           ENU=Specifies if the quantity on the journal line must be applied to an already-posted entry. In that case, enter the entry number that the quantity will be applied to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Applies-to Entry" }
 
     { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeilen eingefügt wird.;
-                           ENU=Specifies the reason code that will be inserted on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
@@ -704,6 +611,8 @@
                            ENU=Item Description] }
 
     { 23  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
+                           ENU=Specifies a description of the item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ItemDescription;
                 Editable=FALSE;
@@ -735,7 +644,6 @@
       CurrentJnlBatchName@1003 : Code[10];
       ItemDescription@1004 : Text[50];
       ShortcutDimCode@1005 : ARRAY [8] OF Code[20];
-      SelectedBatchName_G@5079200 : Code[10];
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
     BEGIN
@@ -744,23 +652,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "###Fashion###"@5079201();
     BEGIN
-    END;
-
-    PROCEDURE SetJnlBatch_FN@5079202(ItemJournalLine_PT@5079200 : Record 83);
-    BEGIN
-      // Fashion...
-      IF ItemJournalLine_PT."Journal Batch Name" <> '' THEN BEGIN
-        SelectedBatchName_G := ItemJournalLine_PT."Journal Batch Name";
-      END;
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion WHS - &Lagerbestand berechnen - Stellplatzgeführt & gesteuerte Einlagerung
-    }
     END.
   }
 }

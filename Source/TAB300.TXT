@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,OPP10.00,FN7.01;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,27 +68,6 @@
                                                               ENU=User ID] }
     { 15  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
-    { 5079200;;Canceled            ;Boolean       ;InitValue=No;
-                                                   CaptionML=[DEU=Storniert;
-                                                              ENU=Canceled];
-                                                   Description=FN }
-    { 5079201;;Canceled by         ;Code50        ;CaptionML=[DEU=Storniert von;
-                                                              ENU=Canceled by];
-                                                   Description=FN }
-    { 5079202;;Canceling Date      ;Date          ;CaptionML=[DEU=Stornodatum;
-                                                              ENU=Canceling Date];
-                                                   Description=FN }
-    { 5157842;;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
-                                                              ENU=Entry Type];
-                                                   OptionCaptionML=[DEU=Debitor,Kreditor;
-                                                                    ENU=Customer,Vendor];
-                                                   OptionString=Customer,Vendor;
-                                                   Description=EXT }
-    { 5157845;;Vendor Ledger Entry No.;Integer    ;TableRelation=IF (Entry Type=CONST(Vendor)) "Vendor Ledger Entry";
-                                                   CaptionML=[DEU=Kreditorenposten Lfd. Nr.;
-                                                              ENU=Vendor Ledger Entry No.];
-                                                   BlankZero=Yes;
-                                                   Description=EXT }
   }
   KEYS
   {
@@ -97,7 +76,6 @@
     {    ;Customer Entry No.,Type                  }
     {    ;Type,No.                                 }
     {    ;Document No.,Posting Date                }
-    {    ;Vendor Ledger Entry No.,Type             }
   }
   FIELDGROUPS
   {
@@ -105,6 +83,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Navigate@1();
     VAR
       NavigateForm@1000 : Page 344;
@@ -116,14 +95,7 @@
     LOCAL PROCEDURE GetCurrencyCode@2() : Code[10];
     VAR
       CustLedgEntry@1000 : Record 21;
-      "+++OPplus+++"@5157803 : Integer;
-      ExtReminderTools@5157802 : Codeunit 5157820;
     BEGIN
-      // gbedv EXT -------------------------------------------------- BEGIN
-      IF "Entry Type" = "Entry Type"::Vendor THEN
-        EXIT(ExtReminderTools.GetCurrCode(Rec))
-      ELSE
-      // gbedv EXT -------------------------------------------------- END
       IF "Customer Entry No." = CustLedgEntry."Entry No." THEN
         EXIT(CustLedgEntry."Currency Code");
 
@@ -134,19 +106,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  01.11.08   Extended Application (Extension)
-                      - Captions changed
-                      - New Fields added
-                      - Table relations extended
-                      - Function GetCurrencyCode
-      -----------------------------------------------------
-    }
     END.
   }
 }

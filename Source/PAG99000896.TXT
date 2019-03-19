@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -56,6 +56,9 @@
                       Name=Reserve;
                       CaptionML=[DEU=Re&servieren;
                                  ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Reserve;
                       OnAction=BEGIN
                                  ReservEntry.LOCKTABLE;
@@ -78,6 +81,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierung stornieren;
                                  ENU=&Cancel Reservation];
+                      ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Cancel the reservation that exists for the document line that you opened this window for.];
+                      ApplicationArea=#Advanced;
                       Image=Cancel;
                       OnAction=BEGIN
                                  IF NOT CONFIRM(Text002,FALSE) THEN
@@ -107,43 +113,53 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the code of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel umgelagert werden.;
+                           ENU=Specifies the code of the location that items are transferred from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transfer-from Code" }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem Sie Artikel umlagern.;
-                           ENU=Specifies the code of the location that you are transferring items from.];
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.;
+                           ENU=Specifies the code of the location that the items are transferred to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Transfer-to Code" }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Warenausgangsdatum des Umlagerungsauftrags an.;
-                           ENU=Specifies the shipment date of the transfer order.];
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipment Date" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Artikel der Zeile am Lagerort von "Umlag. nach Lagerort" erwarten.;
                            ENU=Specifies the date that you expect the transfer-to location to receive the items on this line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Receipt Date" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Zeile in Basiseinheiten an.;
                            ENU=Specifies the quantity on the line expressed in base units of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Quantity (Base)" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am Lagerort von "Umlag. nach Lagerort" in Basiseinheiten an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-to location, expressed in base units of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Qty. Inbnd. (Base)" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am Lagerort von "Umlag. von Lagerort" in der Basiseinheit an.;
                            ENU=Specifies the quantity of the item reserved at the transfer-from location, expressed in the base unit of measure.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Qty. Outbnd. (Base)" }
 
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbare Menge;
                            ENU=Available Quantity];
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die verfügbar sind.;
+                           ENU=Specifies the quantity of the item that is available.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyToReserveBase;
                 Editable=FALSE }
@@ -151,6 +167,9 @@
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Aktuell reservierte Menge;
                            ENU=Current Reserved Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, der für den Belegtyp reserviert ist.;
+                           ENU=Specifies the quantity of the item that is reserved for the document type.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=ReservedThisLine;
                 OnDrillDown=BEGIN
@@ -221,6 +240,7 @@
       Direction@1030 : 'Outbound,Inbound';
       DirectionIsSet@1031 : Boolean;
 
+    [External]
     PROCEDURE SetSalesLine@24(VAR CurrentSalesLine@1000 : Record 37;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentSalesLine.TESTFIELD(Type,CurrentSalesLine.Type::Item);
@@ -235,6 +255,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetReqLine@23(VAR CurrentReqLine@1000 : Record 246;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ReqLine := CurrentReqLine;
@@ -248,6 +269,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetPurchLine@22(VAR CurrentPurchLine@1000 : Record 39;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentPurchLine.TESTFIELD(Type,CurrentPurchLine.Type::Item);
@@ -262,6 +284,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@19(VAR CurrentProdOrderLine@1000 : Record 5406;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderLine := CurrentProdOrderLine;
@@ -275,6 +298,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@18(VAR CurrentProdOrderComp@1000 : Record 5407;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderComp := CurrentProdOrderComp;
@@ -288,6 +312,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@15(VAR CurrentPlanningComponent@1000 : Record 99000829;CurrentReservEntry@1001 : Record 337);
     BEGIN
       PlanningComponent := CurrentPlanningComponent;
@@ -301,6 +326,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetTransferLine@3(VAR CurrentTransLine@1000 : Record 5741;CurrentReservEntry@1001 : Record 337;Direction@1002 : 'Outbound,Inbound');
     BEGIN
       TransLine := CurrentTransLine;
@@ -314,6 +340,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetServiceInvLine@8(VAR CurrentServiceInvLine@1000 : Record 5902;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentServiceInvLine.TESTFIELD(Type,CurrentServiceInvLine.Type::Item);
@@ -328,6 +355,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@4(VAR CurrentJobPlanningLine@1000 : Record 1003;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentJobPlanningLine.TESTFIELD(Type,CurrentJobPlanningLine.Type::Item);
@@ -378,10 +406,9 @@
       TESTFIELD("Variant Code",ReservEntry."Variant Code");
 
       UpdateReservMgt;
-      TrackingSpecification.InitTrackingSpecification(
-        DATABASE::"Transfer Line",Direction,
-        "Document No.",'',"Derived From Line No.","Line No.",
-        "Variant Code",LocationCode,'','',"Qty. per Unit of Measure");
+      TrackingSpecification.InitTrackingSpecification2(
+        DATABASE::"Transfer Line",Direction,"Document No.",'',"Derived From Line No.","Line No.",
+        "Variant Code",LocationCode,"Qty. per Unit of Measure");
       ReservMgt.CreateReservation(
         ReservEntry.Description,EntryDate,ReserveQuantity,ReserveQuantityBase,TrackingSpecification);
       UpdateReservFrom;
@@ -470,6 +497,7 @@
       EXIT(ReservMgt.MarkReservConnection(ReservEntry2,ReservEntry));
     END;
 
+    [External]
     PROCEDURE SetInbound@1(DirectionIsInbound@1000 : Boolean);
     BEGIN
       IF DirectionIsInbound THEN
@@ -479,6 +507,7 @@
       DirectionIsSet := TRUE;
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@5(VAR CurrentAsmLine@1002 : Record 901;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentAsmLine.TESTFIELD(Type,CurrentAsmLine.Type::Item);
@@ -493,6 +522,7 @@
       SetInbound(ReservMgt.IsPositive);
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@7(VAR CurrentAsmHeader@1000 : Record 900;CurrentReservEntry@1001 : Record 337);
     BEGIN
       AssemblyHeader := CurrentAsmHeader;

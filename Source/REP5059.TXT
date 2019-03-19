@@ -1,17 +1,17 @@
-﻿OBJECT Report 5059 Team - To-dos
+﻿OBJECT Report 5059 Team - Tasks
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Team - Aufgaben;
-               ENU=Team - To-dos];
+               ENU=Team - Tasks];
     OnPreReport=BEGIN
-                  TodoFilter := "To-do".GETFILTERS;
+                  TaskFilter := "To-do".GETFILTERS;
                 END;
 
   }
@@ -27,94 +27,94 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 4   ;1   ;Column  ;CurrReport_PAGENO   ;
                SourceExpr=CurrReport.PAGENO }
 
-    { 13  ;1   ;Column  ;To_do__TABLECAPTION__________TodoFilter;
-               SourceExpr=TABLECAPTION + ': ' + TodoFilter }
+    { 13  ;1   ;Column  ;Task__TABLECAPTION__________TaskFilter;
+               SourceExpr=TABLECAPTION + ': ' + TaskFilter }
 
-    { 1102601000;1;Column;TodoFilter         ;
-               SourceExpr=TodoFilter }
+    { 1102601000;1;Column;TaskFilter         ;
+               SourceExpr=TaskFilter }
 
-    { 8   ;1   ;Column  ;To_do__Team_Code_   ;
+    { 8   ;1   ;Column  ;Task__Team_Code_    ;
                SourceExpr="Team Code" }
 
-    { 9   ;1   ;Column  ;To_do__Team_Name_   ;
+    { 9   ;1   ;Column  ;Task__Team_Name_    ;
                SourceExpr="Team Name" }
 
-    { 11  ;1   ;Column  ;To_do__No__         ;
+    { 11  ;1   ;Column  ;Task__No__          ;
                SourceExpr="No." }
 
-    { 14  ;1   ;Column  ;To_do_Date          ;
+    { 14  ;1   ;Column  ;Task_Date           ;
                SourceExpr=FORMAT(Date) }
 
-    { 17  ;1   ;Column  ;To_do_Type          ;
+    { 17  ;1   ;Column  ;Task_Type           ;
                SourceExpr=Type }
 
-    { 20  ;1   ;Column  ;To_do_Description   ;
+    { 20  ;1   ;Column  ;Task_Description    ;
                SourceExpr=Description }
 
-    { 23  ;1   ;Column  ;To_do__Contact_No__ ;
+    { 23  ;1   ;Column  ;Task__Contact_No__  ;
                SourceExpr="Contact No." }
 
-    { 26  ;1   ;Column  ;To_do__Campaign_No__;
+    { 26  ;1   ;Column  ;Task__Campaign_No__ ;
                SourceExpr="Campaign No." }
 
-    { 29  ;1   ;Column  ;To_do_Status        ;
+    { 29  ;1   ;Column  ;Task_Status         ;
                SourceExpr=Status }
 
-    { 32  ;1   ;Column  ;To_do_Priority      ;
+    { 32  ;1   ;Column  ;Task_Priority       ;
                SourceExpr=Priority }
 
-    { 35  ;1   ;Column  ;To_do__Salesperson_Code_;
+    { 35  ;1   ;Column  ;Task__Salesperson_Code_;
                SourceExpr="Salesperson Code" }
 
-    { 38  ;1   ;Column  ;To_do__Opportunity_No__;
+    { 38  ;1   ;Column  ;Task__Opportunity_No__;
                SourceExpr="Opportunity No." }
 
-    { 41  ;1   ;Column  ;To_do__Date_Closed_ ;
+    { 41  ;1   ;Column  ;Task__Date_Closed_  ;
                SourceExpr=FORMAT("Date Closed") }
 
-    { 1   ;1   ;Column  ;Team___To_doCaption ;
-               SourceExpr=Team___To_doCaptionLbl }
+    { 1   ;1   ;Column  ;Team___TaskCaption  ;
+               SourceExpr=Team___TaskCaptionLbl }
 
     { 5   ;1   ;Column  ;CurrReport_PAGENOCaption;
                SourceExpr=CurrReport_PAGENOCaptionLbl }
 
-    { 12  ;1   ;Column  ;To_do__No__Caption  ;
+    { 12  ;1   ;Column  ;Task__No__Caption   ;
                SourceExpr=FIELDCAPTION("No.") }
 
-    { 15  ;1   ;Column  ;To_do_DateCaption   ;
-               SourceExpr=To_do_DateCaptionLbl }
+    { 15  ;1   ;Column  ;Task_DateCaption    ;
+               SourceExpr=Task_DateCaptionLbl }
 
-    { 18  ;1   ;Column  ;To_do_TypeCaption   ;
+    { 18  ;1   ;Column  ;Task_TypeCaption    ;
                SourceExpr=FIELDCAPTION(Type) }
 
-    { 21  ;1   ;Column  ;To_do_DescriptionCaption;
+    { 21  ;1   ;Column  ;Task_DescriptionCaption;
                SourceExpr=FIELDCAPTION(Description) }
 
-    { 24  ;1   ;Column  ;To_do__Contact_No__Caption;
+    { 24  ;1   ;Column  ;Task__Contact_No__Caption;
                SourceExpr=FIELDCAPTION("Contact No.") }
 
-    { 27  ;1   ;Column  ;To_do__Campaign_No__Caption;
+    { 27  ;1   ;Column  ;Task__Campaign_No__Caption;
                SourceExpr=FIELDCAPTION("Campaign No.") }
 
-    { 30  ;1   ;Column  ;To_do_StatusCaption ;
+    { 30  ;1   ;Column  ;Task_StatusCaption  ;
                SourceExpr=FIELDCAPTION(Status) }
 
-    { 33  ;1   ;Column  ;To_do_PriorityCaption;
+    { 33  ;1   ;Column  ;Task_PriorityCaption;
                SourceExpr=FIELDCAPTION(Priority) }
 
-    { 36  ;1   ;Column  ;To_do__Salesperson_Code_Caption;
+    { 36  ;1   ;Column  ;Task__Salesperson_Code_Caption;
                SourceExpr=FIELDCAPTION("Salesperson Code") }
 
-    { 39  ;1   ;Column  ;To_do__Opportunity_No__Caption;
+    { 39  ;1   ;Column  ;Task__Opportunity_No__Caption;
                SourceExpr=FIELDCAPTION("Opportunity No.") }
 
-    { 42  ;1   ;Column  ;To_do__Date_Closed_Caption;
-               SourceExpr=To_do__Date_Closed_CaptionLbl }
+    { 42  ;1   ;Column  ;Task__Date_Closed_Caption;
+               SourceExpr=Task__Date_Closed_CaptionLbl }
 
   }
   REQUESTPAGE
@@ -132,11 +132,11 @@
   CODE
   {
     VAR
-      TodoFilter@1002 : Text;
-      Team___To_doCaptionLbl@6933 : TextConst 'DEU=Team - Aufgabe;ENU=Team - To-do';
+      TaskFilter@1002 : Text;
+      Team___TaskCaptionLbl@6933 : TextConst 'DEU=Team - Aufgabe;ENU=Team - Task';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
-      To_do_DateCaptionLbl@4968 : TextConst 'DEU=Startdatum;ENU=Starting Date';
-      To_do__Date_Closed_CaptionLbl@2246 : TextConst 'DEU=Abgeschlossen am;ENU=Date Closed';
+      Task_DateCaptionLbl@4968 : TextConst 'DEU=Startdatum;ENU=Starting Date';
+      Task__Date_Closed_CaptionLbl@2246 : TextConst 'DEU=Abgeschlossen am;ENU=Date Closed';
 
     BEGIN
     END.
@@ -144,7 +144,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -172,89 +172,89 @@
         <Field Name="CurrReport_PAGENO">
           <DataField>CurrReport_PAGENO</DataField>
         </Field>
-        <Field Name="To_do__TABLECAPTION__________TodoFilter">
-          <DataField>To_do__TABLECAPTION__________TodoFilter</DataField>
+        <Field Name="Task__TABLECAPTION__________TaskFilter">
+          <DataField>Task__TABLECAPTION__________TaskFilter</DataField>
         </Field>
-        <Field Name="TodoFilter">
-          <DataField>TodoFilter</DataField>
+        <Field Name="TaskFilter">
+          <DataField>TaskFilter</DataField>
         </Field>
-        <Field Name="To_do__Team_Code_">
-          <DataField>To_do__Team_Code_</DataField>
+        <Field Name="Task__Team_Code_">
+          <DataField>Task__Team_Code_</DataField>
         </Field>
-        <Field Name="To_do__Team_Name_">
-          <DataField>To_do__Team_Name_</DataField>
+        <Field Name="Task__Team_Name_">
+          <DataField>Task__Team_Name_</DataField>
         </Field>
-        <Field Name="To_do__No__">
-          <DataField>To_do__No__</DataField>
+        <Field Name="Task__No__">
+          <DataField>Task__No__</DataField>
         </Field>
-        <Field Name="To_do_Date">
-          <DataField>To_do_Date</DataField>
+        <Field Name="Task_Date">
+          <DataField>Task_Date</DataField>
         </Field>
-        <Field Name="To_do_Type">
-          <DataField>To_do_Type</DataField>
+        <Field Name="Task_Type">
+          <DataField>Task_Type</DataField>
         </Field>
-        <Field Name="To_do_Description">
-          <DataField>To_do_Description</DataField>
+        <Field Name="Task_Description">
+          <DataField>Task_Description</DataField>
         </Field>
-        <Field Name="To_do__Contact_No__">
-          <DataField>To_do__Contact_No__</DataField>
+        <Field Name="Task__Contact_No__">
+          <DataField>Task__Contact_No__</DataField>
         </Field>
-        <Field Name="To_do__Campaign_No__">
-          <DataField>To_do__Campaign_No__</DataField>
+        <Field Name="Task__Campaign_No__">
+          <DataField>Task__Campaign_No__</DataField>
         </Field>
-        <Field Name="To_do_Status">
-          <DataField>To_do_Status</DataField>
+        <Field Name="Task_Status">
+          <DataField>Task_Status</DataField>
         </Field>
-        <Field Name="To_do_Priority">
-          <DataField>To_do_Priority</DataField>
+        <Field Name="Task_Priority">
+          <DataField>Task_Priority</DataField>
         </Field>
-        <Field Name="To_do__Salesperson_Code_">
-          <DataField>To_do__Salesperson_Code_</DataField>
+        <Field Name="Task__Salesperson_Code_">
+          <DataField>Task__Salesperson_Code_</DataField>
         </Field>
-        <Field Name="To_do__Opportunity_No__">
-          <DataField>To_do__Opportunity_No__</DataField>
+        <Field Name="Task__Opportunity_No__">
+          <DataField>Task__Opportunity_No__</DataField>
         </Field>
-        <Field Name="To_do__Date_Closed_">
-          <DataField>To_do__Date_Closed_</DataField>
+        <Field Name="Task__Date_Closed_">
+          <DataField>Task__Date_Closed_</DataField>
         </Field>
-        <Field Name="Team___To_doCaption">
-          <DataField>Team___To_doCaption</DataField>
+        <Field Name="Team___TaskCaption">
+          <DataField>Team___TaskCaption</DataField>
         </Field>
         <Field Name="CurrReport_PAGENOCaption">
           <DataField>CurrReport_PAGENOCaption</DataField>
         </Field>
-        <Field Name="To_do__No__Caption">
-          <DataField>To_do__No__Caption</DataField>
+        <Field Name="Task__No__Caption">
+          <DataField>Task__No__Caption</DataField>
         </Field>
-        <Field Name="To_do_DateCaption">
-          <DataField>To_do_DateCaption</DataField>
+        <Field Name="Task_DateCaption">
+          <DataField>Task_DateCaption</DataField>
         </Field>
-        <Field Name="To_do_TypeCaption">
-          <DataField>To_do_TypeCaption</DataField>
+        <Field Name="Task_TypeCaption">
+          <DataField>Task_TypeCaption</DataField>
         </Field>
-        <Field Name="To_do_DescriptionCaption">
-          <DataField>To_do_DescriptionCaption</DataField>
+        <Field Name="Task_DescriptionCaption">
+          <DataField>Task_DescriptionCaption</DataField>
         </Field>
-        <Field Name="To_do__Contact_No__Caption">
-          <DataField>To_do__Contact_No__Caption</DataField>
+        <Field Name="Task__Contact_No__Caption">
+          <DataField>Task__Contact_No__Caption</DataField>
         </Field>
-        <Field Name="To_do__Campaign_No__Caption">
-          <DataField>To_do__Campaign_No__Caption</DataField>
+        <Field Name="Task__Campaign_No__Caption">
+          <DataField>Task__Campaign_No__Caption</DataField>
         </Field>
-        <Field Name="To_do_StatusCaption">
-          <DataField>To_do_StatusCaption</DataField>
+        <Field Name="Task_StatusCaption">
+          <DataField>Task_StatusCaption</DataField>
         </Field>
-        <Field Name="To_do_PriorityCaption">
-          <DataField>To_do_PriorityCaption</DataField>
+        <Field Name="Task_PriorityCaption">
+          <DataField>Task_PriorityCaption</DataField>
         </Field>
-        <Field Name="To_do__Salesperson_Code_Caption">
-          <DataField>To_do__Salesperson_Code_Caption</DataField>
+        <Field Name="Task__Salesperson_Code_Caption">
+          <DataField>Task__Salesperson_Code_Caption</DataField>
         </Field>
-        <Field Name="To_do__Opportunity_No__Caption">
-          <DataField>To_do__Opportunity_No__Caption</DataField>
+        <Field Name="Task__Opportunity_No__Caption">
+          <DataField>Task__Opportunity_No__Caption</DataField>
         </Field>
-        <Field Name="To_do__Date_Closed_Caption">
-          <DataField>To_do__Date_Closed_Caption</DataField>
+        <Field Name="Task__Date_Closed_Caption">
+          <DataField>Task__Date_Closed_Caption</DataField>
         </Field>
       </Fields>
       <rd:DataSetInfo>
@@ -268,13 +268,13 @@
     <ReportSection>
       <Body>
         <ReportItems>
-          <Textbox Name="To_do__TABLECAPTION__________TodoFilter">
+          <Textbox Name="Task__TABLECAPTION__________TaskFilter">
             <KeepTogether>true</KeepTogether>
             <Paragraphs>
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!To_do__TABLECAPTION__________TodoFilter.Value)</Value>
+                    <Value>=First(Fields!Task__TABLECAPTION__________TaskFilter.Value)</Value>
                     <Style>
                       <FontSize>7pt</FontSize>
                     </Style>
@@ -286,7 +286,7 @@
             <Width>18.15cm</Width>
             <ZIndex>1</ZIndex>
             <Visibility>
-              <Hidden>=iif(Fields!TodoFilter.Value = "", True, False)</Hidden>
+              <Hidden>=iif(Fields!TaskFilter.Value = "", True, False)</Hidden>
             </Visibility>
             <DataElementOutput>NoOutput</DataElementOutput>
             <Style>
@@ -348,14 +348,14 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__No__Caption">
+                        <Textbox Name="Task__No__Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__No__Caption.Value)</Value>
+                                  <Value>=First(Fields!Task__No__Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -377,14 +377,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_DateCaption">
+                        <Textbox Name="Task_DateCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do_DateCaption.Value)</Value>
+                                  <Value>=First(Fields!Task_DateCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -406,14 +406,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_TypeCaption">
+                        <Textbox Name="Task_TypeCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do_TypeCaption.Value)</Value>
+                                  <Value>=First(Fields!Task_TypeCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -435,14 +435,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_DescriptionCaption">
+                        <Textbox Name="Task_DescriptionCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do_DescriptionCaption.Value)</Value>
+                                  <Value>=First(Fields!Task_DescriptionCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -464,14 +464,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Contact_No__Caption">
+                        <Textbox Name="Task__Contact_No__Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Contact_No__Caption.Value)</Value>
+                                  <Value>=First(Fields!Task__Contact_No__Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -493,14 +493,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Campaign_No__Caption">
+                        <Textbox Name="Task__Campaign_No__Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Campaign_No__Caption.Value)</Value>
+                                  <Value>=First(Fields!Task__Campaign_No__Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -522,14 +522,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_StatusCaption">
+                        <Textbox Name="Task_StatusCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do_StatusCaption.Value)</Value>
+                                  <Value>=First(Fields!Task_StatusCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -551,14 +551,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_PriorityCaption">
+                        <Textbox Name="Task_PriorityCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do_PriorityCaption.Value)</Value>
+                                  <Value>=First(Fields!Task_PriorityCaption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -580,14 +580,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Salesperson_Code_Caption">
+                        <Textbox Name="Task__Salesperson_Code_Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Salesperson_Code_Caption.Value)</Value>
+                                  <Value>=First(Fields!Task__Salesperson_Code_Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -609,14 +609,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Opportunity_No__Caption">
+                        <Textbox Name="Task__Opportunity_No__Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Opportunity_No__Caption.Value)</Value>
+                                  <Value>=First(Fields!Task__Opportunity_No__Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -638,14 +638,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Date_Closed_Caption">
+                        <Textbox Name="Task__Date_Closed_Caption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Date_Closed_Caption.Value)</Value>
+                                  <Value>=First(Fields!Task__Date_Closed_Caption.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -702,13 +702,13 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Team_Code_">
+                        <Textbox Name="Task__Team_Code_">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Team_Code_.Value)</Value>
+                                  <Value>=First(Fields!Task__Team_Code_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -733,13 +733,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Team_Name_">
+                        <Textbox Name="Task__Team_Name_">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=First(Fields!To_do__Team_Name_.Value)</Value>
+                                  <Value>=First(Fields!Task__Team_Name_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -805,13 +805,13 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__No__">
+                        <Textbox Name="Task__No__">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__No__.Value</Value>
+                                  <Value>=Fields!Task__No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -835,14 +835,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_Date">
+                        <Textbox Name="Task_Date">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Date.Value</Value>
+                                  <Value>=Fields!Task_Date.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>d</Format>
@@ -867,13 +867,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_Type">
+                        <Textbox Name="Task_Type">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Type.Value</Value>
+                                  <Value>=Fields!Task_Type.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -897,13 +897,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_Description">
+                        <Textbox Name="Task_Description">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Description.Value</Value>
+                                  <Value>=Fields!Task_Description.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -927,13 +927,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Contact_No__">
+                        <Textbox Name="Task__Contact_No__">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Contact_No__.Value</Value>
+                                  <Value>=Fields!Task__Contact_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -957,13 +957,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Campaign_No__">
+                        <Textbox Name="Task__Campaign_No__">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Campaign_No__.Value</Value>
+                                  <Value>=Fields!Task__Campaign_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -987,13 +987,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_Status">
+                        <Textbox Name="Task_Status">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Status.Value</Value>
+                                  <Value>=Fields!Task_Status.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1017,13 +1017,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do_Priority">
+                        <Textbox Name="Task_Priority">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do_Priority.Value</Value>
+                                  <Value>=Fields!Task_Priority.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1047,13 +1047,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Salesperson_Code_">
+                        <Textbox Name="Task__Salesperson_Code_">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Salesperson_Code_.Value</Value>
+                                  <Value>=Fields!Task__Salesperson_Code_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1077,13 +1077,13 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Opportunity_No__">
+                        <Textbox Name="Task__Opportunity_No__">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Opportunity_No__.Value</Value>
+                                  <Value>=Fields!Task__Opportunity_No__.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -1107,14 +1107,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="To_do__Date_Closed_">
+                        <Textbox Name="Task__Date_Closed_">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!To_do__Date_Closed_.Value</Value>
+                                  <Value>=Fields!Task__Date_Closed_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>d</Format>
@@ -1199,14 +1199,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Team___To_doCaption">
+                        <Textbox Name="Team___TaskCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Team___To_doCaption.Value</Value>
+                                  <Value>=Fields!Team___TaskCaption.Value</Value>
                                   <Style>
                                     <Color>#ff0000</Color>
                                   </Style>
@@ -1335,7 +1335,7 @@
                 <TablixMember>
                   <Group Name="Table1_Group">
                     <GroupExpressions>
-                      <GroupExpression>=Fields!To_do__Team_Code_.Value</GroupExpression>
+                      <GroupExpression>=Fields!Task__Team_Code_.Value</GroupExpression>
                     </GroupExpressions>
                   </Group>
                   <TablixMembers>
@@ -1401,7 +1401,7 @@
               <Width>0.45cm</Width>
               <ZIndex>5</ZIndex>
               <Visibility>
-                <Hidden>=iif(ReportItems!Team___To_doCaption.Value = "",true,false)</Hidden>
+                <Hidden>=iif(ReportItems!Team___TaskCaption.Value = "",true,false)</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style>
@@ -1432,7 +1432,7 @@
               <Width>3.25cm</Width>
               <ZIndex>4</ZIndex>
               <Visibility>
-                <Hidden>=iif(ReportItems!Team___To_doCaption.Value = "",true,false)</Hidden>
+                <Hidden>=iif(ReportItems!Team___TaskCaption.Value = "",true,false)</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style>
@@ -1487,13 +1487,13 @@
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="Team___To_doCaption1">
+            <Textbox Name="Team___TaskCaption1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=ReportItems!Team___To_doCaption.Value</Value>
+                      <Value>=ReportItems!Team___TaskCaption.Value</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <FontWeight>Bold</FontWeight>

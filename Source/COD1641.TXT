@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       AdminCredentialsRequiredErr@1001 : TextConst 'DEU=Es konnte kein öffentlicher Exchange-Ordner erstellt werden. Überprüfen Sie, ob die Anmeldeinformationen des Exchange-Administrators korrekt eingegeben wurden.;ENU=Could not create a public Exchange folder. Check if the credentials of the Exchange administrator are entered correctly.';
 
     [TryFunction]
+    [Internal]
     PROCEDURE InitializeExchangePSConnection@6();
     VAR
       NetworkCredential@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential";
@@ -34,7 +35,8 @@
         ExchangePowerShellRunner.GetCredentials(TempOfficeAdminCredentials);
         ExchangePowerShellRunner.InitializePSRunner;
 
-        NetworkCredential := NetworkCredential.NetworkCredential(TempOfficeAdminCredentials.Email,TempOfficeAdminCredentials.Password);
+        NetworkCredential := NetworkCredential.NetworkCredential(TempOfficeAdminCredentials.Email,
+                        TempOfficeAdminCredentials.GetPassword);
         ExchangeWebServicesClient.InitializeOnServer(
           TempOfficeAdminCredentials.Email,GetDomainFromEmail(TempOfficeAdminCredentials.Email),NetworkCredential);
         ExchangeWebServicesClient.ValidateCredentialsOnServer;
@@ -43,6 +45,7 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE CreatePublicFolders@4(PublicMailBoxName@1003 : Text;RootFolderName@1000 : Text;QueueFolderName@1001 : Text;StorageFolderName@1002 : Text);
     VAR
       Enum@1007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
@@ -162,6 +165,7 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE CreateEmailLoggingRules@1(QueueEmailAddress@1001 : Text;IncomingRuleName@1000 : Text;OutgoingRuleName@1002 : Text);
     BEGIN
       // Create new Transport Rule for Ingoing mail from outside organization
@@ -188,6 +192,7 @@
       ClosePSConnection;
     END;
 
+    [Internal]
     PROCEDURE ClearEmailLoggingSetup@9(VAR MarketingSetup@1000 : Record 5079);
     VAR
       ServicePassword@1001 : Record 1261;
@@ -214,6 +219,7 @@
       COMMIT;
     END;
 
+    [Internal]
     PROCEDURE SetupEmailLoggingFolderMarketingSetup@12(RootFolderName@1002 : Text;QueueFolderName@1003 : Text;StorageFolderName@1004 : Text);
     VAR
       MarketingSetup@1000 : Record 5079;
@@ -225,7 +231,8 @@
         EXIT;
 
       ExchangePowerShellRunner.GetCredentials(TempOfficeAdminCredentials);
-      NetworkCredential := NetworkCredential.NetworkCredential(TempOfficeAdminCredentials.Email,TempOfficeAdminCredentials.Password);
+      NetworkCredential := NetworkCredential.NetworkCredential(TempOfficeAdminCredentials.Email,
+                        TempOfficeAdminCredentials.GetPassword);
       ExchangeWebServicesClient.InitializeOnServer(
         TempOfficeAdminCredentials.Email,GetDomainFromEmail(TempOfficeAdminCredentials.Email),
         NetworkCredential);
@@ -241,16 +248,19 @@
       MarketingSetup.SetStorageFolder(TempExchangeFolder);
     END;
 
+    [External]
     PROCEDURE GetDomainFromEmail@2(Email@1000 : Text) : Text;
     BEGIN
       EXIT(DELSTR(Email,1,STRPOS(Email,'@')));
     END;
 
+    [External]
     PROCEDURE SetDeployCredentials@3(Username@1000 : Text[80];Password@1001 : Text[30]);
     BEGIN
       ExchangePowerShellRunner.SetCredentials(Username,Password);
     END;
 
+    [External]
     PROCEDURE CreateEmailLoggingJobQueueSetup@26();
     VAR
       JobQueueEntry@1001 : Record 472;
@@ -260,6 +270,7 @@
         JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"Email Logging Context Adapter",CREATEDATETIME(TODAY,TIME + 60000),10);
     END;
 
+    [Internal]
     PROCEDURE ClosePSConnection@5();
     BEGIN
       IF Initialized THEN

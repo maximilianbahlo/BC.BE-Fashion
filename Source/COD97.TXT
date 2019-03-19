@@ -2,16 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=38;
     OnRun=VAR
             Vend@1001 : Record 23;
+            PurchCommentLine@1005 : Record 43;
             PrepmtMgt@1003 : Codeunit 441;
+            RecordLinkManagement@1004 : Codeunit 447;
+            PurchCalcDiscByType@1006 : Codeunit 66;
             ShouldRedistributeInvoiceAmount@1000 : Boolean;
           BEGIN
             TESTFIELD("Document Type","Document Type"::"Blanket Order");
@@ -104,8 +107,11 @@
                   PurchOrderLine."Shortcut Dimension 2 Code" := PurchBlanketOrderLine."Shortcut Dimension 2 Code";
                   PurchOrderLine."Dimension Set ID" := PurchBlanketOrderLine."Dimension Set ID";
                   PurchOrderLine.DefaultDeferralCode;
-                  IF IsPurchOrderLineToBeInserted(PurchOrderLine) THEN
+                  IF IsPurchOrderLineToBeInserted(PurchOrderLine) THEN BEGIN
+                    OnBeforeInsertPurchOrderLine(PurchOrderLine,PurchOrderHeader,PurchBlanketOrderLine,Rec);
                     PurchOrderLine.INSERT;
+                    OnAfterPurchOrderLineInsert(PurchOrderLine);
+                  END;
 
                   IF PurchBlanketOrderLine."Qty. to Receive" <> 0 THEN BEGIN
                     PurchBlanketOrderLine.VALIDATE("Qty. to Receive",0);
@@ -119,7 +125,11 @@
               PurchOrderHeader.MODIFY;
             END;
 
-            CopyCommentsFromBlanketToOrder(Rec);
+            IF PurchSetup."Copy Comments Blanket to Order" THEN BEGIN
+              PurchCommentLine.CopyComments(
+                PurchCommentLine."Document Type"::"Blanket Order",PurchOrderHeader."Document Type","No.",PurchOrderHeader."No.");
+              RecordLinkManagement.CopyLinks(Rec,PurchOrderHeader);
+            END;
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               PurchCalcDiscByType.ResetRecalculateInvoiceDisc(PurchOrderHeader);
@@ -135,16 +145,13 @@
       PurchBlanketOrderLine@1003 : Record 39;
       PurchOrderHeader@1004 : Record 38;
       PurchOrderLine@1005 : Record 39;
-      PurchCommentLine@1006 : Record 43;
-      PurchCommentLine2@1007 : Record 43;
       PurchSetup@1008 : Record 312;
       PurchLine@1009 : Record 39;
       ReservePurchLine@1010 : Codeunit 99000834;
-      PurchCalcDiscByType@1011 : Codeunit 66;
       QuantityOnOrders@1012 : Decimal;
       Text002@1002 : TextConst 'DEU=Es gibt nichts zu erstellen.;ENU=There is nothing to create.';
 
-    LOCAL PROCEDURE CreatePurchHeader@5(PurchHeader@1000 : Record 38;PrepmtPercent@1001 : Decimal);
+    LOCAL PROCEDURE CreatePurchHeader@3(PurchHeader@1000 : Record 38;PrepmtPercent@1001 : Decimal);
     BEGIN
       WITH PurchHeader DO BEGIN
         PurchOrderHeader := PurchHeader;
@@ -169,6 +176,7 @@
         PurchOrderHeader.VALIDATE("Posting Date");
 
         PurchOrderHeader."Prepayment %" := PrepmtPercent;
+        OnBeforeInsertPurchOrderHeader(PurchOrderHeader,PurchHeader);
         PurchOrderHeader.MODIFY;
       END;
     END;
@@ -185,6 +193,7 @@
       TempPurchLine."Qty. Invoiced (Base)" := 0;
     END;
 
+    [External]
     PROCEDURE GetPurchOrderHeader@2(VAR PurchHeader@1000 : Record 38);
     BEGIN
       PurchHeader := PurchOrderHeader;
@@ -201,22 +210,19 @@
           PurchOrderLine."Document Type",PurchOrderLine."Document No.",PurchOrderLine."Attached to Line No."));
     END;
 
-    LOCAL PROCEDURE CopyCommentsFromBlanketToOrder@3(BlanketOrderPurchaseHeader@1000 : Record 38);
-    VAR
-      RecordLinkManagement@1001 : Codeunit 447;
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchOrderLineInsert@8(VAR PurchaseLine@1000 : Record 39);
     BEGIN
-      IF PurchSetup."Copy Comments Blanket to Order" THEN BEGIN
-        PurchCommentLine.SETRANGE("Document Type",PurchCommentLine."Document Type"::"Blanket Order");
-        PurchCommentLine.SETRANGE("No.",BlanketOrderPurchaseHeader."No.");
-        IF PurchCommentLine.FINDSET THEN
-          REPEAT
-            PurchCommentLine2 := PurchCommentLine;
-            PurchCommentLine2."Document Type" := PurchOrderHeader."Document Type";
-            PurchCommentLine2."No." := PurchOrderHeader."No.";
-            PurchCommentLine2.INSERT;
-          UNTIL PurchCommentLine.NEXT = 0;
-        RecordLinkManagement.CopyLinks(BlanketOrderPurchaseHeader,PurchOrderHeader);
-      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchOrderHeader@6(VAR PurchOrderHeader@1000 : Record 38;BlanketOrderPurchHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchOrderLine@7(VAR PurchOrderLine@1000 : Record 39;PurchOrderHeader@1001 : Record 38;BlanketOrderPurchLine@1002 : Record 39;BlanketOrderPurchHeader@1003 : Record 38);
+    BEGIN
     END;
 
     BEGIN

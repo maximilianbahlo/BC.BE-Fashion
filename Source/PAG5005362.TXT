@@ -2,32 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN7.05,INV;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    Editable=No;
     CaptionML=[DEU=Geb. Inventurerfassung;
                ENU=Posted Phys. Invt. Recording];
     InsertAllowed=No;
-    DeleteAllowed=No;
-    ModifyAllowed=No;
     SourceTable=Table5005356;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -79,64 +64,64 @@
                            ENU=General] }
 
     { 1140014;2;Field     ;
-                ToolTipML=[DEU=Enthält die Bestellnummer der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Order No. of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt die Bestellnummer der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Order No. of the table physical inventory recording header.];
                 SourceExpr="Order No.";
                 Editable=FALSE }
 
     { 1140016;2;Field     ;
-                ToolTipML=[DEU=Enthält die Erfassungsnr. der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Recording No. of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt die Erfassungsnr. der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Recording No. of the table physical inventory recording header.];
                 SourceExpr="Recording No.";
                 Editable=FALSE }
 
     { 1140019;2;Field     ;
-                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Description of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt die Beschreibung der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Description of the table physical inventory recording header.];
                 SourceExpr=Description;
                 Editable=FALSE }
 
     { 1140012;2;Field     ;
-                ToolTipML=[DEU=Enthält den Lagerortcode der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Location Code of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt den Lagerortcode der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Location Code of the table physical inventory recording header.];
                 SourceExpr="Location Code";
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 1140002;2;Field     ;
-                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Person Responsible of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt die verantwortliche Person der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Person Responsible of the table physical inventory recording header.];
                 SourceExpr="Person Responsible";
                 Editable=FALSE }
 
     { 1140010;2;Field     ;
-                ToolTipML=[DEU=Enthält den Status der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Status of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt den Status der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Status of the table physical inventory recording header.];
                 SourceExpr=Status;
                 Importance=Promoted;
                 Editable=FALSE }
 
     { 1140008;2;Field     ;
-                ToolTipML=[DEU=Enthält "Erfasst von" der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Person Recorded of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt den Wert von "Erfasst von" der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Person Recorded of the table physical inventory recording header.];
                 SourceExpr="Person Recorded";
                 Editable=FALSE }
 
     { 1140004;2;Field     ;
-                ToolTipML=[DEU=Enthält das Erfassungsdatum der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Date Recorded of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt das Erfassungsdatum der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Date Recorded of the table physical inventory recording header.];
                 SourceExpr="Date Recorded";
                 Editable=FALSE }
 
     { 1140006;2;Field     ;
-                ToolTipML=[DEU=Enthält die Erfassungszeit der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Time Recorded of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt die Erfassungszeit der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Time Recorded of the table physical inventory recording header.];
                 SourceExpr="Time Recorded";
                 Editable=FALSE }
 
     { 1140021;2;Field     ;
-                ToolTipML=[DEU=Enthält "Erfassung ohne Auftrag erlaubt" der Tabelle "Inventurerfassungskopf".;
-                           ENU=Contains the Recording without order permit of the table physical inventory recording header.];
+                ToolTipML=[DEU=Gibt den Wert von "Erfassung ohne Auftrag erlaubt" der Tabelle "Inventurerfassungskopf" an.;
+                           ENU=Specifies the Recording without order permit of the table physical inventory recording header.];
                 SourceExpr="Recording without order permit";
                 Editable=FALSE }
 
@@ -161,9 +146,6 @@
       PrintDocumentComfort@1140000 : Codeunit 5005396;
 
     BEGIN
-    {
-      Fashion INV
-    }
     END.
   }
 }

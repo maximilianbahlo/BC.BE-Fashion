@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -83,6 +83,7 @@
         RecordLink.MODIFYALL(Notify,FALSE);
     END;
 
+    [External]
     PROCEDURE CopyLinks@20(FromRecord@1000 : Variant;ToRecord@1001 : Variant);
     VAR
       RecRefTo@1002 : RecordRef;

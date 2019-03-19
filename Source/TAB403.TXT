@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
     VAR
       Text001@1000 : TextConst 'DEU=Sie haben aus dem Feld %1 die Angabe %2 entfernt. Möchten Sie die Feldauswahlen löschen?;ENU=You have changed the %1 field to no longer be %2. Do you want to remove the field selections?';
 
+    [External]
     PROCEDURE DelChangeLogFields@1(InsModDel@1000 : Integer);
     VAR
       ChangeLogSetupField@1001 : Record 404;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID der Benachrichtigung an.;
                            ENU=Specifies the ID of the notification entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ID;
                 Visible=FALSE }
 

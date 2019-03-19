@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,7 +81,13 @@
                                                               ENU=Location Code] }
     { 15  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
                                                               ENU=County] }
-    { 102 ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 102 ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 103 ;   ;Home Page           ;Text90        ;ExtendedDatatype=URL;

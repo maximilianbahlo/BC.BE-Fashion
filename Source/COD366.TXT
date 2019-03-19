@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=81;
     OnRun=BEGIN
+            OnBeforeOnRun(Rec);
+
             GenJnlLine2 := Rec;
             "Account Type" := GenJnlLine2."Bal. Account Type";
             "Account No." := GenJnlLine2."Bal. Account No.";
@@ -60,9 +62,8 @@
               "Source Curr. VAT Base Amount" := "VAT Base Amount";
               "Source Curr. VAT Amount" := "VAT Amount";
             END;
-            // gbedv EA -------------------------------------------------- BEGIN
-            "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
-            // gbedv EA -------------------------------------------------- END
+
+            OnAfterOnRun(Rec,GenJnlLine2);
           END;
 
   }
@@ -71,16 +72,17 @@
     VAR
       GenJnlLine2@1000 : Record 81;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterOnRun@2(VAR GenJournalLine@1000 : Record 81;GenJournalLine2@1001 : Record 81);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@1(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

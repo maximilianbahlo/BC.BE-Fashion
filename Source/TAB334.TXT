@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -157,6 +157,7 @@
       GLSetup@1018 : Record 98;
       HasGLSetup@1019 : Boolean;
 
+    [External]
     PROCEDURE ParsePeriodFormula@26(FormulaExpression@1002 : Code[20];VAR Steps@1001 : Integer;VAR Type@1006 : ' ,Period,Fiscal Year';VAR RangeFromType@1009 : 'Int,CP,LP';VAR RangeToType@1008 : 'Int,CP,LP';VAR RangeFromInt@1003 : Integer;VAR RangeToInt@1000 : Integer);
     VAR
       OldLanguageID@1004 : Integer;
@@ -356,6 +357,7 @@
       EXIT(Token);
     END;
 
+    [Internal]
     PROCEDURE LookUpDimFilter@57(DimNo@1000 : Integer;VAR Text@1001 : Text[250]) : Boolean;
     VAR
       DimVal@1002 : Record 349;
@@ -477,6 +479,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPeriodName@9() : Code[10];
     BEGIN
       EXIT(Text002);

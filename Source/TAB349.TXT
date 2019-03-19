@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
                  CostAccMgt.UpdateCostCenterFromDim(Rec,Rec,0);
                  CostAccMgt.UpdateCostObjectFromDim(Rec,Rec,0);
                END;
+
+               SetLastModifiedDateTime;
              END;
 
     OnModify=BEGIN
@@ -26,6 +28,8 @@
                  CostAccMgt.UpdateCostCenterFromDim(Rec,xRec,1);
                  CostAccMgt.UpdateCostObjectFromDim(Rec,xRec,1);
                END;
+
+               SetLastModifiedDateTime;
              END;
 
     OnDelete=BEGIN
@@ -64,6 +68,8 @@
                  CostAccMgt.UpdateCostCenterFromDim(Rec,xRec,3);
                  CostAccMgt.UpdateCostObjectFromDim(Rec,xRec,3);
                END;
+
+               SetLastModifiedDateTime;
              END;
 
     CaptionML=[DEU=Dimensionswert;
@@ -136,6 +142,10 @@
                                                    CaptionML=[DEU=Dimensionswert-ID;
                                                               ENU=Dimension Value ID];
                                                    Editable=No }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 8001;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time] }
   }
   KEYS
   {
@@ -164,6 +174,7 @@
       CostAccMgt@1007 : Codeunit 1100;
       Text006@1006 : TextConst 'DEU=Der Wert von ''%1'' kann nicht geändert werden.;ENU=You cannot change the value of %1.';
 
+    [External]
     PROCEDURE CheckIfDimValueUsed@1() : Boolean;
     BEGIN
       DimSetEntry.SETCURRENTKEY("Dimension Value ID");
@@ -460,7 +471,8 @@
       END;
     END;
 
-    PROCEDURE LookUpDimFilter@57(Dim@1000 : Code[20];VAR Text@1001 : Text[1024]) : Boolean;
+    [External]
+    PROCEDURE LookUpDimFilter@57(Dim@1000 : Code[20];VAR Text@1001 : Text) : Boolean;
     VAR
       DimVal@1002 : Record 349;
       DimValList@1003 : Page 560;
@@ -477,6 +489,7 @@
       EXIT(FALSE)
     END;
 
+    [External]
     PROCEDURE LookupDimValue@24(DimCode@1000 : Code[20];VAR DimValueCode@1001 : Code[20]);
     VAR
       DimValue@1003 : Record 349;
@@ -518,6 +531,11 @@
         ELSE
           EXIT(0);
       END;
+    END;
+
+    LOCAL PROCEDURE SetLastModifiedDateTime@39();
+    BEGIN
+      "Last Modified Date Time" := CURRENTDATETIME;
     END;
 
     BEGIN

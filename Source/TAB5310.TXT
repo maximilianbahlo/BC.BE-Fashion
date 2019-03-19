@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
       OSynchSetupMgt@1000 : Codeunit 5300;
       Text001@1001 : TextConst 'DEU=Diese Sammlung kann nicht synchronisiert werden, weil die Relation zwischen dieser Sammlung und der abhängigen Einheit ''%1'' nicht definiert wurde.;ENU=This collection cannot be synchronized because the relation between this collection and the dependent entity %1 was not defined.';
 
+    [External]
     PROCEDURE CheckOSynchEntity@3();
     VAR
       OSynchEntityElement@1000 : Record 5301;
@@ -98,6 +99,7 @@
         UNTIL OSynchDependency.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetTableNo@2();
     VAR
       OSynchEntityElement@1000 : Record 5301;

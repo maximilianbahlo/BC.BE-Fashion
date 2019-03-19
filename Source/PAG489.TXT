@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP11.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -55,12 +55,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer für die Kontenschemaspalte an.;
                            ENU=Specifies the line number for the account schedule column.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Kontenschemaspalte an.;
-                           ENU=Specifies a number for the account schedule column.];
+                ToolTipML=[DEU=Gibt eine Nummer für die Spalte in der Analyseansicht an.;
+                           ENU=Specifies a number for the column in the analysis view.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Column No." }
 
@@ -68,23 +69,11 @@
                 ToolTipML=[DEU=Legt einen Kopf für die Spalte fest.;
                            ENU=Specifies a header for the column.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Column Header";
-                OnAssistEdit=VAR
-                               "+++OPplus+++"@5157803 : Integer;
-                               OPplusAnalysisSetup@5157802 : Record 5157882;
-                             BEGIN
-                               // gbedv TAX -------------------------------------------------- BEGIN
-                               IF OPPLicenseInfo.IsAnalysis THEN
-                                 OPplusAnalysisSetup.ShowColumnLayoutText
-                               ELSE
-                                 ERROR(Text5157850);
-                               // gbedv TAX -------------------------------------------------- END
-                             END;
-                              }
+                SourceExpr="Column Header" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Spaltentyp für die Kontenschemaspalte an.;
-                           ENU=Specifies the column type for the account schedule column.];
+                ToolTipML=[DEU=Gibt die Analysespaltenart an, die bestimmt, wie die Beträge in der Spalte berechnet werden.;
+                           ENU=Specifies the analysis column type, which determines how the amounts in the column are calculated.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Column Type" }
 
@@ -120,7 +109,7 @@
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Periodenformel an, die angibt, welche Buchhaltungsperioden zur Berechnung der Beträge in dieser Spalte verwendet werden sollen.;
-                           ENU=Specifies a period formula that specifies the accounting periods that you want to use to calculate the amount in this column.];
+                           ENU=Specifies a period formula that specifies the accounting periods you want to use to calculate the amount in this column.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Comparison Period Formula";
                 Visible=FALSE }
@@ -147,6 +136,7 @@
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Konzernmandantenbeträge in dieser Spalte summiert werden.;
                            ENU=Specifies which business unit amounts will be totaled in this column.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Business Unit Totaling";
                 Visible=FALSE }
 
@@ -197,6 +187,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Kostenstellenbeträge in dieser Spalte summiert werden.;
                            ENU=Specifies which cost center amounts will be totaled in this column.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Center Totaling";
                 Visible=FALSE;
                 OnLookup=VAR
@@ -209,6 +200,7 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, welche Kostenträgerbeträge in dieser Spalte summiert werden.;
                            ENU=Specifies which cost object amounts will be totaled in this column.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="Cost Object Totaling";
                 Visible=FALSE;
                 OnLookup=VAR
@@ -238,9 +230,6 @@
       AccSchedManagement@1000 : Codeunit 8;
       CurrentColumnName@1001 : Code[10];
       DimCaptionsInitialized@1005 : Boolean;
-      Text5157850@5157802 : TextConst 'DEU=Das OPplus Modul Bilanz und Umsatzsteuer ist nicht lizenziert.;ENU=The OPplus Granule Trial Balance and VAT is not licensed.';
-      "+++OPplus+++"@5157804 : Integer;
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
 
     LOCAL PROCEDURE CurrentColumnNameOnAfterValida@19064415();
     BEGIN
@@ -249,21 +238,13 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SetColumnLayoutName@1(NewColumnName@1000 : Code[10]);
     BEGIN
       CurrentColumnName := NewColumnName;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      BM   01.11.08   Balance Module
-      -----------------------------------------------------
-    }
     END.
   }
 }

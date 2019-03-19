@@ -2,22 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Angebote;
-               ENU=Microsoft Dynamics CRM Quotes];
+    CaptionML=[DEU=Angebote - Microsoft Dynamics 365 for Sales;
+               ENU=Quotes - Microsoft Dynamics 365 for Sales];
     InsertAllowed=No;
     LinksAllowed=No;
     SourceTable=Table5351;
     SourceTableView=SORTING(Name);
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Berichte,Dynamics CRM;
-                                ENU=New,Process,Reports,Dynamics CRM];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dynamics 365 for Sales;
+                                ENU=New,Process,Report,Dynamics 365 for Sales];
     OnInit=BEGIN
              CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
            END;
@@ -28,14 +28,14 @@
                       ActionContainerType=RelatedInformation }
       { 10      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM] }
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales] }
       { 9       ;2   ;Action    ;
                       Name=CRMGoToQuote;
                       CaptionML=[DEU=Angebot;
                                  ENU=Quote];
-                      ToolTipML=[DEU=Öffnet das ausgewählte Dynamics CRM-Angebot.;
-                                 ENU=Open the selected Dynamics CRM quote.];
+                      ToolTipML=[DEU=Öffnet das ausgewählte Dynamics 365 for Sales-Angebot.;
+                                 ENU=Open the selected Dynamics 365 for Sales quote.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=CoupledQuote;
@@ -68,6 +68,8 @@
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 OptionCaptionML=[DEU=Entwurf,Aktiv,Gewonnen,Geschlossen;
                                  ENU=Draft,Active,Won,Closed];
                 ApplicationArea=#Suite;
@@ -76,6 +78,8 @@
     { 5   ;2   ;Field     ;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TotalAmount }
 

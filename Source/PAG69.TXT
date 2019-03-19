@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,18 +25,21 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer des Angebots, Auftrags, der Rechnung oder der Gutschrift an, auf die sich die Bemerkung bezieht.;
-                           ENU=Specifies the document number of the quote, order, invoice, or credit memo to which the comment applies.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
                            ENU=Specifies the date the comment was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Date }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die eigentliche Bemerkung an.;
                            ENU=Specifies the comment itself.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Comment }
 
   }

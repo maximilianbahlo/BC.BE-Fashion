@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,11 +29,11 @@
             ICInboxDocDim@1023 : Record 442;
             ICInboxOutboxMgt@1015 : Codeunit 427;
             FileMgt@1028 : Codeunit 419;
+            PermissionManager@1005 : Codeunit 9002;
             ICOutboxImpExpXML@1003 : XMLport 12;
             IStr@1000 : InStream;
             IFile@1002 : File;
             FileName@1001 : Text;
-            FileNameFilter@1006 : Text;
             FromICPartnerCode@1016 : Code[20];
             ToICPartnerCode@1026 : Code[20];
             NewTableID@1024 : Integer;
@@ -42,14 +42,13 @@
             CompanyInfo.TESTFIELD("IC Partner Code");
             IF ClientFileName = '' THEN BEGIN
               IF CompanyInfo."IC Inbox Type" = CompanyInfo."IC Inbox Type"::"File Location" THEN
-                FileNameFilter := FileMgt.CombinePath(CompanyInfo."IC Inbox Details",'*.xml');
+                ClientFileName := FileMgt.CombinePath(CompanyInfo."IC Inbox Details",'*.xml');
+              FileName := FileMgt.UploadFile(STRSUBSTNO(SelectFileMsg,TABLECAPTION),ClientFileName);
+            END ELSE
+              FileName := FileMgt.UploadFileSilent(ClientFileName);
 
-              ClientFileName :=
-                FileMgt.OpenFileDialog(STRSUBSTNO(SelectFileMsg,TABLECAPTION),FileNameFilter,'');
-              IF ClientFileName = '' THEN
-                ERROR(EnterFileNameErr);
-            END;
-            FileName := FileMgt.UploadFileSilent(ClientFileName);
+            IF FileName = '' THEN
+              ERROR(EnterFileNameErr);
 
             IFile.OPEN(FileName);
             IFile.CREATEINSTREAM(IStr);
@@ -149,7 +148,8 @@
                   UNTIL TempICDocDim.NEXT = 0;
               UNTIL TempICOutboxTrans.NEXT = 0;
 
-            FileMgt.MoveAndRenameClientFile(ClientFileName,FileMgt.GetFileName(ClientFileName),ArchiveTok);
+            IF NOT PermissionManager.SoftwareAsAService THEN
+              FileMgt.MoveAndRenameClientFile(ClientFileName,FileMgt.GetFileName(ClientFileName),ArchiveTok);
           END;
 
   }
@@ -162,6 +162,7 @@
       EnterFileNameErr@1004 : TextConst 'DEU=Geben Sie den Dateinamen ein.;ENU=Enter the file name.';
       ClientFileName@1003 : Text;
 
+    [External]
     PROCEDURE SetFileName@1(NewFileName@1000 : Text);
     BEGIN
       ClientFileName := NewFileName;

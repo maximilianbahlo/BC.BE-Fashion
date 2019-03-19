@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -59,12 +59,16 @@
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Funktionsname;
                            ENU=Function Name];
+                ToolTipML=[DEU=Gibt den Namen der Funktion an.;
+                           ENU=Specifies the name of the function.];
                 ApplicationArea=#All;
                 SourceExpr="Function Name" }
 
     { 7   ;2   ;Field     ;
                 CaptionML=[DEU=Zeilennr.;
                            ENU=Line No.];
+                ToolTipML=[DEU=Gibt die Zeilennummer des Funktionsaufrufs an, der zu der aktuellen Codezeile geführt hat.;
+                           ENU=Specifies the line number of the function call that led to the current line of code.];
                 ApplicationArea=#All;
                 SourceExpr="Line No." }
 
@@ -75,11 +79,13 @@
       CurrentCallstack@1000 : Record 2000000101;
       Update@1001 : Boolean;
 
+    [Internal]
     PROCEDURE GetCurrentCallstack@1(VAR CurrentCallstackRec@1000 : Record 2000000101);
     BEGIN
       CurrentCallstackRec := CurrentCallstack;
     END;
 
+    [External]
     PROCEDURE ResetCallstackToTop@2();
     BEGIN
       IF CurrentCallstack.ID <> 1 THEN BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,8 +41,10 @@
       InternalErr@1028 : TextConst 'DEU=Der Remoteservice hat folgende Fehlermeldung zurückgegeben:\\;ENU=The remote service has returned the following error message:\\';
       GlobalSkipCheckHttps@1018 : Boolean;
       GlobalProgressDialogEnabled@1023 : Boolean;
+      InvalidTokenFormatErr@1025 : TextConst 'DEU=Das Token muss im kompakten Serialisierungsformat JWS oder JWE vorliegen.;ENU=The token must be in JWS or JWE Compact Serialization Format.';
 
     [TryFunction]
+    [Internal]
     PROCEDURE SendRequestToWebService@17();
     VAR
       WebRequestHelper@1000 : Codeunit 1299;
@@ -75,8 +77,6 @@
         GlobalTimeout := 600000;
       HttpWebRequest.Timeout := GlobalTimeout;
       HttpWebRequest.AutomaticDecompression := DecompressionMethods.GZip;
-
-      OnAfterCreateWebRequest(HttpWebRequest);
     END;
 
     LOCAL PROCEDURE CreateSoapRequest@2(RequestOutStream@1000 : OutStream;BodyContentInStream@1004 : InStream;Username@1003 : Text;Password@1005 : Text);
@@ -165,11 +165,13 @@
       TraceLogXmlDocToTempFile(ResponseBodyXMLDoc,'ResponseBodyContent');
     END;
 
+    [Internal]
     PROCEDURE GetResponseContent@22(VAR ResponseBodyInStream@1000 : InStream);
     BEGIN
       ResponseBodyTempBlob.Blob.CREATEINSTREAM(ResponseBodyInStream);
     END;
 
+    [Internal]
     PROCEDURE ProcessFaultResponse@15(SupportInfo@1001 : Text);
     VAR
       WebRequestHelper@1002 : Codeunit 1299;
@@ -202,6 +204,7 @@
       ERROR(ErrorText);
     END;
 
+    [External]
     PROCEDURE SetGlobals@10(RequestBodyInStream@1000 : InStream;URL@1001 : Text;Username@1002 : Text;Password@1003 : Text);
     BEGIN
       GlobalRequestBodyInStream := RequestBodyInStream;
@@ -217,6 +220,7 @@
       TraceLogEnabled := FALSE;
     END;
 
+    [External]
     PROCEDURE SetTimeout@7(NewTimeout@1000 : Integer);
     BEGIN
       GlobalTimeout := NewTimeout;
@@ -250,24 +254,82 @@
         Trace.LogXmlDocToTempFile(XmlDoc,Name);
     END;
 
+    [External]
     PROCEDURE SetTraceMode@1(NewTraceMode@1000 : Boolean);
     BEGIN
       TraceLogEnabled := NewTraceMode;
     END;
 
+    [External]
     PROCEDURE DisableHttpsCheck@13();
     BEGIN
       GlobalSkipCheckHttps := TRUE;
     END;
 
+    [External]
     PROCEDURE DisableProgressDialog@18();
     BEGIN
       GlobalProgressDialogEnabled := FALSE;
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnAfterCreateWebRequest@16(VAR HttpWebRequest@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest");
+    [External]
+    PROCEDURE HasJWTExpired@5(JsonWebToken@1000 : Text) : Boolean;
+    VAR
+      WebTokenAsJson@1001 : Text;
     BEGIN
+      IF JsonWebToken = '' THEN
+        EXIT(TRUE);
+      IF NOT GetTokenDetailsAsJson(JsonWebToken,WebTokenAsJson) THEN
+        ERROR(InvalidTokenFormatErr);
+      EXIT(GetTokenDateTimeValue(WebTokenAsJson,'exp') < CURRENTDATETIME);
+    END;
+
+    [External]
+    PROCEDURE GetTokenValue@6(WebTokenAsJson@1000 : Text;ClaimType@1001 : Text) : Text;
+    VAR
+      JSONManagement@1002 : Codeunit 5459;
+      JObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      ClaimValue@1003 : Text;
+    BEGIN
+      JSONManagement.InitializeObject(WebTokenAsJson);
+      JSONManagement.GetJSONObject(JObject);
+      IF JSONManagement.GetStringPropertyValueFromJObjectByName(JObject,ClaimType,ClaimValue) THEN
+        EXIT(ClaimValue);
+    END;
+
+    [External]
+    PROCEDURE GetTokenDateTimeValue@8(WebTokenAsJson@1001 : Text;ClaimType@1000 : Text) : DateTime;
+    VAR
+      TypeHelper@1003 : Codeunit 10;
+      Timestamp@1002 : Decimal;
+    BEGIN
+      IF NOT EVALUATE(Timestamp,GetTokenValue(WebTokenAsJson,ClaimType)) THEN
+        EXIT;
+      EXIT(TypeHelper.EvaluateUnixTimestamp(Timestamp));
+    END;
+
+    [TryFunction]
+    [External]
+    PROCEDURE GetTokenDetailsAsJson@19(JsonWebToken@1000 : Text;VAR WebTokenAsJson@1006 : Text);
+    VAR
+      JSONManagement@1005 : Codeunit 5459;
+      JwtSecurityTokenHandler@1004 : DotNet "'System.IdentityModel.Tokens.Jwt'.System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler";
+      JwtSecurityToken@1003 : DotNet "'System.IdentityModel.Tokens.Jwt'.System.IdentityModel.Tokens.Jwt.JwtSecurityToken";
+      Claim@1002 : DotNet "'mscorlib'.System.Security.Claims.Claim";
+      JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+    BEGIN
+      IF JsonWebToken = '' THEN
+        EXIT;
+
+      JwtSecurityTokenHandler := JwtSecurityTokenHandler.JwtSecurityTokenHandler;
+      JwtSecurityToken := JwtSecurityTokenHandler.ReadToken(JsonWebToken);
+
+      JSONManagement.InitializeEmptyObject;
+      JSONManagement.GetJSONObject(JObject);
+      FOREACH Claim IN JwtSecurityToken.Claims DO
+        JSONManagement.AddJPropertyToJObject(JObject,Claim.Type,Claim.Value);
+
+      WebTokenAsJson := JObject.ToString;
     END;
 
     BEGIN

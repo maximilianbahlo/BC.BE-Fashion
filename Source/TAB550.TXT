@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -204,6 +204,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE LookUpItemFilter@57(VAR Text@1001 : Text[250]) : Boolean;
     VAR
       Item@1000 : Record 27;
@@ -219,6 +220,7 @@
       EXIT(FALSE)
     END;
 
+    [External]
     PROCEDURE LookUpResourceFilter@1(VAR Text@1001 : Text[250]) : Boolean;
     VAR
       Resource@1000 : Record 156;
@@ -234,6 +236,7 @@
       EXIT(FALSE)
     END;
 
+    [Internal]
     PROCEDURE LookUpGLAccountFilter@2(VAR Text@1001 : Text[250]) : Boolean;
     VAR
       GLAccount@1000 : Record 15;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -198,6 +198,7 @@
       ServStatusPrioritySetup@1003 : Record 5928;
       Text002@1004 : TextConst 'DEU=%1 %2 kann nicht gelöscht werden, weil wenigstens ein(e) %3 mit %1 vorhanden ist.;ENU=You cannot delete the %1 %2 because there is at least one %3 that has this %1.';
 
+    [External]
     PROCEDURE ReturnStatusCode@2(RepairStatus2@1000 : Record 5927) : Code[10];
     VAR
       RepairStatus@1001 : Record 5927;

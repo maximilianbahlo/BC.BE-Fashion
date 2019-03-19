@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,7 @@
       Text001@1000 : TextConst 'DEU=Durch Einfügen von Standardwerten wird die aktuelle Einrichtung gelöscht.\Möchten Sie den Vorgang fortsetzen?;ENU=Inserting default values will delete your current setup.\Do you wish to continue?';
       Text002@1001 : TextConst 'DEU=Adressparameter dürfen in der Wegbeschreibungs-URL nur zweimal vorkommen. Überprüfen Sie die Verwendung von ''{%1}''.;ENU=Address parameters must only occur twice in the Directions URL. Validate the use of {%1}.';
 
+    [External]
     PROCEDURE InsertDefaults@1();
     VAR
       OnlineMapParameterSetup@1001 : Record 801;

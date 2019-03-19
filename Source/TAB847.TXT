@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,8 @@
     { 16  ;   ;Overdue             ;Boolean       ;CaptionML=[DEU=Überfällig;
                                                               ENU=Overdue];
                                                    Editable=No }
+    { 17  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
     { 21  ;   ;Payment Discount    ;Decimal       ;CaptionML=[DEU=Skonto;
                                                               ENU=Payment Discount] }
     { 22  ;   ;Associated Entry No.;Integer       ;CaptionML=[DEU=Verknüpfte lfd. Nr.;
@@ -128,6 +130,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE ShowDimensions@1001();
     VAR
       DimMgt@1000 : Codeunit 408;
@@ -135,6 +138,7 @@
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
     END;
 
+    [External]
     PROCEDURE DrillDownOnEntries@5(VAR CashFlowForecast@1000 : Record 840);
     VAR
       CFForecastEntry@1002 : Record 847;
@@ -147,6 +151,7 @@
       PAGE.RUN(0,CFForecastEntry);
     END;
 
+    [Internal]
     PROCEDURE ShowSource@3(ShowDocument@1001 : Boolean);
     VAR
       CFManagement@1000 : Codeunit 841;

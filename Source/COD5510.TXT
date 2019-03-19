@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
       Text004@1011 : TextConst 'DEU=Produktions Buch.-Blatt;ENU=Production Journal';
       Text005@1016 : TextConst 'DEU=%1 %2 für Arbeitsgang %3 ist gesperrt und deshalb wird keine Journalzeile für diesen Arbeitsgang erstellt.;ENU=%1 %2 for operation %3 is blocked and therefore, no journal line is created for this operation.';
 
+    [External]
     PROCEDURE Handling@7(ProdOrder@1001 : Record 5405;ActualLineNo@1003 : Integer);
     VAR
       ProductionJnl@1002 : Page 5510;
@@ -58,6 +59,7 @@
       DeleteJnlLines(ToTemplateName,ToBatchName,ProdOrder."No.",ActualLineNo);
     END;
 
+    [External]
     PROCEDURE CreateJnlLines@1(ProdOrder@1005 : Record 5405;ProdOrderLineNo@1006 : Integer);
     VAR
       ItemJnlLine@1003 : Record 83;
@@ -141,6 +143,7 @@
         UNTIL ProdOrderComp.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RoutingLinkValid@6(ProdOrderComp@1000 : Record 5407;ProdOrderLine@1002 : Record 5406) : Boolean;
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
@@ -206,8 +209,7 @@
         IF "Bin Code" <> '' THEN
           ItemJnlLine."Bin Code" := "Bin Code";
 
-        // ItemJnlLine."Variant Code" := "Variant Code";        Fashion PDM
-        ItemJnlLine.VALIDATE("Variant Code","Variant Code");  // Fashion PDM
+        ItemJnlLine."Variant Code" := "Variant Code";
         ItemJnlLine.VALIDATE("Order Line No.","Prod. Order Line No.");
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
 
@@ -218,6 +220,7 @@
         ItemJnlLine."Posting No. Series" := ItemJnlBatch."Posting No. Series";
 
         ItemJnlLine.INSERT;
+        OnAfterInsertItemJnlLine(ItemJnlLine);
 
         IF Item."Item Tracking Code" <> '' THEN
           ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
@@ -319,7 +322,9 @@
         ItemJnlLine."Source Code" := ItemJnlTemplate."Source Code";
         ItemJnlLine."Reason Code" := ItemJnlBatch."Reason Code";
         ItemJnlLine."Posting No. Series" := ItemJnlBatch."Posting No. Series";
+
         ItemJnlLine.INSERT;
+        OnAfterInsertItemJnlLine(ItemJnlLine);
 
         IF ProdOrderRtngLine."Next Operation No." = '' THEN // Last or no Routing Line
           ItemTrackingMgt.CopyItemTracking(RowID1,ItemJnlLine.RowID1,FALSE);
@@ -328,6 +333,7 @@
       NextLineNo += 10000;
     END;
 
+    [External]
     PROCEDURE InitSetupValues@17();
     BEGIN
       PostingDate := WORKDATE;
@@ -335,6 +341,7 @@
       PresetOutputQuantity := MfgSetup."Preset Output Quantity";
     END;
 
+    [External]
     PROCEDURE SetTemplateAndBatchName@2();
     VAR
       PageTemplate@1001 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order';
@@ -445,10 +452,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertItemJnlLine@12(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
-    {
-      Fashion
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -44,11 +44,17 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt die Einkaufsstatistik für jeden Kreditor für eine bestimmte Zeitspanne ab dem angegebenen Datum an.;
+                           ENU=Specifies purchase statistics for each vendor for a period of time, starting on the date that you specify.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Start" }
 
     { 6   ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the name of the period that you want to view.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -56,6 +62,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Fälliger Saldo (MW);
                            ENU=Balance Due (LCY)];
+                ToolTipML=[DEU=Gibt den fälligen Saldo für den Kreditor in der Landeswährung an.;
+                           ENU=Specifies the balance due to the vendor, in local currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Vend."Balance Due (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -67,6 +76,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Einkauf (MW);
                            ENU=Purchases (LCY)];
+                ToolTipML=[DEU=Gibt die Einkäufe in der Landeswährung an.;
+                           ENU=Specifies the purchases, in local currency.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Vend."Purchases (LCY)";
                 AutoFormatType=1;
                 OnDrillDown=BEGIN
@@ -84,6 +96,7 @@
       PeriodType@1003 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       AmountType@1004 : 'Net Change,Balance at Date';
 
+    [External]
     PROCEDURE Set@1(VAR NewVend@1000 : Record 23;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
     BEGIN
       Vend.COPY(NewVend);

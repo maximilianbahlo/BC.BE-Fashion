@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -69,20 +69,6 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 4       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      ApplicationArea=#RelationshipMgmt;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 CreateCaptionSet(SetWanted::Next);
-                               END;
-                                }
       { 3       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
@@ -95,6 +81,20 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  CreateCaptionSet(SetWanted::Previous);
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateCaptionSet(SetWanted::Next);
                                END;
                                 }
     }
@@ -111,8 +111,8 @@
     { 30  ;2   ;Field     ;
                 CaptionML=[DEU=Zeilenansicht;
                            ENU=Show as Lines];
-                ToolTipML=[DEU=Gibt an, welche Werte im Fenster als Zeilen angezeigt werden sollen.;
-                           ENU=Specifies which values you want to show as lines in the window.];
+                ToolTipML=[DEU=Gibt an, welche Werte Sie im Fenster als Zeilen anzeigen möchten. So können Sie dasselbe Matrixfenster aus verschiedenen Perspektiven anzeigen, insbesondere wenn Sie das Feld "Zeilenansicht" und das Feld "Spaltenansicht" verwenden.;
+                           ENU=Specifies which values you want to show as lines in the window. This allows you to see the same matrix window from various perspectives, especially when you use both the Show as Lines field and the Show as Columns field.];
                 OptionCaptionML=[DEU=Verkäufer,Kampagne,Kontakt;
                                  ENU=Salesperson,Campaign,Contact];
                 ApplicationArea=#RelationshipMgmt;
@@ -173,8 +173,8 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column Set];
-                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte (beispielsweise die Gesamtperiode) an.;
-                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period.];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
@@ -185,8 +185,8 @@
     VAR
       MatrixRecords@1635 : ARRAY [32] OF Record 2000000007;
       MatrixMgt@1001 : Codeunit 9200;
-      MATRIX_CaptionSet@1636 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionRange@1637 : Text[1024];
+      MATRIX_CaptionSet@1636 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionRange@1637 : Text[80];
       PeriodType@1006 : 'Day,Week,Month,Quarter,Year,Accounting Period';
       OptionStatusFilter@1007 : 'In Progress,Won,Lost';
       OutPutOption@1008 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';

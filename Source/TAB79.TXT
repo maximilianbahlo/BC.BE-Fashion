@@ -2,12 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.04;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
+    OnInsert=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+               IF PictureUpdated THEN
+                 "Picture - Last Mod. Date Time" := "Last Modified Date Time";
+             END;
+
+    OnModify=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+               IF PictureUpdated THEN
+                 "Picture - Last Mod. Date Time" := "Last Modified Date Time";
+             END;
+
     CaptionML=[DEU=Firmendaten;
                ENU=Company Information];
   }
@@ -58,9 +70,24 @@
     { 18  ;   ;Customs Permit Date ;Date          ;CaptionML=[DEU=Zollabfertigungsdatum;
                                                               ENU=Customs Permit Date] }
     { 19  ;   ;VAT Registration No.;Text20        ;OnValidate=VAR
-                                                                VATRegNoFormat@1000 : Record 381;
+                                                                VATRegNoFormat@1005 : Record 381;
+                                                                VATRegistrationLog@1004 : Record 249;
+                                                                VATRegNoSrvConfig@1002 : Record 248;
+                                                                VATRegistrationLogMgt@1003 : Codeunit 249;
+                                                                ResultRecordRef@1001 : RecordRef;
                                                               BEGIN
-                                                                VATRegNoFormat.Test("VAT Registration No.","Country/Region Code",'',DATABASE::"Company Information");
+                                                                "VAT Registration No." := UPPERCASE("VAT Registration No.");
+                                                                IF "VAT Registration No." = xRec."VAT Registration No." THEN
+                                                                  EXIT;
+                                                                IF NOT VATRegNoFormat.Test("VAT Registration No.","Country/Region Code",'',DATABASE::"Company Information") THEN
+                                                                  EXIT;
+                                                                IF "Country/Region Code" = '' THEN
+                                                                  EXIT;
+                                                                IF VATRegNoSrvConfig.VATRegNoSrvIsEnabled THEN BEGIN
+                                                                  VATRegistrationLogMgt.ValidateVATRegNoWithVIES(ResultRecordRef,Rec,"Primary Key",
+                                                                    VATRegistrationLog."Account Type"::"Company Information","Country/Region Code");
+                                                                  ResultRecordRef.SETTABLE(Rec);
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=USt-IdNr.;
@@ -93,7 +120,11 @@
     { 28  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 29  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 29  ;   ;Picture             ;BLOB          ;OnValidate=BEGIN
+                                                                PictureUpdated := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
     { 30  ;   ;Post Code           ;Code20        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code".Code
@@ -121,7 +152,13 @@
                                                               ENU=Ship-to Post Code] }
     { 33  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
                                                               ENU=Ship-to County] }
-    { 34  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+    { 34  ;   ;E-Mail              ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=Email] }
     { 35  ;   ;Home Page           ;Text80        ;ExtendedDatatype=URL;
@@ -146,7 +183,8 @@
     { 41  ;   ;IC Partner Code     ;Code20        ;AccessByPermission=TableData 410=R;
                                                    CaptionML=[DEU=IC-Partnercode;
                                                               ENU=IC Partner Code] }
-    { 42  ;   ;IC Inbox Type       ;Option        ;OnValidate=BEGIN
+    { 42  ;   ;IC Inbox Type       ;Option        ;InitValue=Database;
+                                                   OnValidate=BEGIN
                                                                 IF "IC Inbox Type" = "IC Inbox Type"::Database THEN
                                                                   "IC Inbox Details" := '';
                                                               END;
@@ -185,6 +223,8 @@
                                                    AccessByPermission=TableData 410=R;
                                                    CaptionML=[DEU=IC-Eingangsdetails;
                                                               ENU=IC Inbox Details] }
+    { 44  ;   ;Auto. Send Transactions;Boolean    ;CaptionML=[DEU=Transaktionen autom. senden;
+                                                              ENU=Auto. Send Transactions] }
     { 46  ;   ;System Indicator    ;Option        ;CaptionML=[DEU=Systemindikator;
                                                               ENU=System Indicator];
                                                    OptionCaptionML=[DEU=Keine,Benutzerdefinierter Text,Firmendaten,Unternehmen,Datenbank,Unternehmen+Datenbank;
@@ -200,6 +240,8 @@
                                                    OptionString=Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9 }
     { 50  ;   ;Allow Blank Payment Info.;Boolean  ;CaptionML=[DEU=Erlauben Sie leere Zahlungsinformationen.;
                                                               ENU=Allow Blank Payment Info.] }
+    { 51  ;   ;Contact Person      ;Text50        ;CaptionML=[DEU=Kontaktperson;
+                                                              ENU=Contact Person] }
     { 90  ;   ;GLN                 ;Code13        ;OnValidate=VAR
                                                                 GLNCalculator@1000 : Codeunit 1607;
                                                               BEGIN
@@ -211,12 +253,38 @@
                                                    CaptionML=[DEU=GLN;
                                                               ENU=GLN];
                                                    Numeric=Yes }
+    { 96  ;   ;Picture - Last Mod. Date Time;DateTime;
+                                                   CaptionML=[DEU=Bild - Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Picture - Last Mod. Date Time];
+                                                   Editable=No }
+    { 98  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
     { 99  ;   ;Created DateTime    ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
                                                               ENU=Created DateTime];
                                                    Editable=No }
     { 100 ;   ;Demo Company        ;Boolean       ;CaptionML=[DEU=Demomandant;
                                                               ENU=Demo Company];
                                                    Editable=No }
+    { 200 ;   ;Alternative Language Code;Code10   ;TableRelation=Language;
+                                                   CaptionML=[DEU=Alternativer Sprachcode;
+                                                              ENU=Alternative Language Code] }
+    { 300 ;   ;Brand Color Value   ;Code10        ;OnValidate=VAR
+                                                                O365BrandColor@1000 : Record 2121;
+                                                              BEGIN
+                                                                O365BrandColor.FindColor(O365BrandColor,"Brand Color Value");
+                                                                VALIDATE("Brand Color Code",O365BrandColor.Code);
+                                                              END;
+
+                                                   CaptionML=[DEU=Marke Farbe Wert;
+                                                              ENU=Brand Color Value] }
+    { 301 ;   ;Brand Color Code    ;Code20        ;TableRelation="O365 Brand Color";
+                                                   OnValidate=BEGIN
+                                                                SetBrandColorValue;
+                                                              END;
+
+                                                   CaptionML=[DEU=Marke Farbe Code;
+                                                              ENU=Brand Color Code] }
     { 5700;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center".Code;
                                                    ValidateTableRelation=Yes;
                                                    CaptionML=[DEU=Zuständigkeitseinheitencode;
@@ -241,6 +309,23 @@
                                                               ENU=Cal. Convergence Time Frame] }
     { 7602;   ;Show Chart On RoleCenter;Boolean   ;CaptionML=[DEU=Diagramm im Rollencenter anzeigen;
                                                               ENU=Show Chart On RoleCenter] }
+    { 7603;   ;Sync with O365 Bus. profile;Boolean;OnValidate=VAR
+                                                                GraphIntBusinessProfile@1001 : Codeunit 5442;
+                                                              BEGIN
+                                                                IF "Sync with O365 Bus. profile" THEN
+                                                                  IF IsSyncEnabledForOtherCompany THEN
+                                                                    ERROR(SyncAlreadyEnabledErr);
+
+                                                                IF "Sync with O365 Bus. profile" THEN
+                                                                  CODEUNIT.RUN(CODEUNIT::"Graph Data Setup")
+                                                                ELSE
+                                                                  GraphIntBusinessProfile.UpdateCompanyBusinessProfileId('');
+                                                              END;
+
+                                                   CaptionML=[DEU=Mit O365 Bus.-Profil synchronisieren;
+                                                              ENU=Sync with O365 Bus. profile] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
     { 11000;  ;Area                ;Code10        ;TableRelation=Area;
                                                    CaptionML=[DEU=Bundesland;
                                                               ENU=Area] }
@@ -322,10 +407,6 @@
     { 11103;  ;Tax Office Number   ;Code4         ;CaptionML=[DEU=Finanzamtsnr.;
                                                               ENU=Tax Office Number];
                                                    Numeric=Yes }
-    { 5079200;;Start Sign No Series Doc. No.;Code10;
-                                                   CaptionML=[DEU=Kürzel für Nr. Serien Belegnummern (Mandantenkürzel);
-                                                              ENU=Start Sign No Series Doc. No.];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -345,7 +426,12 @@
       NoPaymentInfoMsg@1004 : TextConst 'DEU=In %1 sind keine Zahlungsinformationen angegeben. Überprüfen Sie den Bericht.;ENU=No payment information is provided in %1. Review the report.';
       GLNCheckDigitErr@1006 : TextConst 'DEU=%1 ist ungültig.;ENU=The %1 is not valid.';
       DevBetaModeTxt@1007 : TextConst '@@@={Locked};DEU=DEV_BETA;ENU=DEV_BETA';
+      SyncAlreadyEnabledErr@1008 : TextConst 'DEU=Die Synchronisierung mit dem Office 365 Business-Profil ist bereits für einen anderen Mandanten im System aktiviert.;ENU=Office 365 Business profile synchronization is already enabled for another company in the system.';
+      ContactUsFullTxt@1010 : TextConst '@@@="%1 = phone number, %2 = email";DEU=Fragen? Wenden Sie sich unter %1 oder %2 an uns.;ENU=Questions? Contact us at %1 or %2.';
+      ContactUsShortTxt@1009 : TextConst '@@@="%1 = phone number or email";DEU=Fragen? Wenden Sie sich unter %1 an uns.;ENU=Questions? Contact us at %1.';
+      PictureUpdated@1011 : Boolean;
 
+    [External]
     PROCEDURE CheckIBAN@1(IBANCode@1000 : Code[100]);
     VAR
       Modulus97@1001 : Integer;
@@ -471,6 +557,7 @@
         ERROR('');
     END;
 
+    [Internal]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -489,46 +576,55 @@
         "Allow Blank Payment Info.");
     END;
 
+    [External]
     PROCEDURE GetRegistrationNumber@14() : Text;
     BEGIN
       EXIT("Registration No.");
     END;
 
+    [External]
     PROCEDURE GetRegistrationNumberLbl@15() : Text;
     BEGIN
       EXIT(FIELDCAPTION("Registration No."));
     END;
 
+    [External]
     PROCEDURE GetVATRegistrationNumber@13() : Text;
     BEGIN
       EXIT("VAT Registration No.");
     END;
 
+    [External]
     PROCEDURE GetVATRegistrationNumberLbl@11() : Text;
     BEGIN
       EXIT(FIELDCAPTION("VAT Registration No."));
     END;
 
+    [External]
     PROCEDURE GetLegalOffice@16() : Text;
     BEGIN
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetLegalOfficeLbl@17() : Text;
     BEGIN
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetCustomGiro@20() : Text;
     BEGIN
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetCustomGiroLbl@19() : Text;
     BEGIN
       EXIT('');
     END;
 
+    [External]
     PROCEDURE VerifyAndSetPaymentInfo@6();
     VAR
       CompanyInformationPage@1000 : Page 1;
@@ -546,6 +642,7 @@
         MESSAGE(NoPaymentInfoMsg,TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE GetSystemIndicator@8(VAR Text@1000 : Text[250];VAR Style@1001 : 'Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9');
     BEGIN
       Style := "System Indicator Style";
@@ -581,6 +678,7 @@
       EXIT(Text)
     END;
 
+    [External]
     PROCEDURE GetCountryRegionCode@2(CountryRegionCode@1000 : Code[10]) : Code[10];
     BEGIN
       CASE CountryRegionCode OF
@@ -594,6 +692,47 @@
     PROCEDURE GetDevBetaModeTxt@18() : Text[250];
     BEGIN
       EXIT(DevBetaModeTxt);
+    END;
+
+    [External]
+    PROCEDURE GetContactUsText@23() : Text;
+    BEGIN
+      IF ("Phone No." <> '') AND ("E-Mail" <> '') THEN
+        EXIT(STRSUBSTNO(ContactUsFullTxt,"Phone No.","E-Mail"));
+
+      IF "Phone No." <> '' THEN
+        EXIT(STRSUBSTNO(ContactUsShortTxt,"Phone No."));
+
+      IF "E-Mail" <> '' THEN
+        EXIT(STRSUBSTNO(ContactUsShortTxt,"E-Mail"));
+
+      EXIT('');
+    END;
+
+    PROCEDURE IsSyncEnabledForOtherCompany@21() SyncEnabled : Boolean;
+    VAR
+      CompanyInformation@1000 : Record 79;
+      Company@1001 : Record 2000000006;
+    BEGIN
+      Company.SETFILTER(Name,'<>%1',COMPANYNAME);
+      IF Company.FINDSET THEN BEGIN
+        REPEAT
+          CompanyInformation.CHANGECOMPANY(Company.Name);
+          IF CompanyInformation.GET THEN
+            SyncEnabled := CompanyInformation."Sync with O365 Bus. profile";
+        UNTIL (Company.NEXT = 0) OR SyncEnabled;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetBrandColorValue@22();
+    VAR
+      O365BrandColor@1000 : Record 2121;
+    BEGIN
+      IF "Brand Color Code" <> '' THEN BEGIN
+        O365BrandColor.GET("Brand Color Code");
+        "Brand Color Value" := O365BrandColor."Color Value";
+      END ELSE
+        "Brand Color Value" := '';
     END;
 
     BEGIN

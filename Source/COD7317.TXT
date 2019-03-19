@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       Text004@1004 : TextConst '@@@=You cannot enter a bin code of bin type Receive, Ship, or Pick.;DEU=Es kann kein Lagerplatzcode vom Typ ''%1'', ''%2'' oder ''%3'' eingegeben werden.;ENU=You cannot enter a bin code of bin type %1, %2, or %3.';
       Text005@1005 : TextConst 'DEU=Es kann kein Lagerplatzcode vom Typ ''%1'' oder ''%2'' eingegeben werden.;ENU=You cannot enter a bin code of bin type %1 or %2.';
 
+    [External]
     PROCEDURE CheckBinTypeCode@59(SourceTable@1000 : Integer;BinCodeFieldCaption@1001 : Text[30];LocationCode@1002 : Code[10];BinCode@1003 : Code[20];AdditionalIdentifier@1008 : Option);
     VAR
       BinType@1005 : Record 7303;
@@ -109,6 +110,7 @@
         ERROR(Text005,BinType.FIELDCAPTION(Receive),BinType.FIELDCAPTION(Ship));
     END;
 
+    [External]
     PROCEDURE CheckIfBinDedicatedOnSrcDoc@69(LocationCode@1000 : Code[10];VAR BinCode@1001 : Code[20];IssueWarning@1002 : Boolean);
     VAR
       Bin@1003 : Record 7354;
@@ -127,6 +129,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckBinCode@63(LocationCode@1000 : Code[10];BinCode@1001 : Code[20];BinCaption@1003 : Text[30];SourceTable@1005 : Integer;Number@1006 : Code[20]);
     VAR
       Bin@1007 : Record 7354;
@@ -143,6 +146,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckLocationCode@62(Location@1000 : Record 14;SourceTable@1001 : Integer;Number@1002 : Code[20]);
     VAR
       WorkCenter@1004 : Record 99000754;
@@ -164,6 +168,7 @@
           Number);
     END;
 
+    [External]
     PROCEDURE IsOpenShopFloorBin@61(LocationCode@1000 : Code[10];BinCode@1001 : Code[20]) : Boolean;
     VAR
       Location@1002 : Record 14;
@@ -187,6 +192,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE CheckLocationOnManufBins@9(Location@1001 : Record 14);
     VAR
       WorkCenter@1000 : Record 99000754;

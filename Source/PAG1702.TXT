@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -155,6 +155,7 @@
       DisplayLineNo@1008 : Integer;
       PostingDateErr@1001 : TextConst 'DEU=Sie müssen ein Buchungsdatum angeben, das vor dem Startdatum liegt.;ENU=You cannot specify a posting date that is earlier than the start date.';
 
+    [External]
     PROCEDURE SetParameter@1(DeferralDocType@1001 : Integer;GenJnlTemplateName@1006 : Code[10];GenJnlBatchName@1005 : Code[10];DocumentType@1003 : Integer;DocumentNo@1002 : Code[20];LineNo@1004 : Integer);
     BEGIN
       DisplayDeferralDocType := DeferralDocType;
@@ -165,11 +166,13 @@
       DisplayLineNo := LineNo;
     END;
 
+    [Internal]
     PROCEDURE GetParameter@2() : Boolean;
     BEGIN
       EXIT(Changed OR CurrPage.DeferralSheduleSubform.PAGE.GetChanged)
     END;
 
+    [External]
     PROCEDURE InitForm@3();
     BEGIN
       GET(DisplayDeferralDocType,DisplayGenJnlTemplateName,DisplayGenJnlBatchName,DisplayDocumentType,DisplayDocumentNo,DisplayLineNo);

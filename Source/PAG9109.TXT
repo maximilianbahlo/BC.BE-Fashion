@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
                            ENU=Specifies the number of the item.];
+                ApplicationArea=#Suite;
                 SourceExpr="No.";
                 OnDrillDown=BEGIN
                               ShowDetails;
@@ -36,26 +37,31 @@
     { 1   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt einen eindeutigen Code für den Artikel an, mit dem die automatische Datenerfassung vereinfacht wird.;
                            ENU=Specifies a unique code for the item in terms that are useful for automatic data capture.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Identifier Code" }
 
     { 3   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
                            ENU=Specifies the unit in which the item is held in inventory.];
+                ApplicationArea=#Suite;
                 SourceExpr="Base Unit of Measure" }
 
     { 5   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Artikeleinheit an, der für die Einlagerung verwendet werden soll.;
                            ENU=Specifies the code of the item unit of measure in which the program will put the item away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Put-away Unit of Measure Code" }
 
     { 7   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den beim Kauf des Artikels verwendeten Einheitencode an.;
                            ENU=Specifies the unit of measure code used when you purchase the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Purch. Unit of Measure" }
 
     { 9   ;1   ;Field     ;
-                ToolTipML=[DEU=Legt den Code fest, der angibt, wie der Artikel im Bestand verfolgt wird.;
-                           ENU=Specifies the code that indicates how the program will track the item in inventory.];
+                ToolTipML=[DEU=Gibt an, wie dem Artikel zugewiesene Serien- oder Chargennummern in der Lieferkette nachverfolgt werden.;
+                           ENU=Specifies how serial or lot numbers assigned to the item are tracked in the supply chain.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Item Tracking Code";
                 OnDrillDown=VAR
                               ItemTrackCode@1001 : Record 6502;
@@ -69,21 +75,29 @@
     { 11  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Hilfsmittels an, das Lagermitarbeiter bei Arbeitsprozessen mit dem Artikel einsetzen müssen.;
                            ENU=Specifies the code of the equipment that warehouse employees must use when handling the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Special Equipment Code" }
 
     { 13  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem zuletzt die Ergebnisse einer Inventur für den Artikel in den Artikelposten gebucht wurden.;
                            ENU=Specifies the date on which you last posted the results of a physical inventory for the item to the item ledger.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Last Phys. Invt. Date" }
 
     { 15  ;1   ;Field     ;
                 CaptionML=[DEU=Nettogewicht;
                            ENU=Net Weight];
+                ToolTipML=[DEU=Gibt das Gesamtnettogewicht der Artikel an, die geliefert werden sollen.;
+                           ENU=Specifies the total net weight of the items that should be shipped.];
+                ApplicationArea=#Suite;
                 SourceExpr=NetWeight }
 
     { 17  ;1   ;Field     ;
                 CaptionML=[DEU=Lagerklassencode;
                            ENU=Warehouse Class Code];
+                ToolTipML=[DEU=Gibt den Lagerklassencode zur Definition des Artikels an.;
+                           ENU=Specifies the warehouse class code that defines the item.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Warehouse Class Code" }
 
   }
@@ -92,8 +106,7 @@
 
     LOCAL PROCEDURE ShowDetails@1102601001();
     BEGIN
-      // Fashion: PAGE.RUN(PAGE::"Item Card",Rec);
-      OpenItemDetailsPage_FN(Rec);  // Fashion
+      PAGE.RUN(PAGE::"Item Card",Rec);
     END;
 
     LOCAL PROCEDURE NetWeight@1102601000() : Decimal;

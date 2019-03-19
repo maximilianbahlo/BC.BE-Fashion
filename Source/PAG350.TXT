@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,20 +45,29 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenanfang;
                            ENU=Period Start];
+                ToolTipML=[DEU=Gibt das Startdatum des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the starting date of the period that you want to view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Period Start";
                 Editable=FALSE }
 
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Periodenname;
                            ENU=Period Name];
+                ToolTipML=[DEU=Gibt den Namen des Zeitraums an, den Sie anzeigen möchten.;
+                           ENU=Specifies the name of the period that you want to view.];
+                ApplicationArea=#Suite;
                 SourceExpr="Period Name";
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
                 Name=DebitAmount;
                 DrillDown=Yes;
-                CaptionML=[DEU=Sollbetrag;
-                           ENU=Debit Amount];
+                CaptionML=[DEU=Tatsächlicher Sollbetrag;
+                           ENU=Actual Debit Amount];
+                ToolTipML=[DEU=Gibt die Summe der Sollposten an, die auf das Konto gebucht wurden.;
+                           ENU=Specifies the total of the debit entries that have been posted to the account.];
+                ApplicationArea=#Suite;
                 BlankNumbers=BlankNegAndZero;
                 SourceExpr=GLAcc."Debit Amount";
                 AutoFormatType=1;
@@ -69,9 +78,13 @@
                              }
 
     { 2   ;2   ;Field     ;
+                Name=CreditAmount;
                 DrillDown=Yes;
-                CaptionML=[DEU=Habenbetrag;
-                           ENU=Credit Amount];
+                CaptionML=[DEU=Tatsächlicher Habenbetrag;
+                           ENU=Actual Credit Amount];
+                ToolTipML=[DEU=Gibt die Summe der Habenposten an, die auf das Konto gebucht wurden.;
+                           ENU=Specifies the total of the credit entries that have been posted to the account.];
+                ApplicationArea=#Suite;
                 BlankNumbers=BlankNegAndZero;
                 SourceExpr=GLAcc."Credit Amount";
                 AutoFormatType=1;
@@ -82,9 +95,13 @@
                              }
 
     { 10  ;2   ;Field     ;
+                Name=NetChange;
                 DrillDown=Yes;
                 CaptionML=[DEU=Bewegung;
                            ENU=Net Change];
+                ToolTipML=[DEU=Gibt die Bewegung des Kontensaldos für die im Feld "Datumsfilter" angegebene Periode an.;
+                           ENU=Specifies the net change in the account balance during the time period in the Date Filter field.];
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=GLAcc."Net Change";
                 AutoFormatType=1;
@@ -96,9 +113,13 @@
                              }
 
     { 6   ;2   ;Field     ;
+                Name=BudgetedDebitAmount;
                 DrillDown=Yes;
                 CaptionML=[DEU=Budgetierter Sollbetrag;
                            ENU=Budgeted Debit Amount];
+                ToolTipML=[DEU=Gibt die Summe der Budget-Sollposten an, die auf das Konto gebucht wurden.;
+                           ENU=Specifies the total of the budget debit entries that have been posted to the account.];
+                ApplicationArea=#Suite;
                 BlankNumbers=BlankNegAndZero;
                 SourceExpr=GLAcc."Budgeted Debit Amount";
                 AutoFormatType=1;
@@ -114,9 +135,13 @@
                              }
 
     { 8   ;2   ;Field     ;
+                Name=BudgetedCreditAmount;
                 DrillDown=Yes;
                 CaptionML=[DEU=Budgetierter Habenbetrag;
                            ENU=Budgeted Credit Amount];
+                ToolTipML=[DEU=Gibt die Summe der Budget-Habenposten an, die auf das Konto gebucht wurden.;
+                           ENU=Specifies the total of the budget credit entries that have been posted to the account.];
+                ApplicationArea=#Suite;
                 BlankNumbers=BlankNegAndZero;
                 SourceExpr=GLAcc."Budgeted Credit Amount";
                 AutoFormatType=1;
@@ -132,9 +157,13 @@
                              }
 
     { 18  ;2   ;Field     ;
+                Name=BudgetedAmount;
                 DrillDown=Yes;
                 CaptionML=[DEU=Budgetierter Betrag;
                            ENU=Budgeted Amount];
+                ToolTipML=[DEU=Gibt die Summe der Budgetposten an, die auf das Konto gebucht wurden.;
+                           ENU=Specifies the total of the budget entries that have been posted to the account.];
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=GLAcc."Budgeted Amount";
                 AutoFormatType=1;
@@ -151,11 +180,16 @@
                              }
 
     { 12  ;2   ;Field     ;
+                Name=BudgetPct;
                 CaptionML=[DEU=Saldo/Budget %;
                            ENU=Balance/Budget (%)];
+                ToolTipML=[DEU=Gibt eine Zusammenfassung der Soll- und Habensalden und der nach Perioden aufgeschlüsselten budgetierten Beträge für das im Kontenplan ausgewählte Konto an.;
+                           ENU=Specifies a summary of the debit and credit balances and the budgeted amounts for different time periods for the account that you select in the chart of accounts.];
+                ApplicationArea=#Suite;
                 DecimalPlaces=1:1;
                 BlankZero=Yes;
                 SourceExpr=BudgetPct;
+                Visible=FALSE;
                 Editable=FALSE }
 
   }
@@ -170,9 +204,17 @@
       AmountType@1005 : 'Net Change,Balance at Date';
       ClosingEntryFilter@1006 : 'Include,Exclude';
 
+    [External]
     PROCEDURE Set@1(VAR NewGLAcc@1000 : Record 15;NewGLPeriodLength@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance';NewClosingEntryFilter@1003 : 'Include,Exclude');
     BEGIN
       GLAcc.COPY(NewGLAcc);
+
+      IF GLAcc.GETFILTER("Date Filter") <> '' THEN BEGIN
+        FILTERGROUP(2);
+        SETFILTER("Period Start",GLAcc.GETFILTER("Date Filter"));
+        FILTERGROUP(0);
+      END;
+
       GLPeriodLength := NewGLPeriodLength;
       AmountType := NewAmountType;
       ClosingEntryFilter := NewClosingEntryFilter;

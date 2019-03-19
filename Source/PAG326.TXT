@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,16 +26,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Intrastat Buch.-Blattvorlage an.;
                            ENU=Specifies the name of the Intrastat journal template.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Intrastat Buch.-Blattvorlage an.;
                            ENU=Specifies a description of the Intrastat journal template.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fensters (bzw. Formulars) an, in dem die Intrastat Buch.-Blattzeilen angezeigt werden.;
-                           ENU=Specifies the number of the window (form) in which the program displays the Intrastat journal lines.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -43,6 +46,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Testbericht an, der gedruckt werden kann, wenn Sie im Fenster "Intrastat Buch.-Blatt" auf "Aktionen" und dann auf "Drucken" klicken und anschließend "Testbericht" auswählen.;
                            ENU=Specifies the checklist that can be printed if you click Actions, Print in the intrastate journal window and then select Checklist Report.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Checklist Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }

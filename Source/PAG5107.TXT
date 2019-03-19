@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,12 +25,14 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Teams an, zu dem der Verkäufer gehört.;
                            ENU=Specifies the code of the team to which the salesperson belongs.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Team Code" }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Teams an.;
                            ENU=Specifies the name of the team.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Team Name" }
 
     { 1900000007;0;Container;

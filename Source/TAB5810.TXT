@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE AddAdjustedCost@1(NewInboundEntryNo@1000 : Integer;NewAdjustedCost@1001 : Decimal;NewAdjustedCostACY@1002 : Decimal;NewCompletelyInvoiced@1003 : Boolean);
     BEGIN
       IF NOT HasNewCost(NewAdjustedCost,NewAdjustedCostACY) AND NewCompletelyInvoiced THEN BEGIN
@@ -56,6 +57,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdRoundingCheck@2(NewInboundEntryNo@1000 : Integer;NewAdjustedCost@1001 : Decimal;NewAdjustedCostACY@1002 : Decimal;RdngPrecision@1004 : Decimal;RndngPrecisionACY@1005 : Decimal);
     BEGIN
       IF NOT HasNewCost(NewAdjustedCost,NewAdjustedCostACY) THEN BEGIN

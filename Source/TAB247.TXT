@@ -1,0 +1,43 @@
+﻿OBJECT Table 247 Intrastat Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Intrastat-Einrichtung;
+               ENU=Intrastat Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Report Receipts     ;Boolean       ;CaptionML=[DEU=Eingänge melden;
+                                                              ENU=Report Receipts] }
+    { 3   ;   ;Report Shipments    ;Boolean       ;CaptionML=[DEU=Lieferungen melden;
+                                                              ENU=Report Shipments] }
+    { 4   ;   ;Default Trans. - Purchase;Code10   ;TableRelation="Transaction Type";
+                                                   CaptionML=[DEU=Standard-Trans. - Einkauf;
+                                                              ENU=Default Trans. - Purchase] }
+    { 5   ;   ;Default Trans. - Return;Code10     ;TableRelation="Transaction Type";
+                                                   CaptionML=[DEU=Standard-Trans. - Reklamation;
+                                                              ENU=Default Trans. - Return] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

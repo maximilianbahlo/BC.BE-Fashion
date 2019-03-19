@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -37,54 +37,70 @@
                 ContainerType=ContentArea }
 
     { 9   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer für den Posten an.;
-                           ENU=Specifies the entry number for the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No." }
 
     { 11  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels im Posten an.;
                            ENU=Specifies the number of the item in the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No." }
 
     { 3   ;1   ;Field     ;
                 CaptionML=[DEU=Lagerabgangsmethode;
                            ENU=Costing Method];
+                ToolTipML=[DEU=Gibt an, welche Lagerabgangsmethode für die Artikelnummer gilt.;
+                           ENU=Specifies which costing method applies to the item number.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Item."Costing Method" }
 
     { 13  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date" }
 
     { 15  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, aus welcher Art Transaktion der Posten erstellt wurde.;
                            ENU=Specifies which type of transaction that the entry is created from.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry Type" }
 
     { 17  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Artikelposten an.;
                            ENU=Specifies the number of units of the item in the item entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Quantity }
 
     { 20  ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile reserviert wurden.;
                            ENU=Specifies how many units of the item on the line have been reserved.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reserved Quantity" }
 
     { 4   ;1   ;Field     ;
-                ToolTipML=[DEU=Gibt die im Lager verbleibende Menge im Feld "Menge" an, wenn der Posten einen Zugang darstellt (einen Einkauf oder Zugang).;
-                           ENU=Specifies the quantity that remains in inventory in the Quantity field if the entry is an increase (a purchase or positive adjustment).];
+                ToolTipML=[DEU=Gibt die Menge der Artikel im Feld "Menge" an, die noch verarbeitet werden müssen.;
+                           ENU=Specifies the quantity in the Quantity field that remains to be processed.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Remaining Quantity" }
 
     { 22  ;1   ;Field     ;
                 CaptionML=[DEU=Verfügbar;
                            ENU=Available];
+                ToolTipML=[DEU=Gibt die verfügbare Anzahl für den betreffenden Posten an.;
+                           ENU=Specifies the number available for the relevant entry.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=Available }
 
     { 24  ;1   ;Field     ;
                 CaptionML=[DEU=Ausgeglichen;
                            ENU=Applied];
+                ToolTipML=[DEU=Gibt die angewendete Anzahl für den betreffenden Posten an.;
+                           ENU=Specifies the number applied to the relevant entry.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=Applied }
 

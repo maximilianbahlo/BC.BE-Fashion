@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,8 @@
       GenJournalBatchNameTxt@1000 : TextConst '@@@=Translate normally and keep the upper case;DEU=AUTOM.;ENU=AUTOMATIC';
       SimpleJnlDescriptionTxt@1001 : TextConst 'DEU=Anlage - Anschaffung;ENU=Fixed Asset Acquisition';
       FixedAssetNoTok@1002 : TextConst '@@@={Locked};DEU=FixedAssetNo;ENU=FixedAssetNo';
-      ReadyToAcquireMsg@1005 : TextConst 'DEU=Sie können die Anlage nun erwerben.;ENU=You are ready to acquire the fixed asset.';
-      AcquireTxt@1004 : TextConst 'DEU=Erwerben;ENU=Acquire';
-      RunAcquisitionWizardTok@1006 : TextConst '@@@={Locked};DEU=RunAcquisitionWizardFromNotification;ENU=RunAcquisitionWizardFromNotification';
 
+    [External]
     PROCEDURE RunAcquisitionWizard@7(FixedAssetNo@1001 : Code[20]);
     VAR
       TempGenJournalLine@1003 : TEMPORARY Record 81;
@@ -30,6 +28,7 @@
       PAGE.RUNMODAL(PAGE::"Fixed Asset Acquisition Wizard",TempGenJournalLine);
     END;
 
+    [External]
     PROCEDURE RunAcquisitionWizardFromNotification@2(FixedAssetAcquisitionNotification@1001 : Notification);
     VAR
       FixedAssetNo@1002 : Code[10];
@@ -38,16 +37,19 @@
       RunAcquisitionWizard(FixedAssetNo);
     END;
 
+    [External]
     PROCEDURE PopulateDataOnNotification@1(VAR FixedAssetAcquisitionNotification@1000 : Notification;FixedAssetNo@1012 : Code[20]);
     BEGIN
       FixedAssetAcquisitionNotification.SETDATA(FixedAssetNoTok,FixedAssetNo);
     END;
 
+    [External]
     PROCEDURE InitializeFromNotification@4(FixedAssetAcquisitionNotification@1000 : Notification;VAR FixedAssetNo@1008 : Code[20]);
     BEGIN
       FixedAssetNo := FixedAssetAcquisitionNotification.GETDATA(FixedAssetNoTok);
     END;
 
+    [External]
     PROCEDURE GetAutogenJournalBatch@214() : Code[10];
     VAR
       GenJournalBatch@1000 : Record 232;
@@ -64,6 +66,7 @@
       EXIT(GenJournalBatch.Name);
     END;
 
+    [External]
     PROCEDURE SelectFATemplate@215() ReturnValue : Code[10];
     VAR
       FAJournalLine@1170000001 : Record 5621;
@@ -79,24 +82,28 @@
       END;
     END;
 
-    PROCEDURE ShowAcquireWizardNotification@5(VAR FAAcquireWizardNotificationId@1004 : GUID;FixedAssetNo@1006 : Code[20]);
+    PROCEDURE HideNotificationForCurrentUser@5(Notification@1001 : Notification);
     VAR
-      FixedAssetAcquisitionWizard@1001 : Codeunit 5550;
-      FAAcquireWizardNotification@1000 : Notification;
+      FixedAsset@1000 : Record 5600;
     BEGIN
-      // Create a new ID
-      FAAcquireWizardNotificationId := GetFAAcquireWizardNotificationId;
-      FAAcquireWizardNotification.ID(FAAcquireWizardNotificationId);
-      FAAcquireWizardNotification.MESSAGE(ReadyToAcquireMsg);
-      FAAcquireWizardNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
-      FAAcquireWizardNotification.ADDACTION(AcquireTxt,CODEUNIT::"Fixed Asset Acquisition Wizard",RunAcquisitionWizardTok);
-      FixedAssetAcquisitionWizard.PopulateDataOnNotification(FAAcquireWizardNotification,FixedAssetNo);
-      FAAcquireWizardNotification.SEND;
+      IF Notification.ID = FixedAsset.GetNotificationID THEN
+        FixedAsset.DontNotifyCurrentUserAgain;
     END;
 
-    LOCAL PROCEDURE GetFAAcquireWizardNotificationId@3() : GUID;
+    [EventSubscriber(Page,5600,OnClosePageEvent)]
+    PROCEDURE RecallNotificationAboutFAAcquisitionWizardOnFixedAssetCard@8(VAR Rec@1000 : Record 5600);
+    VAR
+      FixedAsset@1001 : Record 5600;
     BEGIN
-      EXIT(CREATEGUID);
+      FixedAsset.RecallNotificationForCurrentUser;
+    END;
+
+    [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState)]
+    PROCEDURE EnableSaaSNotificationPreferenceSetupOnInitializingNotificationWithDefaultState@9();
+    VAR
+      FixedAsset@1000 : Record 5600;
+    BEGIN
+      FixedAsset.SetNotificationDefaultState;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,11 +23,17 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=&Textbausteine;
                                  ENU=E&xtended Texts];
+                      ToolTipML=[DEU=Wählt zusätzlichen Text aus oder richtet ihn ein. Erweiterter Text kann unter dem Feld "Beschreibung" in Belegzeilen für den Artikel eingefügt werden.;
+                                 ENU=Select or set up additional text. Extended text can be inserted under the Description field on document lines for the item.];
+                      ApplicationArea=#Suite;
                       RunObject=Page 391;
                       RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
                       RunPageLink=Table Name=CONST(Standard Text),
                                   No.=FIELD(Code);
-                      Image=Text }
+                      Promoted=Yes;
+                      Image=Text;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
     }
   }
   CONTROLS
@@ -41,11 +47,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code zur Kennzeichnung der Standardtexts an.;
                            ENU=Specifies a code to identify the standard text.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Standardtext an.;
                            ENU=Specifies a standard text.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -57,7 +57,9 @@
     OnOpenPage=VAR
                  CashFlowForecast@1000 : Record 840;
                  GLAcc@1001 : Record 15;
+                 FileManagement@1002 : Codeunit 419;
                BEGIN
+                 CanRunDotNet := FileManagement.CanRunDotNetOnClient;
                  MATRIX_NoOfMatrixColumns := ARRAYLEN(MATRIX_CellData);
 
                  ValidateAnalysisViewCode;
@@ -123,11 +125,14 @@
                                  ENU=&Actions];
                       Image=Action }
       { 5       ;2   ;Action    ;
+                      Name=ExportToExcel;
                       CaptionML=[DEU=In Excel exportieren;
                                  ENU=Export to Excel];
                       ToolTipML=[DEU=Exportiert die Informationen im Analysebericht in Excel.;
                                  ENU=Export the information in the analysis report to Excel.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
+                      Visible=CanRunDotNet;
                       Image=ExportToExcel;
                       PromotedCategory=Process;
                       OnAction=VAR
@@ -157,6 +162,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
                            ENU=Specifies the code of the record.];
+                ApplicationArea=#Suite;
                 SourceExpr=Code;
                 Style=Strong;
                 StyleExpr=Emphasize;
@@ -168,6 +174,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
                            ENU=Specifies the name of the record.];
+                ApplicationArea=#Suite;
                 SourceExpr=Name;
                 Style=Strong;
                 StyleExpr=Emphasize }
@@ -176,6 +183,9 @@
                 Name=TotalAmount;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag für die Betragsart an, die Sie im Inforegister "Optionen" im Feld "Anzeigen" ausgewählt haben.;
+                           ENU=Specifies the total amount for the amount type that you select in the Show field in the Options FastTab.];
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=+Amount;
                 AutoFormatType=10;
@@ -189,6 +199,7 @@
 
     { 1011;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
                 AutoFormatType=10;
@@ -205,6 +216,7 @@
 
     { 1012;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
                 AutoFormatType=10;
@@ -221,6 +233,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
                 AutoFormatType=10;
@@ -237,6 +250,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
                 AutoFormatType=10;
@@ -253,6 +267,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
                 AutoFormatType=10;
@@ -269,6 +284,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
                 AutoFormatType=10;
@@ -285,6 +301,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
                 AutoFormatType=10;
@@ -301,6 +318,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
                 AutoFormatType=10;
@@ -317,6 +335,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
                 AutoFormatType=10;
@@ -333,6 +352,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
                 AutoFormatType=10;
@@ -349,6 +369,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 AutoFormatType=10;
@@ -365,6 +386,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 AutoFormatType=10;
@@ -381,6 +403,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
                 AutoFormatType=10;
@@ -397,6 +420,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
                 AutoFormatType=10;
@@ -413,6 +437,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
                 AutoFormatType=10;
@@ -429,6 +454,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
                 AutoFormatType=10;
@@ -445,6 +471,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
                 AutoFormatType=10;
@@ -461,6 +488,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
                 AutoFormatType=10;
@@ -477,6 +505,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
                 AutoFormatType=10;
@@ -493,6 +522,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
                 AutoFormatType=10;
@@ -509,6 +539,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
                 AutoFormatType=10;
@@ -525,6 +556,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
                 AutoFormatType=10;
@@ -541,6 +573,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
                 AutoFormatType=10;
@@ -557,6 +590,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
                 AutoFormatType=10;
@@ -573,6 +607,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
                 AutoFormatType=10;
@@ -589,6 +624,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
                 AutoFormatType=10;
@@ -605,6 +641,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
                 AutoFormatType=10;
@@ -621,6 +658,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
                 AutoFormatType=10;
@@ -637,6 +675,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
                 AutoFormatType=10;
@@ -653,6 +692,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
                 AutoFormatType=10;
@@ -669,6 +709,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
                 AutoFormatType=10;
@@ -685,6 +726,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Suite;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
                 AutoFormatType=10;
@@ -782,6 +824,7 @@
       Field32Visible@19017135 : Boolean INDATASET;
       Text003@1001 : TextConst 'DEU=Nicht unterstützte Kontoquelle ''%1''.;ENU=Unsupported Account Source %1.';
       Emphasize@1002 : Boolean;
+      CanRunDotNet@1007 : Boolean;
 
     LOCAL PROCEDURE InitRec@42(VAR DimCodeBuf@1006 : Record 367;DimOption@1005 : 'G/L Account,Period,Business Unit,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Cash Flow Account,Cash Flow Forecast');
     VAR
@@ -1402,6 +1445,7 @@
       MATRIX_CellData[MATRIX_ColumnOrdinal] := MatrixAmount;
     END;
 
+    [External]
     PROCEDURE SetVisible@8();
     BEGIN
       Field1Visible := ColumnCaptions[1] <> '';
@@ -1438,6 +1482,7 @@
       Field32Visible := ColumnCaptions[32] <> '';
     END;
 
+    [External]
     PROCEDURE Load@3(LineDimOptionLocal@1015 : Option;ColumnDimOptionLocal@1000 : Option;LineDimCodeLocal@1020 : Text[30];ColumnDimCodeLocal@1019 : Text[30];NewPeriodType@1002 : Option;NewDateFilter@1003 : Text;NewAccountFilter@1004 : Text;NewBusUnitFilter@1001 : Text;NewBudgetFilter@1005 : Text;NewDim1Filter@1006 : Text;NewDim2Filter@1007 : Text;NewDim3Filter@1016 : Text;NewDim4Filter@1017 : Text;NewCashFlowFilter@1111 : Text);
     BEGIN
       LineDimOption := LineDimOptionLocal;
@@ -1456,6 +1501,7 @@
       Dim4Filter := NewDim4Filter;
     END;
 
+    [External]
     PROCEDURE Load2@1(NewAmountType@1000 : Option;ViewCode@1003 : Code[50];ShowOp@1002 : Boolean;ShowColumnNameLocal@1001 : Boolean;NewShowActualBudg@1010 : Option;NewAmountField@1009 : Option;NewClosingEntryFilter@1008 : Option;NewRoundingFactor@1007 : Option;NewShowInAddCurr@1006 : Boolean;NewMATRIX_ColumnCaptions@1005 : ARRAY [32] OF Text[250];NewPrimKeyFirstCol@1004 : Text[1024]);
     BEGIN
       AmountType := NewAmountType;
@@ -1516,7 +1562,7 @@
       DimensionValue@1001 : Record 349;
     BEGIN
       IF DimensionCode <> '' THEN BEGIN
-        DimensionValue.SETFILTER("Dimension Code",DimensionCode);
+        DimensionValue.SETRANGE("Dimension Code",DimensionCode);
         IF DimensionFilter <> '' THEN
           DimensionValue.SETFILTER(Code,DimensionFilter);
         IF DimensionValue.FINDSET THEN

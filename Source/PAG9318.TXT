@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -32,13 +32,13 @@
                       CaptionML=[DEU=Au&ftrag;
                                  ENU=O&rder];
                       Image=Order }
-      { 1102601006;2 ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 1102601009;2 ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Debitoren&karte;
                                  ENU=&Customer Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Debitor an.;
+                                 ENU=View detailed information about the customer.];
+                      ApplicationArea=#Service;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Customer No.);
                       Image=Customer }
@@ -47,18 +47,21 @@
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=&Dimensionen;
                                  ENU=&Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Blattzeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
                                 }
-      { 1102601011;2 ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 1102601003;2 ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Servicep&osten;
                                  ENU=Service Ledger E&ntries];
+                      ToolTipML=[DEU=Alle Posten für den Serviceartikel oder Serviceauftrag anzeigen, die sich aus dem Buchen von Transaktionen in Servicebelegen ergeben.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5912;
                       RunPageView=SORTING(Service Order No.,Service Item No. (Serviced),Entry Type,Moved from Prepaid Acc.,Posting Date,Open,Type);
                       RunPageLink=Service Order No.=FIELD(No.);
@@ -66,6 +69,9 @@
       { 1102601019;2 ;Action    ;
                       CaptionML=[DEU=E-Mail-&Warteschlange;
                                  ENU=Email &Queue];
+                      ToolTipML=[DEU=Liste der E-Mail-Nachrichten anzeigen, die noch automatisch gesendet werden, um Debitoren über ihre Serviceartikel zu benachrichtigen.;
+                                 ENU=View the list of emails that are waiting to be sent automatically to notify customers about their service item.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5961;
                       RunPageView=SORTING(Document Type,Document No.);
                       RunPageLink=Document Type=CONST(Service Order),
@@ -74,6 +80,9 @@
       { 1102601012;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Service Header),
                                   Table Subtype=FIELD(Document Type),
@@ -84,14 +93,14 @@
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
                       Image=Statistics }
-      { 1102601015;2 ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 1102601016;2 ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process;
@@ -114,9 +123,6 @@
                                  PAGE.RUNMODAL(PAGE::"Service Order Statistics",Rec);
                                END;
                                 }
-      { 1102601017;2 ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 19      ;1   ;ActionGroup;
                       CaptionML=[DEU=Belege;
                                  ENU=Documents];
@@ -124,6 +130,9 @@
       { 1102601013;2 ;Action    ;
                       CaptionML=[DEU=L&ieferungen;
                                  ENU=S&hipments];
+                      ToolTipML=[DEU=Zeigt die zugehörigen gebuchten Servicelieferungen an.;
+                                 ENU=View related posted service shipments.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5974;
                       RunPageView=SORTING(Order No.);
                       RunPageLink=Order No.=FIELD(No.);
@@ -131,6 +140,9 @@
       { 1102601014;2 ;Action    ;
                       CaptionML=[DEU=Rechnungen;
                                  ENU=Invoices];
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsrechnungen für den Auftrag an.;
+                                 ENU=View a list of ongoing sales invoices for the order.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5977;
                       RunPageView=SORTING(Order No.);
                       RunPageLink=Order No.=FIELD(No.);
@@ -142,6 +154,9 @@
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=Warenausgangszeilen;
                                  ENU=Whse. Shipment Lines];
+                      ToolTipML=[DEU=Zeigt laufende Lagerausgänge für den Beleg in erweiterten Lagerkonfigurationen an.;
+                                 ENU=View ongoing warehouse shipments for the document, in advanced warehouse configurations.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7341;
                       RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.);
                       RunPageLink=Source Type=CONST(5902),
@@ -157,6 +172,9 @@
       { 1102601018;2 ;Action    ;
                       CaptionML=[DEU=Servicebele&gprotokoll;
                                  ENU=Service Document Lo&g];
+                      ToolTipML=[DEU=Zeigt eine Übersicht der Servicebelegänderungen, die protokolliert wurden. Die Anwendung erstellt Posten im Fenster, wenn z. B. die Reaktionszeit oder der Serviceauftragsstatus geändert oder eine Ressource zugewiesen, ein Serviceauftrag ausgeliefert oder fakturiert wurde usw. Jede Zeile in diesem Fenster kennzeichnet das Ereignis, das für den Servicebeleg aufgetreten ist. Die Zeile enthält die Informationen zum geänderten Feld, seinen alten und neuen Wert, das Datum und die Uhrzeit der Änderung und die ID des Benutzers, der die Änderungen durchgeführt hat.;
+                                 ENU=View a list of the service document changes that have been logged. The program creates entries in the window when, for example, the response time or service order status changed, a resource was allocated, a service order was shipped or invoiced, and so on. Each line in this window identifies the event that occurred to the service document. The line contains the information about the field that was changed, its old and new value, the date and time when the change took place, and the ID of the user who actually made the changes.];
+                      ApplicationArea=#Service;
                       Image=Log;
                       OnAction=VAR
                                  ServDocLog@1001 : Record 5912;
@@ -167,6 +185,9 @@
       { 1102601004;2 ;Action    ;
                       CaptionML=[DEU=Gara&ntieposten;
                                  ENU=&Warranty Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Posten für den Serviceartikel oder Serviceauftrag an, der sich aus dem Buchen von Transaktionen in Servicebelegen ergeben, die Garantievereinbarungen enthalten.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents that contain warranty agreements.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5913;
                       RunPageView=SORTING(Service Order No.,Posting Date,Document No.);
                       RunPageLink=Service Order No.=FIELD(No.);
@@ -174,6 +195,9 @@
       { 1102601005;2 ;Action    ;
                       CaptionML=[DEU=&Projektposten;
                                  ENU=&Job Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Projektposten an, die sich aus dem Buchen von Transaktionen in Servicebelegen mit Aufträgen ergeben.;
+                                 ENU=View all the job ledger entries that result from posting transactions in the service document that involve a job.];
+                      ApplicationArea=#Service;
                       RunObject=Page 92;
                       RunPageView=SORTING(Service Order No.,Posting Date)
                                   WHERE(Entry Type=CONST(Usage));
@@ -191,6 +215,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Service;
                       Image=TestReport;
                       OnAction=VAR
                                  ReportPrint@1001 : Codeunit 228;
@@ -204,6 +229,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Bu&chen;
                                  ENU=P&ost];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.;
+                                 ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
@@ -221,6 +249,7 @@
                                  ENU=Preview Posting];
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
+                      ApplicationArea=#Service;
                       Image=ViewPostedOrder;
                       OnAction=VAR
                                  ServPostYesNo@1000 : Codeunit 5981;
@@ -234,6 +263,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Buchen und d&rucken;
                                  ENU=Post and &Print];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
@@ -250,6 +282,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Stapelbuchen;
                                  ENU=Post &Batch];
+                      ToolTipML=[DEU=Bucht mehrere Belege gleichzeitig. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, welche Belege gebucht werden sollen.;
+                                 ENU=Post several documents at once. A report request window opens where you can specify which documents to post.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=PostBatch;
                       PromotedCategory=Process;
@@ -264,6 +299,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -282,6 +320,9 @@
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=Für Warenausgang freigeben;
                                  ENU=Release to Ship];
+                      ToolTipML=[DEU=Den Lagermitarbeitern signalisieren, dass der Serviceartikel nun kommissioniert und an die Adresse des Debitors geliefert werden kann.;
+                                 ENU=Signal to warehouse workers that the service item is ready to be picked and shipped to the customer's address.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=ReleaseShipment;
                       PromotedCategory=Category4;
@@ -295,6 +336,9 @@
                       Name=Reopen;
                       CaptionML=[DEU=Status zurücksetzen;
                                  ENU=Reopen];
+                      ToolTipML=[DEU=Aktiviert den Serviceauftrag nach der Freigabe für den Lagerdurchlauf erneut.;
+                                 ENU=Reactivate the service order after it has been released for warehouse handling.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=ReOpen;
                       PromotedCategory=Category4;
@@ -309,6 +353,9 @@
                       AccessByPermission=TableData 7320=R;
                       CaptionML=[DEU=Warenausgang erstellen;
                                  ENU=Create Whse. Shipment];
+                      ToolTipML=[DEU=Bereitet die Kommissionierung und Auslieferung des Serviceartikels vor.;
+                                 ENU=Prepare to pick and ship the service item.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=NewShipment;
                       PromotedCategory=Category4;
@@ -331,169 +378,199 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Servicebelegs an, den Sie erstellen.;
-                           ENU=Specifies the number of the service document you are creating.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Serviceauftragsstatus an, der den Reparatur- oder Wartungsstatus aller Serviceartikel im Serviceauftrag widerspiegelt.;
                            ENU=Specifies the service order status, which reflects the repair or maintenance status of all service items on the service order.];
+                ApplicationArea=#Service;
                 SourceExpr=Status }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Serviceauftrag erstellt wurde.;
-                           ENU=Specifies the date when the service order was created.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Bestellung erstellt wurde.;
+                           ENU=Specifies the date when the order was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Order Date" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der der Serviceauftrag erstellt wurde.;
                            ENU=Specifies the time when the service order was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Order Time" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf dem Servicebeleg gehören.;
                            ENU=Specifies the number of the customer who owns the items in the service document.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No." }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Adresse des Debitors an, an die Sie den Service ausliefern werden.;
-                           ENU=Specifies the code for the customer' s address where you will ship the service.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, an den die auf dem Beleg aufgeführten Artikel geliefert werden sollen.;
                            ENU=Specifies the name of the customer to whom the items on the document will be shipped.];
+                ApplicationArea=#Service;
                 SourceExpr=Name }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts (z. B. Lager oder Verteilungszentrum) der in den Serviceartikelzeilen angegebenen Artikel an.;
                            ENU=Specifies the code of the location (for example, warehouse or distribution center) of the items specified on the service item lines.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das erwartete Datum an, an dem der Auftrag gestartet werden sollte, d. h., wann der Serviceauftragsstatus von "Offen" auf "In Bearbeitung" geändert wird.;
                            ENU=Specifies the estimated date when work on the order should start, that is, when the service order status changes from Pending, to In Process.];
+                ApplicationArea=#Service;
                 SourceExpr="Response Date" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die erwartete Uhrzeit an, an dem der Auftrag gestartet wird, d. h., wann der Serviceauftragsstatus von "Offen" auf "In Bearbeitung" geändert wird.;
                            ENU=Specifies the estimated time when work on the order starts, that is, when the service order status changes from Pending, to In Process.];
+                ApplicationArea=#Service;
                 SourceExpr="Response Time" }
 
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Priorität des Serviceauftrags an.;
                            ENU=Specifies the priority of the service order.];
+                ApplicationArea=#Service;
                 SourceExpr=Priority }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Artikel im Fenster "Servicezeilen" bereit sind, in Lageraktivitäten bearbeitet zu werden.;
                            ENU=Specifies if items in the Service Lines window are ready to be handled in warehouse activities.];
+                ApplicationArea=#Service;
                 SourceExpr="Release Status" }
 
     { 121 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 1 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension chosen as Global Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 119 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
-                           ENU=Specifies the dimension value code for the dimension chosen as Global Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Service;
                 SourceExpr="Assigned User ID" }
 
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wie der Debitor Benachrichtigungen über den Abschluss des Services erhalten möchte.;
-                           ENU=Indicates how the customer wants to receive notifications about service completion.];
+                           ENU=Specifies how the customer wants to receive notifications about service completion.];
+                ApplicationArea=#Service;
                 SourceExpr="Notify Customer";
                 Visible=FALSE }
 
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt die Art dieses Serviceauftrags an.;
                            ENU=Specifies the type of this service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Type";
                 Visible=FALSE }
 
     { 1102601020;2;Field  ;
                 ToolTipML=[DEU=Gibt die Nummer des Vertrags an, der dem Auftrag zugeordnet ist.;
                            ENU=Specifies the number of the contract associated with the order.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No.";
                 Visible=FALSE }
 
     { 1102601022;2;Field  ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem der Servicebeleg erstellt wurde.;
-                           ENU=Specifies the date when the service document was created.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
     { 1102601024;2;Field  ;
-                ToolTipML=[DEU=Gibt den Code für die Zahlungsbedingungen für den Servicekopf an, die zum Berechnen des Fälligkeitsdatums und des Skontodatums verwendet werden.;
-                           ENU=Specifies the code that represents the service header payment terms, which are used to calculate the due date and payment discount date.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Service;
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
     { 1102601026;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Rechnung fällig ist.;
-                           ENU=Indicates when the invoice is due.];
+                           ENU=Specifies when the invoice is due.];
+                ApplicationArea=#Service;
                 SourceExpr="Due Date";
                 Visible=FALSE }
 
     { 1102601028;2;Field  ;
                 ToolTipML=[DEU=Gibt den Skontoprozentsatz an, der gewährt wird, wenn der Debitor bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt.;
                            ENU=Specifies the percentage of payment discount given, if the customer pays by the date entered in the Pmt. Discount Date field.];
+                ApplicationArea=#Service;
                 SourceExpr="Payment Discount %";
                 Visible=FALSE }
 
     { 1102601030;2;Field  ;
-                ToolTipML=[DEU=Gibt den Code für die Methode an, die der Debitor zum Zahlen für den Service verwendet.;
-                           ENU=Specifies the code for the method the customer uses to pay for the service.];
+                ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
+                           ENU=Specifies how to make payment, such as with bank transfer, cash,  or check.];
+                ApplicationArea=#Service;
                 SourceExpr="Payment Method Code";
                 Visible=FALSE }
 
     { 1102601032;2;Field  ;
                 ToolTipML=[DEU=Gibt Informationen dazu an, ob der Debitor Teillieferungen von Aufträgen akzeptiert.;
                            ENU=Specifies information about whether the customer will accept a partial shipment of the order.];
+                ApplicationArea=#Service;
                 SourceExpr="Shipping Advice";
                 Visible=FALSE }
 
     { 1102601034;2;Field  ;
                 ToolTipML=[DEU=Gibt den Warnstatus für die Reaktionszeit des Auftrags an.;
                            ENU=Specifies the response time warning status for the order.];
+                ApplicationArea=#Service;
                 SourceExpr="Warning Status";
                 Visible=FALSE }
 
     { 1102601036;2;Field  ;
                 ToolTipML=[DEU=Gibt die Anzahl der den Serviceartikeln in diesem Serviceauftrag zugeordneten Stunden an.;
                            ENU=Specifies the number of hours allocated to the items in this service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Allocated Hours";
                 Visible=FALSE }
 
     { 1102601038;2;Field  ;
                 ToolTipML=[DEU=Gibt das erwartete Datum an, an dem der Auftrag erledigt sein soll.;
                            ENU=Specifies the date when service on the order is expected to be finished.];
+                ApplicationArea=#Service;
                 SourceExpr="Expected Finishing Date";
                 Visible=FALSE }
 
     { 1102601040;2;Field  ;
                 ToolTipML=[DEU=Gibt das Startdatum des Serviceauftrags an, d. h., als der Auftragsstatus zum ersten Mal von "Offen" in "In Bearbeitung" geändert wurde.;
                            ENU=Specifies the starting date of the service, that is, the date when the order status changes from Pending, to In Process for the first time.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Date";
                 Visible=FALSE }
 
     { 1102601042;2;Field  ;
                 ToolTipML=[DEU=Gibt das Enddatum des Services an, d. h., als das Feld "Status" zu "Erledigt" geändert wurde.;
                            ENU=Specifies the finishing date of the service, that is, the date when the Status field changes to Finished.];
+                ApplicationArea=#Service;
                 SourceExpr="Finishing Date";
                 Visible=FALSE }
 
     { 1102601044;2;Field  ;
                 ToolTipML=[DEU=Gibt die Gesamtzeit in Stunden an, die für den auf dem Auftrag angegebenen Service verwendet wurde.;
                            ENU=Specifies the total time in hours that the service specified in the order has taken.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Time (Hours)";
                 Visible=FALSE }
 
@@ -501,6 +578,7 @@
                 ContainerType=FactBoxArea }
 
     { 1902018507;1;Part   ;
+                ApplicationArea=#Service;
                 SubPageLink=No.=FIELD(Bill-to Customer No.),
                             Date Filter=FIELD(Date Filter);
                 PagePartID=Page9082;
@@ -508,6 +586,7 @@
                 PartType=Page }
 
     { 1900316107;1;Part   ;
+                ApplicationArea=#Service;
                 SubPageLink=No.=FIELD(Customer No.),
                             Date Filter=FIELD(Date Filter);
                 PagePartID=Page9084;

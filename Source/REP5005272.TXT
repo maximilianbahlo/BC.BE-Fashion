@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferanmahnung - Test;
+    CaptionML=[DEU=Lieferbenachrichtigung - Test;
                ENU=Delivery Reminder - Test];
     OnPreReport=BEGIN
                   ReminderHeaderFilter := "Delivery Reminder Header".GETFILTERS;
@@ -20,7 +20,7 @@
     { 3066;    ;DataItem;                    ;
                DataItemTable=Table5005270;
                DataItemTableView=SORTING(No.);
-               ReqFilterHeadingML=[DEU=Lieferanmahnung;
+               ReqFilterHeadingML=[DEU=Lieferbenachrichtigung;
                                    ENU=Delivery Reminder];
                OnAfterGetRecord=BEGIN
                                   IF "Vendor No." = '' THEN
@@ -87,7 +87,7 @@
                SourceExpr=TODAY }
 
     { 3   ;2   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 6   ;2   ;Column  ;USERID              ;
                SourceExpr=USERID }
@@ -363,7 +363,7 @@
       ErrorCounter@1140022 : Integer;
       Continue@1140023 : Boolean;
       TypeInt@1140024 : Integer;
-      Delivery_Reminder___TestCaptionLbl@6704 : TextConst 'DEU=Lieferanmahnung - Test;ENU=Delivery Reminder - Test';
+      Delivery_Reminder___TestCaptionLbl@6704 : TextConst 'DEU=Lieferbenachrichtigung - Test;ENU=Delivery Reminder - Test';
       CurrReport_PAGENOCaptionLbl@1143005 : TextConst 'DEU=Seite;ENU=Page';
       Delivery_Reminder_Header___Document_Date_CaptionLbl@8978 : TextConst 'DEU=Belegdatum;ENU=Document Date';
       Delivery_Reminder_Header___Posting_Date_CaptionLbl@8250 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';
@@ -385,7 +385,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

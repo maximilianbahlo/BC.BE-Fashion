@@ -1,0 +1,114 @@
+﻿OBJECT Page 2020 Image Analysis Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bildanalyseeinrichtung;
+               ENU=Image Analysis Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table2020;
+    PageType=Card;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 GetSingleInstance;
+                 IF GetApiKey <> '' THEN
+                   ApiKey := '***';
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 4       ;1   ;Action    ;
+                      Name=SetupAction;
+                      CaptionML=[DEU=Maschinelles Sehen API-Dokumentation;
+                                 ENU=Computer Vision API Documentation];
+                      ToolTipML=[DEU=Einrichten eines Maschinelles Sehen-Kontos für Microsoft Cognitive Services, um eine Bildanalyse mit Dynamics NAV durchzuführen.;
+                                 ENU=Set up a Computer Vision account with Microsoft Cognitive Services to do image analysis with Dynamics NAV.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=LinkWeb;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HYPERLINK('https://go.microsoft.com/fwlink/?linkid=848400');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                GroupType=Group }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=API-URI;
+                           ENU=API URI];
+                ToolTipML=[DEU=Gibt den URI-API für das Maschinelles Sehen-Konto für Microsoft Cognitive Services an.;
+                           ENU=Specifies the API URI for the Computer Vision account to use with Microsoft Cognitive Services.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Api Uri" }
+
+    { 6   ;2   ;Field     ;
+                Name=<Api Key>;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=API-Schlüssel;
+                           ENU=API Key];
+                ToolTipML=[DEU=Gibt den API-Schlüssel für das Maschinelles Sehen-Konto für Microsoft Cognitive Services an.;
+                           ENU=Specifies the API key for the Computer Vision account to use with Microsoft Cognitive Services.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ApiKey;
+                OnValidate=BEGIN
+                             SetApiKey(ApiKey);
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Einschränkungsart;
+                           ENU=Limit Type];
+                ToolTipML=[DEU=Gibt die Zeiteinheit für die Begrenzung der Verwendung des Maschinelles Sehen-Dienstes an.;
+                           ENU=Specifies the unit of time to limit the usage of the Computer Vision service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Limit type";
+                Editable=("Api Uri" <> '') AND ("ApiKey" <> '') }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Grenzwert;
+                           ENU=Limit Value];
+                ToolTipML=[DEU=Gibt die Anzahl der Bilder an, die pro Zeiteinheit analysiert werden können.;
+                           ENU=Specifies the number of images that can be analyzed per unit of time.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Limit value";
+                Editable=("Api Uri" <> '') AND ("ApiKey" <> '') }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Durchgeführte Analysen;
+                           ENU=Analyses Performed];
+                ToolTipML=[DEU=Gibt die Anzahl der Bilder an, die pro Zeiteinheit analysiert wurden können.;
+                           ENU=Specifies the number of images that have been analyzed per unit of time.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Number of calls";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ApiKey@1000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

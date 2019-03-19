@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
                ReqFilterFields=Location Code,Item No. }
 
     { 4   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 3   ;1   ;Column  ;TodayFormated       ;
                SourceExpr=FORMAT(TODAY,0,4) }
@@ -239,6 +239,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Nullmenge anzeigen;
                              ENU=Show Zero Quantity];
+                  ToolTipML=[DEU=Gibt an, dass Artikel, die sich in dem Ausgleichslagerplatz befinden, aber zurzeit keine Menge im Lagerplatz aufweisen, in dem Bericht berücksichtigt werden.;
+                             ENU=Specifies that items that have been stored in the adjustment bin, but currently have no quantity in the bin, should be included in the report.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=ZeroQty }
 
     }
@@ -268,7 +271,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

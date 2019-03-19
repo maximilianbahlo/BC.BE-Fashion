@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       MissingBankAccNoInDataErr@1018 : TextConst 'DEU=Die Bankkontonummer wurde nicht in den zu importierende Daten gefunden.;ENU=The bank account number was not found in the data to be imported.';
       BankAccMismatchQst@1017 : TextConst '@@@="%1=Value; %2 = Bank account no.";DEU=Das Bankkonto %1 verfügt nicht über die Bankkontonummer %2, die in der Bankauszugsdatei angegeben ist.\\Möchten Sie fortfahren?;ENU=Bank account %1 does not have the bank account number %2, as specified in the bank statement file.\\Do you want to continue?';
 
+    [Internal]
     PROCEDURE PostProcessStatementDate@3(DataExch@1002 : Record 1220;VAR RecRef@1000 : RecordRef;FieldNo@1001 : Integer;StmtDatePathFilter@1004 : Text);
     VAR
       DataExchFieldDetails@1007 : Query 1232;
@@ -33,6 +34,7 @@
       SetValueFromDataExchField(DataExchFieldDetails,DataExch,StmtDatePathFilter,MissingStmtDateInDataMsg,RecRef,FieldNo);
     END;
 
+    [Internal]
     PROCEDURE PostProcessStatementEndingBalance@11(DataExch@1004 : Record 1220;VAR RecRef@1000 : RecordRef;FieldNo@1001 : Integer;BalTypeDescriptor@1009 : Text;BalTypePathFilter@1007 : Text;BalAmtPathFilter@1010 : Text;CrdDbtIndPathFilter@1011 : Text;ParentNodeOffset@1012 : Integer);
     VAR
       DataExchFieldDetails@1008 : Query 1232;
@@ -56,6 +58,7 @@
       SetValueFromDataExchField(DataExchFieldDetails,DataExch,CrdDbtIndPathFilter,MissingCrdDbtIndInDataMsg,RecRef,FieldNo);
     END;
 
+    [External]
     PROCEDURE PreProcessBankAccount@5(DataExch@1005 : Record 1220;BankAccNo@1004 : Code[20];BankAccNoPathFilter@1006 : Text;CurrCodePathFilter@1007 : Text);
     VAR
       BankAccount@1001 : Record 270;
@@ -65,6 +68,7 @@
       CheckBankAccCurrency(DataExch,BankAccount,CurrCodePathFilter);
     END;
 
+    [External]
     PROCEDURE PreProcessGLAccount@1(DataExch@1005 : Record 1220;VAR GenJournalLineTemplate@1004 : Record 81;CurrencyCodePathFilter@1001 : Text);
     VAR
       GLSetup@1000 : Record 98;
@@ -87,6 +91,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PreProcessFile@6(DataExch@1000 : Record 1220;StatementIdPathFilter@1001 : Text);
     BEGIN
       CheckMultipleStatements(DataExch,StatementIdPathFilter);
@@ -145,6 +150,7 @@
         ERROR(MultipleStmtErr);
     END;
 
+    [External]
     PROCEDURE HasDataExchFieldValue@7(VAR DataExchFieldDetails@1003 : Query 1232;DataExchEntryNo@1001 : Integer;PathFilter@1002 : Text) : Boolean;
     BEGIN
       DataExchFieldDetails.SETRANGE(Data_Exch_No,DataExchEntryNo);

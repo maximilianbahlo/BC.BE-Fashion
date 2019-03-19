@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -657,7 +657,7 @@
       MATRIX_CurrentNoOfMatrixColumn@1107 : Integer;
       MATRIX_ColumnOrdinal@1000 : Integer;
       MATRIX_CellData@1108 : ARRAY [32] OF Decimal;
-      MATRIX_CaptionSet@1109 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1109 : ARRAY [32] OF Text[80];
       RoundingFactorFormatString@1039 : Text;
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
@@ -1186,12 +1186,14 @@
       EXIT(ItemBuffer."Invoiced Quantity");
     END;
 
+    [External]
     PROCEDURE SetItem@1152(VAR NewItem@1000 : Record 27);
     BEGIN
       Item.GET(NewItem."No.");
       Item.COPYFILTERS(NewItem);
     END;
 
+    [External]
     PROCEDURE Load@1154(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 367;CurrentNoOfMatrixColumns@1007 : Integer;_RoundingFactor@1010 : 'None,1,1000,1000000';_PerUnit@1009 : Boolean;_IncludeExpected@1008 : Boolean;_ItemBuffer@1004 : Record 5821;_Item@1003 : Record 27;_PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';_AmountType@1000 : 'Net Change,Balance at Date';_ColumnDimCode@1012 : Text[30];_DateFilter@1013 : Text;_ItemFilter@1014 : Text;_LocationFilter@1015 : Text;_VariantFilter@1016 : Text);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);

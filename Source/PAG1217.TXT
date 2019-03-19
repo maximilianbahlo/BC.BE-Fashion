@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -98,6 +98,7 @@
                 SourceExpr=Optional }
 
     { 6   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Multiplier;
                 Visible=FALSE }
 
@@ -106,6 +107,12 @@
                            ENU=Specifies the rule that transforms imported text to a supported value before it can be mapped to a specified field in Microsoft Dynamics NAV. When you choose a value in this field, the same value is entered in the Transformation Rule field in the Data Exch. Field Mapping Buf. table and vice versa.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Transformation Rule" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der aktuelle Wert durch einen neuen Wert überschrieben wird.;
+                           ENU=Specifies that the current value will be overwritten by a new value.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Overwrite Value" }
 
   }
   CODE

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 3   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 24  ;1   ;Column  ;FADeprBookBookFilter;
                SourceExpr=TABLECAPTION + ': ' + FADeprBookFilter }
@@ -202,8 +202,8 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
-                  ToolTipML=[DEU=Gibt das Datum an, an dem der Bericht beginnen soll.;
-                             ENU=Specifies the date when you want the report to start.];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem im Bericht die gebuchte Bewegung der Anlagenposten für die Anlagenbuchungsgruppe angezeigt werden soll.;
+                             ENU=Specifies the date from which you want the report to show the net change posted in the fixed asset ledger entries for the fixed asset posting group.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=StartingDate }
 
@@ -211,16 +211,16 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
-                  ToolTipML=[DEU=Gibt das Datum an, an dem der Bericht enden soll.;
-                             ENU=Specifies the date when you want the report to end.];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu dem im Bericht die gebuchte Bewegung der Anlagenposten für die Anlagenbuchungsgruppe angezeigt werden soll.;
+                             ENU=Specifies the date to which you want the report to show the net change posted in the fixed asset ledger entries for the fixed asset posting group.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=EndingDate }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Nur Summen pro Sachkonto;
                              ENU=Only Totals per G/L Account];
-                  ToolTipML=[DEU=Gibt an, ob der Bericht nur Gesamtbewegung für jedes Sachkonto für alle Anlagenbuchungsgruppen anzeigen soll. Dies ist der zweite Bereich des Berichts.;
-                             ENU=Specifies if you want the report to only show the total change in each general ledger account for all fixed asset posting groups. This is the second section of the report.];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht nur Gesamtbewegung für jedes Sachkonto für alle Anlagenbuchungsgruppen anzeigen soll.;
+                             ENU=Specifies if you want the report to only show the total change in each general ledger account for all fixed asset posting groups.];
                   ApplicationArea=#FixedAssets;
                   SourceExpr=OnlyTotals }
 
@@ -269,7 +269,7 @@
       AccNoCaptionLbl@9799 : TextConst 'DEU=Kontonr.;ENU=Account No.';
       DifferenceCaptionLbl@5239 : TextConst 'DEU=Differenz;ENU=Difference';
 
-    LOCAL PROCEDURE InsertAmount@1(FAPostingGrCode@1000 : Code[10];FieldCaptionText@1001 : Text[80];AccNo@1002 : Code[20];PostAmount@1003 : Decimal);
+    LOCAL PROCEDURE InsertAmount@1(FAPostingGrCode@1000 : Code[20];FieldCaptionText@1001 : Text[80];AccNo@1002 : Code[20];PostAmount@1003 : Decimal);
     BEGIN
       IF SkipInsertAmount(FAPostingGrCode,AccNo,PostAmount) THEN
         EXIT;
@@ -289,7 +289,7 @@
         FAPostGroupBuffer[1].INSERT;
     END;
 
-    LOCAL PROCEDURE CalculateAccount@2(FAPostingGrCode@1003 : Code[10];VAR FieldCaptionText@1000 : Text[50];VAR AccNo@1001 : Code[20];VAR PostAmount@1002 : Decimal);
+    LOCAL PROCEDURE CalculateAccount@2(FAPostingGrCode@1003 : Code[20];VAR FieldCaptionText@1000 : Text[50];VAR AccNo@1001 : Code[20];VAR PostAmount@1002 : Decimal);
     BEGIN
       CASE Type OF
         Type::Acq:
@@ -530,7 +530,7 @@
       EXIT(FALedgEntry."Disposal Calculation Method" <> FALedgEntry."Disposal Calculation Method"::Gross );
     END;
 
-    PROCEDURE SkipInsertAmount@9(FAPostingGrCode@1003 : Code[10];AccNo@1001 : Code[20];PostAmount@1000 : Decimal) : Boolean;
+    PROCEDURE SkipInsertAmount@9(FAPostingGrCode@1003 : Code[20];AccNo@1001 : Code[20];PostAmount@1000 : Decimal) : Boolean;
     BEGIN
       IF (FAPostingGrCode = '') OR (AccNo = '') THEN
         EXIT(TRUE);
@@ -547,7 +547,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -3471,6 +3471,24 @@
       <Prompt>AccountNameCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>FANetChangeCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>AccountNameCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

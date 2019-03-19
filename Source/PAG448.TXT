@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,6 +26,9 @@
       { 13      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 454;
                       RunPageLink=Type=CONST(Finance Charge Memo),
                                   No.=FIELD(No.);
@@ -33,6 +36,9 @@
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=D&ebitor;
                                  ENU=C&ustomer];
+                      ToolTipML=[DEU="Öffnet die Karte des Debitors, für den die Mahnung oder Zinsrechnung gilt. ";
+                                 ENU="Open the card of the customer that the reminder or finance charge applies to. "];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageLink=No.=FIELD(Customer No.);
                       Image=Customer }
@@ -41,6 +47,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Page 449;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -56,6 +65,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zinsrechnungen erstellen;
                                  ENU=Create Finance Charge Memos];
+                      ToolTipML=[DEU=Erstellt Zinsrechnungen für einen oder mehrere Debitoren mit überfälligen Zahlungen.;
+                                 ENU=Create finance charge memos for one or more customers with overdue payments.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CreateFinanceChargememo;
                       PromotedCategory=Process;
@@ -67,6 +79,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zinsrech.-Zeilen vorschlagen;
                                  ENU=Suggest Fin. Charge Memo Lines];
+                      ToolTipML=[DEU=Erstellt Zinsrechnungszeilen in vorhandenen Zinsrechnungen für alle überfälligen Zahlungen, basierend auf Informationen im Fenster "Zinsrechnung".;
+                                 ENU=Create finance charge memo lines in existing finance charge memos for any overdue payments based on information in the Finance Charge Memo window.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=SuggestLines;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(FinChrgMemoHeader);
@@ -78,6 +93,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zinsrech. Text aktualisieren;
                                  ENU=Update Finance Charge Text];
+                      ToolTipML=[DEU=Ersetzt den Vor- und Nachtext, der für die zugehörigen Zinskonditionen mit denjenigen von anderen Konditionen definiert wurde.;
+                                 ENU=Replace the beginning and ending text that has been defined for the related finance charge terms with those from different terms.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=RefreshText;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(FinChrgMemoHeader);
@@ -95,6 +113,7 @@
                                  ENU=Test Report];
                       ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Basic,#Suite;
                       Image=TestReport;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(FinChrgMemoHeader);
@@ -107,6 +126,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Registrieren;
                                  ENU=Issue];
+                      ToolTipML=[DEU=Bucht die angegebenen Zinsrechnungsposten entsprechend Ihren Angaben im Fenster "Zinskonditionen". Diese Angabe bestimmt, ob Zinsen und/oder zusätzliche Gebühren auf das Konto des Debitors und in der Finanzbuchhaltung gebucht werden.;
+                                 ENU=Post the specified finance charge entries according to your specifications in the Finance Charge Terms window. This specification determines whether interest and/or additional fees are posted to the customer's account and the general ledger.];
+                      ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=ReleaseDoc;
                       PromotedCategory=Process;
@@ -122,6 +144,9 @@
       { 1902355906;1 ;Action    ;
                       CaptionML=[DEU=Zinsrechnungsnummern;
                                  ENU=Finance Charge Memo Nos.];
+                      ToolTipML=[DEU="Zeigt die Zinsrechnungsnummern an, die eingerichtet wurden, oder ermöglicht deren Bearbeitung. ";
+                                 ENU="View or edit the finance charge memo numbers that are set up. "];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 127;
                       Promoted=No;
                       Image=Report;
@@ -129,6 +154,9 @@
       { 1900427306;1 ;Action    ;
                       CaptionML=[DEU=Zinsrechnung - Test;
                                  ENU=Finance Charge Memo Test];
+                      ToolTipML=[DEU=Zeigt eine Vorschau des Zinsrechnungstexts an, bevor Sie die Zinsrechnung registrieren und an den Debitor senden.;
+                                 ENU=Preview the finance charge text before you issue the finance charge memo and send it to the customer.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 123;
                       Promoted=Yes;
                       Image=Report;
@@ -136,6 +164,9 @@
       { 1902299006;1 ;Action    ;
                       CaptionML=[DEU=Debitorenposten per;
                                  ENU=Customer - Balance to Date];
+                      ToolTipML=[DEU=Zeigt eine Liste der Zahlungshistorie der Debitoren bis zu einem bestimmten Datum an. Sie können den Bericht verwenden, um Ihre gesamten Einnahmen am Ende einer Buchhaltungsperiode oder eines Geschäftsjahres zu extrahieren.;
+                                 ENU=View a list with customers' payment history up until a certain date. You can use the report to extract your total sales income at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 121;
                       Promoted=Yes;
                       Image=Report;
@@ -143,6 +174,9 @@
       { 1906871306;1 ;Action    ;
                       CaptionML=[DEU=Debitor - Kontoblatt;
                                  ENU=Customer - Detail Trial Bal.];
+                      ToolTipML=[DEU=Zeigt den Saldo für Debitoren mit Salden an einem angegebenen Datum an. Der Bericht kann z. B. am Ende einer Buchhaltungsperiode oder für eine Buchprüfung verwendet werden.;
+                                 ENU=View the balance for customers with balances on a specified date. The report can be used at the close of an accounting period, for example, or for an audit.];
+                      ApplicationArea=#Basic,#Suite;
                       RunObject=Report 104;
                       Promoted=No;
                       Image=Report;
@@ -158,53 +192,62 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Nummer der Zinsrechnung fest.;
-                           ENU=Specifies the number of the finance charge memo.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, für den Sie die Zinsrechnung erstellen möchten.;
                            ENU=Specifies the number of the customer you want to create a finance charge memo for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Customer No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Debitors an, für den die Zinsrechnung bestimmt ist.;
                            ENU=Specifies the name of the customer the finance charge memo is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Währungscode der Zinsrechnung fest.;
                            ENU=Specifies the currency code of the finance charge memo.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Currency Code" }
 
     { 11  ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Legt die Summe der Zinsbeträge der Zinsrechnungszeilen fest.;
                            ENU=Specifies the total of the interest amounts on the finance charge memo lines.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Interest Amount" }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Debitors an, für den die Zinsrechnung bestimmt ist.;
                            ENU=Specifies the city name of the customer the finance charge memo is for.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=City;
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Zinsrechnung verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the finance charge memo.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Shortcutdimensionscode fest, mit dem die Zinsrechnung verknüpft ist.;
-                           ENU=Specifies the shortcut dimension value code that the finance charge memo is linked to.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -212,17 +255,20 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Assigned User ID" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

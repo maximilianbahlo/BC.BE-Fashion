@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -83,6 +83,21 @@
     VAR
       ServOrderLog@1000 : Record 5912;
 
+    [External]
+    PROCEDURE CopyServLog@3(DocType@1000 : Option;DocNo@1001 : Code[20]);
+    VAR
+      ServDocLog@1002 : Record 5912;
+    BEGIN
+      ServDocLog.RESET;
+      ServDocLog.SETRANGE("Document Type",DocType);
+      ServDocLog.SETRANGE("Document No.",DocNo);
+      IF ServDocLog.FINDSET THEN
+        REPEAT
+          Rec := ServDocLog;
+          INSERT;
+        UNTIL ServDocLog.NEXT = 0;
+    END;
+
     LOCAL PROCEDURE FillTempServDocLog@1(VAR ServHeader@1000 : Record 5900;VAR TempServDocLog@1001 : TEMPORARY Record 5912);
     VAR
       ServDocLog@1002 : Record 5912;
@@ -92,26 +107,10 @@
         TempServDocLog.DELETEALL;
 
         IF "No." <> '' THEN BEGIN
-          ServDocLog.RESET;
-          ServDocLog.SETRANGE("Document Type","Document Type");
-          ServDocLog.SETRANGE("Document No.","No.");
-          IF ServDocLog.FINDSET THEN
-            REPEAT
-              TempServDocLog := ServDocLog;
-              TempServDocLog.INSERT;
-            UNTIL ServDocLog.NEXT = 0;
-
-          ServDocLog.RESET;
-          ServDocLog.SETRANGE(Before,"No.");
-          ServDocLog.SETFILTER("Document Type",'%1|%2|%3',
-            ServDocLog."Document Type"::Shipment,ServDocLog."Document Type"::"Posted Invoice",
-            ServDocLog."Document Type"::"Posted Credit Memo");
-
-          IF ServDocLog.FINDSET THEN
-            REPEAT
-              TempServDocLog := ServDocLog;
-              TempServDocLog.INSERT;
-            UNTIL ServDocLog.NEXT = 0;
+          TempServDocLog.CopyServLog("Document Type","No.");
+          TempServDocLog.CopyServLog(ServDocLog."Document Type"::Shipment,"No.");
+          TempServDocLog.CopyServLog(ServDocLog."Document Type"::"Posted Invoice","No.");
+          TempServDocLog.CopyServLog(ServDocLog."Document Type"::"Posted Credit Memo","No.");
         END;
 
         TempServDocLog.RESET;
@@ -120,6 +119,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowServDocLog@2(VAR ServHeader@1000 : Record 5900);
     VAR
       TempServDocLog@1001 : TEMPORARY Record 5912;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -320,8 +320,8 @@
                 Editable=FALSE }
 
     { 22  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die externe Belegnummer des Belegs an, der mit dem offenen Posten verbunden ist.;
-                           ENU=Specifies the external document number on the document that is related to the open entry.];
+                ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
+                           ENU=Specifies a document number that refers to the customer's or vendor's numbering system.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="External Document No.";
                 Editable=FALSE }
@@ -336,6 +336,7 @@
     { 44  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, der noch für den offenen Posten gezahlt werden muss.;
                            ENU=Specifies the amount that remains to be paid for the open entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Remaining Amount";
                 Visible=FALSE;
                 Enabled=FALSE;
@@ -362,6 +363,9 @@
                             }
 
     { 45  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem der Betrag im Posten gezahlt werden muss, damit die Skontotoleranz gewährt wird.;
+                           ENU=Specifies the latest date the amount in the entry must be paid in order for payment discount tolerance to be granted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Pmt. Disc. Tolerance Date";
                 Visible=FALSE }
 
@@ -412,6 +416,7 @@
     { 25  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des offenen Postens an.;
                            ENU=Specifies the posting date of the open entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Date";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -427,6 +432,7 @@
                            ENU=Entry Currency Code];
                 ToolTipML=[DEU=Gibt den Währungscode des offenen Postens an.;
                            ENU=Specifies the currency code of the open entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Currency Code";
                 Visible=FALSE }
 
@@ -499,10 +505,13 @@
       LineEditable@1008 : Boolean;
       ExcessiveAmountErr@1010 : TextConst '@@@=%1 is the amount that is not applied (there is filed on the page named Remaining Amount To Apply);DEU=Der auszugleichende Restbetrag ist %1.;ENU=The remaining amount to apply is %1.';
 
+    [External]
     PROCEDURE SetBankAccReconcLine@3(NewBankAccReconLine@1000 : Record 274);
     BEGIN
       BankAccReconLine := NewBankAccReconLine;
       TransferFromBankAccReconLine(NewBankAccReconLine);
+
+      OnSetBankAccReconcLine(BankAccReconLine);
     END;
 
     LOCAL PROCEDURE UpdateTotals@7();
@@ -550,6 +559,11 @@
     BEGIN
       IF ("Match Confidence" = "Match Confidence"::Accepted) OR ("Match Confidence" = "Match Confidence"::Manual) THEN
         "Match Confidence" := BankPmtApplRule.GetMatchConfidence(Quality);
+    END;
+
+    [Integration(TRUE)]
+    PROCEDURE OnSetBankAccReconcLine@2(BankAccReconciliationLine@1000 : Record 274);
+    BEGIN
     END;
 
     BEGIN

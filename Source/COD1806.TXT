@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,21 +22,18 @@
       DataMigratorDescriptionTxt@1004 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
       Instruction1Txt@1008 : TextConst 'DEU=1) Laden Sie die Excel-Vorlage herunter.;ENU=1) Download the Excel template.';
       Instruction2Txt@1005 : TextConst 'DEU=2) Füllen Sie die Vorlage mit Ihren Daten aus.;ENU=2) Fill in the template with your data.';
+      Instruction3Txt@1021 : TextConst 'DEU=3) Optional, aber wichtig: Geben Sie Importeinstellungen an. Damit wird sichergestellt, dass Sie die Daten sofort verwenden können.;ENU=3) Optional, but important: Specify import settings. These help ensure that you can use your data right away.';
+      Instruction4Txt@1022 : TextConst 'DEU=4) Wählen Sie "Weiter", um die Datendatei hochzuladen.;ENU=4) Choose Next to upload your data file.';
       ImportingMsg@1007 : TextConst 'DEU=Daten werden importiert...;ENU=Importing Data...';
       ApplyingMsg@1006 : TextConst 'DEU=Daten werden angewendet...;ENU=Applying Data...';
       ImportFromExcelTxt@1009 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
       ExcelFileExtensionTok@1010 : TextConst 'DEU=*.xlsx;ENU=*.xlsx';
-      ExcelValidationErr@1013 : TextConst 'DEU=Die importierte Datei ist beschädigt. Sie enthält Spalten, die in Dynamics 365 for Financials nicht zugeordnet werden können.;ENU=The file that you imported is corrupted. It contains columns that cannot be mapped to Dynamics 365 for Financials.';
+      ExcelValidationErr@1013 : TextConst '@@@=%1 - product name;DEU=Die importierte Datei ist beschädigt. Sie enthält Spalten, die in %1 nicht zugeordnet werden können.;ENU=The file that you imported is corrupted. It contains columns that cannot be mapped to %1.';
       OpenAdvancedQst@1011 : TextConst 'DEU=Die erweiterte Einrichtungsumgebung erfordert das Festlegen der Konfiguration der Datenbanktabellen. Wir empfehlen, dass Sie nur auf die erweiterte Einrichtung zugreifen, wenn Sie mit RapidStart Services vertraut sind.\\Möchten Sie fortfahren?;ENU=The advanced setup experience requires you to specify how database tables are configured. We recommend that you only access the advanced setup if you are familiar with RapidStart Services.\\Do you want to continue?';
-      ExcelFileNameTok@1012 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=DataImport_Dynamics365%1.xlsx;ENU=DataImport_Dynamics365%1.xlsx';
-      SettingsMissingQst@1014 : TextConst 'DEU=Sie haben keine Importeinstellungen für diese Datenquelle angegeben.\\Möchten Sie wirklich fortfahren?;ENU=You have not specified import settings for this data source.\\Are you sure you want to continue?';
-      TransactionExistsMsg@1020 : TextConst 'DEU=Transaktionen wurden bereits eingegeben. Damit Sie den Assistenten verwenden können, müssen Sie ein neues Unternehmen erstellen, um Ihre Daten zu migrieren.;ENU=Transactions have already been entered. In order to use the wizard, you will need to create a new company to migrate your data.';
-      TransactionforGLExistsMsg@1019 : TextConst 'DEU=Transaktionen wurden bereits für "Sachkonto" eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Sachkonto".;ENU=Transactions have already been entered for "G/L Account". In order to use the wizard, unmark "G/L Account".';
-      TransactionforCustExistsMsg@1018 : TextConst 'DEU=Transaktionen wurden für "Debitor" bereits eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Debitor".;ENU=Transactions have already been entered for "Customer". In order to use the wizard, unmark "Customer".';
-      TransactionforVendExistsMsg@1017 : TextConst 'DEU=Transaktionen wurden für "Kreditor" bereits eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Kreditor".;ENU=Transactions have already been entered for "Vendor". In order to use the wizard, unmark "Vendor".';
-      TransactionforItemExistsMsg@1016 : TextConst 'DEU=Transaktionen wurden für "Artikel" bereits eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Artikel".;ENU=Transactions have already been entered for "Item". In order to use the wizard, unmark "Item".';
-      SavedJrnlLinesFoundMsg@1015 : TextConst 'DEU=Gespeicherte Buch.-Blattzeilen wurden gefunden. Um den Assistenten verwenden zu können, müssen Sie die Buch.-Blattzeilen löschen, bevor Sie Ihre Daten migrieren.;ENU=Saved journal lines are found. In order to use the wizard, you will need to delete the journal lines before you migrate your data.';
+      ExcelFileNameTok@1012 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=DatenImport_Dynamics365%1.xlsx;ENU=DataImport_Dynamics365%1.xlsx';
+      SettingsMissingQst@1014 : TextConst 'DEU=Sie haben keine Importeinstellungen angegeben. Um zusätzliche Arbeit und mögliche Fehler zu vermeiden, sollten Sie jetzt Importeinstellungen angeben, statt die Daten zu einem späteren Zeitpunkt aktualisieren zu müssen.\\Möchten Sie diese Einstellungen angeben?;ENU=Wait a minute. You have not specified import settings. To avoid extra work and potential errors, we recommend that you specify import settings now, rather than update the data later.\\Do you want to specify the settings?';
 
+    [Internal]
     PROCEDURE ImportExcelData@2() : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -55,6 +52,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportExcelDataByFileName@56(FileName@1000 : Text[250]);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -63,12 +61,13 @@
       Window.OPEN(ImportingMsg);
 
       FileManagement.ValidateFileExtension(FileName,ExcelFileExtensionTok);
-      CreatePackageMetadata(FALSE);
+      CreatePackageMetadata;
       ValidateTemplateAndImportData(FileName);
 
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ExportExcelTemplate@4() : Boolean;
     VAR
       FileName@1001 : Text;
@@ -78,6 +77,7 @@
       EXIT(ExportExcelTemplateByFileName(FileName,HideDialog));
     END;
 
+    [Internal]
     PROCEDURE ExportExcelTemplateByFileName@35(VAR FileName@1000 : Text;HideDialog@1001 : Boolean) : Boolean;
     VAR
       ConfigPackageTable@1002 : Record 8613;
@@ -86,18 +86,19 @@
         FileName :=
           STRSUBSTNO(ExcelFileNameTok,FORMAT(CURRENTDATETIME,0,'<Day,2>_<Month,2>_<Year4>_<Hours24>_<Minutes,2>_<Seconds,2>'));
 
-      CreatePackageMetadata(TRUE);
+      CreatePackageMetadata;
       ConfigPackageTable.SETRANGE("Package Code",PackageCodeTxt);
       ConfigExcelExchange.SetHideDialog(HideDialog);
       EXIT(ConfigExcelExchange.ExportExcel(FileName,ConfigPackageTable,FALSE,TRUE));
     END;
 
+    [External]
     PROCEDURE GetPackageCode@5() : Code[20];
     BEGIN
       EXIT(PackageCodeTxt);
     END;
 
-    PROCEDURE CreatePackageMetadata@12(InsertConfigPackageFields@1004 : Boolean);
+    LOCAL PROCEDURE CreatePackageMetadata@12();
     VAR
       ConfigPackage@1000 : Record 8623;
       ConfigPackageManagement@1009 : Codeunit 8611;
@@ -108,13 +109,12 @@
 
       ConfigPackageManagement.InsertPackage(ConfigPackage,PackageCodeTxt,PackageNameTxt,FALSE);
       ConfigPackage."Language ID" := ApplicationManagement.ApplicationLanguage;
-      ConfigPackage."Product Version" := ApplicationManagement.ApplicationVersion;
+      ConfigPackage."Product Version" :=
+        COPYSTR(ApplicationManagement.ApplicationVersion,1,STRLEN(ConfigPackage."Product Version"));
       ConfigPackage.MODIFY;
 
       InsertPackageTables;
-
-      IF InsertConfigPackageFields THEN
-        InsertPackageFields
+      InsertPackageFields;
     END;
 
     LOCAL PROCEDURE InsertPackageTables@32();
@@ -220,14 +220,9 @@
     LOCAL PROCEDURE InsertPackageTableItem@18(VAR DataMigrationSetup@1003 : Record 1806);
     VAR
       ConfigPackageTable@1001 : Record 8613;
-      ConfigPackageField@1000 : Record 8616;
       ConfigTableProcessingRule@1004 : Record 8631;
-      Item@1002 : Record 27;
     BEGIN
       ConfigPackageManagement.InsertPackageTable(ConfigPackageTable,PackageCodeTxt,DATABASE::Item);
-      ConfigPackageManagement.InsertPackageField(ConfigPackageField,PackageCodeTxt,DATABASE::Item,
-        Item.FIELDNO(Inventory),Item.FIELDNAME(Inventory),Item.FIELDCAPTION(Inventory),
-        TRUE,TRUE,FALSE,FALSE);
       ConfigPackageTable."Data Template" := DataMigrationSetup."Default Item Template";
       ConfigPackageTable.MODIFY;
       ConfigPackageManagement.InsertProcessingRuleCustom(
@@ -247,20 +242,19 @@
       InsertPackageField(DATABASE::Item,4,3);     // Search Description
       InsertPackageField(DATABASE::Item,8,4);     // Base Unit of Measure
       InsertPackageField(DATABASE::Item,18,5);    // Unit Price
-      InsertPackageField(DATABASE::Item,20,6);    // Profit %
-      InsertPackageField(DATABASE::Item,22,7);    // Unit Cost
-      InsertPackageField(DATABASE::Item,24,8);    // Standard Cost
-      InsertPackageField(DATABASE::Item,68,9);    // Inventory
-      InsertPackageField(DATABASE::Item,35,10);   // Maximum Inventory
-      InsertPackageField(DATABASE::Item,121,11);  // Prevent Negative Inventory
-      InsertPackageField(DATABASE::Item,34,12);   // Reorder Point
-      InsertPackageField(DATABASE::Item,36,13);   // Reorder Quantity
-      InsertPackageField(DATABASE::Item,38,14);   // Unit List Price
-      InsertPackageField(DATABASE::Item,41,15);   // Gross Weight
-      InsertPackageField(DATABASE::Item,42,16);   // Net Weight
-      InsertPackageField(DATABASE::Item,5411,17); // Minimum Order Quantity
-      InsertPackageField(DATABASE::Item,5412,18); // Maximum Order Quantity
-      InsertPackageField(DATABASE::Item,5413,19); // Safety Stock Quantity
+      InsertPackageField(DATABASE::Item,22,6);    // Unit Cost
+      InsertPackageField(DATABASE::Item,24,7);    // Standard Cost
+      InsertPackageField(DATABASE::Item,68,8);    // Inventory
+      InsertPackageField(DATABASE::Item,35,9);    // Maximum Inventory
+      InsertPackageField(DATABASE::Item,121,10);  // Prevent Negative Inventory
+      InsertPackageField(DATABASE::Item,34,11);   // Reorder Point
+      InsertPackageField(DATABASE::Item,36,12);   // Reorder Quantity
+      InsertPackageField(DATABASE::Item,38,13);   // Unit List Price
+      InsertPackageField(DATABASE::Item,41,14);   // Gross Weight
+      InsertPackageField(DATABASE::Item,42,15);   // Net Weight
+      InsertPackageField(DATABASE::Item,5411,16); // Minimum Order Quantity
+      InsertPackageField(DATABASE::Item,5412,17); // Maximum Order Quantity
+      InsertPackageField(DATABASE::Item,5413,18); // Safety Stock Quantity
     END;
 
     LOCAL PROCEDURE InsertPackageField@33(TableNo@1000 : Integer;FieldNo@1001 : Integer;ProcessingOrderNo@1002 : Integer);
@@ -328,7 +322,7 @@
                     ConfigPackageField.MODIFY;
                     ColumnCount += 1;
                   END ELSE // Error is thrown when the template is corrupted (i.e., there are columns in Excel file that cannot be mapped to NAV)
-                    ERROR(ExcelValidationErr);
+                    ERROR(ExcelValidationErr,PRODUCTNAME.SHORT);
                 END ELSE BEGIN // Read data row by row
                   // A record is created with every new row
                   ConfigPackageManagement.InitPackageRecord(ConfigPackageRecord,PackageCodeTxt,
@@ -443,8 +437,8 @@
          (DataMigrationSetup."Default Vendor Template" = '') AND
          (DataMigrationSetup."Default Item Template" = '')
       THEN
-        IF NOT CONFIRM(SettingsMissingQst,TRUE) THEN
-          ERROR('');
+        IF CONFIRM(SettingsMissingQst,TRUE) THEN
+          PAGE.RUNMODAL(PAGE::"Data Migration Settings");
     END;
 
     [EventSubscriber(Table,1800,OnHasTemplate)]
@@ -468,7 +462,7 @@
       CRLF[1] := 13;
       CRLF[2] := 10;
 
-      Instructions := Instruction1Txt + CRLF + Instruction2Txt;
+      Instructions := Instruction1Txt + CRLF + Instruction2Txt + CRLF + Instruction3Txt + CRLF + Instruction4Txt;
 
       Handled := TRUE;
     END;
@@ -544,7 +538,6 @@
       ConfigPackageTable@1005 : Record 8613;
       ConfigPackageManagement@1002 : Codeunit 8611;
       Window@1004 : Dialog;
-      ErrorNo@1007 : Integer;
     BEGIN
       IF Sender."No." <> GetCodeunitNumber THEN
         EXIT;
@@ -554,13 +547,6 @@
           IF NOT DataMigrationEntity.Selected THEN BEGIN
             ConfigPackageTable.GET(PackageCodeTxt,DataMigrationEntity."Table ID");
             ConfigPackageTable.DELETE(TRUE);
-          END ELSE BEGIN
-            ErrorNo := 0;
-            CheckBegBalTransactions(DataMigrationEntity."Table ID",ErrorNo);
-            IF ErrorNo > 0 THEN BEGIN
-              DisplayErrorMessage(ErrorNo);
-              EXIT;
-            END;
           END;
         UNTIL DataMigrationEntity.NEXT = 0;
 
@@ -599,80 +585,15 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnUploadFile@23(VAR ServerFileName@1000 : Text);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnDownloadTemplate@31(VAR HideDialog@1000 : Boolean);
     BEGIN
-    END;
-
-    LOCAL PROCEDURE CheckBegBalTransactions@27(TableID@1001 : Integer;VAR ErrorNo@1002 : Integer);
-    VAR
-      GLEntry@1007 : Record 17;
-      ItemLedgerEntry@1008 : Record 32;
-      GenJournalLine@1003 : Record 81;
-      ItemJournalLine@1004 : Record 83;
-      CustLedgerEntry@1005 : Record 21;
-      VendLedgerEntry@1006 : Record 25;
-    BEGIN
-      IF ErrorNo = 0 THEN
-        IF TableID = 15 THEN BEGIN
-          GLEntry.RESET;
-          GenJournalLine.RESET;
-          IF GLEntry.FINDFIRST THEN
-            ErrorNo := 2// Already Beginning balance exists and G/L Accounts is selected
-          ELSE
-            IF GenJournalLine.FINDFIRST THEN
-              ErrorNo := 6;// Saved General Journal line exists.
-        END ELSE BEGIN
-          IF TableID = 18 THEN BEGIN // Customer
-            CustLedgerEntry.RESET;
-            GenJournalLine.RESET;
-            IF CustLedgerEntry.FINDFIRST THEN
-              ErrorNo := 3// Already Customer is imported or transactions exists.
-            ELSE
-              IF GenJournalLine.FINDFIRST THEN
-                ErrorNo := 6;// Saved General Journal line exists.
-          END ELSE
-            IF TableID = 23 THEN BEGIN // Vendor
-              VendLedgerEntry.RESET;
-              GenJournalLine.RESET;
-              IF VendLedgerEntry.FINDFIRST THEN
-                ErrorNo := 4// Already Vendor is imported or transactions exists.
-              ELSE
-                IF GenJournalLine.FINDFIRST THEN
-                  ErrorNo := 6;// Saved General Journal line exists.
-            END ELSE
-              IF TableID = 27 THEN BEGIN // Item
-                ItemLedgerEntry.RESET;
-                ItemJournalLine.RESET;
-                IF ItemLedgerEntry.FINDFIRST THEN
-                  ErrorNo := 5// Already Item is imported or transactions exists.
-                ELSE
-                  IF ItemJournalLine.FINDFIRST THEN
-                    ErrorNo := 6;// Saved Item Journal line exists.
-              END
-        END;
-    END;
-
-    LOCAL PROCEDURE DisplayErrorMessage@30(ErrorNo@1001 : Integer);
-    BEGIN
-      CASE ErrorNo OF
-        1:
-          MESSAGE(TransactionExistsMsg);
-        2:
-          MESSAGE(TransactionforGLExistsMsg);
-        3:
-          MESSAGE(TransactionforCustExistsMsg);
-        4:
-          MESSAGE(TransactionforVendExistsMsg);
-        5:
-          MESSAGE(TransactionforItemExistsMsg);
-        6:
-          MESSAGE(SavedJrnlLinesFoundMsg);
-      END;
     END;
 
     LOCAL PROCEDURE InsertPackageTableAccount@14(VAR DataMigrationSetup@1002 : Record 1806);

@@ -1,0 +1,133 @@
+﻿OBJECT Page 578 Change Global Dim. Log Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Protokolleinträge;
+               ENU=Log Entries];
+    SourceTable=Table483;
+    SourceTableView=SORTING(Progress)
+                    WHERE(Table ID=FILTER(>0));
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       IF "Total Records" <> "Completed Records" THEN
+                         UpdateStatus;
+                       SetStyle;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF Status = Status::Incomplete THEN
+                             IsRerunEnabled := TRUE
+                           ELSE
+                             IF Status = Status::" " THEN
+                               IsRerunEnabled := NOT AreAllLinesInBlankStatus
+                             ELSE
+                               IsRerunEnabled := FALSE;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=Rerun;
+                      AccessByPermission=TableData 483=M;
+                      CaptionML=[DEU=Erneut ausführen;
+                                 ENU=Rerun];
+                      ToolTipML=[DEU=Die erneute Ausführung eines unvollständigen Auftrags planen.;
+                                 ENU=Schedule an incomplete job for repeated execution.];
+                      ApplicationArea=#Suite;
+                      Enabled=IsRerunEnabled;
+                      Image=RefreshLines;
+                      OnAction=BEGIN
+                                 Rerun;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Table ID";
+                StyleExpr=Style }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Table Name";
+                StyleExpr=Style }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr=Status;
+                StyleExpr=Style }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr="Total Records" }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#Suite;
+                SourceExpr=Progress }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Restdauer des Projekts an.;
+                           ENU=Specifies the remaining duration of the job.];
+                ApplicationArea=#Suite;
+                SourceExpr="Remaining Duration" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das früheste Datum und die früheste Uhrzeit für die Ausführung des Projekts an.;
+                           ENU=Specifies the earliest date and time when the job should be run.];
+                ApplicationArea=#Suite;
+                SourceExpr="Earliest Start Date/Time";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      IsRerunEnabled@1000 : Boolean;
+      Style@1001 : Text INDATASET;
+
+    LOCAL PROCEDURE AreAllLinesInBlankStatus@1() : Boolean;
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      ChangeGlobalDimLogEntry.SETFILTER(Status,'<>%1',ChangeGlobalDimLogEntry.Status::" ");
+      EXIT(ChangeGlobalDimLogEntry.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE SetStyle@7();
+    BEGIN
+      CASE Status OF
+        Status::" ":
+          Style := 'Subordinate';
+        Status::Completed:
+          Style := 'Favorable';
+        Status::Scheduled,
+        Status::"In Progress":
+          Style := 'Ambiguous';
+        Status::Incomplete:
+          Style := 'Unfavorable'
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

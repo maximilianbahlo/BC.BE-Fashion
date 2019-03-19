@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,22 +49,6 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 7       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      ApplicationArea=#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 MATRIX_Step@1001 : 'First,Previous,Same,Next';
-                               BEGIN
-                                 MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
-                               END;
-                                }
       { 5       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
@@ -79,6 +63,22 @@
                                  MATRIX_Step@1001 : 'First,Previous,Same,Next';
                                BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::Previous);
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MATRIX_Step@1001 : 'First,Previous,Same,Next';
+                               BEGIN
+                                 MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
                                END;
                                 }
     }
@@ -108,11 +108,12 @@
       MatrixRecord@1000 : Record 348;
       TempGLEntry@1001 : TEMPORARY Record 17;
       RunOnTempRec@1004 : Boolean;
-      MATRIX_CaptionSet@1005 : ARRAY [32] OF Text[1024];
-      MATRIX_PKFirstCaptionInCurrSet@1006 : Text[1024];
-      MATRIX_CaptionRange@1007 : Text[1024];
+      MATRIX_CaptionSet@1005 : ARRAY [32] OF Text[80];
+      MATRIX_PKFirstCaptionInCurrSet@1006 : Text;
+      MATRIX_CaptionRange@1007 : Text;
       MATRIX_CurrSetLength@1009 : Integer;
 
+    [External]
     PROCEDURE SetTempGLEntry@1(VAR NewGLEntry@1000 : Record 17);
     BEGIN
       RunOnTempRec := TRUE;

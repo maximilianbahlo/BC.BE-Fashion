@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,22 +49,6 @@
                                  CFEntriesDimMatrix.RUNMODAL;
                                END;
                                 }
-      { 7       ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      ApplicationArea=#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 MATRIX_Step@1001 : 'First,Previous,Same,Next';
-                               BEGIN
-                                 MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
-                               END;
-                                }
       { 5       ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
@@ -81,6 +65,22 @@
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::Previous);
                                END;
                                 }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MATRIX_Step@1001 : 'First,Previous,Same,Next';
+                               BEGIN
+                                 MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -95,6 +95,8 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column Set];
+                ToolTipML=[DEU=Gibt den Bereich der Werte an, die im Matrixfenster angezeigt werden, beispielsweise die gesamte Periode. Um den Inhalt des Felds zu ändern, wählen Sie "Nächster Satz" oder "Vorheriger Satz" aus.;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
                 ApplicationArea=#Suite;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
@@ -106,11 +108,12 @@
       TempCFForecastEntry@1001 : TEMPORARY Record 847;
       Dimension@1008 : Record 348;
       RunOnTempRec@1004 : Boolean;
-      MATRIX_CaptionSet@1005 : ARRAY [32] OF Text[1024];
-      MATRIX_PKFirstCaptionInCurrSet@1006 : Text[1024];
-      MATRIX_CaptionRange@1007 : Text[1024];
+      MATRIX_CaptionSet@1005 : ARRAY [32] OF Text[80];
+      MATRIX_PKFirstCaptionInCurrSet@1006 : Text;
+      MATRIX_CaptionRange@1007 : Text;
       MATRIX_CurrSetLength@1009 : Integer;
 
+    [External]
     PROCEDURE SetTempCFForecastEntry@1000(VAR NewCFForecastEntry@1000 : Record 847);
     BEGIN
       RunOnTempRec := TRUE;
@@ -130,8 +133,8 @@
       RecRef.GETTABLE(Dimension);
       RecRef.SETTABLE(Dimension);
 
-      MatrixMgt.GenerateMatrixData(RecRef,Step,ARRAYLEN(MATRIX_CaptionSet)
-        ,1,MATRIX_PKFirstCaptionInCurrSet,MATRIX_CaptionSet,MATRIX_CaptionRange,MATRIX_CurrSetLength);
+      MatrixMgt.GenerateMatrixData(RecRef,Step,ARRAYLEN(MATRIX_CaptionSet),
+        1,MATRIX_PKFirstCaptionInCurrSet,MATRIX_CaptionSet,MATRIX_CaptionRange,MATRIX_CurrSetLength);
     END;
 
     BEGIN

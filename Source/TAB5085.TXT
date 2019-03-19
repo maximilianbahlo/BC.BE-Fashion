@@ -2,25 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Contact No.;
-    OnInsert=BEGIN
-               DuplCont := Rec;
-               DuplCont."Contact No." := "Duplicate Contact No.";
-               DuplCont."Duplicate Contact No." := "Contact No.";
-               DuplCont.INSERT;
-             END;
-
-    OnDelete=BEGIN
-               DuplCont.GET("Duplicate Contact No.","Contact No.");
-               DuplCont.DELETE;
-             END;
-
     CaptionML=[DEU=Kontaktdublette;
                ENU=Contact Duplicate];
   }
@@ -36,13 +24,7 @@
                                                               ENU=Duplicate Contact No.];
                                                    NotBlank=Yes;
                                                    Editable=No }
-    { 3   ;   ;Separate Contacts   ;Boolean       ;OnValidate=BEGIN
-                                                                DuplCont.GET("Duplicate Contact No.","Contact No.");
-                                                                DuplCont."Separate Contacts" := "Separate Contacts";
-                                                                DuplCont.MODIFY
-                                                              END;
-
-                                                   CaptionML=[DEU=Akzeptierte Kontakte;
+    { 3   ;   ;Separate Contacts   ;Boolean       ;CaptionML=[DEU=Akzeptierte Kontakte;
                                                               ENU=Separate Contacts] }
     { 4   ;   ;No. of Matching Strings;Integer    ;CaptionML=[DEU=Anzahl Übereinstimmungen;
                                                               ENU=No. of Matching Strings];
@@ -68,8 +50,6 @@
   }
   CODE
   {
-    VAR
-      DuplCont@1000 : Record 5085;
 
     BEGIN
     END.

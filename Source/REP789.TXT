@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -101,12 +101,18 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum der Periode an, ab dem das Programm Inventurposten vorschlägt. Die Stapelverarbeitung umfasst alle Posten ab diesem Datum bis zum Enddatum.;
+                             ENU=Specifies the first date of the period from which the program will suggest physical inventory ledger entries. The batch job will include all entries from this date to the ending date.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
       { 2   ;2   ;Field     ;
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum der Periode an, aus der die Anwendung Inventurposten vorschlagen soll.;
+                             ENU=Specifies the last date of the period from which the program will suggest physical inventory ledger entries.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
     }

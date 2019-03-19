@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,20 +35,28 @@
   {
     VAR
       ProgressMsg@1000 : TextConst 'DEU=Zeilennummer #1###### wird vorab verarbeitet...;ENU=Pre-processing line no. #1######.';
+      EmployeeMustHaveBankAccountNoErr@1001 : TextConst '@@@=Employee name;DEU=Sie müssen eine Bankkontonummer oder eine IBAN für Mitarbeiter %1 angeben.;ENU=You must specify either Bank Account No. or IBAN for employee %1.';
 
     LOCAL PROCEDURE PreparePaymentExportDataJnl@12(GenJnlLine@1001 : Record 81;DataExchEntryNo@1003 : Integer;LineNo@1007 : Integer);
     VAR
       GeneralLedgerSetup@1009 : Record 98;
       PaymentExportData@1000 : Record 1226;
+      Employee@1005 : Record 5200;
       Vendor@1006 : Record 23;
       VendorBankAccount@1008 : Record 288;
       PaymentMethod@1010 : Record 289;
       BankAccount@1002 : Record 270;
       BankExportImportSetup@1004 : Record 1200;
+      IsEmployee@1011 : Boolean;
     BEGIN
       GeneralLedgerSetup.GET;
-      GenJnlLine.TESTFIELD("Account Type",GenJnlLine."Account Type"::Vendor);
-      Vendor.GET(GenJnlLine."Account No.");
+      IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::Employee THEN BEGIN
+        Employee.GET(GenJnlLine."Account No.");
+        IsEmployee := TRUE;
+      END ELSE BEGIN
+        GenJnlLine.TESTFIELD("Account Type",GenJnlLine."Account Type"::Vendor);
+        Vendor.GET(GenJnlLine."Account No.");
+      END;
 
       WITH PaymentExportData DO BEGIN
         BankAccount.GET(GenJnlLine."Bal. Account No.");
@@ -61,33 +69,49 @@
         BankAccount.GET("Sender Bank Account Code");
         "Sender Bank Account No." := COPYSTR(BankAccount.GetBankAccountNo,1,MAXSTRLEN("Sender Bank Account No."));
 
-        IF VendorBankAccount.GET(GenJnlLine."Account No.",GenJnlLine."Recipient Bank Account") THEN BEGIN
-          IF BankAccount."Country/Region Code" = VendorBankAccount."Country/Region Code" THEN BEGIN
-            Amount := GenJnlLine."Amount (LCY)";
-            "Currency Code" := GeneralLedgerSetup."LCY Code";
-          END ELSE BEGIN
-            Amount := GenJnlLine.Amount;
-            "Currency Code" := GeneralLedgerSetup.GetCurrencyCode(GenJnlLine."Currency Code");
-          END;
+        IF IsEmployee THEN BEGIN
+          "Recipient Name" := COPYSTR(Employee.FullName,1,MAXSTRLEN("Recipient Name"));
+          "Recipient Address" := Employee.Address;
+          "Recipient City" := COPYSTR(Employee.City,1,35);
+          "Recipient County" := Employee.County;
+          "Recipient Post Code" := Employee."Post Code";
+          "Recipient Country/Region Code" := Employee."Country/Region Code";
+          "Recipient Email Address" := Employee."E-Mail";
+          IF Employee.GetBankAccountNo = '' THEN
+            ERROR(EmployeeMustHaveBankAccountNoErr,Employee.FullName);
+          "Recipient Bank Acc. No." := COPYSTR(Employee.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
+          Amount := GenJnlLine.Amount;
+          "Currency Code" := GeneralLedgerSetup.GetCurrencyCode(GenJnlLine."Currency Code");
+        END ELSE BEGIN
+          IF VendorBankAccount.GET(GenJnlLine."Account No.",GenJnlLine."Recipient Bank Account") THEN BEGIN
+            IF BankAccount."Country/Region Code" = VendorBankAccount."Country/Region Code" THEN BEGIN
+              Amount := GenJnlLine."Amount (LCY)";
+              "Currency Code" := GeneralLedgerSetup."LCY Code";
+            END ELSE BEGIN
+              Amount := GenJnlLine.Amount;
+              "Currency Code" := GeneralLedgerSetup.GetCurrencyCode(GenJnlLine."Currency Code");
+            END;
 
-          "Recipient Bank Acc. No." :=
-            COPYSTR(VendorBankAccount.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
-          "Recipient Reg. No." := VendorBankAccount."Bank Branch No.";
-          "Recipient Acc. No." := VendorBankAccount."Bank Account No.";
-          "Recipient Bank Country/Region" := VendorBankAccount."Country/Region Code";
-          "Recipient Bank Name" := COPYSTR(VendorBankAccount.Name,1,35);
-          "Recipient Bank Address" := COPYSTR(VendorBankAccount.Address,1,35);
-          "Recipient Bank City" := COPYSTR(VendorBankAccount."Post Code" + VendorBankAccount.City,1,35);
-          "Recipient Bank BIC" := VendorBankAccount."SWIFT Code";
-        END ELSE
-          IF GenJnlLine."Creditor No." <> '' THEN BEGIN
-            Amount := GenJnlLine."Amount (LCY)";
-            "Currency Code" := GeneralLedgerSetup."LCY Code";
-          END;
+            "Recipient Bank Acc. No." :=
+              COPYSTR(VendorBankAccount.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
+            "Recipient Reg. No." := VendorBankAccount."Bank Branch No.";
+            "Recipient Acc. No." := VendorBankAccount."Bank Account No.";
+            "Recipient Bank Country/Region" := VendorBankAccount."Country/Region Code";
+            "Recipient Bank Name" := COPYSTR(VendorBankAccount.Name,1,35);
+            "Recipient Bank Address" := COPYSTR(VendorBankAccount.Address,1,35);
+            "Recipient Bank City" := COPYSTR(VendorBankAccount."Post Code" + VendorBankAccount.City,1,35);
+            "Recipient Bank BIC" := VendorBankAccount."SWIFT Code";
+          END ELSE
+            IF GenJnlLine."Creditor No." <> '' THEN BEGIN
+              Amount := GenJnlLine."Amount (LCY)";
+              "Currency Code" := GeneralLedgerSetup."LCY Code";
+            END;
 
-        "Recipient Name" := COPYSTR(Vendor.Name,1,35);
-        "Recipient Address" := COPYSTR(Vendor.Address,1,35);
-        "Recipient City" := COPYSTR(Vendor."Post Code" + ' ' + Vendor.City,1,35);
+          "Recipient Name" := COPYSTR(Vendor.Name,1,35);
+          "Recipient Address" := COPYSTR(Vendor.Address,1,35);
+          "Recipient City" := COPYSTR(Vendor."Post Code" + ' ' + Vendor.City,1,35);
+        END;
+
         "Transfer Date" := GenJnlLine."Posting Date";
         "Message to Recipient 1" := COPYSTR(GenJnlLine."Message to Recipient",1,35);
         "Message to Recipient 2" := COPYSTR(GenJnlLine."Message to Recipient",36,70);
@@ -99,8 +123,16 @@
         IF PaymentMethod.GET(GenJnlLine."Payment Method Code") THEN
           "Data Exch. Line Def Code" := PaymentMethod."Pmt. Export Line Definition";
         "Recipient Creditor No." := GenJnlLine."Creditor No.";
+
+        OnBeforeInsertPaymentExoprtData(PaymentExportData,GenJnlLine,GeneralLedgerSetup);
+
         INSERT(TRUE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPaymentExoprtData@1213(VAR PaymentExportData@1213 : Record 1226;GenJournalLine@1214 : Record 81;GeneralLedgerSetup@1215 : Record 98);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       Text001@1002 : TextConst 'DEU=Es ist nicht genug Platz vorhanden, um Korrekturzeilen einzufügen.;ENU=There is not enough space to insert correction lines.';
       WhseJnlRegisterLine@1003 : Codeunit 7301;
 
+    [External]
     PROCEDURE InsertTempWhseJnlLine@7302(ItemJnlLine@1000 : Record 83;SourceType@1001 : Integer;SourceSubType@1002 : Integer;SourceNo@1007 : Code[20];SourceLineNo@1005 : Integer;RefDoc@1006 : Integer;VAR TempWhseJnlLine@1008 : TEMPORARY Record 7311;VAR NextLineNo@1004 : Integer);
     VAR
       WhseEntry@1009 : Record 7312;
@@ -30,11 +31,7 @@
     BEGIN
       WITH ItemJnlLine DO BEGIN
         WhseEntry.RESET;
-        WhseEntry.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
-        WhseEntry.SETRANGE("Source Type",SourceType);
-        WhseEntry.SETRANGE("Source Subtype",SourceSubType);
-        WhseEntry.SETRANGE("Source No.",SourceNo);
-        WhseEntry.SETRANGE("Source Line No.",SourceLineNo);
+        WhseEntry.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
         WhseEntry.SETRANGE("Reference No.","Document No.");
         WhseEntry.SETRANGE("Item No.","Item No.");
         IF WhseEntry.FIND('+') THEN
@@ -48,10 +45,7 @@
             "Quantity (Base)" := ABS(WhseEntry."Qty. (Base)");
             "Qty. per Unit of Measure" := WhseEntry."Qty. per Unit of Measure";
             WMSMgmt.CreateWhseJnlLine(ItemJnlLine,0,TempWhseJnlLine,FALSE);
-            TempWhseJnlLine."Source Type" := SourceType;
-            TempWhseJnlLine."Source Subtype" := SourceSubType;
-            TempWhseJnlLine."Source No." := SourceNo;
-            TempWhseJnlLine."Source Line No." := SourceLineNo;
+            TempWhseJnlLine.SetSource(SourceType,SourceSubType,SourceNo,SourceLineNo,0);
             TempWhseJnlLine."Source Document" :=
               WhseMgt.GetSourceDocument(TempWhseJnlLine."Source Type",TempWhseJnlLine."Source Subtype");
             TempWhseJnlLine."Reference Document" := RefDoc;
@@ -59,8 +53,7 @@
             TempWhseJnlLine."Location Code" := "Location Code";
             TempWhseJnlLine."Zone Code" := WhseEntry."Zone Code";
             TempWhseJnlLine."Bin Code" := WhseEntry."Bin Code";
-            TempWhseJnlLine."Whse. Document Type" := WhseEntry."Whse. Document Type";
-            TempWhseJnlLine."Whse. Document No." := WhseEntry."Whse. Document No.";
+            TempWhseJnlLine.SetWhseDoc(WhseEntry."Whse. Document Type",WhseEntry."Whse. Document No.",0);
             TempWhseJnlLine."Unit of Measure Code" := WhseEntry."Unit of Measure Code";
             TempWhseJnlLine."Line No." := NextLineNo;
             TempWhseJnlLine."Serial No." := WhseEntry."Serial No.";
@@ -79,14 +72,17 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostTempWhseJnlLine@5(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311);
     BEGIN
+      OnBeforePostTempWhseJnlLine(TempWhseJnlLine);
       IF TempWhseJnlLine.FIND('-') THEN
         REPEAT
           WhseJnlRegisterLine.RegisterWhseJnlLine(TempWhseJnlLine);
         UNTIL TempWhseJnlLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UndoPostedWhseRcptLine@10(VAR PostedWhseRcptLine@1000 : Record 7319);
     BEGIN
       PostedWhseRcptLine.TESTFIELD("Source Type");
@@ -95,6 +91,7 @@
       DeleteWhseItemEntryRelationRcpt(PostedWhseRcptLine);
     END;
 
+    [External]
     PROCEDURE UndoPostedWhseShptLine@3(VAR PostedWhseShptLine@1000 : Record 7323);
     BEGIN
       PostedWhseShptLine.TESTFIELD("Source Type");
@@ -103,25 +100,27 @@
       DeleteWhseItemEntryRelationShpt(PostedWhseShptLine);
     END;
 
+    [External]
     PROCEDURE UpdateRcptSourceDocLines@1(VAR PostedWhseRcptLine@1000 : Record 7319);
     BEGIN
       UpdateWhseRcptLine(PostedWhseRcptLine);
       UpdateWhseRequestRcpt(PostedWhseRcptLine);
     END;
 
+    [External]
     PROCEDURE UpdateShptSourceDocLines@6(VAR PostedWhseShptLine@1000 : Record 7323);
     BEGIN
       UpdateWhseShptLine(PostedWhseShptLine);
       UpdateWhseRequestShpt(PostedWhseShptLine);
     END;
 
+    [External]
     PROCEDURE FindPostedWhseRcptLine@11(VAR PostedWhseRcptLine@1000 : Record 7319;UndoType@1006 : Integer;UndoID@1005 : Code[20];SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer) Ok : Boolean;
     BEGIN
       IF NOT PostedWhseRcptLine.READPERMISSION THEN
         EXIT;
       WITH PostedWhseRcptLine DO BEGIN
-        CLEAR(PostedWhseRcptLine);
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+        RESET;
         CASE UndoType OF
           DATABASE::"Purch. Rcpt. Line":
             SETRANGE("Posted Source Document","Posted Source Document"::"Posted Receipt");
@@ -130,10 +129,7 @@
           ELSE
             EXIT;
         END;
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         SETRANGE("Posted Source No.",UndoID);
         IF FINDFIRST THEN BEGIN
           IF COUNT > 1 THEN
@@ -143,6 +139,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindPostedWhseShptLine@2(VAR PostedWhseShptLine@1000 : Record 7323;UndoType@1006 : Integer;UndoID@1005 : Code[20];SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer) Ok : Boolean;
     VAR
       PostedWhseShptLine2@1007 : Record 7323;
@@ -150,8 +147,7 @@
       IF NOT PostedWhseShptLine.READPERMISSION THEN
         EXIT;
       WITH PostedWhseShptLine DO BEGIN
-        CLEAR(PostedWhseShptLine);
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+        RESET;
         CASE UndoType OF
           DATABASE::"Sales Shipment Line",
           DATABASE::"Service Shipment Line":
@@ -161,12 +157,8 @@
           ELSE
             EXIT;
         END;
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubtype);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubtype,SourceID,SourceRefNo,TRUE);
         SETRANGE("Posted Source No.",UndoID);
-
         IF FINDFIRST THEN BEGIN
           PostedWhseShptLine2.COPYFILTERS(PostedWhseShptLine);
           PostedWhseShptLine2.SETFILTER("No.",'<>%1',"No.");
@@ -291,15 +283,10 @@
       WhseRcptLine@1000 : Record 7317;
     BEGIN
       WITH PostedWhseRcptLine DO BEGIN
-        WhseRcptLine.SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        WhseRcptLine.SETRANGE("Source Type","Source Type");
-        WhseRcptLine.SETRANGE("Source Subtype","Source Subtype");
-        WhseRcptLine.SETRANGE("Source No.","Source No.");
-        WhseRcptLine.SETRANGE("Source Line No.","Source Line No.");
+        WhseRcptLine.SetSourceFilter("Source Type","Source Subtype","Source No.","Source Line No.",TRUE);
         IF WhseRcptLine.FINDFIRST THEN BEGIN
           WhseRcptLine.VALIDATE("Qty. Outstanding",WhseRcptLine."Qty. Outstanding" + Quantity);
           WhseRcptLine.VALIDATE("Qty. Received",WhseRcptLine."Qty. Received" - Quantity);
-
           IF WhseRcptLine."Qty. Received" = 0 THEN BEGIN
             WhseRcptLine.Status := WhseRcptLine.Status::" ";
             WhseRcptHeader.GET(WhseRcptLine."No.");
@@ -317,15 +304,10 @@
       WhseShptLine@1000 : Record 7321;
     BEGIN
       WITH PostedWhseShptLine DO BEGIN
-        WhseShptLine.SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-        WhseShptLine.SETRANGE("Source Type","Source Type");
-        WhseShptLine.SETRANGE("Source Subtype","Source Subtype");
-        WhseShptLine.SETRANGE("Source No.","Source No.");
-        WhseShptLine.SETRANGE("Source Line No.","Source Line No.");
+        WhseShptLine.SetSourceFilter("Source Type","Source Subtype","Source No.","Source Line No.",TRUE);
         IF WhseShptLine.FINDFIRST THEN BEGIN
           WhseShptLine.VALIDATE("Qty. Shipped",WhseShptLine."Qty. Shipped" - Quantity);
           WhseShptLine.VALIDATE("Qty. Outstanding",WhseShptLine."Qty. Outstanding" + Quantity);
-
           IF WhseShptLine."Qty. Shipped" = 0 THEN BEGIN
             WhseShptLine.Status := WhseShptLine.Status::" ";
             WhseShptHeader.GET(WhseShptLine."No.");
@@ -353,12 +335,7 @@
     VAR
       WhseItemEntryRelation@1001 : Record 6509;
     BEGIN
-      WhseItemEntryRelation.SETCURRENTKEY(
-        "Source ID","Source Type","Source Subtype","Source Ref. No.");
-      WhseItemEntryRelation.SETRANGE("Source Type",SourceType);
-      WhseItemEntryRelation.SETRANGE("Source Subtype",0);
-      WhseItemEntryRelation.SETRANGE("Source ID",SourceNo);
-      WhseItemEntryRelation.SETRANGE("Source Ref. No.",SourceLineNo);
+      WhseItemEntryRelation.SetSourceFilter(SourceType,0,SourceNo,SourceLineNo,TRUE);
       WhseItemEntryRelation.DELETEALL;
     END;
 
@@ -436,6 +413,11 @@
         PostedATOLink.SETRANGE("Document Line No.",SourceRefNo);
         EXIT(NOT PostedATOLink.ISEMPTY);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostTempWhseJnlLine@19(VAR TempWhseJnlLine@1000 : TEMPORARY Record 7311);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -228,6 +228,7 @@
       Text008@1001 : TextConst 'DEU=Artikel %1 ist eine Stückliste, aber die Beschaffungsmethode lautet nicht ''Montage'' oder ''Fertigungsauftrag''. Überprüfen Sie die Richtigkeit dieser Einstellung.;ENU=Item %1 is a BOM, but the Replenishment System field is not set to Assembly or Prod. Order. Verify that the value is correct.';
       GLSetupRead@1010 : Boolean;
 
+    [External]
     PROCEDURE TransferFromItem@4(VAR EntryNo@1003 : Integer;Item@1001 : Record 27;DemandDate@1002 : Date);
     BEGIN
       INIT;
@@ -245,6 +246,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromAsmHeader@7(VAR EntryNo@1001 : Integer;AsmHeader@1003 : Record 900);
     VAR
       BOMItem@1000 : Record 27;
@@ -268,6 +270,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromAsmLine@8(VAR EntryNo@1001 : Integer;AsmLine@1000 : Record 901);
     VAR
       BOMItem@1002 : Record 27;
@@ -292,6 +295,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromBOMComp@5(VAR EntryNo@1003 : Integer;BOMComp@1002 : Record 90;NewIndentation@1004 : Integer;ParentQtyPer@1001 : Decimal;ParentScrapQtyPer@1005 : Decimal;NeedByDate@1008 : Date;ParentLocationCode@1006 : Code[10]);
     VAR
       BOMItem@1000 : Record 27;
@@ -331,6 +335,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromProdComp@6(VAR EntryNo@1007 : Integer;ProdBOMLine@1000 : Record 99000772;NewIndentation@1003 : Integer;ParentQtyPer@1002 : Decimal;ParentScrapQtyPer@1006 : Decimal;ParentScrapPct@1017 : Decimal;NeedByDate@1001 : Date;ParentLocationCode@1005 : Code[10];ParentItem@1009 : Record 27;BOMQtyPerUOM@1008 : Decimal);
     VAR
       BOMItem@1004 : Record 27;
@@ -374,6 +379,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromProdOrderLine@26(VAR EntryNo@1001 : Integer;ProdOrderLine@1003 : Record 5406);
     VAR
       BOMItem@1000 : Record 27;
@@ -399,6 +405,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromProdOrderComp@25(VAR EntryNo@1003 : Integer;ProdOrderComp@1000 : Record 5407);
     VAR
       BOMItem@1002 : Record 27;
@@ -423,6 +430,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferFromProdRouting@14(VAR EntryNo@1007 : Integer;RoutingLine@1000 : Record 99000764;NewIndentation@1005 : Integer;ParentQtyPer@1004 : Decimal;NeedByDate@1003 : Date;ParentLocationCode@1002 : Code[10]);
     VAR
       MachineCenter@1001 : Record 99000758;
@@ -489,6 +497,7 @@
       SETRANGE("Variant Code");
     END;
 
+    [External]
     PROCEDURE InitFromRes@3(Res@1000 : Record 156);
     BEGIN
       Type := Type::Resource;
@@ -499,6 +508,7 @@
       "Is Leaf" := TRUE;
     END;
 
+    [External]
     PROCEDURE InitFromMachineCenter@10(MachineCenter@1000 : Record 99000758);
     VAR
       WorkCenter@1001 : Record 99000754;
@@ -515,6 +525,7 @@
       "Is Leaf" := TRUE;
     END;
 
+    [External]
     PROCEDURE InitFromWorkCenter@11(WorkCenter@1000 : Record 99000754);
     BEGIN
       Type := Type::"Work Center";
@@ -534,6 +545,7 @@
         "Able to Make Top Item" := 0;
     END;
 
+    [External]
     PROCEDURE UpdateAbleToMake@2(AvailQty@1000 : Decimal);
     VAR
       Item@1001 : Record 27;
@@ -565,42 +577,49 @@
       SetAbleToMakeToZeroIfNegative;
     END;
 
+    [External]
     PROCEDURE AddMaterialCost@20(SingleLvlCostAmt@1001 : Decimal;RolledUpCostAmt@1000 : Decimal);
     BEGIN
       "Single-Level Material Cost" += SingleLvlCostAmt;
       "Rolled-up Material Cost" += RolledUpCostAmt;
     END;
 
+    [External]
     PROCEDURE AddCapacityCost@9(SingleLvlCostAmt@1001 : Decimal;RolledUpCostAmt@1000 : Decimal);
     BEGIN
       "Single-Level Capacity Cost" += SingleLvlCostAmt;
       "Rolled-up Capacity Cost" += RolledUpCostAmt;
     END;
 
+    [External]
     PROCEDURE AddSubcontrdCost@18(SingleLvlCostAmt@1001 : Decimal;RolledUpCostAmt@1000 : Decimal);
     BEGIN
       "Single-Level Subcontrd. Cost" += SingleLvlCostAmt;
       "Rolled-up Subcontracted Cost" += RolledUpCostAmt;
     END;
 
+    [External]
     PROCEDURE AddCapOvhdCost@17(SingleLvlCostAmt@1001 : Decimal;RolledUpCostAmt@1000 : Decimal);
     BEGIN
       "Single-Level Cap. Ovhd Cost" += SingleLvlCostAmt;
       "Rolled-up Capacity Ovhd. Cost" += RolledUpCostAmt;
     END;
 
+    [External]
     PROCEDURE AddMfgOvhdCost@12(SingleLvlCostAmt@1001 : Decimal;RolledUpCostAmt@1000 : Decimal);
     BEGIN
       "Single-Level Mfg. Ovhd Cost" += SingleLvlCostAmt;
       "Rolled-up Mfg. Ovhd Cost" += RolledUpCostAmt;
     END;
 
+    [External]
     PROCEDURE AddScrapCost@23(SingleLvlCostAmt@1001 : Decimal;RolledUpCostAmt@1000 : Decimal);
     BEGIN
       "Single-Level Scrap Cost" += SingleLvlCostAmt;
       "Rolled-up Scrap Cost" += RolledUpCostAmt;
     END;
 
+    [External]
     PROCEDURE GetItemCosts@13();
     VAR
       Item@1000 : Record 27;
@@ -620,6 +639,7 @@
       RoundCosts(UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code") * "Qty. per Top Item");
     END;
 
+    [External]
     PROCEDURE GetResCosts@15();
     VAR
       Res@1000 : Record 156;
@@ -643,6 +663,7 @@
         RoundCosts(UOMMgt.GetResQtyPerUnitOfMeasure(Res,"Unit of Measure Code") * "Qty. per Top Item");
     END;
 
+    [External]
     PROCEDURE RoundCosts@77(ShareOfTotalCost@1003 : Decimal);
     BEGIN
       "Single-Level Material Cost" := RoundUnitAmt("Single-Level Material Cost",ShareOfTotalCost);
@@ -666,6 +687,7 @@
       EXIT(ROUND(Amt * ShareOfCost,GLSetup."Unit-Amount Rounding Precision"));
     END;
 
+    [External]
     PROCEDURE CalcOvhdCost@21();
     VAR
       Item@1002 : Record 27;
@@ -701,6 +723,7 @@
       "Rolled-up Mfg. Ovhd Cost" := RoundUnitAmt("Rolled-up Mfg. Ovhd Cost",1);
     END;
 
+    [External]
     PROCEDURE CalcDirectCost@27() : Decimal;
     BEGIN
       EXIT(
@@ -709,11 +732,13 @@
         "Single-Level Subcontrd. Cost");
     END;
 
+    [External]
     PROCEDURE CalcIndirectCost@24() : Decimal;
     BEGIN
       EXIT("Single-Level Mfg. Ovhd Cost" + "Single-Level Cap. Ovhd Cost");
     END;
 
+    [External]
     PROCEDURE CalcUnitCost@16();
     BEGIN
       "Total Cost" := CalcDirectCost + CalcIndirectCost;
@@ -924,6 +949,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsLineOk@34(LogWarning@1000 : Boolean;VAR BOMWarningLog@1001 : Record 5874) : Boolean;
     BEGIN
       EXIT(
@@ -934,6 +960,7 @@
         IsReplenishmentOk(LogWarning,BOMWarningLog));
     END;
 
+    [External]
     PROCEDURE AreAllLinesOk@35(VAR BOMWarningLog@1000 : Record 5874) IsOk : Boolean;
     VAR
       CopyOfBOMBuffer@1001 : Record 5870;
@@ -961,6 +988,7 @@
       GLSetupRead := TRUE;
     END;
 
+    [External]
     PROCEDURE SetLocationVariantFiltersFrom@38(VAR ItemFilter@1000 : Record 27);
     BEGIN
       SETFILTER("Location Code",ItemFilter.GETFILTER("Location Filter"));

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,FN7.03,WHS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,210 +28,209 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postenart an, entweder Abgang, Zugang oder Lagerplatzumlagerung.;
                            ENU=Specifies the entry type, which can be Negative Adjmt., Positive Adjmt., or Movement.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Entry Type" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Buch.-Blatts an, aus dem der Posten gebucht wurde.;
-                           ENU=Specifies the name of the journal batch that the entry was posted from.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Journal Batch Name";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zeilennummer des registrierten Logistikbelegs oder des Logistik Buch.-Blatts an.;
                            ENU=Specifies the line number of the warehouse document line or warehouse journal line that was registered.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Line No.";
                 Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
                            ENU=Specifies the code of the location to which the entry is linked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer an.;
                            ENU=Specifies the serial number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer an, die dem Lagerplatzposten zugeordnet ist.;
                            ENU=Specifies the lot number assigned to the warehouse entry.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 Visible=FALSE }
 
     { 67  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Ablaufdatum der Seriennummer an.;
                            ENU=Specifies the expiration date of the serial number.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, mit der der Posten verknüpft ist.;
                            ENU=Specifies the code of the zone to which the entry is linked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Zone Code" }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, der mit dem Posten verknüpft ist.;
-                           ENU=Specifies the code of the bin linked to the entry.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels im Posten an.;
                            ENU=Specifies the number of the item in the entry.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
-
-    { 5232650;2;Field     ;
-                SourceExpr="Item No. 2" }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Lagerplatzpostens an.;
                            ENU=Specifies a description of the warehouse entry.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
-                           ENU=Specifies the variant code for the item.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code" }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232653;2;Field     ;
-                SourceExpr=Colour }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Lagerplatzposten an.;
                            ENU=Specifies the number of units of the item in the warehouse entry.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Quantity }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Postens in der Basiseinheit an.;
                            ENU=Specifies the quantity of the entry, in the base unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. (Base)";
                 Visible=FALSE }
 
-    { 5232654;2;Field     ;
-                SourceExpr="Remaining Quantity" }
-
-    { 5232655;2;Field     ;
-                SourceExpr="Remaining Quantity (Base)" }
-
-    { 5232656;2;Field     ;
-                SourceExpr=Open }
-
-    { 5232657;2;Field     ;
-                SourceExpr=Positive }
-
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Menge pro Artikeleinheit an.;
-                           ENU=Specifies the quantity per item unit of measure.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Basiseinheiten an, die der Einheit des Artikels in dieser Zeile entsprechen.;
                            ENU=Specifies the number of base units of measure that are in the unit of measure specified for the item on the line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Qty. per Unit of Measure";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Tabelle an, aus der die Zeile für den Posten entstanden ist, z. B. 37 für eine Verkaufszeile und 39 für eine Einkaufszeile.;
                            ENU=Specifies the table number that is the source of the entry line, for example, 39 for a purchase line, 37 for a sales line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Type";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunftsunterart des Belegs an, auf den sich die Lagerplatzpostenzeile bezieht.;
                            ENU=Specifies the source subtype of the document to which the warehouse entry line relates.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Subtype";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des Belegs an, der sich auf die Zeile bezieht.;
-                           ENU=Specifies the type of document related to the line.];
+                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich diese Zeile bezieht.;
+                           ENU=Specifies the type of document that the line relates to.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Document" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Quellnummer des Belegs an, von dem der Posten stammt.;
-                           ENU=Specifies the source number of the document from which the entry originates.];
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source No." }
 
     { 24  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Herkunftszeilennummer des Belegs an, aus dem der Posten stammt.;
-                           ENU=Specifies the source line number of the document from which the entry originates.];
+                ToolTipML=[DEU=Gibt die Herkunftszeilennummer des Herkunftsbelegs an, aus dem der Posten stammt.;
+                           ENU=Specifies the line number of the source document that the entry originates from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Line No." }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Herkunftsunterzeilennummer des Belegs an, aus dem der Posten stammt.;
                            ENU=Specifies the source subline number of the document from which the entry originates.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source Subline No.";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
-                           ENU=Specifies the reason code of the entry.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Reason Code" }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Buchungs- oder Registrierungsnummernserie für den Posten an.;
-                           ENU=Specifies the posting or registering number series for the entry.];
+                ToolTipML=[DEU=Gibt die Nummernserie an, aus der Posten- oder Datensatznummern neuen Posten oder Datensätze zugewiesen werden.;
+                           ENU=Specifies the number series from which entry or record numbers are assigned to new entries or records.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="No. Series";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel dieser Lagerplatzpostenzeile an.;
                            ENU=Specifies the total cubage of the items on the warehouse entry line.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Cubage;
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Gesamtgewicht der Artikel dieser Lagerplatzpostenzeile an.;
-                           ENU=Specifies the total weight of items on the warehouse entry line.];
+                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Weight;
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage der Logistik Buch.-Blattzeile an, für die der Posten erstellt wurde.;
-                           ENU=Specifies the journal template name of the warehouse journal line for which the entry is created.];
+                ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage an, die Grundlage des Buch-Blattnamens, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal template, the basis of the journal batch, that the entries were posted from.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Journal Template Name";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Belegs an, aus dem dieser Posten stammte.;
                            ENU=Specifies the type of the document from which this entry originated.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Document Type" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Logistikbelegs an, aus dem dieser Posten stammte.;
                            ENU=Specifies the number of the warehouse document from which this entry originated.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Whse. Document No." }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Posten registriert wurde.;
                            ENU=Specifies the date the entry was registered.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Registering Date" }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Posten eingegeben oder gebucht hat.;
-                           ENU=Specifies the ID of the user entering or posting this entry.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="User ID";
                 Visible=FALSE }
 
-    { 5232658;2;Field     ;
-                SourceExpr="Source Type Name" }
-
-    { 5232659;2;Field     ;
-                SourceExpr="To Location Code" }
-
-    { 5232660;2;Field     ;
-                SourceExpr="Registering Time" }
-
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer für den Posten an.;
-                           ENU=Specifies the entry number for the entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Entry No." }
 
     { 1900000007;0;Container;
@@ -252,9 +251,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

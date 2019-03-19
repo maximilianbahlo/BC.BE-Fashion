@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       StyleIsStrong@1000 : Boolean INDATASET;
       DescriptionIndent@19057867 : Integer INDATASET;
 
+    [External]
     PROCEDURE SetRecords@1(VAR ProfileLineQuestion@1001 : Record 5088;VAR ProfileLineAnswer@1000 : Record 5088);
     BEGIN
       DELETEALL;
@@ -83,6 +84,7 @@
         UNTIL ProfileLineAnswer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateForm@2();
     BEGIN
       CurrPage.UPDATE(FALSE);

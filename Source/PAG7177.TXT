@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -131,7 +131,7 @@
                            ENU=Invoiced Prepayment Amount (LCY)];
                 ToolTipML=[DEU=Gibt Ihre Verkaufserlöse vom Debitor auf Grundlage der fakturierten Vorauszahlungen an.;
                            ENU=Specifies your sales income from the customer based on invoiced prepayments.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Prepayments;
                 SourceExpr=GetInvoicedPrepmtAmountLCY }
 
     { 1900000007;0;Container;

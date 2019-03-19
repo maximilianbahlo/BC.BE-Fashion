@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Service;
                       Image=EditLines;
                       OnAction=VAR
                                  StandardServiceCode@1000 : Record 5996;
@@ -74,6 +77,7 @@
                            ENU=Service Item Group Code];
                 ToolTipML=[DEU=Gibt den Filter an, der zum Sortieren einer Liste von Standardservicecodes verwendet werden kann.;
                            ENU=Specifies the filter that can be applied to sort a list of standard service codes.];
+                ApplicationArea=#Service;
                 SourceExpr=CurrentServiceItemGroupCode;
                 TableRelation="Service Item Group".Code;
                 Editable=CurrServItemGroupCodeCtrlEdita;
@@ -93,13 +97,15 @@
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Standardservicecode an, der der angegebenen Serviceartikelgruppe zugeordnet ist.;
-                           ENU=Identifies a standard service code assigned to the specified service item group.];
+                           ENU=Specifies a standard service code assigned to the specified service item group.];
+                ApplicationArea=#Service;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Service an, der vom Standardverkaufscode bezeichnet wird.;
                            ENU=Specifies a description of service denoted by the standard service code.];
+                ApplicationArea=#Service;
                 SourceExpr=Description;
                 Editable=FALSE }
 
@@ -135,6 +141,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetServItemGroupCode@2(NewCode@1000 : Code[10];Forced@1001 : Boolean);
     BEGIN
       IF Forced OR (NewCode = '') OR (NewCode <> CurrentServiceItemGroupCode) THEN BEGIN

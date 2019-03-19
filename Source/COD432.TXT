@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -255,6 +255,7 @@
 
             IF NOT TestMode THEN BEGIN
               BusUnit."Last Balance Currency Factor" := BusUnit."Balance Currency Factor";
+              BusUnit."Last Run" := WORKDATE;
               BusUnit.MODIFY;
             END;
 
@@ -328,7 +329,7 @@
       HistoricalCurrencyFactor@1079 : Decimal;
       NextLineNo@1056 : Integer;
       Text020@1061 : TextConst 'DEU=Aktuelle Daten konsolidieren;ENU=Consolidate Current Data';
-      Text021@1062 : TextConst 'DEU=Innerhalb der Niederlassung (%5) gibt es zwei Sachkonten %1 und %4, die sich auf denselben %2 beziehen, aber einen anderen %3 haben.;ENU="Within the Subsidiary (%5), there are two G/L Accounts: %1 and %4; which refer to the same %2, but with a different %3."';
+      Text021@1062 : TextConst 'DEU=Innerhalb der Niederlassung (%5) gibt es zwei Sachkonten (%1 und %4), die sich dasselbe %2 beziehen, aber eine andere %3 haben.;ENU="Within the Subsidiary (%5), there are two G/L Accounts: %1 and %4; which refer to the same %2, but with a different %3."';
       Text022@1063 : TextConst 'DEU=%1 %2, referenziert durch %5 %3 %4, ist nicht in der konsolidierten Tabelle %3 vorhanden.;ENU=%1 %2, referenced by %5 %3 %4, does not exist in the consolidated %3 table.';
       Text023@1064 : TextConst 'DEU=%7 %1 %2 muss denselben %3 als konsolidierten %1 %4 haben (jeweils %5 und %6).;ENU=%7 %1 %2 must have the same %3 as consolidated %1 %4. (%5 and %6, respectively)';
       Text024@1065 : TextConst 'DEU=%1 um %2 %3;ENU=%1 at %2 %3';
@@ -346,6 +347,7 @@
       Text033@1078 : TextConst 'DEU=%1 darf nicht leer sein, wenn %2 nicht leer ist (in Mandant %3).;ENU=%1 must not be empty when %2 is not empty, in company %3.';
       Text034@1080 : TextConst 'DEU=Postendimensionen können für den Sachposten mit Lfd. Nr. %1 nicht konsolidiert werden, da die kollidierenden Dimensionswerte %2 und %3 für Konsolidierungsdimension %4 vorhanden sind.;ENU=It is not possible to consolidate ledger entry dimensions for G/L Entry No. %1, because there are conflicting dimension values %2 and %3 for consolidation dimension %4.';
 
+    [External]
     PROCEDURE SetDocNo@15(NewDocNo@1000 : Code[20]);
     BEGIN
       GLDocNo := NewDocNo;
@@ -353,6 +355,7 @@
         ERROR(Text000);
     END;
 
+    [External]
     PROCEDURE SetSelectedDim@20(VAR SelectedDim@1000 : Record 369);
     BEGIN
       TempSelectedDim.RESET;
@@ -371,6 +374,7 @@
         UNTIL SelectedDim.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetGlobals@1(NewProductVersion@1000 : Code[10];NewFormatVersion@1001 : Code[10];NewCompanyName@1002 : Text[30];NewCurrencyLCY@1003 : Code[10];NewCurrencyACY@1004 : Code[10];NewCurrencyPCY@1005 : Code[10];NewCheckSum@1006 : Decimal;NewStartingDate@1007 : Date;NewEndingDate@1008 : Date);
     BEGIN
       ProductVersion := NewProductVersion;
@@ -384,6 +388,7 @@
       EndingDate := NewEndingDate;
     END;
 
+    [External]
     PROCEDURE InsertGLAccount@2(NewGLAccount@1000 : Record 15);
     BEGIN
       TempSubsidGLAcc.INIT;
@@ -394,6 +399,7 @@
       TempSubsidGLAcc.INSERT;
     END;
 
+    [External]
     PROCEDURE InsertGLEntry@3(NewGLEntry@1000 : Record 17) : Integer;
     VAR
       NextEntryNo@1001 : Integer;
@@ -414,6 +420,7 @@
       EXIT(NextEntryNo);
     END;
 
+    [External]
     PROCEDURE InsertEntryDim@4(NewDimBuf@1000 : Record 360;GLEntryNo@1001 : Integer);
     BEGIN
       IF TempSubsidDimBuf.GET(NewDimBuf."Table ID",GLEntryNo,NewDimBuf."Dimension Code") THEN BEGIN
@@ -429,6 +436,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertExchRate@5(NewCurrExchRate@1000 : Record 330);
     BEGIN
       TempSubsidCurrExchRate.INIT;
@@ -440,6 +448,7 @@
       TempSubsidCurrExchRate.INSERT;
     END;
 
+    [External]
     PROCEDURE UpdateGLEntryDimSetID@42();
     BEGIN
       IF SkipAllDimensions THEN
@@ -461,6 +470,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcCheckSum@6() CheckSum : Decimal;
     BEGIN
       CheckSum :=
@@ -487,6 +497,7 @@
         UNTIL TempSubsidGLEntry.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ImportFromXML@7(FileName@1000 : Text);
     VAR
       Consolidation@1003 : XMLport 1;
@@ -514,6 +525,7 @@
       SelectAllImportedDimensions;
     END;
 
+    [Internal]
     PROCEDURE ExportToXML@8(FileName@1000 : Text);
     VAR
       Consolidation@1003 : XMLport 1;
@@ -537,6 +549,7 @@
       OutputFile.CLOSE;
     END;
 
+    [External]
     PROCEDURE GetGlobals@9(VAR ImpProductVersion@1008 : Code[10];VAR ImpFormatVersion@1007 : Code[10];VAR ImpCompanyName@1006 : Text[30];VAR ImpCurrencyLCY@1005 : Code[10];VAR ImpCurrencyACY@1004 : Code[10];VAR ImpCurrencyPCY@1003 : Code[10];VAR ImpCheckSum@1002 : Decimal;VAR ImpStartingDate@1001 : Date;VAR ImpEndingDate@1000 : Date);
     BEGIN
       ImpProductVersion := ProductVersion;
@@ -550,12 +563,14 @@
       ImpEndingDate := EndingDate;
     END;
 
+    [External]
     PROCEDURE SetTestMode@27(NewTestMode@1000 : Boolean);
     BEGIN
       TestMode := NewTestMode;
       CurErrorIdx := 0;
     END;
 
+    [External]
     PROCEDURE GetAccumulatedErrors@28(VAR NumErrors@1000 : Integer;VAR Errors@1001 : ARRAY [100] OF Text[250]);
     VAR
       Idx@1002 : Integer;
@@ -575,6 +590,7 @@
       CLEAR(ErrorText);
     END;
 
+    [External]
     PROCEDURE SelectAllImportedDimensions@41();
     BEGIN
       // assume all dimensions that were imported were also selected.
@@ -1216,6 +1232,7 @@
       IF TempGenJnlLine.FINDSET THEN
         REPEAT
           Window.UPDATE(3,TempGenJnlLine."Account No.");
+          OnBeforeGenJnlPostLine(TempGenJnlLine);
           GenJnlPostLine.RunWithCheck(TempGenJnlLine);
         UNTIL TempGenJnlLine.NEXT = 0;
     END;
@@ -1259,12 +1276,14 @@
         ERROR(ErrorMsg);
     END;
 
+    [External]
     PROCEDURE GetNumSubsidGLAcc@32() : Integer;
     BEGIN
       TempSubsidGLAcc.RESET;
       EXIT(TempSubsidGLAcc.COUNT);
     END;
 
+    [External]
     PROCEDURE Get1stSubsidGLAcc@33(VAR GlAccount@1000 : Record 15) : Boolean;
     BEGIN
       TempSubsidGLAcc.RESET;
@@ -1277,6 +1296,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetNxtSubsidGLAcc@34(VAR GLAccount@1000 : Record 15) : Boolean;
     BEGIN
       IF TempSubsidGLAcc.NEXT <> 0 THEN BEGIN
@@ -1288,6 +1308,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetNumSubsidGLEntry@35() : Integer;
     BEGIN
       WITH TempSubsidGLEntry DO BEGIN
@@ -1298,6 +1319,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Get1stSubsidGLEntry@36(VAR GLEntry@1000 : Record 17) : Boolean;
     BEGIN
       ConsolidatingClosingDate :=
@@ -1329,6 +1351,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetNxtSubsidGLEntry@37(VAR GLEntry@1000 : Record 17) : Boolean;
     BEGIN
       WITH TempSubsidGLEntry DO BEGIN
@@ -1362,6 +1385,11 @@
       TempGLEntry.RESET;
       TempGLEntry.DELETEALL;
       TempSubsidGLEntry.SETRANGE("G/L Account No.",TempSubsidGLAcc."No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGenJnlPostLine@38(VAR GenJnlLine@1000 : Record 81);
+    BEGIN
     END;
 
     BEGIN

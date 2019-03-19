@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       SelectPayrollServiceToEnableTxt@1002 : TextConst 'DEU=Wählen Sie einen Lohnabrechnungsdienst aus, der aktiviert und verwendet werden soll.;ENU=Select a payroll service you want to enable and use.';
       EnablePayrollServicesQst@1005 : TextConst 'DEU=Alle Lohnabrechnungsdienste sind deaktiviert. Möchten Sie einen Lohnabrechnungsdienst aktivieren?;ENU=All payroll services are disabled. Do you want to enable a payroll service?';
 
+    [External]
     PROCEDURE ShowPayrollForTestInNonSaas@1() : Boolean;
     VAR
       PermissionManager@1000 : Codeunit 9002;
@@ -31,6 +32,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ImportPayroll@2(VAR GenJournalLine@1000 : Record 81);
     VAR
       TempServiceConnection@1002 : TEMPORARY Record 1400;
@@ -130,11 +132,13 @@
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnRegisterPayrollService@5(VAR TempServiceConnection@1000 : TEMPORARY Record 1400);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnImportPayroll@4(VAR TempServiceConnection@1000 : TEMPORARY Record 1400;GenJournalLine@1001 : Record 81);
     BEGIN
     END;

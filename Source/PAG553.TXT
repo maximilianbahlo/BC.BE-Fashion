@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Anzeigen;
                                  ENU=&Show];
+                      ToolTipML=[DEU=Zeigt Protokolldetails an.;
+                                 ENU=View the log details.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=View;
                       OnAction=VAR
@@ -92,19 +95,22 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Postennummer an.;
-                           ENU=Specifies the entry number.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Tabelle an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the table. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=False }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Tabelle an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
                            ENU=Specifies the table. This field is intended only for internal use.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table Caption";
                 Visible=False }
 
@@ -112,41 +118,51 @@
                 Name=Record Identifier;
                 CaptionML=[DEU=Datensatzkennzeichen;
                            ENU=Record Identifier];
+                ToolTipML=[DEU=Gibt die Position dieser Zeile in der gedruckten oder exportierten MwSt.-Erklärung an.;
+                           ENU=Specifies the location of this line in the printed or exported VAT report.];
+                ApplicationArea=#Advanced;
                 SourceExpr=FORMAT("Record ID") }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Produktbuchungsgruppe vor der Konvertierung des MwSt.-Satzes fest.;
                            ENU=Specifies the general product posting group before the VAT rate change conversion.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Old Gen. Prod. Posting Group" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die neue Produktbuchungsgruppe nach der Konvertierung des MwSt.-Satzes fest.;
                            ENU=Specifies the new general product posting group after the VAT rate change conversion.];
+                ApplicationArea=#Advanced;
                 SourceExpr="New Gen. Prod. Posting Group" }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die MwSt.-Produktbuchungsgruppe vor der Konvertierung des MwSt.-Satzes fest.;
                            ENU=Specifies the VAT product posting group before the VAT rate change conversion.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Old VAT Prod. Posting Group" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die neue MwSt.-Produktbuchungsgruppe nach der Konvertierung des MwSt.-Satzes fest.;
                            ENU=Specifies the new VAT product posting group after the VAT rate change conversion.];
+                ApplicationArea=#Advanced;
                 SourceExpr="New VAT Prod. Posting Group" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung für die Konvertierung des MwSt.-Satzes an.;
                            ENU=Specifies the description for the VAT rate change conversion.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Konvertierung des MwSt.-Satzes an.;
                            ENU=Specifies the status of the VAT rate change conversion.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Converted }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Protokollposten für MwSt.-Satzänderung erstellt wurde.;
                            ENU=Specifies the date when the VAT rate change log entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Converted Date" }
 
   }

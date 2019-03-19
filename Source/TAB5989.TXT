@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -224,6 +224,7 @@
     VAR
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE ShowComments@11(Type@1000 : 'General,Fault,Resolution,Accessory,Internal,Service Item Loaner');
     VAR
       ServShipmentHeader@1001 : Record 5990;
@@ -252,6 +253,7 @@
       PAGE.RUNMODAL(PAGE::"Service Comment Sheet",ServCommentLine);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@25();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",

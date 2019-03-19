@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 2000000153=rimd,
+                TableData 2000000160=rimd;
     SingleInstance=Yes;
     OnRun=BEGIN
           END;
@@ -17,7 +19,7 @@
   {
     VAR
       InstalledExtensionTable@1000 : Record 2000000153;
-      Installer@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Apps.NavAppALInstaller";
+      Installer@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.Apps.NavAppALInstaller";
       InstallerHasBeenCreated@1002 : Boolean;
       InstalledTxt@1004 : TextConst 'DEU=Installiert;ENU=Installed';
       NotInstalledTxt@1003 : TextConst 'DEU=Nicht install.;ENU=Not Installed';
@@ -25,19 +27,27 @@
       NoRevisionVersionStringTxt@1006 : TextConst '@@@="%1=Version Major, %2=Version Minor, %3=Version build";DEU=%1.%2.%3;ENU=%1.%2.%3';
       NoBuildVersionStringTxt@1005 : TextConst '@@@="%1=Version Major, %2=Version Minor";DEU=%1.%2;ENU=%1.%2';
       NullGuidTok@1008 : TextConst '@@@={Locked};DEU=00000000-0000-0000-0000-000000000000;ENU=00000000-0000-0000-0000-000000000000';
+      PermissionErr@1009 : TextConst 'DEU=Sie verfügen nicht über die erforderlichen Berechtigungen zum Installieren der ausgewählten App. Wenden Sie sich an Ihren Partner oder den Systemadministrator, um die App zu installieren oder Berechtigungen zu erhalten.;ENU=You do not have the required permissions to install the selected app. Contact your Partner or system administrator to install the app or assign you permissions.';
 
+    [External]
     PROCEDURE IsInstalled@1(PackageID@1000 : GUID) : Boolean;
     BEGIN
+      // Check if the user is entitled to make extension changes.
+      IF (NOT InstalledExtensionTable.READPERMISSION) OR (NOT InstalledExtensionTable.WRITEPERMISSION) THEN
+        ERROR(PermissionErr);
+
       InstalledExtensionTable.SETFILTER("Package ID",'%1',PackageID);
       EXIT(InstalledExtensionTable.FINDFIRST);
     END;
 
+    [Internal]
     PROCEDURE InstallNavExtension@2(PackageID@1000 : GUID;Lcid@1001 : Integer);
     BEGIN
       AssertIsInitialized;
       Installer.ALInstallNavApp(PackageID,Lcid);
     END;
 
+    [External]
     PROCEDURE GetExtensionInstalledDisplayString@9(PackageId@1000 : GUID) : Text[15];
     BEGIN
       IF IsInstalled(PackageId) THEN
@@ -46,12 +56,14 @@
       EXIT(NotInstalledTxt);
     END;
 
+    [Internal]
     PROCEDURE GetDependenciesForExtensionToInstall@3(PackageID@1000 : GUID) : Text;
     BEGIN
       AssertIsInitialized;
       EXIT(Installer.ALGetAppDependenciesToInstallString(PackageID));
     END;
 
+    [Internal]
     PROCEDURE GetDependentForExtensionToUninstall@4(PackageID@1000 : GUID) : Text;
     BEGIN
       AssertIsInitialized;
@@ -66,12 +78,14 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UninstallNavExtension@7(PackageID@1000 : GUID);
     BEGIN
       AssertIsInitialized;
       Installer.ALUninstallNavApp(PackageID);
     END;
 
+    [External]
     PROCEDURE GetVersionDisplayString@5(Major@1000 : Integer;Minor@1001 : Integer;Build@1002 : Integer;Revision@1003 : Integer) : Text;
     BEGIN
       IF Build <= -1 THEN
@@ -83,6 +97,7 @@
       EXIT(STRSUBSTNO(FullVersionStringTxt,Major,Minor,Build,Revision));
     END;
 
+    [External]
     PROCEDURE GetLatestVersionPackageId@8(AppId@1000 : GUID) : GUID;
     VAR
       NavAppTable@1001 : Record 2000000160;
@@ -96,6 +111,19 @@
         Result := NavAppTable."Package ID";
 
       EXIT(Result);
+    END;
+
+    [External]
+    PROCEDURE IsInstalledNoPermissionCheck@10(ExtensionName@1000 : Text[250]) : Boolean;
+    BEGIN
+      InstalledExtensionTable.SETFILTER(Name,'%1',ExtensionName);
+      EXIT(InstalledExtensionTable.FINDFIRST);
+    END;
+
+    PROCEDURE UnpublishNavTenantExtension@11(PackageID@1000 : GUID);
+    BEGIN
+      AssertIsInitialized;
+      Installer.ALUnpublishNavTenantApp(PackageID);
     END;
 
     BEGIN

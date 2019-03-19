@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,31 +31,7 @@
   CODE
   {
 
-    PROCEDURE SetCustomer@1(CustNo@1000 : Code[20]);
-    BEGIN
-      SETRANGE("Item ID",CustNo);
-    END;
-
-    PROCEDURE GetCustomer@2() CustNo : Code[20];
-    BEGIN
-      CustNo := COPYSTR(GETFILTER("Item ID"),1,20);
-      SETRANGE("Item ID");
-    END;
-
-    PROCEDURE GetCustomerName@4() CustName : Text[50];
-    VAR
-      SalesHeader@1001 : Record 36;
-      SalesInvoiceHeader@1000 : Record 112;
-    BEGIN
-      IF Posted THEN BEGIN
-        SalesInvoiceHeader.GET("Document No.");
-        CustName := SalesInvoiceHeader."Sell-to Customer Name";
-      END ELSE BEGIN
-        SalesHeader.GET(SalesHeader."Document Type"::Invoice,"Document No.");
-        CustName := SalesHeader."Sell-to Customer Name";
-      END;
-    END;
-
+    [External]
     PROCEDURE ShowInvoice@15();
     VAR
       SalesHeader@1000 : Record 36;
@@ -68,6 +44,15 @@
         SalesHeader.GET(SalesHeader."Document Type"::Invoice,"Document No.");
         PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
       END;
+    END;
+
+    PROCEDURE UnlinkDocument@1(DocumentNo@1000 : Code[20];IsPosted@1001 : Boolean);
+    VAR
+      OfficeInvoice@1002 : Record 1606;
+    BEGIN
+      OfficeInvoice.SETRANGE("Document No.",DocumentNo);
+      OfficeInvoice.SETRANGE(Posted,IsPosted);
+      OfficeInvoice.DELETEALL;
     END;
 
     BEGIN

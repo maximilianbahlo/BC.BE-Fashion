@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die in der Tabelle "Serviceartikel" registrierte Serviceartikelnummer an.;
                            ENU=Specifies the service item number registered in the Service Item table.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No.";
                 OnDrillDown=BEGIN
                               ShowDetails;
@@ -33,6 +34,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Komponentenübersicht;
                            ENU=Component List];
+                ToolTipML=[DEU=Gibt die Liste der Komponenten an.;
+                           ENU=Specifies the list of components.];
+                ApplicationArea=#Advanced;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfServItemComponents(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN
@@ -45,6 +49,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Lösungsanleitung;
                            ENU=Troubleshooting];
+                ToolTipML=[DEU=Gibt die Richtlinien zur Problembehandlung an, die Serviceartikeln zugeordnet sind.;
+                           ENU=Specifies troubleshooting guidelines that have been assigned to service items.];
+                ApplicationArea=#Service;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfTroubleshootings(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN
@@ -57,6 +64,9 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Qualifizierte Ressourcen;
                            ENU=Skilled Resources];
+                ToolTipML=[DEU=Gibt die Anzahl von qualifizierten Ressourcen in Verbindung mit Serviceartikeln an.;
+                           ENU=Specifies the number of skilled resources related to service items.];
+                ApplicationArea=#Advanced;
                 SourceExpr=STRSUBSTNO('%1',ServInfoPaneMgt.CalcNoOfSkilledResources(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN

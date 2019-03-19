@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
+    Permissions=TableData 1261=rimd;
     SingleInstance=Yes;
     OnRun=BEGIN
             CheckOrEnableCRMConnection;
@@ -18,56 +19,53 @@
   {
     VAR
       CRMEntityUrlTemplateTxt@1001 : TextConst '@@@={Locked};DEU="%1/main.aspx?pagetype=entityrecord&etn=%2&id=%3";ENU="%1/main.aspx?pagetype=entityrecord&etn=%2&id=%3"';
-      UnableToResolveCRMEntityNameFrmTableIDErr@1002 : TextConst '@@@="%1 = table ID (numeric)";DEU=Die Anwendung ist nicht für die Integration der Tabelle %1 in Dynamics CRM vorgesehen.;ENU=The application is not designed to integrate Table %1 with Dynamics CRM.';
-      CouplingNotFoundErr@1000 : TextConst 'DEU=Der Datensatz ist nicht mit Microsoft Dynamics CRM gekoppelt.;ENU=The record is not coupled to Microsoft Dynamics CRM.';
+      UnableToResolveCRMEntityNameFrmTableIDErr@1002 : TextConst '@@@="%1 = table ID (numeric), %2 = CRM Product Name";DEU=Die Anwendung ist nicht für die Integration der Tabelle %1 in %2 vorgesehen.;ENU=The application is not designed to integrate table %1 with %2.';
+      CouplingNotFoundErr@1000 : TextConst '@@@="%1 = CRM Product Name";DEU=Der Datensatz ist nicht mit %1 gekoppelt.;ENU=The record is not coupled to %1.';
       NoCardPageActionDefinedForTableIdErr@1022 : TextConst '@@@="%1 = Table ID";DEU=Die Aktion mit der offenen Seite wird nicht für die Tabelle %1 unterstützt.;ENU=The open page action is not supported for Table %1.';
       IntegrationTableMappingNotFoundErr@1005 : TextConst '@@@="%1 = Integration Table Mapping caption, %2 = Table caption for the table which is not mapped";DEU=Es wurde keine %1 für Tabelle %2 gefunden.;ENU=No %1 was found for table %2.';
-      UpdateNowDirectionQst@1006 : TextConst '@@@=String menu options separated by comma.;DEU=Datenaktualisierung an Dynamics CRM senden.,Datenaktualisierung von Dynamics CRM abrufen.;ENU=Send data update to Dynamics CRM.,Get data update from Dynamics CRM.';
+      UpdateNowDirectionQst@1006 : TextConst '@@@="String menu options separated by comma. %1 = CRM Product Name";DEU=Datenaktualisierung an %1 senden.,Datenaktualisierung von %1 abrufen.;ENU=Send data update to %1.,Get data update from %1.';
       UpdateOneNowTitleTxt@1007 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now.";DEU=Daten für %1 synchronisieren?;ENU=Synchronize data for %1?';
       UpdateMultipleNowTitleTxt@1014 : TextConst 'DEU=Daten für die ausgewählten Datensätze synchronisieren?;ENU=Synchronize data for the selected records?';
-      UpdateNowFailedIgnoreDestinationChangesQst@1009 : TextConst '@@@=%1 the error message;DEU=Fehler bei der Synchronisierung.\\%1. \\Möchten Sie die Änderungen des Ziels ignorieren und die Synchronisierung noch einmal durchführen?;ENU=The synchronization failed.\\%1. \\Do you want to ignore the destination changes and try the synchronization again?';
-      UpdateNowFailedErr@1010 : TextConst '@@@=%1 Error message;DEU=Die Synchronisierung schlug aufgrund des folgenden Fehlers fehl:\\%1.;ENU=The synchronization failed because of the following error:\\%1.';
-      ManageCouplingQst@1003 : TextConst '@@@="%1=The record caption (type)";DEU=Der %1-Datensatz ist nicht mit Microsoft Dynamics CRM gekoppelt. Möchten Sie eine Kopplung erstellen?;ENU=The %1 record is not coupled to Microsoft Dynamics CRM. Do you want to create a coupling?';
-      SyncNowSuccessMsg@1016 : TextConst 'DEU=Synchronisation abgeschlossen.;ENU=Synchronization completed.';
-      SynchronizedMsg@1012 : TextConst '@@@=%1 and %2 are numbers;DEU=%1 von %2 Datensätzen wurden synchronisiert.;ENU=%1 of %2 records were successfully synchronized.';
-      UncoupledSkippedMsg@1013 : TextConst '@@@=%1 and %2 are numbers;DEU=%1 von %2 Datensätzen wurden nicht synchronisiert, weil sie nicht gekoppelt sind.;ENU=%1 of %2 records were not synchronized because they are not coupled.';
-      NewerSkippedMsg@1034 : TextConst '@@@=%1 and %2 are numbers;DEU=%1 von %2 Datensätzen wurden nicht synchronisiert, weil ihr Ziel neuere Daten enthält.;ENU=%1 of %2 records were not synchronized because their destination contains newer data.';
-      FailedSynchronizationsMsg@1015 : TextConst '@@@=%1 and %2 are numbers, %3 is the name of the error log page;DEU=%1 von %2 Datensätzen wurden aufgrund von Fehlern nicht synchronisiert.\\Weitere Informationen finden Sie auf der Seite %3.;ENU=%1 of %2 records were not synchronized because of errors.\\For more information, see the %3 page.';
-      CreationCompleteMsg@1026 : TextConst 'DEU=Erstellung der ausgewählten Datensätze in Microsoft Dynamics CRM abgeschlossen.;ENU=Creation of the selected records in Microsoft Dynamics CRM completed.';
-      CreatedMsg@1027 : TextConst '@@@=%1 and %2 are numbers;DEU=%1 von %2 Datensätzen wurden erstellt.;ENU=%1 of %2 records were successfully created.';
-      CoupledSkippedMsg@1028 : TextConst '@@@=%1 and %2 are numbers;DEU=%1 von %2 Datensätzen wurden übersprungen, weil sie bereits gekoppelt sind.;ENU=%1 of %2 records were skipped because they are already coupled.';
-      UpdateOneNowToCRMQst@1017 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now.";DEU=Datenaktualisierung für %1 an Dynamics CRM senden?;ENU=Send data update to Dynamics CRM for %1?';
-      UpdateOneNowToModifiedCRMQst@1033 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now. %2 - product name";DEU=Der mit %1 gekoppelte Dynamics CRM-Datensatz enthält neuere Daten als der %2-Datensatz. Möchten Sie die Daten in Dynamics CRM überschreiben?;ENU=The Dynamics CRM record coupled to %1 contains newer data than the %2 record. Do you want to overwrite the data in Dynamics CRM?';
-      UpdateOneNowFromCRMQst@1018 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now.";DEU=Datenaktualisierung von Dynamics CRM für %1 abrufen?;ENU=Get data update from Dynamics CRM for %1?';
-      UpdateOneNowFromOldCRMQst@1011 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now. %2 - product name";DEU=Der %2-Datensatz %1 enthält neuere Daten als der Dynamics CRM-Datensatz. Datenaktualisierung von Dynamics CRM abrufen und die Daten in %2 überschreiben?;ENU=The %2 record %1 contains newer data than the Dynamics CRM record. Get data update from Dynamics CRM, overwriting data in %2?';
-      UpdateMultipleNowToCRMQst@1019 : TextConst 'DEU=Datenaktualisierung für die ausgewählten Datensätze an Dynamics CRM senden?;ENU=Send data update to Dynamics CRM for the selected records?';
-      UpdateMultipleNowFromCRMQst@1020 : TextConst 'DEU=Datenaktualisierung von Dynamics CRM für die ausgewählten Datensätze abrufen?;ENU=Get data update from Dynamics CRM for the selected records?';
-      TextManagement@1023 : Codeunit 41;
-      AccountStatisticsUpdatedMsg@1024 : TextConst 'DEU=Die Debitorenstatistik wurde erfolgreich in Microsoft Dynamics CRM aktualisiert.;ENU=The customer statistics have been successfully updated in Microsoft Dynamics CRM.';
-      BothRecordsModifiedBiDirectionalMsg@1029 : TextConst '@@@=%1 and %2 area captions of tables such as Customer and CRM Account;DEU=Der %1-Datensatz und der Dynamics CRM %2-Datensatz wurden seit der letzten Synchronisierung geändert, oder die Synchronisierung wurde nie durchgeführt. Falls Sie mit der Synchronisierung fortfahren, gehen Daten in einem der Datensätze verloren und werden durch Daten aus dem anderen Datensatz ersetzt.;ENU=Both the %1 record and the Dynamics CRM %2 record have been changed since the last synchronization, or synchronization has never been performed. If you continue with synchronization, data on one of the records will be lost and replaced with data from the other record.';
-      BothRecordsModifiedToCRMQst@1030 : TextConst '@@@=%1 is a formatted RecordID, such as ''Customer 1234''. %2 is the caption of a CRM table. %3 - product name;DEU=%1 und der Dynamics CRM-Datensatz %2 wurden seit der letzten Synchronisierung geändert, oder die Synchronisierung wurde nie durchgeführt. Falls Sie mit der Synchronisierung fortfahren, werden Daten in Microsoft Dynamics CRM durch Daten aus %3 ersetzt. Möchten Sie die Synchronisierung wirklich durchführen?;ENU=Both %1 and the Dynamics CRM %2 record have been changed since the last synchronization, or synchronization has never been performed. If you continue with synchronization, data in Microsoft Dynamics CRM will be overwritten with data from %3. Are you sure you want to synchronize?';
-      BothRecordsModifiedToNAVQst@1031 : TextConst '@@@=%1 is a formatted RecordID, such as ''Customer 1234''. %2 is the caption of a CRM table. %3 - product name;DEU=%1 und der Dynamics CRM-Datensatz %2 wurden seit der letzten Synchronisierung geändert, oder die Synchronisierung wurde nie durchgeführt. Falls Sie mit der Synchronisierung fortfahren, werden Daten in %3 durch Daten aus Microsoft Dynamics CRM ersetzt. Möchten Sie die Synchronisierung wirklich durchführen?;ENU=Both %1 and the Dynamics CRM %2 record have been changed since the last synchronization, or synchronization has never been performed. If you continue with synchronization, data in %3 will be overwritten with data from Microsoft Dynamics CRM. Are you sure you want to synchronize?';
-      RecordAlreadyCoupledCreateNewQst@1032 : TextConst '@@@="%1 = RecordID (translated table caption and primary key value, such as Customer 1234)";DEU=%1 ist bereits mit einem Datensatz in Microsoft Dynamics CRM gekoppelt. Möchten Sie eine neue Kopie erstellen und damit koppeln?;ENU=%1 is already coupled to a record in Microsoft Dynamics CRM. Do you want to create a new copy and couple to it?';
-      CRMRecordAlreadyCoupledCreateNewQst@1008 : TextConst '@@@=%1 - product name;DEU=Der Microsoft Dynamics CRM-Datensatz ist bereits mit einem Datensatz in %1 gekoppelt. Möchten Sie eine neue Kopie erstellen und damit koppeln und die alte Kopplung ersetzen?;ENU=The Microsoft Dynamics CRM record is already coupled to a record in %1. Do you want to create a new copy and couple to it, replacing the old coupling?';
+      ManageCouplingQst@1003 : TextConst '@@@="%1=The record caption (type), %2 = CRM Product Name";DEU=Der %1-Datensatz ist nicht mit %2 gekoppelt. Möchten Sie eine Kopplung erstellen?;ENU=The %1 record is not coupled to %2. Do you want to create a coupling?';
+      SyncNowFailedMsg@1037 : TextConst 'DEU=Die Synchronisierung ist fehlgeschlagen.;ENU=The synchronization failed.';
+      SyncNowScheduledMsg@1004 : TextConst 'DEU=Die Synchronisierung ist geplant.;ENU=The synchronization has been scheduled.';
+      SyncNowSkippedMsg@1053 : TextConst 'DEU=Die Synchronisierung wurde übersprungen.;ENU=The synchronization has been skipped.';
+      SyncMultipleMsg@1038 : TextConst '@@@=%1,%2,%3,%4 are numbers of records;DEU=Die Synchronisierung wurde für %1 von %4 Datensätzen geplant und ist für %2 fehlgeschlagen. %3 Datensätze wurden übersprungen.;ENU=The synchronization has been scheduled for %1 of %4 records. %2 records failed. %3 records were skipped.';
+      SyncSkippedMsg@1008 : TextConst 'DEU=Die weitere Synchronisierung des Datensatzes wird aufgrund eines wiederholten Fehlers übersprungen.;ENU=The record will be skipped for further synchronization due to a repeatable failure.';
+      SyncRestoredMsg@1010 : TextConst 'DEU=Der Datensatz wurde für die Synchronisierung wiederhergestellt.;ENU=The record has been restored for synchronization.';
+      SyncMultipleRestoredMsg@1012 : TextConst '@@@=%1 - an integer, a count of records.;DEU=%1 Datensätze wurden für die Synchronisierung wiederhergestellt.;ENU=%1 records have been restored for synchronization.';
+      DetailsTxt@1009 : TextConst 'DEU=Details.;ENU=Details.';
+      UpdateOneNowToCRMQst@1017 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now., %2 = short CRM Product Name";DEU=Datenaktualisierung für %2 an %1 senden?;ENU=Send data update to %2 for %1?';
+      UpdateOneNowToModifiedCRMQst@1033 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now. %2 - product name, %3 = short CRM product name";DEU=Der mit %1 gekoppelte %3-Datensatz enthält neuere Daten als der %2-Datensatz. Möchten Sie die Daten in %3 überschreiben?;ENU=The %3 record coupled to %1 contains newer data than the %2 record. Do you want to overwrite the data in %3?';
+      UpdateOneNowFromCRMQst@1018 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now., %2 = short CRM product name";DEU=Datenaktualisierung von %2 für %1 abrufen?;ENU=Get data update from %2 for %1?';
+      UpdateOneNowFromOldCRMQst@1011 : TextConst '@@@="%1 = Table caption and value for the entity we want to synchronize now. %2 - product name, %3 = short CRM product name";DEU=Der %2-Datensatz %1 enthält neuere Daten als der %3-Datensatz. Datenaktualisierung von %3 abrufen und die Daten in %2 überschreiben?;ENU=The %2 record %1 contains newer data than the %3 record. Get data update from %3, overwriting data in %2?';
+      UpdateMultipleNowToCRMQst@1019 : TextConst '@@@="%1 = short CRM product name";DEU=Datenaktualisierung für die ausgewählten Datensätze an %1 senden?;ENU=Send data update to %1 for the selected records?';
+      UpdateMultipleNowFromCRMQst@1020 : TextConst '@@@="%1 = short CRM product name";DEU=Datenaktualisierung von %1 für die ausgewählten Datensätze abrufen?;ENU=Get data update from %1 for the selected records?';
+      AccountStatisticsUpdatedMsg@1024 : TextConst '@@@="%1 = short CRM product name";DEU=Die Debitorenstatistik wurde in %1 erfolgreich aktualisiert.;ENU=The customer statistics have been successfully updated in %1.';
+      BothRecordsModifiedBiDirectionalMsg@1029 : TextConst '@@@="%1 and %2 area captions of tables such as Customer and CRM Account, %3 = short CRM product name";DEU=Der %1-Datensatz und der %3 %2-Datensatz wurden seit der letzten Synchronisierung geändert, oder die Synchronisierung wurde nie durchgeführt. Falls Sie mit der Synchronisierung fortfahren, gehen Daten in einem der Datensätze verloren und werden durch Daten aus dem anderen Datensatz ersetzt.;ENU=Both the %1 record and the %3 %2 record have been changed since the last synchronization, or synchronization has never been performed. If you continue with synchronization, data on one of the records will be lost and replaced with data from the other record.';
+      BothRecordsModifiedToCRMQst@1030 : TextConst '@@@="%1 is a formatted RecordID, such as ''Customer 1234''. %2 is the caption of a CRM table. %3 - product name, %4 = short CRM product name";DEU=%1 und der %4 %2-Datensatz wurden seit der letzten Synchronisierung geändert, oder die Synchronisierung wurde nie durchgeführt. Falls Sie mit der Synchronisierung fortfahren, werden Daten in %4 durch Daten aus %3 ersetzt. Möchten Sie die Synchronisierung wirklich durchführen?;ENU=Both %1 and the %4 %2 record have been changed since the last synchronization, or synchronization has never been performed. If you continue with synchronization, data in %4 will be overwritten with data from %3. Are you sure you want to synchronize?';
+      BothRecordsModifiedToNAVQst@1031 : TextConst '@@@="%1 is a formatted RecordID, such as ''Customer 1234''. %2 is the caption of a CRM table. %3 - product name, %4 = short CRM product name";DEU=%1 und der %4 %2-Datensatz wurden seit der letzten Synchronisierung geändert, oder die Synchronisierung wurde nie durchgeführt. Falls Sie mit der Synchronisierung fortfahren, werden Daten in %3 durch Daten aus %4 ersetzt. Möchten Sie die Synchronisierung wirklich durchführen?;ENU=Both %1 and the %4 %2 record have been changed since the last synchronization, or synchronization has never been performed. If you continue with synchronization, data in %3 will be overwritten with data from %4. Are you sure you want to synchronize?';
+      CRMProductName@1015 : Codeunit 5344;
       CRMIntegrationEnabledState@1021 : ' ,Not Enabled,Enabled,Enabled But Not For Current User';
-      DoYouWantToEnableCRMQst@1025 : TextConst '@@@="%1 = CRM Connection Setup";DEU=Die Dynamics CRM-Integration ist nicht aktiviert.\\Möchten Sie das Fenster %1 öffnen?;ENU=Dynamics CRM Integration is not enabled.\\Do you want to open the %1 window?';
-      NotEnabledForCurrentUserMsg@1035 : TextConst '@@@="%1 = Current User Id %2 - product name";DEU=Die Dynamics CRM-Integration ist aktiviert.\Da jetzt jedoch das Feld "%2-Benutzer müssen zu Dynamics CRM-Benutzern zugeordnet werden" aktiviert ist, ist die Dynamics CRM-Aktivierung für %1 nicht aktiviert.;ENU=Dynamics CRM Integration is enabled.\However, because the %2 Users Must Map to Dynamics CRM Users field is set, Dynamics CRM integration is not enabled for %1.';
+      NotEnabledForCurrentUserMsg@1035 : TextConst '@@@="%1 = Current User Id %2 - product name, %3 = CRM product name";DEU=Die %3-Integration ist aktiviert.\Da jetzt jedoch das Feld "%2-Benutzer müssen zu %3-Benutzern zugeordnet werden" aktiviert ist, ist die %3-Integration für %1 nicht aktiviert.;ENU=%3 Integration is enabled.\However, because the %2 Users Must Map to %3 Users field is set, %3 integration is not enabled for %1.';
       CRMIntegrationEnabledLastError@1036 : Text;
       ImportSolutionConnectStringTok@1039 : TextConst '@@@={Locked};DEU=%1api%2/XRMServices/2011/Organization.svc;ENU=%1api%2/XRMServices/2011/Organization.svc';
-      UserDoesNotExistCRMTxt@1042 : TextConst '@@@="%1 = User email address";DEU=Es ist kein Benutzer mit der E-Mail-Adresse %1 in Dynamics CRM vorhanden. Geben Sie eine gültige E-Mail-Adresse ein.;ENU=There is no user with email address %1 in Dynamics CRM. Enter a valid email address.';
-      RoleIdDoesNotExistCRMTxt@1043 : TextConst 'DEU=Die Rolle "Integration" ist nicht in Dynamics CRM vorhanden. \\Stellen Sie sicher, dass die entsprechende Anpassung importiert wurde, oder überprüfen Sie, ob der Name der Rolle geändert wurde.;ENU=The Integration role does not exist in Dynamics CRM. \\Make sure the relevant customization is imported or check if the name of the role has changed.';
+      UserDoesNotExistCRMTxt@1042 : TextConst '@@@="%1 = User email address, %2 = CRM product name";DEU=Es ist kein Benutzer mit der E-Mail-Adresse %1 in %2 vorhanden. Geben Sie eine gültige E-Mail-Adresse ein.;ENU=There is no user with email address %1 in %2. Enter a valid email address.';
+      RoleIdDoesNotExistCRMTxt@1043 : TextConst '@@@="%1 = CRM Product name";DEU=Die Rolle "Integration" ist in %1 nicht vorhanden. \\Stellen Sie sicher, dass die entsprechende Anpassung importiert wurde, oder überprüfen Sie, ob der Name der Rolle geändert wurde.;ENU=The Integration role does not exist in %1. \\Make sure the relevant customization is imported or check if the name of the role has changed.';
       EmailAndServerAddressEmptyErr@1046 : TextConst 'DEU=Die Felder für die E-Mail-Adresse des Integrationsbenutzers und die Serveradresse dürfen nicht leer sein.;ENU=The Integration User Email and Server Address fields must not be empty.';
       CRMSolutionFileNotFoundErr@1041 : TextConst 'DEU=Eine Datei für eine CRM-Lösung wurde nicht gefunden.;ENU=A file for a CRM solution could not be found.';
       MicrosoftDynamicsNavIntegrationTxt@1040 : TextConst '@@@={Locked};DEU=MicrosoftDynamicsNavIntegration;ENU=MicrosoftDynamicsNavIntegration';
-      AdminEmailPasswordWrongErr@1044 : TextConst 'DEU=Geben Sie gültige CRM-Administratoranmeldeinformationen ein.;ENU=Enter valid CRM administrator credentials.';
-      AdminUserDoesNotHavePriviligesErr@1045 : TextConst 'DEU=Der angegebene CRM-Administrator besitzt keine ausreichenden Rechte zum Importieren einer CRM-Lösung.;ENU=The specified CRM administrator does not have sufficient privileges to import a CRM solution.';
+      AdminEmailPasswordWrongErr@1044 : TextConst '@@@="%1 = CRM product name";DEU=Geben Sie gültige %1-Administratoranmeldeinformationen ein.;ENU=Enter valid %1 administrator credentials.';
+      AdminUserDoesNotHavePriviligesErr@1045 : TextConst '@@@="%1 = CRM product name";DEU=Der angegebene %1-Administrator besitzt keine ausreichenden Rechte zum Importieren einer %1-Lösung.;ENU=The specified %1 administrator does not have sufficient privileges to import a %1 solution.';
       InvalidUriErr@1050 : TextConst 'DEU=Der eingegebene Wert ist keine gültige URL.;ENU=The value entered is not a valid URL.';
-      MustUseHttpsErr@1049 : TextConst 'DEU=Die Anwendung unterstützt nur sichere Verbindungen (HTTPS) mit Dynamics CRM. HTTP-Verbindungen sind nicht möglich.;ENU=The application is set up to support secure connections (HTTPS) to Dynamics CRM only. You cannot use HTTP.';
-      MustUseHttpOrHttpsErr@1048 : TextConst '@@@=%1 is a URI scheme, such as FTP, HTTP, chrome or file;DEU=%1 ist kein gültiges URI-Schema für Dynamics CRM-Verbindungen. Sie können nur HTTPS oder HTTP als Schema in der URL verwenden.;ENU=%1 is not a valid URI scheme for Dynamics CRM connections. You can only use HTTPS or HTTP as the scheme in the URL.';
+      MustUseHttpsErr@1049 : TextConst '@@@="%1 = CRM product name";DEU=Die Anwendung unterstützt nur sichere Verbindungen (HTTPS) mit %1. HTTP-Verbindungen sind nicht möglich.;ENU=The application is set up to support secure connections (HTTPS) to %1 only. You cannot use HTTP.';
+      MustUseHttpOrHttpsErr@1048 : TextConst '@@@="%1 is a URI scheme, such as FTP, HTTP, chrome or file, %2 = CRM product name";DEU=%1 ist kein gültiges URI-Schema für %2-Verbindungen. Sie können nur HTTPS oder HTTP als Schema in der URL verwenden.;ENU=%1 is not a valid URI scheme for %2 connections. You can only use HTTPS or HTTP as the scheme in the URL.';
       ReplaceServerAddressQst@1047 : TextConst '@@@=%1 and %2 are URLs;DEU=Die URL ist nicht gültig. Möchten Sie sie durch die unten vorgeschlagene URL ersetzen?\\Eingegebene URL: "%1".\Vorgeschlagene URL: "%2".;ENU=The URL is not valid. Do you want to replace it with the URL suggested below?\\Entered URL: "%1".\Suggested URL: "%2".';
-      CRMConnectionURLWrongErr@1051 : TextConst 'DEU=Die URL ist falsch. Geben Sie die URL für die Dynamics CRM-Verbindung ein.;ENU=The URL is incorrect. Enter the URL for the Dynamics CRM connection.';
-      UserHasNoSecurityRolesErr@1052 : TextConst '@@@="%1 = User email address";DEU=Der Benutzer mit der E-Mail-Adresse %1 muss mindestens eine Sicherheitsrolle in Dynamics CRM aufweisen.;ENU=The user with email address %1 must have at least one security role in Dynamics CRM.';
+      CRMConnectionURLWrongErr@1051 : TextConst '@@@="%1 = CRM product name";DEU=Die URL ist falsch. Geben Sie die URL für die %1-Verbindung ein.;ENU=The URL is incorrect. Enter the URL for the %1 connection.';
+      NoOf@1052 : ',Scheduled,Failed,Skipped,Total';
+      CRMConnSetupWizardQst@1013 : TextConst '@@@="%1 = CRM product name";DEU=Möchten Sie den Assistenten zum unterstützten %1-Verbindungssetup öffnen?;ENU=Do you want to open the %1 Connection assisted setup wizard?';
 
+    [External]
     PROCEDURE IsCRMIntegrationEnabled@5() : Boolean;
     VAR
       CRMConnectionSetup@1000 : Record 5330;
@@ -78,6 +76,8 @@
         CLEAR(CRMIntegrationEnabledLastError);
         IF CRMConnectionSetup.GET THEN
           IF CRMConnectionSetup."Is Enabled" THEN BEGIN
+            IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM)) THEN
+              CRMConnectionSetup.RegisterUserConnection;
             IF NOT CRMConnectionSetup."Is User Mapping Required" THEN
               CRMIntegrationEnabledState := CRMIntegrationEnabledState::Enabled
             ELSE
@@ -87,15 +87,13 @@
                 CRMIntegrationEnabledState := CRMIntegrationEnabledState::"Enabled But Not For Current User";
                 CRMIntegrationEnabledLastError := GetLastErrorMessage;
               END;
-
-            IF NOT HASTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM)) THEN
-              CRMConnectionSetup.RegisterUserConnection;
           END;
       END;
 
       EXIT(CRMIntegrationEnabledState = CRMIntegrationEnabledState::Enabled);
     END;
 
+    [Internal]
     PROCEDURE IsCRMSolutionInstalled@19() : Boolean;
     BEGIN
       IF TryTouchCRMSolutionEntities THEN
@@ -115,6 +113,7 @@
       IF CRMNAVConnection.FINDFIRST THEN;
     END;
 
+    [External]
     PROCEDURE SetCRMNAVConnectionUrl@38(WebClientUrl@1000 : Text[250]);
     VAR
       CRMNAVConnection@1002 : Record 5368;
@@ -133,6 +132,7 @@
         CRMNAVConnection.MODIFY;
     END;
 
+    [External]
     PROCEDURE SetCRMNAVODataUrlCredentials@48(ODataUrl@1000 : Text[250];Username@1003 : Text[250];Accesskey@1004 : Text[250]);
     VAR
       CRMNAVConnection@1002 : Record 5368;
@@ -153,93 +153,151 @@
         CRMNAVConnection.MODIFY;
     END;
 
-    PROCEDURE UpdateMultipleNow@14(VAR RecRef@1007 : RecordRef);
+    [External]
+    PROCEDURE UpdateMultipleNow@14(RecVariant@1007 : Variant);
     VAR
-      IntegrationTableMapping@1001 : Record 5335;
-      IntegrationRecSynchInvoke@1014 : Codeunit 5345;
-      IntegrationSynchErrorList@1002 : Page 5339;
-      CRMRecordRef@1005 : RecordRef;
-      SelectedDirection@1003 : Integer;
-      CRMID@1000 : GUID;
-      NumUnCoupledRecords@1009 : Integer;
-      NumNewerDataFailedSynchronizations@1010 : Integer;
-      NumErrorFailedSynchronizations@1012 : Integer;
-      NumSucceededSynchronizations@1013 : Integer;
-      SuccessMsg@1011 : Text;
-      RecordModified@1006 : Boolean;
-      CRMRecordModified@1008 : Boolean;
-      Unused@1004 : Boolean;
+      RecRef@1015 : RecordRef;
+      RecordCounter@1016 : ARRAY [4] OF Integer;
+      ShouldSendNotification@1008 : Boolean;
     BEGIN
-      IF RecRef.ISEMPTY THEN
+      RecordCounter[NoOf::Total] := GetRecordRef(RecVariant,RecRef);
+      IF RecordCounter[NoOf::Total] = 0 THEN
         EXIT;
 
-      GetIntegrationTableMapping(IntegrationTableMapping,RecRef.RECORDID.TABLENO);
+      IF RecRef.NUMBER = DATABASE::"CRM Integration Record" THEN
+        ShouldSendNotification := UpdateCRMIntRecords(RecRef,RecordCounter)
+      ELSE
+        ShouldSendNotification := UpdateRecords(RecRef,RecordCounter);
+      IF ShouldSendNotification THEN
+        SendSyncNotification(RecordCounter);
+    END;
 
-      SelectedDirection := GetSelectedSyncDirection(RecRef.RECORDID,CRMID,TRUE,Unused);
-      IF SelectedDirection < 1 THEN
-        EXIT; // The user cancelled
+    LOCAL PROCEDURE UpdateCRMIntRecords@80(VAR RecRef@1001 : RecordRef;VAR RecordCounter@1000 : ARRAY [4] OF Integer) : Boolean;
+    VAR
+      CRMIntegrationRecord@1004 : Record 5331;
+      IntegrationRecord@1003 : Record 5151;
+      IntegrationTableMapping@1002 : Record 5335;
+      SourceRecRef@1005 : RecordRef;
+      SelectedDirection@1008 : Integer;
+      Direction@1007 : Integer;
+      Unused@1006 : Boolean;
+    BEGIN
+      IF RecordCounter[NoOf::Total] = 1 THEN BEGIN
+        RecRef.SETTABLE(CRMIntegrationRecord);
+        GetIntegrationTableMapping(IntegrationTableMapping,CRMIntegrationRecord."Table ID");
+        IntegrationRecord.GET(CRMIntegrationRecord."Integration ID");
+        SourceRecRef.GET(IntegrationRecord."Record ID");
+        SelectedDirection :=
+          GetSelectedSingleSyncDirection(IntegrationTableMapping,SourceRecRef,CRMIntegrationRecord."CRM ID",Unused)
+      END ELSE BEGIN
+        IntegrationTableMapping.Direction := IntegrationTableMapping.Direction::Bidirectional;
+        SelectedDirection := GetSelectedMultipleSyncDirection(IntegrationTableMapping);
+      END;
+      IF SelectedDirection = 0 THEN
+        EXIT(FALSE); // The user cancelled
 
       REPEAT
-        IF NOT GetCoupledCRMID(RecRef.RECORDID,CRMID,TRUE) THEN
-          NumUnCoupledRecords := NumUnCoupledRecords + 1
+        RecRef.SETTABLE(CRMIntegrationRecord);
+        GetIntegrationTableMapping(IntegrationTableMapping,CRMIntegrationRecord."Table ID");
+        IF IntegrationTableMapping.Direction = IntegrationTableMapping.Direction::Bidirectional THEN
+          Direction := SelectedDirection
+        ELSE
+          Direction := IntegrationTableMapping.Direction;
+        IntegrationRecord.GET(CRMIntegrationRecord."Integration ID");
+        IF EnqueueSyncJob(IntegrationTableMapping,IntegrationRecord."Record ID",CRMIntegrationRecord."CRM ID",Direction) THEN BEGIN
+          CRMIntegrationRecord.Skipped := FALSE;
+          CRMIntegrationRecord.MODIFY;
+          RecordCounter[NoOf::Scheduled] += 1;
+        END ELSE
+          RecordCounter[NoOf::Failed] += 1;
+      UNTIL RecRef.NEXT = 0;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateRecords@81(VAR RecRef@1001 : RecordRef;VAR RecordCounter@1000 : ARRAY [4] OF Integer) : Boolean;
+    VAR
+      IntegrationTableMapping@1005 : Record 5335;
+      SelectedDirection@1004 : Integer;
+      CRMID@1003 : GUID;
+      Unused@1002 : Boolean;
+    BEGIN
+      GetIntegrationTableMapping(IntegrationTableMapping,RecRef.NUMBER);
+
+      IF RecordCounter[NoOf::Total] = 1 THEN
+        IF GetCoupledCRMID(RecRef.RECORDID,CRMID) THEN
+          SelectedDirection :=
+            GetSelectedSingleSyncDirection(IntegrationTableMapping,RecRef,CRMID,Unused)
         ELSE BEGIN
-          // Determine which sides were modified since last synch
-          IntegrationTableMapping.GetRecordRef(CRMID,CRMRecordRef);
-          RecordModified := IntegrationRecSynchInvoke.WasModifiedAfterLastSynch(IntegrationTableMapping,RecRef);
-          CRMRecordModified := IntegrationRecSynchInvoke.WasModifiedAfterLastSynch(IntegrationTableMapping,CRMRecordRef);
-          IF ((SelectedDirection = IntegrationTableMapping.Direction::ToIntegrationTable) AND CRMRecordModified) OR
-             ((SelectedDirection = IntegrationTableMapping.Direction::FromIntegrationTable) AND RecordModified)
+          DefineCouplingIfNotCoupled(RecRef.RECORDID,CRMID);
+          EXIT(FALSE);
+        END
+      ELSE
+        SelectedDirection := GetSelectedMultipleSyncDirection(IntegrationTableMapping);
+      IF SelectedDirection = 0 THEN
+        EXIT(FALSE); // The user cancelled
+
+      REPEAT
+        IF NOT GetCoupledCRMID(RecRef.RECORDID,CRMID) THEN
+          RecordCounter[NoOf::Skipped] += 1
+        ELSE BEGIN
+          IF (RecordCounter[NoOf::Total] > 1) AND
+             WasRecordModifiedAfterLastSynch(IntegrationTableMapping,RecRef,CRMID,SelectedDirection)
           THEN
-            NumNewerDataFailedSynchronizations := NumNewerDataFailedSynchronizations + 1
+            RecordCounter[NoOf::Skipped] += 1
           ELSE
-            IF UpdateOne(IntegrationTableMapping,RecRef.RECORDID,CRMID,SelectedDirection,TRUE,FALSE,FALSE) THEN
-              NumSucceededSynchronizations := NumSucceededSynchronizations + 1
+            IF IsRecordSkipped(RecRef.RECORDID) THEN
+              RecordCounter[NoOf::Skipped] += 1
             ELSE
-              NumErrorFailedSynchronizations := NumErrorFailedSynchronizations + 1;
+              IF EnqueueSyncJob(IntegrationTableMapping,RecRef.RECORDID,CRMID,SelectedDirection) THEN
+                RecordCounter[NoOf::Scheduled] += 1
+              ELSE
+                RecordCounter[NoOf::Failed] += 1;
         END;
       UNTIL RecRef.NEXT = 0;
-
-      SuccessMsg := SyncNowSuccessMsg;
-      SuccessMsg := SuccessMsg + '\'; // At least one of the three below is always the case
-      IF NumSucceededSynchronizations > 0 THEN
-        SuccessMsg := STRSUBSTNO('%1\%2',SuccessMsg,STRSUBSTNO(SynchronizedMsg,NumSucceededSynchronizations,RecRef.COUNT));
-      IF NumUnCoupledRecords > 0 THEN
-        SuccessMsg := STRSUBSTNO('%1\%2',SuccessMsg,STRSUBSTNO(UncoupledSkippedMsg,NumUnCoupledRecords,RecRef.COUNT));
-      IF NumNewerDataFailedSynchronizations > 0 THEN
-        SuccessMsg := STRSUBSTNO('%1\%2',SuccessMsg,STRSUBSTNO(NewerSkippedMsg,NumNewerDataFailedSynchronizations,RecRef.COUNT));
-      IF NumErrorFailedSynchronizations > 0 THEN
-        SuccessMsg := STRSUBSTNO('%1\%2',SuccessMsg,
-            STRSUBSTNO(FailedSynchronizationsMsg,NumErrorFailedSynchronizations,RecRef.COUNT,IntegrationSynchErrorList.CAPTION));
-
-      MESSAGE(SuccessMsg);
+      EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE UpdateOneNow@17(RecordID@1000 : RecordID);
-    VAR
-      IntegrationTableMapping@1003 : Record 5335;
-      SelectedDirection@1001 : Integer;
-      CRMID@1005 : GUID;
-      RecommendedDirectionIgnored@1002 : Boolean;
     BEGIN
-      GetIntegrationTableMapping(IntegrationTableMapping,RecordID.TABLENO);
-
-      IF NOT GetCoupledCRMID(RecordID,CRMID,TRUE) THEN BEGIN
-        GetCoupledCRMID(RecordID,CRMID,FALSE);
-        EXIT;
-      END;
-
-      SelectedDirection := GetSelectedSyncDirection(RecordID,CRMID,FALSE,RecommendedDirectionIgnored);
-
-      IF SelectedDirection = 0 THEN
-        EXIT; // The user cancelled
-
-      IF UpdateOne(IntegrationTableMapping,RecordID,CRMID,SelectedDirection,FALSE,NOT RecommendedDirectionIgnored,FALSE) THEN
-        MESSAGE(SyncNowSuccessMsg);
+      // Extinct method. Kept for backward compatibility.
+      UpdateMultipleNow(RecordID)
     END;
 
-    PROCEDURE CheckOrEnableCRMConnection@23();
+    [Internal]
+    PROCEDURE UpdateSkippedNow@71(VAR CRMIntegrationRecord@1000 : Record 5331);
     VAR
-      CRMConnectionSetup@1000 : Page 5330;
+      IntegrationRecord@1001 : Record 5151;
+      RestoredRecCounter@1003 : Integer;
+    BEGIN
+      IF CRMIntegrationRecord.FINDSET THEN
+        REPEAT
+          IF IntegrationRecord.GET(CRMIntegrationRecord."Integration ID") THEN BEGIN
+            CRMIntegrationRecord.Skipped := FALSE;
+            CRMIntegrationRecord.MODIFY;
+            RestoredRecCounter += 1;
+          END;
+        UNTIL CRMIntegrationRecord.NEXT = 0;
+      SendRestoredSyncNotification(RestoredRecCounter);
+    END;
+
+    LOCAL PROCEDURE WasRecordModifiedAfterLastSynch@75(IntegrationTableMapping@1001 : Record 5335;RecRef@1003 : RecordRef;CRMID@1002 : GUID;SelectedDirection@1000 : Option) : Boolean;
+    VAR
+      IntegrationRecSynchInvoke@1007 : Codeunit 5345;
+      CRMRecordRef@1006 : RecordRef;
+      RecordModified@1005 : Boolean;
+      CRMRecordModified@1004 : Boolean;
+    BEGIN
+      RecordModified := IntegrationRecSynchInvoke.WasModifiedAfterLastSynch(IntegrationTableMapping,RecRef);
+      IntegrationTableMapping.GetRecordRef(CRMID,CRMRecordRef);
+      CRMRecordModified := IntegrationRecSynchInvoke.WasModifiedAfterLastSynch(IntegrationTableMapping,CRMRecordRef);
+      EXIT(
+        ((SelectedDirection = IntegrationTableMapping.Direction::ToIntegrationTable) AND CRMRecordModified) OR
+        ((SelectedDirection = IntegrationTableMapping.Direction::FromIntegrationTable) AND RecordModified))
+    END;
+
+    [External]
+    PROCEDURE CheckOrEnableCRMConnection@23();
     BEGIN
       IF IsCRMIntegrationEnabled THEN
         EXIT;
@@ -248,143 +306,108 @@
         ERROR(CRMIntegrationEnabledLastError);
 
       IF CRMIntegrationEnabledState = CRMIntegrationEnabledState::"Enabled But Not For Current User" THEN
-        MESSAGE(NotEnabledForCurrentUserMsg,USERID,PRODUCTNAME.SHORT)
+        MESSAGE(NotEnabledForCurrentUserMsg,USERID,PRODUCTNAME.SHORT,CRMProductName.SHORT)
       ELSE
-        IF CONFIRM(DoYouWantToEnableCRMQst,TRUE,CRMConnectionSetup.CAPTION) THEN
-          PAGE.RUN(PAGE::"CRM Connection Setup");
+        IF CONFIRM(CRMConnSetupWizardQst,TRUE,CRMProductName.SHORT) THEN
+          PAGE.RUN(PAGE::"CRM Connection Setup Wizard");
 
       ERROR('');
     END;
 
-    PROCEDURE CreateNewRecordInCRM@25(RecordID@1000 : RecordID;ConfirmBeforeDeletingExistingCoupling@1003 : Boolean);
-    VAR
-      IntegrationTableMapping@1004 : Record 5335;
-      CRMCouplingManagement@1001 : Codeunit 5331;
-      CRMID@1002 : GUID;
+    LOCAL PROCEDURE GetRecordRef@68(RecVariant@1000 : Variant;VAR RecordRef@1001 : RecordRef) : Integer;
     BEGIN
-      GetIntegrationTableMapping(IntegrationTableMapping,RecordID.TABLENO);
-      GetCoupledCRMID(RecordID,CRMID,TRUE);
-      IF NOT ISNULLGUID(CRMID) THEN BEGIN
-        IF ConfirmBeforeDeletingExistingCoupling THEN
-          IF NOT CONFIRM(RecordAlreadyCoupledCreateNewQst,FALSE,FORMAT(RecordID,0,1)) THEN
-            EXIT;
-        CRMCouplingManagement.RemoveCoupling(RecordID)
+      CASE TRUE OF
+        RecVariant.ISRECORD:
+          RecordRef.GETTABLE(RecVariant);
+        RecVariant.ISRECORDID:
+          IF RecordRef.GET(RecVariant) THEN
+            RecordRef.SETRECFILTER;
+        RecVariant.ISRECORDREF:
+          RecordRef := RecVariant;
+        ELSE
+          EXIT(0);
       END;
-      IF UpdateOne(IntegrationTableMapping,RecordID,CRMID,IntegrationTableMapping.Direction::ToIntegrationTable,FALSE,TRUE,TRUE) THEN
-        MESSAGE(SyncNowSuccessMsg);
+      IF RecordRef.FINDSET THEN
+        EXIT(RecordRef.COUNT);
+      EXIT(0);
     END;
 
-    PROCEDURE CreateNewRecordsInCRM@22(RecRef@1000 : RecordRef);
+    [External]
+    PROCEDURE CreateNewRecordInCRM@25(RecordID@1000 : RecordID;ConfirmBeforeDeletingExistingCoupling@1003 : Boolean);
+    BEGIN
+      // Extinct method. Kept for backward compatibility.
+      ConfirmBeforeDeletingExistingCoupling := FALSE;
+      CreateNewRecordsInCRM(RecordID);
+    END;
+
+    [External]
+    PROCEDURE CreateNewRecordsInCRM@22(RecVariant@1004 : Variant);
     VAR
       IntegrationTableMapping@1002 : Record 5335;
+      RecRef@1000 : RecordRef;
       CRMID@1001 : GUID;
-      NumCoupledRecords@1005 : Integer;
-      NumSuccessfulCreations@1004 : Integer;
-      NumFailedCreations@1003 : Integer;
+      RecordCounter@1005 : ARRAY [4] OF Integer;
     BEGIN
-      IF RecRef.ISEMPTY THEN
+      RecordCounter[NoOf::Total] := GetRecordRef(RecVariant,RecRef);
+      IF RecordCounter[NoOf::Total] = 0 THEN
         EXIT;
+      GetIntegrationTableMapping(IntegrationTableMapping,RecRef.NUMBER);
 
-      GetIntegrationTableMapping(IntegrationTableMapping,RecRef.RECORDID.TABLENO);
-
-      // Perform the coupling, counting different kinds of success and failure
       REPEAT
-        IF GetCoupledCRMID(RecRef.RECORDID,CRMID,TRUE) THEN
-          NumCoupledRecords := NumCoupledRecords + 1
+        IF GetCoupledCRMID(RecRef.RECORDID,CRMID) THEN
+          RecordCounter[NoOf::Skipped] += 1
         ELSE
-          IF UpdateOne(IntegrationTableMapping,RecRef.RECORDID,CRMID,
-               IntegrationTableMapping.Direction::ToIntegrationTable,TRUE,TRUE,TRUE)
-          THEN
-            NumSuccessfulCreations := NumSuccessfulCreations + 1
+          IF EnqueueSyncJob(IntegrationTableMapping,RecRef.RECORDID,CRMID,IntegrationTableMapping.Direction::ToIntegrationTable) THEN
+            RecordCounter[NoOf::Scheduled] += 1
           ELSE
-            NumFailedCreations := NumFailedCreations + 1;
+            RecordCounter[NoOf::Failed] += 1;
       UNTIL RecRef.NEXT = 0;
 
-      // Report what happened
-      ShowCreationFinishedMessage(RecRef.COUNT,NumSuccessfulCreations,NumCoupledRecords,NumFailedCreations);
+      SendSyncNotification(RecordCounter);
     END;
 
-    PROCEDURE CreateNewRecordFromCRM@1(CRMID@1001 : GUID;TableID@1003 : Integer);
-    VAR
-      IntegrationTableMapping@1000 : Record 5335;
-      CRMIntegrationRecord@1002 : Record 5331;
-      CRMCouplingManagement@1005 : Codeunit 5331;
-      RecordID@1004 : RecordID;
-    BEGIN
-      GetIntegrationTableMapping(IntegrationTableMapping,TableID);
-      IF CRMIntegrationRecord.FindRecordIDFromID(CRMID,TableID,RecordID) THEN
-        IF NOT CRMIntegrationRecord.DeleteIfRecordDeleted(CRMID,TableID) THEN
-          IF CONFIRM(STRSUBSTNO(CRMRecordAlreadyCoupledCreateNewQst,PRODUCTNAME.FULL)) THEN
-            CRMCouplingManagement.RemoveCoupling(RecordID)
-          ELSE
-            EXIT;
-      IF UpdateOne(IntegrationTableMapping,RecordID,CRMID,IntegrationTableMapping.Direction::FromIntegrationTable,FALSE,TRUE,TRUE) THEN BEGIN
-        CRMIntegrationRecord.FindRecordIDFromID(CRMID,TableID,RecordID);
-        OpenRecordCardPage(RecordID);
-      END;
-    END;
-
-    PROCEDURE CreateNewRecordsFromCRM@15(RecRef@1000 : RecordRef);
+    [Internal]
+    PROCEDURE CreateNewRecordsFromCRM@15(RecVariant@1001 : Variant);
     VAR
       IntegrationTableMapping@1002 : Record 5335;
       CRMIntegrationRecord@1005 : Record 5331;
+      RecRef@1000 : RecordRef;
       RecordID@1006 : RecordID;
       CRMID@1003 : GUID;
-      NumCoupledRecords@1004 : Integer;
-      NumSuccessfulCreations@1007 : Integer;
-      NumFailedCreations@1008 : Integer;
+      RecordCounter@1009 : ARRAY [4] OF Integer;
     BEGIN
-      IF RecRef.ISEMPTY THEN
+      RecordCounter[NoOf::Total] := GetRecordRef(RecVariant,RecRef);
+      IF RecordCounter[NoOf::Total] = 0 THEN
         EXIT;
+      GetIntegrationTableMapping(IntegrationTableMapping,RecRef.NUMBER);
 
-      // Make sure this kind of record can be coupled
-      IntegrationTableMapping.SETRANGE("Synch. Codeunit ID",CODEUNIT::"CRM Integration Table Synch.");
-      IntegrationTableMapping.SETRANGE("Integration Table ID",RecRef.RECORDID.TABLENO);
-      IF NOT IntegrationTableMapping.FINDFIRST THEN
-        ERROR(IntegrationTableMappingNotFoundErr,IntegrationTableMapping.TABLECAPTION,RecRef.CAPTION);
-
-      // Perform the coupling, counting different kinds of success and failure
       REPEAT
         CRMID := RecRef.FIELD(IntegrationTableMapping."Integration Table UID Fld. No.").VALUE;
-        IF CRMIntegrationRecord.FindRecordIDFromID(CRMID,IntegrationTableMapping."Table ID",RecordID) THEN BEGIN
-          IF NOT CRMIntegrationRecord.DeleteIfRecordDeleted(CRMID,IntegrationTableMapping."Table ID")
-          THEN
-            NumCoupledRecords := NumCoupledRecords + 1
-        END ELSE
-          IF UpdateOne(IntegrationTableMapping,RecordID,CRMID,IntegrationTableMapping.Direction::FromIntegrationTable,TRUE,TRUE,TRUE) THEN
-            NumSuccessfulCreations := NumSuccessfulCreations + 1
+        IF CRMIntegrationRecord.FindRecordIDFromID(CRMID,IntegrationTableMapping."Table ID",RecordID) THEN
+          RecordCounter[NoOf::Skipped] += 1
+        ELSE
+          IF EnqueueSyncJob(IntegrationTableMapping,RecRef.RECORDID,CRMID,IntegrationTableMapping.Direction::FromIntegrationTable) THEN
+            RecordCounter[NoOf::Scheduled] += 1
           ELSE
-            NumFailedCreations := NumFailedCreations + 1;
+            RecordCounter[NoOf::Failed] += 1;
       UNTIL RecRef.NEXT = 0;
 
-      // Report what happened
-      ShowCreationFinishedMessage(RecRef.COUNT,NumSuccessfulCreations,NumCoupledRecords,NumFailedCreations);
-    END;
-
-    LOCAL PROCEDURE ShowCreationFinishedMessage@26(NumRecords@1001 : Integer;NumSuccessfulCreations@1000 : Integer;NumCoupledRecords@1002 : Integer;NumFailedCreations@1003 : Integer);
-    VAR
-      IntegrationSynchErrorList@1005 : Page 5339;
-      FinishMsg@1004 : Text;
-    BEGIN
-      FinishMsg := CreationCompleteMsg;
-      FinishMsg := FinishMsg + '\';
-      IF NumSuccessfulCreations > 0 THEN
-        FinishMsg := STRSUBSTNO('%1\%2',FinishMsg,STRSUBSTNO(CreatedMsg,NumSuccessfulCreations,NumRecords));
-      IF NumCoupledRecords > 0 THEN
-        FinishMsg := STRSUBSTNO('%1\%2',FinishMsg,STRSUBSTNO(CoupledSkippedMsg,NumCoupledRecords,NumRecords));
-      IF NumFailedCreations > 0 THEN
-        FinishMsg := STRSUBSTNO('%1\%2',FinishMsg,
-            STRSUBSTNO(FailedSynchronizationsMsg,NumFailedCreations,NumRecords,IntegrationSynchErrorList.CAPTION));
-      MESSAGE(FinishMsg);
+      SendSyncNotification(RecordCounter);
     END;
 
     LOCAL PROCEDURE PerformInitialSynchronization@16(RecordID@1000 : RecordID;CRMID@1002 : GUID;Direction@1001 : Option);
     VAR
       IntegrationTableMapping@1005 : Record 5335;
+      RecordCounter@1003 : ARRAY [4] OF Integer;
     BEGIN
+      RecordCounter[NoOf::Total] := 1;
       GetIntegrationTableMapping(IntegrationTableMapping,RecordID.TABLENO);
-      IF UpdateOne(IntegrationTableMapping,RecordID,CRMID,Direction,FALSE,TRUE,FALSE) THEN
-        MESSAGE(SyncNowSuccessMsg);
+      IF EnqueueSyncJob(IntegrationTableMapping,RecordID,CRMID,Direction) THEN
+        RecordCounter[NoOf::Scheduled] += 1
+      ELSE
+        RecordCounter[NoOf::Failed] += 1;
+
+      SendSyncNotification(RecordCounter);
     END;
 
     LOCAL PROCEDURE GetIntegrationTableMapping@9(VAR IntegrationTableMapping@1001 : Record 5335;TableID@1000 : Integer);
@@ -392,85 +415,157 @@
       TableMetadata@1002 : Record 2000000136;
     BEGIN
       IntegrationTableMapping.SETRANGE("Synch. Codeunit ID",CODEUNIT::"CRM Integration Table Synch.");
-      IntegrationTableMapping.SETRANGE("Table ID",TableID);
+      IntegrationTableMapping.SETRANGE("Delete After Synchronization",FALSE);
+      IF IsCRMTable(TableID) THEN
+        IntegrationTableMapping.SETRANGE("Integration Table ID",TableID)
+      ELSE
+        IntegrationTableMapping.SETRANGE("Table ID",TableID);
       IF NOT IntegrationTableMapping.FINDFIRST THEN BEGIN
         TableMetadata.GET(TableID);
         ERROR(IntegrationTableMappingNotFoundErr,IntegrationTableMapping.TABLECAPTION,TableMetadata.Caption);
       END;
     END;
 
-    LOCAL PROCEDURE UpdateOne@11(IntegrationTableMapping@1007 : Record 5335;RecordID@1000 : RecordID;CRMID@1012 : GUID;Direction@1001 : Integer;MultipleRecords@1002 : Boolean;IgnoreChanges@1003 : Boolean;IgnoreSynchOnlyCoupledRecords@1004 : Boolean) : Boolean;
+    [External]
+    PROCEDURE IsCRMTable@51(TableID@1000 : Integer) : Boolean;
     VAR
-      IntegrationSynchJob@1008 : Record 5338;
-      IntegrationSynchJobErrors@1009 : Record 5339;
-      CRMIntegrationTableSynch@1006 : Codeunit 5340;
-      LogId@1005 : GUID;
-      ErrorMessage@1010 : Text;
+      TableMetadata@1001 : Record 2000000136;
     BEGIN
-      IF Direction = IntegrationTableMapping.Direction::FromIntegrationTable THEN
-        LogId := CRMIntegrationTableSynch.SynchRecord(IntegrationTableMapping,CRMID,IgnoreChanges,IgnoreSynchOnlyCoupledRecords)
-      ELSE
-        LogId := CRMIntegrationTableSynch.SynchRecord(IntegrationTableMapping,RecordID,IgnoreChanges,IgnoreSynchOnlyCoupledRecords);
-
-      IntegrationSynchJob.GET(LogId);
-      IF IntegrationSynchJob.Failed > 0 THEN BEGIN
-        ErrorMessage := IntegrationSynchJob.Message;
-        IntegrationSynchJobErrors.SETRANGE("Integration Synch. Job ID",IntegrationSynchJob.ID);
-        IF IntegrationSynchJobErrors.FINDFIRST THEN
-          ErrorMessage := ErrorMessage + ' ' + IntegrationSynchJobErrors.Message;
-
-        IF MultipleRecords THEN
-          EXIT(FALSE);
-
-        IF IgnoreChanges THEN
-          ERROR(UpdateNowFailedErr,TextManagement.RemoveMessageTrailingDots(ErrorMessage));
-
-        IF NOT CONFIRM(UpdateNowFailedIgnoreDestinationChangesQst,FALSE,TextManagement.RemoveMessageTrailingDots(ErrorMessage)) THEN
-          EXIT(FALSE);
-
-        IF Direction = IntegrationTableMapping.Direction::FromIntegrationTable THEN
-          LogId := CRMIntegrationTableSynch.SynchRecord(IntegrationTableMapping,CRMID,TRUE,IgnoreSynchOnlyCoupledRecords)
-        ELSE
-          LogId := CRMIntegrationTableSynch.SynchRecord(IntegrationTableMapping,RecordID,TRUE,IgnoreSynchOnlyCoupledRecords);
-        IntegrationSynchJob.GET(LogId);
-      END;
-
-      IF IntegrationSynchJob.Failed > 0 THEN BEGIN
-        IntegrationSynchJobErrors.SETRANGE("Integration Synch. Job ID",IntegrationSynchJob.ID);
-        ErrorMessage := IntegrationSynchJob.Message;
-        IF IntegrationSynchJobErrors.FINDFIRST THEN
-          ErrorMessage := ErrorMessage + ' ' + IntegrationSynchJobErrors.Message;
-        ERROR(UpdateNowFailedErr,TextManagement.RemoveMessageTrailingDots(ErrorMessage));
-      END;
-
-      EXIT(TRUE);
+      IF TableMetadata.GET(TableID) THEN
+        EXIT(TableMetadata.TableType = TableMetadata.TableType::CRM);
     END;
 
+    LOCAL PROCEDURE IsRecordSkipped@61(RecID@1001 : RecordID) : Boolean;
+    VAR
+      CRMIntegrationRecord@1000 : Record 5331;
+    BEGIN
+      IF CRMIntegrationRecord.FindByRecordID(RecID) THEN
+        EXIT(CRMIntegrationRecord.Skipped);
+    END;
+
+    PROCEDURE EnqueueFullSyncJob@78(Name@1001 : Code[20]) : GUID;
+    VAR
+      IntegrationTableMapping@1000 : Record 5335;
+      JobQueueEntry@1002 : Record 472;
+      CRMSetupDefaults@1008 : Codeunit 5334;
+    BEGIN
+      IntegrationTableMapping.GET(Name);
+      IntegrationTableMapping."Full Sync is Running" := TRUE;
+      IntegrationTableMapping.CALCFIELDS("Table Filter","Integration Table Filter");
+      AddIntegrationTableMapping(IntegrationTableMapping);
+      COMMIT;
+      IF CRMSetupDefaults.CreateJobQueueEntry(IntegrationTableMapping) THEN BEGIN
+        JobQueueEntry.SETRANGE("Record ID to Process",IntegrationTableMapping.RECORDID);
+        IF JobQueueEntry.FINDFIRST THEN
+          EXIT(JobQueueEntry.ID);
+      END;
+    END;
+
+    LOCAL PROCEDURE EnqueueSyncJob@56(IntegrationTableMapping@1006 : Record 5335;RecordID@1005 : RecordID;CRMID@1004 : GUID;Direction@1003 : Integer) : Boolean;
+    VAR
+      CRMSetupDefaults@1008 : Codeunit 5334;
+    BEGIN
+      IntegrationTableMapping.Direction := Direction;
+      IF Direction = IntegrationTableMapping.Direction::FromIntegrationTable THEN
+        IntegrationTableMapping.SetIntegrationTableFilter(GetTableViewForGuid(IntegrationTableMapping."Integration Table ID",CRMID))
+      ELSE
+        IntegrationTableMapping.SetTableFilter(GetTableViewForRecordID(RecordID));
+      AddIntegrationTableMapping(IntegrationTableMapping);
+      COMMIT;
+      EXIT(CRMSetupDefaults.CreateJobQueueEntry(IntegrationTableMapping));
+    END;
+
+    LOCAL PROCEDURE AddIntegrationTableMapping@70(VAR IntegrationTableMapping@1005 : Record 5335);
+    VAR
+      SourceMappingName@1004 : Code[20];
+    BEGIN
+      SourceMappingName := IntegrationTableMapping.Name;
+      IntegrationTableMapping.Name := COPYSTR(DELCHR(FORMAT(CREATEGUID),'=','{}-'),1,MAXSTRLEN(IntegrationTableMapping.Name));
+      IntegrationTableMapping."Synch. Only Coupled Records" := FALSE;
+      IntegrationTableMapping."Delete After Synchronization" := TRUE;
+      IntegrationTableMapping."Parent Name" := SourceMappingName;
+      CLEAR(IntegrationTableMapping."Synch. Modified On Filter");
+      CLEAR(IntegrationTableMapping."Synch. Int. Tbl. Mod. On Fltr.");
+      CLEAR(IntegrationTableMapping."Last Full Sync Start DateTime");
+      IntegrationTableMapping.INSERT;
+
+      CloneIntegrationFieldMapping(SourceMappingName,IntegrationTableMapping.Name);
+    END;
+
+    LOCAL PROCEDURE CloneIntegrationFieldMapping@62(SourceMappingName@1000 : Code[20];DestinationMappingName@1002 : Code[20]);
+    VAR
+      IntegrationFieldMapping@1001 : Record 5336;
+      NewIntegrationFieldMapping@1003 : Record 5336;
+    BEGIN
+      IntegrationFieldMapping.SETRANGE("Integration Table Mapping Name",SourceMappingName);
+      IF IntegrationFieldMapping.FINDSET THEN
+        REPEAT
+          NewIntegrationFieldMapping := IntegrationFieldMapping;
+          NewIntegrationFieldMapping."No." := 0; // Autoincrement
+          NewIntegrationFieldMapping."Integration Table Mapping Name" := DestinationMappingName;
+          NewIntegrationFieldMapping.INSERT;
+        UNTIL IntegrationFieldMapping.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetTableViewForGuid@57(TableNo@1004 : Integer;CRMId@1000 : GUID) View : Text;
+    VAR
+      FieldRef@1003 : FieldRef;
+      KeyRef@1002 : KeyRef;
+      RecordRef@1001 : RecordRef;
+    BEGIN
+      RecordRef.OPEN(TableNo);
+      KeyRef := RecordRef.KEYINDEX(1); // Primary Key
+      FieldRef := KeyRef.FIELDINDEX(1);
+      FieldRef.SETRANGE(CRMId);
+      View := RecordRef.GETVIEW;
+      RecordRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE GetTableViewForRecordID@60(RecordID@1000 : RecordID) View : Text;
+    VAR
+      FieldRef@1003 : FieldRef;
+      KeyRef@1002 : KeyRef;
+      RecordRef@1001 : RecordRef;
+      I@1005 : Integer;
+    BEGIN
+      RecordRef := RecordID.GETRECORD;
+      KeyRef := RecordRef.KEYINDEX(1); // Primary Key
+      FOR I := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+        FieldRef := KeyRef.FIELDINDEX(I);
+        FieldRef.SETRANGE(FieldRef.VALUE);
+      END;
+      View := RecordRef.GETVIEW;
+      RecordRef.CLOSE;
+    END;
+
+    [External]
     PROCEDURE CreateOrUpdateCRMAccountStatistics@20(Customer@1000 : Record 18);
     VAR
       CRMAccount@1004 : Record 5341;
       CRMStatisticsJob@1005 : Codeunit 5350;
       CRMID@1001 : GUID;
     BEGIN
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,TRUE) THEN
+      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID) THEN
         EXIT;
 
       CRMAccount.GET(CRMID);
       CRMStatisticsJob.CreateOrUpdateCRMAccountStatistics(Customer,CRMAccount);
       CRMStatisticsJob.UpdateStatusOfPaidInvoices(Customer."No.");
-      MESSAGE(AccountStatisticsUpdatedMsg);
+      MESSAGE(STRSUBSTNO(AccountStatisticsUpdatedMsg,CRMProductName.SHORT));
     END;
 
+    [External]
     PROCEDURE ShowCRMEntityFromRecordID@8(RecordID@1000 : RecordID);
     VAR
       CRMID@1001 : GUID;
     BEGIN
-      IF NOT GetCoupledCRMID(RecordID,CRMID,FALSE) THEN
+      IF NOT DefineCouplingIfNotCoupled(RecordID,CRMID) THEN
         EXIT;
 
       HYPERLINK(GetCRMEntityUrlFromRecordID(RecordID));
     END;
 
+    [External]
     PROCEDURE GetCRMEntityUrlFromRecordID@4(TargetRecordID@1000 : RecordID) : Text;
     VAR
       CRMIntegrationRecord@1001 : Record 5331;
@@ -478,12 +573,13 @@
       CRMId@1004 : GUID;
     BEGIN
       IF NOT CRMIntegrationRecord.FindIDFromRecordID(TargetRecordID,CRMId) THEN
-        ERROR(CouplingNotFoundErr);
+        ERROR(CouplingNotFoundErr,CRMProductName.FULL);
 
       IntegrationRecord.FindByRecordId(TargetRecordID);
       EXIT(GetCRMEntityUrlFromCRMID(IntegrationRecord."Table ID",CRMId));
     END;
 
+    [External]
     PROCEDURE GetCRMEntityUrlFromCRMID@6(TableId@1001 : Integer;CRMId@1006 : GUID) : Text;
     VAR
       CRMConnectionSetup@1003 : Record 5330;
@@ -492,6 +588,7 @@
       EXIT(STRSUBSTNO(CRMEntityUrlTemplateTxt,CRMConnectionSetup."Server Address",GetCRMEntityTypeName(TableId),CRMId));
     END;
 
+    [External]
     PROCEDURE OpenCoupledNavRecordPage@35(CRMID@1000 : GUID;CRMEntityTypeName@1012 : Text) : Boolean;
     VAR
       CRMIntegrationRecord@1001 : Record 5331;
@@ -587,6 +684,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCRMEntityTypeName@7(TableId@1000 : Integer) : Text;
     VAR
       TempNameValueBuffer@1001 : TEMPORARY Record 823;
@@ -596,28 +694,31 @@
       TempNameValueBuffer.SETRANGE(Value,FORMAT(TableId));
       IF TempNameValueBuffer.FINDFIRST THEN
         EXIT(TempNameValueBuffer.Name);
-      ERROR(UnableToResolveCRMEntityNameFrmTableIDErr,TableId);
+      ERROR(UnableToResolveCRMEntityNameFrmTableIDErr,TableId,CRMProductName.SHORT);
     END;
 
-    LOCAL PROCEDURE GetCoupledCRMID@18(RecordID@1000 : RecordID;VAR CRMID@1001 : GUID;Silent@1003 : Boolean) : Boolean;
+    LOCAL PROCEDURE GetCoupledCRMID@18(RecordID@1000 : RecordID;VAR CRMID@1001 : GUID) : Boolean;
     VAR
       CRMIntegrationRecord@1002 : Record 5331;
+    BEGIN
+      EXIT(CRMIntegrationRecord.FindIDFromRecordID(RecordID,CRMID))
+    END;
+
+    LOCAL PROCEDURE DefineCouplingIfNotCoupled@30(RecordID@1000 : RecordID;VAR CRMID@1001 : GUID) : Boolean;
+    VAR
       RecordRef@1004 : RecordRef;
     BEGIN
-      IF CRMIntegrationRecord.FindIDFromRecordID(RecordID,CRMID) THEN
+      IF GetCoupledCRMID(RecordID,CRMID) THEN
         EXIT(TRUE);
 
-      IF Silent THEN
-        EXIT(FALSE);
-
       RecordRef.OPEN(RecordID.TABLENO);
-      IF CONFIRM(STRSUBSTNO(ManageCouplingQst,RecordRef.CAPTION),FALSE) THEN
+      IF CONFIRM(STRSUBSTNO(ManageCouplingQst,RecordRef.CAPTION,CRMProductName.FULL),FALSE) THEN
         IF DefineCoupling(RecordID) THEN
-          EXIT(CRMIntegrationRecord.FindIDFromRecordID(RecordID,CRMID));
-
+          EXIT(GetCoupledCRMID(RecordID,CRMID));
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE DefineCoupling@101(RecordID@1000 : RecordID) : Boolean;
     VAR
       CRMCouplingManagement@1005 : Codeunit 5331;
@@ -628,7 +729,7 @@
     BEGIN
       IF CRMCouplingManagement.DefineCoupling(RecordID,CRMID,CreateNew,Synchronize,Direction) THEN BEGIN
         IF CreateNew THEN
-          CreateNewRecordInCRM(RecordID,FALSE)
+          CreateNewRecordsInCRM(RecordID)
         ELSE
           IF Synchronize THEN
             PerformInitialSynchronization(RecordID,CRMID,Direction);
@@ -638,29 +739,37 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ManageCreateNewRecordFromCRM@2(TableID@1000 : Integer);
-    VAR
-      IntegrationTableMapping@1001 : Record 5335;
-      CRMContactList@1003 : Page 5342;
-      CRMAccountList@1006 : Page 5341;
     BEGIN
-      GetIntegrationTableMapping(IntegrationTableMapping,TableID);
-
-      // Open the right kind of CRM List page, allowing creation
+      // Extinct method. Kept for backward compatibility.
       CASE TableID OF
         DATABASE::Contact:
-          BEGIN
-            CRMContactList.SetAllowCreateFromCRM(TRUE);
-            CRMContactList.RUNMODAL;
-          END;
+          CreateNewContactFromCRM;
         DATABASE::Customer:
-          BEGIN
-            CRMAccountList.SetAllowCreateFromCRM(TRUE);
-            CRMAccountList.RUNMODAL;
-          END;
+          CreateNewCustomerFromCRM;
       END;
     END;
 
+    [External]
+    PROCEDURE CreateNewContactFromCRM@69();
+    VAR
+      IntegrationTableMapping@1001 : Record 5335;
+    BEGIN
+      GetIntegrationTableMapping(IntegrationTableMapping,DATABASE::Contact);
+      PAGE.RUNMODAL(PAGE::"CRM Contact List");
+    END;
+
+    [External]
+    PROCEDURE CreateNewCustomerFromCRM@67();
+    VAR
+      IntegrationTableMapping@1001 : Record 5335;
+    BEGIN
+      GetIntegrationTableMapping(IntegrationTableMapping,DATABASE::Customer);
+      PAGE.RUNMODAL(PAGE::"CRM Account List");
+    END;
+
+    [Internal]
     PROCEDURE ShowCustomerCRMOpportunities@28(Customer@1002 : Record 18);
     VAR
       CRMOpportunity@1000 : Record 5343;
@@ -669,7 +778,7 @@
       IF NOT IsCRMIntegrationEnabled THEN
         EXIT;
 
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,FALSE) THEN
+      IF NOT DefineCouplingIfNotCoupled(Customer.RECORDID,CRMID) THEN
         EXIT;
 
       CRMOpportunity.FILTERGROUP := 2;
@@ -679,6 +788,7 @@
       PAGE.RUN(PAGE::"CRM Opportunity List",CRMOpportunity);
     END;
 
+    [Internal]
     PROCEDURE ShowCustomerCRMQuotes@3(Customer@1002 : Record 18);
     VAR
       CRMQuote@1000 : Record 5351;
@@ -687,7 +797,7 @@
       IF NOT IsCRMIntegrationEnabled THEN
         EXIT;
 
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,FALSE) THEN
+      IF NOT DefineCouplingIfNotCoupled(Customer.RECORDID,CRMID) THEN
         EXIT;
 
       CRMQuote.FILTERGROUP := 2;
@@ -697,6 +807,7 @@
       PAGE.RUN(PAGE::"CRM Quote List",CRMQuote);
     END;
 
+    [Internal]
     PROCEDURE ShowCustomerCRMCases@10(Customer@1002 : Record 18);
     VAR
       CRMIncident@1000 : Record 5349;
@@ -705,7 +816,7 @@
       IF NOT IsCRMIntegrationEnabled THEN
         EXIT;
 
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,FALSE) THEN
+      IF NOT DefineCouplingIfNotCoupled(Customer.RECORDID,CRMID) THEN
         EXIT;
 
       CRMIncident.FILTERGROUP := 2;
@@ -715,6 +826,7 @@
       PAGE.RUN(PAGE::"CRM Case List",CRMIncident);
     END;
 
+    [External]
     PROCEDURE GetNoOfCRMOpportunities@13(Customer@1003 : Record 18) : Integer;
     VAR
       CRMOpportunity@1002 : Record 5343;
@@ -723,7 +835,7 @@
       IF NOT IsCRMIntegrationEnabled THEN
         EXIT(0);
 
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,TRUE) THEN
+      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID) THEN
         EXIT(0);
 
       CRMOpportunity.SETRANGE(ParentAccountId,CRMID);
@@ -731,6 +843,7 @@
       EXIT(CRMOpportunity.COUNT);
     END;
 
+    [External]
     PROCEDURE GetNoOfCRMQuotes@12(Customer@1003 : Record 18) : Integer;
     VAR
       CRMQuote@1002 : Record 5351;
@@ -739,7 +852,7 @@
       IF NOT IsCRMIntegrationEnabled THEN
         EXIT(0);
 
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,TRUE) THEN
+      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID) THEN
         EXIT(0);
 
       CRMQuote.SETRANGE(CustomerId,CRMID);
@@ -747,6 +860,7 @@
       EXIT(CRMQuote.COUNT);
     END;
 
+    [External]
     PROCEDURE GetNoOfCRMCases@31(Customer@1003 : Record 18) : Integer;
     VAR
       CRMIncident@1002 : Record 5349;
@@ -755,7 +869,7 @@
       IF NOT IsCRMIntegrationEnabled THEN
         EXIT(0);
 
-      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID,TRUE) THEN
+      IF NOT GetCoupledCRMID(Customer.RECORDID,CRMID) THEN
         EXIT(0);
 
       CRMIncident.SETRANGE(StateCode,CRMIncident.StateCode::Active);
@@ -763,12 +877,34 @@
       EXIT(CRMIncident.COUNT);
     END;
 
-    LOCAL PROCEDURE GetSelectedSyncDirection@24(RecordID@1000 : RecordID;CRMID@1012 : GUID;MultipleRecords@1005 : Boolean;VAR RecommendedDirectionIgnored@1006 : Boolean) : Integer;
+    LOCAL PROCEDURE GetSelectedMultipleSyncDirection@24(IntegrationTableMapping@1003 : Record 5335) : Integer;
     VAR
-      IntegrationTableMapping@1003 : Record 5335;
+      SynchronizeNowQuestion@1004 : Text;
+      AllowedDirection@1001 : Integer;
+      RecommendedDirection@1000 : Integer;
+    BEGIN
+      AllowedDirection := IntegrationTableMapping.Direction;
+      RecommendedDirection := AllowedDirection;
+      CASE AllowedDirection OF
+        IntegrationTableMapping.Direction::Bidirectional:
+          EXIT(
+            STRMENU(STRSUBSTNO(UpdateNowDirectionQst,CRMProductName.SHORT),RecommendedDirection,UpdateMultipleNowTitleTxt));
+        IntegrationTableMapping.Direction::FromIntegrationTable:
+          SynchronizeNowQuestion := STRSUBSTNO(UpdateMultipleNowFromCRMQst,CRMProductName.SHORT);
+        ELSE
+          SynchronizeNowQuestion := STRSUBSTNO(UpdateMultipleNowToCRMQst,CRMProductName.SHORT);
+      END;
+
+      IF CONFIRM(SynchronizeNowQuestion,TRUE) THEN
+        EXIT(AllowedDirection);
+      EXIT(0); // user canceled the process
+    END;
+
+    LOCAL PROCEDURE GetSelectedSingleSyncDirection@77(IntegrationTableMapping@1003 : Record 5335;RecordRef@1005 : RecordRef;CRMID@1012 : GUID;VAR RecommendedDirectionIgnored@1006 : Boolean) : Integer;
+    VAR
       IntegrationRecSynchInvoke@1007 : Codeunit 5345;
-      RecordRef@1011 : RecordRef;
       CRMRecordRef@1010 : RecordRef;
+      RecordIDDescr@1000 : Text;
       SynchronizeNowQuestion@1004 : Text;
       AllowedDirection@1001 : Integer;
       RecommendedDirection@1002 : Integer;
@@ -777,55 +913,29 @@
       CRMRecordModified@1014 : Boolean;
       DefaultAnswer@1015 : Boolean;
     BEGIN
-      // Interact with the user to a) confirm sync and b) if AllowedDirection = Bidirectional, then get Selected Direction
-      // Returns 0 if the user canceled
+      AllowedDirection := IntegrationTableMapping.Direction;
 
-      // Determine the allowed direction
-      // Currently we expect one mapping per entity. In a multi-mapping per entity setup we need additional filtering to choose correct mapping.
-      IntegrationTableMapping.SETRANGE("Table ID",RecordID.TABLENO);
-      IntegrationTableMapping.FINDFIRST;
-      IF IntegrationTableMapping.COUNT = 1 THEN
-        AllowedDirection := IntegrationTableMapping.Direction
-      ELSE
-        AllowedDirection := IntegrationTableMapping.GetAllowedSyncDirection(RecordID.TABLENO);
-
-      IF MultipleRecords THEN BEGIN
-        CASE AllowedDirection OF
-          IntegrationTableMapping.Direction::Bidirectional:
-            EXIT(STRMENU(UpdateNowDirectionQst,RecommendedDirection,UpdateMultipleNowTitleTxt));
-          IntegrationTableMapping.Direction::FromIntegrationTable:
-            SynchronizeNowQuestion := UpdateMultipleNowFromCRMQst;
-          ELSE
-            SynchronizeNowQuestion := UpdateMultipleNowToCRMQst;
-        END;
-
-        IF CONFIRM(SynchronizeNowQuestion,TRUE) THEN
-          EXIT(AllowedDirection);
-
-        EXIT(0);
-      END;
-
-      // Single record
       // Determine which sides were modified since last synch
-      RecordRef.GET(RecordID);
       IntegrationTableMapping.GetRecordRef(CRMID,CRMRecordRef);
       RecordModified := IntegrationRecSynchInvoke.WasModifiedAfterLastSynch(IntegrationTableMapping,RecordRef);
       CRMRecordModified := IntegrationRecSynchInvoke.WasModifiedAfterLastSynch(IntegrationTableMapping,CRMRecordRef);
-
+      RecordIDDescr := FORMAT(RecordRef.RECORDID,0,1);
       IF RecordModified AND CRMRecordModified THEN
         // Changes on both sides. Bidirectional: warn user. Unidirectional: confirm and exit.
         CASE AllowedDirection OF
           IntegrationTableMapping.Direction::Bidirectional:
-            MESSAGE(BothRecordsModifiedBiDirectionalMsg,RecordRef.CAPTION,CRMRecordRef.CAPTION);
+            MESSAGE(BothRecordsModifiedBiDirectionalMsg,RecordRef.CAPTION,CRMRecordRef.CAPTION,CRMProductName.SHORT);
           IntegrationTableMapping.Direction::ToIntegrationTable:
             BEGIN
-              IF CONFIRM(BothRecordsModifiedToCRMQst,FALSE,FORMAT(RecordID,0,1),CRMRecordRef.CAPTION,PRODUCTNAME.FULL) THEN
+              IF CONFIRM(
+                   BothRecordsModifiedToCRMQst,FALSE,RecordIDDescr,CRMRecordRef.CAPTION,PRODUCTNAME.FULL,CRMProductName.SHORT)
+              THEN
                 EXIT(AllowedDirection);
               EXIT(0);
             END;
           IntegrationTableMapping.Direction::FromIntegrationTable:
             BEGIN
-              IF CONFIRM(BothRecordsModifiedToNAVQst,FALSE,FORMAT(RecordID,0,1),CRMRecordRef.CAPTION,PRODUCTNAME.FULL) THEN
+              IF CONFIRM(BothRecordsModifiedToNAVQst,FALSE,RecordIDDescr,CRMRecordRef.CAPTION,PRODUCTNAME.SHORT) THEN
                 EXIT(AllowedDirection);
               EXIT(0);
             END;
@@ -839,24 +949,25 @@
             RecommendedDirection := IntegrationTableMapping.Direction::ToIntegrationTable;
             IF CRMRecordModified AND NOT RecordModified THEN
               RecommendedDirection := IntegrationTableMapping.Direction::FromIntegrationTable;
-
-            SelectedDirection := STRMENU(UpdateNowDirectionQst,RecommendedDirection,
-                STRSUBSTNO(UpdateOneNowTitleTxt,FORMAT(RecordID,0,1)));
+            SelectedDirection :=
+              STRMENU(
+                STRSUBSTNO(UpdateNowDirectionQst,CRMProductName.SHORT),RecommendedDirection,
+                STRSUBSTNO(UpdateOneNowTitleTxt,RecordIDDescr));
             RecommendedDirectionIgnored := SelectedDirection <> RecommendedDirection;
             EXIT(SelectedDirection);
           END;
         IntegrationTableMapping.Direction::FromIntegrationTable:
           IF RecordModified THEN
-            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowFromOldCRMQst,FORMAT(RecordID,0,1),PRODUCTNAME.SHORT)
+            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowFromOldCRMQst,RecordIDDescr,PRODUCTNAME.SHORT,CRMProductName.SHORT)
           ELSE BEGIN
-            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowFromCRMQst,FORMAT(RecordID,0,1));
+            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowFromCRMQst,RecordIDDescr,CRMProductName.SHORT);
             DefaultAnswer := TRUE;
           END;
         ELSE
           IF CRMRecordModified THEN
-            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowToModifiedCRMQst,FORMAT(RecordID,0,1),PRODUCTNAME.SHORT)
+            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowToModifiedCRMQst,RecordIDDescr,PRODUCTNAME.SHORT,CRMProductName.SHORT)
           ELSE BEGIN
-            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowToCRMQst,FORMAT(RecordID,0,1));
+            SynchronizeNowQuestion := STRSUBSTNO(UpdateOneNowToCRMQst,RecordIDDescr,CRMProductName.SHORT);
             DefaultAnswer := TRUE;
           END;
       END;
@@ -864,10 +975,11 @@
       IF CONFIRM(SynchronizeNowQuestion,DefaultAnswer) THEN
         EXIT(AllowedDirection);
 
-      EXIT(0);
+      EXIT(0); // user canceled the process
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
+    [External]
     PROCEDURE HandleCRMRegisterServiceConnection@32(VAR ServiceConnection@1000 : Record 1400);
     VAR
       CRMConnectionSetup@1001 : Record 5330;
@@ -897,11 +1009,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE ClearState@21();
     BEGIN
       CRMIntegrationEnabledState := CRMIntegrationEnabledState::" "
     END;
 
+    [Internal]
     PROCEDURE GetLastErrorMessage@33() : Text;
     VAR
       ErrorObject@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Exception";
@@ -916,13 +1030,15 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE ImportCRMSolution@34(ServerAddress@1006 : Text;IntegrationUserEmail@1017 : Text;AdminUserEmail@1000 : Text;AdminUserPassword@1001 : Text);
     VAR
+      ServicePassword@1007 : Record 1261;
       URI@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
       HomeRealmURI@1010 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
       ClientCredentials@1018 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.Description.ClientCredentials";
       OrganizationServiceProxy@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";
-      CRMHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
       UserGUID@1005 : GUID;
       IntegrationAdminRoleGUID@1013 : GUID;
       IntegrationUserRoleGUID@1014 : GUID;
@@ -931,16 +1047,15 @@
       URI := URI.Uri(ConstructConnectionStringForSolutionImport(ServerAddress));
       ClientCredentials := ClientCredentials.ClientCredentials;
       ClientCredentials.UserName.UserName := AdminUserEmail;
-      ClientCredentials.UserName.Password := AdminUserPassword;
+      ServicePassword.GET(AdminUserPassword);
+      ClientCredentials.UserName.Password := ServicePassword.GetPassword;
       IF NOT InitializeCRMConnection(URI,HomeRealmURI,ClientCredentials,CRMHelper,OrganizationServiceProxy) THEN
         ProcessConnectionFailures;
 
       IF ISNULL(OrganizationServiceProxy.ServiceManagement.GetIdentityProvider(AdminUserEmail)) THEN
-        ERROR(AdminEmailPasswordWrongErr);
+        ERROR(STRSUBSTNO(AdminEmailPasswordWrongErr,CRMProductName.SHORT));
 
       UserGUID := GetUserGUID(OrganizationServiceProxy,IntegrationUserEmail);
-      IF NOT CheckAnyRoleAssignedToUser(OrganizationServiceProxy,UserGUID) THEN
-        ERROR(STRSUBSTNO(UserHasNoSecurityRolesErr,IntegrationUserEmail));
 
       IF NOT CheckSolutionPresence(OrganizationServiceProxy) THEN
         IF NOT ImportDefaultCRMSolution(CRMHelper,OrganizationServiceProxy) THEN
@@ -956,7 +1071,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE ImportDefaultCRMSolution@45(CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
+    LOCAL PROCEDURE ImportDefaultCRMSolution@45(CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
     BEGIN
       CRMHelper.ImportDefaultCrmSolution(OrganizationServiceProxy);
     END;
@@ -978,10 +1093,9 @@
     BEGIN
       CreateQueryExpression(EntityName,Column,ConditionField,ConditionFieldValue,LinkEntity,QueryExpression);
       IF NOT ProcessQueryExpression(OrganizationServiceProxy,EntityCollection,QueryExpression) THEN BEGIN
-        OrganizationServiceProxy.Dispose();
+        OrganizationServiceProxy.Dispose;
         ProcessConnectionFailures;
       END;
-
       IF EntityCollection.Entities.Count = 0 THEN
         ERROR(STRSUBSTNO(ErrorMsg,ConditionFieldValue));
       Entity := EntityCollection.Item(0);
@@ -992,22 +1106,25 @@
     BEGIN
       EXIT(
         GetQueryExpression(
-          'systemuser','systemuserid','internalemailaddress',UserEmail,UserDoesNotExistCRMTxt,OrganizationServiceProxy));
+          'systemuser','systemuserid','internalemailaddress',UserEmail,
+          STRSUBSTNO(UserDoesNotExistCRMTxt,UserEmail,CRMProductName.SHORT),OrganizationServiceProxy));
     END;
 
     LOCAL PROCEDURE GetRoleGUID@43(VAR OrganizationServiceProxy@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";RoleName@1000 : Text) : GUID;
     BEGIN
       EXIT(
         GetQueryExpression(
-          'role','roleid','roleid',RoleName,RoleIdDoesNotExistCRMTxt,OrganizationServiceProxy));
+          'role','roleid','roleid',RoleName,STRSUBSTNO(RoleIdDoesNotExistCRMTxt,CRMProductName.SHORT),OrganizationServiceProxy));
     END;
 
+    [External]
     PROCEDURE CheckConnectRequiredFields@46(ServerAddress@1000 : Text;IntegrationUserEmail@1001 : Text);
     BEGIN
       IF (IntegrationUserEmail = '') OR (ServerAddress = '') THEN
         ERROR(EmailAndServerAddressEmptyErr);
     END;
 
+    [External]
     PROCEDURE CreateAssociateRequest@44(UserGUID@1001 : GUID;RoleGUID@1000 : GUID;VAR AssociateRequest@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Messages.AssociateRequest");
     VAR
       EntityReferenceCollection@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityReferenceCollection";
@@ -1023,6 +1140,7 @@
       AssociateRequest.Relationship(RelationShip);
     END;
 
+    [External]
     PROCEDURE CreateFilterExpression@64(AttributeName@1003 : Text;Value@1002 : Text;VAR FilterExpression@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.FilterExpression");
     VAR
       ConditionExpression@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ConditionExpression";
@@ -1034,6 +1152,7 @@
       FilterExpression.AddCondition(ConditionExpression);
     END;
 
+    [External]
     PROCEDURE CreateLinkEntity@55(VAR LinkEntity@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";LinkFromEntityName@1000 : Text;LinkFromAttributeName@1002 : Text;LinkToEntityName@1003 : Text;LinkToAttributeName@1004 : Text);
     VAR
       JoinOperator@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.JoinOperator";
@@ -1044,6 +1163,7 @@
           JoinOperator.Inner);
     END;
 
+    [Internal]
     PROCEDURE CreateRoleToUserIDQueryExpression@40(UserIDGUID@1003 : GUID;RoleIDGUID@1004 : GUID;VAR QueryExpression@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
     VAR
       LinkEntity1@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";
@@ -1061,6 +1181,7 @@
       CreateQueryExpression('role','roleid','roleid',RoleIDGUID,LinkEntity2,QueryExpression);
     END;
 
+    [Internal]
     PROCEDURE CreateAnyRoleToUserIDQueryExpression@54(UserIDGUID@1003 : GUID;VAR QueryExpression@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
     VAR
       LinkEntity1@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";
@@ -1096,6 +1217,7 @@
       EXIT(EntityCollection.Entities.Count > 0);
     END;
 
+    [External]
     PROCEDURE CheckModifyCRMConnectionURL@37(VAR ServerAddress@1006 : Text[250]);
     VAR
       CRMSetupDefaults@1005 : Codeunit 5334;
@@ -1116,9 +1238,9 @@
 
       IF UriHelper2.Scheme <> 'https' THEN BEGIN
         IF NOT CRMSetupDefaults.GetAllowNonSecureConnections THEN
-          ERROR(MustUseHttpsErr);
+          ERROR(STRSUBSTNO(MustUseHttpsErr,CRMProductName.SHORT));
         IF UriHelper2.Scheme <> 'http' THEN
-          ERROR(STRSUBSTNO(MustUseHttpOrHttpsErr,UriHelper2.Scheme))
+          ERROR(STRSUBSTNO(MustUseHttpOrHttpsErr,UriHelper2.Scheme,CRMProductName.SHORT));
       END;
 
       ProposedUri := UriHelper2.GetLeftPart(UriPartialHelper.Authority);
@@ -1158,6 +1280,7 @@
       EXIT(orgName);
     END;
 
+    [Internal]
     PROCEDURE CreateQueryExpression@49(EntityName@1000 : Text;Column@1001 : Text;ConditionField@1006 : Text;ConditionFieldValue@1007 : Text;LinkEntity@1003 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.LinkEntity";VAR QueryExpression@1002 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression");
     VAR
       ColumnSet@1005 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.ColumnSet";
@@ -1185,17 +1308,7 @@
       EXIT(EntityCollection.Entities.Count > 0);
     END;
 
-    LOCAL PROCEDURE CheckAnyRoleAssignedToUser@63(VAR OrganizationServiceProxy@1001 : DotNet "'Microsoft.Xrm.Sdk, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy";UserIDGUID@1000 : GUID) : Boolean;
-    VAR
-      QueryExpression@1007 : DotNet "'Microsoft.Xrm.Sdk, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Query.QueryExpression";
-      EntityCollection@1010 : DotNet "'Microsoft.Xrm.Sdk, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.EntityCollection";
-    BEGIN
-      CreateAnyRoleToUserIDQueryExpression(UserIDGUID,QueryExpression);
-      IF NOT ProcessQueryExpression(OrganizationServiceProxy,EntityCollection,QueryExpression) THEN
-        ProcessConnectionFailures;
-      EXIT(EntityCollection.Entities.Count > 0);
-    END;
-
+    [External]
     PROCEDURE ConstructConnectionStringForSolutionImport@39(ServerAddress@1005 : Text) : Text;
     VAR
       FirstPart@1000 : Text;
@@ -1203,13 +1316,15 @@
       FirstLevel@1001 : Integer;
     BEGIN
       FirstLevel := STRPOS(ServerAddress,'.');
+      IF FirstLevel = 0 THEN
+        ERROR(STRSUBSTNO(CRMConnectionURLWrongErr,CRMProductName.SHORT));
       FirstPart := COPYSTR(ServerAddress,1,FirstLevel);
       SecondPart := COPYSTR(ServerAddress,FirstLevel);
       EXIT(STRSUBSTNO(ImportSolutionConnectStringTok,FirstPart,SecondPart));
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE InitializeCRMConnection@47(URI@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";HomeRealmURI@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";ClientCredentials@1002 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.Description.ClientCredentials";VAR CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
+    LOCAL PROCEDURE InitializeCRMConnection@47(URI@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";HomeRealmURI@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";ClientCredentials@1002 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.Description.ClientCredentials";VAR CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";VAR OrganizationServiceProxy@1000 : DotNet "'Microsoft.Xrm.Sdk, Version=8.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Sdk.Client.OrganizationServiceProxy");
     BEGIN
       OrganizationServiceProxy := CRMHelper.InitializeServiceProxy(URI,HomeRealmURI,ClientCredentials);
     END;
@@ -1226,25 +1341,25 @@
       FaultException@1001 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.FaultException";
       FileNotFoundException@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileNotFoundException";
       ArgumentNullException@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ArgumentNullException";
-      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
     BEGIN
       DotNetExceptionHandler.Collect;
 
       IF DotNetExceptionHandler.TryCastToType(GETDOTNETTYPE(FaultException)) THEN
-        ERROR(AdminEmailPasswordWrongErr);
+        ERROR(STRSUBSTNO(AdminEmailPasswordWrongErr,CRMProductName.SHORT));
       IF DotNetExceptionHandler.TryCastToType(GETDOTNETTYPE(FileNotFoundException)) THEN
         ERROR(CRMSolutionFileNotFoundErr);
       IF DotNetExceptionHandler.TryCastToType(CRMHelper.OrganizationServiceFaultExceptionType) THEN
-        ERROR(AdminUserDoesNotHavePriviligesErr);
+        ERROR(STRSUBSTNO(AdminUserDoesNotHavePriviligesErr,CRMProductName.SHORT));
       IF DotNetExceptionHandler.TryCastToType(CRMHelper.SystemNetWebException) THEN
-        ERROR(CRMConnectionURLWrongErr);
-      IF DotNetExceptionHandler.TryCastToType(GETDOTNETTYPE(ArgumentNullException)) AND
-         (DotNetExceptionHandler.GetArgumentNullExceptionParamName = 'identityProvider')
-      THEN
-        ERROR(AdminEmailPasswordWrongErr);
+        ERROR(STRSUBSTNO(CRMConnectionURLWrongErr,CRMProductName.SHORT));
+      IF DotNetExceptionHandler.CastToType(ArgumentNullException,GETDOTNETTYPE(ArgumentNullException)) THEN
+        IF ArgumentNullException.ParamName = 'identityProvider' THEN
+          ERROR(STRSUBSTNO(AdminEmailPasswordWrongErr,CRMProductName.SHORT));
       DotNetExceptionHandler.Rethrow;
     END;
 
+    [Internal]
     PROCEDURE SetupItemAvailabilityService@100();
     VAR
       TenantWebService@1000 : Record 2000000168;
@@ -1262,6 +1377,150 @@
     LOCAL PROCEDURE GetIntegrationUserRoleID@53() : Text;
     BEGIN
       EXIT('6f960e32-a72b-e511-80d9-3863bb349780');
+    END;
+
+    LOCAL PROCEDURE SendRestoredSyncNotification@73(Counter@1000 : Integer);
+    VAR
+      Msg@1001 : Text;
+    BEGIN
+      IF Counter = 1 THEN
+        Msg := SyncRestoredMsg
+      ELSE
+        Msg := STRSUBSTNO(SyncMultipleRestoredMsg,Counter);
+      SendNotification(Msg);
+    END;
+
+    [External]
+    PROCEDURE SendResultNotification@1(RecVariant@1000 : Variant) : Boolean;
+    VAR
+      CRMIntegrationRecord@1001 : Record 5331;
+      IntegrationSynchJob@1004 : Record 5338;
+      RecordRef@1002 : RecordRef;
+      NotificationMessage@1003 : Text;
+      FailureDatetime@1005 : DateTime;
+      SuccessDateTime@1006 : DateTime;
+    BEGIN
+      RecordRef.GETTABLE(RecVariant);
+      IF CRMIntegrationRecord.FindByRecordID(RecordRef.RECORDID) THEN BEGIN
+        IF CRMIntegrationRecord.Skipped THEN
+          EXIT(SendSkippedSyncNotification(CRMIntegrationRecord."Integration ID"));
+
+        IF CRMIntegrationRecord."Last Synch. CRM Result" = CRMIntegrationRecord."Last Synch. CRM Result"::Failure THEN BEGIN
+          IntegrationSynchJob.GET(CRMIntegrationRecord."Last Synch. CRM Job ID");
+          NotificationMessage := IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID);
+          FailureDatetime := CRMIntegrationRecord."Last Synch. CRM Modified On";
+        END ELSE
+          SuccessDateTime := CRMIntegrationRecord."Last Synch. CRM Modified On";
+
+        IF CRMIntegrationRecord."Last Synch. Result" = CRMIntegrationRecord."Last Synch. Result"::Failure THEN BEGIN
+          IntegrationSynchJob.GET(CRMIntegrationRecord."Last Synch. Job ID");
+          NotificationMessage := IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID);
+          FailureDatetime := CRMIntegrationRecord."Last Synch. Modified On";
+        END ELSE
+          SuccessDateTime := CRMIntegrationRecord."Last Synch. Modified On";
+
+        IF SuccessDateTime > FailureDatetime THEN
+          NotificationMessage := '';
+      END ELSE BEGIN
+        CLEAR(IntegrationSynchJob);
+        IntegrationSynchJob."Synch. Direction" := IntegrationSynchJob."Synch. Direction"::ToIntegrationTable;
+        NotificationMessage := IntegrationSynchJob.GetErrorForRecordID(RecordRef.RECORDID);
+      END;
+      IF NotificationMessage <> '' THEN
+        EXIT(SendNotification(NotificationMessage));
+    END;
+
+    LOCAL PROCEDURE SendSkippedSyncNotification@52(IntegrationID@1000 : GUID) : Boolean;
+    VAR
+      SyncNotification@1001 : Notification;
+    BEGIN
+      SyncNotification.ID := CREATEGUID;
+      SyncNotification.MESSAGE(SyncSkippedMsg);
+      SyncNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      SyncNotification.SETDATA('IntegrationID',IntegrationID);
+      SyncNotification.ADDACTION(DetailsTxt,CODEUNIT::"CRM Integration Management",'ShowSkippedRecords');
+      SyncNotification.SEND;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE SendSyncNotification@74(RecordCounter@1001 : ARRAY [4] OF Integer) : Boolean;
+    BEGIN
+      IF RecordCounter[NoOf::Total] = 1 THEN BEGIN
+        IF RecordCounter[NoOf::Scheduled] = 1 THEN
+          EXIT(SendNotification(SyncNowScheduledMsg));
+        IF RecordCounter[NoOf::Skipped] = 1 THEN
+          EXIT(SendNotification(SyncNowSkippedMsg));
+        EXIT(SendNotification(SyncNowFailedMsg));
+      END;
+      EXIT(SendMultipleSyncNotification(RecordCounter));
+    END;
+
+    LOCAL PROCEDURE SendMultipleSyncNotification@65(RecordCounter@1001 : ARRAY [4] OF Integer) : Boolean;
+    BEGIN
+      EXIT(
+        SendNotification(
+          STRSUBSTNO(
+            SyncMultipleMsg,
+            RecordCounter[NoOf::Scheduled],RecordCounter[NoOf::Failed],
+            RecordCounter[NoOf::Skipped],RecordCounter[NoOf::Total])));
+    END;
+
+    LOCAL PROCEDURE SendNotification@63(Msg@1000 : Text) : Boolean;
+    VAR
+      SyncNotification@1001 : Notification;
+    BEGIN
+      SyncNotification.ID := CREATEGUID;
+      SyncNotification.MESSAGE(Msg);
+      SyncNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      SyncNotification.SEND;
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ShowLog@11(RecId@1000 : RecordID);
+    VAR
+      CRMIntegrationRecord@1003 : Record 5331;
+      IntegrationTableMapping@1001 : Record 5335;
+    BEGIN
+      GetIntegrationTableMapping(IntegrationTableMapping,RecId.TABLENO);
+      CRMIntegrationRecord.FindByRecordID(RecId);
+      IntegrationTableMapping.ShowLog(CRMIntegrationRecord.GetLatestJobIDFilter);
+    END;
+
+    [External]
+    PROCEDURE ShowSkippedRecords@26(SkippedSyncNotification@1000 : Notification);
+    VAR
+      CRMIntegrationRecord@1002 : Record 5331;
+      IntegrationID@1001 : GUID;
+    BEGIN
+      IF EVALUATE(IntegrationID,SkippedSyncNotification.GETDATA('IntegrationID')) THEN BEGIN
+        CRMIntegrationRecord.SETRANGE("Integration ID",IntegrationID);
+        IF CRMIntegrationRecord.FINDFIRST THEN;
+      END;
+      CRMIntegrationRecord.RESET;
+      PAGE.RUN(PAGE::"CRM Skipped Records",CRMIntegrationRecord);
+    END;
+
+    [External]
+    PROCEDURE CoupleCRMEntity@79(RecordID@1001 : RecordID;CRMID@1003 : GUID;VAR Synchronize@1005 : Boolean;VAR Direction@1004 : Option) : Boolean;
+    VAR
+      CRMIntegrationRecord@1002 : Record 5331;
+      CouplingRecordBuffer@1007 : Record 5332;
+    BEGIN
+      CouplingRecordBuffer.Initialize(RecordID);
+      CouplingRecordBuffer."CRM ID" := CRMID;
+      IF NOT CouplingRecordBuffer.INSERT THEN
+        CouplingRecordBuffer.MODIFY;
+      IF NOT ISNULLGUID(CouplingRecordBuffer."CRM ID") THEN BEGIN
+        CRMIntegrationRecord.CoupleRecordIdToCRMID(CouplingRecordBuffer."NAV Record ID",CouplingRecordBuffer."CRM ID");
+        IF CouplingRecordBuffer.GetPerformInitialSynchronization THEN BEGIN
+          Synchronize := TRUE;
+          Direction := CouplingRecordBuffer.GetInitialSynchronizationDirection;
+          PerformInitialSynchronization(CouplingRecordBuffer."NAV Record ID",CouplingRecordBuffer."CRM ID",Direction);
+        END;
+      END ELSE
+        EXIT(FALSE);
+      EXIT(TRUE);
     END;
 
     BEGIN

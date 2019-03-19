@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,8 +30,11 @@
     { 11  ;1   ;Field     ;
                 CaptionML=[DEU=Verwendung;
                            ENU=Usage];
+                ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
+                           ENU=Specifies which type of document the report is used for.];
                 OptionCaptionML=[DEU=Arbeitsschein,Material & Beschaffung,Fehlteileliste,Gantt-Diagramm,Fertigungsauftrag;
                                  ENU=Job Card,Mat. & Requisition,Shortage List,Gantt Chart,Prod. Order];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
                              SetUsageFilter(TRUE);
@@ -44,18 +47,21 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Nummer an, die die Position des Berichts in der Druckreihenfolge anzeigt.;
                            ENU=Specifies a number that indicates where this report is in the printing order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Sequence }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Berichts-ID des Berichts an, der gedruckt werden soll.;
-                           ENU=Specifies the report ID of the report that the program will print.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
     { 4   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
-                           ENU=Specifies the name of the report.];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
+                           ENU=Specifies the display name of the report.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Report Caption" }
 
     { 1900000007;0;Container;

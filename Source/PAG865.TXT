@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,20 +27,22 @@
                 GroupType=Repeater }
 
     { 1003;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position des Berichts in der Druckreihenfolge angibt.;
+                           ENU=Specifies a number that indicates where this report is in the printing order.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Sequence }
 
     { 1005;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Bericht an, der mit einem bestimmten Benutzer bzw. Drucker verknüpft wird.;
-                           ENU=Specifies the report that will be linked to a particular user and/or printer.];
+                ToolTipML=[DEU=Gibt die Objekt-ID des Berichts an.;
+                           ENU=Specifies the object ID of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report ID";
                 LookupPageID=Objects }
 
     { 1007;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
-                           ENU=Specifies the name of the report.];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Berichts an.;
+                           ENU=Specifies the display name of the report.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Report Caption";
                 LookupPageID=Objects }

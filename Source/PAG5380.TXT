@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Microsoft Dynamics CRM-Auftrag;
-               ENU=Microsoft Dynamics CRM Sales Order];
+    CaptionML=[DEU=Verkaufsauftrag - Microsoft Dynamics 365 for Sales;
+               ENU=Sales Order - Microsoft Dynamics 365 for Sales];
     SourceTable=Table5353;
     PageType=Document;
     OnOpenPage=VAR
@@ -30,15 +30,15 @@
                       ActionContainerType=RelatedInformation }
       { 42      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
-                      CaptionML=[DEU=Dynamics CRM;
-                                 ENU=Dynamics CRM];
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
                       Visible=CRMIntegrationEnabled }
       { 27      ;2   ;Action    ;
                       Name=CRMGoToSalesOrderHyperlink;
                       CaptionML=[DEU=Auftrag;
                                  ENU=Sales Order];
-                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics NAV-Auftrag.;
-                                 ENU=Open the coupled Dynamics NAV sales order.];
+                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics 365 for Sales-Verkaufsauftrag.;
+                                 ENU=Open the coupled Dynamics 365 for Sales sales order.];
                       ApplicationArea=#Suite;
                       Visible=CRMIntegrationEnabled;
                       Enabled=CRMIntegrationEnabled;
@@ -58,8 +58,8 @@
                       Name=NAVOpenSalesOrderCard;
                       CaptionML=[DEU=Auftrag;
                                  ENU=Sales Order];
-                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics NAV-Auftrag.;
-                                 ENU=Open the coupled Dynamics NAV sales order.];
+                      ToolTipML=[DEU=Öffnet den gekoppelten Dynamics 365 for Sales-Verkaufsauftrag.;
+                                 ENU=Open the coupled Dynamics 365 for Sales sales order.];
                       ApplicationArea=#Suite;
                       Visible=CRMIntegrationEnabled;
                       Enabled=CRMIsCoupledToRecord;
@@ -79,6 +79,9 @@
                       Name=CreateInNAV;
                       CaptionML=[DEU=In Dynamics NAV erstellen;
                                  ENU=Create in Dynamics NAV];
+                      ToolTipML=[DEU=Einen Auftrag in Dynamics NAV erstellen, der an die Dynamics 365 for Sales-Entität gekoppelt ist.;
+                                 ENU=Create a sales order in Dynamics NAV that is coupled to the Dynamics 365 for Sales entity.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Enabled=CRMIntegrationEnabled AND NOT CRMIsCoupledToRecord;
                       Image=New;
@@ -112,6 +115,8 @@
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Bestell-ID;
                            ENU=Order ID];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=OrderNumber }
 
@@ -127,8 +132,8 @@
                 Name=Account;
                 CaptionML=[DEU=Konto;
                            ENU=Account];
-                ToolTipML=[DEU=Gibt das gekoppelte Dynamics CRM-Konto an.;
-                           ENU=Specifies the coupled Dynamics CRM account.];
+                ToolTipML=[DEU=Gibt das gekoppelte Dynamics 365 for Sales-Konto an.;
+                           ENU=Specifies the coupled Dynamics 365 for Sales account.];
                 ApplicationArea=#Suite;
                 SourceExpr=CRMAccountName;
                 OnDrillDown=VAR
@@ -168,12 +173,16 @@
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=StateCode }
 
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Statusgrund;
                            ENU=Status Reason];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=StatusCode }
 
@@ -181,8 +190,8 @@
                 Name=Opportunity;
                 CaptionML=[DEU=Verkaufschance;
                            ENU=Opportunity];
-                ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics CRM-Verkaufschance gekoppelt ist.;
-                           ENU=Specifies the sales opportunity that is coupled to this Dynamics CRM opportunity.];
+                ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics 365 for Sales-Verkaufschance gekoppelt ist.;
+                           ENU=Specifies the sales opportunity that is coupled to this Dynamics 365 for Sales opportunity.];
                 ApplicationArea=#Suite;
                 SourceExpr=OpportunityIdName;
                 OnDrillDown=VAR
@@ -197,6 +206,8 @@
                 Name=Quote;
                 CaptionML=[DEU=Anfrage;
                            ENU=Quote];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=QuoteIdName;
                 OnDrillDown=VAR
@@ -252,32 +263,40 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Preise gesperrt;
                            ENU=Prices Locked];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=IsPriceLocked }
 
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Gesamtbetrag;
                            ENU=Total Amount];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TotalAmount }
 
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Gesamtdetailbetrag;
                            ENU=Total Detail Amount];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TotalLineItemAmount }
 
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Vorlaufbetrag gesamt;
                            ENU=Total Pre-Freight Amount];
-                ToolTipML=[DEU="Gibt Daten aus einem entsprechenden Feld in einer Dynamics CRM-Entität an. ";
-                           ENU="Specifies data from a corresponding field in a Dynamics CRM entity. "];
+                ToolTipML=[DEU="Gibt Daten aus einem entsprechenden Feld in einer Dynamics 365 for Sales-Entität an. ";
+                           ENU="Specifies data from a corresponding field in a Dynamics 365 for Sales entity. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TotalAmountLessFreight }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Rabattbetrag (Total);
                            ENU=Total Discount Amount];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=TotalDiscountAmount }
 
@@ -308,12 +327,16 @@
     { 23  ;2   ;Field     ;
                 CaptionML=[DEU=Auftragsrabattbetrag;
                            ENU=Order Discount Amount];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=DiscountAmount }
 
     { 24  ;2   ;Field     ;
                 CaptionML=[DEU=Auftragsrabatt (%);
                            ENU=Order Discount (%)];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=DiscountPercentage }
 
@@ -423,12 +446,16 @@
     { 38  ;2   ;Field     ;
                 CaptionML=[DEU=Gewünschtes Lieferdatum;
                            ENU=Requested Delivery Date];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=RequestDeliveryBy }
 
     { 39  ;2   ;Field     ;
                 CaptionML=[DEU=Versandmethode;
                            ENU=Shipping Method];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=ShippingMethodCode }
 
@@ -443,12 +470,16 @@
     { 41  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Name;
                            ENU=Ship To Name];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Name }
 
     { 43  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Straße 1;
                            ENU=Ship To Street 1];
+                ToolTipML=[DEU="Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an. ";
+                           ENU="Specifies information related to the Dynamics 365 for Sales connection. "];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Line1;
                 Importance=Additional }
@@ -456,6 +487,8 @@
     { 44  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Straße 2;
                            ENU=Ship To Street 2];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Line2;
                 Importance=Additional }
@@ -463,6 +496,8 @@
     { 45  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Straße 3;
                            ENU=Ship To Street 3];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Line3;
                 Importance=Additional }
@@ -470,6 +505,8 @@
     { 46  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Ort;
                            ENU=Ship To City];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_City;
                 Importance=Additional }
@@ -477,6 +514,8 @@
     { 47  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Bundesland/Kanton;
                            ENU=Ship To State/Province];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_StateOrProvince;
                 Importance=Additional }
@@ -493,6 +532,8 @@
     { 49  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an PLZ;
                            ENU=Ship To ZIP/Postal Code];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_PostalCode;
                 Importance=Additional }
@@ -500,6 +541,8 @@
     { 50  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Telefonnr.;
                            ENU=Ship To Phone];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Telephone;
                 Importance=Additional }
@@ -507,6 +550,8 @@
     { 51  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Fax;
                            ENU=Ship to Fax];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_Fax;
                 Importance=Additional }
@@ -514,6 +559,8 @@
     { 52  ;2   ;Field     ;
                 CaptionML=[DEU=Lief. an Frachtbedingungen;
                            ENU=Ship To Freight Terms];
+                ToolTipML=[DEU=Gibt Informationen in Bezug auf die Dynamics 365 for Sales-Verbindung an.;
+                           ENU=Specifies information related to the Dynamics 365 for Sales connection.];
                 ApplicationArea=#Suite;
                 SourceExpr=ShipTo_FreightTermsCode;
                 Importance=Additional }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Cash Flow Forecast No. Series;Code10;
+    { 2   ;   ;Cash Flow Forecast No. Series;Code20;
                                                    TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserien für Cashflowplanung;
                                                               ENU=Cash Flow Forecast No. Series] }
@@ -180,6 +180,12 @@
     { 32  ;   ;Show Cortana Notification;Boolean  ;InitValue=Yes;
                                                    CaptionML=[DEU=Cortana-Benachrichtigung anzeigen;
                                                               ENU=Show Cortana Notification] }
+    { 33  ;   ;Time Series Model   ;Option        ;CaptionML=[DEU=Zeitreihenmodell;
+                                                              ENU=Time Series Model];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL;
+                                                                    ENU=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL];
+                                                   OptionString=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL }
   }
   KEYS
   {
@@ -204,6 +210,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetChartRoleCenterCFNo@11(CashFlowNo@1000 : Code[20]);
     BEGIN
       GET;
@@ -211,6 +218,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetChartRoleCenterCFNo@2() : Code[20];
     BEGIN
       GET;
@@ -231,6 +239,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetTaxPaymentDueDate@4(ReferenceDate@1000 : Date) : Date;
     VAR
       EndOfTaxPeriod@1002 : Date;
@@ -240,6 +249,7 @@
       EXIT(CALCDATE("Tax Payment Window",EndOfTaxPeriod));
     END;
 
+    [External]
     PROCEDURE GetTaxPeriodStartEndDates@8(TaxDueDate@1000 : Date;VAR StartDate@1001 : Date;VAR EndDate@1002 : Date);
     BEGIN
       GET;
@@ -247,13 +257,14 @@
       StartDate := CalculateTaxableDate(EndDate,FALSE);
     END;
 
+    [External]
     PROCEDURE GetTaxPaymentStartDate@5(TaxDueDate@1000 : Date) : Date;
     BEGIN
       GET;
       EXIT(CALCDATE('<1D>',GetTaxPeriodEndDate(TaxDueDate)));
     END;
 
-    LOCAL PROCEDURE GetTaxPeriodEndDate@7(TaxDueDate@1000 : Date) : Date;
+    PROCEDURE GetTaxPeriodEndDate@7(TaxDueDate@1000 : Date) : Date;
     VAR
       ReverseDateFormula@1001 : DateFormula;
     BEGIN
@@ -262,12 +273,21 @@
       EXIT(CALCDATE(ReverseDateFormula,TaxDueDate));
     END;
 
+    [External]
     PROCEDURE GetCurrentPeriodStartDate@12() : Date;
     BEGIN
       GET;
       EXIT(CalculateTaxableDate(WORKDATE,FALSE));
     END;
 
+    [External]
+    PROCEDURE GetCurrentPeriodEndDate@17() : Date;
+    BEGIN
+      GET;
+      EXIT(CalculateTaxableDate(WORKDATE,TRUE));
+    END;
+
+    [External]
     PROCEDURE UpdateTaxPaymentInfo@29(NewTaxablePeriod@1002 : Option;NewPaymentWindow@1000 : DateFormula;NewTaxBalAccountType@1004 : Option;NewTaxBalAccountNum@1001 : Code[20]);
     VAR
       Modified@1003 : Boolean;
@@ -367,17 +387,20 @@
       END;
     END;
 
+    [External]
     PROCEDURE HasValidTaxAccountInfo@9() : Boolean;
     BEGIN
       EXIT("Tax Bal. Account Type" <> "Tax Bal. Account Type"::" ");
     END;
 
+    [External]
     PROCEDURE EmptyTaxBalAccountIfTypeChanged@10(OldTypeValue@1000 : Option);
     BEGIN
       IF "Tax Bal. Account Type" <> OldTypeValue THEN
         "Tax Bal. Account No." := '';
     END;
 
+    [External]
     PROCEDURE SaveUserDefinedAPIKey@14(APIKeyValue@1000 : Text[250]);
     VAR
       ServicePassword@1002 : Record 1261;
@@ -392,6 +415,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetMLCredentials@13(VAR APIURL@1003 : Text[250];VAR APIKey@1002 : Text[200];VAR LimitValue@1001 : Decimal) : Boolean;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -428,6 +452,7 @@
         EncryptionManagement.EnableEncryption;
     END;
 
+    [External]
     PROCEDURE GetUserDefinedAPIKey@18() : Text[200];
     VAR
       ServicePassword@1000 : Record 1261;
@@ -439,6 +464,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsAPIUserDefined@99() : Boolean;
     BEGIN
       EXIT(NOT (ISNULLGUID("Service Pass API Key ID") OR ("API URL" = '')));

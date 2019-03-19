@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -102,11 +102,13 @@
       NoCannotBeEmptyErr@1004 : TextConst 'DEU=Das Nummernfeld darf nicht leer sein, wenn der Status der Gelangensbestätigung auf ''Erforderlich'', ''Empfangen'' oder ''Nicht empfangen'' gesetzt ist.;ENU=The No. field cannot be empty when the status of the Certificate of Supply is set to Required, Received, or Not Received.';
       VehicleRegNoCannotBeChangedErr@1005 : TextConst 'DEU=Das Feld %1 kann nicht geändert werden, wenn der Status der Gelangensbestätigung auf %2 gesetzt ist.;ENU=The %1 field cannot be changed when the status of the Certificate of Supply is set to %2.';
 
+    [External]
     PROCEDURE Print@1();
     BEGIN
       REPORT.RUNMODAL(REPORT::"Certificate of Supply",TRUE,FALSE,Rec);
     END;
 
+    [External]
     PROCEDURE SetPrintedTrue@2();
     BEGIN
       IF Status = Status::"Not Applicable" THEN
@@ -116,6 +118,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE SetRequired@3(CertificateNo@1000 : Code[20]);
     BEGIN
       Status := Status::Required;
@@ -136,6 +139,7 @@
           ERROR(RecDateCannotBeEnteredErr);
     END;
 
+    [External]
     PROCEDURE InitFromSales@11(VAR SalesShipmentHeader@1000 : Record 110);
     BEGIN
       IF NOT GET("Document Type"::"Sales Shipment",SalesShipmentHeader."No.") THEN BEGIN
@@ -151,6 +155,7 @@
       END
     END;
 
+    [External]
     PROCEDURE InitFromPurchase@10(VAR ReturnShipmentHeader@1000 : Record 6650);
     BEGIN
       IF NOT GET("Document Type"::"Return Shipment",ReturnShipmentHeader."No.") THEN BEGIN
@@ -166,6 +171,7 @@
       END
     END;
 
+    [External]
     PROCEDURE InitFromService@5(VAR ServiceShipmentHeader@1000 : Record 5990);
     BEGIN
       IF NOT GET("Document Type"::"Service Shipment",ServiceShipmentHeader."No.") THEN BEGIN
@@ -181,6 +187,7 @@
       END
     END;
 
+    [External]
     PROCEDURE InitRecord@4(DocumentType@1000 : Option;DocumentNo@1001 : Code[20]);
     VAR
       SalesShipmentHeader@1004 : Record 110;

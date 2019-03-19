@@ -2,15 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     OnRun=VAR
             LocalBookingSync@1001 : Record 6702;
+            MarketingSetup@1000 : Record 5079;
           BEGIN
+            // Do not sync with Bookings if Graph sync is enabled
+            IF MarketingSetup.GET AND MarketingSetup."Sync with Microsoft Graph" THEN
+              EXIT;
+
             LocalBookingSync.SETRANGE("Sync Customers",TRUE);
             LocalBookingSync.SETRANGE(Enabled,TRUE);
             IF LocalBookingSync.FINDFIRST THEN
@@ -27,6 +32,7 @@
       ProcessExchangeContactsMsg@1005 : TextConst 'DEU=Kontakte aus Exchange werden verarbeitet...;ENU=Processing contacts from Exchange.';
       ProcessNavContactsMsg@1004 : TextConst 'DEU=Kontakte werden in Ihrem Unternehmen verarbeitet.;ENU=Processing contacts in your company.';
 
+    [External]
     PROCEDURE GetRequestParameters@2(VAR BookingSync@1000 : Record 6702) : Text;
     VAR
       LocalCustomer@1004 : Record 18;
@@ -61,6 +67,7 @@
       EXIT(FilterText);
     END;
 
+    [Internal]
     PROCEDURE SyncRecords@1(VAR BookingSync@1000 : Record 6702);
     VAR
       ExchangeSync@1003 : Record 6700;
@@ -159,9 +166,11 @@
       Contact@1002 : Record 5050;
     BEGIN
       BuildNavContactFilter(Contact,BookingSync);
-      Contact.SetLastDateTimeFilter(BookingSync."Last Customer Sync");
 
-      ProcessNavContactRecordSet(Contact);
+      IF Contact.HASFILTER THEN BEGIN
+        Contact.SetLastDateTimeFilter(BookingSync."Last Customer Sync");
+        ProcessNavContactRecordSet(Contact);
+      END;
     END;
 
     LOCAL PROCEDURE ProcessNavContactRecordSet@24(VAR Contact@1000 : Record 5050);
@@ -188,17 +197,20 @@
         UNTIL Customer.NEXT = 0;
       CustomerFilter := DELCHR(CustomerFilter,'>','|');
 
-      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
-      ContactBusinessRelation.SETFILTER("No.",CustomerFilter);
-      IF ContactBusinessRelation.FINDSET THEN
-        REPEAT
-          CompanyFilter += ContactBusinessRelation."Contact No." + '|';
-        UNTIL ContactBusinessRelation.NEXT = 0;
+      IF CustomerFilter <> '' THEN BEGIN
+        ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+        ContactBusinessRelation.SETFILTER("No.",CustomerFilter);
+        IF ContactBusinessRelation.FINDSET THEN
+          REPEAT
+            CompanyFilter += ContactBusinessRelation."Contact No." + '|';
+          UNTIL ContactBusinessRelation.NEXT = 0;
 
-      CompanyFilter := DELCHR(CompanyFilter,'>','|');
-      Contact.SETFILTER("Company No.",CompanyFilter);
-      Contact.SETFILTER("E-Mail",'<>%1','');
-      Contact.SETRANGE(Type,Contact.Type::Company);
+        CompanyFilter := DELCHR(CompanyFilter,'>','|');
+
+        Contact.SETFILTER("Company No.",CompanyFilter);
+        Contact.SETFILTER("E-Mail",'<>%1','');
+        Contact.SETRANGE(Type,Contact.Type::Company);
+      END;
     END;
 
     BEGIN

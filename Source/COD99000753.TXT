@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,137 +19,134 @@
       Text001@1001 : TextConst 'DEU=%1 in %2 %3 darf nicht %4 sein;ENU=%1 on %2 %3 must not be %4';
       Text002@1002 : TextConst 'DEU=%1 in %2 %3 %4 darf nicht %5 sein;ENU=%1 on %2 %3 %4 must not be %5';
 
-    PROCEDURE CopyRouting@1(FromRtngHeaderNo@1000 : Code[20];FromVersionCode@1001 : Code[20];VAR RtngHeader@1002 : Record 99000763;ToVersionCode@1003 : Code[20]);
+    [External]
+    PROCEDURE CopyRouting@1(FromRoutingHeaderNo@1000 : Code[20];FromVersionCode@1001 : Code[20];VAR RoutingHeader@1002 : Record 99000763;ToVersionCode@1003 : Code[20]);
     VAR
-      RtngVersion@1004 : Record 99000786;
-      RtngLine@1005 : Record 99000764;
-      RtngLine2@1006 : Record 99000764;
-      RtngTool@1007 : Record 99000802;
-      FromRoutTool@1008 : Record 99000802;
-      RtngPersonnel@1009 : Record 99000803;
-      FromRtngPersonnel@1010 : Record 99000803;
-      RtngQltyMeas@1011 : Record 99000805;
-      FromRtngQltyMeas@1012 : Record 99000805;
-      RtngComment@1013 : Record 99000775;
-      FromRtngComment@1014 : Record 99000775;
+      RoutingVersion@1004 : Record 99000786;
+      RoutingLine@1005 : Record 99000764;
+      RoutingLine2@1006 : Record 99000764;
+      RoutingTool@1007 : Record 99000802;
+      FromRoutingTool@1008 : Record 99000802;
+      RoutingPersonnel@1009 : Record 99000803;
+      FromRoutingPersonnel@1010 : Record 99000803;
+      RoutingQualityMeasure@1011 : Record 99000805;
+      FromRoutingQualityMeasure@1012 : Record 99000805;
+      RoutingCommentLine@1013 : Record 99000775;
+      FromRoutingCommentLine@1014 : Record 99000775;
     BEGIN
-      IF (FromRtngHeaderNo = RtngHeader."No.") AND
-         (FromVersionCode = ToVersionCode)
-      THEN
-        ERROR(Text000,RtngHeader.TABLECAPTION);
+      IF (FromRoutingHeaderNo = RoutingHeader."No.") AND (FromVersionCode = ToVersionCode) THEN
+        ERROR(Text000,RoutingHeader.TABLECAPTION);
 
       IF ToVersionCode = '' THEN BEGIN
-        IF RtngHeader.Status = RtngHeader.Status::Certified THEN
+        IF RoutingHeader.Status = RoutingHeader.Status::Certified THEN
           ERROR(
             Text001,
-            RtngHeader.FIELDCAPTION(Status),
-            RtngHeader.TABLECAPTION,
-            RtngHeader."No.",
-            RtngHeader.Status);
+            RoutingHeader.FIELDCAPTION(Status),
+            RoutingHeader.TABLECAPTION,
+            RoutingHeader."No.",
+            RoutingHeader.Status);
       END ELSE BEGIN
-        RtngVersion.GET(RtngHeader."No.",ToVersionCode);
-        IF RtngVersion.Status = RtngVersion.Status::Certified THEN
+        RoutingVersion.GET(RoutingHeader."No.",ToVersionCode);
+        IF RoutingVersion.Status = RoutingVersion.Status::Certified THEN
           ERROR(
             Text002,
-            RtngVersion.FIELDCAPTION(Status),
-            RtngVersion.TABLECAPTION,
-            RtngVersion."Routing No.",
-            RtngVersion."Version Code",
-            RtngVersion.Status);
+            RoutingVersion.FIELDCAPTION(Status),
+            RoutingVersion.TABLECAPTION,
+            RoutingVersion."Routing No.",
+            RoutingVersion."Version Code",
+            RoutingVersion.Status);
       END;
 
-      RtngLine.SETRANGE("Routing No.",RtngHeader."No.");
-      RtngLine.SETRANGE("Version Code",ToVersionCode);
-      RtngLine.DELETEALL;
+      RoutingLine.SETRANGE("Routing No.",RoutingHeader."No.");
+      RoutingLine.SETRANGE("Version Code",ToVersionCode);
+      RoutingLine.DELETEALL(TRUE);
 
-      RtngTool.SETRANGE("Routing No.",RtngHeader."No.");
-      RtngTool.SETRANGE("Version Code",ToVersionCode);
-      RtngTool.DELETEALL;
+      OnAfterDeleteRouting(RoutingHeader,ToVersionCode);
 
-      RtngPersonnel.SETRANGE("Routing No.",RtngHeader."No.");
-      RtngPersonnel.SETRANGE("Version Code",ToVersionCode);
-      RtngPersonnel.DELETEALL;
-
-      RtngQltyMeas.SETRANGE("Routing No.",RtngHeader."No.");
-      RtngQltyMeas.SETRANGE("Version Code",ToVersionCode);
-      RtngQltyMeas.DELETEALL;
-
-      RtngComment.SETRANGE("Routing No.",RtngHeader."No.");
-      RtngComment.SETRANGE("Version Code",ToVersionCode);
-      RtngComment.DELETEALL;
-
-      RtngLine2.SETRANGE("Routing No.",FromRtngHeaderNo);
-      RtngLine2.SETRANGE("Version Code",FromVersionCode);
-
-      IF RtngLine2.FIND('-') THEN
+      RoutingLine2.SETRANGE("Routing No.",FromRoutingHeaderNo);
+      RoutingLine2.SETRANGE("Version Code",FromVersionCode);
+      IF RoutingLine2.FIND('-') THEN
         REPEAT
-          RtngLine := RtngLine2;
-          RtngLine."Routing No." := RtngHeader."No.";
-          RtngLine."Version Code" := ToVersionCode;
-          RtngLine.INSERT;
-        UNTIL RtngLine2.NEXT = 0;
+          RoutingLine := RoutingLine2;
+          RoutingLine."Routing No." := RoutingHeader."No.";
+          RoutingLine."Version Code" := ToVersionCode;
+          RoutingLine.INSERT;
+        UNTIL RoutingLine2.NEXT = 0;
 
-      FromRoutTool.SETRANGE("Routing No.",FromRtngHeaderNo);
-      FromRoutTool.SETRANGE("Version Code",FromVersionCode);
-      IF FromRoutTool.FIND('-') THEN
+      FromRoutingTool.SETRANGE("Routing No.",FromRoutingHeaderNo);
+      FromRoutingTool.SETRANGE("Version Code",FromVersionCode);
+      IF FromRoutingTool.FIND('-') THEN
         REPEAT
-          RtngTool := FromRoutTool;
-          RtngTool."Routing No." := RtngHeader."No.";
-          RtngTool."Version Code" := ToVersionCode;
-          RtngTool.INSERT;
-        UNTIL FromRoutTool.NEXT = 0;
+          RoutingTool := FromRoutingTool;
+          RoutingTool."Routing No." := RoutingHeader."No.";
+          RoutingTool."Version Code" := ToVersionCode;
+          RoutingTool.INSERT;
+        UNTIL FromRoutingTool.NEXT = 0;
 
-      FromRtngPersonnel.SETRANGE("Routing No.",FromRtngHeaderNo);
-      FromRtngPersonnel.SETRANGE("Version Code",FromVersionCode);
-      IF FromRtngPersonnel.FIND('-') THEN
+      FromRoutingPersonnel.SETRANGE("Routing No.",FromRoutingHeaderNo);
+      FromRoutingPersonnel.SETRANGE("Version Code",FromVersionCode);
+      IF FromRoutingPersonnel.FIND('-') THEN
         REPEAT
-          RtngPersonnel := FromRtngPersonnel;
-          RtngPersonnel."Routing No." := RtngHeader."No.";
-          RtngPersonnel."Version Code" := ToVersionCode;
-          RtngPersonnel.INSERT;
-        UNTIL FromRtngPersonnel.NEXT = 0;
+          RoutingPersonnel := FromRoutingPersonnel;
+          RoutingPersonnel."Routing No." := RoutingHeader."No.";
+          RoutingPersonnel."Version Code" := ToVersionCode;
+          RoutingPersonnel.INSERT;
+        UNTIL FromRoutingPersonnel.NEXT = 0;
 
-      FromRtngQltyMeas.SETRANGE("Routing No.",FromRtngHeaderNo);
-      FromRtngQltyMeas.SETRANGE("Version Code",FromVersionCode);
-      IF FromRtngQltyMeas.FIND('-') THEN
+      FromRoutingQualityMeasure.SETRANGE("Routing No.",FromRoutingHeaderNo);
+      FromRoutingQualityMeasure.SETRANGE("Version Code",FromVersionCode);
+      IF FromRoutingQualityMeasure.FIND('-') THEN
         REPEAT
-          RtngQltyMeas := FromRtngQltyMeas;
-          RtngQltyMeas."Routing No." := RtngHeader."No.";
-          RtngQltyMeas."Version Code" := ToVersionCode;
-          RtngQltyMeas.INSERT;
-        UNTIL FromRtngQltyMeas.NEXT = 0;
+          RoutingQualityMeasure := FromRoutingQualityMeasure;
+          RoutingQualityMeasure."Routing No." := RoutingHeader."No.";
+          RoutingQualityMeasure."Version Code" := ToVersionCode;
+          RoutingQualityMeasure.INSERT;
+        UNTIL FromRoutingQualityMeasure.NEXT = 0;
 
-      FromRtngComment.SETRANGE("Routing No.",FromRtngHeaderNo);
-      FromRtngComment.SETRANGE("Version Code",FromVersionCode);
-      IF FromRtngComment.FIND('-') THEN
+      FromRoutingCommentLine.SETRANGE("Routing No.",FromRoutingHeaderNo);
+      FromRoutingCommentLine.SETRANGE("Version Code",FromVersionCode);
+      IF FromRoutingCommentLine.FIND('-') THEN
         REPEAT
-          RtngComment := FromRtngComment;
-          RtngComment."Routing No." := RtngHeader."No.";
-          RtngComment."Version Code" := ToVersionCode;
-          RtngComment.INSERT;
-        UNTIL FromRtngComment.NEXT = 0;
+          RoutingCommentLine := FromRoutingCommentLine;
+          RoutingCommentLine."Routing No." := RoutingHeader."No.";
+          RoutingCommentLine."Version Code" := ToVersionCode;
+          RoutingCommentLine.INSERT;
+        UNTIL FromRoutingCommentLine.NEXT = 0;
+
+      OnAfterCopyRouting(RoutingHeader,FromRoutingHeaderNo,FromVersionCode,ToVersionCode);
     END;
 
-    PROCEDURE SelectCopyFromVersionList@2(VAR FromRtngVersion@1000 : Record 99000786);
+    [External]
+    PROCEDURE SelectCopyFromVersionList@2(VAR FromRoutingVersion@1000 : Record 99000786);
     VAR
-      RtngHeader@1001 : Record 99000763;
-      OldRtngVersion@1002 : Record 99000786;
+      RoutingHeader@1001 : Record 99000763;
+      OldRoutingVersion@1002 : Record 99000786;
     BEGIN
-      OldRtngVersion := FromRtngVersion;
+      OldRoutingVersion := FromRoutingVersion;
 
-      RtngHeader."No." := FromRtngVersion."Routing No.";
-      IF PAGE.RUNMODAL(0,FromRtngVersion) = ACTION::LookupOK THEN BEGIN
-        IF OldRtngVersion.Status = OldRtngVersion.Status::Certified THEN
+      RoutingHeader."No." := FromRoutingVersion."Routing No.";
+      IF PAGE.RUNMODAL(0,FromRoutingVersion) = ACTION::LookupOK THEN BEGIN
+        IF OldRoutingVersion.Status = OldRoutingVersion.Status::Certified THEN
           ERROR(
             Text002,
-            OldRtngVersion.FIELDCAPTION(Status),
-            OldRtngVersion.TABLECAPTION,
-            OldRtngVersion."Routing No.",
-            OldRtngVersion."Version Code",
-            OldRtngVersion.Status);
-        CopyRouting(RtngHeader."No.",FromRtngVersion."Version Code",RtngHeader,OldRtngVersion."Version Code");
+            OldRoutingVersion.FIELDCAPTION(Status),
+            OldRoutingVersion.TABLECAPTION,
+            OldRoutingVersion."Routing No.",
+            OldRoutingVersion."Version Code",
+            OldRoutingVersion.Status);
+        CopyRouting(RoutingHeader."No.",FromRoutingVersion."Version Code",RoutingHeader,OldRoutingVersion."Version Code");
       END;
-      FromRtngVersion := OldRtngVersion;
+      FromRoutingVersion := OldRoutingVersion;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyRouting@9(VAR RoutingHeader@1000 : Record 99000763;FromRoutingHeaderNo@1001 : Code[20];FromVersionCode@1002 : Code[20];ToVersionCode@1003 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteRouting@3(VAR RoutingHeader@1000 : Record 99000763;ToVersionCode@1001 : Code[20]);
+    BEGIN
     END;
 
     BEGIN

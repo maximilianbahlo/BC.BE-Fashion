@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,12 +33,18 @@
       { 3       ;2   ;Action    ;
                       CaptionML=[DEU=Nach Ko&stenstelle;
                                  ENU=By Cost &Center];
+                      ToolTipML=[DEU=Zeigt den zusammengefassten Betrag an, der für jede Kostenstelle in verschiedenen Zeitperioden geplant ist.;
+                                 ENU=View a summary of the amount budgeted for each cost center in different time periods.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1118;
                       RunPageOnRec=Yes;
                       Image=CostCenter }
       { 4       ;2   ;Action    ;
                       CaptionML=[DEU=Nach K&ostenträger;
                                  ENU=By Cost &Object];
+                      ToolTipML=[DEU=Zeigt den zusammengefassten Betrag an, der für jeden Kostenträger in verschiedenen Zeitperioden geplant ist.;
+                                 ENU=View a summary of the amount budgeted for each cost object in different time periods.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1119;
                       RunPageOnRec=Yes;
                       Image=Cost }
@@ -46,6 +52,9 @@
       { 6       ;2   ;Action    ;
                       CaptionML=[DEU=Budget/Umlagerung;
                                  ENU=Budget / Movement];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Bewegungen und der budgetierten Beträge für die Kostenart an, die Sie im Kostenartenplan auswählen.;
+                                 ENU=View a summary of the net changes and the budgeted amounts for different time periods for the cost type that you select in the chart of cost types.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1120;
                       RunPageOnRec=Yes;
                       Image=CostBudget }
@@ -57,6 +66,7 @@
                                  ENU=Previous Set];
                       ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
                                  ENU=Go to the previous set of data.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
@@ -70,6 +80,9 @@
                       Name=PreviousColumn;
                       CaptionML=[DEU=Vorherige Spalte;
                                  ENU=Previous Column];
+                      ToolTipML=[DEU=Wechselt zur vorherigen Spalte.;
+                                 ENU=Go to the previous column.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
@@ -83,6 +96,9 @@
                       Name=NextColumn;
                       CaptionML=[DEU=Nächste Spalte;
                                  ENU=Next Column];
+                      ToolTipML=[DEU=Navigieren Sie zur nächsten Spalte.;
+                                 ENU=Go to the next column.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextRecord;
@@ -98,6 +114,7 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#CostAccounting;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
@@ -115,22 +132,34 @@
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Kostenbudget in Kostenbudget kopieren;
                                  ENU=Copy Cost Budget to Cost Budget];
+                      ToolTipML=[DEU=Kopieren Sie Kosten-Budgetbeträge innerhalb eines Budgets oder zwischen Budgets. Sie können ein Budget mehrmals kopieren und einen Faktor zum Erhöhen oder verringern der Budgetbeträge eingeben.;
+                                 ENU=Copy cost budget amounts within a budget or from budget to budget. You can copy a budget several times and enter a factor to increase or reduce the budget amounts.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Report 1134;
                       Image=CopyCostBudget }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Finanzbudget in Kostenbudget kopieren;
                                  ENU=Copy G/L Budget to Cost Budget];
+                      ToolTipML=[DEU=Kopieren Sie Finanzbuchhaltungs-Budgetzahlen in das Kostenrechnungsbudget. Sie können auch Budgets für die Kostenstellen und Kostenträger in der Finanzbuchhaltung eingeben.;
+                                 ENU=Copy general ledger budget figures to the cost accounting budget. You can also enter budgets for the cost centers and cost objects in the general ledger.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Report 1135;
                       Image=CopyGLtoCostBudget }
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Kostenbudget in Finanzbudget kopieren;
                                  ENU=Copy Cost Budget to G/L Budget];
+                      ToolTipML=[DEU=Kopiert ausgewählte Kostenbudgetposten in die Finanzbuchhaltung. Es stehen auch Multiplikationsfaktoren und mehrere Kopien mit Datum zur Verfügung.;
+                                 ENU=Copy selected cost budget entries into the general ledger. Multiplication factors and multiple copies with date offsets are also possible.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Report 1136;
                       Image=CopyCosttoGLBudget }
       { 22      ;2   ;Action    ;
                       Name=ExportToExcel;
                       CaptionML=[DEU=In Excel exportieren;
                                  ENU=Export To Excel];
+                      ToolTipML=[DEU=Exportieren Sie das Budget zur weiteren Analyse ganz oder teilweise in Excel. Wenn Sie in Excel Änderungen vornehmen, können Sie das Budget anschließend importieren.;
+                                 ENU=Export all or part of the budget to Excel for further analysis. If you make changes in Excel, you can import the budget afterwards.];
+                      ApplicationArea=#CostAccounting;
                       Image=ExportToExcel;
                       OnAction=VAR
                                  CostBudgetEntry@1000 : Record 1109;
@@ -148,6 +177,9 @@
                       Name=ImportFromExcel;
                       CaptionML=[DEU=Aus Excel importieren;
                                  ENU=Import From Excel];
+                      ToolTipML=[DEU=Importieren Sie ein zuvor in Excel exportiertes Budget.;
+                                 ENU=Import a budget that you exported to Excel earlier.];
+                      ApplicationArea=#CostAccounting;
                       Image=ImportExcel;
                       OnAction=VAR
                                  CostBudgetEntry@1001 : Record 1109;
@@ -172,6 +204,9 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Kostenstellenfilter;
                            ENU=Cost Center Filter];
+                ToolTipML=[DEU=Gibt die Kostenstelle an, die Sie bearbeiten möchten. Sie sollten eine Kostenstelle oder einen Kostenträger angeben (jedoch nicht beides).;
+                           ENU=Specifies the cost center that you want to work on. You should enter either a cost center, or a cost object, but not both.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=CostCenterFilter;
                 TableRelation="Cost Center";
                 OnValidate=BEGIN
@@ -182,6 +217,9 @@
     { 15  ;2   ;Field     ;
                 CaptionML=[DEU=Kostenträgerfilter;
                            ENU=Cost Object Filter];
+                ToolTipML=[DEU=Gibt den Kostenträger an, der Sie bearbeiten möchten. Sie sollten eine Kostenstelle oder einen Kostenträger angeben (jedoch nicht beides).;
+                           ENU=Specifies the cost object that you want to work on. You should enter either a cost center, or a cost object, but not both.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=CostObjectFilter;
                 TableRelation="Cost Object";
                 OnValidate=BEGIN
@@ -192,6 +230,9 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Budgetfilter;
                            ENU=Budget Filter];
+                ToolTipML=[DEU=Gibt den Namen für das Budget an, mit dem Sie arbeiten möchten.;
+                           ENU=Specifies the budget name that you want to work on.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=BudgetFilter;
                 TableRelation="Cost Budget Name";
                 OnValidate=BEGIN
@@ -206,6 +247,7 @@
                            ENU=Specifies by which period amounts are displayed.];
                 OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
                                  ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=PeriodType;
                 OnValidate=BEGIN
                              SetColumns(SetWanted::First);
@@ -220,6 +262,7 @@
                            ENU=Specifies how amounts are displayed. Net Change: The net change in the balance for the selected period. Balance at Date: The balance as of the last day in the selected period.];
                 OptionCaptionML=[DEU=Saldo bis Datum,Bewegung;
                                  ENU=Balance at Date,Net Change];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=AmountType;
                 OnValidate=BEGIN
                              UpdateMatrixSubform;
@@ -229,8 +272,11 @@
     { 19  ;2   ;Field     ;
                 CaptionML=[DEU=Rundungsfaktor;
                            ENU=Rounding Factor];
+                ToolTipML=[DEU=Gibt den Faktor an, der zum Runden der Beträge in den Spalten verwendet wird.;
+                           ENU=Specifies the factor that is used to round the amounts in the columns.];
                 OptionCaptionML=[DEU=Kein,1,1000,1000000;
                                  ENU=None,1,1000,1000000];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=RoundingFactor;
                 OnValidate=BEGIN
                              UpdateMatrixSubform;
@@ -239,6 +285,7 @@
 
     { 20  ;1   ;Part      ;
                 Name=MatrixForm;
+                ApplicationArea=#CostAccounting;
                 PagePartID=Page1131 }
 
   }
@@ -258,6 +305,7 @@
       SetWanted@1015 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
       CurrSetLength@1016 : Integer;
 
+    [Internal]
     PROCEDURE SetColumns@1(SetWanted@1000 : 'First,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR
       MatrixMgt@1001 : Codeunit 9200;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -165,11 +165,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetReOpen@13(NewReOpen@1000 : Boolean);
     BEGIN
       ReOpen := NewReOpen;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@6(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

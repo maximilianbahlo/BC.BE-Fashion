@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -75,12 +75,11 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Poste&n;
                                  ENU=Ledger E&ntries];
-                      ToolTipML=[DEU=Zeigt die Posten für die ausgewählte Anlage an.;
-                                 ENU=View the ledger entries for the selected fixed asset.];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
                       ApplicationArea=#FixedAssets;
                       Promoted=No;
                       Image=FixedAssetLedger;
-                      PromotedCategory=Process;
                       OnAction=VAR
                                  FALedgEntry@1001 : Record 5601;
                                BEGIN
@@ -172,8 +171,8 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Anlage an, die Sie eingerichtet haben.;
-                           ENU=Specifies a fixed asset that you have set up.];
+                ToolTipML=[DEU="Gibt die Nummer des zugehörigen Anlagenpostens an. ";
+                           ENU="Specifies the number of the related fixed asset. "];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA No." }
 
@@ -683,8 +682,8 @@
       RoundingFactor@1082 : 'None,1,1000,1000000';
       MATRIX_CurrentNoOfMatrixColumn@1085 : Integer;
       MATRIX_CellData@1086 : ARRAY [32] OF Decimal;
-      MATRIX_CaptionSet@1087 : ARRAY [32] OF Text[1024];
-      DateFilter@1003 : Text[250];
+      MATRIX_CaptionSet@1087 : ARRAY [32] OF Text[80];
+      DateFilter@1003 : Text;
       RoundingFactorFormatString@1005 : Text;
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
@@ -719,7 +718,8 @@
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
 
-    PROCEDURE Load@1093(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 5647;CurrentNoOfMatrixColumns@1007 : Integer;DateFilterLocal@1003 : Text[250];RoundingFactorLocal@1001 : 'None,1,1000,1000000');
+    [External]
+    PROCEDURE Load@1093(MatrixColumns1@1005 : ARRAY [32] OF Text[80];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 5647;CurrentNoOfMatrixColumns@1007 : Integer;DateFilterLocal@1003 : Text;RoundingFactorLocal@1001 : 'None,1,1000,1000000');
     VAR
       i@1004 : Integer;
     BEGIN
@@ -883,6 +883,7 @@
       SetVisible;
     END;
 
+    [External]
     PROCEDURE SetVisible@6();
     BEGIN
       Field1Visible := MATRIX_CaptionSet[1] <> '';

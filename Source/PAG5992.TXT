@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt Kommentare oder Richtlinien zur Problemlösung an.;
                            ENU=Specifies the troubleshooting comment or guidelines.];
+                ApplicationArea=#Service;
                 SourceExpr=Comment }
 
   }

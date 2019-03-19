@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,18 +25,20 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer des Artikels auf der Karte an.;
                            ENU=Specifies the item number of the item on the card.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode an, von dem aus Sie das Fenster "Artikelübersetzungen" geöffnet haben.;
-                           ENU=Specifies the variant code from which you opened the Item Translations window.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Sprachcode an.;
-                           ENU=Specifies a language code.];
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Language Code" }
 
@@ -49,6 +51,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt weitere Informationen über den Artikel an.;
                            ENU=Specifies more information about the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Description 2";
                 Visible=FALSE }
 

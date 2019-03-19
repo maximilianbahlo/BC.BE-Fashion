@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,8 +31,8 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Buch.-Blatt bearbeiten;
                                  ENU=Edit Journal];
-                      ToolTipML=[DEU=Öffnet das zugehörige Buch.-Blatt im Bearbeitungsmodus.;
-                                 ENU=Open the related journal in edit mode.];
+                      ToolTipML=[DEU=Öffnet ein Buch.-Blatt auf Grundlage des Buchungsblattnamens.;
+                                 ENU=Open a journal based on the journal batch.];
                       ApplicationArea=#FixedAssets;
                       Promoted=Yes;
                       PromotedIsBig=Yes;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,9 @@
     { 12  ;2   ;Field     ;
                 CaptionML=[DEU=Serviceartikelgruppe;
                            ENU=Service Item Group];
+                ToolTipML=[DEU=Gibt den Code für die Serviceartikelgruppe an, für die Sie eine neue Kombination einrichten möchten. Zum Beispiel: CD-ROM.;
+                           ENU=Specifies the code for the service item group for which you want to setup a new combination. For example: CD ROM.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItemGroupCode;
                 TableRelation="Service Item Group".Code;
                 OnValidate=BEGIN
@@ -47,6 +50,9 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Problembereichscode;
                            ENU=Fault Area Code];
+                ToolTipML=[DEU=Gibt einen Code für den Problembereich an. Zum Beispiel: "Kommunikation".;
+                           ENU=Specifies a code for the fault area. For example: communication.];
+                ApplicationArea=#Service;
                 SourceExpr=FaultArea;
                 TableRelation="Fault Area".Code;
                 OnValidate=BEGIN
@@ -61,6 +67,9 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Symptomcode;
                            ENU=Symptom Code];
+                ToolTipML=[DEU=Gibt einen Code für das Symptom an. Zum Beispiel: "Qualität".;
+                           ENU=Specifies a code for the symptom. For example: Quality];
+                ApplicationArea=#Service;
                 SourceExpr=SymptomCode;
                 TableRelation="Symptom Code".Code;
                 OnValidate=BEGIN
@@ -75,6 +84,9 @@
     { 16  ;2   ;Field     ;
                 CaptionML=[DEU=Problemcode;
                            ENU=Fault Code];
+                ToolTipML=[DEU=Gibt einen Code für das Problem an. Zum Beispiel: "Übertragung".;
+                           ENU=Specifies a code for the fault. For example: transmission.];
+                ApplicationArea=#Service;
                 SourceExpr=FaultCode;
                 OnValidate=BEGIN
                              IF FaultCode <> '' THEN BEGIN
@@ -103,36 +115,43 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Problembereichscode an.;
                            ENU=Specifies the fault area code.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Area Code" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Symptomcode an.;
                            ENU=Specifies the symptom code.];
+                ApplicationArea=#Service;
                 SourceExpr="Symptom Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Problemcode an.;
                            ENU=Specifies the fault code.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Code" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lösungscode an.;
                            ENU=Specifies the resolution code.];
+                ApplicationArea=#Service;
                 SourceExpr="Resolution Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Serviceartikelgruppe an, mit der die Beziehung verbunden ist.;
                            ENU=Specifies the code of the service item group linked to the relationship.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Group Code" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Beziehung zwischen dem Problemcode und dem Lösungscode an.;
                            ENU=Specifies a description of the relationship between the fault code and the resolution code.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl an, wie oft die Kombination von Problemcode, Symptomcode, Problembereichscode und Lösungscode in gebuchten Servicezeilen aufgetreten ist.;
                            ENU=Specifies the number of times the combination of fault code, symptom code, fault area, and resolution code occurs in the posted service lines.];
+                ApplicationArea=#Service;
                 SourceExpr=Occurrences }
 
     { 1900000007;0;Container;
@@ -164,6 +183,7 @@
       ServDocumentNo@1007 : Code[20];
       ServLineNo@1008 : Integer;
 
+    [External]
     PROCEDURE SetFilters@2(Symptom@1000 : Code[10];Fault@1001 : Code[10];Area@1002 : Code[10];ServItemGroup@1003 : Code[10]);
     BEGIN
       ServItemGroupCode := ServItemGroup;
@@ -188,6 +208,7 @@
         SETRANGE("Service Item Group Code");
     END;
 
+    [External]
     PROCEDURE SetDocument@1(TableID@1000 : Integer;DocumentType@1003 : Integer;DocumentNo@1001 : Code[20];LineNo@1002 : Integer);
     BEGIN
       ServDocumentType := DocumentType;

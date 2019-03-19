@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -86,6 +86,7 @@
       DimVal@1000 : Record 349;
       DimMgt@1001 : Codeunit 408;
 
+    [External]
     PROCEDURE GetDimensionSetID@3(VAR DimSetEntry@1000 : Record 480) : Integer;
     VAR
       DimSetEntry2@1001 : Record 480;

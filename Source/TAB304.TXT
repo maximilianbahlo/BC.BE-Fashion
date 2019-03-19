@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,10 +73,10 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 2;
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
-    { 17  ;   ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+    { 17  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
                                                               ENU=Customer Posting Group] }
-    { 18  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 18  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
     { 19  ;   ;VAT Registration No.;Text20        ;CaptionML=[DEU=USt-IdNr.;
@@ -147,11 +147,11 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
-    { 37  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 37  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 38  ;   ;Pre-Assigned No. Series;Code10     ;TableRelation="No. Series";
+    { 38  ;   ;Pre-Assigned No. Series;Code20     ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Zugeordnete Nr.-Serie;
                                                               ENU=Pre-Assigned No. Series] }
     { 39  ;   ;Pre-Assigned No.    ;Code20        ;CaptionML=[DEU=Zugeordnete Nr.;
@@ -164,7 +164,7 @@
                                                               ENU=Tax Area Code] }
     { 42  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 43  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 43  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
@@ -193,6 +193,7 @@
       DimMgt@1003 : Codeunit 408;
       FinanceChargeTxt@1004 : TextConst 'DEU=Registrierte Zinsrechnungen;ENU=Issued Finance Charge Memo';
 
+    [Internal]
     PROCEDURE PrintRecords@1(ShowRequestForm@1000 : Boolean;SendAsEmail@1002 : Boolean;HideDialog@1003 : Boolean);
     VAR
       DummyReportSelections@1001 : Record 77;
@@ -206,6 +207,7 @@
           DummyReportSelections.Usage::"Fin.Charge",Rec,"Customer No.",ShowRequestForm)
     END;
 
+    [External]
     PROCEDURE Navigate@2();
     VAR
       NavigateForm@1000 : Page 344;
@@ -214,11 +216,13 @@
       NavigateForm.RUN;
     END;
 
+    [External]
     PROCEDURE IncrNoPrinted@3();
     BEGIN
       FinChrgMemoIssue.IncrNoPrinted(Rec);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@4();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"No."));

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                                                    OptionCaptionML=[DEU=Deaktiviert,Aktiviert,Geklickt;
                                                                     ENU=Disabled,Enabled,Clicked];
                                                    OptionString=Disabled,Enabled,Clicked }
-    { 5   ;   ;Buy Notification State;Option      ;CaptionML=[DEU=Kauf-Benachrichtigungsstatus;
+    { 5   ;   ;Buy Notification State;Option      ;CaptionML=[DEU=Kaufbenachrichtigung-Status;
                                                               ENU=Buy Notification State];
                                                    OptionCaptionML=[DEU=Deaktiviert,Aktiviert,Geklickt;
                                                                     ENU=Disabled,Enabled,Clicked];
@@ -42,14 +42,15 @@
   CODE
   {
 
-    LOCAL PROCEDURE Initialize@1();
+    [External]
+    PROCEDURE Initialize@1();
     BEGIN
       IF NOT GET(USERSECURITYID) THEN BEGIN
         INIT;
         "User SID" := USERSECURITYID;
         "First Session ID" := SESSIONID;
         "Last Session ID" := SESSIONID;
-        "Evaluation Notification State" := "Evaluation Notification State"::Disabled;
+        "Evaluation Notification State" := "Evaluation Notification State"::Enabled;
         "Buy Notification State" := "Buy Notification State"::Disabled;
         INSERT;
       END ELSE
@@ -61,12 +62,14 @@
         END;
     END;
 
+    [External]
     PROCEDURE IsFirstLogon@2() : Boolean;
     BEGIN
       Initialize;
       EXIT(SESSIONID = "First Session ID");
     END;
 
+    [External]
     PROCEDURE GetEvaluationNotificationState@4() : Integer;
     BEGIN
       IF GET(USERSECURITYID) THEN
@@ -74,6 +77,7 @@
       EXIT("Evaluation Notification State"::Disabled);
     END;
 
+    [External]
     PROCEDURE SetEvaluationNotificationState@3(NewState@1000 : Option);
     BEGIN
       IF GET(USERSECURITYID) THEN BEGIN
@@ -82,6 +86,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetBuyNotificationState@7() : Integer;
     BEGIN
       IF GET(USERSECURITYID) THEN
@@ -89,6 +94,7 @@
       EXIT("Buy Notification State"::Disabled);
     END;
 
+    [External]
     PROCEDURE SetBuyNotificationState@6(NewState@1000 : Option);
     BEGIN
       IF GET(USERSECURITYID) THEN BEGIN

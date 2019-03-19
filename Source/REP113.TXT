@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 6   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 31  ;1   ;Column  ;PrintOnlyOnePerPage ;
                SourceExpr=PrintOnlyOnePerPage }
@@ -126,13 +126,15 @@
                DataItemTableView=SORTING(Source Type,Source No.,Item No.,Variant Code,Posting Date)
                                  WHERE(Source Type=CONST(Customer),
                                        Item Charge No.=CONST(),
-                                       Expected Cost=CONST(No));
+                                       Expected Cost=CONST(No),
+                                       Adjustment=CONST(No));
                OnPreDataItem=BEGIN
                                ValueEntryBuffer.RESET;
                                ValueEntryBuffer.DELETEALL;
                              END;
 
                OnAfterGetRecord=VAR
+                                  ValueEntry@1001 : Record 5802;
                                   EntryInBufferExists@1000 : Boolean;
                                 BEGIN
                                   ValueEntryBuffer.INIT;
@@ -147,6 +149,29 @@
                                   ValueEntryBuffer."Cost Amount (Actual)" += "Cost Amount (Actual)";
                                   ValueEntryBuffer."Cost Amount (Non-Invtbl.)" += "Cost Amount (Non-Invtbl.)";
                                   ValueEntryBuffer."Discount Amount" += "Discount Amount";
+
+                                  TempItemLedgerEntry.SETRANGE("Entry No.","Item Ledger Entry No.");
+                                  IF TempItemLedgerEntry.ISEMPTY THEN BEGIN
+                                    TempItemLedgerEntry."Entry No." := "Item Ledger Entry No.";
+                                    TempItemLedgerEntry.INSERT;
+
+                                    // Add item charges regardless of their posting date
+                                    ValueEntry.SETRANGE("Item Ledger Entry No.","Item Ledger Entry No.");
+                                    ValueEntry.SETFILTER("Item Charge No.",'<>%1','');
+                                    ValueEntry.CALCSUMS("Sales Amount (Actual)","Cost Amount (Actual)","Cost Amount (Non-Invtbl.)","Discount Amount");
+
+                                    ValueEntryBuffer."Sales Amount (Actual)" += ValueEntry."Sales Amount (Actual)";
+                                    ValueEntryBuffer."Cost Amount (Actual)" += ValueEntry."Cost Amount (Actual)";
+                                    ValueEntryBuffer."Cost Amount (Non-Invtbl.)" += ValueEntry."Cost Amount (Non-Invtbl.)";
+                                    ValueEntryBuffer."Discount Amount" += ValueEntry."Discount Amount";
+
+                                    // Add cost adjustments regardless of their posting date
+                                    ValueEntry.SETRANGE("Item Charge No.",'');
+                                    ValueEntry.SETRANGE(Adjustment,TRUE);
+                                    ValueEntry.CALCSUMS("Cost Amount (Actual)");
+                                    ValueEntryBuffer."Cost Amount (Actual)" += ValueEntry."Cost Amount (Actual)";
+                                  END;
+
                                   IF EntryInBufferExists THEN
                                     ValueEntryBuffer.MODIFY
                                   ELSE
@@ -172,23 +197,11 @@
                                SETRANGE(Number,1,ValueEntryBuffer.COUNT);
                              END;
 
-               OnAfterGetRecord=VAR
-                                  ValueEntry@1000 : Record 5802;
-                                BEGIN
+               OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN
                                     ValueEntryBuffer.FIND('-')
                                   ELSE
                                     ValueEntryBuffer.NEXT;
-
-                                  "Value Entry".COPYFILTER("Posting Date",ValueEntry."Posting Date");
-                                  ValueEntry.SETRANGE("Item No.",ValueEntryBuffer."Item No.");
-                                  ValueEntry.SETFILTER("Item Charge No.",'<>%1','');
-                                  ValueEntry.CALCSUMS("Sales Amount (Actual)","Cost Amount (Actual)","Cost Amount (Non-Invtbl.)","Discount Amount");
-
-                                  ValueEntryBuffer."Sales Amount (Actual)" += ValueEntry."Sales Amount (Actual)";
-                                  ValueEntryBuffer."Cost Amount (Actual)" += ValueEntry."Cost Amount (Actual)";
-                                  ValueEntryBuffer."Cost Amount (Non-Invtbl.)" += ValueEntry."Cost Amount (Non-Invtbl.)";
-                                  ValueEntryBuffer."Discount Amount" += ValueEntry."Discount Amount";
 
                                   Profit :=
                                     ValueEntryBuffer."Sales Amount (Actual)" +
@@ -263,6 +276,7 @@
       Text000@1000 : TextConst 'DEU=Periode: %1;ENU=Period: %1';
       Item@1001 : Record 27;
       ValueEntryBuffer@1008 : TEMPORARY Record 5802;
+      TempItemLedgerEntry@1009 : TEMPORARY Record 32;
       CustFilter@1002 : Text;
       ValueEntryFilter@1003 : Text;
       PeriodText@1004 : Text;
@@ -293,7 +307,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

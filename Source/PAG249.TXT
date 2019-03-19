@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -49,8 +49,8 @@
                 GroupType=Repeater }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Überprüfungsaktion an.;
-                           ENU=Specifies the number of the verification action.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Entry No.";
                 Editable=FALSE }
@@ -71,6 +71,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kontoart des Debitors oder Kreditors an, dessen USt-IdNr. überprüft wird.;
                            ENU=Specifies the account type of the customer or vendor whose VAT registration number is verified.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account Type";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -78,6 +79,7 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kontonummer des Debitors oder Kreditors an, dessen USt-IdNr. überprüft wird.;
                            ENU=Specifies the account number of the customer or vendor whose VAT registration number is verified.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Account No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -109,11 +111,35 @@
                 SourceExpr="Verified Address";
                 Editable=FALSE }
 
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Straße des Debitors, Kreditors oder Kontakts an, dessen Ust.-ID überprüft wurde. ";
+                           ENU="Specifies the street of the customer, vendor, or contact whose VAT registration number was verified. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Verified Street" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Postleitzahl des Debitors, Kreditors oder Kontakts an, dessen Ust.-ID überprüft wurde. ";
+                           ENU="Specifies the postcode of the customer, vendor, or contact whose VAT registration number was verified. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Verified Postcode" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt den Ort des Debitors, Kreditors oder Kontakts an, dessen Ust.-ID überprüft wurde. ";
+                           ENU="Specifies the city of the customer, vendor, or contact whose VAT registration number was verified. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Verified City" }
+
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Ust-IdNr. überprüft hat.;
-                           ENU=Specifies the ID of the user who verified the VAT registration number.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anfrage-ID des USt-ID-Überprüfungsdienstes an.;
+                           ENU=Specifies the request identifier of the VAT registration number validation service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Request Identifier" }
 
   }
   CODE

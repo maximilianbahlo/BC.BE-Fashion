@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVDE10.00;
+    Version List=NAVW111.00.00.19846,NAVDE11.00.00.19846;
   }
   PROPERTIES
   {
@@ -23,6 +23,8 @@
                 GroupType=Repeater }
 
     { 1140002;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position identifiziert.;
+                           ENU=Specifies a number that identifies the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Report No." }
 

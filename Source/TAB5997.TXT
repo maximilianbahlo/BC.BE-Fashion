@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -206,11 +206,13 @@
       Text001@1004 : TextConst 'DEU=darf nicht %1 sein;ENU=must not be %1';
       Text002@1005 : TextConst 'DEU=muss positiv sein;ENU=must be positive';
 
+    [External]
     PROCEDURE EmptyLine@5() : Boolean;
     BEGIN
       EXIT(("No." = '') AND (Quantity = 0))
     END;
 
+    [External]
     PROCEDURE InsertLine@1() : Boolean;
     BEGIN
       EXIT((Type = Type::" ") OR NOT EmptyLine);
@@ -223,6 +225,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE ShowDimensions@25();
     BEGIN
       "Dimension Set ID" :=
@@ -232,17 +235,20 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE LookupShortcutDimCode@28(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       DimMgt.LookupDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@27(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
@@ -258,13 +264,19 @@
 
       TableID[1] := Type1;
       No[1] := No1;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
-
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,SourceCodeSetup."Service Management",
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,SourceCodeSetup."Service Management",
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardServiceLine@1000 : Record 5997;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
     END;
 
     BEGIN

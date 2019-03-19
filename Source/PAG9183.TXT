@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -120,6 +120,9 @@
                 Name=ChartExists;
                 CaptionML=[DEU=Diagramm ist vorhanden;
                            ENU=Chart Exists];
+                ToolTipML=[DEU="Gibt an, dass eines oder mehrere Diagramme aus einem generischen Diagramm erstellt wurden. ";
+                           ENU="Specifies that one or more charts have been created from the generic chart. "];
+                ApplicationArea=#Advanced;
                 SourceExpr=BLOB.HASVALUE;
                 Visible=FALSE }
 
@@ -1049,7 +1052,7 @@
 
     LOCAL PROCEDURE RefreshPreview@8();
     VAR
-      chartBuilder@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
+      chartBuilder@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
     BEGIN
       IF ChartDefinitionCreationIsPossible THEN BEGIN
         chartBuilder := chartBuilder.Empty;

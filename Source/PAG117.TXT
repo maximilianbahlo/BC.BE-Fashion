@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -46,8 +46,8 @@
       { 30      ;2   ;Action    ;
                       CaptionML=[DEU=Wertposten;
                                  ENU=Value Entries];
-                      ToolTipML=[DEU=Zeigen Sie die Artikelwertposten an, die zum aktuellen Journalposten geführt haben.;
-                                 ENU=View the item value entries that resulted in the current register entry.];
+                      ToolTipML=[DEU=Zeigt die Wertposten des Artikels im Beleg oder der Buchungsblattzeile an.;
+                                 ENU=View the value entries of the item on the document or journal line.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 5800;
                       Promoted=Yes;
@@ -65,44 +65,6 @@
                       PromotedIsBig=Yes;
                       Image=CapacityLedger;
                       PromotedCategory=Process }
-      { 5079200 ;    ;ActionContainer;
-                      ActionContainerType=Reports }
-      { 5079202 ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Berichte;
-                                 ENU=&Reports];
-                      Image=Register }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikeljournal - Menge;
-                                 ENU=Item Register - Quantity];
-                      Promoted=Yes;
-                      Image=ItemRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 ItemRegister_LT@5079200 : Record 46;
-                               BEGIN
-                                 // Fashion BSF 26.01.2015 ...
-                                 ItemRegister_LT := Rec;
-                                 ItemRegister_LT.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Item Register - Quantity",TRUE,TRUE,ItemRegister_LT);
-                                 // ... Fashion BSF 26.01.2015
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Artikeljournal - Wert;
-                                 ENU=Item Register - Value];
-                      Promoted=Yes;
-                      Image=JobRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 ItemRegister_LT@5079200 : Record 46;
-                               BEGIN
-                                 // Fashion BSF 26.01.2015 ...
-                                 ItemRegister_LT := Rec;
-                                 ItemRegister_LT.SETRECFILTER;
-                                 REPORT.RUN(REPORT::"Item Register - Value",TRUE,TRUE,ItemRegister_LT);
-                                 // ... Fashion BSF 26.01.2015
-                               END;
-                                }
     }
   }
   CONTROLS
@@ -114,8 +76,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Artikeljournals an.;
-                           ENU=Specifies the number of the item register.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
 
@@ -126,20 +88,20 @@
                 SourceExpr="Creation Date" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Posten gebucht und das Artikeljournal erstellt hat.;
-                           ENU=Specifies the ID of the user who posted the entries and created the item register.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode für die Posten im Journal an.;
-                           ENU=Specifies the source code for the entries in the register.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Source Code" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Artikel Buch.-Blatts an, aus dem die Posten gebucht wurden.;
-                           ENU=Specifies the name of the item journal that the entries were posted from.];
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blattnamens an, eines personalisierten Buch.-Blattlayouts, in dem Posten gebucht wurden.;
+                           ENU=Specifies the name of the journal batch, a personalized journal layout, that the entries were posted from.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Journal Batch Name" }
 
@@ -209,9 +171,6 @@
   {
 
     BEGIN
-    {
-      Fashion BSF 26.01.2015 - Report "Item Register - Qty." aufrufen
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                                                    CaptionML=[DEU=Abgrenzung %;
                                                               ENU=Deferral %];
                                                    DecimalPlaces=0:5;
-                                                   MinValue=1;
+                                                   MinValue=0;
                                                    MaxValue=100 }
     { 5   ;   ;Calc. Method        ;Option        ;CaptionML=[DEU=Berech.-Methode;
                                                               ENU=Calc. Method];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
                            ENU=Source Type];
                 ToolTipML=[DEU=Gibt an, ob dieser spezifische Kalenderposten für Ihre Firma, Ihren Kunden, Lieferanten, Lagerort, Zusteller oder Service angelegt wurde.;
                            ENU=Specifies whether this customized calendar entry was set up for your company, a customer, vendor, location, shipping agent, or a service.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Type" }
 
     { 4   ;2   ;Field     ;
@@ -37,6 +38,7 @@
                            ENU=Source Code];
                 ToolTipML=[DEU=Gibt die Quellidentität des Geschäftspartners an, für den der Kalender eingerichtet wurde.;
                            ENU=Specifies the source identity of the business partner the customized calendar is set up for.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code" }
 
     { 13  ;2   ;Field     ;
@@ -44,6 +46,7 @@
                            ENU=Additional Source Code];
                 ToolTipML=[DEU=Legt den Code der Zustellertransportart fest, wenn das Feld "Herkunftsart" die Option "Zusteller" enthält.;
                            ENU=Specifies the code of the shipping agent service if the Source Type field contains Shipping Agent.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Additional Source Code" }
 
     { 6   ;2   ;Field     ;
@@ -51,6 +54,7 @@
                            ENU=Source Name];
                 ToolTipML=[DEU=Gibt den Herkunftsnamen an, der diesem Posten zugeordnet ist.;
                            ENU=Specifies the source name associated with this entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Name" }
 
     { 8   ;2   ;Field     ;
@@ -58,6 +62,7 @@
                            ENU=Customized Changes Exist];
                 ToolTipML=[DEU=Gibt an, dass dieser Posten den Basiskalender verwendet hat, um einen spezifischen Kalender anzulegen.;
                            ENU=Specifies that this entry has used the base calendar to create a customized calendar.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customized Changes Exist" }
 
     { 1900000007;0;Container;

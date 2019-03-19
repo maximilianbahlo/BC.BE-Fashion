@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
       MatrixType@1011 : 'Version,Item';
       MultiLevel@1012 : Boolean;
 
+    [External]
     PROCEDURE FindRecord@2(Which@1000 : Text[30];VAR ComponentList2@1001 : Record 99000788) : Boolean;
     BEGIN
       ComponentList := ComponentList2;
@@ -43,6 +44,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE NextRecord@3(Steps@1000 : Integer;VAR ComponentList2@1001 : Record 99000788) : Integer;
     VAR
       CurrentSteps@1002 : Integer;
@@ -54,6 +56,7 @@
       EXIT(CurrentSteps);
     END;
 
+    [External]
     PROCEDURE GetComponentNeed@9(No@1000 : Code[20];VariantCode@1001 : Code[10];ID@1002 : Code[20]) : Decimal;
     BEGIN
       ComponentEntry.SETRANGE("Item No.",No);
@@ -65,6 +68,7 @@
       EXIT(ComponentEntry.Quantity);
     END;
 
+    [External]
     PROCEDURE CompareTwoItems@6(Item1@1000 : Record 27;Item2@1001 : Record 27;CalcDate@1002 : Date;NewMultiLevel@1003 : Boolean;VAR VersionCode1@1004 : Code[20];VAR VersionCode2@1005 : Code[20];VAR UnitOfMeasure1@1006 : Code[10];VAR UnitOfMeasure2@1007 : Code[10]);
     BEGIN
       GlobalCalcDate := CalcDate;
@@ -111,6 +115,7 @@
           Item2,Item2."Base Unit of Measure"));
     END;
 
+    [External]
     PROCEDURE BOMMatrixFromBOM@4(ProdBOM@1000 : Record 99000771;NewMultiLevel@1001 : Boolean);
     BEGIN
       ComponentList.DELETEALL;

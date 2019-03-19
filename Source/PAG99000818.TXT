@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -48,6 +48,9 @@
       { 3       ;3   ;Action    ;
                       CaptionML=[DEU=Ereignis;
                                  ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Manufacturing;
                       Image=Event;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByEvent);
@@ -56,6 +59,9 @@
       { 70      ;3   ;Action    ;
                       CaptionML=[DEU=Periode;
                                  ENU=Period];
+                      ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
+                      ApplicationArea=#Manufacturing;
                       Image=Period;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByPeriod);
@@ -64,6 +70,9 @@
       { 71      ;3   ;Action    ;
                       CaptionML=[DEU=Variante;
                                  ENU=Variant];
+                      ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Advanced;
                       Image=ItemVariant;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByVariant);
@@ -73,6 +82,9 @@
                       AccessByPermission=TableData 14=R;
                       CaptionML=[DEU=Lagerort;
                                  ENU=Location];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
+                                 ENU=View the actual and projected quantity of the item per location.];
+                      ApplicationArea=#Location;
                       Image=Warehouse;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByLocation);
@@ -81,6 +93,9 @@
       { 7       ;3   ;Action    ;
                       CaptionML=[DEU=Stücklistenebene;
                                  ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
+                                 ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
+                      ApplicationArea=#Manufacturing;
                       Image=BOMLevel;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByBOM);
@@ -89,6 +104,9 @@
       { 59      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000842;
                       RunPageLink=Status=FIELD(Status),
                                   Prod. Order No.=FIELD(Prod. Order No.),
@@ -102,6 +120,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -113,6 +132,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -121,6 +143,9 @@
       { 75      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
                                  ENU=Bin Contents];
+                      ToolTipML=[DEU=Zeigt Artikel am Lagerplatz an, wenn die ausgewählte Zeile einen Lagerplatzcode enthält.;
+                                 ENU=View items in the bin if the selected line contains a bin code.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 7305;
                       RunPageView=SORTING(Location Code,Bin Code,Item No.,Variant Code);
                       RunPageLink=Location Code=FIELD(Location Code),
@@ -132,6 +157,9 @@
                       AccessByPermission=TableData 5715=R;
                       CaptionML=[DEU=&Ersatzartikel auswählen;
                                  ENU=&Select Item Substitution];
+                      ToolTipML=[DEU=Wählt einen anderen Artikel aus, der anstelle des ursprünglichen Artikels gehandelt werden soll, falls dieser nicht verfügbar ist.;
+                                 ENU=Select another item that has been set up to be traded instead of the original item if it is unavailable.];
+                      ApplicationArea=#Manufacturing;
                       Image=SelectItemSubstitution;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
@@ -146,6 +174,9 @@
       { 77      ;2   ;Action    ;
                       CaptionML=[DEU=Einlagerungs-/Kommissionierzeilen/Umlagerungszeilen;
                                  ENU=Put-away/Pick Lines/Movement Lines];
+                      ToolTipML=[DEU=Zeigt die Liste der laufenden Lagereinlagerungen, Kommissionierungen oder Umlagerungen für den Auftrag an.;
+                                 ENU=View the list of ongoing inventory put-aways, picks, or movements for the order.];
+                      ApplicationArea=#Warehouse;
                       RunObject=Page 5785;
                       RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.,Source Subline No.,Unit of Measure Code,Action Type,Breakbulk No.,Original Breakbulk);
                       RunPageLink=Source Type=CONST(5407),
@@ -164,6 +195,9 @@
                       Name=Reserve;
                       CaptionML=[DEU=Re&servieren;
                                  ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert die erforderliche Menge in der Belegzeile, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Reserve the quantity that is required on the document line that you opened this window for.];
+                      ApplicationArea=#Manufacturing;
                       Image=Reserve;
                       OnAction=BEGIN
                                  IF Status IN [Status::Simulated,Status::Planned] THEN
@@ -177,6 +211,9 @@
                       Name=OrderTracking;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#Manufacturing;
                       Image=OrderTracking;
                       OnAction=VAR
                                  TrackingForm@1001 : Page 99000822;
@@ -189,6 +226,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -212,6 +252,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der eine Komponente in der FA-Komponentenübersicht ist.;
                            ENU=Specifies the number of the item that is a component in the production order component list.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Item No.";
                 OnValidate=BEGIN
                              ItemNoOnAfterValidate;
@@ -219,30 +260,35 @@
                             }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode an, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Specifies the variant code when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 65  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Fälligkeit zusammen in einem als "Fällkeitsdatum/-zeit" bezeichneten Format an.;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Fälligkeit zusammen in einem als "Fälligkeitsdatum/-zeit" bezeichneten Format an.;
                            ENU=Specifies the due date and the due time, which are combined in a format called "due date-time".];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Due Date-Time";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt das Datum aus dem Startdatum in der der Komponente zugeordneten Fertigungsauftragszeile.;
-                           ENU=Copies the date from the Starting Date on the production order line associated with the component.];
+                ToolTipML=[DEU=Gibt das Datum an, an dem der gefertigte Artikel verfügbar sein muss. Das Datum wird aus dem Kopf des Fertigungsauftrags kopiert.;
+                           ENU=Specifies the date when the produced item must be available. The date is copied from the header of the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Due Date" }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt die Beschreibung aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the description from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies a description of the item on the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ausschuss in Prozent an, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Specifies the scrap percentage when you calculate the production order.];
+                ToolTipML=[DEU=Gibt den Prozentsatz des Artikels an, den Sie als Ausschuss im Fertigungsvorgang erwarten.;
+                           ENU=Specifies the percentage of the item that you expect to be scrapped in the production process.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap %";
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -251,8 +297,9 @@
                             }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Wenn Sie den Fertigungsauftrag berechnen, wird die Berechnungsformel aus dem entsprechenden Feld in der Fertigungsstückliste kopiert.;
-                           ENU=Copies the calculation formula from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt an, wie das Feld "Menge" berechnet wird.;
+                           ENU=Specifies how to calculate the Quantity field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Calculation Formula";
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -261,8 +308,9 @@
                             }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Länge einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the length of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Length;
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -271,8 +319,9 @@
                             }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Breite einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the width of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Width;
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -281,8 +330,9 @@
                             }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt das Gewicht einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the weight of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Weight;
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -291,8 +341,9 @@
                             }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Tiefe einer Artikeleinheit im Rahmen der angegebenen Maßeinheit an.;
+                           ENU=Specifies the depth of one item unit when measured in the specified unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Depth;
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -301,8 +352,9 @@
                             }
 
     { 46  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente benötigt werden, um den übergeordneten Artikel herzustellen.;
+                           ENU=Specifies how many units of the component are required to produce the parent item.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Quantity per";
                 OnValidate=BEGIN
                              QuantityperOnAfterValidate;
@@ -312,6 +364,7 @@
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
                            ENU=Specifies how many units of this item have been reserved.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Reserved Quantity";
                 Visible=FALSE;
                 OnDrillDown=BEGIN
@@ -321,8 +374,9 @@
                              }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Code aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the code from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit of Measure Code";
                 OnValidate=BEGIN
                              UnitofMeasureCodeOnAfterValida;
@@ -330,33 +384,39 @@
                             }
 
     { 62  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie der Verbrauch der Komponente manuell oder automatisch gebucht (geleert) wird.;
-                           ENU=Specifies how consumption of the component is manually or automatically posted (flushed).];
+                ToolTipML=[DEU=Gibt an, wie der Verbrauch des Artikels (Komponente) berechnet und in Produktionsprozessen abgewickelt wird. Manuell: Geben Sie den Verbrauch manuell in das Verbrauchs Buch.-Blatt ein, und buchen Sie ihn. Vorwärts: Bucht den Verbrauch automatisch entsprechend den Fertigungsauftragskomponentenzeilen zu Beginn des ersten Arbeitsgangs. Rückwärts: Berechnet und bucht automatisch den Verbrauch entsprechend den Fertigungsauftragskomponentenzeilen am Ende des Fertigungsauftrags. Kommiss. + Vorwärts/Kommiss. + Rückwärts: Variationen mit Logistik.;
+                           ENU=Specifies how consumption of the item (component) is calculated and handled in production processes. Manual: Enter and post consumption in the consumption journal manually. Forward: Automatically posts consumption according to the production order component lines when the first operation starts. Backward: Automatically calculates and posts consumption according to the production order component lines when the production order is finished. Pick + Forward / Pick + Backward: Variations with warehousing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Flushing Method" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Komponente an, die voraussichtlich während der Fertigung der Menge in dieser Zeile verbraucht wird.;
                            ENU=Specifies the quantity of the component expected to be consumed during the production of the quantity on this line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Expected Quantity" }
 
     { 42  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Restmenge der Komponente an, die während der Fertigung der Menge in der Fertigungsauftragszeile verbraucht werden soll.;
-                           ENU=Specifies the remaining quantity of the component to be consumed during the production of the quantity on the production order line.];
+                ToolTipML=[DEU=Gibt die Differenz zwischen geplanter Menge und fertig gestellter Menge an oder Null, wenn die fertig gestellte Menge größer als die Restmenge ist.;
+                           ENU=Specifies the difference between the finished and planned quantities, or zero if the finished quantity is greater than the remaining quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Remaining Quantity" }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Dimensionswertcode aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the dimension value code from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Dimensionswertcode aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the dimension value code from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 300 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[3];
                 CaptionClass='1,2,3';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
@@ -369,6 +429,7 @@
                             }
 
     { 302 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[4];
                 CaptionClass='1,2,4';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
@@ -381,6 +442,7 @@
                             }
 
     { 304 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[5];
                 CaptionClass='1,2,5';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
@@ -393,6 +455,7 @@
                             }
 
     { 306 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[6];
                 CaptionClass='1,2,6';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
@@ -405,6 +468,7 @@
                             }
 
     { 308 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[7];
                 CaptionClass='1,2,7';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
@@ -417,6 +481,7 @@
                             }
 
     { 310 ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
                 SourceExpr=ShortcutDimCode[8];
                 CaptionClass='1,2,8';
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
@@ -431,12 +496,14 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Verbindung an, wenn Sie den Fertigungsauftrag berechnen.;
                            ENU=Specifies the routing link code when you calculate the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing Link Code";
                 Visible=FALSE }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Lagerortcode aus dem entsprechenden Feld in der Fertigungsauftragszeile.;
-                           ENU=Copies the location code from the corresponding field on the production order line.];
+                ToolTipML=[DEU=Gibt den Lagerort der Komponente an. Kopiert den Lagerortcode aus dem entsprechenden Feld der Fertigungsauftragszeile.;
+                           ENU=Specifies the location where the component is stored. Copies the location code from the corresponding field on the production order line.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 OnValidate=BEGIN
@@ -447,60 +514,70 @@
     { 73  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Komponente eingelagert werden soll, bevor sie verbraucht wird.;
                            ENU=Specifies the bin in which the component is to be placed before it is consumed.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Betrag aus dem entsprechenden Feld auf der Artikelkarte der Komponente.;
-                           ENU=Copies the amount from the corresponding field on the component's item card.];
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit Cost";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
-                ToolTipML=[DEU=Berechnet der Betrag als Einstandspreis multipliziert mit der Menge.;
-                           ENU=Calculates the amount as the Unit Cost multiplied by the Quantity.];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag in der Zeile durch Multiplizieren des Einstandspreises mit der Menge an.;
+                           ENU=Specifies the total cost on the line by multiplying the unit cost by the quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Cost Amount";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Positionscode aus der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the position code from the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Stückliste an.;
+                           ENU=Specifies the position of the component on the bill of material.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Position;
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Positionscode aus der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the position code from the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Komponentenposition in der Stückliste an. Sie wird aus der Fertigungsstückliste kopiert, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Specifies the components position in the BOM. It is copied from the production BOM when you calculate the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Position 2";
                 Visible=FALSE }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt den Positionscode aus der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the position code from the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt eine dritte Referenznummer für die Komponentenposition in der Stückliste an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
+                           ENU=Specifies the third reference number for the component position on a bill of material, such as the alternate position number of a component on a print card.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Position 3";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
-                ToolTipML=[DEU=Übernimmt die Vorlaufzeitverschiebung aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
-                           ENU=Copies the lead-time offset from the corresponding field in the production BOM when you calculate the production order.];
+                ToolTipML=[DEU=Gibt die Vorlaufzeitverschiebung für die Komponentenzeile an. Sie wird aus dem entsprechenden Feld in der Fertigungsstückliste kopiert, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Specifies the lead-time offset for the component line. It is copied from the corresponding field in the production BOM when you calculate the production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Lead-Time Offset";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, den Sie für die Komponentenzeile kommissioniert haben.;
                            ENU=Specifies the quantity of the item you have picked for the component line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Qty. Picked";
                 Visible=FALSE }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge des Artikels an, den Sie für die Komponentenzeile kommissioniert haben.;
                            ENU=Specifies the quantity of the item you have picked for the component line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Qty. Picked (Base)";
                 Visible=FALSE }
 
     { 78  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Ersatzartikel für den Artikel in der FA-Komponente verfügbar ist.;
                            ENU=Specifies if an item substitute is available for the production order component.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Substitution Available" }
 
     { 1900000007;0;Container;

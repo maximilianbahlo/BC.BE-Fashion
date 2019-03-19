@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,21 +81,25 @@
       ReportNotFoundErr@1004 : TextConst 'DEU=Bericht %1 existiert nicht.;ENU=Report %1 does not exist.';
       ShowReportID@1005 : Boolean;
 
+    [External]
     PROCEDURE SetReportID@4(NewReportID@1000 : Integer);
     BEGIN
       ReportID := NewReportID;
     END;
 
+    [External]
     PROCEDURE SelectedReportID@1() : Integer;
     BEGIN
       EXIT(ReportID);
     END;
 
+    [External]
     PROCEDURE SelectedAddWordLayot@2() : Boolean;
     BEGIN
       EXIT(AddWord);
     END;
 
+    [External]
     PROCEDURE SelectedAddRdlcLayot@3() : Boolean;
     BEGIN
       EXIT(AddRDLC);

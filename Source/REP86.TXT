@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -403,11 +403,13 @@
       LastIsAccPeriodClosingDate@1050 : Boolean;
       DocumentNo@1051 : Code[20];
 
+    [External]
     PROCEDURE SetAddCurr@2(AddCurr@1000 : Code[10]);
     BEGIN
       GLSetup."Additional Reporting Currency" := AddCurr;
     END;
 
+    [External]
     PROCEDURE IsExecuted@3() : Boolean;
     BEGIN
       EXIT(ReportIsExecuted);
@@ -429,6 +431,7 @@
           AmtRndgPrec));
     END;
 
+    [External]
     PROCEDURE IsAccountingPeriodClosingDate@5(Date@1000 : Date) : Boolean;
     VAR
       AccountingPeriod@1001 : Record 50;
@@ -455,6 +458,7 @@
       EXIT(LastIsAccPeriodClosingDate);
     END;
 
+    [External]
     PROCEDURE CheckCombination@7(CloseIncomeStmtBuffer2@1000 : Record 347);
     BEGIN
       CLEAR(GLEntry3);
@@ -479,6 +483,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertGLEntry@10(PostingDate@1000 : Date;DocumentDate@1001 : Date;DocumentType@1002 : Integer;DocumentNo@1003 : Code[20];GLAccountNo@1004 : Code[20];JnlBatchName@1005 : Code[10];ReasonCode@1006 : Code[10];AddCurrAmount@1007 : Decimal);
     BEGIN
       IF NextEntryNo = 0 THEN BEGIN
@@ -550,6 +555,7 @@
       GLReg."To Entry No." := GLEntry2."Entry No.";
     END;
 
+    [Internal]
     PROCEDURE InitializeRequest@4(NewDocumentNo@1000 : Code[20];NewRetainedEarningsGLAccNo@1001 : Code[20]);
     BEGIN
       DocumentNo := NewDocumentNo;

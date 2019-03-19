@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -163,8 +163,11 @@
       { 8   ;3   ;Field     ;
                   CaptionML=[DEU=Verkaufsart;
                              ENU=Sales Type];
+                  ToolTipML=[DEU=Gibt die Verkaufsart für die Verkaufspreisvereinbarung an. Klicken Sie auf das Feld, um die vorhandenen Verkaufsarten anzuzeigen.;
+                             ENU=Specifies the sales type for the sales price agreement. To see the existing sales types, click the field.];
                   OptionCaptionML=[DEU=Debitor,Debitorenpreisgruppe,Alle Debitoren,Kampagne;
                                    ENU=Customer,Customer Price Group,All Customers,Campaign];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToSalesType;
                   OnValidate=BEGIN
                                SalesCodeCtrlEnable := ToSalesType <> ToSalesType::"All Customers";
@@ -181,6 +184,9 @@
                   Name=SalesCodeCtrl;
                   CaptionML=[DEU=Verkaufscode;
                              ENU=Sales Code];
+                  ToolTipML=[DEU=Gibt den Code für die Verkaufsart an, der durch die Verkaufspreisvereinbarung aktualisiert wird. Klicken Sie auf das Feld, um die vorhandenen Verkaufscodes anzuzeigen.;
+                             ENU=Specifies the code for the sales type that the sales price agreement will update. To see the existing sales codes, click the field.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToSalesCode;
                   Enabled=SalesCodeCtrlEnable;
                   OnValidate=BEGIN
@@ -229,12 +235,18 @@
       { 9   ;3   ;Field     ;
                   CaptionML=[DEU=Einheitencode;
                              ENU=Unit of Measure Code];
+                  ToolTipML=[DEU=Gibt die Maßeinheit an, in der der Artikel angezeigt wird.;
+                             ENU=Specifies the unit of measure that the item is shown in.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToUnitofMeasure.Code;
                   TableRelation="Unit of Measure" }
 
       { 2   ;3   ;Field     ;
                   CaptionML=[DEU=Währungscode;
                              ENU=Currency Code];
+                  ToolTipML=[DEU=Gibt den Code für die Währung an, in der die Beträge angezeigt werden.;
+                             ENU=Specifies the code for the currency that amounts are shown in.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ToCurrency.Code;
                   TableRelation=Currency }
 
@@ -242,6 +254,9 @@
                   Name=ToStartDateCtrl;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, ab dem die Preisänderungen in Kraft treten werden.;
+                             ENU=Specifies the date when the price changes will take effect.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToStartDate;
                   Enabled=ToStartDateCtrlEnable }
 
@@ -249,18 +264,27 @@
                   Name=ToEndDateCtrl;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Datum an, bis zu dem die Preisänderungen gelten.;
+                             ENU=Specifies the date to which the price changes are valid.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=ToEndDate;
                   Enabled=ToEndDateCtrlEnable }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Nur Beträge über;
                              ENU=Only Amounts Above];
+                  ToolTipML=[DEU=Gibt den niedrigsten VK-Preis an, der geändert wird. Nur Preise, die höher als dieser Preis sind, werden geändert.;
+                             ENU=Specifies the lowest unit price that will be changed. Only prices that are higher than this price will be changed.];
+                  ApplicationArea=#Basic,#Suite;
                   DecimalPlaces=2:5;
                   SourceExpr=PriceLowerLimit }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Korrekturfaktor;
                              ENU=Adjustment Factor];
+                  ToolTipML=[DEU=Gibt einen Korrekturfaktor an, mit dem der Artikelpreis, den Sie vorschlagen möchten, multipliziert wird. Durch die Eingabe eines Korrekturfaktors können Sie die Beträge erhöhen oder verringern, die vorgeschlagen werden.;
+                             ENU=Specifies an adjustment factor to multiply the item price that you want suggested. By entering an adjustment factor, you can increase or decrease the amounts that are suggested.];
+                  ApplicationArea=#Basic,#Suite;
                   DecimalPlaces=0:5;
                   SourceExpr=UnitPriceFactor;
                   MinValue=0 }
@@ -268,12 +292,18 @@
       { 6   ;2   ;Field     ;
                   CaptionML=[DEU=Rundungsmethode;
                              ENU=Rounding Method];
+                  ToolTipML=[DEU=Gibt einen Code für die Rundungsmethode an, die auf Preise angewendet werden soll.;
+                             ENU=Specifies a code for the rounding method that you want applied to prices.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=RoundingMethod.Code;
                   TableRelation="Rounding Method" }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Neue Preise generieren;
                              ENU=Create New Prices];
+                  ToolTipML=[DEU=Gibt an, ob die Stapelverarbeitung neue Preisvorschläge generieren soll (z. B. eine neue Kombination aus Währung, Verkaufscode und Zeit). Setzen Sie kein Häkchen, wenn Sie nur bestehende Preise verändern möchten.;
+                             ENU=Specifies if you want the batch job to create new price suggestions (for example, a new combination of currency, sales code and time). Don't insert a check mark if you only want to adjust existing sales prices.];
+                  ApplicationArea=#Basic,#Suite;
                   SourceExpr=CreateNewPrices }
 
     }

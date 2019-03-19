@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE InsertRec@1(ProfileID@1001 : Code[30];PageID@1002 : Integer;PersonalizationID@1003 : Code[40];ControlGUID@1004 : Code[40];Language@1000 : Code[3];Translation@1005 : Text[250]);
     BEGIN
       INIT;

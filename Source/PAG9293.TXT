@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -41,6 +41,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Kapa&zitätsposten;
                                  ENU=Capacity Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Kapazitätsposten des betreffenden Fertigungsauftrags an. Die Kapazität wird entweder als Zeit (Laufzeit, Stillstandzeit oder Rüstzeit) oder als Menge (Ausschussmenge oder fertig gestellte Menge) erfasst.;
+                                 ENU=View the capacity ledger entries of the involved production order. Capacity is recorded either as time (run time, stop time, or setup time) or as quantity (scrap quantity or output quantity).];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 5832;
                       RunPageView=SORTING(Type,No.,Work Shift Code,Item No.,Posting Date);
                       RunPageLink=Type=CONST(Machine Center),
@@ -50,6 +53,9 @@
       { 9       ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000784;
                       RunPageView=WHERE(Table Name=CONST(Machine Center));
                       RunPageLink=No.=FIELD(No.);
@@ -57,15 +63,20 @@
       { 10      ;2   ;Action    ;
                       CaptionML=[DEU=&Auslastung;
                                  ENU=Lo&ad];
+                      ToolTipML=[DEU=Die Verfügbarkeit des Arbeitsplatzes oder der Arbeitsplatzgruppe anzeigen, einschließlich der Kapazität, der zugewiesenen Menge, der Verfügbarkeit nach Auftrag und der Auslastung der Gesamtkapazität.;
+                                 ENU=View the availability of the machine or work center, including its capacity, the allocated quantity, availability after orders, and the load in percent of its total capacity.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000889;
                       RunPageView=SORTING(No.);
                       RunPageLink=No.=FIELD(No.);
                       Image=WorkCenterLoad }
-      { 11      ;2   ;Separator  }
       { 12      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000762;
                       RunPageLink=No.=FIELD(No.),
                                   Date Filter=FIELD(Date Filter),
@@ -80,6 +91,9 @@
       { 13      ;2   ;Action    ;
                       CaptionML=[DEU=Ab&wesenheit;
                                  ENU=A&bsence];
+                      ToolTipML=[DEU="Zeigt die Arbeitstage, die nicht verfügbar sind. ";
+                                 ENU="View which working days are not available. "];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000772;
                       RunPageLink=Capacity Type=CONST(Machine Center),
                                   No.=FIELD(No.),
@@ -88,6 +102,9 @@
       { 14      ;2   ;Action    ;
                       CaptionML=[DEU=&Auftragsvorräte;
                                  ENU=Ta&sk List];
+                      ToolTipML=[DEU=Zeigt die Liste der Arbeitsgänge anzeigen, die für den Arbeitsplatz geplant sind.;
+                                 ENU=View the list of operations that are scheduled for the machine center.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000916;
                       RunPageView=SORTING(Type,No.,Starting Date);
                       RunPageLink=Type=CONST(Machine Center),
@@ -104,12 +121,18 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Berechnen;
                                  ENU=Calculate];
+                      ToolTipML=[DEU=Aktualisiert das Fenster mit allen neuen Kapazitätsposten.;
+                                 ENU=Update the window with any new capacity ledger entries.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99001045;
                       Image=Calculate }
       { 16      ;2   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Neu berechnen;
                                  ENU=Recalculate];
+                      ToolTipML=[DEU=Aktualisiert die Kalenderposten, nachdem Sie Änderungen im Betriebskalender oder in den Fehlzeiten vorgenommen haben. Die Anwendung prüft die bestehenden Kalenderposten, ob diese mit dem Betriebskalender und den Fehlzeiten übereinstimmen. Wenn diese nicht übereinstimmen, dann werden die entsprechenden Posten korrigiert.;
+                                 ENU=Update the calendar entries after you make modifications in the shop calendar or with the calendar absences. The program checks the existing calendar entries to see whether they correspond to the shop calendar and the calendar absences. If they don't correspond, the appropriate calendar is corrected.];
+                      ApplicationArea=#Manufacturing;
                       Image=Refresh;
                       OnAction=VAR
                                  CalEntry@1001 : Record 99000757;
@@ -130,17 +153,20 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die Nummer der Arbeitsplatzgruppe fest.;
-                           ENU=Specifies the number of the machine center.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Namen für den Arbeitsplatz an.;
                            ENU=Specifies a name for the machine center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Name }
 
     { 1012;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
                 CaptionClass='3,' + MATRIX_CaptionSet[1];
@@ -151,6 +177,7 @@
 
     { 1013;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
                 CaptionClass='3,' + MATRIX_CaptionSet[2];
@@ -161,6 +188,7 @@
 
     { 1014;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
                 CaptionClass='3,' + MATRIX_CaptionSet[3];
@@ -171,6 +199,7 @@
 
     { 1015;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
                 CaptionClass='3,' + MATRIX_CaptionSet[4];
@@ -181,6 +210,7 @@
 
     { 1016;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
                 CaptionClass='3,' + MATRIX_CaptionSet[5];
@@ -191,6 +221,7 @@
 
     { 1017;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
                 CaptionClass='3,' + MATRIX_CaptionSet[6];
@@ -201,6 +232,7 @@
 
     { 1018;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
                 CaptionClass='3,' + MATRIX_CaptionSet[7];
@@ -211,6 +243,7 @@
 
     { 1019;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
                 CaptionClass='3,' + MATRIX_CaptionSet[8];
@@ -221,6 +254,7 @@
 
     { 1020;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
                 CaptionClass='3,' + MATRIX_CaptionSet[9];
@@ -231,6 +265,7 @@
 
     { 1021;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
                 CaptionClass='3,' + MATRIX_CaptionSet[10];
@@ -241,6 +276,7 @@
 
     { 1022;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 CaptionClass='3,' + MATRIX_CaptionSet[11];
@@ -251,6 +287,7 @@
 
     { 1023;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 CaptionClass='3,' + MATRIX_CaptionSet[12];
@@ -261,6 +298,7 @@
 
     { 1024;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
                 CaptionClass='3,' + MATRIX_CaptionSet[13];
@@ -271,6 +309,7 @@
 
     { 1025;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
                 CaptionClass='3,' + MATRIX_CaptionSet[14];
@@ -281,6 +320,7 @@
 
     { 1026;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
                 CaptionClass='3,' + MATRIX_CaptionSet[15];
@@ -291,6 +331,7 @@
 
     { 1027;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
                 CaptionClass='3,' + MATRIX_CaptionSet[16];
@@ -301,6 +342,7 @@
 
     { 1028;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
                 CaptionClass='3,' + MATRIX_CaptionSet[17];
@@ -311,6 +353,7 @@
 
     { 1029;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
                 CaptionClass='3,' + MATRIX_CaptionSet[18];
@@ -321,6 +364,7 @@
 
     { 1030;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
                 CaptionClass='3,' + MATRIX_CaptionSet[19];
@@ -331,6 +375,7 @@
 
     { 1031;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
                 CaptionClass='3,' + MATRIX_CaptionSet[20];
@@ -341,6 +386,7 @@
 
     { 1032;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
                 CaptionClass='3,' + MATRIX_CaptionSet[21];
@@ -351,6 +397,7 @@
 
     { 1033;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
                 CaptionClass='3,' + MATRIX_CaptionSet[22];
@@ -361,6 +408,7 @@
 
     { 1034;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
                 CaptionClass='3,' + MATRIX_CaptionSet[23];
@@ -371,6 +419,7 @@
 
     { 1035;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
                 CaptionClass='3,' + MATRIX_CaptionSet[24];
@@ -381,6 +430,7 @@
 
     { 1036;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
                 CaptionClass='3,' + MATRIX_CaptionSet[25];
@@ -391,6 +441,7 @@
 
     { 1037;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
                 CaptionClass='3,' + MATRIX_CaptionSet[26];
@@ -401,6 +452,7 @@
 
     { 1038;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
                 CaptionClass='3,' + MATRIX_CaptionSet[27];
@@ -411,6 +463,7 @@
 
     { 1039;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
                 CaptionClass='3,' + MATRIX_CaptionSet[28];
@@ -421,6 +474,7 @@
 
     { 1040;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
                 CaptionClass='3,' + MATRIX_CaptionSet[29];
@@ -431,6 +485,7 @@
 
     { 1041;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
                 CaptionClass='3,' + MATRIX_CaptionSet[30];
@@ -441,6 +496,7 @@
 
     { 1042;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
                 CaptionClass='3,' + MATRIX_CaptionSet[31];
@@ -451,6 +507,7 @@
 
     { 1043;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Manufacturing;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
                 CaptionClass='3,' + MATRIX_CaptionSet[32];
@@ -466,7 +523,7 @@
       MatrixRecords@1000 : ARRAY [32] OF Record 2000000007;
       MATRIX_CurrentNoOfMatrixColumn@1082 : Integer;
       MATRIX_CellData@1083 : ARRAY [32] OF Decimal;
-      MATRIX_CaptionSet@1084 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1084 : ARRAY [32] OF Text[80];
 
     LOCAL PROCEDURE SetDateFilter@1085(MATRIX_ColumnOrdinal@1000 : Integer);
     BEGIN
@@ -476,6 +533,7 @@
         SETRANGE("Date Filter",MatrixRecords[MATRIX_ColumnOrdinal]."Period Start",MatrixRecords[MATRIX_ColumnOrdinal]."Period End")
     END;
 
+    [Internal]
     PROCEDURE Load@1086(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 2000000007;CurrentNoOfMatrixColumns@1007 : Integer);
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);

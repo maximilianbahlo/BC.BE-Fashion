@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,NAVDACH10.00.00.18609;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -286,6 +286,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcPeriod@1(LastDate@1004 : Date;VAR NextCountingStartDate@1005 : Date;VAR NextCountingEndDate@1001 : Date;CountFrequency@1002 : Integer);
     VAR
       Calendar@1013 : Record 2000000007;
@@ -375,23 +376,27 @@
         PhysInvtCount.GET(PhysInvtCountCode);
     END;
 
+    [External]
     PROCEDURE InitFromItemJnl@2(ItemJnlLine2@1000 : Record 83);
     BEGIN
       ItemJnlLine := ItemJnlLine2;
       SourceJnl := SourceJnl::ItemJnl;
     END;
 
+    [External]
     PROCEDURE InitFromWhseJnl@4(WhseJnlLine2@1000 : Record 7311);
     BEGIN
       WhseJnlLine := WhseJnlLine2;
       SourceJnl := SourceJnl::WhseJnl;
     END;
 
+    [External]
     PROCEDURE GetSortingMethod@8(VAR SortingMethod2@1000 : ' ,Item,Bin');
     BEGIN
       SortingMethod2 := SortingMethod;
     END;
 
+    [External]
     PROCEDURE UpdateSKUPhysInvtCount@12(VAR SKU@1000 : Record 5700);
     BEGIN
       WITH SKU DO BEGIN
@@ -420,6 +425,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateItemPhysInvtCount@7(VAR Item@1000 : Record 27);
     BEGIN
       WITH Item DO BEGIN
@@ -448,6 +454,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateItemSKUListPhysInvtCount@15();
     VAR
       Item@1000 : Record 27;
@@ -472,6 +479,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AddToTempItemSKUList@9(ItemNo@1000 : Code[20];LocationCode@1004 : Code[10];VariantCode@1005 : Code[10];PhysInvtCountingPeriodType@1003 : ' ,Item,SKU');
     BEGIN
       CASE PhysInvtCountingPeriodType OF
@@ -508,6 +516,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitTempItemSKUList@33();
     BEGIN
       SetHideValidationDialog(TRUE);
@@ -516,6 +525,7 @@
       TempSKU.DELETEALL;
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@7380(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -111,8 +111,8 @@
                   Name=PeriodLength;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
-                  ToolTipML=[DEU=Gibt die Länge der einzelnen Perioden an. Geben Sie für einen Monat z. B. "1M" ein.;
-                             ENU=Specifies the length of each period, for example, enter "1M" for one month.];
+                  ToolTipML=[DEU=Gibt die Periode an, für die Daten im Bericht angezeigt werden. Geben Sie z. B. "1M" für einen Monat, "30D" für 30 Tage, "3Q" für drei Quartale oder "5Y" für fünf Jahre ein.;
+                             ENU=Specifies the period for which data is shown in the report. For example, enter "1M" for one month, "30D" for thirty days, "3Q" for three quarters, or "5Y" for five years.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=PeriodLength }
 
@@ -139,6 +139,7 @@
       i@1012 : Integer;
       HideDialog@1014 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewNoOfPeriods@1000 : Integer;NewPeriodLength@1001 : DateFormula;StartingDate@1002 : Date);
     BEGIN
       NoOfPeriods := NewNoOfPeriods;
@@ -149,6 +150,7 @@
         FiscalYearStartDate := StartingDate;
     END;
 
+    [External]
     PROCEDURE HideConfirmationDialog@2(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

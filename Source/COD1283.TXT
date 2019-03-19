@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       VendorBankAccount@1007 : Record 288;
       CustomerBankAccount@1006 : Record 287;
       BankExportImportSetup@1004 : Record 1200;
+      Employee@1016 : Record 5200;
       MessageID@1005 : Text[20];
       LineNo@1002 : Integer;
     BEGIN
@@ -95,6 +96,11 @@
                   "Invoice Amount" := ABS(VendorLedgerEntry."Original Amount");
                   "Invoice Date" := VendorLedgerEntry."Document Date";
                 END;
+              END;
+            GenJnlLine."Account Type"::Employee:
+              BEGIN
+                Employee.GET(GenJnlLine."Account No.");
+                SetEmployeeAsRecipient(Employee);
               END;
           END;
 

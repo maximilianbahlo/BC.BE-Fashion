@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,53 +17,61 @@
     VAR
       PaymentRegistrationMgt@1000 : Codeunit 980;
       NoDetailedCustomerLedgerEntryForPaymentErr@1002 : TextConst 'DEU=Für die Zahlung der Rechnung wurde kein detaillierter Debitorenposten gefunden.;ENU=No Detailed Customer Ledger Entry could be found for the payment of the invoice.';
+      MarkedPaidMsg@1003 : TextConst 'DEU=Zahlung der Rechnung wurde registriert.;ENU=Invoice payment was registered.';
+      MarkedUnpaidMsg@1001 : TextConst 'DEU=Zahlungsregistrierung wurde entfernt.;ENU=Payment registration was removed.';
 
-    PROCEDURE ShowHistory@5(SalesInvoiceDocumentNo@1000 : Code[20]);
+    [External]
+    PROCEDURE ShowHistory@5(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     VAR
       O365PaymentHistoryList@1001 : Page 2118;
     BEGIN
       O365PaymentHistoryList.ShowHistory(SalesInvoiceDocumentNo);
-      O365PaymentHistoryList.RUN;
+      IF O365PaymentHistoryList.RUNMODAL <> ACTION::OK THEN
+        EXIT(FALSE);
+
+      // The returned action is OK even when X is selected: find if records have been deleted
+      EXIT(O365PaymentHistoryList.RecordDeleted);
     END;
 
-    PROCEDURE MarkAsPaid@4(SalesInvoiceDocumentNo@1000 : Code[20]);
+    [Internal]
+    PROCEDURE MarkAsPaid@4(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     VAR
       TempPaymentRegistrationBuffer@1002 : TEMPORARY Record 981;
-      SalesInvoiceHeader@1001 : Record 112;
       O365MarkAsPaid@1003 : Page 2117;
     BEGIN
-      IF NOT SalesInvoiceHeader.GET(SalesInvoiceDocumentNo) THEN
-        EXIT;
-
-      CreatePaymentRegistrationSetup;
-      TempPaymentRegistrationBuffer.PopulateTable;
-      TempPaymentRegistrationBuffer.SETRANGE("Document Type",TempPaymentRegistrationBuffer."Document Type"::Invoice);
-      TempPaymentRegistrationBuffer.SETRANGE("Document No.",SalesInvoiceDocumentNo);
-      IF NOT TempPaymentRegistrationBuffer.FINDFIRST THEN
-        EXIT; // Invoice has already been paid
-
-      TempPaymentRegistrationBuffer.VALIDATE("Payment Made",TRUE);
-      TempPaymentRegistrationBuffer.MODIFY(TRUE);
-      TempPaymentRegistrationBuffer.MODIFYALL("Limit Amount Received",TRUE);
+      IF NOT CalculatePaymentRegistrationBuffer(SalesInvoiceDocumentNo,TempPaymentRegistrationBuffer) THEN
+        EXIT(FALSE);
 
       O365MarkAsPaid.SetPaymentRegistrationBuffer(TempPaymentRegistrationBuffer);
-      IF O365MarkAsPaid.RUNMODAL = ACTION::OK THEN
+
+      IF O365MarkAsPaid.RUNMODAL = ACTION::OK THEN BEGIN
         PaymentRegistrationMgt.Post(TempPaymentRegistrationBuffer,FALSE);
+        MESSAGE(MarkedPaidMsg);
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
     END;
 
-    PROCEDURE CancelSalesInvoicePayment@3(SalesInvoiceDocumentNo@1000 : Code[20]);
+    [Internal]
+    PROCEDURE CancelSalesInvoicePayment@3(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     VAR
       TempO365PaymentHistoryBuffer@1001 : TEMPORARY Record 2105;
     BEGIN
       TempO365PaymentHistoryBuffer.FillPaymentHistory(SalesInvoiceDocumentNo,FALSE);
-      IF TempO365PaymentHistoryBuffer.ISEMPTY THEN
-        EXIT; // All payments for the invoice has already been cancelled :)
-      IF TempO365PaymentHistoryBuffer.COUNT = 1 THEN
-        CancelCustLedgerEntry(TempO365PaymentHistoryBuffer."Ledger Entry No.")
-      ELSE
-        ShowHistory(SalesInvoiceDocumentNo); // There are multiple payments, so show the history list instead and let the user specify the entries to cancel
+      CASE TempO365PaymentHistoryBuffer.COUNT OF
+        0:
+          EXIT(TRUE); // All payments for the invoice has already been cancelled :)
+        1:
+          IF TempO365PaymentHistoryBuffer.FINDFIRST THEN
+            EXIT(TempO365PaymentHistoryBuffer.CancelPayment);
+        ELSE
+          // There are multiple payments, so show the history list instead and let the user specify the entries to cancel
+          EXIT(ShowHistory(SalesInvoiceDocumentNo));
+      END;
     END;
 
+    [Internal]
     PROCEDURE CancelCustLedgerEntry@6(CustomerLedgerEntry@1004 : Integer);
     VAR
       PaymentCustLedgerEntry@1003 : Record 21;
@@ -87,26 +95,11 @@
 
       ReversalEntry.SetHideWarningDialogs;
       ReversalEntry.ReverseTransaction(PaymentCustLedgerEntry."Transaction No.");
+
+      MESSAGE(MarkedUnpaidMsg);
     END;
 
-    LOCAL PROCEDURE CreatePaymentRegistrationSetup@16();
-    VAR
-      PaymentRegistrationSetup@1000 : Record 980;
-    BEGIN
-      WITH PaymentRegistrationSetup DO BEGIN
-        IF GET(USERID) THEN
-          EXIT;
-        IF GET THEN BEGIN
-          "User ID" := USERID;
-          INSERT(TRUE);
-          COMMIT;
-          EXIT;
-        END;
-        CODEUNIT.RUN(CODEUNIT::"O365 Sales Initial Setup");
-        COMMIT;
-      END;
-    END;
-
+    [External]
     PROCEDURE GetPaymentCustLedgerEntry@1(VAR PaymentCustLedgerEntry@1001 : Record 21;SalesInvoiceDocumentNo@1002 : Code[20]) : Boolean;
     VAR
       InvoiceCustLedgerEntry@1000 : Record 21;
@@ -122,6 +115,32 @@
         EXIT(FALSE); // The invoice has not been closed
 
       EXIT(TRUE);
+    END;
+
+    PROCEDURE CalculatePaymentRegistrationBuffer@7(SalesInvoiceDocumentNo@1000 : Code[20];VAR PaymentRegistrationBuffer@1001 : Record 981) : Boolean;
+    VAR
+      SalesInvoiceHeader@1002 : Record 112;
+    BEGIN
+      // Returns whether the table has been filled
+      IF NOT SalesInvoiceHeader.GET(SalesInvoiceDocumentNo) THEN
+        EXIT(FALSE);
+
+      IF NOT CollectRemainingPayments(SalesInvoiceDocumentNo,PaymentRegistrationBuffer) THEN
+        EXIT(FALSE); // Invoice has already been paid
+
+      PaymentRegistrationBuffer.VALIDATE("Payment Made",TRUE);
+      PaymentRegistrationBuffer.VALIDATE("Limit Amount Received",TRUE);
+      PaymentRegistrationBuffer.MODIFY(TRUE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CollectRemainingPayments@159(SalesInvoiceDocumentNo@1003 : Code[20];VAR PaymentRegistrationBuffer@1002 : Record 981) : Boolean;
+    BEGIN
+      PaymentRegistrationBuffer.PopulateTable;
+      PaymentRegistrationBuffer.SETRANGE("Document Type",PaymentRegistrationBuffer."Document Type"::Invoice);
+      PaymentRegistrationBuffer.SETRANGE("Document No.",SalesInvoiceDocumentNo);
+      EXIT(PaymentRegistrationBuffer.FINDFIRST);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -28,6 +28,9 @@
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000784;
                       RunPageLink=Table Name=CONST(Routing Header),
                                   No.=FIELD(No.);
@@ -35,6 +38,9 @@
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=&Versionen;
                                  ENU=&Versions];
+                      ToolTipML=[DEU="Andere Versionen des Arbeitsplans in der Regel mit anderen Daten zu Arbeitsgängen anzeigen oder bearbeiten. ";
+                                 ENU="View or edit other versions of the routing, typically with other operations data. "];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000808;
                       RunPageLink=Routing No.=FIELD(No.);
                       Promoted=Yes;
@@ -43,6 +49,9 @@
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=Verwendung;
                                  ENU=Where-used];
+                      ToolTipML=[DEU=Zeigt eine Liste der Stücklisten an, in denen der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000782;
                       RunPageView=SORTING(Routing No.);
                       RunPageLink=Routing No.=FIELD(No.);
@@ -59,6 +68,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Arbeitsplan kopieren;
                                  ENU=Copy &Routing];
+                      ToolTipML=[DEU=Einen vorhandenen Arbeitsplan kopieren, um schnell eine ähnliche Stückliste zu erstellen.;
+                                 ENU=Copy an existing routing to quickly create a similar BOM.];
+                      ApplicationArea=#Manufacturing;
                       Promoted=Yes;
                       Image=CopyDocument;
                       PromotedCategory=Process;
@@ -75,6 +87,9 @@
       { 1906688806;1 ;Action    ;
                       CaptionML=[DEU=Arbeitsplan;
                                  ENU=Routing Sheet];
+                      ToolTipML=[DEU=Basisinformationen zu Arbeitsplänen anzeigen, zum Beispiel Weitergabemenge, Rüstzeit, Bearbeitungszeit und Zeiteinheit. Dieser Bericht zeigt die Arbeitsgänge, die in diesem Arbeitsplan ausgeführt werden, die verwendeten Arbeitsplätze oder Arbeitsplatzgruppen, das Personal, die Werkzeuge und die Beschreibung jedes Arbeitsgangs.;
+                                 ENU=View basic information for routings, such as send-ahead quantity, setup time, run time and time unit. This report shows you the operations to be performed in this routing, the work or machine centers to be used, the personnel, the tools, and the description of each operation.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Report 99000787;
                       Promoted=No;
                       Image=Report;
@@ -91,8 +106,9 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Arbeitsplans an.;
-                           ENU=Specifies the routing number.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No.";
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -103,31 +119,39 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für den Arbeitsplankopf an.;
                            ENU=Specifies a description for the routing header.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, in welcher Reihenfolge Arbeitsgänge im Arbeitsplan ausgeführt werden.;
                            ENU=Specifies in which order operations in the routing are performed.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status dieses Arbeitsplans an.;
                            ENU=Specifies the status of this routing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Status }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Suchbegriff an.;
                            ENU=Specifies a search description.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Search Description" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie an, die Sie zum Erstellen einer neuen Version dieses Arbeitsplans verwenden möchten.;
                            ENU=Specifies the number series you want to use to create a new version of this routing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Version Nos." }
 
     { 21  ;2   ;Field     ;
                 CaptionML=[DEU=Aktive Version;
                            ENU=Active Version];
+                ToolTipML=[DEU=Gibt an, ob die Arbeitsplanversion derzeit verwendet wird.;
+                           ENU=Specifies if the routing version is currently being used.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=ActiveVersionCode;
                 Editable=FALSE;
                 OnLookup=VAR
@@ -143,6 +167,7 @@
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Arbeitsplankarte zuletzt geändert wurde.;
                            ENU=Specifies when the routing card was last modified.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Last Date Modified";
                 OnValidate=BEGIN
                              LastDateModifiedOnAfterValidat;
@@ -151,9 +176,11 @@
 
     { 7   ;1   ;Part      ;
                 Name=RoutingLine;
+                ApplicationArea=#Manufacturing;
                 SubPageLink=Routing No.=FIELD(No.),
                             Version Code=CONST();
-                PagePartID=Page99000765 }
+                PagePartID=Page99000765;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -70,8 +70,11 @@
                       RunPageLink=Opportunity No.=FIELD(No.);
                       Image=PostponedInteractions }
       { 37      ;2   ;Action    ;
-                      CaptionML=[DEU=Aufga&ben;
-                                 ENU=T&o-dos];
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt alle Marketingaufgaben an, die die Verkaufschance betreffen.;
+                                 ENU=View all marketing tasks that involve the opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
                       RunObject=Page 5096;
                       RunPageView=SORTING(Opportunity No.);
                       RunPageLink=Opportunity No.=FIELD(No.),
@@ -80,8 +83,9 @@
       { 42      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5072;
                       RunPageLink=Table Name=CONST(Opportunity),
                                   No.=FIELD(No.);
@@ -97,8 +101,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Verkaufschance an.;
-                           ENU=Specifies the number of the opportunity.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
@@ -138,6 +142,7 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Unternehmens an, das mit dieser Verkaufschance verknüpft ist.;
                            ENU=Specifies the number of the company that is linked to this opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Contact Company No.";
                 Visible=FALSE }
 
@@ -151,6 +156,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des für die Verkaufschance verantwortlichen Verkäufers an.;
                            ENU=Specifies the code of the salesperson that is responsible for the opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Salesperson Code" }
 
     { 16  ;2   ;Field     ;
@@ -162,6 +168,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkaufsprozesses an, mit dem die Verkaufschance verknüpft ist.;
                            ENU=Specifies the code of the sales cycle that the opportunity is linked to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Cycle Code";
                 Visible=FALSE }
 
@@ -174,16 +181,19 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der diese Verkaufschance verknüpft ist.;
                            ENU=Specifies the number of the campaign to which this opportunity is linked.];
+                ApplicationArea=#RelationshipMgmt;
                 SourceExpr="Campaign No." }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Verkaufsbelegs an (Angebot, Auftrag, gebuchte Rechnung). Die Kombination aus Verkaufsbelegnr. und Verkaufsbelegart gibt an, welcher Verkaufsbeleg der Verkaufschance zugewiesen ist.;
                            ENU=Specifies the type of the sales document (Quote, Order, Posted Invoice). The combination of Sales Document No. and Sales Document Type specifies which sales document is assigned to the opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Document Type" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Verkaufsbelegs an, der für diese Verkaufschance erstellt wurde.;
                            ENU=Specifies the number of the sales document that has been created for this opportunity.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Document No.";
                 LookupPageID=Sales Quote }
 

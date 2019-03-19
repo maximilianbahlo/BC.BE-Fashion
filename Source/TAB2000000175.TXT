@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -26,6 +26,8 @@
                                                               ENU=User Format ID] }
     { 6   ;   ;User Time Zone      ;Text32        ;CaptionML=[DEU=Zeitzone Benutzer;
                                                               ENU=User Time Zone] }
+    { 7   ;   ;User App ID         ;Text20        ;CaptionML=[DEU=Benutzer-App-ID;
+                                                              ENU=User App ID] }
     { 10  ;   ;Company             ;Text30        ;TableRelation=Company.Name;
                                                    CaptionML=[DEU=Mandant;
                                                               ENU=Company] }

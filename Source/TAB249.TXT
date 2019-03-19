@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,9 +21,9 @@
                                                    NotBlank=Yes }
     { 3   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
-                                                   OptionCaptionML=[DEU=Debitor,Kreditor,Kontakt;
-                                                                    ENU=Customer,Vendor,Contact];
-                                                   OptionString=Customer,Vendor,Contact }
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor,Kontakt,Firmeninformationen;
+                                                                    ENU=Customer,Vendor,Contact,Company Information];
+                                                   OptionString=Customer,Vendor,Contact,Company Information }
     { 4   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
                                                                  ELSE IF (Account Type=CONST(Vendor)) Vendor;
                                                    CaptionML=[DEU=Kontonr.;
@@ -53,6 +53,14 @@
                                                               ENU=Verified Address] }
     { 13  ;   ;Verified Date       ;DateTime      ;CaptionML=[DEU=Verifiziertes Datum;
                                                               ENU=Verified Date] }
+    { 14  ;   ;Request Identifier  ;Text200       ;CaptionML=[DEU=Anfrage-ID;
+                                                              ENU=Request Identifier] }
+    { 15  ;   ;Verified Street     ;Text50        ;CaptionML=[DEU=Bestätigte Straße;
+                                                              ENU=Verified Street] }
+    { 16  ;   ;Verified Postcode   ;Text20        ;CaptionML=[DEU=Bestätigte Postleitzahl;
+                                                              ENU=Verified Postcode] }
+    { 17  ;   ;Verified City       ;Text30        ;CaptionML=[DEU=Bestätigter Ort;
+                                                              ENU=Verified City] }
   }
   KEYS
   {
@@ -65,6 +73,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetCountryCode@2() : Code[10];
     VAR
       CompanyInformation@1000 : Record 79;
@@ -81,6 +90,7 @@
       EXIT(CountryRegion."EU Country/Region Code");
     END;
 
+    [External]
     PROCEDURE GetVATRegNo@12() : Code[20];
     VAR
       VatRegNo@1000 : Code[20];
@@ -90,6 +100,15 @@
       IF STRPOS(VatRegNo,UPPERCASE(GetCountryCode)) = 1 THEN
         VatRegNo := DELSTR(VatRegNo,1,STRLEN(GetCountryCode));
       EXIT(VatRegNo);
+    END;
+
+    PROCEDURE InitVATRegLog@40(VAR VATRegistrationLog@1000 : Record 249;CountryCode@1001 : Code[10];AcountType@1002 : Option;AccountNo@1003 : Code[20];VATRegNo@1004 : Text[20]);
+    BEGIN
+      VATRegistrationLog.INIT;
+      VATRegistrationLog."Account Type" := AcountType;
+      VATRegistrationLog."Account No." := AccountNo;
+      VATRegistrationLog."Country/Region Code" := CountryCode;
+      VATRegistrationLog."VAT Registration No." := VATRegNo;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,12 +20,21 @@
                 BEGIN
                   DimSelectionBuf.CompareDimText(3,REPORT::"Export Consolidation",'',ColumnDim,Text007);
                   ServerFileName := FileMgt.ServerTempFileName('xml');
+                  IsWebClient;
                 END;
 
     OnPostReport=VAR
                    FileManagement@1000 : Codeunit 419;
                  BEGIN
-                   FileManagement.DownloadToFile(ServerFileName,ClientFileName);
+                   IF IsWebClient THEN BEGIN
+                     IF FileFormat = FileFormat::"Version 4.00 or Later (.xml)" THEN
+                       ClientFileName := ClientFileName + '.xml'
+                     ELSE
+                       ClientFileName := ClientFileName + '.txt';
+
+                     FileManagement.DownloadHandler(ServerFileName,'','','',ClientFileName);
+                   END ELSE
+                     FileManagement.DownloadToFile(ServerFileName,ClientFileName);
                  END;
 
   }
@@ -257,22 +266,31 @@
                   Name=FileFormat;
                   CaptionML=[DEU=Dateiformat;
                              ENU=File Format];
+                  ToolTipML=[DEU=Gibt das Dateiformat an, das für die Konsolidierung verwendet werden soll. Falls die Muttergesellschaft, die die Konsolidierung durchführt, auch mit Dynamics NAV 4.0 oder höheren Versionen arbeitet, wählen Sie das XML-Format. Anderenfalls wählen Sie das TXT-Format.;
+                             ENU=Specifies the file format that you want to use for the consolidation. If the parent company that will perform the consolidation also has Dynamics NAV 4.0 or later versions, select the .xml format. Otherwise, select the .txt format.];
                   OptionCaptionML=[DEU=Version 4.00 oder höher (.xml),Version 3.70 oder früher (.txt);
                                    ENU=Version 4.00 or Later (.xml),Version 3.70 or Earlier (.txt)];
+                  ApplicationArea=#Suite;
                   SourceExpr=FileFormat }
 
       { 1   ;2   ;Field     ;
                   Name=ClientFileNameControl;
                   CaptionML=[DEU=Dateiname;
                              ENU=File Name];
+                  ToolTipML=[DEU=Gibt den Namen der aus einem Konzernmandanten in einen Konsolidierungsmandanten zu exportierenden Daten an.;
+                             ENU=Specifies the name of the file to be exported from a business unit to a consolidated company.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ClientFileName;
                   OnAssistEdit=VAR
                                  FileManagement@1000 : Codeunit 419;
                                BEGIN
-                                 IF FileFormat = FileFormat::"Version 4.00 or Later (.xml)" THEN
-                                   ClientFileName := FileManagement.SaveFileDialog(Text011,ClientFileName,FileManagement.GetToFilterText('','.xml'))
-                                 ELSE
-                                   ClientFileName := FileManagement.SaveFileDialog(Text008,ClientFileName,FileManagement.GetToFilterText('','.txt'));
+                                 IF NOT IsWebClient THEN BEGIN
+                                   IF FileFormat = FileFormat::"Version 4.00 or Later (.xml)" THEN
+                                     ClientFileName := FileManagement.SaveFileDialog(Text011,ClientFileName,FileManagement.GetToFilterText('','.xml'))
+                                   ELSE
+                                     ClientFileName := FileManagement.SaveFileDialog(Text008,ClientFileName,FileManagement.GetToFilterText('','.txt'));
+                                 END ELSE
+                                   ERROR(EnterFileNameErr);
                                END;
                                 }
 
@@ -284,6 +302,9 @@
                   Name=StartDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum in der Periode an, ab dem Posten exportiert werden sollen. Bei einem Ultimodatum müssen Startdatum und Enddatum identisch sein.;
+                             ENU=Specifies the first date in the period from which entries will be exported. If you use a closing date, the starting date and ending date must be the same.];
+                  ApplicationArea=#Suite;
                   ClosingDates=Yes;
                   SourceExpr=ConsolidStartDate }
 
@@ -291,6 +312,9 @@
                   Name=EndDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum in der Periode an, bis zu dem die Posten exportiert werden sollen.;
+                             ENU=Specifies the last date in the period from which entries will be exported.];
+                  ApplicationArea=#Suite;
                   ClosingDates=Yes;
                   SourceExpr=ConsolidEndDate }
 
@@ -301,6 +325,9 @@
       { 5   ;3   ;Field     ;
                   CaptionML=[DEU=Dimensionen kopieren;
                              ENU=Copy Dimensions];
+                  ToolTipML=[DEU=Gibt an, ob die Posten beim Transfer nach Dimensionen klassifiziert werden sollen.;
+                             ENU=Specifies if you want the entries to be classified by dimensions when they are transferred.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ColumnDim;
                   Editable=FALSE;
                   OnAssistEdit=BEGIN
@@ -311,6 +338,9 @@
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Übergeordneter Währungscode;
                              ENU=Parent Currency Code];
+                  ToolTipML=[DEU=Gibt den Währungscode der Firma an, die die Konsolidierung durchführt.;
+                             ENU=Specifies the currency code of the company that will perform the consolidation.];
+                  ApplicationArea=#Suite;
                   SourceExpr=ParentCurrencyCode;
                   TableRelation=Currency }
 
@@ -349,6 +379,7 @@
       GLSetup@1038 : Record 98;
       DimBufMgt@1022 : Codeunit 411;
       Consolidate@1035 : Codeunit 432;
+      FileManagement@1039 : Codeunit 419;
       Window@1023 : Dialog;
       GLEntryFile@1024 : File;
       ServerFileName@1025 : Text;
@@ -361,6 +392,7 @@
       ParentCurrencyCode@1032 : Code[10];
       Text011@1033 : TextConst 'DEU=In XML-Datei exportieren;ENU=Export to XML File';
       ClientFileName@1040 : Text;
+      EnterFileNameErr@1034 : TextConst 'DEU=Geben Sie einen Dateinamen ein.;ENU=Enter a file name.';
 
     LOCAL PROCEDURE WriteFile@1(VAR GLEntry2@1000 : Record 17;VAR DimBuf@1001 : Record 360);
     VAR
@@ -466,10 +498,16 @@
         TransferPerDay := TransferPerDayReq;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewFileFormat@1000 : Option;NewFileName@1001 : Text);
     BEGIN
       FileFormat := NewFileFormat;
       ClientFileName := NewFileName;
+    END;
+
+    LOCAL PROCEDURE IsWebClient@4() : Boolean;
+    BEGIN
+      EXIT(FileManagement.IsWebClient);
     END;
 
     BEGIN

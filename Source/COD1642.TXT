@@ -2,21 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    TableNo=1610;
     OnRun=BEGIN
-            AddinManifestManagement.UploadDefaultManifestText(Rec,ManifestText);
-            AddinManifestManagement.SetCommonManifestItems(Rec);
-            SetupUrl(Rec);
-            SetupResourceImages(Rec);
-            SetupResourceUrls(Rec);
-            SetupResourceStrings(Rec);
-            AddinManifestManagement.RemovePrefix(Rec);
           END;
 
   }
@@ -35,108 +27,127 @@
       NewDocButtonTooltipTxt@1010 : TextConst '@@@="%1 = document type (sales quote, purchase credit memo, etc.); %2 = Application name";DEU=Erstellt einen neuen %1 in %2.;ENU=Creates a new %1 in %2.';
       NewDocSuperTipTxt@1011 : TextConst '@@@="%1 = document type (sales quote, purchase credit memo, etc.)";DEU=Neuen %1 erstellen;ENU=Create new %1';
       NewDocSuperTipDescTxt@1012 : TextConst '@@@="%1 = document type (sales quote, purchase credit memo, etc.); %2 = Application name";DEU=Erstellt einen neuen %1 für diesen Kontakt in %2.;ENU=Creates a new %1 for this contact in %2.';
-      AddinDescriptionTxt@1009 : TextConst 'DEU=Zeigt Debitoren-/Kreditoreninformationen direkt in Outlook-Nachrichten an.;ENU=Provides customer/vendor information directly within Outlook messages.';
+      AddinNameTxt@1017 : TextConst 'DEU=Kontaktinformationen;ENU=Contact Insights';
+      AddinDescriptionTxt@1009 : TextConst 'DEU=Zeigt Debitoren und Kreditoreninformationen direkt in Outlook-Nachrichten an.;ENU=Provides customer and vendor information directly within Outlook messages.';
       ManifestVersionTxt@1013 : TextConst '@@@={Locked};DEU=1.2.0.0;ENU=1.2.0.0';
       PermissionManager@1014 : Codeunit 9002;
+      AppIdTxt@1016 : TextConst '@@@={Locked};DEU=cfca30bd-9846-4819-a6fc-56c89c5aae96;ENU=cfca30bd-9846-4819-a6fc-56c89c5aae96';
       BrandingFolderTxt@1015 : TextConst '@@@={Locked};DEU=ProjectMadeira/;ENU=ProjectMadeira/';
 
-    LOCAL PROCEDURE SetupUrl@1(VAR OfficeAddin@1002 : Record 1610);
+    LOCAL PROCEDURE SetupUrl@1001(VAR ManifestText@1002 : Text);
     VAR
-      OfficeHostType@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
+      OfficeHostType@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
       AddinURL@1000 : Text;
     BEGIN
-      AddinURL := AddinManifestManagement.ConstructURL(OfficeHostType.OutlookItemRead,'',OfficeAddin.Version);
-      AddinManifestManagement.SetSourceLocationNodes(OfficeAddin,AddinURL,0);
+      AddinURL := AddinManifestManagement.ConstructURL(OfficeHostType.OutlookItemRead,'',ManifestVersionTxt);
+      AddinManifestManagement.SetSourceLocationNodes(ManifestText,AddinURL,0);
 
-      AddinURL := AddinManifestManagement.ConstructURL(OfficeHostType.OutlookItemEdit,'',OfficeAddin.Version);
-      AddinManifestManagement.SetSourceLocationNodes(OfficeAddin,AddinURL,1);
+      AddinURL := AddinManifestManagement.ConstructURL(OfficeHostType.OutlookItemEdit,'',ManifestVersionTxt);
+      AddinManifestManagement.SetSourceLocationNodes(ManifestText,AddinURL,1);
     END;
 
-    LOCAL PROCEDURE SetupResourceImages@2(VAR OfficeAddin@1000 : Record 1610);
+    LOCAL PROCEDURE SetupResourceImages@1002(VAR ManifestText@1000 : Text);
     BEGIN
       WITH AddinManifestManagement DO BEGIN
         IF PermissionManager.SoftwareAsAService THEN BEGIN
-          SetNodeResource(OfficeAddin,'nav-icon-16',BrandingFolderTxt + 'Dyn365_16xPos.png',0);
-          SetNodeResource(OfficeAddin,'nav-icon-32',BrandingFolderTxt + 'Dyn365_32xPos.png',0);
-          SetNodeResource(OfficeAddin,'nav-icon-80',BrandingFolderTxt + 'Dyn365_80x.png',0);
+          SetNodeResource(ManifestText,'nav-icon-16',BrandingFolderTxt + 'Dyn365_16xPos.png',0);
+          SetNodeResource(ManifestText,'nav-icon-32',BrandingFolderTxt + 'Dyn365_32xPos.png',0);
+          SetNodeResource(ManifestText,'nav-icon-80',BrandingFolderTxt + 'Dyn365_80x.png',0);
         END ELSE BEGIN
-          SetNodeResource(OfficeAddin,'nav-icon-16','Dynamics-16x.png',0);
-          SetNodeResource(OfficeAddin,'nav-icon-32','Dynamics-32x.png',0);
-          SetNodeResource(OfficeAddin,'nav-icon-80','OfficeAddinLogoHigh.png',0);
+          SetNodeResource(ManifestText,'nav-icon-16','Dynamics-16x.png',0);
+          SetNodeResource(ManifestText,'nav-icon-32','Dynamics-32x.png',0);
+          SetNodeResource(ManifestText,'nav-icon-80','OfficeAddinLogoHigh.png',0);
         END;
-        SetNodeResource(OfficeAddin,'new-document-16','NewDocument_16x16.png',0);
-        SetNodeResource(OfficeAddin,'new-document-32','NewDocument_32x32.png',0);
-        SetNodeResource(OfficeAddin,'new-document-80','NewDocument_80x80.png',0);
+        SetNodeResource(ManifestText,'new-document-16','NewDocument_16x16.png',0);
+        SetNodeResource(ManifestText,'new-document-32','NewDocument_32x32.png',0);
+        SetNodeResource(ManifestText,'new-document-80','NewDocument_80x80.png',0);
 
-        SetNodeResource(OfficeAddin,'quote-16','Quote_16x16.png',0);
-        SetNodeResource(OfficeAddin,'quote-32','Quote_32x32.png',0);
-        SetNodeResource(OfficeAddin,'quote-80','Quote_80x80.png',0);
+        SetNodeResource(ManifestText,'quote-16','Quote_16x16.png',0);
+        SetNodeResource(ManifestText,'quote-32','Quote_32x32.png',0);
+        SetNodeResource(ManifestText,'quote-80','Quote_80x80.png',0);
 
-        SetNodeResource(OfficeAddin,'order-16','Order_16x16.png',0);
-        SetNodeResource(OfficeAddin,'order-32','Order_32x32.png',0);
-        SetNodeResource(OfficeAddin,'order-80','Order_80x80.png',0);
+        SetNodeResource(ManifestText,'order-16','Order_16x16.png',0);
+        SetNodeResource(ManifestText,'order-32','Order_32x32.png',0);
+        SetNodeResource(ManifestText,'order-80','Order_80x80.png',0);
 
-        SetNodeResource(OfficeAddin,'sales-invoice-16','SalesInvoice_16.png',0);
-        SetNodeResource(OfficeAddin,'sales-invoice-32','SalesInvoice_32.png',0);
-        SetNodeResource(OfficeAddin,'sales-invoice-80','SalesInvoice_80.png',0);
+        SetNodeResource(ManifestText,'sales-invoice-16','SalesInvoice_16.png',0);
+        SetNodeResource(ManifestText,'sales-invoice-32','SalesInvoice_32.png',0);
+        SetNodeResource(ManifestText,'sales-invoice-80','SalesInvoice_80.png',0);
 
-        SetNodeResource(OfficeAddin,'sales-credit-memo-16','SalesCreditMemo_16.png',0);
-        SetNodeResource(OfficeAddin,'sales-credit-memo-32','SalesCreditMemo_32.png',0);
-        SetNodeResource(OfficeAddin,'sales-credit-memo-80','SalesCreditMemo_80.png',0);
+        SetNodeResource(ManifestText,'sales-credit-memo-16','SalesCreditMemo_16.png',0);
+        SetNodeResource(ManifestText,'sales-credit-memo-32','SalesCreditMemo_32.png',0);
+        SetNodeResource(ManifestText,'sales-credit-memo-80','SalesCreditMemo_80.png',0);
 
-        SetNodeResource(OfficeAddin,'purchase-invoice-16','PurchaseInvoice_16.png',0);
-        SetNodeResource(OfficeAddin,'purchase-invoice-32','PurchaseInvoice_32.png',0);
-        SetNodeResource(OfficeAddin,'purchase-invoice-80','PurchaseInvoice_80.png',0);
+        SetNodeResource(ManifestText,'purchase-invoice-16','PurchaseInvoice_16.png',0);
+        SetNodeResource(ManifestText,'purchase-invoice-32','PurchaseInvoice_32.png',0);
+        SetNodeResource(ManifestText,'purchase-invoice-80','PurchaseInvoice_80.png',0);
 
-        SetNodeResource(OfficeAddin,'purchase-credit-memo-16','PurchaseCreditMemo_16.png',0);
-        SetNodeResource(OfficeAddin,'purchase-credit-memo-32','PurchaseCreditMemo_32.png',0);
-        SetNodeResource(OfficeAddin,'purchase-credit-memo-80','PurchaseCreditMemo_80.png',0);
+        SetNodeResource(ManifestText,'purchase-credit-memo-16','PurchaseCreditMemo_16.png',0);
+        SetNodeResource(ManifestText,'purchase-credit-memo-32','PurchaseCreditMemo_32.png',0);
+        SetNodeResource(ManifestText,'purchase-credit-memo-80','PurchaseCreditMemo_80.png',0);
       END;
     END;
 
-    LOCAL PROCEDURE SetupResourceUrls@3(VAR OfficeAddin@1000 : Record 1610);
+    LOCAL PROCEDURE SetupResourceUrls@1003(VAR ManifestText@1000 : Text);
     VAR
-      Command@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      Command@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OutlookCommand";
+      OfficeHostType@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
+      Url@1003 : Text;
     BEGIN
       WITH AddinManifestManagement DO BEGIN
-        SetNodeResource(OfficeAddin,'taskPaneUrl','',1);
-        SetNodeResource(OfficeAddin,'newSalesQuoteUrl',Command.NewSalesQuote,1);
-        SetNodeResource(OfficeAddin,'newSalesOrderUrl',Command.NewSalesOrder,1);
-        SetNodeResource(OfficeAddin,'newSalesInvoiceUrl',Command.NewSalesInvoice,1);
-        SetNodeResource(OfficeAddin,'newSalesCreditMemoUrl',Command.NewSalesCreditMemo,1);
-        SetNodeResource(OfficeAddin,'newPurchaseInvoiceUrl',Command.NewPurchaseInvoice,1);
-        SetNodeResource(OfficeAddin,'newPurchaseCrMemoUrl',Command.NewPurchaseCreditMemo,1);
-        SetNodeResource(OfficeAddin,'newPurchaseOrderUrl',Command.NewPurchaseOrder,1);
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,'',ManifestVersionTxt);
+        SetNodeResource(ManifestText,'taskPaneUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewSalesQuote,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newSalesQuoteUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewSalesOrder,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newSalesOrderUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewSalesInvoice,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newSalesInvoiceUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewSalesCreditMemo,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newSalesCreditMemoUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewPurchaseInvoice,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newPurchaseInvoiceUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewPurchaseCreditMemo,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newPurchaseCrMemoUrl',Url,1);
+
+        Url := ConstructURL(OfficeHostType.OutlookTaskPane,Command.NewPurchaseOrder,ManifestVersionTxt);
+        SetNodeResource(ManifestText,'newPurchaseOrderUrl',Url,1);
       END;
     END;
 
-    LOCAL PROCEDURE SetupResourceStrings@4(VAR OfficeAddin@1000 : Record 1610);
+    LOCAL PROCEDURE SetupResourceStrings@1004(VAR ManifestText@1000 : Text);
     VAR
       TypeIndex@1001 : Integer;
     BEGIN
       WITH AddinManifestManagement DO BEGIN
-        SetNodeResource(OfficeAddin,'groupLabel',PRODUCTNAME.SHORT,2);
-        SetNodeResource(OfficeAddin,'groupTooltip',PRODUCTNAME.SHORT,3);
-        SetNodeResource(OfficeAddin,'openPaneButtonLabel',OpenPaneButtonTxt,2);
-        SetNodeResource(OfficeAddin,'openPaneSuperTipTitle',STRSUBSTNO(OpenPaneSuperTipTxt,PRODUCTNAME.SHORT),2);
-        SetNodeResource(OfficeAddin,'openPaneButtonTooltip',STRSUBSTNO(OpenPaneButtonTooltipTxt,PRODUCTNAME.SHORT),3);
-        SetNodeResource(OfficeAddin,'openPaneSuperTipDesc',STRSUBSTNO(OpenPaneSuperTipDescriptionTxt,PRODUCTNAME.SHORT),3);
+        SetNodeResource(ManifestText,'groupLabel',PRODUCTNAME.FULL,2);
+        SetNodeResource(ManifestText,'groupTooltip',PRODUCTNAME.FULL,3);
+        SetNodeResource(ManifestText,'openPaneButtonLabel',OpenPaneButtonTxt,2);
+        SetNodeResource(ManifestText,'openPaneSuperTipTitle',STRSUBSTNO(OpenPaneSuperTipTxt,PRODUCTNAME.FULL),2);
+        SetNodeResource(ManifestText,'openPaneButtonTooltip',STRSUBSTNO(OpenPaneButtonTooltipTxt,PRODUCTNAME.FULL),3);
+        SetNodeResource(ManifestText,'openPaneSuperTipDesc',STRSUBSTNO(OpenPaneSuperTipDescriptionTxt,PRODUCTNAME.FULL),3);
 
-        SetNodeResource(OfficeAddin,'newMenuButtonLabel',NewMenuButtonTxt,2);
-        SetNodeResource(OfficeAddin,'newMenuSuperTipTitle',STRSUBSTNO(NewMenuSuperTipTxt,PRODUCTNAME.SHORT),2);
-        SetNodeResource(OfficeAddin,'newMenuButtonTooltip',STRSUBSTNO(NewMenuButtonTooltipTxt,PRODUCTNAME.SHORT),3);
-        SetNodeResource(OfficeAddin,'newMenuSuperTipDesc',STRSUBSTNO(NewMenuSuperTipDescriptionTxt,PRODUCTNAME.SHORT),3);
+        SetNodeResource(ManifestText,'newMenuButtonLabel',NewMenuButtonTxt,2);
+        SetNodeResource(ManifestText,'newMenuSuperTipTitle',STRSUBSTNO(NewMenuSuperTipTxt,PRODUCTNAME.FULL),2);
+        SetNodeResource(ManifestText,'newMenuButtonTooltip',STRSUBSTNO(NewMenuButtonTooltipTxt,PRODUCTNAME.FULL),3);
+        SetNodeResource(ManifestText,'newMenuSuperTipDesc',STRSUBSTNO(NewMenuSuperTipDescriptionTxt,PRODUCTNAME.FULL),3);
 
         FOR TypeIndex := 0 TO 6 DO BEGIN
-          SetNodeResource(OfficeAddin,ResourceId('new%1Label',TypeIndex),GetDocType(TypeIndex),2);
-          SetNodeResource(OfficeAddin,ResourceId('new%1SuperTipTitle',TypeIndex),ResourceValue(NewDocSuperTipTxt,TypeIndex),2);
-          SetNodeResource(OfficeAddin,ResourceId('new%1Tip',TypeIndex),ResourceValue(NewDocButtonTooltipTxt,TypeIndex),3);
-          SetNodeResource(OfficeAddin,ResourceId('new%1SuperTipDesc',TypeIndex),ResourceValue(NewDocSuperTipDescTxt,TypeIndex),3);
+          SetNodeResource(ManifestText,ResourceId('new%1Label',TypeIndex),GetDocType(TypeIndex),2);
+          SetNodeResource(ManifestText,ResourceId('new%1SuperTipTitle',TypeIndex),ResourceValue(NewDocSuperTipTxt,TypeIndex),2);
+          SetNodeResource(ManifestText,ResourceId('new%1Tip',TypeIndex),ResourceValue(NewDocButtonTooltipTxt,TypeIndex),3);
+          SetNodeResource(ManifestText,ResourceId('new%1SuperTipDesc',TypeIndex),ResourceValue(NewDocSuperTipDescTxt,TypeIndex),3);
         END;
       END;
     END;
 
-    LOCAL PROCEDURE GetDocType@7(TypeIndex@1000 : Integer) DocType : Text;
+    LOCAL PROCEDURE GetDocType@1007(TypeIndex@1000 : Integer) DocType : Text;
     VAR
       HyperlinkManifest@1001 : Codeunit 1643;
     BEGIN
@@ -158,7 +169,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE ResourceId@11(BaseText@1000 : Text;TypeIndex@1001 : Integer) ResourceId : Text[32];
+    LOCAL PROCEDURE ResourceId@1011(BaseText@1000 : Text;TypeIndex@1001 : Integer) ResourceId : Text[32];
     VAR
       DocType@1002 : Text;
     BEGIN
@@ -182,30 +193,90 @@
       ResourceId := COPYSTR(STRSUBSTNO(BaseText,DocType),1,32);
     END;
 
-    LOCAL PROCEDURE ResourceValue@12(BaseText@1001 : Text;TypeIndex@1000 : Integer) ResourceValue : Text;
+    LOCAL PROCEDURE ResourceValue@1012(BaseText@1001 : Text;TypeIndex@1000 : Integer) ResourceValue : Text;
     VAR
       DocType@1002 : Text;
     BEGIN
       DocType := GetDocType(TypeIndex);
-      ResourceValue := STRSUBSTNO(BaseText,LOWERCASE(DocType),PRODUCTNAME.SHORT);
+      ResourceValue := STRSUBSTNO(BaseText,LOWERCASE(DocType),PRODUCTNAME.FULL);
     END;
 
-    PROCEDURE ManifestText@5() Value : Text;
+    [EventSubscriber(Codeunit,1652,CreateDefaultAddins)]
+    LOCAL PROCEDURE OnCreateAddin@1006(VAR OfficeAddin@1000 : Record 1610);
+    BEGIN
+      IF OfficeAddin.GET(AppIdTxt) THEN
+        OfficeAddin.DELETE;
+
+      WITH AddinManifestManagement DO
+        CreateAddin(OfficeAddin,DefaultManifestText,AddinNameTxt,AddinDescriptionTxt,AppIdTxt,CODEUNIT::"Intelligent Info Manifest");
+    END;
+
+    [EventSubscriber(Codeunit,1652,OnGenerateManifest)]
+    LOCAL PROCEDURE OnGenerateManifest@1014(VAR OfficeAddin@1000 : Record 1610;VAR ManifestText@1001 : Text;CodeunitID@1002 : Integer);
+    BEGIN
+      IF NOT CanHandle(CodeunitID) THEN
+        EXIT;
+
+      ManifestText := OfficeAddin.GetDefaultManifestText;
+      AddinManifestManagement.SetCommonManifestItems(ManifestText);
+      SetupUrl(ManifestText);
+      SetupResourceImages(ManifestText);
+      SetupResourceUrls(ManifestText);
+      SetupResourceStrings(ManifestText);
+      AddinManifestManagement.RemovePrefix(ManifestText);
+    END;
+
+    [EventSubscriber(Codeunit,1652,GetAddin)]
+    LOCAL PROCEDURE OnGetAddin@1013(VAR OfficeAddin@1000 : Record 1610;CodeunitID@1001 : Integer);
+    BEGIN
+      IF CodeunitID = CODEUNIT::"Intelligent Info Manifest" THEN
+        OfficeAddin.GET(AppIdTxt);
+    END;
+
+    [EventSubscriber(Codeunit,1652,GetAddinID)]
+    LOCAL PROCEDURE OnGetAddinID@1009(VAR ID@1000 : Text;CodeunitID@1001 : Integer);
+    BEGIN
+      IF CodeunitID = CODEUNIT::"Intelligent Info Manifest" THEN
+        ID := AppIdTxt;
+    END;
+
+    [EventSubscriber(Codeunit,1652,GetAddinVersion)]
+    LOCAL PROCEDURE OnGetAddinVersion@1010(VAR Version@1000 : Text;CodeunitID@1001 : Integer);
+    BEGIN
+      IF CodeunitID = CODEUNIT::"Intelligent Info Manifest" THEN
+        Version := ManifestVersionTxt;
+    END;
+
+    [EventSubscriber(Codeunit,1652,GetManifestCodeunit)]
+    LOCAL PROCEDURE OnGetCodeunitID@1008(VAR CodeunitID@1001 : Integer;HostType@1002 : Text);
+    VAR
+      OfficeHostType@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHostType";
+    BEGIN
+      WITH OfficeHostType DO
+        IF HostType IN [OutlookItemRead,OutlookItemEdit,OutlookTaskPane,OutlookMobileApp,OutlookPopOut] THEN
+          CodeunitID := CODEUNIT::"Intelligent Info Manifest";
+    END;
+
+    LOCAL PROCEDURE CanHandle@1015(CodeunitID@1000 : Integer) : Boolean;
+    BEGIN
+      EXIT(CodeunitID = CODEUNIT::"Intelligent Info Manifest");
+    END;
+
+    LOCAL PROCEDURE DefaultManifestText@1005() Value : Text;
     BEGIN
       Value :=
         '<?xml version="1.0" encoding="utf-8"?>' +
-        '<!--Created:cbbc9d22-5cf7-4e4c-8ee9-42a772aae58a-->' +
         '<OfficeApp' +
         '  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"' +
         '  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' +
         '  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"' +
         '  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"' +
         '  xsi:type="MailApp">' +
-        '  <Id>cfca30bd-9846-4819-a6fc-56c89c5aae96</Id>' +
+        '  <Id>' + AppIdTxt + '</Id>' +
         '  <Version>' + ManifestVersionTxt + '</Version>' +
         '  <ProviderName>Microsoft</ProviderName>' +
         '  <DefaultLocale>en-US</DefaultLocale>' +
-        '  <DisplayName DefaultValue="' + AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + '" />' +
+        '  <DisplayName DefaultValue="' + AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + '" />' +
         '  <Description DefaultValue="' + AddinDescriptionTxt + '" />' +
         '  <IconUrl DefaultValue="WEBCLIENTLOCATION/Resources/Images/OfficeAddinLogo.png"/>' +
         '  <HighResolutionIconUrl DefaultValue="WEBCLIENTLOCATION/Resources/Images/OfficeAddinLogoHigh.png"/>' +
@@ -410,22 +481,7 @@
         '                        <SourceLocation resid="newPurchaseCrMemoUrl" />' +
         '                      </Action>' +
         '                    </Item>' +
-        '                    <Item id="newMenuReadItem7">' +
-        '                      <Label resid="newPurchaseOrderLabel" />' +
-        '                      <Tooltip resid="newPurchaseOrderTip" />' +
-        '                      <Supertip>' +
-        '                        <Title resid="newPurchaseOrderSuperTipTitle" />' +
-        '                        <Description resid="newPurchaseOrderSuperTipDesc" />' +
-        '                      </Supertip>' +
-        '                      <Icon>' +
-        '                        <bt:Image size="16" resid="order-16" />' +
-        '                        <bt:Image size="32" resid="order-32" />' +
-        '                        <bt:Image size="80" resid="order-80" />' +
-        '                      </Icon>' +
-        '                      <Action xsi:type="ShowTaskpane">' +
-        '                        <SourceLocation resid="newPurchaseOrderUrl" />' +
-        '                      </Action>' +
-        '                    </Item>' +
+        '' + GetPurchaseOrderMenuItem('newMenuReadItem7') +
         '                  </Items>' +
         '                </Control>' +
         '              </Group>' +
@@ -567,22 +623,7 @@
         '                        <SourceLocation resid="newPurchaseCrMemoUrl" />' +
         '                      </Action>' +
         '                    </Item>' +
-        '                    <Item id="newMenuComposeItem7">' +
-        '                      <Label resid="newPurchaseOrderLabel" />' +
-        '                      <Tooltip resid="newPurchaseOrderTip" />' +
-        '                      <Supertip>' +
-        '                        <Title resid="newPurchaseOrderSuperTipTitle" />' +
-        '                        <Description resid="newPurchaseOrderSuperTipDesc" />' +
-        '                      </Supertip>' +
-        '                      <Icon>' +
-        '                        <bt:Image size="16" resid="order-16" />' +
-        '                        <bt:Image size="32" resid="order-32" />' +
-        '                        <bt:Image size="80" resid="order-80" />' +
-        '                      </Icon>' +
-        '                      <Action xsi:type="ShowTaskpane">' +
-        '                        <SourceLocation resid="newPurchaseOrderUrl" />' +
-        '                      </Action>' +
-        '                    </Item>' +
+        '' + GetPurchaseOrderMenuItem('newMenuComposeItem7') +
         '                  </Items>' +
         '                </Control>' +
         '              </Group>' +
@@ -859,15 +900,15 @@
         '      </bt:Urls>' +
         '      <bt:ShortStrings>' +
         '        <!-- Both modes -->' +
-        '        <bt:String id="groupLabel" DefaultValue="' + AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + '"/>' +
+        '        <bt:String id="groupLabel" DefaultValue="' + AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + '"/>' +
         '' +
         '        <bt:String id="openPaneButtonLabel" DefaultValue="Contact Insights"/>' +
         '        <bt:String id="openPaneSuperTipTitle" DefaultValue="Open ' +
-        AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + ' in Outlook"/>' +
+        AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + ' in Outlook"/>' +
         '' +
         '        <bt:String id="newMenuButtonLabel" DefaultValue="New"/>' +
         '        <bt:String id="newMenuSuperTipTitle" DefaultValue="Create a new document in ' +
-        AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + '"/>' +
+        AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + '"/>' +
         '' +
         '        <bt:String id="newSalesQuoteLabel" DefaultValue="Sales Quote"/>' +
         '        <bt:String id="newSalesQuoteSuperTipTitle" DefaultValue="Create new sales quote"/>' +
@@ -891,21 +932,21 @@
         '        <bt:String id="newPurchaseOrderSuperTipTitle" DefaultValue="Create new purchase order"/>' +
         '      </bt:ShortStrings>' +
         '      <bt:LongStrings>' +
-        '        <bt:String id="groupTooltip" DefaultValue="' + AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + ' Add-in"/>' +
+        '        <bt:String id="groupTooltip" DefaultValue="' + AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + ' Add-in"/>' +
         '' +
         '        <bt:String id="openPaneButtonTooltip" DefaultValue="Opens the contact in an embedded view"/>' +
         '        <bt:String id="openPaneSuperTipDesc" DefaultValue="Opens a pane to interact with the customer or vendor"/>' +
         '' +
         '        <bt:String id="newMenuButtonTooltip" DefaultValue="Creates a new document in ' +
-        AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + '"/>' +
+        AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + '"/>' +
         '        <bt:String id="newMenuSuperTipDesc" DefaultValue="Creates a new document for the selected customer or vendor"/>' +
         '' +
         '        <bt:String id="newSalesQuoteTip" DefaultValue="Creates a new sales quote in ' +
-        AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + '" />' +
+        AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + '" />' +
         '        <bt:String id="newSalesQuoteSuperTipDesc" DefaultValue="Creates a new sales quote for the selected customer." />' +
         '' +
         '        <bt:String id="newSalesOrderTip" DefaultValue="Creates a new sales order in ' +
-        AddinManifestManagement.XMLEncode(PRODUCTNAME.SHORT) + '" />' +
+        AddinManifestManagement.XMLEncode(PRODUCTNAME.FULL) + '" />' +
         '        <bt:String id="newSalesOrderSuperTipDesc" DefaultValue="Creates a new sales order for the selected customer." />' +
         '' +
         '        <bt:String id="newSalesInvoiceTip" DefaultValue="Creates a new sales invoice" />' +
@@ -926,6 +967,30 @@
         '    </Resources>' +
         '  </vOverrides:VersionOverrides>' +
         '</OfficeApp>';
+    END;
+
+    LOCAL PROCEDURE GetPurchaseOrderMenuItem@1000(ItemId@1000 : Text[32]) ItemText : Text;
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+    BEGIN
+      IF ApplicationAreaSetup.IsSuiteEnabled THEN
+        ItemText :=
+          '                    <Item id="' + ItemId + '">' +
+          '                      <Label resid="newPurchaseOrderLabel" />' +
+          '                      <Tooltip resid="newPurchaseOrderTip" />' +
+          '                      <Supertip>' +
+          '                        <Title resid="newPurchaseOrderSuperTipTitle" />' +
+          '                        <Description resid="newPurchaseOrderSuperTipDesc" />' +
+          '                      </Supertip>' +
+          '                      <Icon>' +
+          '                        <bt:Image size="16" resid="order-16" />' +
+          '                        <bt:Image size="32" resid="order-32" />' +
+          '                        <bt:Image size="80" resid="order-80" />' +
+          '                      </Icon>' +
+          '                      <Action xsi:type="ShowTaskpane">' +
+          '                        <SourceLocation resid="newPurchaseOrderUrl" />' +
+          '                      </Action>' +
+          '                    </Item>';
     END;
 
     BEGIN

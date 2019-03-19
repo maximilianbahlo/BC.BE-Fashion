@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -70,8 +70,11 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Belegart;
                              ENU=Document Type];
+                  ToolTipML=[DEU=Gibt die Art des Servicebelegs an, den Sie kopieren möchten.;
+                             ENU=Specifies the type of service document that you want to copy.];
                   OptionCaptionML=[DEU=Angebot,Vertrag;
                                    ENU=Quote,Contract];
+                  ApplicationArea=#Service;
                   SourceExpr=DocType;
                   OnValidate=BEGIN
                                DocNo := '';
@@ -82,6 +85,9 @@
       { 8   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die Belegnummer an, aus der Sie über die Auswahl des Feldes kopieren möchten.;
+                             ENU=Specifies the document number that you want to copy from by choosing the field.];
+                  ApplicationArea=#Service;
                   SourceExpr=DocNo;
                   OnValidate=BEGIN
                                ValidateDocNo;
@@ -95,12 +101,18 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Debitorennr.;
                              ENU=Customer No.];
+                  ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                             ENU=Specifies the number of the customer.];
+                  ApplicationArea=#Service;
                   SourceExpr=FromServContractHeader."Customer No.";
                   Editable=FALSE }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Debitor Name;
                              ENU=Customer Name];
+                  ToolTipML=[DEU=Gibt den Debitorennamen aus einem Beleg an, den Sie zum Kopieren der Informationen ausgewählt haben.;
+                             ENU=Specifies the customer name from a document that you have selected to copy the information from.];
+                  ApplicationArea=#Service;
                   SourceExpr=FromServContractHeader.Name;
                   Editable=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
       Item@1001 : Record 27;
       ActualProdBOM@1002 : Record 99000771;
 
+    [External]
     PROCEDURE CalcLevels@4(Type@1000 : ' ,Item,Production BOM,Assembly';No@1001 : Code[20];Level@1002 : Integer;LevelDepth@1003 : Integer) : Integer;
     VAR
       Item2@1004 : Record 27;
@@ -107,6 +108,7 @@
       EXIT(TotalLevels);
     END;
 
+    [External]
     PROCEDURE RecalcLowerLevels@3(ProdBOMNo@1000 : Code[20];LowLevelCode@1001 : Integer;IgnoreMissingItemsOrBOMs@1002 : Boolean);
     VAR
       CompItem@1003 : Record 27;
@@ -151,6 +153,7 @@
         UNTIL ProdBOMLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RecalcAsmLowerLevels@7(ParentItemNo@1000 : Code[20];LowLevelCode@1001 : Integer;IgnoreMissingItemsOrBOMs@1002 : Boolean);
     VAR
       CompItem@1003 : Record 27;
@@ -171,6 +174,7 @@
         UNTIL BOMComp.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetRecursiveLevelsOnItem@2(VAR CompItem@1000 : Record 27;LowLevelCode@1001 : Integer;IgnoreMissingItemsOrBOMs@1002 : Boolean);
     VAR
       CompBOM@1005 : Record 99000771;
@@ -217,6 +221,7 @@
         Result := Level2;
     END;
 
+    [External]
     PROCEDURE SetActualProdBOM@5(ActualProdBOM2@1000 : Record 99000771);
     BEGIN
       ActualProdBOM := ActualProdBOM2;

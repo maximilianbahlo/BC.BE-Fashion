@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN9.02;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -15,6 +15,12 @@
     SourceTable=Table111;
     PageType=ListPart;
     AutoSplitKey=Yes;
+    OnInit=VAR
+             ApplicationAreaSetup@1008 : Record 9178;
+           BEGIN
+             IsFoundation := ApplicationAreaSetup.IsFoundationEnabled;
+           END;
+
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -26,6 +32,9 @@
       { 1903098504;2 ;Action    ;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order Tra&cking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#Advanced;
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
@@ -65,6 +74,9 @@
                       Name=Comments;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowLineComments;
@@ -74,6 +86,9 @@
                       Name=ItemTrackingEntries;
                       CaptionML=[DEU=Artikel&verfolgungsposten;
                                  ENU=Item &Tracking Entries];
+                      ToolTipML=[DEU=Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.;
+                                 ENU=View serial or lot numbers that are assigned to items.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLedger;
                       OnAction=BEGIN
                                  ShowItemTrackingLines;
@@ -83,6 +98,9 @@
                       AccessByPermission=TableData 90=R;
                       CaptionML=[DEU=Programmfertigung;
                                  ENU=Assemble-to-Order];
+                      ToolTipML=[DEU=Zeigt den verknüpften Montageauftrag an, wenn die Lieferung für einen Auftragsmontageverkauf war.;
+                                 ENU=View the linked assembly order if the shipment was for an assemble-to-order sale.];
+                      ApplicationArea=#Assembly;
                       OnAction=BEGIN
                                  ShowAsmToOrder;
                                END;
@@ -91,6 +109,9 @@
                       Name=ItemInvoiceLines;
                       CaptionML=[DEU=Artike&lrechnungszeilen;
                                  ENU=Item Invoice &Lines];
+                      ToolTipML=[DEU="Zeigt gebuchte Verkaufsrechnungszeilen für den Artikel an. ";
+                                 ENU="View posted sales invoice lines for the item. "];
+                      ApplicationArea=#Advanced;
                       Image=ItemInvoice;
                       OnAction=BEGIN
                                  PageShowItemSalesInvLines;
@@ -100,6 +121,8 @@
                       Name=DocumentLineTracking;
                       CaptionML=[DEU=&Belegzeilenverfolgung;
                                  ENU=Document &Line Tracking];
+                      ToolTipML=[DEU="Zugehörige offene, gebuchte oder archivierte Belege oder Belegzeilen anzeigen. ";
+                                 ENU="View related open, posted, or archived documents or document lines. "];
                       Image=Navigate;
                       OnAction=BEGIN
                                  ShowDocumentLineTracking;
@@ -116,17 +139,26 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type }
 
+    { 37  ;2   ;Field     ;
+                Name=FilteredTypeField;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                ToolTipML=[DEU=Gibt die Art der Transaktion an, die in der Zeile gebucht wurde.;
+                           ENU=Specifies the type of transaction that was posted with the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=FormatType;
+                Visible=IsFoundation }
+
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
-                           ENU=Specifies the number of the record.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No." }
-
-    { 5079200;2;Field     ;
-                SourceExpr="No. 2";
-                Visible=FALSE }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -136,6 +168,9 @@
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
@@ -145,26 +180,23 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079201;2;Field     ;
-                SourceExpr=Size }
-
     { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
+                           ENU=Specifies the code explaining why the item was returned.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
     { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
+                           ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
@@ -176,25 +208,28 @@
                 SourceExpr=Quantity }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Maßeinheitencode für den Artikel an.;
-                           ENU=Specifies the unit of measure code for the item.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure Code" }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits fakturiert wurden.;
-                           ENU=Specifies how many units of the item on the line have already been invoiced.];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als fakturiert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the line have been posted as invoiced.];
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Quantity Invoiced" }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der bereits gesendeten, aber noch nicht fakturierten Einheiten des Artikels in dieser Zeile an.;
-                           ENU=Specifies how many units of the item on the line have been shipped and not yet invoiced.];
+                ToolTipML=[DEU=Gibt die Menge des gelieferten Artikels an, die als geliefert, aber noch nicht als fakturiert, gebucht wurde.;
+                           ENU=Specifies the quantity of the shipped item that has been posted as shipped but that has not yet been posted as invoiced.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Qty. Shipped Not Invoiced";
                 Visible=FALSE;
@@ -208,48 +243,69 @@
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Lieferung der Bestellung aufgrund des Ergebnisses der Funktion "Lieferterminzusagen" zugesagt haben.;
+                           ENU=Specifies the date that you have promised to deliver the order, as a result of the Order Promising function.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Promised Delivery Date";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das geplante Datum an, an dem die Lieferung an die Adresse des Debitors erfolgen soll. Wenn der Kunde ein bestimmtes Lieferdatum wünscht, berechnet die Anwendung, ob die Artikel an diesem Datum zur Lieferung verfügbar sind. Sind die Artikel verfügbar, stimmt das geplante Lieferdatum mit dem gewünschten Lieferdatum überein. Andernfalls berechnet die Anwendung das Datum, an dem die Artikel zur Lieferung verfügbar sind, und fügt es in das Feld "Geplantes Lieferdatum" ein.;
+                           ENU=Specifies the planned date that the shipment will be delivered at the customer's address. If the customer requests a delivery date, the program calculates whether the items will be available for delivery on this date. If the items are available, the planned delivery date will be the same as the requested delivery date. If not, the program calculates the date that the items are available for delivery and enters this date in the Planned Delivery Date field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Planned Delivery Date" }
 
     { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, dem die Waren aus dem Lager ausgeliefert werden sollen. Wenn der Kunde ein bestimmtes Lieferdatum wünscht, berechnet die Anwendung das geplante Lieferdatum, indem die Transportzeit vom gewünschten Lieferdatum abgezogen wird. Wenn der Debitor kein Lieferdatum wünscht oder das angeforderte Lieferdatum nicht eingehalten werden kann, berechnet die Anwendung den Inhalt dieses Felds durch das Hinzufügen der Transportzeit zum Lieferdatum.;
+                           ENU=Specifies the date that the shipment should ship from the warehouse. If the customer requests a delivery date, the program calculates the planned shipment date by subtracting the shipping time from the requested delivery date. If the customer does not request a delivery date or the requested delivery date cannot be met, the program calculates the content of this field by adding the shipment time to the shipping date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Planned Shipment Date" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Verkaufslieferung gebucht wurde.;
-                           ENU=Specifies the date when the sales shipment was posted.];
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipment Date";
                 Visible=TRUE }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit zwischen der Warenlieferung aus dem Lager bis zur Auslieferung an.;
+                           ENU=Specifies how long it takes from when the items are shipped from the warehouse to when they are delivered.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipping Time";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 34  ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt eine Datumsformel für die Zeit an, die benötigt wird, um Artikel von diesem Lagerort lieferbereit zu machen. Das Zeitelement wird bei der Berechnung des Lieferdatums folgendermaßen verwendet: Warenausgangsdatum + Ausgehende Lagerdurchlaufzeit = Geplantes Warenausgangsdatum + Transportzeit = Geplantes Lieferdatum.";
+                           ENU="Specifies a date formula for the time it takes to get items ready to ship from this location. The time element is used in the calculation of the delivery date as follows: Shipment Date + Outbound Warehouse Handling Time = Planned Shipment Date + Shipping Time = Planned Delivery Date."];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Outbound Whse. Handling Time";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Appl.-to Item Entry";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
-                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
-                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Suite;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
@@ -262,18 +318,12 @@
                 Visible=FALSE;
                 Editable=FALSE }
 
-    { 5079207;2;Field     ;
-                SourceExpr="Amount (LCY)";
-                Editable=false }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Amount }
-
   }
   CODE
   {
     VAR
       DocumentLineTracking@1140000 : Page 5005399;
+      IsFoundation@1020 : Boolean;
 
     LOCAL PROCEDURE ShowTracking@1();
     VAR
@@ -315,11 +365,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV LT 20.04.15 FN Felder eingeblendet
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       ErrList@1009 : Text[50];
       Text009@1010 : TextConst 'DEU=Aufgrund dieser Änderung unterscheiden sich die Lagerplatzcodes in einigen Fertigungsauftragskomponentenzeilen unter Umständen von den Codes im Fertigungsauftragsarbeitsgang. Sollen alle Lagerplatzcodes ohne Übereinstimmung automatisch zugeordnet werden?;ENU=This change may have caused bin codes on some production order component lines to be different from those on the production order routing line. Do you want to automatically align all of these unmatched bin codes?';
 
+    [External]
     PROCEDURE NeedsCalculation@8(Status@1000 : 'Simulated,Planned,Firm Planned,Released';ProdOrderNo@1001 : Code[20];RoutingRefNo@1002 : Integer;RoutingNo@1003 : Code[20]) : Boolean;
     VAR
       ProdOrderRtngLine@1004 : Record 5409;
@@ -63,6 +64,7 @@
         ErrList := ProdOrderRtngLine."Operation No.";
     END;
 
+    [External]
     PROCEDURE SetNextOperations@12(ProdOrderLine@1000 : Record 5406);
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
@@ -296,6 +298,7 @@
       SetRtngLineSequenceForward(ProdOrderLine."Routing Type",ProdOrderRtngLine,MaxSeq,1,TRUE);
     END;
 
+    [External]
     PROCEDURE CalcSequenceFromActual@9(ProdOrderRtngLine@1000 : Record 5409;Direction@1001 : 'Forward,Backward');
     VAR
       ProdOrderLine@1002 : Record 5406;
@@ -330,6 +333,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Calculate@4(ProdOrderLine@1000 : Record 5406);
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
@@ -398,6 +402,7 @@
       Check(ProdOrderLine);
     END;
 
+    [External]
     PROCEDURE Check@5(ProdOrderLine@1000 : Record 5406);
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
@@ -495,6 +500,7 @@
         UNTIL ProdOrderRtngLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateComponentsBin@13(VAR FilteredProdOrderRtngLineSet@1000 : Record 5409;IgnoreErrors@1005 : Boolean) : Boolean;
     VAR
       ProdOrderComponent@1001 : Record 5407;

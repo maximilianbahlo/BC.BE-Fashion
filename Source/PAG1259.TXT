@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -53,7 +53,6 @@
                       Promoted=Yes;
                       Image=Restore;
                       PromotedCategory=Category4;
-                      RunPageMode=View;
                       OnAction=VAR
                                  ImpBankListExtDataHndl@1000 : Codeunit 1289;
                                  FilterNotUsed@1001 : Text;
@@ -87,8 +86,8 @@
                 SourceExpr="Bank Name" }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Land/die Region der Bank an.;
-                           ENU=Specifies the country/region of the bank.];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code" }
 

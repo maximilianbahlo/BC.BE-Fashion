@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -34,8 +34,8 @@
                       Name=Comments;
                       CaptionML=[DEU=Bemerkungen;
                                  ENU=Comments];
-                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
-                                 ENU=View or add comments.];
+                      ToolTipML=[DEU=Zeigt Kommentare für den Datensatz an oder fügt Kommentare zum Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -96,8 +96,9 @@
                 SourceExpr="Sequence No." }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, in der der zu genehmigende Datensatz gespeichert ist.;
+                           ENU=Specifies the ID of the table where the record that is subject to approval is stored.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Table ID";
                 Visible=FALSE }
 
@@ -120,8 +121,8 @@
                 SourceExpr="Salespers./Purch. Code" }
 
     { 17  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss (der Genehmiger).;
-                           ENU=Specifies the ID of the user who must approve the document (the Approver).];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss.;
+                           ENU=Specifies the ID of the user who must approve the document.];
                 ApplicationArea=#Suite;
                 SourceExpr="Approver ID" }
 

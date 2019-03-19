@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       TempJobLedgEntry@1064 : TEMPORARY Record 169;
       LastEntryNo@1003 : Integer;
 
+    [Internal]
     PROCEDURE FindTrackingRecords@1(SerialNoFilter@1016 : Text;LotNoFilter@1015 : Text;ItemNoFilter@1023 : Text;VariantFilter@1024 : Text);
     VAR
       AssemblyLine@1021 : Record 901;
@@ -800,6 +801,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE Show@4(TableNo@1000 : Integer);
     BEGIN
       CASE TableNo OF
@@ -909,8 +911,7 @@
       IF (SerialNo = '') AND (LotNo = '') THEN
         EXIT;
 
-      TempRecordBuffer.SETCURRENTKEY("Search Record ID");
-      TempRecordBuffer.SETRANGE("Search Record ID",FORMAT(RecRef.RECORDID));
+      TempRecordBuffer.SETRANGE("Record Identifier",RecRef.RECORDID);
       TempRecordBuffer.SETRANGE("Serial No.",SerialNo);
       TempRecordBuffer.SETRANGE("Lot No.",LotNo);
       TempRecordBuffer.SETRANGE("Item No.",ItemNo);
@@ -969,6 +970,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Collect@2(VAR RecordBuffer@1000 : TEMPORARY Record 6529);
     BEGIN
       RecordBuffer.RESET;

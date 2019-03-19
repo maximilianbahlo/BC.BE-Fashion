@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -145,7 +145,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 4   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 44  ;1   ;Column  ;CostSharePrint      ;
                OptionCaptionML=[DEU=Verkauf,Lagerbest,Aktiviert Lager;
@@ -466,23 +466,35 @@
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum an, ab dem Informationen im Bericht entnommen werden sollen. Wenn Sie dieses Feld leer lassen, werden alle Informationen bis zu dem Datum einbezogen, das Sie im Feld "Enddatum" angegeben haben.;
+                             ENU=Specifies the first date from which you want the information in the report to be taken. If you leave this field blank, the program includes all information up to the ending date that you specify in the Ending Date field.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StartDate }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum für die Informationen an, die in den Bericht aufgenommen werden sollen. Wenn Sie dieses Feld leer lassen, werden alle Informationen ab dem Startdatum bis zum aktuellen Zeitpunkt einbezogen.;
+                             ENU=Specifies the last date from which you want the information in the report to be taken. If left blank, the program includes all information from the starting date to the present time.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=EndDate }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU="Kostenanteil drucken ";
                              ENU="Print Cost Share "];
+                  ToolTipML=[DEU="Gibt an, dass Kostenanteilinformationen auf Ausdrucken des Berichts enthalten sind. ";
+                             ENU="Specifies that cost share information is included on printouts of the report. "];
                   OptionCaptionML=[DEU=Verkauf,Lagerbest,Aktiviert Lager;
                                    ENU=Sales,Inventory,WIP Inventory];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=CostSharePrint }
 
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Details anzeigen;
                              ENU=Show Details];
+                  ToolTipML=[DEU=Gibt an, ob Sie für jeden Artikel eine detaillierte Aufschlüsselung möchten, wie sich die Kosten zusammensetzen.;
+                             ENU=Specifies if you want to see a detailed breakdown of where the cost comes from for each item.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=ShowDetails }
 
     }
@@ -930,7 +942,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

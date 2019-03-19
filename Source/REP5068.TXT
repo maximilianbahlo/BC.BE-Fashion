@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                SourceExpr=FORMAT(TODAY,0,4) }
 
     { 5   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 7   ;1   ;Column  ;Filter_Opportunity  ;
                SourceExpr=TABLECAPTION + OppFilter }
@@ -86,8 +86,8 @@
     { 56  ;2   ;Column  ;No_PreTodo          ;
                SourceExpr="No." }
 
-    { 66  ;2   ;Column  ;InitialTodosCaption ;
-               SourceExpr=InitialTodosCaptionLbl }
+    { 66  ;2   ;Column  ;InitialTasksCaption ;
+               SourceExpr=InitialTasksCaptionLbl }
 
     { 1151;1   ;DataItem;                    ;
                DataItemTable=Table5093;
@@ -292,7 +292,7 @@
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
       OpportunityDetailsCaptionLbl@6905 : TextConst 'DEU=Verkaufschance - Details;ENU=Opportunity - Details';
       OpportunityDateClosedCaptionLbl@4350 : TextConst 'DEU=Abgeschlossen am;ENU=Date Closed';
-      InitialTodosCaptionLbl@4747 : TextConst 'DEU=Anfangsaufgaben;ENU=Initial To-dos';
+      InitialTasksCaptionLbl@4747 : TextConst 'DEU=Erste Aufgaben;ENU=Initial Tasks';
       StageCaptionLbl@1916 : TextConst 'DEU=Stufe;ENU=Stage';
       SalesCycleStageDescriptionCaptionLbl@8734 : TextConst 'DEU=Beschreibung;ENU=Description';
       SalesCycleStageQuoteRequiredCaptionLbl@2141 : TextConst 'DEU=Angebot erforderlich;ENU=Quote Required';
@@ -308,7 +308,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -375,8 +375,8 @@
         <Field Name="No_PreTodo">
           <DataField>No_PreTodo</DataField>
         </Field>
-        <Field Name="InitialTodosCaption">
-          <DataField>InitialTodosCaption</DataField>
+        <Field Name="InitialTasksCaption">
+          <DataField>InitialTasksCaption</DataField>
         </Field>
         <Field Name="SalesCycleStage_OppEntry">
           <DataField>SalesCycleStage_OppEntry</DataField>
@@ -767,14 +767,14 @@
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="InitialTodosCaption">
+                                          <Textbox Name="InitialTasksCaption">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=First(Fields!InitialTodosCaption.Value)</Value>
+                                                    <Value>=First(Fields!InitialTasksCaption.Value)</Value>
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -784,7 +784,7 @@
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>InitialTodosCaption</rd:DefaultName>
+                                            <rd:DefaultName>InitialTasksCaption</rd:DefaultName>
                                             <ZIndex>17</ZIndex>
                                             <Style>
                                               <VerticalAlign>Bottom</VerticalAlign>
@@ -4109,6 +4109,104 @@
       <Prompt>PreTodoNoCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>18</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Status_PretodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>Desc_PreTodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>Priority_PretodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>Type_PreTodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>Active_OppEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>Status_TodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>Desc_TodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>Priority_TodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>Type_TodoCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>Stage_SalesCycleStageCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>10</RowIndex>
+          <ParameterName>Quote2_SalesCycleStageCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>Skip3_SalesCycleStageCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>Desc_SalescCycleStageCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>Desc_ActivityStepCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>Priority_ActivityStepCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>Type_ActivityStepCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>PreTodoDateCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>17</RowIndex>
+          <ParameterName>PreTodoNoCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

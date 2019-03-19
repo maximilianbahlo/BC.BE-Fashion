@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellen erstellen;
+    CaptionML=[DEU=Arbeitszeitnachweise erstellen;
                ENU=Create Time Sheets];
     ProcessingOnly=Yes;
     OnInitReport=BEGIN
@@ -22,7 +22,11 @@
                   FirstAccPeriodStartingDate@1002 : Date;
                   LastAccPeriodStartingDate@1003 : Date;
                 BEGIN
-                  UserSetup.GET(USERID);
+                  IF (NOT UserSetup.GET(USERID) OR NOT UserSetup."Time Sheet Admin.") AND UserSetup.WRITEPERMISSION THEN BEGIN
+                    IF CONFIRM(OpenUserSetupQst,TRUE) THEN
+                      PAGE.RUN(PAGE::"User Setup");
+                    ERROR('');
+                  END;
 
                   IF NOT UserSetup."Time Sheet Admin." THEN
                     ERROR(Text002);
@@ -138,6 +142,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum des Arbeitszeitnachweises an.;
+                             ENU=Specifies the first date of the time sheet.];
+                  ApplicationArea=#Jobs;
                   SourceExpr=StartingDate;
                   OnValidate=BEGIN
                                ValidateStartingDate;
@@ -147,12 +154,18 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Anzahl Perioden;
                              ENU=No. of Periods];
+                  ToolTipML=[DEU=Gibt die Anzahl der Perioden an, die vom Arbeitszeitnachweis abgedeckt werden (z. B. 1 oder 4).;
+                             ENU=Specifies the number of periods that the time sheet covers, such as 1 or 4.];
+                  ApplicationArea=#Jobs;
                   SourceExpr=NoOfPeriods;
                   MinValue=1 }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Zeilen anhand der Projektplanung erstellen;
                              ENU=Create Lines From Job Planning];
+                  ToolTipML=[DEU=Gibt an, ob Zeilen auf Basis von Projektplanungszeilen in Arbeitszeitnachweisen erstellt werden sollen.;
+                             ENU=Specifies if you want to create time sheet lines that are based on job planning lines.];
+                  ApplicationArea=#Jobs;
                   SourceExpr=CreateLinesFromJobPlanning }
 
     }
@@ -173,14 +186,16 @@
       TimeSheetCounter@1012 : Integer;
       NoOfPeriods@1006 : Integer;
       CreateLinesFromJobPlanning@1013 : Boolean;
-      Text002@1011 : TextConst 'DEU=Nur der Arbeitszeittabellen-Administrator darf Arbeitszeittabellen erstellen.;ENU=Time sheet administrator only is allowed to create time sheets.';
-      Text003@1002 : TextConst 'DEU=%1 Arbeitszeittabellen wurden erstellt.;ENU=%1 time sheets have been created.';
+      Text002@1011 : TextConst 'DEU=Nur der Arbeitszeitnachweis-Administrator darf Arbeitszeitnachweise erstellen.;ENU=Time sheet administrator only is allowed to create time sheets.';
+      Text003@1002 : TextConst 'DEU=%1 Arbeitszeitnachweise wurden erstellt.;ENU=%1 time sheets have been created.';
       Text004@1003 : TextConst 'DEU=''%1'' muss ausgefüllt werden.;ENU=%1 must be filled in.';
       Text005@1004 : TextConst 'DEU=Startdatum;ENU=Starting Date';
       Text006@1014 : TextConst 'DEU=Anzahl Perioden;ENU=No. of Periods';
       Text010@1019 : TextConst 'DEU=Das Startdatum muss %1 sein.;ENU=Starting Date must be %1.';
       HideDialog@1017 : Boolean;
+      OpenUserSetupQst@1007 : TextConst 'DEU=Sie dürfen diesen Bericht nicht ausführen. Wenn Sie möchten, können Sie sich Arbeitszeitnachweisadministrator-Rechte erteilen, und es dann erneut versuchen.\\ Möchten Sie diesen Schritt jetzt ausführen?;ENU=You aren''t allowed to run this report. If you want, you can give yourself the Time Sheet Admin. rights, and then try again.\\ Do you want to do that now?';
 
+    [External]
     PROCEDURE InitParameters@1(NewStartingDate@1000 : Date;NewNoOfPeriods@1002 : Integer;NewResourceFilter@1001 : Code[250];NewCreateLinesFromJobPlanning@1003 : Boolean;NewHideDialog@1004 : Boolean);
     BEGIN
       CLEARALL;

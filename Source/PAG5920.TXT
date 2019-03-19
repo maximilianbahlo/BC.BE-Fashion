@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -34,6 +34,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Servicebelegprotok. löschen;
                                  ENU=&Delete Service Document Log];
+                      ToolTipML=[DEU=Löscht automatisch erzeugte Einträge im Servicebelegprotokoll, z. B. unnötige oder veraltete Einträge.;
+                                 ENU=Delete the automatically generated service document log entries, for example, the unnecessary or outdated ones.];
+                      ApplicationArea=#Service;
                       Image=Delete;
                       OnAction=VAR
                                  ServOrderLog@1002 : Record 5912;
@@ -58,6 +61,9 @@
       { 18      ;1   ;Action    ;
                       CaptionML=[DEU=&Anzeigen;
                                  ENU=&Show];
+                      ToolTipML=[DEU=Zeigt Protokolldetails an.;
+                                 ENU=View the log details.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=View;
                       PromotedCategory=Process;
@@ -113,25 +119,29 @@
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Servicebelegs an, der verändert wurde.;
-                           ENU=Indicates the type of the service document that underwent changes.];
+                           ENU=Specifies the type of the service document that underwent changes.];
+                ApplicationArea=#Service;
                 SourceExpr="Document Type";
                 Visible=DocumentTypeVisible }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicebelegs an, der verändert wurde.;
                            ENU=Specifies the number of the service document that has undergone changes.];
+                ApplicationArea=#Service;
                 SourceExpr="Document No.";
                 Visible=DocumentNoVisible }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer dieser Serviceartikelzeile an, wenn das Ereignis mit einer Serviceartikelzeile verknüpft ist.;
                            ENU=Specifies the number of the service item line, if the event is linked to a service item line.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Line No.";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt die diesem Posten zugewiesene Nummer fest.;
-                           ENU=Specifies the number assigned to this entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Service;
                 SourceExpr="Entry No.";
                 Visible=FALSE }
 
@@ -140,31 +150,37 @@
                            ENU=Description];
                 ToolTipML=[DEU=Legt die Beschreibung des Ereignisses fest, welches bei einem bestimmten Servicebeleg aufgetreten ist.;
                            ENU=Specifies the description of the event that occurred to a particular service document.];
+                ApplicationArea=#Service;
                 SourceExpr=ServLogMgt.ServOrderEventDescription("Event No.") }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des geänderten Felds an, nachdem das Ereignis erfolgt ist.;
                            ENU=Specifies the contents of the modified field after the event takes place.];
+                ApplicationArea=#Service;
                 SourceExpr=After }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des geänderten Felds an, bevor das Ereignis erfolgt ist.;
                            ENU=Specifies the contents of the modified field before the event takes place.];
+                ApplicationArea=#Service;
                 SourceExpr=Before }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum des Ereignisses an.;
                            ENU=Specifies the date of the event.];
+                ApplicationArea=#Service;
                 SourceExpr="Change Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit des Ereignisses an.;
                            ENU=Specifies the time of the event.];
+                ApplicationArea=#Service;
                 SourceExpr="Change Time" }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Änderungen durchgeführt hat.;
-                           ENU=Specifies the ID of the user who performed the changes.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Service;
                 SourceExpr="User ID" }
 
     { 1900000007;0;Container;

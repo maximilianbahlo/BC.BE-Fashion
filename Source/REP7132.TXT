@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -261,6 +261,7 @@
       ExcelFileExtensionTok@1011 : TextConst '@@@={Locked};DEU=.xlsx;ENU=.xlsx';
       TestMode@1051 : Boolean;
 
+    [External]
     PROCEDURE SetOptions@3(NewAnalysisArea@1008 : Integer;NewBudgName@1007 : Code[10];NewValueType@1006 : Integer;NewGlobalDim1Filter@1005 : Text;NewGlobalDim2Filter@1004 : Text;NewBudgDim1Filter@1003 : Text;NewBudgDim2Filter@1002 : Text;NewBudgDim3Filter@1001 : Text;NewDateFilter@1000 : Text;NewSourceTypeFilter@1011 : Integer;NewSourceNoFilter@1010 : Text;NewItemFilter@1009 : Text;NewInternalDateFilter@1013 : Text;NewPeriodInitialized@1012 : Boolean;NewPeriodType@1014 : Integer;NewLineDimOption@1016 : Integer;NewColumnDimOption@1015 : Integer;NewLineDimCode@1018 : Text[30];NewColumnDimCode@1017 : Text[30];NewRoundingFactor@1019 : 'None,1,1000,1000000');
     BEGIN
       AnalysisArea := NewAnalysisArea;
@@ -342,16 +343,19 @@
           GlobalDim1Filter,GlobalDim2Filter,BudgetDim1Filter,BudgetDim2Filter,BudgetDim3Filter));
     END;
 
+    [External]
     PROCEDURE SetUpdateExistingWorksheet@7(UpdateExistingWorksheet@1000 : Boolean);
     BEGIN
       DoUpdateExistingWorksheet := UpdateExistingWorksheet;
     END;
 
+    [External]
     PROCEDURE SetFileNameSilent@6(NewFileName@1000 : Text);
     BEGIN
       ServerFileName := NewFileName;
     END;
 
+    [External]
     PROCEDURE SetTestMode@1(NewTestMode@1000 : Boolean);
     BEGIN
       TestMode := NewTestMode;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                       CaptionML=[DEU=Bestellungen bis heute;
                                  ENU=Orders Until Today];
                       ToolTipML=[DEU=Zeigt nicht vollständig gebuchte Verkaufsaufträge mit einem Belegdatum bis einschließlich des aktuellen Datums an.;
-                                 ENU=View not fully posted sales orders with document dates up until today's┐╜ date.];
+                                 ENU=View not fully posted sales orders with document dates up until today's date.];
                       ApplicationArea=#Basic,#Suite;
                       Enabled=OrdersUntilTodayEnabled;
                       OnAction=BEGIN
@@ -64,7 +64,7 @@
                       CaptionML=[DEU=Verzögerte Bestellungen;
                                  ENU=Delayed Orders];
                       ToolTipML=[DEU=Zeigt nicht vollständig gebuchte Verkaufsaufträge mit einem Warenausgangsdatum vor dem aktuellen Datum an.;
-                                 ENU=View not fully posted sales orders with shipment dates that are before today's┐╜ date.];
+                                 ENU=View not fully posted sales orders with shipment dates that are before today's date.];
                       ApplicationArea=#Basic,#Suite;
                       Enabled=DelayedOrdersEnabled;
                       OnAction=BEGIN
@@ -263,6 +263,7 @@
                            ENU=Specifies the status of the chart.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=StatusText;
+                Editable=False;
                 ShowCaption=No }
 
     { 5   ;1   ;Field     ;
@@ -337,6 +338,7 @@
       UpdateStatus;
     END;
 
+    [External]
     PROCEDURE SetActionsEnabled@10();
     BEGIN
       AllOrdersEnabled := (TrailingSalesOrdersSetup."Show Orders" <> TrailingSalesOrdersSetup."Show Orders"::"All Orders") AND
@@ -373,13 +375,13 @@
         IsChartAddInReady;
     END;
 
-    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       SetDrillDownIndexes(point);
       TrailingSalesOrdersMgt.DrillDown(Rec);
     END;
 
-    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

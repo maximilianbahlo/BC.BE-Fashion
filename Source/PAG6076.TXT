@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,14 +25,19 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5980;
                       RunPageLink=No.=FIELD(Service Item No.);
                       Image=EditLines }
-      { 21      ;2   ;Separator  }
       { 22      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Servicep&osten;
                                  ENU=Service Ledger E&ntries];
+                      ToolTipML=[DEU=Alle Posten für den Serviceartikel oder Serviceauftrag anzeigen, die sich aus dem Buchen von Transaktionen in Servicebelegen ergeben.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5912;
                       RunPageView=SORTING(Service Item No. (Serviced),Entry Type,Moved from Prepaid Acc.,Type,Posting Date);
                       RunPageLink=Service Item No. (Serviced)=FIELD(Service Item No.);
@@ -40,16 +45,19 @@
       { 23      ;2   ;Action    ;
                       CaptionML=[DEU=Gara&ntieposten;
                                  ENU=&Warranty Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Posten für den Serviceartikel oder Serviceauftrag an, der sich aus dem Buchen von Transaktionen in Servicebelegen ergeben, die Garantievereinbarungen enthalten.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents that contain warranty agreements.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5913;
                       RunPageView=SORTING(Service Item No. (Serviced),Posting Date,Document No.);
                       RunPageLink=Service Item No. (Serviced)=FIELD(Service Item No.);
                       Image=WarrantyLedger }
-      { 24      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Service&artikelkomponenten;
                                  ENU=Com&ponent List];
+                      ToolTipML=[DEU=Die Liste der Komponenten anzeigen, die im Serviceartikel verwendet werden.;
+                                 ENU=View the list of components in the service item.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5986;
                       RunPageView=SORTING(Active,Parent Service Item No.,Line No.);
                       RunPageLink=Active=CONST(Yes),
@@ -58,6 +66,9 @@
       { 26      ;2   ;Action    ;
                       CaptionML=[DEU=&Lösungsanleitung Einrichtung;
                                  ENU=Troubleshooting Set&up];
+                      ToolTipML=[DEU=Richtet die Problembehandlung ein.;
+                                 ENU=Set up troubleshooting.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5993;
                       RunPageLink=Type=CONST(Service Item),
                                   No.=FIELD(Service Item No.);
@@ -65,6 +76,9 @@
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=L&ösungsanleitung;
                                  ENU=&Troubleshooting];
+                      ToolTipML=[DEU=Zeigt Informationen über technische Probleme bei einem Serviceartikel an, oder ermöglicht deren Bearbeitung.;
+                                 ENU=View or edit information about technical problems with a service item.];
+                      ApplicationArea=#Service;
                       Image=Troubleshoot;
                       OnAction=VAR
                                  ServItem@1001 : Record 5940;
@@ -77,8 +91,9 @@
       { 28      ;2   ;Action    ;
                       CaptionML=[DEU=Ressourcenqualifikationen;
                                  ENU=Resource Skills];
-                      ToolTipML=[DEU=Zeigt die Fähigkeiten für diese Ressource an.;
-                                 ENU=Show the skills for this resource.];
+                      ToolTipML=[DEU=Zeigt die Zuweisung von Qualifikationen zu Ressourcen, Artikeln, Serviceartikelgruppen und Serviceartikeln an. Sie können Qualifikationscodes verwenden, um den Serviceartikeln oder Artikeln, für deren Wartung spezielle Qualifikationen erforderlich sind, qualifizierte Ressourcen zuzuordnen.;
+                                 ENU=View the assignment of skills to resources, items, service item groups, and service items. You can use skill codes to allocate skilled resources to service items or items that need special skills for servicing.];
+                      ApplicationArea=#Service;
                       Image=ResourceSkills;
                       OnAction=VAR
                                  ResourceSkill@1001 : Record 5956;
@@ -101,6 +116,9 @@
       { 29      ;2   ;Action    ;
                       CaptionML=[DEU=Qualifi&zierte Ressourcen;
                                  ENU=S&killed Resources];
+                      ToolTipML=[DEU=Die Liste der Ressourcen anzeigen, die über die erforderlichen Qualifikationen zur Bearbeitung der Serviceartikel verfügen.;
+                                 ENU=View the list of resources that have the skills required to handle service items.];
+                      ApplicationArea=#Service;
                       Image=ResourceSkills;
                       OnAction=VAR
                                  Item@1003 : Record 27;
@@ -127,24 +145,24 @@
                                      END;
                                END;
                                 }
-      { 30      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Loaner),
                                   Table Subtype=CONST(0),
                                   No.=FIELD(Service Item No.);
                       Image=ViewComments }
-      { 32      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 33      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5982;
                       RunPageLink=No.=FIELD(Service Item No.);
                       Promoted=Yes;
@@ -153,21 +171,27 @@
       { 34      ;2   ;Action    ;
                       CaptionML=[DEU=Tr&endscape;
                                  ENU=Tr&endscape];
+                      ToolTipML=[DEU=Eine detaillierte Aufstellung der Serviceartikeltransaktionen nach Zeitintervallen anzeigen.;
+                                 ENU=View a detailed account of service item transactions by time intervals.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5983;
                       RunPageLink=No.=FIELD(Service Item No.);
                       Image=Trendscape }
-      { 35      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 36      ;2   ;Action    ;
                       CaptionML=[DEU=&Protokoll;
                                  ENU=Service Item Lo&g];
+                      ToolTipML=[DEU=Zeigt eine Übersicht der Servicebelegänderungen, die protokolliert wurden. Die Anwendung erstellt Posten im Fenster, wenn z. B. die Reaktionszeit oder der Serviceauftragsstatus geändert oder eine Ressource zugewiesen, ein Serviceauftrag ausgeliefert oder fakturiert wurde usw. Jede Zeile in diesem Fenster kennzeichnet das Ereignis, das für den Servicebeleg aufgetreten ist. Die Zeile enthält die Informationen zum geänderten Feld, seinen alten und neuen Wert, das Datum und die Uhrzeit der Änderung und die ID des Benutzers, der die Änderungen durchgeführt hat.;
+                                 ENU=View a list of the service document changes that have been logged. The program creates entries in the window when, for example, the response time or service order status changed, a resource was allocated, a service order was shipped or invoiced, and so on. Each line in this window identifies the event that occurred to the service document. The line contains the information about the field that was changed, its old and new value, the date and time when the change took place, and the ID of the user who actually made the changes.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5989;
                       RunPageLink=Service Item No.=FIELD(Service Item No.);
                       Image=Log }
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Service&verträge;
                                  ENU=Ser&vice Contracts];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Serviceverträge.;
+                                 ENU=Open the list of ongoing service contracts.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6075;
                       RunPageView=SORTING(Service Item No.,Contract Status);
                       RunPageLink=Service Item No.=FIELD(Service Item No.);
@@ -179,6 +203,9 @@
       { 38      ;3   ;Action    ;
                       CaptionML=[DEU=&Artikel;
                                  ENU=&Item Lines];
+                      ToolTipML=[DEU="Zeigt Sie laufende Serviceartikelzeilen für den Artikel an. ";
+                                 ENU="View ongoing service item lines for the item. "];
+                      ApplicationArea=#Service;
                       RunObject=Page 5903;
                       RunPageView=SORTING(Service Item No.);
                       RunPageLink=Service Item No.=FIELD(Service Item No.);
@@ -186,6 +213,9 @@
       { 39      ;3   ;Action    ;
                       CaptionML=[DEU=&Servicezeilen;
                                  ENU=&Service Lines];
+                      ToolTipML=[DEU=Laufende Serviceartikelzeilen für den Artikel anzeigen.;
+                                 ENU=View ongoing service lines for the item.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5904;
                       RunPageView=SORTING(Service Item No.);
                       RunPageLink=Service Item No.=FIELD(Service Item No.);
@@ -197,6 +227,9 @@
       { 41      ;3   ;Action    ;
                       CaptionML=[DEU=&Artikel;
                                  ENU=&Item Lines];
+                      ToolTipML=[DEU="Zeigt Sie laufende Serviceartikelzeilen für den Artikel an. ";
+                                 ENU="View ongoing service item lines for the item. "];
+                      ApplicationArea=#Service;
                       RunObject=Page 5950;
                       RunPageView=SORTING(Service Item No.);
                       RunPageLink=Service Item No.=FIELD(Service Item No.);
@@ -204,6 +237,9 @@
       { 42      ;3   ;Action    ;
                       CaptionML=[DEU=&Servicezeilen;
                                  ENU=&Service Lines];
+                      ToolTipML=[DEU=Laufende Serviceartikelzeilen für den Artikel anzeigen.;
+                                 ENU=View ongoing service lines for the item.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5949;
                       RunPageView=SORTING(Service Item No.);
                       RunPageLink=Service Item No.=FIELD(Service Item No.);
@@ -221,6 +257,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicevertrags oder des Servicevertragsangebots an, die der Servicevertragszeile zugeordnet ist.;
                            ENU=Specifies the number of the service contract or service contract quote associated with the service contract line.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No.";
                 Visible=FALSE }
 
@@ -229,31 +266,37 @@
                            ENU=No.];
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der dem Servicevertrag unterliegt.;
                            ENU=Specifies the number of the service item that is subject to the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Serviceartikels an, der dem Vertrag unterliegt.;
                            ENU=Specifies the description of the service item that is subject to the contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit diesem Serviceartikel im Servicevertrag verknüpft ist.;
                            ENU=Specifies the number of the item linked to the service item in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Item No." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der dem Vertrag unterliegt.;
                            ENU=Specifies the serial number of the service item that is subject to the contract.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, der dem Servicevertrag zugeordnet ist.;
                            ENU=Specifies the number of the customer associated with the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No." }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den "Lief. an Code" für den Debitor an, der dem Servicevertrag oder dem Serviceartikel zugeordnet ist.;
-                           ENU=Specifies the ship-to code for the customer associated with the service contract or service item.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code" }
 
     { 1900000007;0;Container;

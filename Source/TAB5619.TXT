@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
                                                    CaptionML=[DEU=Wartung Berichtsbezeichnung buchen;
                                                               ENU=Maint. Posting Report Caption];
                                                    Editable=No }
-    { 18  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 18  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF "No. Series" <> '' THEN BEGIN
                                                                   IF Recurring THEN
@@ -118,7 +118,7 @@
 
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
-    { 19  ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 19  ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    OnValidate=BEGIN
                                                                 IF ("Posting No. Series" = "No. Series") AND ("Posting No. Series" <> '') THEN
                                                                   FIELDERROR("Posting No. Series",STRSUBSTNO(Text001,"Posting No. Series"));

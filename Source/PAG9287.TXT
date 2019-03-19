@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Karte;
                                  ENU=&Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen für die Fertigungsstückliste an oder bearbeitet diese.;
+                                 ENU=View or edit detailed information for the production BOM.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 30;
                       RunPageView=SORTING(No.);
                       RunPageLink=No.=FIELD(Item No.);
@@ -95,6 +98,9 @@
       { 7       ;2   ;Action    ;
                       CaptionML=[DEU=Versionsmatri&x;
                                  ENU=Ma&trix per Version];
+                      ToolTipML=[DEU=Eine Liste aller Versionen, Artikel und der benötigten Menge je Artikel einer Fertigungsstückliste anzeigen. Mithilfe der Matrix können Sie verschiedene Versionen von Fertigungsstücklisten bezüglich der verwendeten Artikel vergleichen.;
+                                 ENU=View a list of all versions and items and the used quantity per item of a production BOM. You can use the matrix to compare different production BOM versions concerning the used items per version.];
+                      ApplicationArea=#Manufacturing;
                       Image=ProdBOMMatrixPerVersion;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -114,6 +120,9 @@
       { 8       ;2   ;Action    ;
                       CaptionML=[DEU=Verwendung;
                                  ENU=Where-Used];
+                      ToolTipML=[DEU=Zeigt eine Liste der Stücklisten an, in denen der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Manufacturing;
                       Image=Where-Used;
                       OnAction=VAR
                                  Item@1001 : Record 27;
@@ -138,21 +147,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an, der in einer oder mehreren Fertigungsstücklistenversionen enthalten ist.;
                            ENU=Specifies the number of the item included in one ore more of the production BOM versions.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Item No." }
 
     { 13  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Variantencode an, der dem Posten zugeordnet ist.;
-                           ENU=Specifies the variant code associated with the entry.];
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
                            ENU=Specifies a description of the entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 1112;2   ;Field     ;
                 Name=Field1;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
@@ -161,6 +174,7 @@
 
     { 1113;2   ;Field     ;
                 Name=Field2;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
@@ -169,6 +183,7 @@
 
     { 1114;2   ;Field     ;
                 Name=Field3;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
@@ -177,6 +192,7 @@
 
     { 1115;2   ;Field     ;
                 Name=Field4;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
@@ -185,6 +201,7 @@
 
     { 1116;2   ;Field     ;
                 Name=Field5;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
@@ -193,6 +210,7 @@
 
     { 1117;2   ;Field     ;
                 Name=Field6;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
@@ -201,6 +219,7 @@
 
     { 1118;2   ;Field     ;
                 Name=Field7;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
@@ -209,6 +228,7 @@
 
     { 1119;2   ;Field     ;
                 Name=Field8;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
@@ -217,6 +237,7 @@
 
     { 1120;2   ;Field     ;
                 Name=Field9;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
@@ -225,6 +246,7 @@
 
     { 1121;2   ;Field     ;
                 Name=Field10;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
@@ -233,6 +255,7 @@
 
     { 1122;2   ;Field     ;
                 Name=Field11;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
@@ -241,6 +264,7 @@
 
     { 1123;2   ;Field     ;
                 Name=Field12;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
@@ -249,6 +273,7 @@
 
     { 1124;2   ;Field     ;
                 Name=Field13;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[13];
@@ -257,6 +282,7 @@
 
     { 1125;2   ;Field     ;
                 Name=Field14;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[14];
@@ -265,6 +291,7 @@
 
     { 1126;2   ;Field     ;
                 Name=Field15;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[15];
@@ -273,6 +300,7 @@
 
     { 1127;2   ;Field     ;
                 Name=Field16;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[16];
@@ -281,6 +309,7 @@
 
     { 1128;2   ;Field     ;
                 Name=Field17;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[17];
@@ -289,6 +318,7 @@
 
     { 1129;2   ;Field     ;
                 Name=Field18;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[18];
@@ -297,6 +327,7 @@
 
     { 1130;2   ;Field     ;
                 Name=Field19;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[19];
@@ -305,6 +336,7 @@
 
     { 1131;2   ;Field     ;
                 Name=Field20;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[20];
@@ -313,6 +345,7 @@
 
     { 1132;2   ;Field     ;
                 Name=Field21;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[21];
@@ -321,6 +354,7 @@
 
     { 1133;2   ;Field     ;
                 Name=Field22;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[22];
@@ -329,6 +363,7 @@
 
     { 1134;2   ;Field     ;
                 Name=Field23;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[23];
@@ -337,6 +372,7 @@
 
     { 1135;2   ;Field     ;
                 Name=Field24;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[24];
@@ -345,6 +381,7 @@
 
     { 1136;2   ;Field     ;
                 Name=Field25;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[25];
@@ -353,6 +390,7 @@
 
     { 1137;2   ;Field     ;
                 Name=Field26;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[26];
@@ -361,6 +399,7 @@
 
     { 1138;2   ;Field     ;
                 Name=Field27;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[27];
@@ -369,6 +408,7 @@
 
     { 1139;2   ;Field     ;
                 Name=Field28;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[28];
@@ -377,6 +417,7 @@
 
     { 1140;2   ;Field     ;
                 Name=Field29;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[29];
@@ -385,6 +426,7 @@
 
     { 1141;2   ;Field     ;
                 Name=Field30;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[30];
@@ -393,6 +435,7 @@
 
     { 1142;2   ;Field     ;
                 Name=Field31;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[31];
@@ -401,6 +444,7 @@
 
     { 1143;2   ;Field     ;
                 Name=Field32;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[32];
@@ -418,7 +462,7 @@
       ComponentNeed@1183 : Decimal;
       MATRIX_CurrentNoOfMatrixColumn@1185 : Integer;
       MATRIX_CellData@1186 : ARRAY [32] OF Decimal;
-      MATRIX_CaptionSet@1187 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1187 : ARRAY [32] OF Text[80];
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
       Field3Visible@19062679 : Boolean INDATASET;
@@ -452,6 +496,7 @@
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Load@1188(NewMatrixColumns@1105 : ARRAY [32] OF Text[1024];VAR NewMatrixRecords@1106 : ARRAY [32] OF Record 99000779;CurrentNoOfMatrixColumns@1107 : Integer;NewProdBOM@1000 : Record 99000771;NewShowLevel@1001 : 'Single,Multi');
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,NewMatrixColumns,1);
@@ -467,6 +512,7 @@
       MATRIX_CellData[MATRIX_ColumnOrdinal] := ComponentNeed;
     END;
 
+    [External]
     PROCEDURE SetColumnVisibility@2();
     BEGIN
       Field1Visible := MATRIX_CurrentNoOfMatrixColumn >= 1;
@@ -503,6 +549,7 @@
       Field32Visible := MATRIX_CurrentNoOfMatrixColumn >= 32;
     END;
 
+    [External]
     PROCEDURE SetCaption@3() : Text[80];
     BEGIN
       EXIT(ProdBOM."No." + ' ' + ProdBOM.Description);

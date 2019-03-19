@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
       Workflow@1000 : Record 1501;
       WorkflowDescription@1001 : Text;
 
+    [External]
     PROCEDURE SetFilterOnWorkflowRecord@1(WorkflowStepRecID@1000 : RecordID) : Boolean;
     VAR
       WorkflowStepInstance@1001 : Record 1504;

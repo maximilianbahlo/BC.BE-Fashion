@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,23 +24,27 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Benutzer-ID des Lagermitarbeiters an.;
-                           ENU=Specifies the user ID of the warehouse employee.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="User ID" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem dieser Mitarbeiter eingesetzt wird.;
                            ENU=Specifies the code of the location in which the employee works.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass der Lagerortcode als Standardort für die Aktivitäten des Mitarbeiters definiert ist.;
                            ENU=Specifies that the location code that is defined as the default location for this employee's activities.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Default }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den MDE-Benutzernamen eines Lagermitarbeiters an.;
                            ENU=Specifies the ADCS user name of a warehouse employee.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="ADCS User" }
 
     { 1900000007;0;Container;

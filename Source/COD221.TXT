@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,13 @@
         IF ResPrice2.GET(Type::All,'',"Work Type Code",'') THEN
           EXIT(TRUE);
       END;
+
+      OnAfterFindResPrice(ResPrice,Res);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindResPrice@2(VAR ResourcePrice@1000 : Record 201;Resource@1001 : Record 156);
+    BEGIN
     END;
 
     BEGIN

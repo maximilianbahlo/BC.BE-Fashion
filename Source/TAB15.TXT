@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972,OPP11.00,FN6.02;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -13,15 +13,21 @@
                DimMgt.UpdateDefaultDim(DATABASE::"G/L Account","No.",
                  "Global Dimension 1 Code","Global Dimension 2 Code");
 
+               SetLastModifiedDateTime;
+
                IF CostAccSetup.GET THEN
                  CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,0);
              END;
 
     OnModify=BEGIN
-               "Last Date Modified" := TODAY;
+               SetLastModifiedDateTime;
 
-               IF CostAccSetup.GET THEN
-                 CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,1);
+               IF CostAccSetup.GET THEN BEGIN
+                 IF CurrFieldNo <> 0 THEN
+                   CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,1)
+                 ELSE
+                   CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,0);
+               END;
              END;
 
     OnDelete=VAR
@@ -61,11 +67,12 @@
 
     OnRename=VAR
                SalesLine@1000 : Record 37;
-               PurchLine@1001 : Record 39;
+               PurchaseLine@1001 : Record 39;
              BEGIN
                SalesLine.RenameNo(SalesLine.Type::"G/L Account",xRec."No.","No.");
-               PurchLine.RenameNo(PurchLine.Type::"G/L Account",xRec."No.","No.");
-               "Last Date Modified" := TODAY;
+               PurchaseLine.RenameNo(PurchaseLine.Type::"G/L Account",xRec."No.","No.");
+
+               SetLastModifiedDateTime;
 
                IF CostAccSetup.READPERMISSION THEN
                  CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,3);
@@ -204,6 +211,9 @@
     { 19  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation];
                                                    MinValue=0 }
+    { 25  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
     { 26  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
                                                               ENU=Last Date Modified];
                                                    Editable=No }
@@ -226,7 +236,8 @@
                                                                                              Business Unit Code=FIELD(Business Unit Filter),
                                                                                              Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                              Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                             Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                                                             Posting Date=FIELD(UPPERLIMIT(Date Filter)),
+                                                                                             Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Saldo bis Datum;
                                                               ENU=Balance at Date];
                                                    Editable=No;
@@ -237,7 +248,8 @@
                                                                                              Business Unit Code=FIELD(Business Unit Filter),
                                                                                              Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                              Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                             Posting Date=FIELD(Date Filter)));
+                                                                                             Posting Date=FIELD(Date Filter),
+                                                                                             Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Bewegung;
                                                               ENU=Net Change];
                                                    Editable=No;
@@ -249,12 +261,13 @@
                                                                                                     Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                                     Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
                                                                                                     Date=FIELD(Date Filter),
-                                                                                                    Budget Name=FIELD(Budget Filter)));
+                                                                                                    Budget Name=FIELD(Budget Filter),
+                                                                                                    Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Budgetierter Betrag;
                                                               ENU=Budgeted Amount];
                                                    AutoFormatType=1 }
     { 34  ;   ;Totaling            ;Text250       ;OnValidate=BEGIN
-                                                                IF NOT ("Account Type" IN ["Account Type"::Total,"Account Type"::"End-Total"]) THEN
+                                                                IF NOT IsTotaling THEN
                                                                   FIELDERROR("Account Type");
                                                                 CALCFIELDS(Balance);
                                                               END;
@@ -272,7 +285,8 @@
                                                                                              G/L Account No.=FIELD(FILTER(Totaling)),
                                                                                              Business Unit Code=FIELD(Business Unit Filter),
                                                                                              Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
-                                                                                             Global Dimension 2 Code=FIELD(Global Dimension 2 Filter)));
+                                                                                             Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                             Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Saldo;
                                                               ENU=Balance];
                                                    Editable=No;
@@ -284,7 +298,8 @@
                                                                                                     Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                                     Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
                                                                                                     Date=FIELD(UPPERLIMIT(Date Filter)),
-                                                                                                    Budget Name=FIELD(Budget Filter)));
+                                                                                                    Budget Name=FIELD(Budget Filter),
+                                                                                                    Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Budgetiert bis Datum;
                                                               ENU=Budget at Date];
                                                    Editable=No;
@@ -342,7 +357,7 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
                                                                     ENU=" ,Purchase,Sale"];
                                                    OptionString=[ ,Purchase,Sale] }
-    { 44  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 44  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=VAR
                                                                 GenBusPostingGrp@1000 : Record 250;
                                                               BEGIN
@@ -353,7 +368,7 @@
 
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 45  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 45  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=VAR
                                                                 GenProdPostingGrp@1000 : Record 251;
                                                               BEGIN
@@ -373,7 +388,8 @@
                                                                                                      Business Unit Code=FIELD(Business Unit Filter),
                                                                                                      Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                                      Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                     Posting Date=FIELD(Date Filter)));
+                                                                                                     Posting Date=FIELD(Date Filter),
+                                                                                                     Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Sollbetrag;
                                                               ENU=Debit Amount];
                                                    BlankZero=Yes;
@@ -385,7 +401,8 @@
                                                                                                       Business Unit Code=FIELD(Business Unit Filter),
                                                                                                       Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                                       Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
-                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                                                                      Posting Date=FIELD(Date Filter),
+                                                                                                      Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Habenbetrag;
                                                               ENU=Credit Amount];
                                                    BlankZero=Yes;
@@ -400,7 +417,8 @@
                                                                                                     Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                                     Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
                                                                                                     Date=FIELD(Date Filter),
-                                                                                                    Budget Name=FIELD(Budget Filter)));
+                                                                                                    Budget Name=FIELD(Budget Filter),
+                                                                                                    Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Budgetierter Sollbetrag;
                                                               ENU=Budgeted Debit Amount];
                                                    BlankNumbers=BlankNegAndZero;
@@ -412,7 +430,8 @@
                                                                                                      Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
                                                                                                      Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
                                                                                                      Date=FIELD(Date Filter),
-                                                                                                     Budget Name=FIELD(Budget Filter)));
+                                                                                                     Budget Name=FIELD(Budget Filter),
+                                                                                                     Dimension Set ID=FIELD(Dimension Set ID Filter)));
                                                    CaptionML=[DEU=Budgetierter Habenbetrag;
                                                               ENU=Budgeted Credit Amount];
                                                    BlankNumbers=BlankNegAndZero;
@@ -422,13 +441,13 @@
                                                               ENU=Tax Area Code] }
     { 55  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 56  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 56  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 57  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 57  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 58  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 58  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 60  ;   ;Additional-Currency Net Change;Decimal;
@@ -524,6 +543,9 @@
                                                    CaptionML=[DEU=Konto-Unterkategorie Beschreibung;
                                                               ENU=Account Subcategory Descript.];
                                                    Editable=No }
+    { 400 ;   ;Dimension Set ID Filter;Integer    ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dimensionssatz-ID Filter;
+                                                              ENU=Dimension Set ID Filter] }
     { 1100;   ;Cost Type No.       ;Code20        ;TableRelation="Cost Type";
                                                    ValidateTableRelation=No;
                                                    CaptionML=[DEU=Kostenartnr.;
@@ -533,6 +555,8 @@
                                                    TableRelation="Deferral Template"."Deferral Code";
                                                    CaptionML=[DEU=Standard-Abgrenzungsvorlagencode;
                                                               ENU=Default Deferral Template Code] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
     { 11000;  ;VAT Amount          ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("G/L Entry"."VAT Amount" WHERE (G/L Account No.=FIELD(No.),
                                                                                                    G/L Account No.=FIELD(FILTER(Totaling)),
@@ -544,105 +568,6 @@
                                                               ENU=VAT Amount];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 5079200;;Create Cr. Memo     ;Boolean       ;CaptionML=[DEU=Errichte Gutschrift;
-                                                              ENU=Create Cr. Memo];
-                                                   Description=FN }
-    { 5157802;;Dim. for System Entries;Option     ;CaptionML=[DEU=Dimension für Systembuchung;
-                                                              ENU=Dim. for System Entries];
-                                                   OptionCaptionML=[DEU=Fibu Buch.-Blattzeile (immer),Sachkonto (immer),Sachkonto (wenn Buch.-Blattzeile leer);
-                                                                    ENU=Gen. Jnl. Line (Always),G/L Account (Always),G/L Account (if empty Gen. Jnl. Line)];
-                                                   OptionString=Gen. Jnl. Line (Always),G/L Account (Always),G/L Account (if empty Gen. Jnl. Line);
-                                                   Description=EA }
-    { 5157803;;Check Tax Key       ;Boolean       ;CaptionML=[DEU=Steuerschlüssel prüfen;
-                                                              ENU=Check Tax Key];
-                                                   Description=EA }
-    { 5157852;;Build Open Entries  ;Boolean       ;CaptionML=[DEU=Offene Posten bilden;
-                                                              ENU=Build Open Entries];
-                                                   Description=GLOE }
-    { 5157853;;Application Bal. Debit Acc.;Code20 ;TableRelation="G/L Account";
-                                                   CaptionML=[DEU=Ausgleichssaldo Sollkonto;
-                                                              ENU=Application Bal. Debit Account];
-                                                   Description=GLOE }
-    { 5157854;;Application Bal. Credit Acc.;Code20;TableRelation="G/L Account";
-                                                   CaptionML=[DEU=Ausgleichssaldo Habenkonto;
-                                                              ENU=Application Bal. Credit Account];
-                                                   Description=GLOE }
-    { 5157855;;Alt. Application Method;Option     ;CaptionML=[DEU=Abw. Ausgleichsmethode;
-                                                              ENU=Alt. Application Method];
-                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert";
-                                                                    ENU=" ,Standard,Extended"];
-                                                   OptionString=[ ,Standard,Extended];
-                                                   Description=GLOE }
-    { 5157862;;Last Posting at     ;Date          ;CaptionML=[DEU=Letzte Buchung am;
-                                                              ENU=Last Posting at];
-                                                   Description=VAL }
-    { 5157882;;Acc. Schedule Name 1;Code10        ;TableRelation="Acc. Schedule Name";
-                                                   CaptionML=[DEU=Kontenschemaname 1;
-                                                              ENU=Acc. Schedule Name 1];
-                                                   Description=TAX }
-    { 5157883;;Acc. Schedule Name 2;Code10        ;TableRelation="Acc. Schedule Name";
-                                                   CaptionML=[DEU=Kontenschemaname 2;
-                                                              ENU=Acc. Schedule Name 2];
-                                                   Description=TAX }
-    { 5157884;;Acc. Schedule Name 3;Code10        ;TableRelation="Acc. Schedule Name";
-                                                   CaptionML=[DEU=Kontenschemaname 3;
-                                                              ENU=Acc. Schedule Name 3];
-                                                   Description=TAX }
-    { 5157885;;Acc. Schedule Line 1;Integer       ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Acc. Schedule Name 1));
-                                                   CaptionML=[DEU=Kontenschemazeile 1;
-                                                              ENU=Acc. Schedule Line 1];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
-    { 5157886;;Acc. Schedule Line 2;Integer       ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Acc. Schedule Name 2));
-                                                   CaptionML=[DEU=Kontenschemazeile 2;
-                                                              ENU=Acc. Schedule Line 2];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
-    { 5157887;;Acc. Schedule Line 3;Integer       ;TableRelation="Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Acc. Schedule Name 3));
-                                                   CaptionML=[DEU=Kontenschemazeile 3;
-                                                              ENU=Acc. Schedule Line 3];
-                                                   BlankZero=Yes;
-                                                   Description=TAX }
-    { 5157888;;Account Group 1     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 1;
-                                                              ENU=Account Group 1];
-                                                   Description=TAX }
-    { 5157889;;Account Group 2     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 2;
-                                                              ENU=Account Group 2];
-                                                   Description=TAX }
-    { 5157890;;Account Group 3     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 3;
-                                                              ENU=Account Group 3];
-                                                   Description=TAX }
-    { 5157891;;Acc. Sched. Line Description 1;Text80;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(Acc. Schedule Name 1),
-                                                                                                              Line No.=FIELD(Acc. Schedule Line 1)));
-                                                   CaptionML=[DEU=Schemazeile Beschreibung 1;
-                                                              ENU=Acc. Sched. Line Description 1];
-                                                   Description=TAX;
-                                                   Editable=No }
-    { 5157892;;Acc. Sched. Line Description 2;Text80;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(Acc. Schedule Name 2),
-                                                                                                              Line No.=FIELD(Acc. Schedule Line 2)));
-                                                   CaptionML=[DEU=Schemazeile Beschreibung 2;
-                                                              ENU=Acc. Sched. Line Description 2];
-                                                   Description=TAX;
-                                                   Editable=No }
-    { 5157893;;Acc. Sched. Line Description 3;Text80;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Acc. Schedule Line".Description WHERE (Schedule Name=FIELD(Acc. Schedule Name 3),
-                                                                                                              Line No.=FIELD(Acc. Schedule Line 3)));
-                                                   CaptionML=[DEU=Schemazeile Beschreibung 3;
-                                                              ENU=Acc. Sched. Line Description 3];
-                                                   Description=TAX;
-                                                   Editable=No }
-    { 5157894;;Account Group 4     ;Code10        ;TableRelation="G/L Account Group";
-                                                   CaptionML=[DEU=Kontengruppe 4;
-                                                              ENU=Account Group 4];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -656,10 +581,6 @@
     {    ;Name                                     }
     {    ;Account Type                             }
     {    ;Account Category                         }
-    {    ;Account Group 1                          }
-    {    ;Account Group 2                          }
-    {    ;Account Group 3                          }
-    {    ;Account Group 4                          }
   }
   FIELDGROUPS
   {
@@ -678,6 +599,7 @@
       Text002@1005 : TextConst 'DEU="Es gibt einen weiteren %1: %2; der sich auf denselben %3 bezieht, aber einen anderen %4: %5 hat.";ENU="There is another %1: %2; which refers to the same %3, but with a different %4: %5."';
       NoAccountCategoryMatchErr@1008 : TextConst '@@@="%1=account category value, %2=the user input.";DEU=Es gibt keine Unterkategoriebeschreibung für %1, die mit ''%2'' übereinstimmt.;ENU=There is no subcategory description for %1 that matches ''%2''.';
 
+    [External]
     PROCEDURE SetupNewGLAcc@1(OldGLAcc@1000 : Record 15;BelowOldGLAcc@1001 : Boolean);
     VAR
       OldGLAcc2@1002 : Record 15;
@@ -692,12 +614,14 @@
       "Income/Balance" := OldGLAcc."Income/Balance";
     END;
 
+    [External]
     PROCEDURE CheckGLAcc@2();
     BEGIN
       TESTFIELD("Account Type","Account Type"::Posting);
       TESTFIELD(Blocked,FALSE);
     END;
 
+    [External]
     PROCEDURE ValidateAccountSubCategory@6(NewValue@1000 : Text[80]);
     VAR
       GLAccountCategory@1001 : Record 570;
@@ -718,6 +642,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupAccountSubCategory@5();
     VAR
       GLAccountCategory@1001 : Record 570;
@@ -804,19 +729,18 @@
       EXIT(FALSE);
     END;
 
+    LOCAL PROCEDURE SetLastModifiedDateTime@39();
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      "Last Modified Date Time" := CURRENTDATETIME;
+      "Last Date Modified" := TODAY;
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 01.11.08   Gen.Ledger Open Entries
-                      - New Field added
-      TAX  01.04.12   Balance and Taxes
-                      - New Fields added
-      -----------------------------------------------------
-    }
+    PROCEDURE IsTotaling@8() : Boolean;
+    BEGIN
+      EXIT("Account Type" IN ["Account Type"::Total,"Account Type"::"End-Total"]);
+    END;
+
+    BEGIN
     END.
   }
 }

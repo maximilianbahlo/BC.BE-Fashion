@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -86,8 +86,8 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=&Reservierung stornieren;
                                  ENU=&Cancel Reservation];
-                      ToolTipML=[DEU=Storniert die Reservierung, die für die ausgewählte Projektplanungszeile vorhanden ist.;
-                                 ENU=Cancel the reservation that exists for the selected job planning line.];
+                      ToolTipML=[DEU=Storniert die Reservierung, die für die Belegzeile vorhanden ist, für die Sie dieses Fenster geöffnet haben.;
+                                 ENU=Cancel the reservation that exists for the document line that you opened this window for.];
                       ApplicationArea=#Jobs;
                       Image=Cancel;
                       OnAction=BEGIN
@@ -112,8 +112,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Beleg anzeigen;
                                  ENU=&Show Document];
-                      ToolTipML=[DEU=Öffnet den Beleg, mit dem die Projektplanungszeile verknüpft ist, wie etwa eine Bestellung.;
-                                 ENU=Open the document that the job planning line is related to, such as a purchase order.];
+                      ToolTipML=[DEU=Öffnet den Beleg, aus dem die Informationen in der Zeile stammen.;
+                                 ENU=Open the document that the information on the line comes from.];
                       ApplicationArea=#Jobs;
                       Image=View;
                       OnAction=BEGIN
@@ -144,8 +144,9 @@
                 SourceExpr="Document No." }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Lagerortcode für einen Artikel an.;
-                           ENU=Specifies a location code for an item.];
+                ToolTipML=[DEU=Gibt den Lagerortcode für den Artikel in der Projektplanungszeile an.;
+                           ENU=Specifies the location code for the item on the job planning line.];
+                ApplicationArea=#Location;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
@@ -247,6 +248,7 @@
       CaptionText@1029 : Text[80];
       CurrentSubType@1030 : Option;
 
+    [External]
     PROCEDURE SetSalesLine@1(VAR CurrentSalesLine@1000 : Record 37;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentSalesLine.TESTFIELD(Type,CurrentSalesLine.Type::Item);
@@ -260,6 +262,7 @@
       CaptionText := SalesLineReserve.Caption(SalesLine);
     END;
 
+    [External]
     PROCEDURE SetReqLine@2(VAR CurrentReqLine@1000 : Record 246;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ReqLine := CurrentReqLine;
@@ -272,6 +275,7 @@
       CaptionText := ReqLineReserve.Caption(ReqLine);
     END;
 
+    [External]
     PROCEDURE SetPurchLine@3(VAR CurrentPurchLine@1000 : Record 39;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentPurchLine.TESTFIELD(Type,CurrentPurchLine.Type::Item);
@@ -285,6 +289,7 @@
       CaptionText := PurchLineReserve.Caption(PurchLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderLine@16(VAR CurrentProdOrderLine@1000 : Record 5406;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderLine := CurrentProdOrderLine;
@@ -297,6 +302,7 @@
       CaptionText := ProdOrderLineReserve.Caption(ProdOrderLine);
     END;
 
+    [External]
     PROCEDURE SetProdOrderComponent@15(VAR CurrentProdOrderComp@1000 : Record 5407;CurrentReservEntry@1001 : Record 337);
     BEGIN
       ProdOrderComp := CurrentProdOrderComp;
@@ -309,6 +315,7 @@
       CaptionText := ProdOrderCompReserve.Caption(ProdOrderComp);
     END;
 
+    [External]
     PROCEDURE SetPlanningComponent@13(VAR CurrentPlanningComponent@1000 : Record 99000829;CurrentReservEntry@1001 : Record 337);
     BEGIN
       PlanningComponent := CurrentPlanningComponent;
@@ -321,6 +328,7 @@
       CaptionText := PlngComponentReserve.Caption(PlanningComponent);
     END;
 
+    [External]
     PROCEDURE SetTransferLine@14(VAR CurrentTransLine@1000 : Record 5741;CurrentReservEntry@1001 : Record 337;Direction@1002 : 'Outbound,Inbound');
     BEGIN
       TransLine := CurrentTransLine;
@@ -333,6 +341,7 @@
       CaptionText := TransLineReserve.Caption(TransLine);
     END;
 
+    [External]
     PROCEDURE SetServLine@8(VAR CurrentServLine@1000 : Record 5902;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentServLine.TESTFIELD(Type,CurrentServLine.Type::Item);
@@ -346,6 +355,7 @@
       CaptionText := ServLineReserve.Caption(ServLine);
     END;
 
+    [External]
     PROCEDURE SetJobPlanningLine@10(VAR CurrentJobPlanningLine@1000 : Record 1003;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentJobPlanningLine.TESTFIELD(Type,CurrentJobPlanningLine.Type::Item);
@@ -371,9 +381,9 @@
       TESTFIELD("Variant Code",ReservEntry."Variant Code");
       TESTFIELD("Location Code",ReservEntry."Location Code");
 
-      TrackingSpecification.InitTrackingSpecification(
+      TrackingSpecification.InitTrackingSpecification2(
         DATABASE::"Job Planning Line",Status,"Job No.",'',0,"Job Contract Entry No.",
-        "Variant Code","Location Code",'','',"Qty. per Unit of Measure");
+        "Variant Code","Location Code","Qty. per Unit of Measure");
       ReservMgt.CreateReservation(
         ReservEntry.Description,"Planning Date",ReserveQuantity,ReserveQuantityBase,TrackingSpecification);
       UpdateReservFrom;
@@ -465,11 +475,13 @@
       EXIT(ReservMgt.MarkReservConnection(ReservEntry2,ReservEntry));
     END;
 
+    [External]
     PROCEDURE SetCurrentSubType@9(SubType@1000 : Option);
     BEGIN
       CurrentSubType := SubType;
     END;
 
+    [External]
     PROCEDURE SetAssemblyLine@12(VAR CurrentAsmLine@1002 : Record 901;CurrentReservEntry@1001 : Record 337);
     BEGIN
       CurrentAsmLine.TESTFIELD(Type,CurrentAsmLine.Type::Item);
@@ -483,6 +495,7 @@
       CaptionText := AssemblyLineReserve.Caption(AssemblyLine);
     END;
 
+    [External]
     PROCEDURE SetAssemblyHeader@11(VAR CurrentAsmHeader@1000 : Record 900;CurrentReservEntry@1001 : Record 337);
     BEGIN
       AssemblyHeader := CurrentAsmHeader;

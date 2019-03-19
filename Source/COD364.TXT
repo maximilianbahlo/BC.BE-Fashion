@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Permissions=TableData 120=i,
                 TableData 121=rid,
-                TableData 122=i,
+                TableData 122=ri,
                 TableData 123=rid,
                 TableData 124=i,
                 TableData 125=rid,
@@ -23,14 +23,11 @@
   CODE
   {
     VAR
-      PurchRcptLine@1000 : Record 121;
-      PurchInvLine@1001 : Record 123;
-      PurchCrMemoLine@1002 : Record 125;
-      PurchShptLine@1003 : Record 6651;
       ItemTrackingMgt@1004 : Codeunit 6500;
       MoveEntries@1005 : Codeunit 361;
       DocumentDeletionErr@1006 : TextConst '@@@=%1 - Posting Date;DEU=Sie können keine gebuchten Einkaufsbelege löschen, die nach dem %1 gebucht wurden. \\Das Datum wird anhand des Felds "Löschen des Belegs zulassen vor" im Fenster "Kreditoren & Einkauf Einrichtung" definiert.;ENU=You cannot delete posted purchase documents that are posted after %1. \\The date is defined by the Allow Document Deletion Before field in the Purchases & Payables Setup window.';
 
+    [External]
     PROCEDURE DeleteHeader@18(PurchHeader@1000 : Record 38;VAR PurchRcptHeader@1001 : Record 120;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR ReturnShptHeader@1004 : Record 6650;VAR PurchInvHeaderPrepmt@1006 : Record 122;VAR PurchCrMemoHdrPrepmt@1005 : Record 124);
     VAR
       PurchInvLine@1007 : Record 123;
@@ -103,7 +100,10 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeletePurchRcptLines@1(PurchRcptHeader@1000 : Record 120);
+    VAR
+      PurchRcptLine@1001 : Record 121;
     BEGIN
       PurchRcptLine.SETRANGE("Document No.",PurchRcptHeader."No.");
       IF PurchRcptLine.FIND('-') THEN
@@ -117,7 +117,10 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Purch. Rcpt. Header",PurchRcptHeader."No.");
     END;
 
+    [External]
     PROCEDURE DeletePurchInvLines@2(PurchInvHeader@1000 : Record 122);
+    VAR
+      PurchInvLine@1001 : Record 123;
     BEGIN
       PurchInvLine.SETRANGE("Document No.",PurchInvHeader."No.");
       IF PurchInvLine.FIND('-') THEN
@@ -129,7 +132,10 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Purch. Inv. Header",PurchInvHeader."No.");
     END;
 
+    [External]
     PROCEDURE DeletePurchCrMemoLines@3(PurchCrMemoHeader@1000 : Record 124);
+    VAR
+      PurchCrMemoLine@1001 : Record 125;
     BEGIN
       PurchCrMemoLine.SETRANGE("Document No.",PurchCrMemoHeader."No.");
       IF PurchCrMemoLine.FIND('-') THEN
@@ -142,20 +148,24 @@
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Purch. Cr. Memo Hdr.",PurchCrMemoHeader."No.");
     END;
 
+    [External]
     PROCEDURE DeletePurchShptLines@5800(ReturnShptHeader@1000 : Record 6650);
+    VAR
+      ReturnShipmentLine@1001 : Record 6651;
     BEGIN
-      PurchShptLine.SETRANGE("Document No.",ReturnShptHeader."No.");
-      IF PurchShptLine.FIND('-') THEN
+      ReturnShipmentLine.SETRANGE("Document No.",ReturnShptHeader."No.");
+      IF ReturnShipmentLine.FIND('-') THEN
         REPEAT
-          PurchShptLine.TESTFIELD("Quantity Invoiced",PurchShptLine.Quantity);
-          PurchShptLine.DELETE;
-        UNTIL PurchShptLine.NEXT = 0;
+          ReturnShipmentLine.TESTFIELD("Quantity Invoiced",ReturnShipmentLine.Quantity);
+          ReturnShipmentLine.DELETE;
+        UNTIL ReturnShipmentLine.NEXT = 0;
       ItemTrackingMgt.DeleteItemEntryRelation(
         DATABASE::"Return Shipment Line",0,ReturnShptHeader."No.",'',0,0,TRUE);
 
       MoveEntries.MoveDocRelatedEntries(DATABASE::"Return Shipment Header",ReturnShptHeader."No.");
     END;
 
+    [External]
     PROCEDURE InitDeleteHeader@19(PurchHeader@1000 : Record 38;VAR PurchRcptHeader@1001 : Record 120;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR ReturnShptHeader@1004 : Record 6650;VAR PurchInvHeaderPrepmt@1006 : Record 122;VAR PurchCrMemoHdrPrepmt@1005 : Record 124;SourceCode@1008 : Code[10]);
     VAR
       PurchSetup@1007 : Record 312;
@@ -251,6 +261,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsDocumentDeletionAllowed@4(PostingDate@1001 : Date);
     VAR
       PurchSetup@1000 : Record 312;

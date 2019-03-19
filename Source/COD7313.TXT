@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -251,6 +251,7 @@
           WhseActivLine."Bin Code" := PostedWhseRcptLine."Bin Code";
           WhseActivLine."Zone Code" := PostedWhseRcptLine."Zone Code";
           WhseActivLine.INSERT;
+          OnAfterWhseActivLineInsert(WhseActivLine);
         UNTIL TempWhseActivLine.NEXT = 0;
         EXIT(TRUE);
       END
@@ -344,6 +345,7 @@
         WhseActivLine."Warranty Date" := "Warranty Date";
         WhseActivLine."Expiration Date" := "Expiration Date";
         WhseActivLine.INSERT;
+        OnAfterWhseActivLineInsert(WhseActivLine);
       END;
     END;
 
@@ -643,6 +645,7 @@
           PutAwayTemplHeader.GET(Location."Put-away Template Code")
     END;
 
+    [External]
     PROCEDURE SetValues@4(NewAssignedID@1002 : Code[50];NewSortActivity@1001 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';NewDoNotFillQtytoHandle@1003 : Boolean;BreakbulkFilter2@1004 : Boolean);
     BEGIN
       AssignedID := NewAssignedID;
@@ -651,12 +654,14 @@
       BreakbulkFilter := BreakbulkFilter2;
     END;
 
+    [External]
     PROCEDURE GetWhseActivHeaderNo@6(VAR FirstPutAwayNo@1001 : Code[20];VAR LastPutAwayNo@1000 : Code[20]);
     BEGIN
       FirstPutAwayNo := WhseActivHeader."No.";
       LastPutAwayNo := WhseActivHeader."No.";
     END;
 
+    [External]
     PROCEDURE EverythingIsHandled@7() : Boolean;
     BEGIN
       EXIT(EverythingHandled);
@@ -669,6 +674,7 @@
       TempWhseActivHeader.INSERT;
     END;
 
+    [External]
     PROCEDURE GetFirstPutAwayDocument@11(VAR WhseActivHeader@1000 : Record 5766) : Boolean;
     VAR
       WhseActivLine@1002 : Record 5767;
@@ -684,6 +690,7 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE GetNextPutAwayDocument@9(VAR WhseActivHeader@1000 : Record 5766) : Boolean;
     VAR
       WhseActivLine@1002 : Record 5767;
@@ -699,11 +706,13 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE GetMessage@18(VAR ErrText000@1000 : Text[80]);
     BEGIN
       ErrText000 := MessageText;
     END;
 
+    [External]
     PROCEDURE UpdateTempWhseItemTrkgLines@7304(PostedWhseRcptLine@1000 : Record 7319;SourceType@1001 : Integer);
     BEGIN
       TempWhseItemTrkgLine.INIT;
@@ -718,6 +727,7 @@
       TempWhseItemTrkgLine.INSERT;
     END;
 
+    [External]
     PROCEDURE GetQtyHandledBase@7305(VAR TempRec@1000 : TEMPORARY Record 6550) QtyHandledBase@1001 : Decimal;
     BEGIN
       TempRec.RESET;
@@ -787,11 +797,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCrossDockValues@20(NewCrossDock@1000 : Boolean);
     BEGIN
       CrossDock := NewCrossDock;
     END;
 
+    [External]
     PROCEDURE DeleteBlankBinContent@27(WarehouseActivityHeader@1000 : Record 5766);
     VAR
       WarehouseActivityLine@1001 : Record 5767;
@@ -821,6 +833,11 @@
           UNTIL NEXT = 0;
         EXIT(TRUE);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterWhseActivLineInsert@25(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
     END;
 
     BEGIN

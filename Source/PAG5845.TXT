@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,9 @@
       { 19      ;1   ;Action    ;
                       CaptionML=[DEU=&Matrix anzeigen;
                                  ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
@@ -137,6 +140,9 @@
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Datumsfilter;
                            ENU=Date Filter];
+                ToolTipML=[DEU=Gibt die Daten an, die zum Filtern der Beträge im Fenster verwendet werden.;
+                           ENU=Specifies the dates that will be used to filter the amounts in the window.];
+                ApplicationArea=#Advanced;
                 SourceExpr=DateFilter;
                 OnValidate=BEGIN
                              InvtReportHeader.SETFILTER("Posting Date Filter",DateFilter);
@@ -148,6 +154,9 @@
     { 25  ;2   ;Field     ;
                 CaptionML=[DEU=Artikelfilter;
                            ENU=Item Filter];
+                ToolTipML=[DEU=Gibt an, für welche Artikel Informationen angezeigt werden.;
+                           ENU=Specifies which items the information is shown for.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ItemFilter;
                 OnValidate=BEGIN
                              TestWarning;
@@ -173,6 +182,9 @@
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Lagerortfilter;
                            ENU=Location Filter];
+                ToolTipML=[DEU=Gibt an, für welche Artikelstandorte Informationen angezeigt werden.;
+                           ENU=Specifies which item locations the information is shown for.];
+                ApplicationArea=#Advanced;
                 SourceExpr=LocationFilter;
                 OnValidate=BEGIN
                              TestWarning;
@@ -198,6 +210,9 @@
                 Name=Show;
                 CaptionML=[DEU=Warnung anzeigen;
                            ENU=Show Warning];
+                ToolTipML=[DEU=Gibt an, dass eine Nachrichten im Feld "Warnung" des Rasters angezeigt wird, falls Differenzen zwischen den Lager- und Sachkontensummen vorliegen. Wenn Sie das Feld "Warnung" auswählen, gibt die Anwendung weitere Informationen über die Bedeutung der Warnung aus.;
+                           ENU=Specifies that a messages will be shown in the Warning field of the grid if there are any discrepancies between the inventory totals and G/L totals. If you choose the Warning field, the program gives you more information on what the warning means.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ShowWarning;
                 Editable=ShowEditable;
                 OnValidate=BEGIN
@@ -215,7 +230,7 @@
       InvtReportEntry@1001 : TEMPORARY Record 5846;
       RowIntegerLine@1005 : Record 2000000026;
       ColIntegerLine@1032 : Record 2000000026;
-      MATRIX_CaptionSet@1004 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1004 : ARRAY [32] OF Text[80];
       MATRIX_CurrentNoOfColumns@1003 : Integer;
       LineDimCode@1031 : Text[20];
       ColumnDimCode@1020 : Text[20];

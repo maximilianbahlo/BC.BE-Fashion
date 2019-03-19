@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
       PreviewMode@1019 : Boolean;
       NotSupportedDocumentTypeErr@1026 : TextConst '@@@="%1=Document Type e.g. Invoice";DEU=Der Belegtyp %1 wird nicht unterstützt.;ENU=Document type %1 is not supported.';
 
+    [Internal]
     PROCEDURE PostWithLines@9(VAR PassedServHeader@1003 : Record 5900;VAR PassedServLine@1011 : Record 5902;VAR PassedShip@1002 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1000 : Boolean);
     VAR
       ServiceHeader@1012 : Record 5900;
@@ -78,6 +79,8 @@
       ServDocNo@1015 : Code[20];
       ServDocType@1014 : Integer;
     BEGIN
+      OnBeforePostWithLines(PassedServHeader,PassedServLine,PassedShip,PassedConsume,PassedInvoice);
+
       ServiceHeader := PassedServHeader;
 
       CLEAR(ServDocumentsMgt);
@@ -247,6 +250,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPostingDate@2(NewReplacePostingDate@1000 : Boolean;NewReplaceDocumentDate@1001 : Boolean;NewPostingDate@1002 : Date);
     BEGIN
       CLEARALL;
@@ -256,6 +260,7 @@
       PostingDate := NewPostingDate;
     END;
 
+    [External]
     PROCEDURE SetPostingOptions@4(PassedShip@1000 : Boolean;PassedConsume@1001 : Boolean;PassedInvoice@1002 : Boolean);
     BEGIN
       Ship := PassedShip;
@@ -264,11 +269,13 @@
       ServDocumentsMgt.SetPostingOptions(Ship,Consume,Invoice);
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
     END;
 
+    [External]
     PROCEDURE TestDeleteHeader@19(ServiceHeader@1000 : Record 5900;VAR ServiceShptHeader@1001 : Record 5990;VAR ServiceInvHeader@1002 : Record 5992;VAR ServiceCrMemoHeader@1003 : Record 5994);
     BEGIN
       WITH ServiceHeader DO BEGIN
@@ -343,6 +350,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteHeader@10(ServiceHeader@1000 : Record 5900;VAR ServiceShptHeader@1001 : Record 5990;VAR ServiceInvHeader@1002 : Record 5992;VAR ServiceCrMemoHeader@1003 : Record 5994);
     BEGIN
       WITH ServiceHeader DO BEGIN
@@ -426,11 +434,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetPreviewMode@6(NewPreviewMode@1000 : Boolean);
     BEGIN
       PreviewMode := NewPreviewMode;
     END;
 
+    [External]
     PROCEDURE GetPostedDocumentRecord@222(ServiceHeader@1000 : Record 5900;VAR PostedServiceDocumentVariant@1001 : Variant);
     VAR
       ServiceInvHeader@1007 : Record 5992;
@@ -468,6 +478,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE SendPostedDocumentRecord@223(ServiceHeader@1000 : Record 5900;VAR DocumentSendingProfile@1001 : Record 60);
     VAR
       ServiceInvHeader@1007 : Record 5992;
@@ -503,6 +514,11 @@
           ELSE
             ERROR(STRSUBSTNO(NotSupportedDocumentTypeErr,"Document Type"));
         END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostWithLines@1(VAR PassedServHeader@1004 : Record 5900;VAR PassedServLine@1003 : Record 5902;VAR PassedShip@1002 : Boolean;VAR PassedConsume@1001 : Boolean;VAR PassedInvoice@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

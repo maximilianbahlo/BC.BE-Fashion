@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,25 @@
   }
   CODE
   {
+
+    PROCEDURE InitFromJobPlanningLine@1(JobPlanningLine@1000 : Record 1003);
+    BEGIN
+      "Job No." := JobPlanningLine."Job No.";
+      "Job Task No." := JobPlanningLine."Job Task No.";
+      "Job Planning Line No." := JobPlanningLine."Line No.";
+      "Quantity Transferred" := JobPlanningLine."Qty. to Transfer to Invoice";
+    END;
+
+    PROCEDURE InitFromSales@3(SalesHeader@1000 : Record 36;PostingDate@1001 : Date;LineNo@1002 : Integer);
+    BEGIN
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::Invoice THEN
+        "Document Type" := "Document Type"::Invoice;
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::"Credit Memo" THEN
+        "Document Type" := "Document Type"::"Credit Memo";
+      "Document No." := SalesHeader."No.";
+      "Line No." := LineNo;
+      "Transferred Date" := PostingDate
+    END;
 
     BEGIN
     END.

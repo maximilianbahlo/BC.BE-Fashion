@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       ExceedROPqty@1015 : Decimal;
       NextStateTxt@1036 : TextConst 'DEU=StartOver,MatchDates,MatchQty,CreateSupply,ReduceSupply,CloseDemand,CloseSupply,CloseLoop;ENU=StartOver,MatchDates,MatchQty,CreateSupply,ReduceSupply,CloseDemand,CloseSupply,CloseLoop';
 
+    [Internal]
     PROCEDURE CalculatePlanFromWorksheet@3(VAR Item@1000 : Record 27;ManufacturingSetup2@1001 : Record 99000765;TemplateName@1002 : Code[10];WorksheetName@1003 : Code[10];OrderDate@1004 : Date;ToDate@1005 : Date;MRPPlanning@1006 : Boolean;RespectPlanningParm@1008 : Boolean);
     VAR
       InventoryProfile@1007 : ARRAY [2] OF TEMPORARY Record 99000853;
@@ -143,6 +144,8 @@
       TransTransReqLineToProfile(InventoryProfile,Item,ToDate);
       TransShptTransLineToProfile(InventoryProfile,Item);
 
+      OnAfterDemandToInvProfile(InventoryProfile,Item,TempItemTrkgEntry,LineNo);
+
       Item.COPY(CopyOfItem);
     END;
 
@@ -163,6 +166,8 @@
       TransProdOrderToProfile(InventoryProfile,Item,ToDate);
       TransAsmHeaderToProfile(InventoryProfile,Item,ToDate);
       TransRcptTransLineToProfile(InventoryProfile,Item,ToDate);
+
+      OnAfterSupplyToInvProfile(InventoryProfile,Item,ToDate,TempItemTrkgEntry,LineNo);
 
       Item.COPY(CopyOfItem);
     END;
@@ -295,9 +300,6 @@
     VAR
       AsmHeader@1006 : Record 900;
       AsmLine@1007 : Record 901;
-      ATOLink@1002 : Record 904;
-      SalesOrderLine@1003 : Record 37;
-      QtyOnSalesOrder@1004 : Decimal;
       RemRatio@1005 : Decimal;
     BEGIN
       IF AsmLine.FindLinesWithItemToPlan(Item,AsmLine."Document Type"::Order) THEN
@@ -306,14 +308,8 @@
             ReqLine.SetRefFilter(
               ReqLine."Ref. Order Type"::Assembly,AsmLine."Document Type",AsmLine."Document No.",0);
             ReqLine.SETRANGE("Operation No.",'');
-            IF NOT ReqLine.FINDFIRST THEN BEGIN
-              InventoryProfile.INIT;
-              InventoryProfile."Line No." := NextLineNo;
-              InventoryProfile.TransferFromAsmLine(AsmLine,TempItemTrkgEntry);
-              IF InventoryProfile.IsSupply THEN
-                InventoryProfile.ChangeSign;
-              InventoryProfile.INSERT;
-            END;
+            IF NOT ReqLine.FINDFIRST THEN
+              InsertAsmLineToProfile(InventoryProfile,AsmLine,1);
           END;
         UNTIL AsmLine.NEXT = 0;
 
@@ -323,29 +319,9 @@
             ReqLine.SetRefFilter(ReqLine."Ref. Order Type"::Assembly,AsmLine."Document Type",AsmLine."Document No.",0);
             ReqLine.SETRANGE("Operation No.",'');
             IF NOT ReqLine.FINDFIRST THEN BEGIN
-              InventoryProfile.INIT;
-              InventoryProfile."Line No." := NextLineNo;
-              InventoryProfile.TransferFromAsmLine(AsmLine,TempItemTrkgEntry);
-
-              QtyOnSalesOrder := 0;
-              ATOLink.GET(AsmLine."Document Type",AsmLine."Document No.");
-              SalesOrderLine.SETCURRENTKEY("Document Type","Blanket Order No.","Blanket Order Line No.");
-              SalesOrderLine.SETRANGE("Document Type",SalesOrderLine."Document Type"::Order);
-              SalesOrderLine.SETRANGE("Blanket Order No.",ATOLink."Document No.");
-              SalesOrderLine.SETRANGE("Blanket Order Line No.",ATOLink."Document Line No.");
-              IF SalesOrderLine.FIND('-') THEN
-                REPEAT
-                  QtyOnSalesOrder += SalesOrderLine."Quantity (Base)";
-                UNTIL SalesOrderLine.NEXT = 0;
-
               AsmHeader.GET(AsmLine."Document Type",AsmLine."Document No.");
-              RemRatio := (AsmHeader."Quantity (Base)" - QtyOnSalesOrder) / AsmHeader."Quantity (Base)";
-
-              InventoryProfile."Untracked Quantity" := ROUND(InventoryProfile."Untracked Quantity" * RemRatio,0.00001);
-              InventoryProfile."Remaining Quantity (Base)" := InventoryProfile."Untracked Quantity";
-              IF InventoryProfile.IsSupply THEN
-                InventoryProfile.ChangeSign;
-              InventoryProfile.INSERT;
+              RemRatio := (AsmHeader."Quantity (Base)" - CalcSalesOrderQty(AsmLine)) / AsmHeader."Quantity (Base)";
+              InsertAsmLineToProfile(InventoryProfile,AsmLine,RemRatio);
             END;
           END;
         UNTIL AsmLine.NEXT = 0;
@@ -434,27 +410,15 @@
       IF PurchLine.FindLinesWithItemToPlan(Item,PurchLine."Document Type"::Order) THEN
         REPEAT
           IF PurchLine."Expected Receipt Date" <> 0D THEN
-            IF PurchLine."Prod. Order No." = '' THEN BEGIN
-              InventoryProfile.INIT;
-              InventoryProfile."Line No." := NextLineNo;
-              InventoryProfile.TransferFromPurchaseLine(PurchLine,TempItemTrkgEntry);
-              IF InventoryProfile."Finished Quantity" > 0 THEN
-                InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None;
-              InsertSupplyProfile(InventoryProfile,ToDate);
-            END;
+            IF PurchLine."Prod. Order No." = '' THEN
+              InsertPurchLineToProfile(InventoryProfile,PurchLine,ToDate);
         UNTIL PurchLine.NEXT = 0;
 
       IF PurchLine.FindLinesWithItemToPlan(Item,PurchLine."Document Type"::"Return Order") THEN
         REPEAT
           IF PurchLine."Expected Receipt Date" <> 0D THEN
-            IF PurchLine."Prod. Order No." = '' THEN BEGIN
-              InventoryProfile.INIT;
-              InventoryProfile."Line No." := NextLineNo;
-              InventoryProfile.TransferFromPurchaseLine(PurchLine,TempItemTrkgEntry);
-              IF InventoryProfile."Finished Quantity" > 0 THEN
-                InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None;
-              InsertSupplyProfile(InventoryProfile,ToDate);
-            END;
+            IF PurchLine."Prod. Order No." = '' THEN
+              InsertPurchLineToProfile(InventoryProfile,PurchLine,ToDate);
         UNTIL PurchLine.NEXT = 0;
     END;
 
@@ -532,11 +496,8 @@
               THEN
                 InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None
               ELSE BEGIN
-                WhseEntry.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
-                WhseEntry.SETRANGE("Source Type",DATABASE::"Transfer Line");
-                WhseEntry.SETRANGE("Source Subtype",0);
-                WhseEntry.SETRANGE("Source No.",InventoryProfile."Source ID");
-                WhseEntry.SETRANGE("Source Line No.",InventoryProfile."Source Ref. No.");
+                WhseEntry.SetSourceFilter(
+                  DATABASE::"Transfer Line",0,InventoryProfile."Source ID",InventoryProfile."Source Ref. No.",TRUE);
                 IF NOT WhseEntry.ISEMPTY THEN
                   InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None;
               END;
@@ -557,6 +518,30 @@
       Item.COPYFILTER("Location Filter",TempTransLine."Transfer-from Code");
       Item.COPYFILTER("Location Filter",TempTransLine."Transfer-to Code");
       EXIT(TempTransLine.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE InsertPurchLineToProfile@125(VAR InventoryProfile@1000 : Record 99000853;PurchLine@1001 : Record 39;ToDate@1002 : Date);
+    BEGIN
+      InventoryProfile.INIT;
+      InventoryProfile."Line No." := NextLineNo;
+      InventoryProfile.TransferFromPurchaseLine(PurchLine,TempItemTrkgEntry);
+      IF InventoryProfile."Finished Quantity" > 0 THEN
+        InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None;
+      InsertSupplyProfile(InventoryProfile,ToDate);
+    END;
+
+    LOCAL PROCEDURE InsertAsmLineToProfile@126(VAR InventoryProfile@1000 : Record 99000853;AsmLine@1001 : Record 901;RemRatio@1002 : Decimal);
+    BEGIN
+      InventoryProfile.INIT;
+      InventoryProfile."Line No." := NextLineNo;
+      InventoryProfile.TransferFromAsmLine(AsmLine,TempItemTrkgEntry);
+      IF RemRatio <> 1 THEN BEGIN
+        InventoryProfile."Untracked Quantity" := ROUND(InventoryProfile."Untracked Quantity" * RemRatio,0.00001);
+        InventoryProfile."Remaining Quantity (Base)" := InventoryProfile."Untracked Quantity";
+      END;
+      IF InventoryProfile.IsSupply THEN
+        InventoryProfile.ChangeSign;
+      InventoryProfile.INSERT;
     END;
 
     LOCAL PROCEDURE ForecastConsumption@1(VAR Demand@1000 : Record 99000853;VAR Item@1001 : Record 27;OrderDate@1002 : Date;ToDate@1003 : Date) UpdatedOrderDate : Date;
@@ -738,7 +723,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE BlanketSalesOrderLinesToProfile@126(VAR InventoryProfile@1000 : Record 99000853;VAR BlanketSalesLine@1002 : Record 37;VAR QtyReleased@1001 : Decimal);
+    LOCAL PROCEDURE BlanketSalesOrderLinesToProfile@128(VAR InventoryProfile@1000 : Record 99000853;VAR BlanketSalesLine@1002 : Record 37;VAR QtyReleased@1001 : Decimal);
     VAR
       IsSalesOrderLineCreated@1003 : Boolean;
     BEGIN
@@ -762,7 +747,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE DoProcessBlanketLine@127(BlanketOrderNo@1000 : Code[20];BlanketOrderLineNo@1001 : Integer;IsSalesOrderLineCreated@1002 : Boolean) : Boolean;
+    LOCAL PROCEDURE DoProcessBlanketLine@130(BlanketOrderNo@1000 : Code[20];BlanketOrderLineNo@1001 : Integer;IsSalesOrderLineCreated@1002 : Boolean) : Boolean;
     VAR
       SalesLine@1003 : Record 37;
     BEGIN
@@ -948,7 +933,8 @@
     BEGIN
       WITH TempSKU DO
         IF NOT FIND('=') THEN BEGIN
-          PlanningGetParameters.LotForLot(SKU2,"Item No.","Variant Code","Location Code");
+          PlanningGetParameters.SetLotForLot;
+          PlanningGetParameters.AtSKU(SKU2,"Item No.","Variant Code","Location Code");
           TempSKU := SKU2;
           IF "Reordering Policy" <> "Reordering Policy"::" " THEN
             INSERT;
@@ -1082,12 +1068,10 @@
       IF ParentInvProfile.FIND('-') THEN
         REPEAT
           TempItemTrkgEntry.RESET;
-          TempItemTrkgEntry.SETRANGE("Source Type",ParentInvProfile."Source Type");
-          TempItemTrkgEntry.SETRANGE("Source Subtype",ParentInvProfile."Source Order Status");
-          TempItemTrkgEntry.SETRANGE("Source ID",ParentInvProfile."Source ID");
-          TempItemTrkgEntry.SETRANGE("Source Batch Name",ParentInvProfile."Source Batch Name");
-          TempItemTrkgEntry.SETRANGE("Source Prod. Order Line",ParentInvProfile."Source Prod. Order Line");
-          TempItemTrkgEntry.SETRANGE("Source Ref. No.",ParentInvProfile."Source Ref. No.");
+          TempItemTrkgEntry.SetSourceFilter(
+            ParentInvProfile."Source Type",ParentInvProfile."Source Order Status",ParentInvProfile."Source ID",
+            ParentInvProfile."Source Ref. No.",FALSE);
+          TempItemTrkgEntry.SetSourceFilter2(ParentInvProfile."Source Batch Name",ParentInvProfile."Source Prod. Order Line");
           IF TempItemTrkgEntry.FIND('-') THEN BEGIN
             IF ParentInvProfile.IsSupply AND
                (ParentInvProfile.Binding <> ParentInvProfile.Binding::"Order-to-Order")
@@ -1101,6 +1085,7 @@
               ChildInvProfile."Serial No." := TempItemTrkgEntry."Serial No.";
               ChildInvProfile."Expiration Date" := TempItemTrkgEntry."Expiration Date";
               ChildInvProfile.TransferQtyFromItemTrgkEntry(TempItemTrkgEntry);
+              OnAfterTransToChildInvProfile(TempItemTrkgEntry,ChildInvProfile);
               ChildInvProfile.INSERT;
               ParentInvProfile.ReduceQtyByItemTracking(ChildInvProfile);
               ParentInvProfile.MODIFY;
@@ -1135,14 +1120,7 @@
           THEN
             Supply.SETRANGE("Source Prod. Order Line",Demand."Source Prod. Order Line");
 
-          IF Demand."Lot No." <> '' THEN
-            Supply.SETRANGE("Lot No.",Demand."Lot No.")
-          ELSE
-            Supply.SETRANGE("Lot No.");
-          IF Demand."Serial No." <> '' THEN
-            Supply.SETRANGE("Serial No.",Demand."Serial No.")
-          ELSE
-            Supply.SETRANGE("Serial No.");
+          Supply.SetTrackingFilter(Demand);
           SupplyExists := Supply.FINDFIRST;
           WHILE (Demand."Untracked Quantity" > 0) AND (NOT ApplyUntrackedQuantityToItemInventory(SupplyExists,ItemInventoryExists)) DO BEGIN
             IF SupplyExists AND (Demand.Binding = Demand.Binding::"Order-to-Order") THEN BEGIN
@@ -2385,6 +2363,7 @@
       Supply.MODIFY;
     END;
 
+    [External]
     PROCEDURE AdjustReorderQty@20(OrderQty@1001 : Decimal;SKU@1002 : Record 5700;SupplyLineNo@1003 : Integer;MinQty@1005 : Decimal) : Decimal;
     VAR
       DeltaQty@1000 : Decimal;
@@ -2504,6 +2483,23 @@
         QtyToOrder :=
           ROUND((TempSKU."Reorder Point" - ProjectedInventory) / TempSKU."Reorder Quantity" + 0.000000001,1,'>') *
           TempSKU."Reorder Quantity";
+    END;
+
+    LOCAL PROCEDURE CalcSalesOrderQty@129(AsmLine@1000 : Record 901) QtyOnSalesOrder : Decimal;
+    VAR
+      SalesOrderLine@1001 : Record 37;
+      ATOLink@1002 : Record 904;
+    BEGIN
+      QtyOnSalesOrder := 0;
+      ATOLink.GET(AsmLine."Document Type",AsmLine."Document No.");
+      SalesOrderLine.SETCURRENTKEY("Document Type","Blanket Order No.","Blanket Order Line No.");
+      SalesOrderLine.SETRANGE("Document Type",SalesOrderLine."Document Type"::Order);
+      SalesOrderLine.SETRANGE("Blanket Order No.",ATOLink."Document No.");
+      SalesOrderLine.SETRANGE("Blanket Order Line No.",ATOLink."Document Line No.");
+      IF SalesOrderLine.FIND('-') THEN
+        REPEAT
+          QtyOnSalesOrder += SalesOrderLine."Quantity (Base)";
+        UNTIL SalesOrderLine.NEXT = 0;
     END;
 
     LOCAL PROCEDURE AdjustPlanLine@24(VAR Supply@1000 : Record 99000853);
@@ -3544,6 +3540,8 @@
               "Order Priority" := 800;
           END;
 
+        OnAfterSetOrderPriority(InvProfile);
+
         TESTFIELD("Order Priority");
 
         // Inflexible supply must be handled before all other supply and is therefore grouped
@@ -3818,6 +3816,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetRouting@21(VAR ReqLine@1000 : Record 246);
     VAR
       PlanRoutingLine@1002 : Record 99000830;
@@ -3859,6 +3858,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetComponents@32(VAR ReqLine@1000 : Record 246);
     VAR
       PlanComponent@1003 : Record 99000829;
@@ -3920,6 +3920,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE Recalculate@117(VAR ReqLine@1000 : Record 246;Direction@1001 : 'Forward,Backward');
     VAR
       RefreshRouting@1003 : Boolean;
@@ -3933,6 +3934,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPlanningCompList@34(VAR PlanningCompList@1000 : TEMPORARY Record 99000829);
     BEGIN
       IF TempPlanningCompList.FIND('-') THEN
@@ -3944,6 +3946,7 @@
         UNTIL TempPlanningCompList.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetParm@59(Forecast@1000 : Code[10];ExclBefore@1001 : Date;WorksheetType@1002 : 'Requisition,Planning');
     BEGIN
       CurrForecast := Forecast;
@@ -3952,11 +3955,13 @@
       CurrWorksheetType := WorksheetType;
     END;
 
+    [External]
     PROCEDURE SetResiliencyOn@11();
     BEGIN
       PlanningResilicency := TRUE;
     END;
 
+    [External]
     PROCEDURE GetResiliencyError@4(VAR PlanningErrorLog@1000 : Record 5430) : Boolean;
     BEGIN
       IF ReqLine.GetResiliencyError(PlanningErrorLog) THEN
@@ -4125,11 +4130,8 @@
     LOCAL PROCEDURE UpdateAppliedItemEntry@102(VAR ReservEntry@1000 : Record 337);
     BEGIN
       WITH TempItemTrkgEntry DO BEGIN
-        SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-        SETRANGE("Source ID",ReservEntry."Source ID");
-        SETRANGE("Source Ref. No.",ReservEntry."Source Ref. No.");
-        SETRANGE("Source Type",ReservEntry."Source Type");
-        SETRANGE("Source Subtype",ReservEntry."Source Subtype");
+        SetSourceFilter(
+          ReservEntry."Source Type",ReservEntry."Source Subtype",ReservEntry."Source ID",ReservEntry."Source Ref. No.",TRUE);
         IF ReservEntry."Lot No." <> '' THEN
           SETRANGE("Lot No.",ReservEntry."Lot No.");
         IF ReservEntry."Serial No." <> '' THEN
@@ -4188,14 +4190,7 @@
             ToInventoryProfile.SETRANGE("Primary Order Status","Primary Order Status");
             ToInventoryProfile.SETRANGE("Primary Order No.","Primary Order No.");
             ToInventoryProfile.SETRANGE("Primary Order Line","Primary Order Line");
-            IF "Lot No." <> '' THEN
-              ToInventoryProfile.SETRANGE("Lot No.","Lot No.")
-            ELSE
-              ToInventoryProfile.SETRANGE("Lot No.");
-            IF "Serial No." <> '' THEN
-              ToInventoryProfile.SETRANGE("Serial No.","Serial No.")
-            ELSE
-              ToInventoryProfile.SETRANGE("Serial No.");
+            ToInventoryProfile.SetTrackingFilter(FromInventoryProfile);
             IF ToInventoryProfile.FINDSET THEN
               REPEAT
                 UntrackedQty += ToInventoryProfile."Untracked Quantity";
@@ -4287,11 +4282,10 @@
     VAR
       WhseEntry@1000 : Record 7312;
     BEGIN
-      WhseEntry.SETRANGE("Source Type",TrkgReservEntry."Source Type");
-      WhseEntry.SETRANGE("Source Subtype",TrkgReservEntry."Source Subtype");
-      WhseEntry.SETRANGE("Source No.",TrkgReservEntry."Source ID");
-      WhseEntry.SETRANGE("Source Line No.",TrkgReservEntry."Source Ref. No.");
       WhseEntry.SETRANGE("Item No.",TrkgReservEntry."Item No.");
+      WhseEntry.SetSourceFilter(
+        TrkgReservEntry."Source Type",TrkgReservEntry."Source Subtype",TrkgReservEntry."Source ID",
+        TrkgReservEntry."Source Ref. No.",FALSE);
       WhseEntry.SETRANGE("Lot No.",TrkgReservEntry."Lot No.");
       WhseEntry.SETRANGE("Serial No.",TrkgReservEntry."Serial No.");
       WhseEntry.SETFILTER("Qty. (Base)",'<0');
@@ -4313,7 +4307,7 @@
         CreateTempSKUForLocation(Item."No.",ManufacturingSetup."Components at Location");
     END;
 
-    LOCAL PROCEDURE ForecastInitDemand@125(VAR InventoryProfile@1000 : Record 99000853;ProductionForecastEntry@1003 : Record 99000852;ItemNo@1004 : Code[20];LocationCode@1001 : Code[10];TotalForecastQty@1002 : Decimal);
+    LOCAL PROCEDURE ForecastInitDemand@127(VAR InventoryProfile@1000 : Record 99000853;ProductionForecastEntry@1003 : Record 99000852;ItemNo@1004 : Code[20];LocationCode@1001 : Code[10];TotalForecastQty@1002 : Decimal);
     BEGIN
       WITH InventoryProfile DO BEGIN
         INIT;
@@ -4379,7 +4373,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE SKURequiresLotAccumulation@128(VAR StockkeepingUnit@1000 : Record 5700) : Boolean;
+    LOCAL PROCEDURE SKURequiresLotAccumulation@131(VAR StockkeepingUnit@1000 : Record 5700) : Boolean;
     VAR
       BlankPeriod@1001 : DateFormula;
     BEGIN
@@ -4389,6 +4383,26 @@
           EXIT("Lot Accumulation Period" <> BlankPeriod);
         END;
       EXIT(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransToChildInvProfile@132(VAR ReservEntry@1000 : Record 337;VAR ChildInvtProfile@1001 : Record 99000853);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDemandToInvProfile@1002(VAR InventoryProfile@1000 : Record 99000853;VAR Item@1001 : Record 27;VAR ReservEntry@1002 : Record 337;VAR NextLineNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSupplyToInvProfile@1003(VAR InventoryProfile@1000 : Record 99000853;VAR Item@1001 : Record 27;VAR ToDate@1002 : Date;VAR ReservEntry@1003 : Record 337;VAR NextLineNo@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetOrderPriority@1005(VAR InventoryProfile@1000 : Record 99000853);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
       Text007@1032 : TextConst 'DEU="%1 = %2 ist für %5 (%3 = %4) bereits vorhanden.";ENU="%1 = %2 already exists for %5 (%3 = %4)."';
       GLRegisterNo@1015 : Integer;
 
+    [External]
     PROCEDURE InsertFA@14(VAR FALedgEntry3@1000 : Record 5601);
     BEGIN
       IF NextEntryNo = 0 THEN BEGIN
@@ -120,6 +121,7 @@
       InsertRegister(0,NextEntryNo);
     END;
 
+    [External]
     PROCEDURE InsertMaintenance@1(VAR MaintenanceLedgEntry2@1000 : Record 5625);
     BEGIN
       IF NextMaintenanceEntryNo = 0 THEN BEGIN
@@ -157,6 +159,7 @@
       InsertRegister(1,NextMaintenanceEntryNo);
     END;
 
+    [External]
     PROCEDURE SetMaintenanceLastDate@11(MaintenanceLedgEntry@1000 : Record 5625);
     BEGIN
       WITH MaintenanceLedgEntry DO BEGIN
@@ -252,26 +255,31 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertBalAcc@2(VAR FALedgEntry@1000 : Record 5601);
     BEGIN
       FAInsertGLAcc.InsertBalAcc(FALedgEntry);
     END;
 
+    [External]
     PROCEDURE InsertBalDisposalAcc@13(FALedgEntry@1000 : Record 5601);
     BEGIN
       FAInsertGLAcc.RUN(FALedgEntry);
     END;
 
+    [External]
     PROCEDURE FindFirstGLAcc@7(VAR FAGLPostBuf@1000 : Record 5637) : Boolean;
     BEGIN
       EXIT(FAInsertGLAcc.FindFirstGLAcc(FAGLPostBuf));
     END;
 
+    [External]
     PROCEDURE GetNextGLAcc@8(VAR FAGLPostBuf@1000 : Record 5637) : Integer;
     BEGIN
       EXIT(FAInsertGLAcc.GetNextGLAcc(FAGLPostBuf));
     END;
 
+    [External]
     PROCEDURE DeleteAllGLAcc@9();
     BEGIN
       FAInsertGLAcc.DeleteAllGLAcc;
@@ -366,16 +374,19 @@
           FAName(DeprBookCode));
     END;
 
+    [External]
     PROCEDURE SetOrgGenJnlLine@16(OrgGenJnlLine2@1000 : Boolean);
     BEGIN
       FAInsertGLAcc.SetOrgGenJnlLine(OrgGenJnlLine2)
     END;
 
+    [External]
     PROCEDURE CorrectEntries@17();
     BEGIN
       FAInsertGLAcc.CorrectEntries;
     END;
 
+    [External]
     PROCEDURE InsertReverseEntry@19(NewGLEntryNo@1001 : Integer;FAEntryType@1004 : ' ,Fixed Asset,Maintenance';FAEntryNo@1005 : Integer;VAR NewFAEntryNo@1002 : Integer;TransactionNo@1007 : Integer);
     VAR
       SourceCodeSetup@1008 : Record 242;
@@ -482,6 +493,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckFAReverseEntry@18(FALedgEntry3@1000 : Record 5601);
     VAR
       GLEntry@1001 : Record 17;
@@ -493,6 +505,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckMaintReverseEntry@20(MaintenanceLedgEntry3@1001 : Record 5625);
     VAR
       GLEntry@1000 : Record 17;
@@ -502,6 +515,7 @@
         ERROR(Text004,MaintenanceLedgEntry.TABLECAPTION,GLEntry.TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE FinishFAReverseEntry@35(GLReg@1001 : Record 45);
     VAR
       GLEntry@1000 : Record 17;
@@ -519,6 +533,7 @@
     LOCAL PROCEDURE SetFAReversalMark@21(VAR FALedgEntry@1000 : Record 5601;NextEntryNo@1001 : Integer);
     VAR
       FALedgEntry2@1003 : Record 5601;
+      GenJnlPostReverse@1002 : Codeunit 17;
       CloseReversal@1004 : Boolean;
     BEGIN
       IF FALedgEntry."Reversed Entry No." <> 0 THEN BEGIN
@@ -539,11 +554,14 @@
       FALedgEntry."Reversed Entry No." := FALedgEntry."Entry No.";
       IF CloseReversal THEN
         FALedgEntry."Reversed by Entry No." := FALedgEntry."Entry No.";
+
+      GenJnlPostReverse.SetReversalDescription(FALedgEntry,FALedgEntry.Description);
     END;
 
     LOCAL PROCEDURE SetMaintReversalMark@23(VAR MaintenanceLedgEntry@1000 : Record 5625;NextEntryNo@1001 : Integer);
     VAR
       MaintenanceLedgEntry2@1003 : Record 5625;
+      GenJnlPostReverse@1002 : Codeunit 17;
       CloseReversal@1004 : Boolean;
     BEGIN
       IF MaintenanceLedgEntry."Reversed Entry No." <> 0 THEN BEGIN
@@ -564,13 +582,17 @@
       MaintenanceLedgEntry."Reversed Entry No." := MaintenanceLedgEntry."Entry No.";
       IF CloseReversal THEN
         MaintenanceLedgEntry."Reversed by Entry No." := MaintenanceLedgEntry."Entry No.";
+
+      GenJnlPostReverse.SetReversalDescription(MaintenanceLedgEntry,MaintenanceLedgEntry.Description);
     END;
 
+    [External]
     PROCEDURE SetNetdisposal@22(NetDisp2@1000 : Boolean);
     BEGIN
       FAInsertGLAcc.SetNetDisposal(NetDisp2);
     END;
 
+    [External]
     PROCEDURE SetLastEntryNo@24(FindLastEntry@1000 : Boolean);
     VAR
       FALedgEntry@1001 : Record 5601;
@@ -581,6 +603,7 @@
           LastEntryNo := FALedgEntry."Entry No.";
     END;
 
+    [External]
     PROCEDURE SetGLRegisterNo@26(NewGLRegisterNo@1000 : Integer);
     BEGIN
       GLRegisterNo := NewGLRegisterNo;

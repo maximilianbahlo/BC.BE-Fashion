@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,9 @@
                 Name=<TimeInterval>;
                 CaptionML=[DEU=Zeitintervall (Minuten);
                            ENU=Time Interval (minutes)];
+                ToolTipML=[DEU=Gibt das Zeitintervall in Minuten an.;
+                           ENU=Specifies the time interval in minutes.];
+                ApplicationArea=#All;
                 SourceExpr=TimeInterval;
                 OnValidate=VAR
                              DefaultTimeIntervalInt@1001 : Integer;
@@ -44,6 +47,9 @@
                 Name=<BackupPath>;
                 CaptionML=[DEU=Sicherungspfad;
                            ENU=Backup Path];
+                ToolTipML=[DEU=Gibt an, wo die Sicherungsdatei gespeichert wird.;
+                           ENU=Specifies where the backup file is saved.];
+                ApplicationArea=#All;
                 SourceExpr=BackupPath;
                 OnValidate=BEGIN
                              IF BackupPath = '' THEN
@@ -67,6 +73,9 @@
                 Name=<SummaryPath>;
                 CaptionML=[DEU=Pfad Zusammenfassung;
                            ENU=Summary Path];
+                ToolTipML=[DEU=Gibt den Zusammenfassungspfad bei der Nachverfolgung der Teile des Anwendungscodes an, die während der Testaktivität ausgeführt wurden.;
+                           ENU=Specifies the summary path, when tracking which part of the application code has been exercised during test activity.];
+                ApplicationArea=#All;
                 SourceExpr=SummaryPath;
                 OnValidate=BEGIN
                              IF SummaryPath = '' THEN
@@ -100,6 +109,7 @@
       SummaryPathErr@1005 : TextConst 'DEU=Der Zusammenfassungspfad muss einen Wert aufweisen.;ENU=Summary Path must have a value.';
       TimeIntervalErr@1004 : TextConst 'DEU=Das Zeitintervall muss größer als oder gleich 10 sein.;ENU=The time interval must be greater than or equal to 10.';
 
+    [External]
     PROCEDURE GetFolder@1000() : Text[1024];
     VAR
       FolderBrowserDialog@1000 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FolderBrowserDialog" RUNONCLIENT;
@@ -112,6 +122,7 @@
         EXIT(FolderBrowserDialog.SelectedPath + '\')
     END;
 
+    [Internal]
     PROCEDURE SetDefaultValues@2();
     BEGIN
       // Set default values for automatic backups settings, in case they don't exist

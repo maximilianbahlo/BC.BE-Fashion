@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976,NAVDACH10.00.00.18976,FN7.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,11 @@
                    END;
                  END;
 
+    OnPreReport=BEGIN
+                  IF NOT CurrReport.USEREQUESTPAGE THEN
+                    InitLogInteraction;
+                END;
+
     PreviewMode=PrintLayout;
   }
   DATASET
@@ -60,7 +65,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Arch. Orders and Ret. Orders"
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -244,10 +249,10 @@
                SourceExpr="Sales Header"."No." }
 
     { 37  ;3   ;Column  ;ReferenceText       ;
-               SourceExpr=ReferenceText }
+               SourceExpr="Sales Header".FIELDCAPTION("External Document No.") }
 
     { 38  ;3   ;Column  ;SalesOrderReference_SalesHeader;
-               SourceExpr="Sales Header"."Your Reference" }
+               SourceExpr="Sales Header"."External Document No." }
 
     { 3   ;3   ;Column  ;CustAddr7           ;
                SourceExpr=CustAddr[7] }
@@ -390,7 +395,7 @@
                                   ELSE
                                     SalesLine.NEXT;
                                   "Sales Line" := SalesLine;
-                                  IF DisplayAssemblyInfo THEN
+                                  IF DisplayAssemblyInformation THEN
                                     AsmInfoExistsForLine := SalesLine.AsmToOrderExists(AsmHeader);
 
                                   IF NOT "Sales Header"."Prices Including VAT" AND
@@ -465,7 +470,7 @@
                SourceExpr="Sales Header"."VAT Base Discount %" }
 
     { 236 ;4   ;Column  ;DisplayAssemblyInfo ;
-               SourceExpr=DisplayAssemblyInfo }
+               SourceExpr=DisplayAssemblyInformation }
 
     { 238 ;4   ;Column  ;AsmInfoExistsForLine;
                SourceExpr=AsmInfoExistsForLine }
@@ -683,7 +688,7 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
-                               IF NOT DisplayAssemblyInfo THEN
+                               IF NOT DisplayAssemblyInformation THEN
                                  CurrReport.BREAK;
                                IF NOT AsmInfoExistsForLine THEN
                                  CurrReport.BREAK;
@@ -1358,7 +1363,7 @@
 
       OnOpenPage=BEGIN
                    ArchiveDocument := SalesSetup."Arch. Orders and Ret. Orders";
-                   LogInteraction := SegManagement.FindInteractTmplCode(3) <> '';
+                   InitLogInteraction;
 
                    LogInteractionEnable := LogInteraction;
                  END;
@@ -1386,8 +1391,8 @@
                   Name=ShowInternalInfo;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
-                  ToolTipML=[DEU=Gibt an, ob der Beleg interne Informationen anzeigt.;
-                             ENU=Specifies if the document shows internal information.];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowInternalInfo }
 
@@ -1424,7 +1429,10 @@
                   Name=ShowAssemblyComponents;
                   CaptionML=[DEU=Montagekomponenten anzeigen;
                              ENU=Show Assembly Components];
-                  SourceExpr=DisplayAssemblyInfo }
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Informationen zu Komponenten enthalten soll, die in verknüpften Montageaufträgen verwendet wurden, die den/die verkauften Artikel bereitstellten.;
+                             ENU=Specifies if you want the report to include information about components that were used in linked assembly orders that supplied the item(s) being sold.];
+                  ApplicationArea=#Assembly;
+                  SourceExpr=DisplayAssemblyInformation }
 
     }
   }
@@ -1469,7 +1477,6 @@
       CompanyAddr@1023 : ARRAY [8] OF Text[50];
       SalesPersonText@1024 : Text[30];
       VATNoText@1025 : Text[80];
-      ReferenceText@1026 : Text[80];
       TotalText@1027 : Text[50];
       TotalExclVATText@1028 : Text[50];
       TotalInclVATText@1029 : Text[50];
@@ -1513,7 +1520,7 @@
       Print@1070 : Boolean;
       ArchiveDocumentEnable@19005281 : Boolean INDATASET;
       LogInteractionEnable@19003940 : Boolean INDATASET;
-      DisplayAssemblyInfo@1082 : Boolean;
+      DisplayAssemblyInformation@1082 : Boolean;
       AsmInfoExistsForLine@1084 : Boolean;
       CompanyInfo__Phone_No__CaptionLbl@2240 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';
       CompanyInfo__Fax_No__CaptionLbl@9851 : TextConst 'DEU=Faxnr.;ENU=Fax No.';
@@ -1579,7 +1586,12 @@
       ArchiveDocument := ArchiveDocumentFrom;
       LogInteraction := LogInteractionFrom;
       Print := PrintFrom;
-      DisplayAssemblyInfo := DisplayAsmInfo;
+      DisplayAssemblyInformation := DisplayAsmInfo;
+    END;
+
+    LOCAL PROCEDURE InitLogInteraction@6();
+    BEGIN
+      LogInteraction := SegManagement.FindInteractTmplCode(3) <> '';
     END;
 
     LOCAL PROCEDURE FormatAddressFields@5(VAR SalesHeader@1000 : Record 36);
@@ -1598,7 +1610,6 @@
         FormatDocument.SetPaymentTerms(PrepmtPaymentTerms,"Prepmt. Payment Terms Code","Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod,"Shipment Method Code","Language Code");
 
-        ReferenceText := FormatDocument.SetText("Your Reference" <> '',FIELDCAPTION("Your Reference"));
         VATNoText := FormatDocument.SetText("VAT Registration No." <> '',FIELDCAPTION("VAT Registration No."));
       END;
     END;
@@ -1623,7 +1634,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1631,6 +1642,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>4465c6a7-2b0e-4668-ba38-a5cf10dcfef8</rd:DataSourceID>
     </DataSource>
   </DataSources>

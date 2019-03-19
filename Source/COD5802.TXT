@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDE10.00.00.18197;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -76,12 +76,14 @@
       GlobalPostPerPostGroup@1023 : Boolean;
       Text003@1020 : TextConst 'DEU=%1 %2;ENU=%1 %2';
 
+    [External]
     PROCEDURE Initialize@31(PostPerPostGroup@1002 : Boolean);
     BEGIN
       GlobalPostPerPostGroup := PostPerPostGroup;
       GlobalInvtPostBufEntryNo := 0;
     END;
 
+    [External]
     PROCEDURE SetRunOnlyCheck@17(SetCalledFromItemPosting@1002 : Boolean;SetCheckOnly@1000 : Boolean;SetCalledFromTestReport@1001 : Boolean);
     BEGIN
       CalledFromItemPosting := SetCalledFromItemPosting;
@@ -92,6 +94,7 @@
       TempGLItemLedgRelation.DELETEALL;
     END;
 
+    [External]
     PROCEDURE BufferInvtPosting@1(VAR ValueEntry@1000 : Record 5802) : Boolean;
     VAR
       CostToPost@1003 : Decimal;
@@ -123,6 +126,7 @@
         END;
         CalcCostToPost(CostToPost,"Cost Amount (Actual)","Cost Posted to G/L",PostToGL);
         CalcCostToPost(CostToPostACY,"Cost Amount (Actual) (ACY)","Cost Posted to G/L (ACY)",PostToGL);
+        OnAfterCalcCostToPostFromBuffer(ValueEntry,CostToPost,CostToPostACY,ExpCostToPost,ExpCostToPostACY);
         PostBufDimNo := 0;
 
         RunOnlyCheckSaved := RunOnlyCheck;
@@ -373,7 +377,7 @@
 
     LOCAL PROCEDURE BufferCapPosting@16(ValueEntry@1000 : Record 5802;CostToPost@1004 : Decimal;CostToPostACY@1003 : Decimal);
     BEGIN
-      WITH ValueEntry DO BEGIN
+      WITH ValueEntry DO
         IF "Order Type" = "Order Type"::Assembly THEN
           CASE "Entry Type" OF
             "Entry Type"::"Direct Cost":
@@ -408,7 +412,6 @@
             ELSE
               ErrorNonValidCombination(ValueEntry);
           END;
-      END;
     END;
 
     LOCAL PROCEDURE BufferAsmOutputPosting@36(ValueEntry@1000 : Record 5802;CostToPost@1004 : Decimal;CostToPostACY@1003 : Decimal);
@@ -610,95 +613,80 @@
 
         CASE "Account Type" OF
           "Account Type"::Inventory:
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Inventory Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetInventoryAccount
+            ELSE
               "Account No." := InvtPostSetup."Inventory Account";
-            END;
           "Account Type"::"Inventory (Interim)":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Inventory Account (Interim)");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetInventoryAccountInterim
+            ELSE
               "Account No." := InvtPostSetup."Inventory Account (Interim)";
-            END;
           "Account Type"::"WIP Inventory":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("WIP Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetWIPAccount
+            ELSE
               "Account No." := InvtPostSetup."WIP Account";
-            END;
           "Account Type"::"Material Variance":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Material Variance Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetMaterialVarianceAccount
+            ELSE
               "Account No." := InvtPostSetup."Material Variance Account";
-            END;
           "Account Type"::"Capacity Variance":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Capacity Variance Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetCapacityVarianceAccount
+            ELSE
               "Account No." := InvtPostSetup."Capacity Variance Account";
-            END;
           "Account Type"::"Subcontracted Variance":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Subcontracted Variance Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetSubcontractedVarianceAccount
+            ELSE
               "Account No." := InvtPostSetup."Subcontracted Variance Account";
-            END;
           "Account Type"::"Cap. Overhead Variance":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Cap. Overhead Variance Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetCapOverheadVarianceAccount
+            ELSE
               "Account No." := InvtPostSetup."Cap. Overhead Variance Account";
-            END;
           "Account Type"::"Mfg. Overhead Variance":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                InvtPostSetup.TESTFIELD("Mfg. Overhead Variance Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := InvtPostSetup.GetMfgOverheadVarianceAccount
+            ELSE
               "Account No." := InvtPostSetup."Mfg. Overhead Variance Account";
-            END;
           "Account Type"::"Inventory Adjmt.":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("Inventory Adjmt. Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetInventoryAdjmtAccount
+            ELSE
               "Account No." := GenPostingSetup."Inventory Adjmt. Account";
-            END;
           "Account Type"::"Direct Cost Applied":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("Direct Cost Applied Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetDirectCostAppliedAccount
+            ELSE
               "Account No." := GenPostingSetup."Direct Cost Applied Account";
-            END;
           "Account Type"::"Overhead Applied":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("Overhead Applied Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetOverheadAppliedAccount
+            ELSE
               "Account No." := GenPostingSetup."Overhead Applied Account";
-            END;
           "Account Type"::"Purchase Variance":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("Purchase Variance Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetPurchaseVarianceAccount
+            ELSE
               "Account No." := GenPostingSetup."Purchase Variance Account";
-            END;
           "Account Type"::COGS:
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("COGS Account");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetCOGSAccount
+            ELSE
               "Account No." := GenPostingSetup."COGS Account";
-            END;
           "Account Type"::"COGS (Interim)":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("COGS Account (Interim)");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetCOGSInterimAccount
+            ELSE
               "Account No." := GenPostingSetup."COGS Account (Interim)";
-            END;
           "Account Type"::"Invt. Accrual (Interim)":
-            BEGIN
-              IF CalledFromItemPosting THEN
-                GenPostingSetup.TESTFIELD("Invt. Accrual Acc. (Interim)");
+            IF CalledFromItemPosting THEN
+              "Account No." := GenPostingSetup.GetInventoryAccrualAccount
+            ELSE
               "Account No." := GenPostingSetup."Invt. Accrual Acc. (Interim)";
-            END;
         END;
         IF "Account No." <> '' THEN BEGIN
           GLAccount.GET("Account No.");
@@ -709,6 +697,7 @@
               "Account No." := '';
           END;
         END;
+        OnAfterSetAccNo(InvtPostBuf,ValueEntry);
       END;
     END;
 
@@ -727,12 +716,11 @@
     BEGIN
       WITH GlobalInvtPostBuf DO BEGIN
         IF NOT CalledFromTestReport THEN
-          FOR i := 1 TO PostBufDimNo DO BEGIN
+          FOR i := 1 TO PostBufDimNo DO
             IF TempInvtPostBuf[i]."Account No." = '' THEN BEGIN
               CLEAR(TempInvtPostBuf);
               EXIT(FALSE);
             END;
-          END;
         FOR i := 1 TO PostBufDimNo DO BEGIN
           GlobalInvtPostBuf := TempInvtPostBuf[i];
           "Dimension Set ID" := TempInvtPostBuf[i]."Dimension Set ID";
@@ -831,6 +819,7 @@
       EXIT(LastLineNo);
     END;
 
+    [External]
     PROCEDURE PostInvtPostBufPerEntry@20(VAR ValueEntry@1001 : Record 5802);
     VAR
       DummyGenJnlLine@1002 : Record 81;
@@ -846,6 +835,7 @@
           FALSE);
     END;
 
+    [Internal]
     PROCEDURE PostInvtPostBufPerPostGrp@19(DocNo@1001 : Code[20];Desc@1000 : Text[50]);
     VAR
       ValueEntry@1003 : Record 5802;
@@ -885,6 +875,7 @@
               IF NOT RunOnlyCheck THEN BEGIN
                 IF NOT CalledFromItemPosting THEN
                   GenJnlPostLine.SetOverDimErr;
+                OnBeforePostInvtPostBuf(GenJnlLine,GlobalInvtPostBuf,ValueEntry);
                 GenJnlPostLine.RunWithCheck(GenJnlLine)
               END ELSE
                 GenJnlCheckLine.RunCheck(GenJnlLine)
@@ -928,6 +919,7 @@
       EXIT((Amt <> 0) OR (AmtACY <> 0));
     END;
 
+    [External]
     PROCEDURE SetDesc@27(VAR GenJnlLine@1006 : Record 81;InvtPostBuf@1004 : Record 48);
     BEGIN
       WITH InvtPostBuf DO
@@ -1025,6 +1017,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTempInvtPostToGLTestBuf@29(VAR InvtPostToGLTestBuf@1001 : Record 5822);
     BEGIN
       InvtPostToGLTestBuf.DELETEALL;
@@ -1037,6 +1030,7 @@
       UNTIL TempInvtPostToGLTestBuf.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetAmtToPost@11(VAR NewCOGSAmt@1000 : Decimal;VAR NewInvtAdjmtAmt@1001 : Decimal;VAR NewDirCostAmt@1002 : Decimal;VAR NewOvhdCostAmt@1003 : Decimal;VAR NewVarPurchCostAmt@1004 : Decimal;VAR NewVarMfgDirCostAmt@1013 : Decimal;VAR NewVarMfgOvhdCostAmt@1008 : Decimal;VAR NewWIPInvtAmt@1009 : Decimal;VAR NewInvtAmt@1010 : Decimal;GetTotal@1007 : Boolean);
     BEGIN
       GetAmt(NewInvtAdjmtAmt,InvtAdjmtAmt,TotalInvtAdjmtAmt,GetTotal);
@@ -1061,6 +1055,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetInvtPostBuf@7(VAR InvtPostBuf@1000 : Record 48);
     BEGIN
       InvtPostBuf.DELETEALL;
@@ -1071,6 +1066,21 @@
           InvtPostBuf := GlobalInvtPostBuf;
           InvtPostBuf.INSERT;
         UNTIL GlobalInvtPostBuf.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcCostToPostFromBuffer@37(VAR ValueEntry@1000 : Record 5802;VAR CostToPost@1001 : Decimal;VAR CostToPostACY@1002 : Decimal;VAR ExpCostToPost@1003 : Decimal;VAR ExpCostToPostACY@1004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetAccNo@40(VAR InvtPostingBuffer@1000 : Record 48;ValueEntry@1001 : Record 5802);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostInvtPostBuf@41(VAR GenJournalLine@1000 : Record 81;InvtPostingBuffer@1001 : Record 48;ValueEntry@1002 : Record 5802);
+    BEGIN
     END;
 
     BEGIN

@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabellenzeile - Ressourcendetails;
+    CaptionML=[DEU=Arbeitszeitnachweiszeile - Ressourcendetails;
                ENU=Time Sheet Line Res. Detail];
     SourceTable=Table951;
     PageType=StandardDialog;
@@ -30,7 +30,7 @@
                 GroupType=Group }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeittabellenzeile an.;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeitnachweiszeile an.;
                            ENU=Specifies a description of the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Description;
@@ -51,6 +51,7 @@
       AllowEdit@1001 : Boolean;
       WorkTypeCodeAllowEdit@1002 : Boolean;
 
+    [External]
     PROCEDURE SetParameters@2(TimeSheetLine@1000 : Record 951;NewManagerRole@1001 : Boolean);
     BEGIN
       Rec := TimeSheetLine;

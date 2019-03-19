@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,20 +27,19 @@
     {
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 1       ;1   ;Action    ;
-                      Name=ShowMatrix;
-                      CaptionML=[DEU=&Matrix anzeigen;
-                                 ENU=&Show Matrix];
+      { 1104    ;1   ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
+                                 ENU=Go to the previous set of data.];
+                      ApplicationArea=#Location;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
-                      Image=ShowMatrix;
+                      Image=PreviousSet;
                       PromotedCategory=Process;
-                      OnAction=VAR
-                                 MatrixForm@1092 : Page 9285;
-                               BEGIN
-                                 CLEAR(MatrixForm);
-                                 MatrixForm.Load(MATRIX_CaptionSet,MatrixRecords,MATRIX_CurrentNoOfColumns,Show);
-                                 MatrixForm.RUNMODAL;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Previous);
                                END;
                                 }
       { 1106    ;1   ;Action    ;
@@ -48,25 +47,14 @@
                                  ENU=Next Set];
                       ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
                                  ENU=Go to the next set of data.];
+                      ApplicationArea=#Location;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Next);
-                               END;
-                                }
-      { 1104    ;1   ;Action    ;
-                      CaptionML=[DEU=Vorheriger Satz;
-                                 ENU=Previous Set];
-                      ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
-                                 ENU=Go to the previous set of data.];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=PreviousSet;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Previous);
                                END;
                                 }
     }
@@ -83,28 +71,43 @@
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Anzeigen;
                            ENU=Show];
+                ToolTipML=[DEU=Gibt an, ob der ausgewählte Wert im Fenster angezeigt wird.;
+                           ENU=Specifies if the selected value is shown in the window.];
                 OptionCaptionML=[DEU=In Transit Code,Zustellercode,Zustellertransportartencode;
                                  ENU=In-Transit Code,Shipping Agent Code,Shipping Agent Service Code];
-                SourceExpr=Show }
+                ApplicationArea=#Location;
+                SourceExpr=Show;
+                OnValidate=BEGIN
+                             UpdateMatrixSubform;
+                           END;
+                            }
 
     { 8   ;2   ;Field     ;
                 CaptionML=[DEU=Umlag. nach Name anzeigen;
                            ENU=Show Transfer-to Name];
+                ToolTipML=[DEU="Gibt an, dass der Name des Umlagerungsorts im Arbeitsplan angezeigt wird. ";
+                           ENU="Specifies that the name of the transfer-to location is shown on the routing. "];
+                ApplicationArea=#Location;
                 SourceExpr=ShowTransferToName;
                 OnValidate=BEGIN
                              ShowTransferToNameOnAfterValid;
                            END;
                             }
 
-    { 1906098301;1;Group  ;
-                CaptionML=[DEU=Matrixoptionen;
-                           ENU=Matrix Options] }
-
     { 1103;2   ;Field     ;
                 CaptionML=[DEU=Spaltensatz;
                            ENU=Column Set];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte an (z. B. die Gesamtperiode). Wählen Sie zum Ändern des Feldinhalts "Nächster Satz" oder "Vorheriger Satz".;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period. To change the contents of the field, choose Next Set or Previous Set.];
+                ApplicationArea=#Location;
                 SourceExpr=MATRIX_CaptionRange;
                 Editable=FALSE }
+
+    { 2   ;1   ;Part      ;
+                Name=MatrixForm;
+                ApplicationArea=#Location;
+                PagePartID=Page9285;
+                PartType=Page }
 
   }
   CODE
@@ -112,9 +115,9 @@
     VAR
       MATRIX_MatrixRecord@1001 : Record 14;
       MatrixRecords@1000 : ARRAY [32] OF Record 14;
-      MATRIX_CaptionSet@1094 : ARRAY [32] OF Text[1024];
-      MATRIX_CaptionRange@1095 : Text[1024];
-      MATRIX_PKFirstRecInCurrSet@1099 : Text[1024];
+      MATRIX_CaptionSet@1094 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionRange@1095 : Text;
+      MATRIX_PKFirstRecInCurrSet@1099 : Text;
       MATRIX_CurrentNoOfColumns@1100 : Integer;
       ShowTransferToName@1003 : Boolean;
       Show@1004 : 'In-Transit Code,Shipping Agent Code,Shipping Agent Service Code';
@@ -150,11 +153,20 @@
           CurrentMatrixRecordOrdinal := CurrentMatrixRecordOrdinal + 1;
         UNTIL (CurrentMatrixRecordOrdinal > MATRIX_CurrentNoOfColumns) OR (MATRIX_MatrixRecord.NEXT <> 1);
       END;
+
+      UpdateMatrixSubform;
     END;
 
     LOCAL PROCEDURE ShowTransferToNameOnAfterValid@19010412();
     BEGIN
       MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::Same);
+    END;
+
+    LOCAL PROCEDURE UpdateMatrixSubform@3();
+    BEGIN
+      CurrPage.MatrixForm.PAGE.Load(MATRIX_CaptionSet,MatrixRecords,MATRIX_CurrentNoOfColumns,Show);
+      CurrPage.MatrixForm.PAGE.SETRECORD(Rec);
+      CurrPage.UPDATE;
     END;
 
     BEGIN

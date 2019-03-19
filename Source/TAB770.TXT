@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -142,30 +142,35 @@
       Text001@1000 : TextConst '@@@="%1=Analysis Line_Description %2=Analysis Column_Coulmn Header";DEU=%1 %2;ENU=%1 %2';
       Text002@1001 : TextConst 'DEU=Sie können %1 nicht auf %2 festlegen.;ENU=You cannot set %1 to %2.';
 
+    [External]
     PROCEDURE SetAnalysisReportName@11(ReportName@1000 : Code[10]);
     BEGIN
       VALIDATE("Analysis Report Name",ReportName);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetShowPer@12(ShowPer@1000 : Option);
     BEGIN
       VALIDATE("Base X-Axis on",ShowPer);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetPeriodLength@7(PeriodLength@1000 : Option);
     BEGIN
       "Period Length" := PeriodLength;
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetLastViewed@17();
     BEGIN
       VALIDATE("Last Viewed",TRUE);
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE SetLinkToLines@5(VAR AnalysisReportChartLine@1000 : Record 771);
     BEGIN
       AnalysisReportChartLine.SETRANGE("User ID","User ID");
@@ -173,6 +178,7 @@
       AnalysisReportChartLine.SETRANGE(Name,Name);
     END;
 
+    [External]
     PROCEDURE SetLinkToMeasureLines@3(VAR AnalysisReportChartLine@1000 : Record 771);
     BEGIN
       SetLinkToLines(AnalysisReportChartLine);
@@ -186,6 +192,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetLinkToDimensionLines@14(VAR AnalysisReportChartLine@1000 : Record 771);
     BEGIN
       SetLinkToLines(AnalysisReportChartLine);
@@ -202,6 +209,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RefreshLines@1(Force@1002 : Boolean);
     VAR
       AnalysisReportChartLine@1000 : Record 771;
@@ -226,6 +234,7 @@
         UNTIL TempAnalysisReportChartLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FilterAnalysisLine@6(VAR AnalysisLine@1000 : Record 7114);
     BEGIN
       AnalysisLine.SETRANGE("Analysis Area","Analysis Area");
@@ -233,6 +242,7 @@
       AnalysisLine.SETFILTER(Description,'<>%1','');
     END;
 
+    [External]
     PROCEDURE FilterAnalysisColumn@8(VAR AnalysisColumn@1000 : Record 7118);
     BEGIN
       AnalysisColumn.SETRANGE("Analysis Area","Analysis Area");
@@ -340,6 +350,7 @@
         SetDimensionChartTypesToDefault(TempAnalysisReportChartLine2);
     END;
 
+    [External]
     PROCEDURE SetMeasureChartTypesToDefault@15(VAR AnalysisReportChartLine@1000 : Record 771);
     VAR
       BusinessChartBuffer@1003 : Record 485;
@@ -362,6 +373,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetDimensionChartTypesToDefault@16(VAR AnalysisReportChartLine@1000 : Record 771);
     BEGIN
       AnalysisReportChartLine.RESET;

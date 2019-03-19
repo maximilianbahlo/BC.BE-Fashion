@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,8 +29,11 @@
                 GroupType=Group }
 
     { 3   ;2   ;Field     ;
+                Name=InboxWelcomeMessage;
                 CaptionML=[DEU=Willkommen in Ihrem Unternehmenspostfach in Outlook.;
                            ENU=Welcome to your business inbox in Outlook.];
+                ToolTipML=[DEU=Gibt eine Willkommensnachricht im Zusammenhang mit Ihrem Unternehmenspostfach in Outlook an.;
+                           ENU=Specifies a welcome message, related to your business inbox in Outlook.];
                 ApplicationArea=#Basic,#Suite;
                 Enabled=FALSE;
                 Editable=FALSE;
@@ -38,8 +41,11 @@
                 ShowCaption=Yes }
 
     { 4   ;2   ;Field     ;
+                Name=InboxHelpMessage;
                 CaptionML=[DEU=Ihr Unternehmenspostfach in Outlook zeigt Geschäftsdaten auf Grundlage Ihrer Kontakte. Öffnen Sie eine der zwei Test-E-Mails, die wir an Ihr Postfach gesendet haben, und öffnen Sie dann das Add-In noch einmal.;
                            ENU=Your business inbox in Outlook shows business data based on your contacts. Open one of the two evaluation email messages that we sent to your inbox, and then open the add-in again.];
+                ToolTipML=[DEU=Gibt eine Beschreibung Ihres Unternehmenspostfachs in Outlook an.;
+                           ENU=Specifies a description of your business inbox in Outlook.];
                 ApplicationArea=#Basic,#Suite;
                 Enabled=FALSE;
                 Editable=FALSE;

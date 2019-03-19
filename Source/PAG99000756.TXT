@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,53 +73,71 @@
     { 8   ;4   ;Field     ;
                 CaptionML=[DEU=Soll;
                            ENU=Expected];
+                ToolTipML=[DEU=Gibt die erwartete Gesamtanzahl für den Zeitraum an.;
+                           ENU=Specifies the overall expected number for the period.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=WorkCtrDateName[1] }
 
     { 13  ;4   ;Field     ;
                 CaptionML=[DEU=Total Kapazität;
                            ENU=Total Capacity];
+                ToolTipML=[DEU=Gibt die Gesamtkapazität der Arbeitsplatzgruppe an, die für die jeweilige Periode geplant ist.;
+                           ENU=Specifies the total capacity of this work center that is planned for the period in question.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrCapacity[1] }
 
     { 18  ;4   ;Field     ;
                 CaptionML=[DEU=Effektive Kapazität;
                            ENU=Effective Capacity];
+                ToolTipML=[DEU=Gibt die effektive Kapazität der Arbeitsplatzgruppe an, die für die jeweilige Periode geplant ist.;
+                           ENU=Specifies the effective capacity of this work center that is planned for the period in question.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrEffCapacity[1] }
 
     { 12  ;4   ;Field     ;
                 CaptionML=[DEU=Effektivität %;
                            ENU=Efficiency %];
+                ToolTipML=[DEU=Gibt die Effektivität in % der Arbeitsplatzgruppe an, die für die jeweilige Periode geplant ist.;
+                           ENU=Specifies the efficiency % of this work center that is planned for the period in question.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpEfficiency[1] }
 
     { 49  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die Gesamtkosten der Arbeitsplatzgruppe, die für die jeweilige Periode geplant sind.;
+                           ENU=Specifies the total costs of this work center that are planned for the period in question.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpCost[1] }
-
-    { 27  ;4   ;Field     ;
-                CaptionML=[DEU=Ist;
-                           ENU=Actual];
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 36  ;4   ;Field     ;
                 CaptionML=[DEU=Bedarf;
                            ENU=Need];
+                ToolTipML=[DEU=Gibt den aktuellen Bedarf der Arbeitsplatzgruppe in der jeweiligen Periode an.;
+                           ENU=Specifies the actual need of this work center for the period in question.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActNeed[1] }
 
     { 33  ;4   ;Field     ;
                 CaptionML=[DEU=Effektivität %;
                            ENU=Efficiency %];
+                ToolTipML=[DEU=Gibt die Effektivität in % der Arbeitsplatzgruppe an, die für die jeweilige Periode geplant ist;
+                           ENU=Specifies the efficiency % of this work center that is planned for the period in question];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActEfficiency[1] }
 
     { 80  ;4   ;Field     ;
                 CaptionML=[DEU=Einstandsbetrag;
                            ENU=Total Cost];
+                ToolTipML=[DEU=Gibt die aktuell verwendeten Gesamtkosten in der jeweiligen Periode an.;
+                           ENU=Specifies the actual used total costs for the period in question.];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActCost[1] }
 
@@ -127,46 +145,47 @@
                 CaptionML=[DEU=Dieses Jahr;
                            ENU=This Year] }
 
-    { 24  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 14  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
+                ToolTipML=[DEU="Gibt die Menge der Arbeitszeit an, die in einer bestimmten Periode diesem Arbeitsplatz zur Verfügung steht. ";
+                           ENU="Specifies the amount of work that can be done in a specified time period at this work center. "];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrCapacity[2] }
 
     { 19  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrEffCapacity[2];
                 ShowCaption=No }
 
     { 29  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpEfficiency[2];
                 ShowCaption=No }
 
     { 76  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpCost[2];
                 ShowCaption=No }
 
-    { 28  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 37  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActNeed[2];
                 ShowCaption=No }
 
     { 34  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActEfficiency[2];
                 ShowCaption=No }
 
     { 81  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActCost[2];
                 ShowCaption=No }
@@ -175,46 +194,47 @@
                 CaptionML=[DEU=Vorjahr;
                            ENU=Last Year] }
 
-    { 25  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 15  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
+                ToolTipML=[DEU="Gibt die Menge der Arbeitszeit an, die in einer bestimmten Periode diesem Arbeitsplatz zur Verfügung steht. ";
+                           ENU="Specifies the amount of work that can be done in a specified time period at this work center. "];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrCapacity[3] }
 
     { 20  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrEffCapacity[3];
                 ShowCaption=No }
 
     { 30  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpEfficiency[3];
                 ShowCaption=No }
 
     { 77  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpCost[3];
                 ShowCaption=No }
 
-    { 38  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 42  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActNeed[3];
                 ShowCaption=No }
 
     { 43  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActEfficiency[3];
                 ShowCaption=No }
 
     { 82  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActCost[3];
                 ShowCaption=No }
@@ -223,46 +243,47 @@
                 CaptionML=[DEU=Gesamt;
                            ENU=Total] }
 
-    { 26  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 16  ;4   ;Field     ;
                 CaptionML=[DEU=Kapazität;
                            ENU=Capacity];
+                ToolTipML=[DEU="Gibt die Menge der Arbeitszeit an, die in einer bestimmten Periode diesem Arbeitsplatz zur Verfügung steht. ";
+                           ENU="Specifies the amount of work that can be done in a specified time period at this work center. "];
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrCapacity[4] }
 
     { 21  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrEffCapacity[4];
                 ShowCaption=No }
 
     { 31  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpEfficiency[4];
                 ShowCaption=No }
 
     { 78  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrExpCost[4];
                 ShowCaption=No }
 
-    { 39  ;4   ;Field     ;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 46  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActNeed[4];
                 ShowCaption=No }
 
     { 47  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActEfficiency[4];
                 ShowCaption=No }
 
     { 83  ;4   ;Field     ;
+                ApplicationArea=#Manufacturing;
                 DecimalPlaces=0:5;
                 SourceExpr=WorkCtrActCost[4];
                 ShowCaption=No }
@@ -274,6 +295,7 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die effektive Kapazität der Arbeitsplatzgruppe an.;
                            ENU=Specifies the effective available capacity of the work center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Capacity (Effective)" }
 
     { 5   ;2   ;Field     ;
@@ -281,6 +303,7 @@
                            ENU=Need (Qty.)];
                 ToolTipML=[DEU=Gibt die durch die in der Anwendung vorhandenen Fertigungsaufträge belegte Kapazität der Arbeitsplatzgruppe an.;
                            ENU=Specifies the calculated capacity requirements for production orders at this work center.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Order Need (Qty.)" }
 
   }
@@ -301,7 +324,6 @@
       WorkCtrActNeed@1010 : ARRAY [4] OF Decimal;
       WorkCtrActEfficiency@1011 : ARRAY [4] OF Decimal;
       WorkCtrActCost@1012 : ARRAY [4] OF Decimal;
-      Text000@1014 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
 
     LOCAL PROCEDURE CalcPercentage@1(PartAmount@1000 : Decimal;Base@1001 : Decimal) : Decimal;
     BEGIN

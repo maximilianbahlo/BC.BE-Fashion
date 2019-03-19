@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       Text004@1005 : TextConst 'DEU=Die Kostenstelle oder der Kostenträger muss angegeben werden. \Zeile: %1, Beleg: %2, Betrag: %3.;ENU=Cost center or cost object must be defined. \Line %1, document %2, amount %3.';
       Text005@1006 : TextConst '@@@=starts with "Posting Date";DEU=liegt nicht innerhalb des zugelassenen Buchungszeitraums;ENU=is not within the permitted range of posting dates';
 
+    [External]
     PROCEDURE RunCheck@3(VAR CostJnlLine@1000 : Record 1101);
     VAR
       CostType@1001 : Record 1103;

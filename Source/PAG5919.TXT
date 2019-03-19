@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -35,82 +35,98 @@
     { 145 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Stunden vor der Reaktionszeit an, in der die Anwendung die erste Warnung darüber versendet, dass die Reaktionszeit für einen Serviceauftrag näherrückt.;
                            ENU=Specifies the number of hours before the response time that the program sends the first warning about the response time approaching for a service order.];
+                ApplicationArea=#Service;
                 SourceExpr="First Warning Within (Hours)" }
 
     { 135 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse an, die verwendet wird, um die erste Warnung bezüglich der Reaktionszeit für einen anstehenden Serviceauftrag zu senden.;
                            ENU=Specifies the email address that will be used to send the first warning about the response time for a service order that is approaching.];
+                ApplicationArea=#Service;
                 SourceExpr="Send First Warning To" }
 
     { 147 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Stunden vor der Reaktionszeit an, in der die Anwendung die zweite Warnung darüber versendet, dass die Reaktionszeit für einen Serviceauftrag näherrückt.;
                            ENU=Specifies the number of hours before the response time that the program sends the second warning about the response time approaching for a service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Second Warning Within (Hours)" }
 
     { 141 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse an, die verwendet wird, um die zweite Warnung bezüglich der Reaktionszeit für einen anstehenden Serviceauftrag zu senden.;
                            ENU=Specifies the email address that will be used to send the second warning about the response time for a service order that is approaching.];
+                ApplicationArea=#Service;
                 SourceExpr="Send Second Warning To" }
 
     { 149 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Stunden vor der Reaktionszeit an, in der die Anwendung die dritte Warnung darüber versendet, dass die Reaktionszeit für einen Serviceauftrag näherrückt.;
                            ENU=Specifies the number of hours before the response time that the program sends the third warning about the response time approaching for a service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Third Warning Within (Hours)" }
 
     { 143 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse an, die verwendet wird, um die dritte Warnung bezüglich der Reaktionszeit für einen anstehenden Serviceauftrag zu senden.;
                            ENU=Specifies the email address that will be used to send the third warning about the response time for a service order that is approaching.];
+                ApplicationArea=#Service;
                 SourceExpr="Send Third Warning To" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Serviceverantwortlichkeit an, der für den Anwendungsbereich "Service" festgelegt ist.;
                            ENU=Specifies the code of the job responsibility designated for the service management application area.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Job Responsibility Code" }
 
     { 97  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Anwendung das nächste geplante Servicedatum für Serviceartikel in Serviceverträgen berechnen soll.;
                            ENU=Specifies how you want the program to recalculate the next planned service date for service items in service contracts.];
+                ApplicationArea=#Service;
                 SourceExpr="Next Service Calc. Method" }
 
     { 137 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Grundgebühr eines Serviceauftrags an.;
                            ENU=Specifies the code for a service order starting fee.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Starting Fee" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass beim Buchen einer manuell erstellten Rechnung zusätzlich zu einer gebuchten Rechnung eine gebuchte Lieferung erstellt wird.;
                            ENU=Specifies that if you post a manually-created invoice, this will create a posted shipment, in addition to a posted invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Shipment on Invoice" }
 
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie nur eine Serviceartikelzeile für jeden Serviceauftrag eingeben können.;
                            ENU=Specifies that you can enter only one service item line for each service order.];
+                ApplicationArea=#Service;
                 SourceExpr="One Service Item Line/Order" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Servicezeilen für Ressourcen und Artikel mit einer Serviceartikelzeile verknüpft sein müssen.;
                            ENU=Specifies that service lines for resources and items must be linked to a service item line.];
+                ApplicationArea=#Service;
                 SourceExpr="Link Service to Service Item" }
 
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, wie Ressourcenfähigkeiten in Ihrem Unternehmen erkannt werden sollen, wenn Sie den Serviceartikeln Ressourcen zuordnen.;
                            ENU=Specifies how to identify resource skills in your company when you allocate resources to service items.];
+                ApplicationArea=#Service;
                 SourceExpr="Resource Skills Option" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, wie Servicegebiete in Ihrem Unternehmen erkannt werden sollen, wenn Sie den Serviceartikeln Ressourcen zuordnen.;
                            ENU=Specifies how to identify service zones in your company when you allocate resources to service items.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Zones Option" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Bestimmt die Ebene der Problembeschreibung, die Ihr Unternehmen im Anwendungsbereich "Service" verwendet.;
                            ENU=Specifies the level of fault reporting that your company uses in the Service Management application area.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Reporting Level" }
 
     { 7   ;2   ;Field     ;
                 DrillDown=Yes;
-                ToolTipML=[DEU=Gibt den Code für den Basiskalender an, den Sie Ihrer Serviceabteilung zuordnen möchten.;
-                           ENU=Specifies the code for the base calendar you want to assign to your service department.];
+                ToolTipML=[DEU=Gibt einen anpassbaren Kalender zur Serviceplanung an, der die Arbeitstage und die Feiertage der Serviceabteilung enthält.;
+                           ENU=Specifies a customizable calendar for service planning that holds the service department's working days and holidays.];
+                ApplicationArea=#Service;
                 SourceExpr="Base Calendar Code";
                 OnDrillDown=BEGIN
                               CurrPage.SAVERECORD;
@@ -122,19 +138,25 @@
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Serviceaufträgen in Servicerechnungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from service orders to service invoices.];
+                ApplicationArea=#Service;
                 SourceExpr="Copy Comments Order to Invoice" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Serviceaufträgen in Lieferungen kopiert werden sollen.;
                            ENU=Specifies whether to copy comments from service orders to shipments.];
+                ApplicationArea=#Service;
                 SourceExpr="Copy Comments Order to Shpt." }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Position des Firmenlogos auf Ihren Geschäftsbriefen und -dokumenten fest, z. B. auf Servicerechnungen und Servicelieferungen.;
                            ENU=Specifies the position of your company logo on your business letters and documents, such as service invoices and service shipments.];
+                ApplicationArea=#Service;
                 SourceExpr="Logo Position on Documents" }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob genehmigte Arbeitszeitnachweiszeilen in den zugehörigen Serviceauftrag kopiert werden. Aktivieren Sie dieses Feld, um sicherzustellen, dass der für genehmigte Arbeitszeitnachweiszeilen registrierte Zeitaufwand mit dem zugehörigen Serviceauftrag gebucht wird.;
+                           ENU=Specifies if approved time sheet lines are copied to the related service order. Select this field to make sure that time usage registered on approved time sheet lines is posted with the related service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Copy Time Sheet to Order" }
 
     { 1904867001;1;Group  ;
@@ -144,41 +166,49 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass einem Serviceauftrag eine Serviceauftragsart zugeordnet sein muss, bevor der Serviceauftrag gebucht werden kann.;
                            ENU=Specifies that a service order must have a service order type assigned before the order can be posted.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Type Mandatory" }
 
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Felder "Startdatum" und "Startzeit" in einem Serviceauftrag ausgefüllt werden müssen, bevor dieser gebucht werden kann.;
                            ENU=Specifies that the Starting Date and Starting Time fields on a service order must be filled in before you can post the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Start Mandatory" }
 
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Felder "Enddatum" und "Endzeit" in einem Serviceauftrag ausgefüllt werden müssen, bevor dieser gebucht werden kann.;
                            ENU=Specifies that the Finishing Date and Finishing Time fields on a service order must be filled in before you can post the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Finish Mandatory" }
 
     { 93  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Feld "Reaktionszeit (Std.)" in Serviceauftragszeilen ausgefüllt werden muss, bevor ein Vertragsangebot in einen Vertrag konvertiert werden kann.;
                            ENU=Specifies that the Response Time (Hours) field must be filled on service contract lines before you can convert a quote to a contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Rsp. Time Mandatory" }
 
     { 111 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass das Feld "Beschreibung" ausgefüllt werden muss, bevor Sie die Zeile buchen können.;
-                           ENU=Specifies that the Description field must be filled in before you can post the line.];
+                ToolTipML=[DEU=Gibt an, ob Sie eine Maßeinheit für alle Vorgänge, die mit Serviceartikeln zu tun haben, auswählen müssen.;
+                           ENU=Specifies if you must select a unit of measure for all operations that deal with service items.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit of Measure Mandatory" }
 
     { 113 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Feld "Problemursache" ausgefüllt werden muss, bevor Sie den Serviceauftrag buchen können.;
                            ENU=Specifies that the Fault Reason Code field must be filled in before you can post the service order.];
+                ApplicationArea=#Service;
                 SourceExpr="Fault Reason Code Mandatory" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass das Feld "Arbeitstypencode" der Art "Ressource" ausgefüllt werden muss, bevor Sie die Zeile buchen können.;
                            ENU=Specifies that the Work Type Code field with type Resource must be filled in before you can post the line.];
+                ApplicationArea=#Service;
                 SourceExpr="Work Type Code Mandatory" }
 
     { 155 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie das Feld "Verkäufercode" in den Kopfbereichen von Serviceaufträgen, Rechnungen, Gutschriften und Serviceverträgen ausfüllen müssen.;
                            ENU=Specifies that you must fill in the Salesperson Code field on the headers of service orders, invoices, credit memos, and service contracts.];
+                ApplicationArea=#Service;
                 SourceExpr="Salesperson Mandatory" }
 
     { 1902985101;1;Group  ;
@@ -188,21 +218,25 @@
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Vorg.-Reaktionszeit in Stunden an, die benötigt wird, um die Arbeiten an einem Serviceauftrag oder an einer Serviceartikelzeile zu beginnen.;
                            ENU=Specifies the default response time, in hours, required to start service, either on a service order or on a service item line.];
+                ApplicationArea=#Service;
                 SourceExpr="Default Response Time (Hours)" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Vorgabe für den Garantierabattprozentsatz auf Ersatzteile an.;
                            ENU=Specifies the default warranty discount percentage on spare parts.];
+                ApplicationArea=#Service;
                 SourceExpr="Warranty Disc. % (Parts)" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Vorgabe für den Garantierabattprozentsatz auf Arbeit an.;
                            ENU=Specifies the default warranty discount percentage on labor.];
+                ApplicationArea=#Service;
                 SourceExpr="Warranty Disc. % (Labor)" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Vorgabedauer für Garantierabatte auf Serviceartikel an.;
                            ENU=Specifies the default duration for warranty discounts on service items.];
+                ApplicationArea=#Service;
                 SourceExpr="Default Warranty Duration" }
 
     { 1902001801;1;Group  ;
@@ -212,46 +246,55 @@
     { 77  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die maximale Anzahl der Tage an, die Sie als Zeitraum beim Ausführen der Stapelverarbeitung "Serviceaufträge für Verträge erst." verwenden können.;
                            ENU=Specifies the maximum number of days you can use as the date range each time you run the Create Contract Service Orders batch job.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Serv. Ord.  Max. Days" }
 
     { 115 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass ein Ursachencode eingegeben wird, wenn ein Vertrag gekündigt wird.;
                            ENU=Specifies that a reason code is entered when you cancel a service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Use Contract Cancel Reason" }
 
     { 103 ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass die Anwendung Änderungen in Serviceverträgen in der Tabelle "Vertragsänderungsprotokoll" protokollieren soll.;
                            ENU=Specifies that you want the program to log changes to service contracts in the Contract Change Log table.];
+                ApplicationArea=#Service;
                 SourceExpr="Register Contract Changes" }
 
     { 125 ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code für den Standardtext fest, der in das Feld "Beschreibung" der Zeile in einer Vertragsrechnung eingegeben wurde.;
                            ENU=Specifies the code for the standard text entered in the Description field on the line in a contract invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Inv. Line Text Code" }
 
     { 127 ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code für den Standardtext fest, der in das Feld "Beschreibung" der Zeile in einer Vertragsrechnung eingegeben wurde.;
                            ENU=Specifies the code for the standard text entered in the Description field on the line in a contract invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Line Inv. Text Code" }
 
     { 133 ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code für den Standardtext fest, der in das Feld "Beschreibung" der Zeile in einer Vertragsrechnung eingegeben wurde.;
                            ENU=Specifies the code for the standard text entered in the Description field on the line in a contract invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Inv. Period Text Code" }
 
     { 123 ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code für den Standardtext fest, der in das Feld "Beschreibung" der Zeile in einer Vertragsgutschrift eingegeben wurde.;
                            ENU=Specifies the code for the standard text that entered in the Description field on the line in a contract credit memo.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Credit Line Text Code" }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Methode fest, mit der der Vorgabevertragswert der Serviceartikel berechnet werden soll, wenn diese erstellt werden.;
                            ENU=Specifies the method to use for calculating the default contract value of service items when they are created.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Value Calc. Method" }
 
     { 51  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Prozentsatz fest, mit dem der Vorgabevertragswert eines Serviceartikels berechnet werden soll, wenn dieser erstellt wird.;
                            ENU=Specifies the percentage used to calculate the default contract value of a service item when it is created.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Value %" }
 
     { 1904569201;1;Group  ;
@@ -261,76 +304,91 @@
     { 95  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Serviceartikeln verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to service items.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item Nos." }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie für Serviceangebote an.;
                            ENU=Specifies the number series for the service quotes.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Quote Nos." }
 
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Serviceaufträgen verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to service orders.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Nos." }
 
     { 117 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Rechnungen verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to invoices.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Invoice Nos." }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Servicerechnungen Nummern zuzuordnen, wenn sie gebucht werden.;
                            ENU=Specifies the number series code that will be used to assign numbers to service invoices when they are posted.];
+                ApplicationArea=#Service;
                 SourceExpr="Posted Service Invoice Nos." }
 
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Gutschriften verwendet wird.;
                            ENU=Specifies the number series code used to assign numbers to service credit memos.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Credit Memo Nos." }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Servicegutschriften Nummern zuzuordnen, wenn sie gebucht werden.;
                            ENU=Specifies the number series code that will be used to assign numbers to service credit memos when they are posted.];
+                ApplicationArea=#Service;
                 SourceExpr="Posted Serv. Credit Memo Nos." }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Lieferungen Nummern zuzuordnen, wenn sie gebucht werden.;
                            ENU=Specifies the number series code that will be used to assign numbers to shipments when they are posted.];
+                ApplicationArea=#Service;
                 SourceExpr="Posted Service Shipment Nos." }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Leihgeräten verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to loaners.];
+                ApplicationArea=#Service;
                 SourceExpr="Loaner Nos." }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Lösungsanleitungen verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to troubleshooting guidelines.];
+                ApplicationArea=#Service;
                 SourceExpr="Troubleshooting Nos." }
 
     { 81  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Serviceverträgen verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to service contracts.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Contract Nos." }
 
     { 83  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Vertragsvorlagen verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to contract templates.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Template Nos." }
 
     { 119 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Rechnungen verwendet wird, die für Serviceverträge erstellt wurden.;
                            ENU=Specifies the number series code that will be used to assign numbers to invoices created for service contracts.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Invoice Nos." }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Gutschriften für Serviceverträge verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign numbers to credit memos for service contracts.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Credit Memo Nos." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen einer Belegnummer zu Buch.-Blattzeilen verwendet wird.;
                            ENU=Specifies the number series code that will be used to assign a document number to the journal lines.];
+                ApplicationArea=#Service;
                 SourceExpr="Prepaid Posting Document Nos." }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -57,6 +57,9 @@
       { 87      ;3   ;Action    ;
                       CaptionML=[DEU=Serviceaufträge;
                                  ENU=Service Orders];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Serviceaufträge.;
+                                 ENU=Open the list of ongoing service orders.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5901;
                       RunPageView=SORTING(Contract No.);
                       RunPageLink=Document Type=CONST(Order),
@@ -65,6 +68,9 @@
       { 88      ;3   ;Action    ;
                       CaptionML=[DEU=Gebuchte Servicelieferungen;
                                  ENU=Posted Service Shipments];
+                      ToolTipML=[DEU=Öffnet die Liste gebuchter Servicelieferungen.;
+                                 ENU=Open the list of posted service shipments.];
+                      ApplicationArea=#Service;
                       Image=PostedShipment;
                       OnAction=VAR
                                  TempServShptHeader@1001 : TEMPORARY Record 5990;
@@ -76,6 +82,9 @@
       { 29      ;3   ;Action    ;
                       CaptionML=[DEU=Gebuchte Servicerechnungen;
                                  ENU=Posted Service Invoices];
+                      ToolTipML=[DEU=Öffnet die Liste gebuchter Servicerechnungen.;
+                                 ENU=Open the list of posted service invoices.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5968;
                       RunPageView=SORTING(Source Document Type,Source Document No.,Destination Document Type,Destination Document No.)
                                   WHERE(Source Document Type=CONST(Contract),
@@ -93,6 +102,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDocDim;
@@ -102,6 +112,9 @@
       { 22      ;2   ;Action    ;
                       CaptionML=[DEU=Servicera&batte;
                                  ENU=Service Dis&counts];
+                      ToolTipML=[DEU=Die Rabatte anzeigen, die für Ersatzteile in bestimmten Serviceartikelgruppen, für Arbeiten von Ressourcen in bestimmten Ressourcengruppen und für bestimmte Servicekosten gewährt werden.;
+                                 ENU=View or edit the discounts that you grant for the contract on spare parts in particular service item groups, the discounts on resource hours for resources in particular resource groups, and the discounts on particular service costs.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6058;
                       RunPageLink=Contract Type=FIELD(Contract Type),
                                   Contract No.=FIELD(Contract No.);
@@ -109,6 +122,9 @@
       { 136     ;2   ;Action    ;
                       CaptionML=[DEU=Service&zeiten;
                                  ENU=Service &Hours];
+                      ToolTipML=[DEU=Die Servicezeiten anzeigen, die für einen bestimmten Servicevertrag gültig sind. In diesem Fenster werden die Start- und Endzeit der Servicestunden für den Vertrag pro Wochentag angezeigt.;
+                                 ENU=View the service hours that are valid for the service contract. This window displays the starting and ending service hours for the contract for each weekday.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5916;
                       RunPageLink=Service Contract No.=FIELD(Contract No.),
                                   Service Contract Type=FILTER(Contract);
@@ -121,6 +137,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6059;
                       RunPageLink=Contract Type=CONST(Contract),
                                   Contract No.=FIELD(Contract No.);
@@ -130,16 +149,19 @@
       { 97      ;3   ;Action    ;
                       CaptionML=[DEU=Tr&endscape;
                                  ENU=Tr&endscape];
+                      ToolTipML=[DEU=Eine detaillierte Aufstellung der Serviceartikeltransaktionen nach Zeitintervallen anzeigen.;
+                                 ENU=View a detailed account of service item transactions by time intervals.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6060;
                       RunPageLink=Contract Type=CONST(Contract),
                                   Contract No.=FIELD(Contract No.);
                       Image=Trendscape }
-      { 66      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 145     ;2   ;Action    ;
                       CaptionML=[DEU=Archivierte Verträge;
                                  ENU=Filed Contracts];
+                      ToolTipML=[DEU=Serviceverträge anzeigen, die archiviert worden sind.;
+                                 ENU=View service contracts that are filed.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6073;
                       RunPageView=SORTING(Contract Type Relation,Contract No. Relation,File Date,File Time)
                                   ORDER(Descending);
@@ -149,6 +171,9 @@
       { 99      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5911;
                       RunPageLink=Table Name=CONST(Service Contract),
                                   Table Subtype=FIELD(Contract Type),
@@ -158,45 +183,49 @@
       { 194     ;2   ;Action    ;
                       CaptionML=[DEU=&Gewinn-/Verlustposten;
                                  ENU=&Gain/Loss Entries];
+                      ToolTipML=[DEU=Zeigt die Vertragsnummer, den Ursachencode, den Vertragsgruppencode, die Zuständigkeitseinheit, die Debitorennummer, den Lief. an Code, den Debitorennamen, die Art der Änderungen sowie den Vertragsgewinn und -verlust an. Sie können alle Servicevertragsgewinn-/verlustposten drucken.;
+                                 ENU=View the contract number, reason code, contract group code, responsibility center, customer number, ship-to code, customer name, and type of change, as well as the contract gain and loss. You can print all your service contract gain/loss entries.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6064;
                       RunPageView=SORTING(Contract No.,Change Date)
                                   ORDER(Descending);
                       RunPageLink=Contract No.=FIELD(Contract No.);
                       Image=GainLossEntries }
-      { 65      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 5       ;1   ;ActionGroup;
                       CaptionML=[DEU=Historie;
                                  ENU=History] }
       { 116     ;2   ;Action    ;
                       CaptionML=[DEU=&Änderungsprotokoll;
                                  ENU=C&hange Log];
+                      ToolTipML=[DEU=Alle Änderungen des Servicevertrags anzeigen.;
+                                 ENU=View all changes that have been made to the service contract.];
+                      ApplicationArea=#Service;
                       RunObject=Page 6063;
                       RunPageView=SORTING(Contract No.)
                                   ORDER(Descending);
                       RunPageLink=Contract No.=FIELD(Contract No.);
                       Image=ChangeLog }
-      { 36      ;2   ;Separator  }
       { 149     ;2   ;Action    ;
                       CaptionML=[DEU=Gara&ntieposten;
                                  ENU=&Warranty Ledger Entries];
+                      ToolTipML=[DEU=Zeigt alle Posten für den Serviceartikel oder Serviceauftrag an, der sich aus dem Buchen von Transaktionen in Servicebelegen ergeben, die Garantievereinbarungen enthalten.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents that contain warranty agreements.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5913;
                       RunPageView=SORTING(Service Contract No.,Posting Date,Document No.);
                       RunPageLink=Service Contract No.=FIELD(Contract No.);
                       Image=WarrantyLedger }
-      { 82      ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 96      ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Servicep&osten;
                                  ENU=Service Ledger E&ntries];
+                      ToolTipML=[DEU=Alle Posten für den Serviceartikel oder Serviceauftrag anzeigen, die sich aus dem Buchen von Transaktionen in Servicebelegen ergeben.;
+                                 ENU=View all the ledger entries for the service item or service order that result from posting transactions in service documents.];
+                      ApplicationArea=#Service;
                       RunObject=Page 5912;
                       RunPageView=SORTING(Service Contract No.);
                       RunPageLink=Service Contract No.=FIELD(Contract No.);
                       Image=ServiceLedger }
-      { 98      ;2   ;Separator  }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 7       ;1   ;ActionGroup;
@@ -206,6 +235,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -221,6 +253,9 @@
       { 110     ;2   ;Action    ;
                       CaptionML=[DEU=Servicegutschrift &erstellen;
                                  ENU=Create Service Credit &Memo];
+                      ToolTipML=[DEU=Eine neue Gutschrift für die betreffende Servicerechnung erstellen.;
+                                 ENU=Create a new credit memo for the related service invoice.];
+                      ApplicationArea=#Service;
                       Image=CreateCreditMemo;
                       OnAction=VAR
                                  W1@1000 : Dialog;
@@ -279,6 +314,9 @@
                       Name=CreateServiceInvoice;
                       CaptionML=[DEU=Service&rechnung erstellen;
                                  ENU=Create Service &Invoice];
+                      ToolTipML=[DEU="Eine Rechnung für einen zur Fakturierung fälligen Servicevertrag erstellen. ";
+                                 ENU="Create a service invoice for a service contract that is due for invoicing. "];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=NewInvoice;
                       PromotedCategory=Process;
@@ -320,9 +358,6 @@
                                  END;
                                END;
                                 }
-      { 111     ;2   ;Separator ;
-                      CaptionML=[DEU="";
-                                 ENU=""] }
       { 11      ;1   ;ActionGroup;
                       CaptionML=[DEU=Sperren;
                                  ENU=Lock] }
@@ -330,6 +365,9 @@
                       Name=LockContract;
                       CaptionML=[DEU=&Vertrag sperren;
                                  ENU=&Lock Contract];
+                      ToolTipML=[DEU=Stellen Sie sicher, dass alle Änderungen Bestandteil des Vertrags sind.;
+                                 ENU=Make sure that the changes will be part of the contract.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Lock;
                       PromotedCategory=Process;
@@ -345,6 +383,9 @@
                       Name=OpenContract;
                       CaptionML=[DEU=V&ertrag öffnen;
                                  ENU=&Open Contract];
+                      ToolTipML=[DEU=Den Servicevertrag öffnen.;
+                                 ENU=Open the service contract.];
+                      ApplicationArea=#Service;
                       Image=ReOpen;
                       OnAction=VAR
                                  LockOpenServContract@1001 : Codeunit 5943;
@@ -354,7 +395,6 @@
                                  CurrPage.UPDATE;
                                END;
                                 }
-      { 72      ;2   ;Separator  }
       { 137     ;1   ;ActionGroup;
                       CaptionML=[DEU=F&unktion;
                                  ENU=F&unctions];
@@ -363,6 +403,9 @@
                       Name=SelectContractLines;
                       CaptionML=[DEU=&Vertragszeilen auswählen;
                                  ENU=&Select Contract Lines];
+                      ToolTipML=[DEU="Öffnen Sie die Liste aller Serviceartikel, die diesem Debitor zugeordnet sind, und wählen Sie diejenigen aus, die in den Vertrag einbezogen werden sollen. ";
+                                 ENU="Open the list of all the service items that are registered to the customer and select which to include in the contract. "];
+                      ApplicationArea=#Service;
                       Image=CalculateLines;
                       OnAction=BEGIN
                                  CheckRequiredFields;
@@ -372,6 +415,9 @@
       { 77      ;2   ;Action    ;
                       CaptionML=[DEU=Vertrags&zeilen löschen;
                                  ENU=&Remove Contract Lines];
+                      ToolTipML=[DEU=Die ausgewählten Vertragszeilen aus dem Servicevertrag entfernen, z. B. weil die zugehörigen Serviceartikel abgelaufen oder unterbrochen sind und daher entfernt wurden.;
+                                 ENU=Remove the selected contract lines from the service contract, for example because you remove the corresponding service items as they are expired or broken.];
+                      ApplicationArea=#Service;
                       Image=RemoveLine;
                       OnAction=BEGIN
                                  ServContractLine.RESET;
@@ -385,6 +431,9 @@
                       Name=SignContract;
                       CaptionML=[DEU=Ver&trag unterzeichnen;
                                  ENU=Si&gn Contract];
+                      ToolTipML=[DEU=Den Vertrag bestätigen.;
+                                 ENU=Confirm the contract.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Signature;
                       PromotedCategory=Process;
@@ -396,10 +445,12 @@
                                  CurrPage.UPDATE;
                                END;
                                 }
-      { 89      ;2   ;Separator  }
       { 103     ;2   ;Action    ;
                       CaptionML=[DEU=&Debitor wechseln;
                                  ENU=C&hange Customer];
+                      ToolTipML=[DEU=Den Debitor eines Servicevertrags ändern. Wenn ein Serviceartikel in mehreren Serviceverträgen enthalten ist, die zum selben Debitor gehören, dann wird der Besitzer automatisch sowohl für alle Verträge, die mit dem Serviceartikel verbunden sind, als auch für alle Serviceartikel, die mit den Verträgen verbunden sind, geändert.;
+                                 ENU=Change the customer in a service contract. If a service item that is subject to a service contract is registered in other contracts owned by the customer, the owner is automatically changed for all service item-related contracts and all contract-related service items.];
+                      ApplicationArea=#Service;
                       Image=ChangeCustomer;
                       OnAction=BEGIN
                                  CLEAR(ChangeCustomerinContract);
@@ -410,6 +461,9 @@
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Beleg &kopieren ...;
                                  ENU=Copy &Document...];
+                      ToolTipML=[DEU=Belegzeilen und Kopfinformationen aus einem anderen Servicevertrag in diesen Vertrag kopieren, um schnell einen ähnlichen Beleg zu erstellen.;
+                                 ENU=Copy document lines and header information from another service contractor to this contract to quickly create a similar document.];
+                      ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=CopyDocument;
                       PromotedCategory=Process;
@@ -423,13 +477,15 @@
       { 150     ;2   ;Action    ;
                       CaptionML=[DEU=Vertrag &archivieren;
                                  ENU=&File Contract];
+                      ToolTipML=[DEU=Zeichnet eine Kopie des Vertrags auf und archiviert diese. Serviceverträge werden automatisch archiviert, wenn Sie ein Vertragsangebot in einen Servicevertrag umwandeln oder einen Servicevertrag kündigen.;
+                                 ENU=Record and archive a copy of the contract. Service contracts are automatically filed when you convert contract quotes to service contracts or cancel service contracts.];
+                      ApplicationArea=#Service;
                       Image=Agreement;
                       OnAction=BEGIN
                                  IF CONFIRM(Text014) THEN
                                    FiledServContract.FileContract(Rec);
                                END;
                                 }
-      { 109     ;2   ;Separator  }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903183006;1 ;Action    ;
@@ -437,6 +493,7 @@
                                  ENU=Contract Details];
                       ToolTipML=[DEU=Legt fakturierbare VK-Preise für die Projektaufgabe fest, die mit Artikeln verknüpft sind.;
                                  ENU=Specifies billable prices for the job task that are related to items.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5971;
                       Promoted=Yes;
                       Image=Report;
@@ -446,6 +503,7 @@
                                  ENU=Contract Gain/Loss Entries];
                       ToolTipML=[DEU=Legt fakturierbare VK-Preise für die Projektaufgabe in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung steht.;
                                  ENU=Specifies billable prices for the job task that are related to G/L accounts, expressed in the local currency.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5983;
                       Promoted=Yes;
                       Image=Report;
@@ -453,8 +511,9 @@
       { 1906957906;1 ;Action    ;
                       CaptionML=[DEU=Vertragsfakturierung;
                                  ENU=Contract Invoicing];
-                      ToolTipML=[DEU=Gibt alle fakturierbaren DB für die Projektaufgabe an.;
+                      ToolTipML=[DEU=Gibt alle fakturierbaren Gewinne für die Projektaufgabe an.;
                                  ENU=Specifies all billable profits for the job task.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5984;
                       Promoted=Yes;
                       Image=Report;
@@ -462,6 +521,9 @@
       { 1902585006;1 ;Action    ;
                       CaptionML=[DEU=Vertragspreisaktual. - Test;
                                  ENU=Contract Price Update - Test];
+                      ToolTipML=[DEU=Vertragsnummern, Debitorennummern, Vertragsbeträge, Preisaktualisierungen in Prozent und auftretende Fehler anzeigen. Sie können testen, bei welchen Serviceverträgen die Preise bis zu dem von Ihnen angegebenen Datum aktualisiert werden müssen.;
+                                 ENU=View the contracts numbers, customer numbers, contract amounts, price update percentages, and any errors that occur. You can test which service contracts need price updates up to the date that you have specified.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5985;
                       Promoted=No;
                       Image=Report;
@@ -469,6 +531,9 @@
       { 1906186206;1 ;Action    ;
                       CaptionML=[DEU=Vorausbezahlter Vertrag;
                                  ENU=Prepaid Contract];
+                      ToolTipML=[DEU=Vorausbez. Serv.-Vertr. anzeigen.;
+                                 ENU=View the prepaid service contract.];
+                      ApplicationArea=#Prepayments;
                       RunObject=Report 5986;
                       Promoted=No;
                       Image=Report;
@@ -476,6 +541,9 @@
       { 1905491506;1 ;Action    ;
                       CaptionML=[DEU=Abgelaufene Vertragszeilen;
                                  ENU=Expired Contract Lines];
+                      ToolTipML=[DEU=Den Servicevertrag, die zu entfernenden Serviceartikel, die Vertragsablaufdaten und die Zeilenbeträge anzeigen.;
+                                 ENU=View the service contract, the service items to be removed, the contract expiration dates, and the line amounts.];
+                      ApplicationArea=#Service;
                       RunObject=Report 5987;
                       Promoted=Yes;
                       Image=Report;
@@ -494,6 +562,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Servicevertrags oder des Servicevertragsangebots an.;
                            ENU=Specifies the number of the service contract or service contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No.";
                 Importance=Promoted;
                 OnAssistEdit=BEGIN
@@ -505,11 +574,13 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Servicevertrags an.;
                            ENU=Specifies a description of the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 91  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Serviceartikel im Servicevertrag oder Vertragsangebot gehören.;
                            ENU=Specifies the number of the customer who owns the service items in the service contract/contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Customer No.";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -520,67 +591,80 @@
     { 80  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kontakts an, der die Servicebereitstellung erhalten wird.;
                            ENU=Specifies the number of the contact who will receive the service delivery.];
+                ApplicationArea=#Service;
                 SourceExpr="Contact No." }
 
     { 42  ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Debitors im Servicevertrag an.;
                            ENU=Specifies the name of the customer in the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=Name }
 
     { 32  ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
                            ENU=Specifies the customer's address.];
+                ApplicationArea=#Service;
                 SourceExpr=Address }
 
     { 120 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt eine zusätzliche Adresszeile für den Debitor an.;
-                           ENU=Specifies an additional address line for the customer.];
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Service;
                 SourceExpr="Address 2" }
 
     { 50  ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Service;
                 SourceExpr="Post Code" }
 
     { 126 ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Orts an, in dem der Debitor seinen Sitz hat.;
                            ENU=Specifies the name of the city in where the customer is located.];
+                ApplicationArea=#Service;
                 SourceExpr=City }
 
     { 114 ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitor im Servicevertrag an.;
                            ENU=Specifies the name of the person you regularly contact when you do business with the customer in this service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Contact Name" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
                            ENU=Specifies the customer phone number.];
+                ApplicationArea=#Service;
                 SourceExpr="Phone No." }
 
     { 67  ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
                 ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
                            ENU=Specifies the customer's email address.];
+                ApplicationArea=#Service;
                 SourceExpr="E-Mail" }
 
     { 158 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Vertragsgruppencode an, der dem Servicevertrag zugeordnet ist.;
                            ENU=Specifies the contract group code assigned to the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Group Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Verkäufers an, der diesem Servicevertrag zugewiesen ist.;
                            ENU=Specifies the code of the salesperson assigned to this service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Salesperson Code" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Servicevertrags an.;
                            ENU=Specifies the starting date of the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Starting Date";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -591,6 +675,7 @@
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Servicevertrags oder des Serviceangebots an.;
                            ENU=Specifies the status of the service contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr=Status;
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -600,27 +685,32 @@
                             }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Zuständigkeitseinheitencode an, der entweder mit dem Debitor im Servicevertrag oder mit Ihrem Unternehmen verknüpft ist.;
-                           ENU=Specifies the code of the responsibility center associated either with the customer in the service contract or with your company.];
+                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit (z. B. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Responsibility Center" }
 
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wenn ein Servicevertrag oder Vertragsangebot gesperrt oder für Änderungen geöffnet ist.;
                            ENU=Specifies if a service contract or contract quote is locked or open for changes.];
+                ApplicationArea=#Service;
                 SourceExpr="Change Status" }
 
     { 93  ;1   ;Part      ;
                 Name=ServContractLines;
+                ApplicationArea=#Service;
                 SubPageLink=Contract No.=FIELD(Contract No.);
-                PagePartID=Page6052 }
+                PagePartID=Page6052;
+                PartType=Page }
 
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Fakturierung;
                            ENU=Invoicing] }
 
     { 138 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung senden.;
-                           ENU=Specifies the number of the customer to whom you will send the invoice.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Customer No.";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -629,74 +719,87 @@
                             }
 
     { 140 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, der die Rechnung erhält.;
-                           ENU=Specifies the number of the contact who receives the invoice.];
+                ToolTipML=[DEU=Gibt die Nummer der Kontaktperson des Debitors an der Rechnungsadresse an.;
+                           ENU=Specifies the number of the contact person at the customer's billing address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Contact No." }
 
     { 122 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung senden.;
-                           ENU=Specifies the name of the customer you will send the invoice to.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Name" }
 
     { 123 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
-                           ENU=Specifies the customer address.];
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den die Rechnung gesendet wird.;
+                           ENU=Specifies the address of the customer to whom you sent the invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Address" }
 
     { 130 ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
                            ENU=Specifies an additional line of the address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Address 2" }
 
     { 139 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's billing address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Post Code" }
 
     { 131 ;2   ;Field     ;
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to City" }
 
     { 133 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Kontaktperson bei Ihrem Debitor an, an die Sie die Rechnung senden.;
-                           ENU=Specifies the name of your customer contact person, who you send the invoice to.];
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson des Debitors an der Rechnungsadresse an.;
+                           ENU=Specifies the name of the contact person at the customer's billing address.];
+                ApplicationArea=#Service;
                 SourceExpr="Bill-to Contact" }
 
     { 132 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Referenznummer des Debitors an.;
                            ENU=Specifies the customer's reference number.];
+                ApplicationArea=#Service;
                 SourceExpr="Your Reference" }
 
     { 118 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Code an, der mit der Servicevertragskontengruppe verknüpft ist.;
                            ENU=Specifies the code associated with the service contract account group.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Contract Acc. Gr. Code" }
 
     { 85  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Dimensionswertcode für die Belegzeile an.;
-                           ENU=Specifies a dimension value code for the document line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code" }
 
     { 84  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Dimensionswertcode für die Belegzeile an.;
-                           ENU=Specifies a dimension value code for the document line.];
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code" }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Zlg.-Bedingungscode für den Debitor im Vertrag an.;
-                           ENU=Specifies the payment terms code for the customer in the contract.];
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Service;
                 SourceExpr="Payment Terms Code";
                 Importance=Promoted }
 
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die zur Berechnung der Beträge in den Belegen im Zusammenhang mit diesem Vertrag verwendete Währung an.;
                            ENU=Specifies the currency used to calculate the amounts in the documents related to this contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Currency Code";
                 Importance=Promoted }
 
@@ -705,8 +808,9 @@
                            ENU=Shipping] }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt den Lief. an Code für den Debitor fest.;
-                           ENU=Specifies the ship-to code for the customer.];
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Code";
                 Importance=Promoted;
                 OnValidate=BEGIN
@@ -716,33 +820,38 @@
 
     { 162 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
-                           ENU=Specifies the customer name.];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Name" }
 
     { 164 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
-                           ENU=Specifies the customer address.];
+                ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
+                           ENU=Specifies the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Address" }
 
     { 166 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
-                           ENU=Specifies an additional line of the address.];
+                ToolTipML=[DEU=Gibt einen zusätzlichen Text für die Lieferadresse an, falls es sich um eine lange Adresse handelt.;
+                           ENU=Specifies an additional part of the ship-to address, in case it is a long address.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Address 2" }
 
     { 128 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
-                           ENU=Specifies the postal code of the address.];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the postal code of the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to Post Code";
                 Importance=Promoted }
 
     { 127 ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
-                           ENU=Specifies the city of the address.];
+                ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
+                           ENU=Specifies the city of the address that the items are shipped to.];
+                ApplicationArea=#Service;
                 SourceExpr="Ship-to City" }
 
     { 1902138501;1;Group  ;
@@ -752,12 +861,14 @@
     { 188 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Servicegebiets der Lieferadresse des Debitors an.;
                            ENU=Specifies the code of the service zone of the customer ship-to address.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Zone Code";
                 Importance=Promoted }
 
     { 186 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt ein Vorgabeserviceintervall der Artikel im Vertrag an.;
                            ENU=Specifies a default service period for the items in the contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Period";
                 OnValidate=BEGIN
                              ServicePeriodOnAfterValidate;
@@ -767,6 +878,7 @@
     { 183 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum des ersten erwarteten Service für die Serviceartikel im Vertrag.;
                            ENU=Specifies the date of the first expected service for the service items in the contract.];
+                ApplicationArea=#Service;
                 SourceExpr="First Service Date";
                 Importance=Promoted;
                 Editable=FirstServiceDateEditable;
@@ -778,6 +890,7 @@
     { 181 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Reaktionszeit für den Servicevertrag an.;
                            ENU=Specifies the response time for the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Response Time (Hours)";
                 OnValidate=BEGIN
                              ResponseTimeHoursOnAfterValida;
@@ -787,6 +900,7 @@
     { 180 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Serviceauftragsart an, die den Serviceaufträgen zugeordnet ist, die mit diesem Vertrag verknüpft sind.;
                            ENU=Specifies the service order type assigned to service orders linked to this contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Order Type" }
 
     { 1905361901;1;Group  ;
@@ -796,6 +910,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, der jährlich für den Servicevertrag oder das Vertragsangebot fakturiert wird.;
                            ENU=Specifies the amount that will be invoiced annually for the service contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Annual Amount";
                 OnValidate=BEGIN
                              AnnualAmountOnAfterValidate;
@@ -805,6 +920,7 @@
     { 153 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Inhalt des Feldes "Berech. zu fakturieren (Jahr)" in das Feld "Zu fakturieren (Jahr)" im Servicevertrag oder Vertragsangebot kopiert wird.;
                            ENU=Specifies if the contents of the Calcd. Annual Amount field are copied into the Annual Amount field in the service contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Allow Unbalanced Amounts";
                 OnValidate=BEGIN
                              AllowUnbalancedAmountsOnAfterV;
@@ -814,12 +930,14 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Summe der Werte im Feld "Zeilenbetrag" aller Vertragszeilen an, die dem Servicevertrag oder Vertragsangebot zugeordnet sind.;
                            ENU=Specifies the sum of the Line Amount field values on all contract lines associated with the service contract or contract quote.];
+                ApplicationArea=#Service;
                 SourceExpr="Calcd. Annual Amount" }
 
     { 107 ;2   ;Field     ;
                 Name=InvoicePeriod;
                 ToolTipML=[DEU=Gibt das Fakturierungsintervall für den Servicevertrag an.;
                            ENU=Specifies the invoice period for the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Invoice Period";
                 Importance=Promoted }
 
@@ -827,6 +945,7 @@
                 Name=NextInvoiceDate;
                 ToolTipML=[DEU=Gibt das Datum der nächsten Rechnung für diesen Servicevertrag an.;
                            ENU=Specifies the date of the next invoice for this service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Next Invoice Date";
                 Importance=Promoted }
 
@@ -834,22 +953,28 @@
                 Name=AmountPerPeriod;
                 ToolTipML=[DEU=Gibt den Betrag an, der für jedes Fakturierungsintervall für den Servicevertrag fakturiert wird.;
                            ENU=Specifies the amount that will be invoiced for each invoice period for the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Amount per Period" }
 
     { 18  ;2   ;Field     ;
                 Name=NextInvoicePeriod;
                 CaptionML=[DEU=Nächstes Fakturierungsinterv.;
                            ENU=Next Invoice Period];
+                ToolTipML=[DEU=Gibt das Enddatum des nächsten Rechnungszeitraums für diesen Servicevertrag an.;
+                           ENU=Specifies the ending date of the next invoice period for the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr=NextInvoicePeriod }
 
     { 134 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Servicevertrag zuletzt fakturiert wurde.;
                            ENU=Specifies the date when this service contract was last invoiced.];
+                ApplicationArea=#Service;
                 SourceExpr="Last Invoice Date" }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Servicevertrag vorausbezahlt wurde.;
                            ENU=Specifies that this service contract is prepaid.];
+                ApplicationArea=#Service;
                 SourceExpr=Prepaid;
                 Enabled=PrepaidEnable;
                 OnValidate=BEGIN
@@ -860,11 +985,13 @@
     { 79  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eine Gutschrift erstellt wird, wenn Sie eine Vertragszeile entfernen.;
                            ENU=Specifies that a credit memo is created when you remove a contract line.];
+                ApplicationArea=#Service;
                 SourceExpr="Automatic Credit Memos" }
 
     { 173 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie einen Vertrag nur fakturieren können, wenn Sie einen Serviceauftrag gebucht haben, nachdem der Vertrag zuletzt fakturiert wurde.;
                            ENU=Specifies that you can only invoice the contract if you have posted a service order since last time you invoiced the contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Invoice after Service";
                 Enabled=InvoiceAfterServiceEnable;
                 OnValidate=BEGIN
@@ -875,31 +1002,37 @@
     { 105 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Sie Rechnungen für diesen Servicevertrag mit Rechnungen für andere Serviceverträge mit dem gleichen Rechnungsdebitor verknüpfen möchten.;
                            ENU=Specifies you want to combine invoices for this service contract with invoices for other service contracts with the same bill-to customer.];
+                ApplicationArea=#Service;
                 SourceExpr="Combine Invoices" }
 
     { 151 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Zeilen für diesen Vertrag als Text auf der Rechnung erscheinen sollen.;
                            ENU=Specifies that you want the lines for this contract to appear as text on the invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract Lines on Invoice" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl ungebuchter Servicerechnungen an, die mit diesem Servicevertrag verknüpft sind.;
                            ENU=Specifies the number of unposted service invoices linked to the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="No. of Unposted Invoices" }
 
     { 113 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl ungebuchter Gutschriften an, die mit diesem Servicevertrag verknüpft sind.;
                            ENU=Specifies the number of unposted credit memos linked to the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="No. of Unposted Credit Memos" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Servicerechnungen an, die mit dem Servicevertrag verknüpft sind.;
                            ENU=Specifies the number of posted service invoices linked to the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="No. of Posted Invoices" }
 
     { 146 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl gebuchter Gutschriften an, die mit diesem Servicevertrag verknüpft sind.;
                            ENU=Specifies the number of posted credit memos linked to this service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="No. of Posted Credit Memos" }
 
     { 1904390801;1;Group  ;
@@ -909,33 +1042,39 @@
     { 155 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Preisaktualisierungsintervall für diesen Servicevertrag an.;
                            ENU=Specifies the price update period for this service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Price Update Period";
                 Importance=Promoted }
 
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das nächste Datum an, an dem Vertragsbeträge aktualisiert werden sollen.;
                            ENU=Specifies the next date you want contract prices to be updated.];
+                ApplicationArea=#Service;
                 SourceExpr="Next Price Update Date";
                 Importance=Promoted }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Prozentsatz an, der bei der letzten Aktualisierung der Vertragsbeträge verwendet wurde.;
                            ENU=Specifies the price update percentage you used the last time you updated the contract prices.];
+                ApplicationArea=#Service;
                 SourceExpr="Last Price Update %" }
 
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Datum der letzten Aktualisierung der Vertragspreise fest.;
                            ENU=Specifies the date you last updated the contract prices.];
+                ApplicationArea=#Service;
                 SourceExpr="Last Price Update Date" }
 
     { 59  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code für Standardtexte fest, die auf Servicerechnungen gedruckt werden und den Debitor über aktualisierte Preise seit der letzten Rechnung informieren.;
                            ENU=Specifies the standard text code printed on service invoices, informing the customer which prices have been updated since the last invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Print Increase Text" }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt den Code für Standardtexte fest, die auf Servicerechnungen gedruckt werden und den Debitor über aktualisierte Preise seit der letzten Rechnung informieren.;
                            ENU=Specifies the standard text code printed on service invoices, informing the customer which prices have been updated since the last invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="Price Inv. Increase Code" }
 
     { 1901902601;1;Group  ;
@@ -945,6 +1084,7 @@
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Servicevertrag abläuft.;
                            ENU=Specifies the date when the service contract expires.];
+                ApplicationArea=#Service;
                 SourceExpr="Expiration Date";
                 OnValidate=BEGIN
                              ExpirationDateOnAfterValidate;
@@ -954,23 +1094,27 @@
     { 168 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Ursachencode an, wenn der Servicevertrag gekündigt wird.;
                            ENU=Specifies a reason code for canceling the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Cancel Reason Code" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den maximalen VK-Preis an, der für eine Ressource in allen Serviceaufträgen und -zeilen für den Serviceauftrag festgelegt werden kann.;
                            ENU=Specifies the maximum unit price that can be set for a resource on all service orders and lines for the service contract.];
+                ApplicationArea=#Service;
                 SourceExpr="Max. Labor Unit Price" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1902018507;1;Part   ;
+                ApplicationArea=#Service;
                 SubPageLink=No.=FIELD(Bill-to Customer No.);
                 PagePartID=Page9082;
                 Visible=TRUE;
                 PartType=Page }
 
     { 1900316107;1;Part   ;
+                ApplicationArea=#Service;
                 SubPageLink=No.=FIELD(Customer No.);
                 PagePartID=Page9084;
                 Visible=TRUE;
@@ -1042,6 +1186,7 @@
       InvoiceAfterServiceEnable := (NOT Prepaid OR "Invoice after Service");
     END;
 
+    [External]
     PROCEDURE CheckRequiredFields@1();
     BEGIN
       IF "Contract No." = '' THEN

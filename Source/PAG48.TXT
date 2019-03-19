@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.03,WHS;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -30,8 +30,7 @@
                       ToolTipML=[DEU=Zeigen Sie den ausgewählten Auftrag an.;
                                  ENU=View the selected sales order.];
                       ApplicationArea=#Basic,#Suite;
-                      Description=FN RunObject Page changed;
-                      RunObject=Page 5079400;
+                      RunObject=Page 42;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=ViewOrder }
@@ -39,6 +38,9 @@
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=Reservierungsposten;
                                  ENU=Reservation Entries];
+                      ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
+                                 ENU=View the entries for every reservation that is made, either manually or automatically.];
+                      ApplicationArea=#Advanced;
                       Image=ReservationLedger;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
@@ -57,59 +59,38 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art der Einheit an, die für diese Verkaufszeile gebucht wird, wie Artikel, Ressource oder Sachkonto.;
                            ENU=Specifies the type of entity that will be posted for this sales line, such as Item, Resource, or G/L Account.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Type }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
+                           ENU=Specifies a description of the entry of the product to be sold. To add a non-transactional text line, fill in the Description field only.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Customer No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer an.;
                            ENU=Specifies the document number.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document No." }
-
-    { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, einer Ressource, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
-                           ENU=Specifies the number of a general ledger account, an item, a resource, an additional cost or a fixed asset, depending on what you selected in the Type field.];
-                ApplicationArea=#All;
-                SourceExpr="No." }
-
-    { 5232650;2;Field     ;
-                SourceExpr="No. 2" }
-
-    { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Die Beschreibung hängt von der im Feld "Art" gewählten Option ab. Wenn Sie nicht "Leer" ausgewählt haben, wird dieses Feld bei einer Eingabe in das Feld "Nr." automatisch ausgefüllt.;
-                           ENU=Specifies a description of the entry. The description depends on what you chose in the Type field. If you did not choose Blank, the program will fill in the field when you enter something in the No. field.];
-                ApplicationArea=#All;
-                SourceExpr=Description }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Variant Code";
-                Visible=false }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232655;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232656;2;Field     ;
-                SourceExpr="Location Code" }
-
-    { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem sich die Artikel in der Zeile im Lager befinden und zur Kommissionierung zur Verfügung stehen.;
-                           ENU=Specifies the date that the items on the line are in inventory and available to be picked.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Date" }
-
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den die Artikel im Auftrag geliefert werden.;
-                           ENU=Specifies the number of the customer to whom the items in the sales order will be shipped.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sell-to Customer No." }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für den Betrag in dieser Zeile an.;
@@ -120,21 +101,25 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten verkauft werden.;
                            ENU=Specifies how many units are being sold.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Quantity }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der noch nicht gelieferten Einheiten in der Auftragszeile an.;
                            ENU=Specifies how many units on the order line have not yet been shipped.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Outstanding Quantity" }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Einheit an, die zum Bestimmen des Werts im Feld "VK-Preis" in der Verkaufszeile verwendet wird.;
-                           ENU=Specifies the unit of measure that is used to determine the value in the Unit Price field on the sales line.];
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit of Measure Code" }
 
     { 34  ;2   ;Field     ;
-                ToolTipML=[DEU=Gehört zum Anwendungsbereich "Projekte".;
-                           ENU=Belongs to the Job application area.];
+                ToolTipML=[DEU=Gibt an, zu welchem Arbeitstyp die Ressource gehört (sofern der Verkauf zu einem Projekt gehört).;
+                           ENU=Specifies which work type the resource applies to when the sale is related to a job.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Work Type Code";
                 Visible=FALSE }
 
@@ -145,13 +130,15 @@
                 SourceExpr=Amount }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Preis einer Einheit in der Verkaufszeile an.;
-                           ENU=Specifies the price for one unit on the sales line.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Unit Price" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt für die Artikelmenge in der Zeile an.;
-                           ENU=Specifies the line discount percentage that is valid for the item quantity on the line.];
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Line Discount %" }
 
     { 1900000007;0;Container;
@@ -172,9 +159,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

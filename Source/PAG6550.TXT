@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -92,6 +92,9 @@
                       Name=Reclass_SerialNoInfoCard;
                       CaptionML=[DEU=Seriennr.-Informationskarte;
                                  ENU=Serial No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Seriennummer anzeigen und bearbeiten.;
+                                 ENU=View or edit detailed information about the serial number.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6509;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -105,6 +108,9 @@
                       Name=Reclass_LotNoInfoCard;
                       CaptionML=[DEU=Chargennr.-Informationskarte;
                                  ENU=Lot No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Chargennummer anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the lot number.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6508;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -118,6 +124,9 @@
       { 45      ;2   ;Action    ;
                       CaptionML=[DEU=Neue S&eriennummerinformation;
                                  ENU=New S&erial No. Information];
+                      ToolTipML=[DEU=Einen Datensatz mit detaillierten Informationen zur Seriennummer erstellen.;
+                                 ENU=Create a record with detailed information about the serial number.];
+                      ApplicationArea=#Advanced;
                       Image=NewSerialNoProperties;
                       OnAction=VAR
                                  SerialNoInfoNew@1000 : Record 6504;
@@ -139,6 +148,9 @@
       { 55      ;2   ;Action    ;
                       CaptionML=[DEU=Neue Chargennummerinf&ormation;
                                  ENU=New L&ot No. Information];
+                      ToolTipML=[DEU=Einen Datensatz mit detaillierten Informationen zur Chargennummer erstellen.;
+                                 ENU=Create a record with detailed information about the lot number.];
+                      ApplicationArea=#Advanced;
                       RunPageOnRec=No;
                       Image=NewLotProperties;
                       OnAction=VAR
@@ -168,6 +180,9 @@
                       Name=Line_SerialNoInfoCard;
                       CaptionML=[DEU=Seriennr.-Informationskarte;
                                  ENU=Serial No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Seriennummer anzeigen und bearbeiten.;
+                                 ENU=View or edit detailed information about the serial number.];
+                      ApplicationArea=#ItemTracking;
                       RunObject=Page 6509;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -181,6 +196,9 @@
                       Name=Line_LotNoInforCard;
                       CaptionML=[DEU=Chargennr.-Informationskarte;
                                  ENU=Lot No. Information Card];
+                      ToolTipML=[DEU=Detaillierte Informationen zur Chargennummer anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the lot number.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 6508;
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
@@ -207,6 +225,7 @@
                            ENU=Source] }
 
     { 38  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=TextCaption;
                 Editable=FALSE;
                 ShowCaption=No }
@@ -214,6 +233,9 @@
     { 29  ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die der Lagerverfolgungszeile entspricht.;
+                           ENU=Specifies the quantity of the item that corresponds to the warehouse tracking line.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=SourceQuantityArray[1];
                 Editable=FALSE }
@@ -222,6 +244,9 @@
                 Name=Handle1;
                 CaptionML=[DEU=Bewegungsmenge;
                            ENU=Qty. to Handle];
+                ToolTipML=[DEU=Gibt die zu verarbeitende Menge mit Artikelnachverfolgung an. Die Mengen müssen denen in der Belegzeile entsprechen.;
+                           ENU=Specifies the item-tracked quantity to be handled. The quantities must correspond to those of the document line.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=SourceQuantityArray[2];
                 Visible=Handle1Visible;
@@ -232,12 +257,16 @@
                            ENU=Item Tracking] }
 
     { 51  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text003;
                 Visible=FALSE }
 
     { 35  ;4   ;Field     ;
                 CaptionML=[DEU=Menge;
                            ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die der Lagerverfolgungszeile entspricht.;
+                           ENU=Specifies the quantity of the item that corresponds to the warehouse tracking line.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalWhseItemTrackingLine."Quantity (Base)";
                 Editable=FALSE }
@@ -246,6 +275,9 @@
                 Name=Handle2;
                 CaptionML=[DEU=Zu liefern/Menge akt. Lief.;
                            ENU=Qty. to Ship/Receive];
+                ToolTipML=[DEU=Gibt die Artikelmengen an, die in diesen Lageraktivitätszeilen verarbeitet werden sollen.;
+                           ENU=Specifies the quantities handled in warehouse activity lines.];
+                ApplicationArea=#Advanced;
                 DecimalPlaces=0:5;
                 SourceExpr=TotalWhseItemTrackingLine."Qty. to Handle (Base)";
                 Visible=Handle2Visible;
@@ -256,11 +288,13 @@
                            ENU=Undefined] }
 
     { 52  ;4   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=Text003;
                 Visible=FALSE }
 
     { 40  ;4   ;Field     ;
                 Name=Quantity3;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=UndefinedQtyArray[1];
                 Editable=FALSE;
@@ -268,6 +302,7 @@
 
     { 41  ;4   ;Field     ;
                 Name=Handle3;
+                ApplicationArea=#Advanced;
                 BlankZero=Yes;
                 SourceExpr=UndefinedQtyArray[2];
                 Visible=Handle3Visible;
@@ -280,6 +315,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Artikelverfolgungscode;
                            ENU=Item Tracking Code];
+                ToolTipML=[DEU=Gibt den Code für den nachzuverfolgenden Lagerartikel an.;
+                           ENU=Specifies the code for the warehouse item to be tracked.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ItemTrackingCode.Code;
                 Editable=FALSE;
                 OnLookup=BEGIN
@@ -290,6 +328,9 @@
     { 505 ;2   ;Field     ;
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
+                ToolTipML=[DEU=Gibt die Beschreibung des Lagerartikels an.;
+                           ENU=Specifies the description of the warehouse item.];
+                ApplicationArea=#Advanced;
                 SourceExpr=ItemTrackingCode.Description;
                 Editable=FALSE }
 
@@ -299,6 +340,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No.";
                 OnValidate=BEGIN
                              SerialNoOnAfterValidate;
@@ -319,6 +361,7 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine neue Seriennummer an, die die Nummer im Feld "Seriennummer" ersetzt, wenn Sie das Logistikartikel Umlag. Buch.-Blatt buchen.;
                            ENU=Specifies a new serial number that replaces the number in the Serial No. field, when you post the warehouse item reclassification journal.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="New Serial No.";
                 Visible=NewSerialNoVisible;
                 Editable=NewSerialNoEditable }
@@ -326,6 +369,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Lot No.";
                 OnValidate=BEGIN
                              LotNoOnAfterValidate;
@@ -346,6 +390,7 @@
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine neue Chargennummer an, die die Nummer im Feld "Chargennummer" ersetzt, wenn Sie das Logistikartikel Umlag. Buch.-Blatt buchen.;
                            ENU=Specifies a new lot number that replaces the number in the Lot No. field, when you post the warehouse item reclassification journal.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="New Lot No.";
                 Visible=NewLotNoVisible;
                 Editable=NewLotNoEditable }
@@ -353,6 +398,7 @@
     { 53  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Expiration Date";
                 Visible=FALSE;
                 Editable=ExpirationDateEditable }
@@ -360,6 +406,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="New Expiration Date";
                 Visible=NewExpirationDateVisible;
                 Editable=NewExpirationDateEditable }
@@ -367,12 +414,14 @@
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Warranty Date";
                 Visible=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Item No.";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -380,6 +429,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -387,6 +437,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds mit demselben Namen im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field with the same name in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -394,6 +445,7 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -402,6 +454,7 @@
                 Name=Quantity;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Quantity (Base)";
                 OnValidate=BEGIN
                              QuantityBaseOnAfterValidate;
@@ -411,6 +464,7 @@
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qty. to Handle (Base)";
                 Visible=QtyToHandleBaseVisible;
                 Editable=QtyToHandleBaseEditable;
@@ -422,6 +476,7 @@
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Inhalt des Felds im Fenster "Artikelverfolgungszeilen" an.;
                            ENU=Specifies the same as the field in the Item Tracking Lines window.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Quantity Handled (Base)";
                 Visible=FALSE;
                 Editable=FALSE }
@@ -488,6 +543,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetSource@3(WhseWrkshLine@1000 : Record 7326;SourceType@1001 : Integer);
     VAR
       WhseSNRequired@1003 : Boolean;
@@ -534,6 +590,7 @@
       ButtonLineVisible := NOT Reclass;
     END;
 
+    [External]
     PROCEDURE SetFilters@12(VAR WhseItemTrkgLine2@1000 : Record 6550;SourceType@1001 : Integer);
     BEGIN
       WITH WhseItemTrkgLine2 DO BEGIN
@@ -756,6 +813,7 @@
       EXIT(ItemTrackingMgt.RUN);
     END;
 
+    [External]
     PROCEDURE InsertItemTrackingLine@8(WhseWrkshLine@1004 : Record 7326;SerialNo@1000 : Code[20];LotNo@1001 : Code[20];ExpirationDate@1005 : Date;QtyToEmpty@1002 : Decimal);
     VAR
       WhseItemTrackingLine2@1003 : Record 6550;

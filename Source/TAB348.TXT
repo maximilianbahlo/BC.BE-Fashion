@@ -2,13 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Name;
+    OnInsert=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
+    OnModify=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     OnDelete=VAR
                GLSetup@1000 : Record 98;
              BEGIN
@@ -85,6 +93,10 @@
                END;
              END;
 
+    OnRename=BEGIN
+               SetLastModifiedDateTime;
+             END;
+
     CaptionML=[DEU=Dimension;
                ENU=Dimension];
     LookupPageID=Page548;
@@ -140,6 +152,10 @@
 
                                                    CaptionML=[DEU=Zuordnen zu IC-Dimensionscode;
                                                               ENU=Map-to IC Dimension Code] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 8001;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time] }
   }
   KEYS
   {
@@ -190,6 +206,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckIfDimUsed@73(DimChecked@1000 : Code[20];DimTypeChecked@1001 : ' ,Global1,Global2,Shortcut3,Shortcut4,Shortcut5,Shortcut6,Shortcut7,Shortcut8,Budget1,Budget2,Budget3,Budget4,Analysis1,Analysis2,Analysis3,Analysis4,ItemBudget1,ItemBudget2,ItemBudget3,ItemAnalysis1,ItemAnalysis2,ItemAnalysis3';BudgetNameChecked@1002 : Code[10];AnalysisViewChecked@1003 : Code[10];AnalysisAreaChecked@1016 : Integer) : Boolean;
     VAR
       GLSetup@1004 : Record 98;
@@ -388,29 +405,34 @@
       CheckDimErr := COPYSTR(CheckDimErr,1,STRLEN(CheckDimErr) - 2) + '.';
     END;
 
+    [External]
     PROCEDURE GetCheckDimErr@13() : Text[250];
     BEGIN
       EXIT(CheckDimErr);
     END;
 
+    [External]
     PROCEDURE GetMLName@3(LanguageID@1001 : Integer) : Text[30];
     BEGIN
       GetDimTrans(LanguageID);
       EXIT(DimTrans.Name);
     END;
 
+    [External]
     PROCEDURE GetMLCodeCaption@4(LanguageID@1000 : Integer) : Text[30];
     BEGIN
       GetDimTrans(LanguageID);
       EXIT(DimTrans."Code Caption");
     END;
 
+    [External]
     PROCEDURE GetMLFilterCaption@5(LanguageID@1000 : Integer) : Text[30];
     BEGIN
       GetDimTrans(LanguageID);
       EXIT(DimTrans."Filter Caption");
     END;
 
+    [External]
     PROCEDURE SetMLName@11(NewMLName@1000 : Text[30];LanguageID@1001 : Integer);
     BEGIN
       IF IsApplicationLanguage(LanguageID) THEN BEGIN
@@ -427,6 +449,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetMLCodeCaption@10(NewMLCodeCaption@1000 : Text[30];LanguageID@1001 : Integer);
     BEGIN
       IF IsApplicationLanguage(LanguageID) THEN BEGIN
@@ -443,6 +466,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetMLFilterCaption@9(NewMLFilterCaption@1000 : Text[30];LanguageID@1001 : Integer);
     BEGIN
       IF IsApplicationLanguage(LanguageID) THEN BEGIN
@@ -459,6 +483,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetMLDescription@8(NewMLDescription@1000 : Text[50];LanguageID@1001 : Integer);
     BEGIN
       IF IsApplicationLanguage(LanguageID) THEN BEGIN
@@ -498,6 +523,11 @@
       ApplicationManagement@1003 : Codeunit 1;
     BEGIN
       EXIT(LanguageID = ApplicationManagement.ApplicationLanguage);
+    END;
+
+    LOCAL PROCEDURE SetLastModifiedDateTime@39();
+    BEGIN
+      "Last Modified Date Time" := CURRENTDATETIME;
     END;
 
     BEGIN

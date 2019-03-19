@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Lagerplätze &berechnen;
                                  ENU=Calculate &Bins];
+                      ToolTipML=[DEU=Lagerplatzauffüllungszeilen generieren.;
+                                 ENU=Generate bin replenishment lines.];
+                      ApplicationArea=#Warehouse;
                       Image=SuggestBin;
                       OnAction=BEGIN
                                  BinCreateWksh.SetTemplAndWorksheet("Worksheet Template Name",Name,CurrentLocationCode);
@@ -63,6 +66,9 @@
                       ShortCutKey=F9;
                       CaptionML=[DEU=&Lagerplätze erstellen;
                                  ENU=&Create Bins];
+                      ToolTipML=[DEU=Erstellt die Lagerplätze, die Sie im Vorschlag definiert haben.;
+                                 ENU=Create the bins that you have defined in the worksheet.];
+                      ApplicationArea=#Warehouse;
                       Image=CreateBins;
                       OnAction=BEGIN
                                  BinCreateLine.COPY(Rec);
@@ -82,6 +88,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -104,6 +113,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Name;
                            ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen der Vorschlagsvorlage für die Lagerplatzerstellung an.;
+                           ENU=Specifies the name of the bin creation worksheet.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentJnlBatchName;
                 OnValidate=BEGIN
                              BinCreateLine.CheckName(CurrentJnlBatchName,CurrentLocationCode,Rec);
@@ -121,6 +133,9 @@
                 Lookup=Yes;
                 CaptionML=[DEU=Lagerortcode;
                            ENU=Location Code];
+                ToolTipML=[DEU=Gibt den Lagerort an, an dem sich die Lagerplätze befinden.;
+                           ENU=Specifies the location where the bins exist.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=CurrentLocationCode;
                 TableRelation=Location;
                 Editable=FALSE }
@@ -131,64 +146,75 @@
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz auf dem Vorschlag befindet.;
                            ENU=Specifies the code of the zone where the bin on the worksheet will be located.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Zone Code";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code des Lagerplatzes in der Vorschlagszeile an.;
-                           ENU=Specifies the code of the bin on the line of the worksheet.];
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Code" }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung für den zu erstellenden Lagerplatz an.;
                            ENU=Specifies the description for the bin that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art oder den Inhalt des Lagerplatzes an, der erstellt werden soll.;
                            ENU=Specifies the bin type or bin content that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Type Code";
                 Visible=FALSE }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lagerklasse des Lagerplatzes oder des Lagerplatzinhalts an, der erstellt werden soll.;
                            ENU=Specifies the warehouse class of the bin or bin content that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Warehouse Class Code";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Umlagerung eines bestimmten Artikels oder Lagerplatzinhalts in oder von diesem Lagerplatz gesperrt ist.;
                            ENU=Specifies how the movement of a particular item, or bin content, into or out of this bin, is blocked.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Block Movement";
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerhilfsmittelcode des Lagerplatzes oder des Lagerplatzinhalts an, der erstellt werden soll.;
                            ENU=Specifies the special equipment code of the bin or bin content that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Special Equipment Code";
                 Visible=FALSE }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Priorität des Lagerplatzes oder des Lagerplatzinhalts an, der erstellt werden soll.;
                            ENU=Specifies the ranking of the bin or bin content that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Bin Ranking";
                 Visible=FALSE }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für den zu erstellenden Lagerplatz das maximale Volumen an.;
                            ENU=Specifies the maximum cubage of the bin that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Maximum Cubage";
                 Visible=FALSE }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt für den zu erstellenden Lagerplatz das maximale Gewicht an.;
                            ENU=Specifies the maximum weight of the bin that should be created.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Maximum Weight";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt neue Zuordnungslagerplätze an.;
                            ENU=Specifies new cross-dock bins.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Cross-Dock Bin";
                 Visible=FALSE }
 

@@ -2,30 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=27.10.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18976;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
-    OnInsert=VAR
-               UserGroupAccessControl@1000 : Record 9002;
-             BEGIN
-               UserGroupAccessControl.AddUserGroupPermissionSet("User Group Code","Role ID","App ID",Scope);
+    OnInsert=BEGIN
+               MarkUserGroupAsCustomized("User Group Code");
              END;
 
-    OnDelete=VAR
-               UserGroupAccessControl@1000 : Record 9002;
-             BEGIN
-               UserGroupAccessControl.RemoveUserGroupPermissionSet("User Group Code","Role ID","App ID",Scope);
+    OnModify=BEGIN
+               MarkUserGroupAsCustomized("User Group Code");
              END;
 
-    OnRename=VAR
-               UserGroupAccessControl@1000 : Record 9002;
-             BEGIN
-               UserGroupAccessControl.RemoveUserGroupPermissionSet(xRec."User Group Code",xRec."Role ID",xRec."App ID",xRec.Scope);
-               UserGroupAccessControl.AddUserGroupPermissionSet("User Group Code","Role ID","App ID",Scope);
+    OnDelete=BEGIN
+               MarkUserGroupAsCustomized("User Group Code");
+             END;
+
+    OnRename=BEGIN
+               MarkUserGroupAsCustomized("User Group Code");
              END;
 
     CaptionML=[DEU=Benutzergruppen-Berechtigungssatz;
@@ -72,6 +69,17 @@
   }
   CODE
   {
+
+    LOCAL PROCEDURE MarkUserGroupAsCustomized@1(UserGroupCode@1000 : Code[20]);
+    VAR
+      UserGroup@1001 : Record 9000;
+    BEGIN
+      IF NOT UserGroup.GET(UserGroupCode) THEN
+        EXIT;
+
+      UserGroup.Customized := TRUE;
+      UserGroup.MODIFY;
+    END;
 
     BEGIN
     END.

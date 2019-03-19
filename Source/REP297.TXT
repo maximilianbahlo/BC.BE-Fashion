@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,FN7.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,45 +20,13 @@
                                  WHERE(Document Type=CONST(Invoice));
                ReqFilterHeadingML=[DEU=Verkaufsrechnung;
                                    ENU=Sales Invoice];
-               OnPreDataItem=BEGIN
-                               // Fashion...
-                               IF AllocDocNo_G <> '' THEN
-                                 "Sales Header".SETRANGE("Sales Header"."Allocation Document No.",AllocDocNo_G);
-                               // ...Fashion
-                               IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
-                                 ERROR(Text000);
+               OnPreDataItem=VAR
+                               SalesBatchPostMgt@1001 : Codeunit 1371;
+                             BEGIN
+                               SalesBatchPostMgt.RunBatch("Sales Header",ReplacePostingDate,PostingDateReq,ReplaceDocumentDate,CalcInvDisc,FALSE,TRUE);
 
-                               CounterTotal := COUNT;
-                               Window.OPEN(Text001);
+                               CurrReport.BREAK;
                              END;
-
-               OnAfterGetRecord=VAR
-                                  ApprovalsMgmt@1000 : Codeunit 1535;
-                                BEGIN
-                                  IF ApprovalsMgmt.IsSalesApprovalsWorkflowEnabled("Sales Header") OR (Status = Status::"Pending Approval") THEN
-                                    CurrReport.SKIP;
-
-                                  IF CalcInvDisc THEN
-                                    CalculateInvoiceDiscount;
-
-                                  BatchConfirmUpdateDeferralDate(BatchConfirm,ReplacePostingDate,PostingDateReq);
-
-                                  Counter := Counter + 1;
-                                  Window.UPDATE(1,"No.");
-                                  Window.UPDATE(2,ROUND(Counter / CounterTotal * 10000,1));
-                                  CLEAR(SalesPost);
-                                  SalesPost.SetPostingDate(ReplacePostingDate,ReplaceDocumentDate,PostingDateReq);
-                                  IF SalesPost.RUN("Sales Header") THEN BEGIN
-                                    CounterOK := CounterOK + 1;
-                                    IF MARKEDONLY THEN
-                                      MARK(FALSE);
-                                  END;
-                                END;
-
-               OnPostDataItem=BEGIN
-                                Window.CLOSE;
-                                MESSAGE(Text002,CounterOK,CounterTotal);
-                              END;
 
                ReqFilterFields=No.,Status }
 
@@ -68,9 +36,11 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnOpenPage=BEGIN
-                   SalesSetup.GET;
-                   CalcInvDisc := SalesSetup."Calc. Inv. Discount";
+      OnOpenPage=VAR
+                   SalesReceivablesSetup@1000 : Record 311;
+                 BEGIN
+                   SalesReceivablesSetup.GET;
+                   CalcInvDisc := SalesReceivablesSetup."Calc. Inv. Discount";
                    ReplacePostingDate := FALSE;
                    ReplaceDocumentDate := FALSE;
                  END;
@@ -89,12 +59,18 @@
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, das vom Programm beim Buchen als Beleg- und/oder Buchungsdatum verwendet wird, wenn Sie eines oder beide der nachfolgenden Felder aktivieren.;
+                             ENU=Specifies the date that the program will use as the document and/or posting date when you post if you place a checkmark in one or both of the following boxes.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostingDateReq }
 
       { 2   ;2   ;Field     ;
                   Name=ReplacePostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Verkaufsaufträge durch das im Feld oben eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the sales orders' posting date with the date entered in the field above.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ReplacePostingDate;
                   OnValidate=BEGIN
                                IF ReplacePostingDate THEN
@@ -108,15 +84,21 @@
                              ENU=Replace Document Date];
                   ToolTipML=[DEU=Gibt an, ob das neue Belegdatum angewendet wird.;
                              ENU=Specifies if the new document date will be applied.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ReplaceDocumentDate }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Rechnungsrab. berechnen;
                              ENU=Calc. Inv. Discount];
+                  ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag vor dem Buchen automatisch für die Rechnungen berechnet wird.;
+                             ENU=Specifies if you want the invoice discount amount to be automatically calculated on the invoices before posting.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CalcInvDisc;
-                  OnValidate=BEGIN
-                               SalesSetup.GET;
-                               SalesSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
+                  OnValidate=VAR
+                               SalesReceivablesSetup@1000 : Record 311;
+                             BEGIN
+                               SalesReceivablesSetup.GET;
+                               SalesReceivablesSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
                              END;
                               }
 
@@ -128,41 +110,11 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Geben Sie das Buchungsdatum ein.;ENU=Enter the posting date.';
-      Text001@1001 : TextConst 'DEU=Rechnungen buchen  #1########## @2@@@@@@@@@@@@@;ENU=Posting invoices   #1########## @2@@@@@@@@@@@@@';
-      Text002@1002 : TextConst 'DEU=%1 Rechnungen von insgesamt %2 wurden gebucht.;ENU=%1 invoices out of a total of %2 have now been posted.';
       Text003@1003 : TextConst 'DEU=Der zu dem neuen Buchungsdatum gehörige Wechselkurs auf dem Verkaufskopf wird nicht auf die Verkaufszeilen angewendet.;ENU=The exchange rate associated with the new posting date on the sales header will not apply to the sales lines.';
-      SalesLine@1005 : Record 37;
-      SalesSetup@1006 : Record 311;
-      SalesCalcDisc@1007 : Codeunit 60;
-      SalesPost@1008 : Codeunit 80;
-      Window@1009 : Dialog;
       PostingDateReq@1010 : Date;
-      CounterTotal@1011 : Integer;
-      Counter@1012 : Integer;
-      CounterOK@1013 : Integer;
       ReplacePostingDate@1014 : Boolean;
       ReplaceDocumentDate@1015 : Boolean;
       CalcInvDisc@1016 : Boolean;
-      AllocDocNo_G@5079200 : Code[20];
-      BatchConfirm@1017 : ' ,Skip,Update';
-
-    LOCAL PROCEDURE CalculateInvoiceDiscount@1();
-    BEGIN
-      SalesLine.RESET;
-      SalesLine.SETRANGE("Document Type","Sales Header"."Document Type");
-      SalesLine.SETRANGE("Document No.","Sales Header"."No.");
-      IF SalesLine.FINDFIRST THEN
-        IF SalesCalcDisc.RUN(SalesLine) THEN BEGIN
-          "Sales Header".GET("Sales Header"."Document Type","Sales Header"."No.");
-          COMMIT;
-        END;
-    END;
-
-    PROCEDURE OnlyOneAllocDoc_FN@5079200(AllocationHeader_PT@5079200 : Record 5079231);
-    BEGIN
-      AllocDocNo_G := AllocationHeader_PT."Company Name";   // Fashion
-    END;
 
     BEGIN
     END.

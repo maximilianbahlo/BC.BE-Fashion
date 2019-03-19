@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -179,6 +179,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
                              ENU=Assigned User ID];
+                  ToolTipML=[DEU=Gibt die ID des zugewiesenen Benutzers für die Kommissionieranweisung an.;
+                             ENU=Specifies the ID of the assigned user to perform the pick instruction.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=AssignedID;
                   TableRelation="Warehouse Employee";
                   OnValidate=VAR
@@ -207,24 +210,36 @@
                   Name=SortingMethodForActivityLines;
                   CaptionML=[DEU=Sortiermethode für Lageraktivitätszeilen;
                              ENU=Sorting Method for Activity Lines];
+                  ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen in der Anweisung sortiert werden. Die Optionen sind nach Artikel, Beleg, Regal oder Lagerplatz (wenn der Lagerort Lagerplätze verwendet, dient dies als Lagerplatzcode), Fälligkeitsdatum, Lagerplatzpriorität oder Aktionsart.;
+                             ENU=Specifies the method by which the lines in the instruction will be sorted. The options are by item, document, shelf or bin (if the location uses bins, this functions as the bin code), due date, bin ranking, or action type.];
                   OptionCaptionML=[DEU=" ,Artikel,Beleg,Regalnummer oder Lagerplatz,Fälligkeitsdatum,Ziel,Lagerplatzpriorität,Aktionsart";
                                    ENU=" ,Item,Document,Shelf or Bin,Due Date,Destination,Bin Ranking,Action Type"];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=SortActivity;
                   MultiLine=Yes }
 
       { 9   ;2   ;Field     ;
                   CaptionML=[DEU=Gebindeanbruchsfilter verw.;
                              ENU=Set Breakbulk Filter];
+                  ToolTipML=[DEU=Gibt an, ob das Programm die Gebindeanbruch-Zwischenzeilen ausblenden soll, wenn eine gesamte größere Maßeinheit in eine kleinere Maßeinheit konvertiert wird und vollständig kommissioniert wird.;
+                             ENU=Specifies if you want the program to hide intermediate break-bulk lines when an entire larger unit of measure is converted to a smaller unit of measure and picked completely.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=BreakbulkFilter }
 
       { 11  ;2   ;Field     ;
                   CaptionML=[DEU=Bewegungsmenge nicht ausfüllen;
                              ENU=Do Not Fill Qty. to Handle];
+                  ToolTipML=[DEU=Gibt an, ob das Feld "Zu bearbeitende Menge" in jeder Arbeitsblattzeile manuell ausgefüllt werden soll.;
+                             ENU=Specifies if you want to manually fill in the Quantity to Handle field on each line.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=DoNotFillQtytoHandle }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Beleg drucken;
                              ENU=Print Document];
+                  ToolTipML=[DEU=Gibt an, ob der Kommissionierungsbeleg gedruckt werden soll. Andernfalls können Sie ihn zu einem späteren Zeitpunkt aus dem Fenster "Kommissionierung" ausdrucken.;
+                             ENU=Specifies if you want the pick document to be printed. Otherwise, you can print it later from the Whse. Pick window.];
+                  ApplicationArea=#Warehouse;
                   SourceExpr=PrintDoc }
 
     }
@@ -257,6 +272,7 @@
       MultipleActivAndWhseShptCreatedMsg@1024 : TextConst '@@@="%1=WhseActivHeader.Type;%2=First Whse. Activity No.;%3=Last Whse. Activity No.;%4=WhseActivHeader.Type;%5=Concatenates ExpiredItemMessageText";DEU=%1 mit den Aktivitätsnummern %2 bis %3 wurde erstellt.\Für Warenausgangszeilen mit vorhandenen Kommissioniervorschlagszeilen wurden keine Zeilen der Art %4 erstellt.%5;ENU=%1 activities no. %2 to %3 have been created.\For Warehouse Shipment lines that have existing Pick Worksheet lines, no %4 lines have been created.%5';
       NothingToHandleErr@1023 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=There is nothing to handle.';
 
+    [External]
     PROCEDURE SetWhseShipmentLine@1(VAR WhseShptLine2@1000 : Record 7321;WhseShptHeader2@1001 : Record 7320);
     BEGIN
       WhseShptLine.COPY(WhseShptLine2);
@@ -265,6 +281,7 @@
       GetLocation(WhseShptLine."Location Code");
     END;
 
+    [External]
     PROCEDURE GetResultMessage@3() : Boolean;
     VAR
       WhseActivHeader@1000 : Record 5766;
@@ -300,6 +317,7 @@
       EXIT(EverythingHandled);
     END;
 
+    [External]
     PROCEDURE SetHideValidationDialog@14(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -315,6 +333,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Initialize@9(AssignedID2@1004 : Code[50];SortActivity2@1002 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';PrintDoc2@1001 : Boolean;DoNotFillQtytoHandle2@1000 : Boolean;BreakbulkFilter2@1003 : Boolean);
     BEGIN
       AssignedID := AssignedID2;

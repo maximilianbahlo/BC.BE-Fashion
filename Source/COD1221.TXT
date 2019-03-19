@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       SameBankErr@1000 : TextConst 'DEU=Alle Zeilen müssen dasselbe Bankkonto als Gegenkonto aufweisen.;ENU=All lines must have the same bank account as the balancing account.';
       RemitMsg@1001 : TextConst '@@@="%1=Document type, %2=Document no., e.g. Invoice A123";DEU=%1 %2;ENU=%1 %2';
 
+    [External]
     PROCEDURE FillExportBuffer@3(VAR GenJnlLine@1000 : Record 81;VAR PaymentExportData@1001 : Record 1226);
     VAR
       TempGenJnlLine@1011 : TEMPORARY Record 81;
@@ -29,6 +30,7 @@
       BankAccount@1010 : Record 270;
       Customer@1009 : Record 18;
       Vendor@1008 : Record 23;
+      Employee@1013 : Record 5200;
       VendorBankAccount@1007 : Record 288;
       CustomerBankAccount@1006 : Record 287;
       CreditTransferRegister@1005 : Record 1205;
@@ -94,6 +96,11 @@
                 Vendor.GET(TempGenJnlLine."Account No.");
                 VendorBankAccount.GET(Vendor."No.",TempGenJnlLine."Recipient Bank Account");
                 SetVendorAsRecipient(Vendor,VendorBankAccount);
+              END;
+            TempGenJnlLine."Account Type"::Employee:
+              BEGIN
+                Employee.GET(TempGenJnlLine."Account No.");
+                SetEmployeeAsRecipient(Employee);
               END;
           END;
 

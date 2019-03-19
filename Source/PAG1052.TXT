@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -27,13 +27,22 @@
                 GroupType=Repeater }
 
     { 1001;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Übersetzung der Mahnbedingungen an, sodass Kunden in ihrer eigenen Sprache erinnert werden.;
+                           ENU=Specifies translation of reminder terms so that customers are reminded in their own language.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reminder Terms Code";
                 Visible=false }
 
     { 1002;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen für ausländische Geschäftspartner übersetzt wird, z. B. eine Beschreibung des Artikels auf einer Auftragsbestätigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Language Code" }
 
     { 1003;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Mahnung sämtliche Hinweise zu Positionsgebühren hinzugefügt werden.;
+                           ENU=Specifies that any notes about line fees will be added to the reminder.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Note About Line Fee on Report" }
 
   }

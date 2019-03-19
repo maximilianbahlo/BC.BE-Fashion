@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CalcLineReservedQtyOnInvt@2(SourceType@1005 : Integer;SourceSubType@1004 : Option;SourceNo@1003 : Code[20];SourceLineNo@1002 : Integer;SourceSubLineNo@1001 : Integer;HandleResPickAndShipQty@1000 : Boolean;SerialNo@1010 : Code[20];LotNo@1009 : Code[20];VAR WarehouseActivityLine@1011 : Record 5767) : Decimal;
     VAR
       ReservEntry@1008 : Record 337;
@@ -22,17 +23,11 @@
       ReservQtyonInvt@1006 : Decimal;
     BEGIN
       // Returns the reserved quantity against ILE for the demand line
-      ReservEntry.SETCURRENTKEY(
-        "Source ID","Source Ref. No.","Source Type","Source Subtype",
-        "Source Batch Name","Source Prod. Order Line","Reservation Status");
-      ReservEntry.SETRANGE("Source ID",SourceNo);
       IF SourceType = DATABASE::"Prod. Order Component" THEN BEGIN
-        ReservEntry.SETRANGE("Source Ref. No.",SourceSubLineNo);
-        ReservEntry.SETRANGE("Source Prod. Order Line",SourceLineNo);
+        ReservEntry.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceSubLineNo,TRUE);
+        ReservEntry.SetSourceFilter2('',SourceLineNo);
       END ELSE
-        ReservEntry.SETRANGE("Source Ref. No.",SourceLineNo);
-      ReservEntry.SETRANGE("Source Type",SourceType);
-      ReservEntry.SETRANGE("Source Subtype",SourceSubType);
+        ReservEntry.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
       ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       IF ReservEntry."Serial No." <> '' THEN
         ReservEntry.SETRANGE("Serial No.",SerialNo);
@@ -43,8 +38,7 @@
           ReservEntry2.SETRANGE("Entry No.",ReservEntry."Entry No.");
           ReservEntry2.SETRANGE(Positive,TRUE);
           ReservEntry2.SETRANGE("Source Type",DATABASE::"Item Ledger Entry");
-          ReservEntry2.SETRANGE(
-            "Reservation Status",ReservEntry2."Reservation Status"::Reservation);
+          ReservEntry2.SETRANGE("Reservation Status",ReservEntry2."Reservation Status"::Reservation);
           IF SerialNo <> '' THEN
             ReservEntry2.SETRANGE("Serial No.",SerialNo);
           IF LotNo <> '' THEN
@@ -64,6 +58,7 @@
       EXIT(ReservQtyonInvt);
     END;
 
+    [External]
     PROCEDURE CalcReservQtyOnPicksShips@53(LocationCode@1004 : Code[10];ItemNo@1003 : Code[20];VariantCode@1002 : Code[10];VAR WarehouseActivityLine@1005 : Record 5767) : Decimal;
     VAR
       ReservEntry@1000 : Record 337;
@@ -101,6 +96,7 @@
       EXIT(ResPickShipQty);
     END;
 
+    [External]
     PROCEDURE CalcLineReservQtyOnPicksShips@47(SourceType@1006 : Integer;SourceSubType@1003 : Option;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer;SourceProdOrderLine@1000 : Integer;ReservedQtyBase@1009 : Decimal;VAR WarehouseActivityLine@1010 : Record 5767) : Decimal;
     VAR
       WhseActivityLine@1004 : Record 5767;
@@ -114,31 +110,20 @@
       ELSE
         PickedNotYetShippedQty := CalcQtyPickedOnWhseShipmentLine(SourceType,SourceSubType,SourceID,SourceRefNo);
 
-      WhseActivityLine.SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-      WhseActivityLine.SETRANGE("Source Type",SourceType);
-      WhseActivityLine.SETRANGE("Source Subtype",SourceSubType);
-      WhseActivityLine.SETRANGE("Source No.",SourceID);
-
-      IF SourceType = DATABASE::"Prod. Order Component" THEN BEGIN
-        WhseActivityLine.SETRANGE("Source Line No.",SourceProdOrderLine);
-      END ELSE
-        WhseActivityLine.SETRANGE("Source Line No.",SourceRefNo);
+      IF SourceType = DATABASE::"Prod. Order Component" THEN
+        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,-1,TRUE)
+      ELSE
+        WhseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
 
       WhseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
       WhseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
       OutstandingQtyOnPickLines := WhseActivityLine."Qty. Outstanding (Base)";
 
       // For not yet committed warehouse activity lines
-      WarehouseActivityLine.SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
-      WarehouseActivityLine.SETRANGE("Source Type",SourceType);
-      WarehouseActivityLine.SETRANGE("Source Subtype",SourceSubType);
-      WarehouseActivityLine.SETRANGE("Source No.",SourceID);
-
-      IF SourceType = DATABASE::"Prod. Order Component" THEN BEGIN
-        WarehouseActivityLine.SETRANGE("Source Line No.",SourceProdOrderLine);
-      END ELSE
-        WarehouseActivityLine.SETRANGE("Source Line No.",SourceRefNo);
-
+      IF SourceType = DATABASE::"Prod. Order Component" THEN
+        WarehouseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceProdOrderLine,-1,TRUE)
+      ELSE
+        WarehouseActivityLine.SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,-1,TRUE);
       WarehouseActivityLine.SETFILTER("Action Type",'%1|%2',WhseActivityLine."Action Type"::Take,WhseActivityLine."Action Type"::" ");
       WarehouseActivityLine.CALCSUMS("Qty. Outstanding (Base)");
       OutstandingQtyOnPickLines += WarehouseActivityLine."Qty. Outstanding (Base)";
@@ -146,9 +131,10 @@
       IF -ReservedQtyBase > (PickedNotYetShippedQty + OutstandingQtyOnPickLines) THEN
         EXIT(PickedNotYetShippedQty + OutstandingQtyOnPickLines);
 
-      EXIT(-ReservedQtyBase)
+      EXIT(-ReservedQtyBase);
     END;
 
+    [External]
     PROCEDURE CalcInvtAvailQty@45(Item@1000 : Record 27;Location@1001 : Record 14;VariantCode@1002 : Code[10];VAR WarehouseActivityLine@1009 : Record 5767) : Decimal;
     VAR
       QtyReceivedNotAvail@1004 : Decimal;
@@ -207,6 +193,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcQtyAssgndtoPick@48(Location@1002 : Record 14;ItemNo@1009 : Code[20];VariantCode@1008 : Code[10];BinTypeFilter@1001 : Text[250]) : Decimal;
     VAR
       WhseActivLine@1000 : Record 5767;
@@ -221,26 +208,24 @@
         SETRANGE("Location Code",Location.Code);
         SETRANGE("Variant Code",VariantCode);
         SETRANGE("Bin Type Code",BinTypeFilter);
-
         IF Location."Bin Mandatory" THEN
           SETRANGE("Action Type","Action Type"::Take)
         ELSE BEGIN
           SETRANGE("Action Type","Action Type"::" ");
           SETRANGE("Breakbulk No.",0);
         END;
-
         IF Location."Require Shipment" THEN
           SETRANGE("Activity Type","Activity Type"::Pick)
         ELSE BEGIN
           SETRANGE("Activity Type","Activity Type"::"Invt. Pick");
           SETRANGE("Assemble to Order",FALSE);
         END;
-
         CALCSUMS("Qty. Outstanding (Base)");
         EXIT("Qty. Outstanding (Base)");
       END;
     END;
 
+    [External]
     PROCEDURE CalcQtyAssgndOnWksh@43(DefWhseWkshLine@1000 : Record 7326;RespectUOMCode@1001 : Boolean;ExcludeLine@1002 : Boolean) : Decimal;
     VAR
       WhseWkshLine@1004 : Record 7326;
@@ -255,10 +240,8 @@
         IF RespectUOMCode THEN
           SETRANGE("Unit of Measure Code",DefWhseWkshLine."Unit of Measure Code");
         CALCSUMS("Qty. to Handle (Base)");
-
         IF ExcludeLine THEN
           "Qty. to Handle (Base)" := "Qty. to Handle (Base)" - DefWhseWkshLine."Qty. to Handle (Base)";
-
         EXIT("Qty. to Handle (Base)");
       END;
     END;
@@ -273,11 +256,11 @@
         SETRANGE("Location Code",Location.Code);
         SETRANGE("Variant Code",VariantCode);
         CALCSUMS("Qty. Shipped (Base)");
-
         EXIT("Qty. Shipped (Base)");
       END;
     END;
 
+    [External]
     PROCEDURE CalcQtyOnDedicatedBins@1(LocationCode@1000 : Code[10];ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LotNo@1003 : Code[20];SerialNo@1004 : Code[20]) : Decimal;
     VAR
       WhseEntry@1005 : Record 7312;
@@ -321,6 +304,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcQtyOnBlockedITOrOnBlockedOutbndBins@67(LocationCode@1000 : Code[10];ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LotNo@1003 : Code[20];SerialNo@1004 : Code[20];LNRequired@1006 : Boolean;SNRequired@1007 : Boolean) QtyBlocked : Decimal;
     VAR
       BinContent@1005 : Record 7302;
@@ -368,10 +352,7 @@
       WhseShipmentLine@1004 : Record 7321;
     BEGIN
       WITH WhseShipmentLine DO BEGIN
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubType);
-        SETRANGE("Source No.",SourceID);
-        SETRANGE("Source Line No.",SourceRefNo);
+        SetSourceFilter(SourceType,SourceSubType,SourceID,SourceRefNo,FALSE);
         CALCSUMS("Qty. Picked (Base)","Qty. Shipped (Base)");
         EXIT("Qty. Picked (Base)" - "Qty. Shipped (Base)");
       END;

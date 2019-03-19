@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       CancelPostedInvoiceQst@1000 : TextConst 'DEU=Die gebuchte Einkaufsrechnung wird storniert, und eine Einkaufsgutschrift wird erstellt und gebucht, mit der die gebuchte Einkaufsrechnung storniert werden kann.\ \Möchten Sie fortfahren?;ENU=The posted purchase invoice will be canceled, and a purchase credit memo will be created and posted, which reverses the posted purchase invoice.\ \Do you want to continue?';
       OpenPostedCreditMemoQst@1001 : TextConst 'DEU=Eine Gutschrift wurde erstellt. Möchten Sie die gebuchte Gutschrift öffnen?;ENU=A credit memo was successfully created. Do you want to open the posted credit memo?';
 
+    [Internal]
     PROCEDURE CancelInvoice@1(VAR PurchInvHeader@1000 : Record 122) : Boolean;
     VAR
       PurchCrMemoHdr@1002 : Record 124;

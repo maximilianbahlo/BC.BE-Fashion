@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Kapa&zitätsposten;
                                  ENU=Capacity Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Kapazitätsposten des betreffenden Fertigungsauftrags an. Die Kapazität wird entweder als Zeit (Laufzeit, Stillstandzeit oder Rüstzeit) oder als Menge (Ausschussmenge oder fertig gestellte Menge) erfasst.;
+                                 ENU=View the capacity ledger entries of the involved production order. Capacity is recorded either as time (run time, stop time, or setup time) or as quantity (scrap quantity or output quantity).];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 5832;
                       RunPageView=SORTING(Work Center No.);
                       RunPageLink=Work Center No.=FIELD(No.);
@@ -34,6 +37,9 @@
       { 59      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000784;
                       RunPageView=WHERE(Table Name=CONST(Work Center));
                       RunPageLink=No.=FIELD(No.);
@@ -41,14 +47,19 @@
       { 61      ;2   ;Action    ;
                       CaptionML=[DEU=&Auslastung;
                                  ENU=Lo&ad];
+                      ToolTipML=[DEU=Zeigt die Verfügbarkeit des Arbeitsplatzes oder der Arbeitsplatzgruppe an, einschließlich der Kapazität, der zugewiesenen Menge, der Verfügbarkeit nach Auftrag und der Auslastung der Gesamtkapazität.;
+                                 ENU=View the availability of the machine or work center, including its the capacity, the allocated quantity, availability after orders, and the load in percent of its total capacity.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000887;
                       RunPageLink=No.=FIELD(No.);
                       Image=WorkCenterLoad }
-      { 62      ;2   ;Separator  }
       { 63      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Manufacturing;
                       RunObject=Page 99000756;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -64,6 +75,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Verschieben;
                                  ENU=&Move];
+                      ToolTipML=[DEU="Verschiebt die ausgewählte Aufgabe in eine andere Arbeitsplatzgruppe. ";
+                                 ENU="Move the selected task to another work center. "];
+                      ApplicationArea=#Manufacturing;
                       Image=Change;
                       OnAction=VAR
                                  CalculateProdOrder@1000 : Codeunit 99000773;
@@ -76,10 +90,12 @@
                                  CurrPage.UPDATE;
                                END;
                                 }
-      { 56      ;2   ;Separator  }
       { 53      ;2   ;Action    ;
                       CaptionML=[DEU=&Bedarfsverursacher;
                                  ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#Manufacturing;
                       Image=OrderTracking;
                       OnAction=VAR
                                  ProdOrderLine@1001 : Record 5406;
@@ -107,125 +123,148 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status der Arbeitsgangzeile an.;
                            ENU=Specifies the status of the routing line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Status }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fertigungsauftrags an, zu dem dieser Arbeitsgang gehört.;
-                           ENU=Specifies the number of the production order that this operation is assigned to.];
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Order No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Arbeitsgangnummer an.;
                            ENU=Specifies the operation number.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Operation No." }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Vorgangs an.;
                            ENU=Specifies the description of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Rüstzeit des Vorgangs an.;
                            ENU=Specifies the setup time of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Setup Time" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit der Rüstzeit an.;
                            ENU=Specifies the setup time unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Setup Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Laufzeit des Auftrags an.;
                            ENU=Specifies the run time of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Run Time" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit der Laufzeit an.;
                            ENU=Specifies the run time unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Run Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Wartezeit nach der Verarbeitung an.;
                            ENU=Specifies the wait time after processing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Wait Time" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit der Wartezeit an.;
                            ENU=Specifies the wait time unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Wait Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Transportzeit an.;
                            ENU=Specifies the move time.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Move Time" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit der Transportzeit an.;
                            ENU=Specifies the move time unit of measure.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Move Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Startzeit des Arbeitsgangs an.;
                            ENU=Specifies the starting time of the routing line (operation).];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Time" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Startdatum des Arbeitsgangs an.;
                            ENU=Specifies the starting date of the routing line (operation).];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Starting Date" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Endzeit des Arbeitsgangs an.;
                            ENU=Specifies the ending time of the routing line (operation).];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Time" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Enddatum des Arbeitsgangs an.;
                            ENU=Specifies the ending date of the routing line (operation).];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Ending Date" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die fixe Ausschussmenge an.;
                            ENU=Specifies the fixed scrap quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Fixed Scrap Quantity";
                 Visible=FALSE }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Chargengröße an.;
                            ENU=Specifies the lot size.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Lot Size";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ausschussfaktor in Prozent an.;
                            ENU=Specifies the scrap factor in percent.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap Factor %";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die gleichzeitig zu belastende Kapazität des Arbeitsgangs an.;
                            ENU=Specifies the con capacity of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Concurrent Capacities" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Weitergabemenge des Arbeitsgangs an.;
                            ENU=Specifies the send-ahead quantity of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Send-Ahead Quantity";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Verbindungscode an.;
                            ENU=Specifies a routing link code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing Link Code";
                 Visible=FALSE }
 
     { 38  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Einstandspreis pro Einheit an.;
-                           ENU=Specifies the Unit Cost per.];
+                ToolTipML=[DEU=Gibt den Einstandspreis für diesen Arbeitsgang an, falls er sich vom Einstandspreis der Arbeitsplatzgruppe oder des Arbeitsplatzes unterscheidet.;
+                           ENU=Specifies the unit cost for this operation if it is different than the unit cost on the work center or machine center card.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit Cost per";
                 Visible=FALSE }
 

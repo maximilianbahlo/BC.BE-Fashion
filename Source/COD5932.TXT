@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       ServiceShptLine@1004 : Record 5991;
       GetServiceShipments@1005 : Page 5994;
 
+    [External]
     PROCEDURE CreateInvLines@1(VAR ServiceShptLine2@1000 : Record 5991);
     VAR
       TransferLine@1001 : Boolean;
@@ -81,6 +82,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetServiceHeader@2(VAR ServiceHeader2@1000 : Record 5900);
     BEGIN
       ServiceHeader.GET(ServiceHeader2."Document Type",ServiceHeader2."No.");

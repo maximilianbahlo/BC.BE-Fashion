@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,8 +22,9 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Analysebericht bearbeiten;
                                  ENU=Edit Analysis Report];
-                      ToolTipML=[DEU=Öffnet das Fenster für den Analysebericht.;
-                                 ENU=Open the window for the analysis report.];
+                      ToolTipML=[DEU=Bearbeitet die Einstellungen für den Analysebericht wie Name oder Periode.;
+                                 ENU=Edit the settings for the analysis report such as the name or period.];
+                      ApplicationArea=#SalesAnalysis;
                       Promoted=Yes;
                       Image=Edit;
                       PromotedCategory=Process;
@@ -47,21 +48,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Analyseberichtsnamen an.;
                            ENU=Specifies the analysis report name.];
+                ApplicationArea=#SalesAnalysis;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Analyseberichts an.;
                            ENU=Specifies the analysis report description.];
+                ApplicationArea=#SalesAnalysis;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Analysezeilenvorlage für diesen Analysebericht an.;
                            ENU=Specifies the analysis line template name for this analysis report.];
+                ApplicationArea=#SalesAnalysis;
                 SourceExpr="Analysis Line Template Name" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Spaltenvorlage für diesen Analysebericht an.;
                            ENU=Specifies the column template name for this analysis report.];
+                ApplicationArea=#SalesAnalysis;
                 SourceExpr="Analysis Column Template Name" }
 
     { 1900000007;0;Container;

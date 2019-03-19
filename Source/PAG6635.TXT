@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -24,21 +24,25 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
                            ENU=Specifies the code of the record.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Reklamationsgrunds an.;
                            ENU=Specifies the description of the return reason.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Description }
 
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, an dem Artikel, die aus dem betreffenden Grund zurückgesendet werden, immer platziert werden.;
                            ENU=Specifies the location where items that are returned for the reason in question are always placed.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Default Location Code" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Artikel, die aus dem betreffenden Grund zurückgesendet werden, nicht den Lagerwert erhöhen.;
                            ENU=Specifies that items that are returned for the reason in question do not increase the inventory value.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Inventory Value Zero" }
 
     { 1900000007;0;Container;

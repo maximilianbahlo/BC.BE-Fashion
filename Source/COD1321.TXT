@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       WelcomePageTxt@1001 : TextConst 'DEU=Herzlich Willkommen!;ENU=Welcome!';
       SettingUpYourSystemPageTxt@1002 : TextConst 'DEU=Einrichten des Systems;ENU=Setting up Your System';
       ForwardLinkMgt@1003 : Codeunit 1431;
+      ClientTypeManagement@1004 : Codeunit 4;
 
     LOCAL PROCEDURE EnableGettingStartedForCurrentUser@9();
     VAR
@@ -40,6 +41,7 @@
       UserPreference.DisableInstruction(GetGettingStartedCode);
     END;
 
+    [External]
     PROCEDURE IsGettingStartedVisible@1() : Boolean;
     VAR
       UserPreference@1000 : Record 1306;
@@ -47,6 +49,7 @@
       EXIT(NOT UserPreference.GET(USERID,GetGettingStartedCode) AND NotDevice);
     END;
 
+    [External]
     PROCEDURE PlayWelcomeVideoOnFirstLogin@3();
     BEGIN
       IF ShouldWelcomeVideoBePlayed THEN BEGIN
@@ -55,18 +58,21 @@
       END;
     END;
 
+    [External]
     PROCEDURE PlayWelcomeVideoForWebClient@5();
     BEGIN
       PlayVideo(WelcomePageTxt,
         ForwardLinkMgt.GetLanguageSpecificUrl('https://go.microsoft.com/fwlink/?LinkID=506729'));
     END;
 
+    [External]
     PROCEDURE PlaySettingUpYourSystemVideoForWebClient@10();
     BEGIN
       PlayVideo(SettingUpYourSystemPageTxt,
         ForwardLinkMgt.GetLanguageSpecificUrl('https://go.microsoft.com/fwlink/?LinkID=506736'));
     END;
 
+    [External]
     PROCEDURE PlaySettingUpYourSystemVideoForTablet@7();
     BEGIN
       PlayVideoTablet(
@@ -101,6 +107,7 @@
       VideoPlayerPageTablet.RUN;
     END;
 
+    [External]
     PROCEDURE ShouldWelcomeVideoBePlayed@18() : Boolean;
     VAR
       UserPreference@1000 : Record 1306;
@@ -127,7 +134,7 @@
 
     LOCAL PROCEDURE NotDevice@11() : Boolean;
     BEGIN
-      EXIT(NOT (CURRENTCLIENTTYPE IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone]));
+      EXIT(NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone]));
     END;
 
     BEGIN

@@ -1,0 +1,293 @@
+﻿OBJECT Page 2840 Native - General Setting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=nativeInvoicingGeneralSettings;
+               ENU=nativeInvoicingGeneralSettings];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2840;
+    DelayedInsert=Yes;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 BINDSUBSCRIPTION(NativeAPILanguageHandler);
+                 LoadRecord;
+                 SetCalculatedFields;
+               END;
+
+    OnModifyRecord=BEGIN
+                     SaveRecord;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 2   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 7   ;2   ;Field     ;
+                Name=primaryKey;
+                CaptionML=[@@@={Locked};
+                           DEU=primaryKey;
+                           ENU=primaryKey];
+                ApplicationArea=#All;
+                SourceExpr="Primary Key";
+                Editable=false }
+
+    { 5   ;2   ;Field     ;
+                Name=currencySymbol;
+                CaptionML=[@@@={Locked};
+                           DEU=currencySymbol;
+                           ENU=currencySymbol];
+                ToolTipML=[DEU=Gibt das Währungssymbol an.;
+                           ENU=Specifies the currency symbol.];
+                ApplicationArea=#All;
+                SourceExpr="Currency Symbol" }
+
+    { 6   ;2   ;Field     ;
+                Name=paypalEmailAddress;
+                CaptionML=[@@@={Locked};
+                           DEU=paypalEmailAddress;
+                           ENU=paypalEmailAddress];
+                ToolTipML=[DEU=Gibt die PayPal-E-Mail-Adresse an.;
+                           ENU=Specifies the PayPal email address.];
+                ApplicationArea=#All;
+                SourceExpr="Paypal Email Address";
+                OnValidate=VAR
+                             dnRegex@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
+                             dnMatch@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Match";
+                           BEGIN
+                             dnMatch := dnRegex.Match("Paypal Email Address",EmailValidatorRegexTxt);
+                             IF ("Paypal Email Address" <> '') AND (NOT dnMatch.Success) THEN
+                               ERROR(EmailInvalidErr);
+                           END;
+                            }
+
+    { 1   ;2   ;Field     ;
+                Name=countryRegionCode;
+                CaptionML=[@@@={Locked};
+                           DEU=countryRegionCode;
+                           ENU=countryRegionCode];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code" }
+
+    { 4   ;2   ;Field     ;
+                Name=languageId;
+                CaptionML=[@@@={Locked};
+                           DEU=languageId;
+                           ENU=languageId];
+                ApplicationArea=#All;
+                SourceExpr="Language Locale ID" }
+
+    { 14  ;2   ;Field     ;
+                Name=languageCode;
+                CaptionML=[DEU=languageCode;
+                           ENU=languageCode];
+                ApplicationArea=#All;
+                SourceExpr="Language Code";
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                Name=languageDisplayName;
+                CaptionML=[DEU=languageDisplayName;
+                           ENU=languageDisplayName];
+                ApplicationArea=#All;
+                SourceExpr="Language Display Name";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                Name=defaultTaxId;
+                CaptionML=[@@@={Locked};
+                           DEU=defaultTaxId;
+                           ENU=defaultTaxId];
+                ApplicationArea=#All;
+                SourceExpr="Default Tax ID" }
+
+    { 9   ;2   ;Field     ;
+                Name=defaultTaxDisplayName;
+                CaptionML=[@@@={Locked};
+                           DEU=defaultTaxDisplayName;
+                           ENU=defaultTaxDisplayName];
+                ApplicationArea=#All;
+                SourceExpr="Defauilt Tax Description" }
+
+    { 10  ;2   ;Field     ;
+                Name=defaultPaymentTermsId;
+                CaptionML=[@@@={Locked};
+                           DEU=defaultPaymentTermsId;
+                           ENU=defaultPaymentTermsId];
+                ApplicationArea=#All;
+                SourceExpr="Default Payment Terms ID" }
+
+    { 11  ;2   ;Field     ;
+                Name=defaultPaymentTermsDisplayName;
+                CaptionML=[@@@={Locked};
+                           DEU=defaultPaymentTermsDisplayName;
+                           ENU=defaultPaymentTermsDisplayName];
+                ApplicationArea=#All;
+                SourceExpr="Def. Pmt. Term Description" }
+
+    { 12  ;2   ;Field     ;
+                Name=defaultPaymentMethodId;
+                CaptionML=[@@@={Locked};
+                           DEU=defaultPaymentMethodId;
+                           ENU=defaultPaymentMethodId];
+                ApplicationArea=#All;
+                SourceExpr="Default Payment Method ID" }
+
+    { 13  ;2   ;Field     ;
+                Name=defaultPaymentMethodDisplayName;
+                CaptionML=[@@@={Locked};
+                           DEU=defaultPaymentMethodDisplayName;
+                           ENU=defaultPaymentMethodDisplayName];
+                ApplicationArea=#All;
+                SourceExpr="Def. Pmt. Method Description" }
+
+    { 16  ;2   ;Field     ;
+                Name=amountRoundingPrecision;
+                CaptionML=[@@@={Locked};
+                           DEU=amountRoundingPrecision;
+                           ENU=amountRoundingPrecision];
+                ApplicationArea=#All;
+                SourceExpr="Amount Rounding Precision" }
+
+    { 17  ;2   ;Field     ;
+                Name=draftInvoiceFileName;
+                CaptionML=[@@@={Locked};
+                           DEU=draftInvoiceFileName;
+                           ENU=draftInvoiceFileName];
+                ToolTipML=[DEU=Gibt die Vorlage für den PDF-Dateinamen für Verkaufsrechnungsentwürfe an.;
+                           ENU=Specifies template of PDF file name for draft sales invoices.];
+                ApplicationArea=#All;
+                SourceExpr=DraftInvoiceFileName;
+                Editable=FALSE }
+
+    { 19  ;2   ;Field     ;
+                Name=postedInvoiceFileName;
+                CaptionML=[@@@={Locked};
+                           DEU=postedInvoiceFileName;
+                           ENU=postedInvoiceFileName];
+                ToolTipML=[DEU=Gibt die Vorlage für den PDF-Dateinamen für gebuchte Verkaufsrechnungen an.;
+                           ENU=Specifies template of PDF file name for posted sales invoices.];
+                ApplicationArea=#All;
+                SourceExpr=PostedInvoiceFileName;
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                Name=quoteFileName;
+                CaptionML=[@@@={Locked};
+                           DEU=quoteFileName;
+                           ENU=quoteFileName];
+                ToolTipML=[DEU=Gibt die Vorlage für den PDF-Dateinamen für Verkaufsangebote an.;
+                           ENU=Specifies template of PDF file name for sales quotes.];
+                ApplicationArea=#All;
+                SourceExpr=QuoteFileName;
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                Name=taxableGroupId;
+                CaptionML=[@@@={Locked};
+                           DEU=taxableGroupId;
+                           ENU=taxableGroupId];
+                ToolTipML=[DEU=Gibt die ID der steuerpflichtigen Gruppe an.;
+                           ENU=Specifies the taxable group ID.];
+                ApplicationArea=#All;
+                SourceExpr=TaxableGroupId;
+                Editable=FALSE }
+
+    { 21  ;2   ;Field     ;
+                Name=nonTaxableGroupId;
+                CaptionML=[@@@={Locked};
+                           DEU=nonTaxableGroupId;
+                           ENU=nonTaxableGroupId];
+                ToolTipML=[DEU=Gibt die ID der nicht steuerpflichtigen Gruppe an.;
+                           ENU=Specifies the non-taxable group ID.];
+                ApplicationArea=#All;
+                SourceExpr=NonTaxableGroupId;
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                Name=enableSynchronization;
+                CaptionML=[@@@={Locked};
+                           DEU=enableSynchronization;
+                           ENU=enableSynchronization];
+                ToolTipML=[DEU=Gibt an, ob die Microsoft-Synchronisierung aktiviert ist.;
+                           ENU=Specifies whether Microsoft synchronization is enabled.];
+                ApplicationArea=#All;
+                SourceExpr=EnableSync }
+
+    { 22  ;2   ;Field     ;
+                Name=enableSyncCoupons;
+                CaptionML=[@@@={Locked};
+                           DEU=enableSyncCoupons;
+                           ENU=enableSyncCoupons];
+                ApplicationArea=#All;
+                SourceExpr=EnableSyncCoupons }
+
+  }
+  CODE
+  {
+    VAR
+      EmailValidatorRegexTxt@1001 : TextConst '@@@={Locked};DEU=^[A-Z0-9a-z._%+-]+@(?:[A-Za-z0-9.-]+\.)+[A-Za-z]{2,64}$;ENU=^[A-Z0-9a-z._%+-]+@(?:[A-Za-z0-9.-]+\.)+[A-Za-z]{2,64}$';
+      EmailInvalidErr@1000 : TextConst 'DEU=Ungültige E-Mail-Adresse.;ENU=Invalid Email Address.';
+      NativeAPILanguageHandler@1008 : Codeunit 2850;
+      PostedInvoiceFileName@1004 : Text[250];
+      DraftInvoiceFileName@1002 : Text[250];
+      QuoteFileName@1003 : Text[250];
+      DocNoPlaceholderTxt@1005 : TextConst '@@@={Locked};DEU={0};ENU={0}';
+      TaxableGroupId@1006 : GUID;
+      NonTaxableGroupId@1007 : GUID;
+
+    LOCAL PROCEDURE SetCalculatedFields@3();
+    VAR
+      TempSalesInvoiceHeader@1004 : TEMPORARY Record 112;
+      TempSalesHeader@1003 : TEMPORARY Record 36;
+      TaxableTaxGroup@1005 : Record 321;
+      NonTaxableTaxGroup@1006 : Record 321;
+      NativeReports@1001 : Codeunit 2822;
+      DocumentMailing@1000 : Codeunit 260;
+      NativeEDMTypes@1002 : Codeunit 2801;
+    BEGIN
+      DocumentMailing.GetAttachmentFileName(
+        PostedInvoiceFileName,DocNoPlaceholderTxt,
+        TempSalesInvoiceHeader.GetDocTypeTxt,NativeReports.PostedSalesInvoiceReportId);
+
+      TempSalesHeader."Document Type" := TempSalesHeader."Document Type"::Invoice;
+      DocumentMailing.GetAttachmentFileName(
+        DraftInvoiceFileName,DocNoPlaceholderTxt,
+        TempSalesHeader.GetDocTypeTxt,NativeReports.DraftSalesInvoiceReportId);
+
+      TempSalesHeader."Document Type" := TempSalesHeader."Document Type"::Quote;
+      DocumentMailing.GetAttachmentFileName(
+        QuoteFileName,DocNoPlaceholderTxt,
+        TempSalesHeader.GetDocTypeTxt,NativeReports.SalesQuoteReportId);
+
+      IF NativeEDMTypes.GetTaxGroupFromTaxable(TRUE,TaxableTaxGroup) THEN
+        TaxableGroupId := TaxableTaxGroup.Id
+      ELSE
+        CLEAR(TaxableGroupId);
+
+      IF NativeEDMTypes.GetTaxGroupFromTaxable(FALSE,NonTaxableTaxGroup) THEN
+        NonTaxableGroupId := NonTaxableTaxGroup.Id
+      ELSE
+        CLEAR(NonTaxableGroupId);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

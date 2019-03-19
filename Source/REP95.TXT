@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -211,18 +211,27 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das erste Datum an, das in der Datumskomprimierung enthalten sein soll. Alle MwSt.-Posten werden ab diesem Datum bis zum Feld "Enddatum" von der Komprimierung erfasst.;
+                             ENU=Specifies the first date to be included in the date compression. The compression affects all VAT entries from this date to the Ending Date field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Starting Date" }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das letzte Datum an, das in der Datumskomprimierung enthalten sein soll. Alle MwSt.-Posten werden ab dem Startdatum von der Komprimierung erfasst.;
+                             ENU=Specifies the last date to be included in the date compression. The compression affects all VAT entries from the Starting Date field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Ending Date" }
 
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Periodenlänge;
                              ENU=Period Length];
+                  ToolTipML=[DEU=Gibt die Länge der Periode an, deren Posten kombiniert werden. Wählen Sie das Feld, um die Optionen anzuzeigen.;
+                             ENU=Specifies the length of the period whose entries will be combined. To see the options, choose the field.];
                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Periode;
                                    ENU=Day,Week,Month,Quarter,Year,Period];
+                  ApplicationArea=#Advanced;
                   SourceExpr=EntrdDateComprReg."Period Length" }
 
       { 1907651001;2;Group  ;
@@ -232,26 +241,41 @@
       { 4   ;3   ;Field     ;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU="Gibt an, ob Sie die Inhalte des Felds ""Belegnummer"" behalten möchten. ";
+                             ENU="Specifies if you want to retain the contents of the Document No. field. "];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Retain[1] }
 
       { 5   ;3   ;Field     ;
                   CaptionML=[DEU=Rech. an/Zahlung an Nr.;
                              ENU=Bill-to/Pay-to No.];
+                  ToolTipML=[DEU="Gibt an, ob Sie die Inhalte des Felds ""Rech. an/Zahlung an Nr."" behalten möchten. ";
+                             ENU="Specifies whether you want to retain the contents of the Bill-to/Pay-to No. field. "];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Retain[2] }
 
       { 6   ;3   ;Field     ;
                   CaptionML=[DEU=EU-Dreiecksgeschäft;
                              ENU=EU 3-Party Trade];
+                  ToolTipML=[DEU="Gibt an, ob Sie die Inhalte des Felds ""EU-Dreiecksgeschäft"" behalten möchten. ";
+                             ENU="Specifies if you want to retain the contents of the EU 3-Party Trade field. "];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Retain[3] }
 
       { 7   ;3   ;Field     ;
                   CaptionML=[DEU=Länder-/Regionscode;
                              ENU=Country/Region Code];
+                  ToolTipML=[DEU=Gibt an, ob Sie die Inhalte des Felds "Land/die Region für die Adresse" behalten möchten.;
+                             ENU=Specifies if you want to retain the address country/region field contents.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Retain[4] }
 
       { 8   ;3   ;Field     ;
                   CaptionML=[DEU=Interne Referenznr.;
                              ENU=Internal Ref. No.];
+                  ToolTipML=[DEU=Gibt an, ob Sie die Inhalte des Felds "Interne Referenznr." behalten möchten.;
+                             ENU=Specifies if you want to retain the contents of the Internal Ref. No. field.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=Retain[5] }
 
     }
@@ -407,6 +431,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@15(StartingDate@1007 : Date;EndingDate@1006 : Date;PeriodLength@1005 : Option;RetainDocumentNo@1003 : Boolean;RetainBilltoPaytoNo@1002 : Boolean;RetainEU3PartyTrade@1001 : Boolean;RetainCountryRegionCode@1000 : Boolean;RetainInternalRefNo@1008 : Boolean);
     BEGIN
       InitializeParameter;

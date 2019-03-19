@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       OuterException@1000 : DotNet "'mscorlib'.System.Exception";
 
+    [Internal]
     PROCEDURE Catch@3(VAR Exception@1002 : DotNet "'mscorlib'.System.Exception";Type@1007 : DotNet "'mscorlib'.System.Type");
     BEGIN
       Collect;
@@ -24,6 +25,7 @@
         Rethrow;
     END;
 
+    [Internal]
     PROCEDURE Collect@1();
     BEGIN
       OuterException := GETLASTERROROBJECT;
@@ -34,6 +36,7 @@
       EXIT(NOT ISNULL(OuterException));
     END;
 
+    [External]
     PROCEDURE TryCastToType@5(Type@1000 : DotNet "'mscorlib'.System.Type") : Boolean;
     VAR
       Exception@1001 : DotNet "'mscorlib'.System.FormatException";
@@ -41,6 +44,7 @@
       EXIT(CastToType(Exception,Type));
     END;
 
+    [External]
     PROCEDURE CastToType@2(VAR Exception@1002 : DotNet "'mscorlib'.System.Exception";Type@1007 : DotNet "'mscorlib'.System.Type") : Boolean;
     BEGIN
       IF NOT IsCollected THEN
@@ -56,6 +60,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetMessage@6() : Text;
     VAR
       Exception@1000 : DotNet "'mscorlib'.System.Exception";
@@ -70,6 +75,7 @@
       EXIT(Exception.Message);
     END;
 
+    [Internal]
     PROCEDURE Rethrow@4();
     VAR
       RootCauseMessage@1000 : Text;
@@ -83,17 +89,6 @@
         ERROR(OuterException.Message);
 
       ERROR(OuterException.InnerException.Message);
-    END;
-
-    PROCEDURE GetArgumentNullExceptionParamName@7() : Text;
-    VAR
-      ArgumentNullException@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ArgumentNullException";
-    BEGIN
-      IF NOT CastToType(OuterException,GETDOTNETTYPE(ArgumentNullException)) THEN
-        EXIT;
-
-      ArgumentNullException := OuterException;
-      EXIT(ArgumentNullException.ParamName);
     END;
 
     BEGIN

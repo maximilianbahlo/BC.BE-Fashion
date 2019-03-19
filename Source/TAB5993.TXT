@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
     { 7   ;   ;Location Code       ;Code10        ;TableRelation=Location;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 8   ;   ;Posting Group       ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group";
+    { 8   ;   ;Posting Group       ;Code20        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
     { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
@@ -131,10 +131,10 @@
                                                               ENU=Inv. Discount Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 74  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 74  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 75  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 75  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 77  ;   ;VAT Calculation Type;Option        ;CaptionML=[DEU=MwSt.-Berechnungsart;
@@ -167,16 +167,16 @@
                                                               ENU=Tax Area Code] }
     { 86  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 87  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 87  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 88  ;   ;VAT Clause Code     ;Code10        ;TableRelation="VAT Clause";
+    { 88  ;   ;VAT Clause Code     ;Code20        ;TableRelation="VAT Clause";
                                                    CaptionML=[DEU=MwSt.-Klauselcode;
                                                               ENU=VAT Clause Code] }
-    { 89  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 89  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 90  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 90  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 99  ;   ;VAT Base Amount     ;Decimal       ;CaptionML=[DEU=MwSt.-Bemessungsgrundlage;
@@ -196,7 +196,7 @@
                                                    Editable=No;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 106 ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+    { 106 ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
@@ -240,6 +240,8 @@
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
     { 5902;   ;Service Item No.    ;Code20        ;TableRelation="Service Item".No.;
@@ -388,6 +390,7 @@
     VAR
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE ShowItemTrackingLines@1();
     VAR
       ItemTrackingDocMgt@1000 : Codeunit 6503;
@@ -395,6 +398,7 @@
       ItemTrackingDocMgt.ShowItemTrackingForInvoiceLine(RowID1);
     END;
 
+    [External]
     PROCEDURE CalcVATAmountLines@7(ServInvHeader@1000 : Record 5992;VAR TempVATAmountLine@1001 : TEMPORARY Record 290);
     BEGIN
       TempVATAmountLine.DELETEALL;
@@ -407,6 +411,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RowID1@2() : Text[250];
     VAR
       ItemTrackingMgt@1000 : Codeunit 6500;
@@ -433,12 +438,14 @@
       EXIT(Field."Field Caption");
     END;
 
+    [External]
     PROCEDURE ShowDimensions@5();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",
         STRSUBSTNO('%1 %2 %3',TABLECAPTION,"Document No.","Line No."));
     END;
 
+    [External]
     PROCEDURE GetCurrencyCode@6() : Code[10];
     VAR
       ServiceInvHeader@1000 : Record 5992;
@@ -475,6 +482,7 @@
         UNTIL ValueEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FilterPstdDocLineValueEntries@8(VAR ValueEntry@1000 : Record 5802);
     BEGIN
       ValueEntry.RESET;
@@ -484,6 +492,7 @@
       ValueEntry.SETRANGE("Document Line No.","Line No.");
     END;
 
+    [External]
     PROCEDURE ShowItemShipmentLines@9();
     VAR
       TempServShptLine@1000 : TEMPORARY Record 5991;

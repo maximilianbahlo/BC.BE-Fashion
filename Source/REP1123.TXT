@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -69,7 +69,7 @@
                ReqFilterFields=No.,Type,Date Filter,Cost Center Filter,Cost Object Filter }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 45  ;1   ;Column  ;FilterTxt           ;
                SourceExpr=FilterTxt }
@@ -174,8 +174,11 @@
                   Name=ComparisonType;
                   CaptionML=[DEU=Vergleichstyp;
                              ENU=Comparison Type];
+                  ToolTipML=[DEU=Gibt einen Vergleichstyp an (z. B. Vorjahr, letztes Halbjahr usw.).;
+                             ENU=Specifies a comparison type such as prior year, last half year, and so on.];
                   OptionCaptionML=[DEU=Vorjahr,Letztes Halbjahr,Vorquartal,Vormonat,Gleiche Vorjahresperiode,Freier Vergleich;
                                    ENU=Last Year,Last Half Year,Last Quarter,Last Month,Same Period Last Year,Free comparison];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ComparisonType;
                   OnValidate=BEGIN
                                ComparisonTypeOnAfterValidate;
@@ -190,6 +193,9 @@
                   Name=StartDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum für den Anfang der Periode an, die vom Bericht erfasst ist.;
+                             ENU=Specifies the date for the beginning of the period covered by the statement.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=StartDate;
                   OnValidate=BEGIN
                                StartDateOnAfterValidate;
@@ -200,6 +206,9 @@
                   Name=EndingDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum der Buchhaltungsperiode an.;
+                             ENU=Specifies the end date for the accounting period.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=EndDate;
                   OnValidate=BEGIN
                                EndDateOnAfterValidate;
@@ -215,6 +224,9 @@
                   Name=FromCompareDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
+                  ToolTipML=[DEU=Gibt das Datum für den Anfang der Periode an, die vom Bericht erfasst ist.;
+                             ENU=Specifies the date for the beginning of the period covered by the statement.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=FromCompareDate;
                   OnValidate=BEGIN
                                FromCompareDateOnAfterValidate;
@@ -225,6 +237,9 @@
                   Name=ToCompareDate;
                   CaptionML=[DEU=Enddatum;
                              ENU=Ending Date];
+                  ToolTipML=[DEU=Gibt das Enddatum der Buchhaltungsperiode an.;
+                             ENU=Specifies the end date for the accounting period.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ToCompareDate;
                   OnValidate=BEGIN
                                ToCompareDateOnAfterValidate;
@@ -235,20 +250,29 @@
                   Name=AmtType;
                   CaptionML=[DEU=Beträge in;
                              ENU=Amounts in];
+                  ToolTipML=[DEU=Gibt an, ob Sie den Saldo oder die Bewegung im Kontensaldo für die Kostenarten anzeigen möchten.;
+                             ENU=Specifies whether you want to show balance or net change on the cost types.];
                   OptionCaptionML=[DEU=Saldo,Bewegung;
                                    ENU=Balance,Net Change];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=AmtType }
 
       { 11  ;2   ;Field     ;
                   Name=OnlyAccWithEntries;
                   CaptionML=[DEU=Nur Konten mit Saldo oder Umlagerung;
                              ENU=Only Accounts with Balance or Movement];
+                  ToolTipML=[DEU=Gibt an, dass nur der Saldo oder die Bewegung für die Kostenarten angezeigt werden soll.;
+                             ENU=Specifies that you want to display only the balance or movement on the cost types.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=OnlyAccWithEntries }
 
       { 12  ;2   ;Field     ;
                   Name=ShowAddCurrency;
                   CaptionML=[DEU=Beträge in Berichtswährung anzeigen;
                              ENU=Show Amounts in Additional Currency];
+                  ToolTipML=[DEU=Gibt an, dass Beträge in einer zusätzlichen Währung angezeigt werden sollen.;
+                             ENU=Specifies that you want to display amounts in additional currency.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=ShowAddCurr }
 
     }
@@ -399,7 +423,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

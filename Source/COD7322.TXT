@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -202,16 +202,13 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPickOrMoveLine(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
             NewWhseActivLine.INIT;
             NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
             NewWhseActivLine."No." := WhseActivHeader."No.";
             IF Location."Bin Mandatory" THEN
               NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine."Source Type" := DATABASE::"Purchase Line";
-            NewWhseActivLine."Source Subtype" := "Document Type";
-            NewWhseActivLine."Source No." := "Document No.";
-            NewWhseActivLine."Source Line No." := "Line No.";
+            NewWhseActivLine.SetSource(DATABASE::"Purchase Line","Document Type","Document No.","Line No.",0);
             NewWhseActivLine."Location Code" := "Location Code";
             NewWhseActivLine."Bin Code" := "Bin Code";
             NewWhseActivLine."Item No." := "No.";
@@ -275,16 +272,13 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPickOrMoveLine(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,0) THEN BEGIN
             NewWhseActivLine.INIT;
             NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
             NewWhseActivLine."No." := WhseActivHeader."No.";
             IF Location."Bin Mandatory" THEN
               NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine."Source Type" := DATABASE::"Sales Line";
-            NewWhseActivLine."Source Subtype" := "Document Type";
-            NewWhseActivLine."Source No." := "Document No.";
-            NewWhseActivLine."Source Line No." := "Line No.";
+            NewWhseActivLine.SetSource(DATABASE::"Sales Line","Document Type","Document No.","Line No.",0);
             NewWhseActivLine."Location Code" := "Location Code";
             NewWhseActivLine."Bin Code" := "Bin Code";
             NewWhseActivLine."Item No." := "No.";
@@ -370,16 +364,13 @@
         FindNextLineNo;
 
         REPEAT
-          IF NOT FindPickOrMoveLine(DATABASE::"Transfer Line",0,"Document No.","Line No.",0) THEN BEGIN
+          IF NOT NewWhseActivLine.ActivityExists(DATABASE::"Transfer Line",0,"Document No.","Line No.",0,0) THEN BEGIN
             NewWhseActivLine.INIT;
             NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
             NewWhseActivLine."No." := WhseActivHeader."No.";
             IF Location."Bin Mandatory" THEN
               NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine."Source Type" := DATABASE::"Transfer Line";
-            NewWhseActivLine."Source Subtype" := 0;
-            NewWhseActivLine."Source No." := "Document No.";
-            NewWhseActivLine."Source Line No." := "Line No.";
+            NewWhseActivLine.SetSource(DATABASE::"Transfer Line",0,"Document No.","Line No.",0);
             NewWhseActivLine."Source Document" := NewWhseActivLine."Source Document"::"Outbound Transfer";
             NewWhseActivLine."Location Code" := "Transfer-from Code";
             NewWhseActivLine."Bin Code" := "Transfer-from Bin Code";
@@ -454,19 +445,15 @@
 
         REPEAT
           IF NOT
-             FindPickOrMoveLine(
-               DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.")
+             NewWhseActivLine.ActivityExists(
+               DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.",0)
           THEN BEGIN
             NewWhseActivLine.INIT;
             NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
             NewWhseActivLine."No." := WhseActivHeader."No.";
             IF Location."Bin Mandatory" THEN
               NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine."Source Type" := DATABASE::"Prod. Order Component";
-            NewWhseActivLine."Source Subtype" := Status;
-            NewWhseActivLine."Source No." := "Prod. Order No.";
-            NewWhseActivLine."Source Line No." := "Prod. Order Line No.";
-            NewWhseActivLine."Source Subline No." := "Line No.";
+            NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Prod. Order Line No.","Line No.");
             NewWhseActivLine."Location Code" := "Location Code";
             NewWhseActivLine."Bin Code" := "Bin Code";
             NewWhseActivLine."Item No." := "Item No.";
@@ -509,19 +496,14 @@
 
         REPEAT
           IF NOT
-             FindPickOrMoveLine(
-               DATABASE::"Assembly Line","Document Type","Document No.","Line No.",0)
+             NewWhseActivLine.ActivityExists(DATABASE::"Assembly Line","Document Type","Document No.","Line No.",0,0)
           THEN BEGIN
             NewWhseActivLine.INIT;
             NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
             NewWhseActivLine."No." := WhseActivHeader."No.";
             IF Location."Bin Mandatory" THEN
               NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-            NewWhseActivLine."Source Type" := DATABASE::"Assembly Line";
-            NewWhseActivLine."Source Subtype" := "Document Type";
-            NewWhseActivLine."Source No." := "Document No.";
-            NewWhseActivLine."Source Line No." := "Line No.";
-            NewWhseActivLine."Source Subline No." := 0;
+            NewWhseActivLine.SetSource(DATABASE::"Assembly Line","Document Type","Document No.","Line No.",0);
             NewWhseActivLine."Location Code" := "Location Code";
             NewWhseActivLine."Bin Code" := "Bin Code";
             NewWhseActivLine."Item No." := "No.";
@@ -577,21 +559,6 @@
           SETFILTER("Bin Code",'<>%1','');
         SETFILTER("Remaining Quantity",'>0');
         EXIT(FIND('-'));
-      END;
-    END;
-
-    LOCAL PROCEDURE FindPickOrMoveLine@20(SourceType@1000 : Option;SourceSubType@1001 : Option;SourceNo@1002 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1005 : Integer) : Boolean;
-    VAR
-      WhseActivLine@1004 : Record 5767;
-    BEGIN
-      WITH WhseActivLine DO BEGIN
-        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.");
-        SETRANGE("Source Type",SourceType);
-        SETRANGE("Source Subtype",SourceSubType);
-        SETRANGE("Source No.",SourceNo);
-        SETRANGE("Source Line No.",SourceLineNo);
-        SETRANGE("Source Subline No.",SourceSubLineNo);
-        EXIT(NOT ISEMPTY);
       END;
     END;
 
@@ -666,8 +633,7 @@
               ITQtyToPickBase := ABS(TempHandlingSpecification."Qty. to Handle (Base)");
               TotalITQtyToPickBase += ITQtyToPickBase;
               IF ITQtyToPickBase > 0 THEN BEGIN
-                NewWhseActivLine."Serial No." := TempHandlingSpecification."Serial No.";
-                NewWhseActivLine."Lot No." := TempHandlingSpecification."Lot No.";
+                NewWhseActivLine.CopyTrackingFromSpec(TempHandlingSpecification);
                 IF NewWhseActivLine.TrackingExists THEN
                   NewWhseActivLine."Expiration Date" :=
                     ItemTrackingMgt.ExistingExpirationDate(NewWhseActivLine."Item No.",
@@ -701,8 +667,7 @@
                   RemQtyToPickBase + ITQtyToPickBase +
                   TempHandlingSpecification."Qty. to Handle (Base)";
               END;
-              NewWhseActivLine."Serial No." := '';
-              NewWhseActivLine."Lot No." := '';
+              NewWhseActivLine.ClearTracking;
             UNTIL (TempHandlingSpecification.NEXT = 0) OR (RemQtyToPickBase <= 0);
 
           RemQtyToPickBase := Minimum(RemQtyToPickBase,OriginalRemQtyToPickBase - TotalITQtyToPickBase);
@@ -897,6 +862,7 @@
         Item.GET(ItemNo);
     END;
 
+    [External]
     PROCEDURE SetWhseRequest@10(NewWhseRequest@1000 : Record 5765;SetHideDialog@1001 : Boolean);
     BEGIN
       WhseRequest := NewWhseRequest;
@@ -904,6 +870,7 @@
       LineCreated := FALSE;
     END;
 
+    [External]
     PROCEDURE CheckSourceDoc@12(NewWhseRequest@1000 : Record 5765) : Boolean;
     VAR
       PurchLine@1001 : Record 39;
@@ -936,6 +903,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AutoCreatePickOrMove@17(VAR WhseActivHeaderNew@1000 : Record 5766);
     BEGIN
       WhseActivHeader := WhseActivHeaderNew;
@@ -966,6 +934,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetReportGlobals@23(PrintDocument2@1000 : Boolean;ShowError2@1001 : Boolean);
     BEGIN
       PrintDocument := PrintDocument2;
@@ -990,6 +959,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetInvtMovement@3(InvtMovement@1000 : Boolean);
     BEGIN
       IsInvtMovement := InvtMovement;
@@ -1046,7 +1016,7 @@
     LOCAL PROCEDURE CreateTempHandlingSpec@51(WhseActivLine@1004 : Record 5767;TotalQtytoPickBase@1002 : Decimal);
     VAR
       EntrySummary@1007 : Record 338;
-      ItemTrackingDataCollection@1001 : Codeunit 6501;
+      WhseItemTrackingFEFO@1001 : Codeunit 7326;
       TotalAvailQtyToPickBase@1006 : Decimal;
       RemQtyToPickBase@1009 : Decimal;
       QtyToPickBase@1008 : Decimal;
@@ -1056,16 +1026,14 @@
         IF NOT IsItemOnBins(WhseActivLine) THEN
           EXIT;
 
-      ItemTrackingDataCollection.CreateEntrySummaryFEFO(Location,WhseActivLine."Item No.",WhseActivLine."Variant Code",TRUE);
-
-      IF ItemTrackingDataCollection.FindFirstEntrySummaryFEFO(EntrySummary) THEN BEGIN
+      WhseItemTrackingFEFO.CreateEntrySummaryFEFO(Location,WhseActivLine."Item No.",WhseActivLine."Variant Code",TRUE);
+      IF WhseItemTrackingFEFO.FindFirstEntrySummaryFEFO(EntrySummary) THEN BEGIN
         InitTempHandlingSpec;
         RemQtyToPickBase := TotalQtytoPickBase;
 
         REPEAT
           IF EntrySummary."Expiration Date" <> 0D THEN BEGIN
             QtyTracked := ItemTrackedQuantity(EntrySummary."Lot No.",EntrySummary."Serial No.");
-
             IF NOT ((EntrySummary."Serial No." <> '') AND (QtyTracked > 0)) THEN BEGIN
               IF Location."Bin Mandatory" THEN
                 TotalAvailQtyToPickBase :=
@@ -1090,10 +1058,10 @@
                   Location.Code,WhseActivLine."Item No.",WhseActivLine."Variant Code",EntrySummary,QtyToPickBase);
             END;
           END;
-        UNTIL NOT ItemTrackingDataCollection.FindNextEntrySummaryFEFO(EntrySummary) OR (RemQtyToPickBase = 0);
+        UNTIL NOT WhseItemTrackingFEFO.FindNextEntrySummaryFEFO(EntrySummary) OR (RemQtyToPickBase = 0);
       END;
-      HasExpiredItems := ItemTrackingDataCollection.GetHasExpiredItems;
-      ExpiredItemMessageText := ItemTrackingDataCollection.GetResultMessageForExpiredItem;
+      HasExpiredItems := WhseItemTrackingFEFO.GetHasExpiredItems;
+      ExpiredItemMessageText := WhseItemTrackingFEFO.GetResultMessageForExpiredItem;
     END;
 
     LOCAL PROCEDURE InitTempHandlingSpec@29();
@@ -1133,6 +1101,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CreateInvtMvntWithoutSource@32(VAR InternalMovementHeader@1000 : Record 7346);
     VAR
       InternalMovementLine@1001 : Record 7347;
@@ -1269,6 +1238,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetExpiredItemMessage@35() : Text[100];
     BEGIN
       EXIT(ExpiredItemMessageText);
@@ -1348,8 +1318,7 @@
         ATOSalesLine.AsmToOrderExists(AsmHeader);
         IF NewWhseActivLine.TrackingExists THEN BEGIN
           AssemblyHeaderReserve.FilterReservFor(ReservationEntry,AsmHeader);
-          ReservationEntry.SETRANGE("Serial No.",NewWhseActivLine."Serial No.");
-          ReservationEntry.SETRANGE("Lot No.",NewWhseActivLine."Lot No.");
+          ReservationEntry.SetTrackingFilter(NewWhseActivLine."Serial No.",NewWhseActivLine."Lot No.");
           ReservationEntry.SETRANGE(Positive,TRUE);
           IF ItemTrackingMgt.SumUpItemTracking(ReservationEntry,TempTrackingSpecification,TRUE,TRUE) THEN
             QtyToAsmBase := ABS(TempTrackingSpecification."Qty. to Handle (Base)");
@@ -1374,6 +1343,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetATOMovementsCounters@40(VAR MovementsCreated@1000 : Integer;VAR TotalMovementsCreated@1001 : Integer);
     BEGIN
       MovementsCreated := ATOInvtMovementsCreated;

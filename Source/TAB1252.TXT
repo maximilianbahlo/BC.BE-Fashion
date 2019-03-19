@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
       WrongPriorityNoErr@1000 : TextConst '@@@=%1 - Table field with caption Priority. %2 and %3 are numbers presenting a range - e.g. 1 and 999;DEU=Die eingegebene %1 ist ungültig. %1 muss zwischen %2 und %3 liegen.;ENU=The %1 you entered is invalid. The %1 must be between %2 and %3.';
       LoadRulesOnlyOnTempRecordsErr@1001 : TextConst '@@@=Description to developers, should not be seen by users;DEU=Programmierungsfehler: Die LoadRules-Funktion kann nur über temporäre Datensätze aufgerufen werden.;ENU=Programming error: The LoadRules function can only be called from temporary records.';
 
+    [External]
     PROCEDURE LoadRules@4();
     VAR
       BankPmtApplRule@1001 : Record 1252;
@@ -83,6 +84,7 @@
         UNTIL BankPmtApplRule.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetBestMatchScore@5(ParameterBankPmtApplRule@1000 : Record 1252) : Integer;
     BEGIN
       CLEAR(Rec);
@@ -107,6 +109,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE GetTextMapperScore@8() : Integer;
     VAR
       MediumConfidenceHighestScore@1001 : Integer;
@@ -141,6 +144,7 @@
       EXIT(GetConfidenceScoreRange - 1);
     END;
 
+    [External]
     PROCEDURE GetMatchConfidence@7(MatchQuality@1002 : Integer) : Integer;
     VAR
       BankAccReconciliationLine@1000 : Record 274;
@@ -162,21 +166,25 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetLowestScoreInRange@10(AssignedScore@1000 : Integer) : Integer;
     BEGIN
       EXIT((AssignedScore DIV GetConfidenceScoreRange) * GetConfidenceScoreRange);
     END;
 
+    [External]
     PROCEDURE GetHighestScoreInRange@11(AssignedScore@1000 : Integer) : Integer;
     BEGIN
       EXIT(GetLowestScoreInRange(AssignedScore) + GetConfidenceScoreRange);
     END;
 
+    [External]
     PROCEDURE GetHighestPossibleScore@1() : Integer;
     BEGIN
       EXIT(GetConfidenceScoreRange * ("Match Confidence"::High + 1));
     END;
 
+    [External]
     PROCEDURE InsertDefaultMatchingRules@23();
     VAR
       BankPmtApplRule@1000 : Record 1252;

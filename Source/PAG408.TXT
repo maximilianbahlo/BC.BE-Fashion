@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -96,6 +96,7 @@
                       PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MatrixForm@1284 : Page 9233;
                                BEGIN
@@ -109,22 +110,6 @@
                                  MatrixForm.RUNMODAL;
                                END;
                                 }
-      { 18      ;1   ;Action    ;
-                      CaptionML=[DEU=Nächster Satz;
-                                 ENU=Next Set];
-                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
-                                 ENU=Go to the next set of data.];
-                      ApplicationArea=#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=NextSet;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 MATRIX_Step@1001 : 'Initial,Previous,Same,Next';
-                               BEGIN
-                                 MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
-                               END;
-                                }
       { 14      ;1   ;Action    ;
                       CaptionML=[DEU=Vorheriger Satz;
                                  ENU=Previous Set];
@@ -135,10 +120,28 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MATRIX_Step@1001 : 'Initial,Previous,Same,Next';
                                BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::Previous);
+                               END;
+                                }
+      { 18      ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 MATRIX_Step@1001 : 'Initial,Previous,Same,Next';
+                               BEGIN
+                                 MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
                                END;
                                 }
     }
@@ -279,6 +282,7 @@
                             }
 
     { 16  ;2   ;Field     ;
+                ApplicationArea=#Advanced;
                 SourceExpr=BusUnitFilter;
                 CaptionClass='3,' + BusUnitFilterCaption;
                 OnValidate=BEGIN
@@ -306,8 +310,10 @@
                              GlobalDim1FilterOnAfterValidat;
                            END;
 
-                OnLookup=BEGIN
-                           EXIT(LookUpDimFilter(GLSetup."Global Dimension 1 Code",Text));
+                OnLookup=VAR
+                           DimensionValue@1001 : Record 349;
+                         BEGIN
+                           EXIT(DimensionValue.LookUpDimFilter(GLSetup."Global Dimension 1 Code",Text));
                          END;
                           }
 
@@ -321,8 +327,10 @@
                              GlobalDim2FilterOnAfterValidat;
                            END;
 
-                OnLookup=BEGIN
-                           EXIT(LookUpDimFilter(GLSetup."Global Dimension 2 Code",Text));
+                OnLookup=VAR
+                           DimensionValue@1001 : Record 349;
+                         BEGIN
+                           EXIT(DimensionValue.LookUpDimFilter(GLSetup."Global Dimension 2 Code",Text));
                          END;
                           }
 
@@ -597,24 +605,6 @@
         EXIT(DimSelection.GetDimSelCode);
 
       EXIT(OldDimSelCode);
-    END;
-
-    LOCAL PROCEDURE LookUpDimFilter@57(Dim@1000 : Code[20];VAR Text@1001 : Text[250]) : Boolean;
-    VAR
-      DimVal@1002 : Record 349;
-      DimValList@1003 : Page 560;
-    BEGIN
-      IF Dim = '' THEN
-        EXIT(FALSE);
-      DimValList.LOOKUPMODE(TRUE);
-      DimVal.SETRANGE("Dimension Code",Dim);
-      DimValList.SETTABLEVIEW(DimVal);
-      IF DimValList.RUNMODAL = ACTION::LookupOK THEN BEGIN
-        DimValList.GETRECORD(DimVal);
-        Text := DimValList.GetSelectionFilter;
-        EXIT(TRUE);
-      END;
-      EXIT(FALSE)
     END;
 
     LOCAL PROCEDURE ValidateLineDimCode@19();

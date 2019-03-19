@@ -1,0 +1,39 @@
+﻿OBJECT Table 2200 O365 Sales Invoice Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Verkaufsrechnungsdokument;
+               ENU=O365 Sales Invoice Document];
+  }
+  FIELDS
+  {
+    { 1   ;   ;InvoiceId           ;GUID          ;CaptionML=[DEU=InvoiceId;
+                                                              ENU=InvoiceId] }
+    { 2   ;   ;Base64              ;BLOB          ;CaptionML=[DEU=Base64;
+                                                              ENU=Base64] }
+    { 3   ;   ;Message             ;Text250       ;CaptionML=[DEU=Nachricht;
+                                                              ENU=Message] }
+    { 4   ;   ;Binary              ;BLOB          ;CaptionML=[DEU=Binär;
+                                                              ENU=Binary] }
+  }
+  KEYS
+  {
+    {    ;InvoiceId                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

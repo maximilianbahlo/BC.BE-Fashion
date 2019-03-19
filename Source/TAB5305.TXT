@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -182,6 +182,7 @@
       Text001@1007 : TextConst 'DEU=Der Wert des %1-Felds muss entweder %2 sein oder mit der Synchronisierungsrichtung der %3-Einheit übereinstimmen, weil diese Einheiten voneinander abhängen.;ENU=The value of the %1 field must either be %2 or match the synchronization direction of the %3 entity because these entities are dependent.';
       Text002@1009 : TextConst 'DEU=Die %1-Einheit wird für die Synchronisierung mindestens einer Outlook-Eintragssammlung verwendet.\Wenn Sie diese Einheit löschen, wird die Synchronisierung für alle Sammlungen aufgehoben. Möchten Sie den Vorgang fortsetzen?;ENU=The %1 entity is used for the synchronization of one or more Outlook item collections.\If you delete this entity, all collections will be removed from synchronization. Do you want to proceed?';
 
+    [External]
     PROCEDURE CheckSetupDetail@2(OSynchUserSetup1@1002 : Record 5305) : Boolean;
     VAR
       OSynchDependency@1003 : Record 5311;

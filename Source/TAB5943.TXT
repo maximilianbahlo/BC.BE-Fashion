@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
                                                               ENU=No.] }
     { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 3   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -58,6 +58,7 @@
       NoSeriesMgt@1005 : Codeunit 396;
       Tblshtg@1006 : Page 5990;
 
+    [External]
     PROCEDURE AssistEdit@1(OldTblshtHeader@1000 : Record 5943) : Boolean;
     BEGIN
       WITH TblshtgHeader DO BEGIN
@@ -72,6 +73,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowForServItemLine@8(ServItemLine@1000 : Record 5901);
     VAR
       TblshtFound@1001 : Boolean;
@@ -98,6 +100,7 @@
           Text000,TblshtgSetup.TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE ShowForServItem@3(ServItem@1000 : Record 5940);
     VAR
       TblshtFound@1001 : Boolean;
@@ -124,6 +127,7 @@
         MESSAGE(Text001,TblshtgSetup.TABLECAPTION,ServItem.TABLECAPTION,ServItem."No.");
     END;
 
+    [External]
     PROCEDURE ShowForItem@4(Item@1000 : Record 27);
     VAR
       TblshtFound@1001 : Boolean;

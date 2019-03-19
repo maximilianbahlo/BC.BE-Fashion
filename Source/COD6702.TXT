@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,16 +21,19 @@
       CreateNavContactTxt@1001 : TextConst '@@@="%1 = The contact";DEU=Erstellt einen Kontakt - %1;ENU=Create contact. - %1';
       UniqueCompanyNameErr@1006 : TextConst 'DEU=Der Exchange-Unternehmensname ist in Ihrem Unternehmen nicht eindeutig.;ENU=The Exchange Company Name is not unique in your company.';
 
+    [Internal]
     PROCEDURE GetO365Contacts@6(ExchangeSync@1002 : Record 6700;VAR TempContact@1003 : TEMPORARY Record 5050);
     VAR
       ExchangeContact@1001 : Record 6701;
       Counter@1000 : Integer;
+      RecordsFound@1004 : Boolean;
+      Success@1005 : Boolean;
     BEGIN
       TempContact.RESET;
       TempContact.DELETEALL;
 
       ExchangeContact.SETFILTER(EMailAddress1,'<>%1','');
-      IF ExchangeContact.FINDSET THEN
+      IF TryFindContacts(ExchangeContact,RecordsFound,Success) AND RecordsFound THEN
         REPEAT
           Counter := Counter + 1;
           CLEAR(TempContact);
@@ -41,11 +44,22 @@
           TransferExchangeContactToNavContactNoValidate(ExchangeSync,ExchangeContact,TempContact);
           TempContact.INSERT; // Do not run the trigger so we preserve the dates.
 
-        UNTIL (ExchangeContact.NEXT = 0);
+        UNTIL (ExchangeContact.NEXT = 0)
+      ELSE
+        IF NOT Success THEN
+          ERROR(GETLASTERRORTEXT);
 
       CLEAR(ExchangeContact);
     END;
 
+    [TryFunction]
+    LOCAL PROCEDURE TryFindContacts@1(VAR ExchangeContact@1000 : Record 6701;VAR RecordsFound@1001 : Boolean;VAR Success@1002 : Boolean);
+    BEGIN
+      RecordsFound := ExchangeContact.FINDSET;
+      Success := TRUE;
+    END;
+
+    [Internal]
     PROCEDURE TransferExchangeContactToNavContact@13(VAR ExchangeContact@1000 : Record 5050;VAR NavContact@1001 : Record 5050;ExchangeSync@1003 : Record 6700);
     BEGIN
       NavContact.Type := NavContact.Type::Person;
@@ -59,6 +73,7 @@
       TransferCommonContactInfo(ExchangeContact,NavContact,ExchangeSync);
     END;
 
+    [Internal]
     PROCEDURE TransferBookingContactToNavContact@2(VAR ExchangeContact@1000 : Record 5050;VAR NavContact@1001 : Record 5050);
     VAR
       ExchangeSync@1004 : Record 6700;
@@ -75,6 +90,7 @@
       TransferCommonContactInfo(ExchangeContact,NavContact,ExchangeSync);
     END;
 
+    [Internal]
     PROCEDURE ProcessNavContactRecordSet@24(VAR Contact@1000 : Record 5050;VAR TempContact@1005 : TEMPORARY Record 5050;VAR ExchangeSync@1002 : Record 6700);
     VAR
       ExchangeContact@1003 : Record 6701;
@@ -178,6 +194,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE TransferNavContactToExchangeContact@20(VAR NavContact@1000 : Record 5050;VAR ExchangeContact@1001 : Record 6701);
     BEGIN
       ExchangeContact.VALIDATE(EMailAddress1,NavContact."E-Mail");

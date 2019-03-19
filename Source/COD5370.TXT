@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       Progress@1001 : Integer;
       WindowOpen@1002 : Boolean;
 
+    [External]
     PROCEDURE Open@1(Text@1000 : Text);
     BEGIN
       Window.OPEN(Text + '@1@@@@@@@@@@@@@@@@@@@@@@@@@\');
@@ -27,6 +28,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE SetProgress@2(pProgress@1000 : Integer);
     BEGIN
       Progress := pProgress;
@@ -34,6 +36,7 @@
         Window.UPDATE(1,Progress);
     END;
 
+    [External]
     PROCEDURE Close@3();
     BEGIN
       IF WindowOpen THEN BEGIN

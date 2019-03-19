@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,8 @@
     { 1   ;1   ;Field     ;
                 CaptionML=[DEU=Status;
                            ENU=Status];
+                ToolTipML=[DEU=Gibt den Status der Karten an.;
+                           ENU=Specifies the status of the map.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=GeolocationLbl;
                 Importance=Promoted }
@@ -44,19 +46,20 @@
   CODE
   {
     VAR
-      LocationProvider@1013 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" WITHEVENTS RUNONCLIENT;
+      LocationProvider@1013 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.LocationProvider" WITHEVENTS RUNONCLIENT;
       ToTableNo@1001 : Integer;
       ToRecordPosition@1002 : Text[1000];
       GeolocationLbl@1003 : TextConst 'DEU=Suchen nach Ihrem Standort.;ENU=Searching for your location.';
       LocationNotAvailableMsg@1005 : TextConst 'DEU=Ihr Standort kann nicht ermittelt werden.;ENU=Your location cannot be determined.';
 
+    [External]
     PROCEDURE SetRecordTo@2(NewToTableNo@1000 : Integer;NewToRecordPosition@1001 : Text[1000]);
     BEGIN
       ToTableNo := NewToTableNo;
       ToRecordPosition := NewToRecordPosition;
     END;
 
-    EVENT LocationProvider@1013::LocationChanged@10(location@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.Location");
+    EVENT LocationProvider@1013::LocationChanged@10(location@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.Location");
     VAR
       OnlineMapSetup@1002 : Record 800;
       Geolocation@1004 : Record 806;

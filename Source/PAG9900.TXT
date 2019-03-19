@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,14 @@
     SourceTable=Table2000000006;
     PageType=StandardDialog;
     SourceTableTemporary=Yes;
-    OnInit=BEGIN
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
              OriginalTenantId := '';
              ContainsApplication := FALSE;
              ContainsApplicationData := FALSE;
              ContainsGlobalData := FALSE;
+             IncludeApplicationDataVisible := NOT PermissionManager.SoftwareAsAService;
            END;
 
     OnAfterGetRecord=BEGIN
@@ -199,8 +202,9 @@
                            ENU=Application Data];
                 ToolTipML=[DEU=Legt fest, dass die Daten, die die Anwendung in der Datenbank definieren, importiert werden. Dies umfasst die Berechtigungen, die Berechtigungssätze, die Profile und die Formatvorlagen.;
                            ENU=Specifies that the data that defines the application in the database is imported. This includes the permissions, permission sets, profiles, and style sheets.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Advanced;
                 SourceExpr=IncludeApplicationData;
+                Visible=IncludeApplicationDataVisible;
                 Editable=ContainsApplicationData }
 
     { 8   ;2   ;Group     ;
@@ -253,6 +257,7 @@
       IncludeGlobalData@1011 : Boolean;
       OverwriteQst@1013 : TextConst 'DEU=Anwendungsdaten, globale Daten oder beide Datentypen werden überschrieben. Möchten Sie wirklich fortfahren?;ENU=Application data, global data, or both types of data will be overwritten. Are you sure that you want to continue?';
       CompletedMsg@1014 : TextConst 'DEU=Die Daten wurden erfolgreich importiert.;ENU=The data was imported successfully.';
+      IncludeApplicationDataVisible@1015 : Boolean;
 
     LOCAL PROCEDURE MarkAll@2();
     BEGIN

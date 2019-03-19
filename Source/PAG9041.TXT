@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
                    INIT;
                    INSERT;
                  END;
+                 SETFILTER("User ID Filter",USERID);
                END;
 
   }
@@ -36,18 +37,25 @@
                   { 22      ;0   ;Action    ;
                                   CaptionML=[DEU=FA-Status ändern;
                                              ENU=Change Production Order Status];
+                                  ToolTipML=[DEU=Den Status des Fertigungsauftrags ändern, z. B. "Freigegeben".;
+                                             ENU=Change the production order to another status, such as Released.];
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 99000914;
                                   Image=ChangeStatus }
                   { 2       ;0   ;Action    ;
                                   CaptionML=[DEU=Einstandspreis aktualisieren;
                                              ENU=Update Unit Cost];
+                                  ToolTipML=[DEU=Den Einstandspreis der Artikel für Fertigungsaufträge neu berechnen. Der Wert im Feld "Einstandspreis" der Fertigungsauftragszeile wird den ausgewählten Optionen entsprechend aktualisiert.;
+                                             ENU=Recalculate the unit cost of production items on production orders. The value in the Unit Cost field on the production order line is updated according to the selected options.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Report 99001014;
                                   Image=UpdateUnitCost }
                   { 27      ;0   ;Action    ;
                                   CaptionML=[DEU=Navigate;
                                              ENU=Navigate];
-                                  ToolTipML=[DEU=Zeigt alle Posten an, die für die Belegnummer in der ausgewählten Zeile vorhanden sind, und stellt eine Verknüpfung zu ihnen her.;
-                                             ENU=View and link to all entries that exist for the document number on the selected line.];
+                                  ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                             ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 344;
                                   Image=Navigate }
                 }
@@ -56,18 +64,21 @@
     { 1   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl geplanter Fertigungsaufträge an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of planned production orders that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Planned Prod. Orders - All";
                 DrillDownPageID=Planned Production Orders }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl fest geplanter Fertigungsaufträge an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of firm planned production orders that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Firm Plan. Prod. Orders - All";
                 DrillDownPageID=Firm Planned Prod. Orders }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl freigegebener Fertigungsaufträge an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of released production orders that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Released Prod. Orders - All";
                 DrillDownPageID=Released Production Orders }
 
@@ -80,11 +91,17 @@
                   { 19      ;0   ;Action    ;
                                   CaptionML=[DEU=FA-Verb. Buch.-Blatt;
                                              ENU=Consumption Journal];
+                                  ToolTipML=[DEU=Bucht den Verbrauch von Material bei Arbeitsgängen.;
+                                             ENU=Post the consumption of material as operations are performed.];
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 99000846;
                                   Image=ConsumptionJournal }
                   { 20      ;0   ;Action    ;
                                   CaptionML=[DEU=FA-Istmld. Buch.-Bl.;
                                              ENU=Output Journal];
+                                  ToolTipML=[DEU="Fertige Endartikel und Produktionszeitaufwand buchen. ";
+                                             ENU="Post finished end items and time spent in production. "];
+                                  ApplicationArea=#Manufacturing;
                                   RunObject=Page 99000823;
                                   Image=OutputJournal }
                 }
@@ -93,12 +110,14 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von FA-Arbeitsplänen in Warteschlange an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of production order routings in queue that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Orders Routings-in Queue";
                 DrillDownPageID=Prod. Order Routing }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl inaktiver Serviceaufträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inactive service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Prod. Orders Routings-in Prog.";
                 DrillDownPageID=Prod. Order Routing }
 
@@ -110,14 +129,31 @@
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Lagerkommissionierungen an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inventory picks that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Invt. Picks to Production";
                 DrillDownPageID=Inventory Picks }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl von Lagereinlagerungen von Fertigung an, die im Rollencenter im Produktionsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of inventory put-always from production that are displayed in the Manufacturing Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Invt. Put-aways from Prod.";
                 DrillDownPageID=Inventory Put-aways }
+
+    { 5   ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
   }
   CODE

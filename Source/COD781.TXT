@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE DrillDown@8(VAR BusinessChartBuffer@1000 : Record 485;VAR SalesCycleStage@1001 : Record 5091);
     VAR
       OppEntry@1002 : Record 5093;
@@ -27,7 +28,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetOppEntryCount@17(SalesCycleCode@1000 : Code[10];SalesCycleStage@1001 : Integer) : Integer;
+    PROCEDURE GetOppEntryCount@17(SalesCycleCode@1000 : Code[10];SalesCycleStage@1001 : Integer) : Integer;
     VAR
       OppEntry@1002 : Record 5093;
     BEGIN
@@ -36,7 +37,7 @@
       EXIT(OppEntry.COUNT);
     END;
 
-    LOCAL PROCEDURE InsertTempSalesCycleStage@2(VAR TempSalesCycleStage@1000 : TEMPORARY Record 5091;SalesCycle@1001 : Record 5090);
+    PROCEDURE InsertTempSalesCycleStage@2(VAR TempSalesCycleStage@1000 : TEMPORARY Record 5091;SalesCycle@1001 : Record 5090);
     VAR
       SourceSalesCycleStage@1002 : Record 5091;
     BEGIN
@@ -51,6 +52,7 @@
         UNTIL SourceSalesCycleStage.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetDefaultSalesCycle@1(VAR SalesCycle@1000 : Record 5090;VAR NextSalesCycleAvailable@1001 : Boolean;VAR PrevSalesCycleAvailable@1002 : Boolean) : Boolean;
     BEGIN
       IF NOT SalesCycle.FINDFIRST THEN
@@ -61,6 +63,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SetPrevNextSalesCycle@14(VAR SalesCycle@1000 : Record 5090;VAR NextSalesCycleAvailable@1002 : Boolean;VAR PrevSalesCycleAvailable@1001 : Boolean;Step@1003 : Integer);
     BEGIN
       SalesCycle.NEXT(Step);
@@ -86,6 +89,7 @@
       EXIT(PrevSalesCycle.NEXT(-1) <> 0);
     END;
 
+    [Internal]
     PROCEDURE UpdateData@3(VAR BusinessChartBuffer@1000 : Record 485;VAR TempSalesCycleStage@1005 : TEMPORARY Record 5091;SalesCycle@1006 : Record 5090);
     VAR
       I@1004 : Integer;

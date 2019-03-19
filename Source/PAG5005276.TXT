@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -60,32 +60,32 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt die Nummer der Lieferbenachrichtigung an.;
                            ENU=Specifies the number of the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder No." }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer aus dem Nummernfeld der Lieferanmahnungszeile an.;
+                ToolTipML=[DEU=Gibt die Nummer aus dem Nummernfeld der Lieferbenachrichtigungszeile an.;
                            ENU=Specifies the number from the No. field on the delivery reminder line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Line No." }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt die Mahnstufe in der Lieferanmahnungszeile an.;
+                ToolTipML=[DEU=Gibt die Mahnstufe in der Lieferbenachrichtigungszeile an.;
                            ENU=Specifies the reminder level on the delivery reminder line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reminder Level" }
 
     { 1140007;2;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der überfälligen Tage in der Lieferanmahnungszeile an.;
+                ToolTipML=[DEU=Gibt die Anzahl der überfälligen Tage in der Lieferbenachrichtigungszeile an.;
                            ENU=Specifies the day overdue on the delivery reminder line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Days overdue" }
 
     { 1140009;2;Field     ;
-                ToolTipML=[DEU=Legt die Kreditorennummer für den Lieferanmahnungsposten fest.;
-                           ENU=Specifies the vendor number for the delivery reminder ledger entry.];
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferbenachrichtigung buchen möchten.;
+                           ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor No." }
 
@@ -96,8 +96,8 @@
                 SourceExpr="Order No." }
 
     { 1140013;2;Field     ;
-                ToolTipML=[DEU=Enthält die Nummer der angemahnten Bestellzeile.;
-                           ENU=Contains the number of the reminded purchase order line.];
+                ToolTipML=[DEU=Gibt die Nummer der angemahnten Bestellungzeile an.;
+                           ENU=Specifies the number of the reminded purchase order line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Order Line No." }
 
@@ -132,19 +132,19 @@
                 SourceExpr="Remaining Quantity" }
 
     { 1140025;2;Field     ;
-                ToolTipML=[DEU=Gibt das Buchungsdatum der Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt das Buchungsdatum der Lieferbenachrichtigung an.;
                            ENU=Specifies the posting date of the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posting Date" }
 
     { 1140027;2;Field     ;
-                ToolTipML=[DEU=Gibt das Belegdatum der Lieferanmahnung an.;
+                ToolTipML=[DEU=Gibt das Belegdatum der Lieferbenachrichtigung an.;
                            ENU=Specifies the document date of the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date" }
 
     { 1140029;2;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Lieferanmahnung gebucht hat.;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Lieferbenachrichtigung gebucht hat.;
                            ENU=Specifies the ID of the user who posted the delivery reminder.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }

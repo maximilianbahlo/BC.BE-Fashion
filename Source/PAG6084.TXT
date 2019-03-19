@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -43,6 +43,9 @@
       { 39      ;2   ;Action    ;
                       CaptionML=[DEU=Servicepreis korrigieren;
                                  ENU=Adjust Service Price];
+                      ToolTipML=[DEU=Passen Sie vorhandene Servicepreise entsprechend den geänderten Kosten, Ersatzteilen und Ressourcenstunden an. Beachten Sie, dass die Preise für Serviceartikel, die Teil von Serviceverträgen oder Serviceartikel mit Garantie sind, sowie für Artikelservices in Zeilen nicht angepasst werden, die teilweise oder vollständig fakturiert sind. Wenn Sie die Servicepreiskorrektur ausführen, werden alle Rabatte im Auftrag durch die Werte der Servicepreiskorrektur ersetzt.;
+                                 ENU=Adjust existing service prices according to changed costs, spare parts, and resource hours. Note that prices are not adjusted for service items that belong to service contracts, service items with a warranty, items service on lines that are partially or fully invoiced. When you run the service price adjustment, all discounts in the order are replaced by the values of the service price adjustment.];
+                      ApplicationArea=#Service;
                       Image=PriceAdjustment;
                       OnAction=VAR
                                  ServHeader@1000 : Record 5900;
@@ -73,6 +76,7 @@
     { 49  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der in der Tabelle "Serviceartikel" registriert ist.;
                            ENU=Specifies the number of the service item that is registered in the Service Item table.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No.";
                 Editable=FALSE }
 
@@ -81,6 +85,7 @@
                            ENU=Description];
                 ToolTipML=[DEU=Gibt die Beschreibung des Serviceartikels an, dessen Preis korrigiert wird.;
                            ENU=Specifies the description of the service item for which the price is going to be adjusted.];
+                ApplicationArea=#Service;
                 SourceExpr=ServItemLine.Description;
                 Editable=FALSE }
 
@@ -89,12 +94,14 @@
                            ENU=Service Price Group Code];
                 ToolTipML=[DEU=Gibt den Code der Servicepreiskorrekturgruppe an, der dem Serviceartikel in dieser Zeile zugeordnet ist.;
                            ENU=Specifies the code of the service price adjustment group associated with the service item on this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Price Group Code";
                 Editable=FALSE }
 
     { 55  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Servicepreiskorrekturgruppe an, der mit der gebuchten Servicezeile verknüpft ist.;
                            ENU=Specifies the code of the service price adjustment group that applies to the posted service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Serv. Price Adjmt. Gr. Code";
                 Editable=FALSE }
 
@@ -103,6 +110,7 @@
                            ENU=Adjustment Type];
                 ToolTipML=[DEU=Gibt die Korrekturart für diese Zeile an.;
                            ENU=Specifies the adjustment type for this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Adjustment Type";
                 Editable=FALSE }
 
@@ -112,31 +120,37 @@
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art dieser Zeile an, bei der es sich um Artikel, Ressource, Kosten oder Sachkonto handeln kann.;
                            ENU=Specifies the type of this line, which can be item, resource, cost, or general ledger Account.];
+                ApplicationArea=#Service;
                 SourceExpr=Type }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels, der Ressource oder der Servicekosten an, die im Feld "Art" angegeben sind.;
-                           ENU=Specifies the number of the service item, resource, or service cost specified in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Serviceartikel, die Ressource oder die Servicekosten an, deren Preis korrigiert wird.;
                            ENU=Specifies the service item, resource, or service cost, of which the price is going to be adjusted.];
+                ApplicationArea=#Service;
                 SourceExpr=Description }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Wert der Servicezeile an, die korrigiert wird.;
                            ENU=Specifies the value of the service line that will be adjusted.];
+                ApplicationArea=#Service;
                 SourceExpr=Quantity }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den VK-Preis des Artikels, der Ressourcen oder der Kosten in der Servicezeile an.;
-                           ENU=Specifies the unit price of the item, resource, or cost on the service line.];
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Service;
                 SourceExpr="Unit Price" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den VK-Preis des Artikels, der Ressourcen oder der Kosten an, die in der Servicezeile angegeben sind.;
                            ENU=Specifies the unit price of the item, resource, or cost specified on the service line.];
+                ApplicationArea=#Service;
                 SourceExpr="New Unit Price";
                 OnValidate=BEGIN
                              NewUnitPriceOnAfterValidate;
@@ -146,21 +160,25 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rabattprozentsatz an, den Sie für den Betrag in der entsprechenden Servicezeile angeben möchten.;
                            ENU=Specifies the discount percentage you want to provide on the amount on the corresponding service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Discount %" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Rabatt an, den Sie für den Betrag in dieser Servicezeile angeben möchten.;
                            ENU=Specifies the discount you want to provide on the amount on this service line.];
+                ApplicationArea=#Service;
                 SourceExpr="Discount Amount" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Nettobetrag in der Servicezeile an.;
                            ENU=Specifies the total net amount on the service line.];
+                ApplicationArea=#Service;
                 SourceExpr=Amount }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den zu fakturierenden Betrag an.;
                            ENU=Specifies the amount to invoice.];
+                ApplicationArea=#Service;
                 SourceExpr="New Amount";
                 OnValidate=BEGIN
                              NewAmountOnAfterValidate;
@@ -170,11 +188,13 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, zu dem die Servicezeile einschließlich der MwSt. korrigiert wird.;
                            ENU=Specifies the total amount that the service line is going to be adjusted, including VAT.];
+                ApplicationArea=#Service;
                 SourceExpr="Amount incl. VAT" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen neuen Betrag inkl. MwSt. an.;
                            ENU=Specifies a new amount, including VAT.];
+                ApplicationArea=#Service;
                 SourceExpr="New Amount incl. VAT";
                 OnValidate=BEGIN
                              NewAmountinclVATOnAfterValidat;
@@ -195,6 +215,7 @@
                            ENU=Amount];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, auf den die Servicezeilen korrigiert werden.;
                            ENU=Specifies the total amount that the service lines will be adjusted to.];
+                ApplicationArea=#Service;
                 SourceExpr=TotalAmount;
                 Editable=FALSE }
 
@@ -207,6 +228,7 @@
                            ENU=To Adjust];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag der Servicezeilen, die korrigiert werden müssen.;
                            ENU=Specifies the total value of the service lines that need to be adjusted.];
+                ApplicationArea=#Service;
                 SourceExpr=AmountToAdjust;
                 Editable=FALSE }
 
@@ -219,6 +241,7 @@
                            ENU=Remaining];
                 ToolTipML=[DEU=Gibt die Differenz zwischen dem Gesamtbetrag an, auf den die Servicezeilen angepasst werden, und dem tatsächlichen Gesamtbetrag der Servicezeilen an.;
                            ENU=Specifies the difference between the total amount that the service lines will be adjusted to, and actual total value of the service lines.];
+                ApplicationArea=#Service;
                 SourceExpr=Remaining;
                 Editable=FALSE }
 
@@ -231,6 +254,7 @@
                            ENU=Incl. VAT];
                 ToolTipML=[DEU=Gibt an, dass der Betrag der Servicezeilen die Mehrwertsteuer enthält.;
                            ENU=Specifies that the amount of the service lines includes VAT.];
+                ApplicationArea=#Service;
                 SourceExpr=InclVat;
                 Editable=FALSE }
 
@@ -260,12 +284,14 @@
       OKPressed@1006 : Boolean;
       Text001@1007 : TextConst 'DEU=Soll die Preiskorrektur abgebrochen werden?;ENU=Cancel price adjustment?';
 
+    [External]
     PROCEDURE SetVars@1(SetTotalAmount@1000 : Decimal;SetInclVat@1001 : Boolean);
     BEGIN
       TotalAmount := SetTotalAmount;
       InclVat := SetInclVat;
     END;
 
+    [External]
     PROCEDURE UpdateAmounts@3();
     BEGIN
       IF NOT ServItemLine.GET("Document Type","Document No.","Service Item Line No.") THEN

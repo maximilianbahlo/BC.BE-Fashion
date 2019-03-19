@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,20 +26,20 @@
                 GroupType=Repeater }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert des Felds in Dynamics CRM an.;
-                           ENU=Specifies the field's value in Dynamics CRM.];
+                ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics 365 for Sales an.;
+                           ENU=Specifies the field's name in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr="Field Name" }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert des Felds in Dynamics NAV an.;
-                           ENU=Specifies the field's value in Dynamics NAV.];
+                ToolTipML=[DEU=Gibt den Namen des Felds in Dynamics 365 for Sales an.;
+                           ENU=Specifies the field's name in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr=Value }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Wert des Felds in Dynamics CRM an.;
-                           ENU=Specifies the field's value in Dynamics CRM.];
+                ToolTipML=[DEU=Gibt den Wert des Felds in Dynamics 365 for Sales an.;
+                           ENU=Specifies the field's value in Dynamics 365 for Sales.];
                 ApplicationArea=#Suite;
                 SourceExpr="Integration Value" }
 
@@ -59,6 +59,7 @@
   CODE
   {
 
+    [Internal]
     PROCEDURE SetSourceRecord@1(CouplingRecordBuffer@1000 : Record 5332);
     VAR
       IntegrationFieldMapping@1004 : Record 5336;

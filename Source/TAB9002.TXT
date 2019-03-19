@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE AddUserGroupMember@1(UserGroupCode@1000 : Code[20];UserSecurityID@1001 : GUID;SelectedCompany@1002 : Text[30]);
     VAR
       UserGroupPermissionSet@1003 : Record 9003;
@@ -65,6 +66,7 @@
         UNTIL UserGroupPermissionSet.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RemoveUserGroupMember@2(UserGroupCode@1000 : Code[20];UserSecurityID@1001 : GUID;SelectedCompany@1002 : Text[30]);
     VAR
       UserGroupPermissionSet@1003 : Record 9003;
@@ -78,6 +80,7 @@
         UNTIL UserGroupPermissionSet.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AddUserGroupPermissionSet@3(UserGroupCode@1000 : Code[20];RoleID@1001 : Code[20];AppID@1002 : GUID;ItemScope@1004 : Integer);
     VAR
       UserGroupMember@1003 : Record 9001;
@@ -90,6 +93,7 @@
         UNTIL UserGroupMember.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RemoveUserGroupPermissionSet@5(UserGroupCode@1000 : Code[20];RoleID@1001 : Code[20];AppID@1003 : GUID;ItemScope@1004 : Integer);
     VAR
       UserGroupMember@1002 : Record 9001;
@@ -102,6 +106,7 @@
         UNTIL UserGroupMember.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AddPermissionSetToUser@4(UserGroupCode@1000 : Code[20];UserSecurityID@1001 : GUID;SelectedCompany@1002 : Text[30];RoleID@1004 : Code[20];AppID@1006 : GUID;ItemScope@1009 : Integer);
     VAR
       AccessControl@1003 : Record 2000000053;
@@ -142,6 +147,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RemovePermissionSetFromUser@8(UserGroupCode@1000 : Code[20];UserSecurityID@1001 : GUID;SelectedCompany@1002 : Text[30];RoleID@1004 : Code[20];AppID@1007 : GUID;ItemScope@1009 : Integer);
     VAR
       AccessControl@1003 : Record 2000000053;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
                       ShortCutKey=Return;
                       CaptionML=[DEU=Vorschlag bearbeiten;
                                  ENU=Edit Worksheet];
+                      ToolTipML=[DEU=Ermöglicht die Bearbeitbarkeit der Vorschlagszeilen.;
+                                 ENU=Make the worksheet lines editable.];
+                      ApplicationArea=#Planning;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=OpenWorksheet;
@@ -50,11 +53,13 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Bestellvorschlags an, den Sie erstellen.;
                            ENU=Specifies the name of the requisition worksheet you are creating.];
+                ApplicationArea=#Planning;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine kurze Beschreibung des Bestellvorschlagsnamens an, den Sie erstellen.;
                            ENU=Specifies a brief description of the requisition worksheet name you are creating.];
+                ApplicationArea=#Planning;
                 SourceExpr=Description }
 
     { 1900000007;0;Container;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,8 @@
                   Name=VATStatementTemplateName;
                   CaptionML=[DEU=Name der MwSt.-Abrechnungsvorlage;
                              ENU=VAT Statement Template Name];
+                  ToolTipML=[DEU=Gibt den Namen der MwSt.-Abrechnungsvorlage an, die Sie aktualisieren möchten, z. B. UVA-2009 oder MwSt.-2010.;
+                             ENU=Specifies the VAT statement template name that you want to update, such as UVA-2009 or VAT-2010.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=TemplateName;
                   TableRelation="VAT Statement Template";
@@ -64,6 +66,8 @@
                   Name=Description;
                   CaptionML=[DEU=Beschreibung;
                              ENU=Description];
+                  ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                             ENU=Specifies a description of the record.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=TemplateDescription }
 

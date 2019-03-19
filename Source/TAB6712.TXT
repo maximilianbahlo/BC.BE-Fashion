@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetFilter@1(FilterText@1000 : Text);
     VAR
       WriteStream@1001 : OutStream;
@@ -52,6 +53,19 @@
       Filter.CREATEINSTREAM(ReadStream);
       ReadStream.READTEXT(FilterText);
       EXIT(FilterText);
+    END;
+
+    PROCEDURE CreateFromRecordRef@3(VAR RecRef@1000 : RecordRef;TenantWebServiceRecordId@1001 : RecordID);
+    BEGIN
+      SETRANGE(TenantWebServiceID,TenantWebServiceRecordId);
+      DELETEALL;
+
+      INIT;
+      "Entry ID" := 0;
+      "Data Item" := RecRef.NUMBER;
+      TenantWebServiceID := TenantWebServiceRecordId;
+      SetFilter(RecRef.GETVIEW);
+      INSERT;
     END;
 
     BEGIN

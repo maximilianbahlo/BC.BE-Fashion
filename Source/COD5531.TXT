@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
       RecRef@1010 : RecordRef;
       PageLineNo@1000 : Integer;
       Text0000@1002 : TextConst 'DEU="Unzulässige Einheitenherkunftsart = %1, Herkunftsunterart = %2.";ENU="Illegal Entity Source Type = %1, Source Subtype = %2."';
-      Text0032@1013 : TextConst 'DEU=Bestand in Lagerhaltungsdaten;ENU=Inventory at SKU';
+      Text0032@1013 : TextConst 'DEU=Aktueller Lagerbestand;ENU=Current Qty. on Hand';
       Text0036@1012 : TextConst 'DEU=Verkauf %1;ENU=Sales %1';
       Text0038@1011 : TextConst 'DEU=Einkauf %1;ENU=Purchase %1';
       Text0246@1015 : TextConst 'DEU=Plan wiederhergestellt;ENU=Plan Reverted';
@@ -34,6 +34,7 @@
       Text900@1017 : TextConst 'DEU=Montageauftrag %1;ENU=Assembly Order %1';
       Text901@1018 : TextConst 'DEU=Montagekomponente %1;ENU=Assembly Component %1';
 
+    [External]
     PROCEDURE Initialize@1(VAR Item@1004 : Record 27;ForecastName@1003 : Code[10];IncludeBlanketOrders@1002 : Boolean;ExcludeForecastBefore@1001 : Date;IncludePlan@1000 : Boolean);
     BEGIN
       TempInvtEventBuf.RESET;
@@ -43,6 +44,7 @@
       CalcItemAvailability.GetInvEventBuffer(TempInvtEventBuf);
     END;
 
+    [External]
     PROCEDURE CreatePeriodEntries@18(VAR InvtPageData@1001 : Record 5531;PeriodType@1002 : 'Day,Week,Month,Quarter,Year');
     VAR
       Date@1000 : Record 2000000007;
@@ -85,6 +87,7 @@
       TempInvtEventBuf.RESET;
     END;
 
+    [External]
     PROCEDURE DetailsForPeriodEntry@21(VAR InvtPageData@1000 : Record 5531;Positive@1002 : Boolean);
     VAR
       PeriodInvtPageData@1001 : Record 5531;
@@ -110,7 +113,7 @@
     LOCAL PROCEDURE TransferToPeriodDetails@20(VAR InventoryPageData@1001 : Record 5531;VAR FromInvtEventBuf@1000 : Record 5530);
     VAR
       SourceType@1007 : Integer;
-      SourceSubtype@1006 : '0,1,2,3,4,5,6,7,8,9,10';
+      SourceSubtype@1006 : Integer;
       SourceID@1005 : Code[20];
       SourceBatchName@1004 : Code[10];
       SourceProdOrderLine@1003 : Integer;
@@ -175,7 +178,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TransferSalesLine@7(InventoryEventBuffer@1001 : Record 5530;VAR InventoryPageData@1000 : Record 5531;SourceType@1005 : Integer;SourceSubtype@1004 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1003 : Code[20]);
+    LOCAL PROCEDURE TransferSalesLine@7(InventoryEventBuffer@1001 : Record 5530;VAR InventoryPageData@1000 : Record 5531;SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20]);
     VAR
       SalesHeader@1002 : Record 36;
     BEGIN
@@ -187,23 +190,23 @@
         InventoryPageData.Source := STRSUBSTNO(Text0036,FORMAT(SalesHeader."Document Type"));
         InventoryPageData."Document No." := SalesHeader."No.";
         CASE SourceSubtype OF
-          SourceSubtype::"1",
-          SourceSubtype::"2",
-          SourceSubtype::"3":
+          1,
+          2,
+          3:
             BEGIN
               // Sales Order or similar to go into Gross Requirements
               InventoryPageData.Type := InventoryPageData.Type::Sale;
               InventoryPageData."Gross Requirement" := "Remaining Quantity (Base)";
               InventoryPageData."Reserved Requirement" := "Reserved Quantity (Base)";
             END;
-          SourceSubtype::"4":
+          4:
             BEGIN
               // Blanket Order
               InventoryPageData.Type := InventoryPageData.Type::"Blanket Sales Order";
               InventoryPageData.Forecast := "Orig. Quantity (Base)";
               InventoryPageData."Remaining Forecast" := "Remaining Quantity (Base)";
             END;
-          SourceSubtype::"5":
+          5:
             BEGIN
               // Sales Return Order
               InventoryPageData.Type := InventoryPageData.Type::"Sales Return";
@@ -216,7 +219,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TransferPurchLine@5(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceType@1002 : Integer;SourceSubtype@1001 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1000 : Code[20]);
+    LOCAL PROCEDURE TransferPurchLine@5(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceType@1002 : Integer;SourceSubtype@1001 : Integer;SourceID@1000 : Code[20]);
     VAR
       PurchHeader@1005 : Record 38;
     BEGIN
@@ -228,16 +231,16 @@
         InventoryPageData.Source := STRSUBSTNO(Text0038,FORMAT(PurchHeader."Document Type"));
         InventoryPageData."Document No." := PurchHeader."No.";
         CASE SourceSubtype OF
-          SourceSubtype::"1",
-          SourceSubtype::"2",
-          SourceSubtype::"3":
+          1,
+          2,
+          3:
             BEGIN
               // Purchase Order or similar to go into Scheduled Receipts
               InventoryPageData.Type := InventoryPageData.Type::Purchase;
               InventoryPageData."Scheduled Receipt" := "Remaining Quantity (Base)";
               InventoryPageData."Reserved Receipt" := "Reserved Quantity (Base)";
             END;
-          SourceSubtype::"5":
+          5:
             BEGIN
               // Purchase Return Order
               InventoryPageData.Type := InventoryPageData.Type::"Purch. Return";
@@ -250,7 +253,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TransferTransLine@8(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceType@1002 : Integer;SourceSubtype@1001 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1000 : Code[20]);
+    LOCAL PROCEDURE TransferTransLine@8(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceType@1002 : Integer;SourceSubtype@1001 : Integer;SourceID@1000 : Code[20]);
     VAR
       TransHeader@1005 : Record 5740;
     BEGIN
@@ -260,7 +263,7 @@
         InventoryPageData."Source Document ID" := RecRef.RECORDID;
         InventoryPageData."Document No." := TransHeader."No.";
         CASE SourceSubtype OF
-          SourceSubtype::"0":
+          0:
             CASE Type OF
               Type::Transfer:
                 BEGIN
@@ -280,7 +283,7 @@
                   InventoryPageData."Action Message" := "Action Message";
                 END;
             END;
-          SourceSubtype::"1":
+          1:
             BEGIN
               // Inbound Transfer
               InventoryPageData.Type := InventoryPageData.Type::Transfer;
@@ -295,7 +298,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TransferProdOrderLine@6(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceSubtype@1001 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1000 : Code[20]);
+    LOCAL PROCEDURE TransferProdOrderLine@6(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceSubtype@1001 : Integer;SourceID@1000 : Code[20]);
     VAR
       ProdOrder@1005 : Record 5405;
     BEGIN
@@ -312,7 +315,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TransferProdOrderComp@10(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceSubtype@1001 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1000 : Code[20]);
+    LOCAL PROCEDURE TransferProdOrderComp@10(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceSubtype@1001 : Integer;SourceID@1000 : Code[20]);
     VAR
       ProdOrder@1005 : Record 5405;
     BEGIN
@@ -341,7 +344,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE TransferServiceLine@13(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceSubtype@1001 : '0,1,2,3,4,5,6,7,8,9,10';SourceID@1000 : Code[20]);
+    LOCAL PROCEDURE TransferServiceLine@13(InventoryEventBuffer@1004 : Record 5530;VAR InventoryPageData@1003 : Record 5531;SourceSubtype@1001 : Integer;SourceID@1000 : Code[20]);
     VAR
       ServHeader@1005 : Record 5900;
     BEGIN
@@ -499,6 +502,7 @@
       EXIT(PageLineNo);
     END;
 
+    [External]
     PROCEDURE ShowDocument@2(RecID@1000 : RecordID);
     BEGIN
       CalcItemAvailability.ShowDocument(RecID);

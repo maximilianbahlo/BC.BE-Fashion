@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,12 +20,15 @@
       TelemetryBodyTxt@1001 : TextConst '@@@="%1=SPZA operation result option, %2=details describing the context or reason for the result";DEU={"Anschaffungsergebnis":"%1", "Detail":"%2"};ENU={"acquisitionResult":"%1", "detail":"%2"}';
       GlobalId@1008 : Text;
       ParseApplicationIdErr@1002 : TextConst '@@@="%1=Name of token that we expected   ";DEU=Fehler beim Extrahieren des Tokens "%1" aus der Anwendungs-ID.;ENU=Failed to extract ''%1'' token from Application Id.';
-      Token@1004 : 'PUBID,AID,AV,PACKID,PAPPID';
+      Token@1004 : 'PUBID,AID,PACKID,PAPPID';
       NullGuidTok@1005 : TextConst '@@@={Locked};DEU=00000000-0000-0000-0000-000000000000;ENU=00000000-0000-0000-0000-000000000000';
       AppsourceTxt@1006 : TextConst '@@@={Locked};DEU=https://appsource.microsoft.com;ENU=https://appsource.microsoft.com';
       AppsourcePPETxt@1007 : TextConst '@@@={Locked};DEU=https://appsource.microsoft.com;ENU=https://appsource.microsoft.com';
       EmbedRelativeTxt@1009 : TextConst '@@@={Locked};DEU="/embed/en-us/marketplace?product=project-madeira";ENU="/embed/en-us/marketplace?product=project-madeira"';
+      ExtensionInstallationFailureErr@1011 : TextConst '@@@="%1=name of extension";DEU=Die Erweiterung %1 konnte nicht installiert werden.;ENU=The extension %1 failed to install.';
+      ExtensionNotFoundErr@1010 : TextConst '@@@=Error message for trying to install an extension that is not published;DEU=Die ausgewählte Erweiterung konnte nicht installiert werden, weil sie nicht veröffentlicht ist.;ENU=Selected extension could not be installed because it is not published.';
 
+    [External]
     PROCEDURE GetMarketplaceEmbeddedUrl@1() : Text;
     BEGIN
       // Returns the url to the Madeira SPZA Embedded Gallery.
@@ -35,13 +38,14 @@
       EXIT(AppsourceTxt + EmbedRelativeTxt);
     END;
 
-    PROCEDURE GetMessageType@3(JObject@1000 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject") : Text;
+    [External]
+    PROCEDURE GetMessageType@3(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Text;
     BEGIN
       // Extracts the 'msgType' property from the
       EXIT(GetValue(JObject,'msgType',TRUE));
     END;
 
-    LOCAL PROCEDURE GetValue@4(JObject@1000 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject";Property@1001 : Text;ThrowError@1002 : Boolean) : Text;
+    LOCAL PROCEDURE GetValue@4(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Property@1001 : Text;ThrowError@1002 : Boolean) : Text;
     BEGIN
       // Helper for extracting a property value out of a JObject
       IF TryGetValue(JObject,Property) THEN
@@ -54,25 +58,27 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryGetValue@5(JObject@1001 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject";Property@1002 : Text);
+    LOCAL PROCEDURE TryGetValue@5(JObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";Property@1002 : Text);
     VAR
       StringComparison@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.StringComparison";
-      JToken@1003 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JToken";
+      JToken@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";
     BEGIN
       // Helper to 'safely' extract the value of a JProperty. Ignores case and 'catches' exceptions
       JToken := JObject.GetValue(Property,StringComparison.OrdinalIgnoreCase);
-      GlobalPropertyValue := JToken.ToString();
+      GlobalPropertyValue := JToken.ToString;
     END;
 
-    PROCEDURE GetApplicationIdFromData@10(JObject@1000 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject") : Text;
+    [External]
+    PROCEDURE GetApplicationIdFromData@10(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Text;
     VAR
-      TempObject@1001 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject";
+      TempObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       // Extracts the applicationId property out of the data object return by the SPZA site
       TempObject := TempObject.Parse(GetValue(JObject,'data',TRUE));
       EXIT(GetValue(TempObject,'applicationId',TRUE));
     END;
 
+    [External]
     PROCEDURE MapMarketplaceIdToPackageId@2(ApplicationId@1000 : Text) : GUID;
     BEGIN
       // When an ISV submits an Extension to SPZA for publication to
@@ -86,17 +92,18 @@
       // submission, but once known it will be our responsibility to create
       // a mapping path between that service, the extension, and this codeunit.
       // Format:
-      // PUBID.<value>|AID.<value>|AV.<value>|PACKID.<package id>{|-preview}
+      // PUBID.<value>|AID.<value>|PACKID.<package id>{|-preview}
 
-      IF TryParseApplicationId(ApplicationId,4,Token::PACKID) THEN
+      IF TryParseApplicationId(ApplicationId,Token::PACKID) THEN
         EXIT(GlobalId);
 
       EXIT(NullGuidTok);
     END;
 
-    PROCEDURE GetTelementryUrlFromData@9(JObject@1000 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject") : Text;
+    [External]
+    PROCEDURE GetTelementryUrlFromData@9(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Text;
     VAR
-      TempObject@1001 : DotNet "'Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JObject";
+      TempObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
       // Extracts the telemetryUrl property out of the data object return by the SPZA site
       // NOTE: the temp object is needed here. While JObject.Parse looks like a static call
@@ -141,13 +148,15 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryParseApplicationId@18(ApplicationId@1000 : Text;Position@1001 : Integer;ExpectedToken@1002 : 'PUBID,AID,AV,PACKID,PAPPID');
+    LOCAL PROCEDURE TryParseApplicationId@18(ApplicationId@1000 : Text;ExpectedToken@1002 : 'PUBID,AID,PACKID,PAPPID');
     VAR
       actualToken@1003 : Text;
+      TokenFound@1001 : Boolean;
+      CurrentToken@1004 : Text;
     BEGIN
       // Extract token value from Formats:
-      // PUBID.<value>|AID.<value>|AV.<value>|PACKID.<package id>{|-preview}
-      // PUBID.<value>|AID.<value>|AV.<value>|PAPPID.<app id>{|-preview}
+      // PUBID.<value>|AID.<value>|PACKID.<package id>{|-preview}
+      // PUBID.<value>|AID.<value>|PAPPID.<app id>{|-preview}
 
       // Since 'split' in C\AL depends on comma delimiters, make sure we remove existing commas
       GlobalId := CONVERTSTR(ApplicationId,',',';');
@@ -155,21 +164,35 @@
       // Create 'split' points at pipes
       GlobalId := CONVERTSTR(GlobalId,'|',',');
 
-      // Select the assumed positional token
-      GlobalId := SELECTSTR(Position,GlobalId);
+      // Flag to indicate if expected token found or not
+      TokenFound := FALSE;
 
-      // Create 'split' point at token\value separator
-      GlobalId := CONVERTSTR(GlobalId,'.',',');
+      // Iterate over tokens
+      WHILE GlobalId <> '' DO BEGIN
+        CurrentToken := SELECTSTR(1,GlobalId);
 
-      // Get token
-      actualToken := SELECTSTR(1,GlobalId);
-      IF NOT (actualToken = FORMAT(ExpectedToken)) THEN
+        // Remove the scanned token from GlobalID
+        GlobalId := DELSTR(GlobalId,1,STRLEN(CurrentToken) + 1);
+
+        // Create 'split' point at token\value separator
+        CurrentToken := CONVERTSTR(CurrentToken,'.',',');
+
+        // Get token
+        actualToken := SELECTSTR(1,CurrentToken);
+        IF actualToken = FORMAT(ExpectedToken) THEN BEGIN
+          TokenFound := TRUE;
+          BREAK;
+        END;
+      END;
+
+      IF NOT TokenFound THEN
         ERROR(STRSUBSTNO(ParseApplicationIdErr,ExpectedToken));
 
       // Select the value of the token
-      GlobalId := SELECTSTR(2,GlobalId);
+      GlobalId := SELECTSTR(2,CurrentToken);
     END;
 
+    [External]
     PROCEDURE MapMarketplaceIdToAppId@8(ApplicationId@1000 : Text) : GUID;
     BEGIN
       // When an ISV submits an Extension to SPZA for publication to
@@ -183,14 +206,15 @@
       // submission, but once known it will be our responsibility to create
       // a mapping path between that service, the extension, and this codeunit.
       // Format:
-      // PUBID.<value>|AID.<value>|AV.<value>|PACKID.<package id>{|-preview}
+      // PUBID.<value>|AID.<value>|PACKID.<package id>{|-preview}
 
-      IF TryParseApplicationId(ApplicationId,4,Token::PAPPID) THEN
+      IF TryParseApplicationId(ApplicationId,Token::PAPPID) THEN
         EXIT(GlobalId);
 
       EXIT(NullGuidTok);
     END;
 
+    [Internal]
     PROCEDURE MakeMarketplaceTelemetryCallback@13(TelemetryUrl@1000 : Text;OperationResult@1001 : 'UserNotAuthorized,DeploymentFailedDueToPackage,DeploymentFailed,Successful,UserCancel,UserTimeOut';PackageId@1007 : Text);
     VAR
       ActivityLog@1006 : Record 710;
@@ -203,6 +227,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetLoadMarketplaceMessage@20() Message : Text;
     VAR
       User@1002 : Record 2000000120;
@@ -235,9 +260,44 @@
 
     LOCAL PROCEDURE IsPPE@21() : Boolean;
     VAR
-      ExchangeWebServicesServer@1001 : Codeunit 5321;
+      EnvironmentMgt@1000 : Codeunit 9005;
     BEGIN
-      EXIT(ExchangeWebServicesServer.IsPPE);
+      EXIT(EnvironmentMgt.IsPPE);
+    END;
+
+    [TryFunction]
+    PROCEDURE InstallExtension@14(ApplicationID@1000 : Text;TelemetryUrl@1001 : Text);
+    VAR
+      NavAppTable@1006 : Record 2000000160;
+      NavExtensionInstallationMgmt@1005 : Codeunit 2500;
+      ExtensionInstallation@1004 : Page 2503;
+      ID@1003 : GUID;
+      ExtensionNotFound@1002 : Boolean;
+      OperationResult@1007 : 'UserNotAuthorized,DeploymentFailedDueToPackage,DeploymentFailed,Successful,UserCancel,UserTimeOut';
+    BEGIN
+      ID := MapMarketplaceIdToPackageId(ApplicationID);
+      NavAppTable.SETFILTER("Package ID",'%1',ID);
+      ExtensionNotFound := NOT NavAppTable.FINDFIRST;
+      IF ExtensionNotFound THEN BEGIN
+        ID := MapMarketplaceIdToAppId(ApplicationID);
+        NavAppTable.SETFILTER("Package ID",'%1',NavExtensionInstallationMgmt.GetLatestVersionPackageId(ID));
+        ExtensionNotFound := NOT NavAppTable.FINDFIRST;
+      END;
+
+      IF NOT ExtensionNotFound THEN BEGIN
+        NavAppTable.responseUrl := COPYSTR(TelemetryUrl,1,MAXSTRLEN(NavAppTable.responseUrl));
+        ExtensionInstallation.SETRECORD(NavAppTable);
+        IF ExtensionInstallation.RUNMODAL = ACTION::OK THEN
+          EXIT;
+        NavAppTable.RESET;
+        ExtensionInstallation.GETRECORD(NavAppTable);
+        IF NOT NavExtensionInstallationMgmt.IsInstalled(NavAppTable."Package ID") THEN
+          ERROR(ExtensionInstallationFailureErr);
+      END ELSE BEGIN
+        IF TelemetryUrl <> '' THEN
+          MakeMarketplaceTelemetryCallback(TelemetryUrl,OperationResult::DeploymentFailedDueToPackage,NavAppTable."Package ID");
+        ERROR(ExtensionNotFoundErr);
+      END;
     END;
 
     BEGIN

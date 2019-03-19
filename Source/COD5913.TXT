@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       AreaFlag@1009 : Boolean;
       SymptomFlag@1010 : Boolean;
 
+    [External]
     PROCEDURE CopyResolutionRelationToTable@34(FromDate@1000 : Date;ToDate@1001 : Date;ServiceItemGroupRelation@1002 : Boolean;RetainManuallyInserted@1003 : Boolean);
     BEGIN
       TempFaultResolutionRelation.RESET;

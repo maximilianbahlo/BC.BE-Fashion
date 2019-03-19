@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
       TempSupplyReservEntry.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ReallocateTrkgSpecification@3(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336);
     BEGIN
       // Go through the tracking specification and calculate what is available/reserved/can be reallocated
@@ -104,8 +105,8 @@
       TempCurrSupplyReservEntry.RESET;
       IF TempTrackingSpecification2.FINDSET THEN
         REPEAT
-          TempCurrSupplyReservEntry.SETRANGE("Lot No.",TempTrackingSpecification2."Lot No.");
-          TempCurrSupplyReservEntry.SETRANGE("Serial No.",TempTrackingSpecification2."Serial No.");
+          TempCurrSupplyReservEntry.SetTrackingFilter(
+            TempTrackingSpecification2."Serial No.",TempTrackingSpecification2."Lot No.");
           QtyToReallocate := ABS(TempTrackingSpecification2."Buffer Value4");
           IF TempCurrSupplyReservEntry.FINDSET THEN
             REPEAT
@@ -132,15 +133,10 @@
       ItemLedgEntry.SETRANGE(Positive,TRUE);
       ItemLedgEntry.SETRANGE(Open,TRUE);
 
-      ReservEntry2.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-      ReservEntry2.SETRANGE("Source Type",DATABASE::"Item Ledger Entry");
-      ReservEntry2.SETRANGE("Source Subtype",0);
-      ReservEntry2.SETRANGE("Source ID",'');
-
+      ReservEntry2.SetSourceFilter(DATABASE::"Item Ledger Entry",0,'',-1,TRUE);
       IF ItemLedgEntry.FINDSET THEN
         REPEAT
-          TempTrackingSpecification.SETRANGE("Lot No.",ItemLedgEntry."Lot No.");
-          TempTrackingSpecification.SETRANGE("Serial No.",ItemLedgEntry."Serial No.");
+          TempTrackingSpecification.SetTrackingFilter(ItemLedgEntry."Serial No.",ItemLedgEntry."Lot No.");
           IF TempTrackingSpecification.ISEMPTY THEN BEGIN
             InsertTempSupplyReservEntry(ItemLedgEntry);
             // GET record
@@ -207,8 +203,7 @@
       TempSupplyReservEntry.SETRANGE("Reservation Status",TempSupplyReservEntry."Reservation Status"::Surplus);
       IF TempSupplyReservEntry.FINDSET THEN
         REPEAT
-          TempTrackingSpecification.SETRANGE("Lot No.",TempSupplyReservEntry."Lot No.");
-          TempTrackingSpecification.SETRANGE("Serial No.",TempSupplyReservEntry."Serial No.");
+          TempTrackingSpecification.SetTrackingFilter(TempSupplyReservEntry."Serial No.",TempSupplyReservEntry."Lot No.");
           IF TempTrackingSpecification.FINDFIRST THEN BEGIN
             IF TempTrackingSpecification."Buffer Value4" > 0 THEN BEGIN
               IF TempTrackingSpecification."Buffer Value4" < QtyToReshuffleThisLine THEN BEGIN
@@ -500,8 +495,6 @@
       TempSupplyReservEntry."Item No." := ItemLedgEntry."Item No.";
       TempSupplyReservEntry."Variant Code" := ItemLedgEntry."Variant Code";
       TempSupplyReservEntry."Location Code" := ItemLedgEntry."Location Code";
-      TempSupplyReservEntry."Serial No." := ItemLedgEntry."Serial No.";
-      TempSupplyReservEntry."Lot No." := ItemLedgEntry."Lot No.";
       TempSupplyReservEntry."Qty. per Unit of Measure" := ItemLedgEntry."Qty. per Unit of Measure";
       TempSupplyReservEntry.Description := ItemLedgEntry.Description;
       TempSupplyReservEntry."Serial No." := ItemLedgEntry."Serial No.";
@@ -513,6 +506,7 @@
       TempSupplyReservEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE NonspecificReservedQty@5(VAR ItemLedgEntry@1000 : Record 32) UnspecificQty : Decimal;
     VAR
       ReservEntry@1001 : Record 337;
@@ -542,6 +536,7 @@
       UNTIL ReservEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ReleaseForReservation@14(ItemNo@1006 : Code[20];VariantCode@1005 : Code[10];LocationCode@1001 : Code[10];SerialNo@1004 : Code[20];LotNo@1002 : Code[20];QtyToRelease@1000 : Decimal) AllocationsChanged : Boolean;
     VAR
       TempTrackingSpecification@1003 : TEMPORARY Record 336;
@@ -565,6 +560,7 @@
       WriteToDatabase;
     END;
 
+    [External]
     PROCEDURE ReleaseForReservation3@16(VAR CalcItemLedgEntry@1000 : Record 32;CalcReservEntry@1004 : Record 337;RemainingQtyToReserve@1003 : Decimal) AllocationsChanged : Boolean;
     VAR
       AvailableToReserve@1005 : Decimal;
@@ -585,6 +581,7 @@
             CalcReservEntry."Serial No.",CalcReservEntry."Lot No.",RemainingQtyToReserve - AvailableToReserve);
     END;
 
+    [External]
     PROCEDURE ReserveItemTrackingLine@17(TrackingSpecification@1001 : Record 336);
     VAR
       ReservEntry@1003 : Record 337;
@@ -612,9 +609,8 @@
       ReservEntry.SETCURRENTKEY(
         "Source ID","Source Ref. No.","Source Type","Source Subtype",
         "Source Batch Name","Source Prod. Order Line","Reservation Status");
-      ReservMgt.SetPointerFilter(ReservEntry);
-      ReservEntry.SETRANGE("Serial No.",ReservEntry."Serial No.");
-      ReservEntry.SETRANGE("Lot No.",ReservEntry."Lot No.");
+      ReservEntry.SetPointerFilter;
+      ReservEntry.SetTrackingFilter(ReservEntry."Serial No.",ReservEntry."Lot No.");
       ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       IF ReservEntry.FINDSET THEN
         REPEAT
@@ -627,6 +623,7 @@
       ReservMgt.AutoReserveOneLine(1,QtyToReserve,QtyToReserveBase,'',AvailabilityDate);
     END;
 
+    [External]
     PROCEDURE ReserveItemTrackingLine2@1(TrackingSpecification@1001 : Record 336;QtyToReserve@1002 : Decimal;QtyToReserveBase@1000 : Decimal);
     VAR
       ReservEntry@1003 : Record 337;

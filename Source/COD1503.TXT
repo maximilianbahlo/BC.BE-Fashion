@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       NotSupportedTypeErr@1003 : TextConst 'DEU=Der Typ wird nicht unterstützt.;ENU=The type is not supported.';
       NotEnoughSpaceErr@1004 : TextConst 'DEU=Es gibt nicht genügend Platz, um den Text zu speichern.;ENU=There is not enough space to save the record.';
 
+    [External]
     PROCEDURE BackupRecord@4(Variant@1000 : Variant) Idx : Integer;
     VAR
       VariantArrayElem@1003 : Variant;
@@ -38,6 +39,7 @@
       ERROR(NotEnoughSpaceErr);
     END;
 
+    [External]
     PROCEDURE RestoreRecord@5(Index@1000 : Integer;VAR Variant@1001 : Variant);
     BEGIN
       Variant := VarArray[Index];

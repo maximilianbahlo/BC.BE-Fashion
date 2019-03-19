@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Buchungsposten für Arbeitszeittabelle;
+    CaptionML=[DEU=Buchungsposten für Arbeitszeitnachweis;
                ENU=Time Sheet Posting Entry];
   }
   FIELDS
@@ -17,11 +17,11 @@
                                                    CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
     { 2   ;   ;Time Sheet No.      ;Code20        ;TableRelation="Time Sheet Header";
-                                                   CaptionML=[DEU=Arbeitszeittabelle - Nr.;
+                                                   CaptionML=[DEU=Arbeitszeitnachweis-Nr.;
                                                               ENU=Time Sheet No.] }
-    { 3   ;   ;Time Sheet Line No. ;Integer       ;CaptionML=[DEU=Arbeitszeittabelle - Zeilennr.;
+    { 3   ;   ;Time Sheet Line No. ;Integer       ;CaptionML=[DEU=Arbeitszeitnachweis - Zeilennr.;
                                                               ENU=Time Sheet Line No.] }
-    { 4   ;   ;Time Sheet Date     ;Date          ;CaptionML=[DEU=Arbeitszeittabelle - Datum;
+    { 4   ;   ;Time Sheet Date     ;Date          ;CaptionML=[DEU=Arbeitszeitnachweis - Datum;
                                                               ENU=Time Sheet Date] }
     { 5   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];

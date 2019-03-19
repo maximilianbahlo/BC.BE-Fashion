@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -107,23 +107,35 @@
                   Name=PrintDoc;
                   CaptionML=[DEU=Drucken;
                              ENU=Print];
+                  ToolTipML=[DEU=Gibt an, ob die Mahnungen bei ihrer Registrierung gedruckt oder per E-Mail versendet werden sollen.;
+                             ENU=Specifies it you want to print or email the reminders when they are issued.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PrintDoc;
                   Enabled=NOT IsOfficeAddin }
 
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Mahnungen durch das im unten stehenden Feld eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the reminders' posting date with the date entered in the field below.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ReplacePostingDate }
 
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum an. Wenn Sie das oben stehende Kontrollkästchen aktivieren, verwendet das Programm bei Ihren Buchungen dieses Datum auf allen Mahnungen.;
+                             ENU=Specifies the posting date. If you place a check mark in the check box above, the program will use this date on all reminders when you post.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
                   Name=HideEmailDialog;
                   CaptionML=[DEU=E-Mail-Dialogfeld ausblenden;
                              ENU=Hide Email Dialog];
+                  ToolTipML=[DEU=Gibt an, ob Sie das E-Mail-Dialogfeld ausblenden möchten.;
+                             ENU=Specifies if you want to hide email dialog.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=HideDialog }
 
     }

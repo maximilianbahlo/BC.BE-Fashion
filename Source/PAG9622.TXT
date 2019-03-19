@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,10 @@
     SourceTable=Table2000000172;
     DelayedInsert=No;
     PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       FieldType := FORMAT(FieldTypeGroup);
+                     END;
+
   }
   CONTROLS
   {
@@ -41,10 +45,19 @@
   }
   CODE
   {
+    VAR
+      FieldType@1000 : Text;
 
+    [Internal]
     PROCEDURE GetSelectedRecord@1(VAR TableFieldTypes@1000 : Record 2000000172);
     BEGIN
       CurrPage.SETSELECTIONFILTER(TableFieldTypes);
+    END;
+
+    [External]
+    PROCEDURE GetSelectedRecType@12() : Text;
+    BEGIN
+      EXIT(FieldType);
     END;
 
     BEGIN

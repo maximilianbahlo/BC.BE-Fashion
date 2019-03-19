@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -13,6 +13,14 @@
     SourceTable=Table9054;
     PageType=CardPart;
     RefreshOnActivate=Yes;
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             ReplayGettingStartedVisible := FALSE;
+             IF PermissionManager.SoftwareAsAService THEN
+               ReplayGettingStartedVisible := TRUE;
+           END;
+
     OnOpenPage=VAR
                  RoleCenterNotificationMgt@1000 : Codeunit 1430;
                BEGIN
@@ -25,9 +33,32 @@
                  SETFILTER("Due Date Filter",'<=%1',WORKDATE);
                  SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
                  SETFILTER("Due Next Week Filter",'%1..%2',CALCDATE('<1D>',WORKDATE),CALCDATE('<1W>',WORKDATE));
+                 SETRANGE("User ID Filter",USERID);
+
+                 ShowProductVideosActivities := TRUE;
 
                  RoleCenterNotificationMgt.ShowNotifications;
+
+                 IF PageNotifier.IsAvailable THEN BEGIN
+                   PageNotifier := PageNotifier.Create;
+                   PageNotifier.NotifyPageReady;
+                 END;
                END;
+
+    OnAfterGetRecord=BEGIN
+                       CalculateCueFieldValues;
+                       SetActivityGroupVisibility;
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                           PermissionManager@1001 : Codeunit 9002;
+                         BEGIN
+                           ReplayGettingStartedVisible := FALSE;
+                           IF PermissionManager.SoftwareAsAService THEN
+                             ReplayGettingStartedVisible := TRUE;
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
 
     ActionList=ACTIONS
     {
@@ -132,6 +163,7 @@
                                              ENU=Create Reminders...];
                                   ToolTipML=[DEU=Mahnt Ihre Debitoren wegen überfälliger Zahlungen.;
                                              ENU=Remind your customers of late payments.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Report 188;
                                   Image=CreateReminders }
                   { 26      ;0   ;Action    ;
@@ -139,6 +171,7 @@
                                              ENU=Create Finance Charge Memos...];
                                   ToolTipML=[DEU=Registriert Zinsrechnungen an Ihre Debitoren infolge überfälliger Zahlungen.;
                                              ENU=Issue finance charge memos to your customers as a consequence of late payment.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Report 191;
                                   Image=CreateFinanceChargememo }
                 }
@@ -179,11 +212,25 @@
                 }
                  }
 
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Konten mit der Kategorie "Kassenkontos" an.;
+                           ENU=Specifies the sum of the accounts that have the cash account category.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cash Accounts Balance";
+                Image=Cash;
+                DrillDownPageID=Chart of Accounts;
+                OnDrillDown=VAR
+                              ActivitiesMgt@1000 : Codeunit 1311;
+                            BEGIN
+                              ActivitiesMgt.DrillDownCalcCashAccountsBalances;
+                            END;
+                             }
+
     { 11  ;2   ;Field     ;
                 CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
                            ENU=Payment Reconciliation Journals];
-                ToolTipML=[DEU=Legt Buch.-Blätter fest, in denen unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abgestimmt werden können.;
-                           ENU=Specifies journals where you can reconcile unpaid documents automatically with their related bank transactions by importing bank a bank statement feed or file.];
+                ToolTipML=[DEU=Gibt ein Fenster zum automatischen Abstimmen unbezahlter Belege mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei an. Im Zahlungsabstimmungsbuch.-Blatt werden bei eingehenden oder ausgehenden Zahlungen bei Ihrer Bank automatisch oder halbautomatisch die dazugehörenden offenen Debitorenposten oder Kreditorenposten ausgeglichen. Sämtliche offenen Bankposten, die zu den ausgeglichenen Debitoren- oder Kreditorenposten gehören, werden geschlossen, wenn Sie die Aktion "Zahlungen buchen und Bankkonto abstimmen" wählen. Das bedeutet, dass das Bankkonto bei Zahlungen, die Sie mit dem Buch.-Blatt buchen, automatisch abgestimmt wird.;
+                           ENU=Specifies a window to reconcile unpaid documents automatically with their related bank transactions by importing a bank statement feed or file. In the payment reconciliation journal, incoming or outgoing payments on your bank are automatically, or semi-automatically, applied to their related open customer or vendor ledger entries. Any open bank account ledger entries related to the applied customer or vendor ledger entries will be closed when you choose the Post Payments and Reconcile Bank Account action. This means that the bank account is automatically reconciled for payments that you post with the journal.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Non-Applied Payments";
                 Image=Cash;
@@ -210,20 +257,38 @@
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl neuer eingehender Belege im Mandanten an. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of new incoming documents in the company. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="New Incoming Documents";
                 DrillDownPageID=Incoming Documents }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl genehmigter eingehender Belege im Mandanten an. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of approved incoming documents in the company. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Approved Incoming Documents";
                 DrillDownPageID=Incoming Documents }
 
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass eingehende Belegdatensätze durch den OCR-Dienst erstellt wurden.;
                            ENU=Specifies that incoming document records that have been created by the OCR service.];
+                ApplicationArea=#Advanced;
                 SourceExpr="OCR Completed";
                 DrillDownPageID=Incoming Documents }
+
+    { 35  ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
 
     { 18  ;1   ;Group     ;
                 CaptionML=[DEU=Neue Buch.-Blatteinträge;
@@ -250,9 +315,146 @@
                 }
                  }
 
+    { 33  ;1   ;Group     ;
+                CaptionML=[DEU=Produktvideos;
+                           ENU=Product Videos];
+                Visible=ShowProductVideosActivities;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 32      ;    ;Action    ;
+                                  CaptionML=[DEU=Produktvideos;
+                                             ENU=Product Videos];
+                                  ToolTipML=[DEU=Eine Liste der Videos zu Produktfunktionen anzeigen;
+                                             ENU=Open a list of videos that showcase some of the product capabilities.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 1470;
+                                  Image=TileVideo }
+                }
+                 }
+
+    { 31  ;1   ;Group     ;
+                CaptionML=[DEU=Erste Schritte;
+                           ENU=Get started];
+                Visible=ReplayGettingStartedVisible;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 27      ;    ;Action    ;
+                                  Name=ShowStartInMyCompany;
+                                  CaptionML=[DEU=Mit eigenen Daten probieren;
+                                             ENU=Try with my own data];
+                                  ToolTipML=[DEU=Richtet "Mein Unternehmen" mit den gewünschten Einstellungen ein. Wir zeigen Ihnen, wie es geht. Es ist ganz einfach.;
+                                             ENU=Set up My Company with the settings you choose. We'll show you how, it's easy.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Visible=FALSE;
+                                  Image=TileSettings;
+                                  OnAction=BEGIN
+                                             IF UserTours.IsAvailable AND O365GettingStartedMgt.AreUserToursEnabled THEN
+                                               UserTours.StartUserTour(O365GettingStartedMgt.GetChangeCompanyTourID);
+                                           END;
+                                            }
+                  { 30      ;    ;Action    ;
+                                  Name=ReplayGettingStarted;
+                                  CaptionML=[DEU=Erste Schritte wiedergeben;
+                                             ENU=Play Getting Started];
+                                  ToolTipML=[DEU=Zeigt die Anweisungen für die ersten Schritte erneut an.;
+                                             ENU=Show the Getting Started guide again.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileVideo;
+                                  OnAction=VAR
+                                             O365GettingStarted@1000 : Record 1309;
+                                           BEGIN
+                                             IF O365GettingStarted.GET(USERID,ClientTypeManagement.GetCurrentClientType) THEN BEGIN
+                                               O365GettingStarted."Tour in Progress" := FALSE;
+                                               O365GettingStarted."Current Page" := 1;
+                                               O365GettingStarted.MODIFY;
+                                               COMMIT;
+                                             END;
+
+                                             O365GettingStartedMgt.LaunchWizard(TRUE,FALSE);
+                                           END;
+                                            }
+                }
+                 }
+
   }
   CODE
   {
+    VAR
+      O365GettingStartedMgt@1002 : Codeunit 1309;
+      ClientTypeManagement@1077 : Codeunit 4;
+      PageNotifier@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      UserTours@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      ShowProductVideosActivities@1005 : Boolean;
+      HideNpsDialog@1006 : Boolean;
+      ReplayGettingStartedVisible@1001 : Boolean;
+      WhatIsNewTourVisible@1007 : Boolean;
+
+    LOCAL PROCEDURE CalculateCueFieldValues@1();
+    VAR
+      ActivitiesMgt@1000 : Codeunit 1311;
+    BEGIN
+      IF FIELDACTIVE("Cash Accounts Balance") THEN
+        "Cash Accounts Balance" := ActivitiesMgt.CalcCashAccountsBalances;
+    END;
+
+    LOCAL PROCEDURE SetActivityGroupVisibility@12();
+    VAR
+      ProductVideosActivitiesMgt@1000 : Codeunit 1345;
+    BEGIN
+      ShowProductVideosActivities := ProductVideosActivitiesMgt.IsActivitiesVisible;
+    END;
+
+    LOCAL PROCEDURE StartWhatIsNewTour@45(hasTourCompleted@1000 : Boolean);
+    VAR
+      O365UserTours@1001 : Record 1314;
+      TourID@1003 : Integer;
+    BEGIN
+      TourID := O365GettingStartedMgt.GetWhatIsNewTourID;
+
+      IF O365UserTours.AlreadyCompleted(TourID) THEN
+        EXIT;
+
+      IF NOT hasTourCompleted THEN BEGIN
+        UserTours.StartUserTour(TourID);
+        WhatIsNewTourVisible := TRUE;
+        EXIT;
+      END;
+
+      IF WhatIsNewTourVisible THEN BEGIN
+        O365UserTours.MarkAsCompleted(TourID);
+        WhatIsNewTourVisible := FALSE;
+      END;
+    END;
+
+    EVENT PageNotifier@1000::PageReady@9();
+    VAR
+      NetPromoterScoreMgt@1000 : Codeunit 1432;
+    BEGIN
+      NetPromoterScoreMgt.ShowNpsDialog;
+    END;
+
+    EVENT UserTours@1003::ShowTourWizard@15(hasTourCompleted@1000 : Boolean);
+    VAR
+      NetPromoterScoreMgt@1001 : Codeunit 1432;
+    BEGIN
+      IF O365GettingStartedMgt.IsGettingStartedSupported THEN
+        IF O365GettingStartedMgt.LaunchWizard(FALSE,hasTourCompleted) THEN
+          EXIT;
+
+      IF (NOT hasTourCompleted) AND (NOT HideNpsDialog) THEN
+        IF NetPromoterScoreMgt.ShowNpsDialog THEN BEGIN
+          HideNpsDialog := TRUE;
+          EXIT;
+        END;
+
+      StartWhatIsNewTour(hasTourCompleted);
+    END;
+
+    EVENT UserTours@1003::IsTourInProgressResultReady@16(isInProgress@1000 : Boolean);
+    BEGIN
+    END;
 
     BEGIN
     END.

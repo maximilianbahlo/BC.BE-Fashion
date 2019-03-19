@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetEntryID@2(VAR EntryID@1001 : Text) : Boolean;
     VAR
       InStrm@1000 : InStream;
@@ -58,6 +59,7 @@
       EXIT("Outlook Entry ID".HASVALUE);
     END;
 
+    [Internal]
     PROCEDURE PutEntryID@7(EntryID@1000 : Text;OEntryIDHash@1002 : Text[32]) : Boolean;
     BEGIN
       "Outlook Entry ID Hash" := OEntryIDHash;
@@ -66,6 +68,7 @@
       EXIT("Outlook Entry ID".HASVALUE);
     END;
 
+    [Internal]
     PROCEDURE InsertOSynchLink@12(UserID@1005 : Code[50];EntryID@1000 : Text;RecRef@1001 : RecordRef;OEntryIDHash@1006 : Text[32]);
     VAR
       RecID@1004 : RecordID;

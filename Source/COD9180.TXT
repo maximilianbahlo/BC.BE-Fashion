@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -34,9 +34,10 @@
       Optional5Tok@1012 : TextConst '@@@=OPTIONAL5;DEU=OPTIONAL5;ENU=OPTIONAL5';
       AggregationTxt@1016 : TextConst 'DEU=Kein,Anzahl,Summe,Min,Max,Durchschn;ENU=None,Count,Sum,Min,Max,Avg';
 
+    [Internal]
     PROCEDURE RetrieveXML@2(VAR Chart@1003 : Record 2000000078;VAR TempGenericChartSetup@1007 : TEMPORARY Record 9180;VAR TempGenericChartYAxis@1008 : TEMPORARY Record 9182;VAR TempGenericChartCaptionsBuf@1004 : TEMPORARY Record 9185;VAR TempGenericChartMemoBuf@1001 : TEMPORARY Record 9186;VAR TempGenericChartFilter@1009 : TEMPORARY Record 9181);
     VAR
-      chartBuilder@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
+      chartBuilder@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
       i@1006 : Integer;
       FilterText@1002 : Text[250];
       CaptionCode@1005 : Code[10];
@@ -120,11 +121,12 @@
       END;
     END;
 
-    PROCEDURE FillChartHelper@6(VAR chartBuilder@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";TempGenericChartSetup@1002 : TEMPORARY Record 9180;VAR TempGenericChartYAxis@1012 : TEMPORARY Record 9182;VAR TempGenericChartFilter@1000 : TEMPORARY Record 9181;VAR TempGenericChartCaptionsBuf@1001 : TEMPORARY Record 9185;VAR TempGenericChartMemoBuf@1005 : TEMPORARY Record 9186);
+    [Internal]
+    PROCEDURE FillChartHelper@6(VAR chartBuilder@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";TempGenericChartSetup@1002 : TEMPORARY Record 9180;VAR TempGenericChartYAxis@1012 : TEMPORARY Record 9182;VAR TempGenericChartFilter@1000 : TEMPORARY Record 9181;VAR TempGenericChartCaptionsBuf@1001 : TEMPORARY Record 9185;VAR TempGenericChartMemoBuf@1005 : TEMPORARY Record 9186);
     VAR
-      DataMeasureType@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType";
-      DataAggregationType@1006 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataAggregationType";
-      MultilanguageText@1011 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText";
+      DataMeasureType@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType";
+      DataAggregationType@1006 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataAggregationType";
+      MultilanguageText@1011 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText";
       CaptionCode@1007 : Code[10];
     BEGIN
       ValidateChart(TempGenericChartSetup,TempGenericChartYAxis,TempGenericChartFilter);
@@ -194,9 +196,10 @@
           UNTIL NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE SaveChanges@8(VAR Chart@1001 : Record 2000000078;TempGenericChartSetup@1004 : TEMPORARY Record 9180;VAR TempGenericChartYAxis@1003 : TEMPORARY Record 9182;VAR TempGenericChartFilter@1013 : TEMPORARY Record 9181;VAR TempGenericChartCaptionsBuf@1002 : TEMPORARY Record 9185;VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186);
     VAR
-      chartBuilder@1008 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
+      chartBuilder@1008 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
       OutStream@1006 : OutStream;
     BEGIN
       chartBuilder := chartBuilder.Empty;
@@ -208,6 +211,7 @@
       CLEAR(chartBuilder);
     END;
 
+    [Internal]
     PROCEDURE LookUpObjectId@11(ObjType@1001 : ' ,Table,Query';VAR ObjID@1000 : Integer;VAR ObjName@1003 : Text[50]);
     VAR
       AllObjWithCaption@1002 : Record 2000000058;
@@ -219,6 +223,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ValidateObjectID@12(ObjType@1001 : ' ,Table,Query';VAR ObjID@1000 : Integer;VAR ObjName@1002 : Text[50]);
     VAR
       AllObjWithCaption@1003 : Record 2000000058;
@@ -234,6 +239,7 @@
         ObjName := AllObjWithCaption."Object Name";
     END;
 
+    [Internal]
     PROCEDURE ValidateFieldColumn@1(TempGenericChartSetup@1008 : TEMPORARY Record 9180;VAR FieldColumnNo@1005 : Integer;FieldColumnName@1000 : Text[80];VAR FieldCaption@1007 : Text[250];Category@1006 : Integer;FilteringLookup@1009 : Boolean;VAR Aggregation@1002 : 'None,Count,Sum,Min,Max,Avg');
     VAR
       Field@1004 : Record 2000000041;
@@ -271,6 +277,7 @@
       FieldCaption := FieldColumnName;
     END;
 
+    [Internal]
     PROCEDURE RetrieveFieldColumn@15(TempGenericChartSetup@1003 : TEMPORARY Record 9180;VAR No@1005 : Integer;VAR Name@1006 : Text[80];VAR Capt@1008 : Text[250];Category@1007 : Integer;FilteringLookup@1009 : Boolean);
     VAR
       Field@1002 : Record 2000000041;
@@ -302,6 +309,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RetrieveFieldColumnIDFromName@19(ObjType@1003 : ' ,Table,Query';ObjID@1002 : Integer;VAR No@1001 : Integer;Name@1000 : Text[50]);
     VAR
       Field@1004 : Record 2000000041;
@@ -327,6 +335,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SetObjTypeRange@13(ObjType@1000 : ' ,Table,Query';VAR AllObjWithCaption@1001 : Record 2000000058);
     BEGIN
       CLEAR(AllObjWithCaption);
@@ -338,7 +347,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE ChartType2GraphType@3(DataMeasureType@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType") : Integer;
+    LOCAL PROCEDURE ChartType2GraphType@3(DataMeasureType@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.DataMeasureType") : Integer;
     VAR
       i@1000 : Integer;
     BEGIN
@@ -430,10 +439,11 @@
       EXIT(Operator);
     END;
 
+    [Internal]
     PROCEDURE GetQueryColumnList@37(VAR TempGenericChartQueryColumn@1000 : TEMPORARY Record 9183;ObjID@1017 : Integer;ColFilter@1020 : Integer;FilteringLookup@1001 : Boolean);
     VAR
       ObjectMetadata@1013 : Record 2000000071;
-      metaData@1016 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";
+      metaData@1016 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";
       inStream@1014 : InStream;
     BEGIN
       // Colfilter: = 0: All, 1: Only text etc (X- and Z-Axis), 2: Only decimal and integer (Y-axis)
@@ -496,10 +506,10 @@
       END;
     END;
 
-    LOCAL PROCEDURE LoadQueryColumns@16(VAR MetaData@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";VAR TempGenericChartQueryColumn@1001 : TEMPORARY Record 9183;ObjID@1004 : Integer;FieldTypeFilter@1008 : Integer;FilteringLookup@1006 : Boolean);
+    LOCAL PROCEDURE LoadQueryColumns@16(VAR MetaData@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";VAR TempGenericChartQueryColumn@1001 : TEMPORARY Record 9183;ObjID@1004 : Integer;FieldTypeFilter@1008 : Integer;FilteringLookup@1006 : Boolean);
     VAR
       FieldParam@1009 : Record 2000000041;
-      queryField@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
+      queryField@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
       i@1003 : Integer;
       j@1005 : Integer;
       InclInColumns@1007 : Boolean;
@@ -530,6 +540,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CopyChart@5(VAR SourceChart@1000 : Record 2000000078;TargetChartID@1001 : Code[20];TargetChartTitle@1002 : Text[50]);
     VAR
       TargetChart@1003 : Record 2000000078;
@@ -544,7 +555,7 @@
       TargetChart.INSERT(TRUE);
     END;
 
-    LOCAL PROCEDURE GetChartBuilder@10(VAR Chart@1000 : Record 2000000078;VAR chartBuilder@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder") : Boolean;
+    LOCAL PROCEDURE GetChartBuilder@10(VAR Chart@1000 : Record 2000000078;VAR chartBuilder@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder") : Boolean;
     VAR
       InStream@1002 : InStream;
     BEGIN
@@ -556,6 +567,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE BuildFilterText@17(VAR FilterText@1000 : Text[250];Inp@1001 : Text[100]);
     BEGIN
       IF FilterText <> '' THEN
@@ -579,21 +591,24 @@
         FText := PADSTR(FText,MAXSTRLEN(FText),'.');
     END;
 
+    [External]
     PROCEDURE FinalizeFilterText@9(VAR InTxt@1000 : Text[250]);
     BEGIN
       IF InTxt = '' THEN
         InTxt := Text002;
     END;
 
+    [Internal]
     PROCEDURE GetDescription@7(Chart@1000 : Record 2000000078) : Text;
     VAR
-      chartBuilder@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
+      chartBuilder@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
     BEGIN
       IF NOT GetChartBuilder(Chart,chartBuilder) THEN
         EXIT('');
       EXIT(chartBuilder.Description);
     END;
 
+    [Internal]
     PROCEDURE ChartCustomization@20(VAR TempChart@1000 : TEMPORARY Record 2000000078) : Boolean;
     BEGIN
       TempChart.INSERT;
@@ -606,7 +621,7 @@
 
     LOCAL PROCEDURE NoOfMeasuresApplied@32(VAR TempChart@1000 : Record 2000000078) : Integer;
     VAR
-      chartBuilder@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
+      chartBuilder@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";
     BEGIN
       IF NOT GetChartBuilder(TempChart,chartBuilder) THEN
         EXIT(0);
@@ -688,7 +703,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE BuildTempGenericChartFilter@29(TempGenericChartSetup@1001 : TEMPORARY Record 9180;VAR TempGenericChartFilter@1000 : TEMPORARY Record 9181;VAR chartBuilder@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";VAR FilterText@1004 : Text[250]);
+    LOCAL PROCEDURE BuildTempGenericChartFilter@29(TempGenericChartSetup@1001 : TEMPORARY Record 9180;VAR TempGenericChartFilter@1000 : TEMPORARY Record 9181;VAR chartBuilder@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartBuilder";VAR FilterText@1004 : Text[250]);
     VAR
       i@1002 : Integer;
     BEGIN
@@ -765,6 +780,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE CheckSourceTypeID@25(TempGenericChartSetup@1000 : TEMPORARY Record 9180;CheckSourceID@1001 : Boolean);
     BEGIN
       WITH TempGenericChartSetup DO BEGIN
@@ -776,6 +792,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetQueryCountColumnName@33(VAR TempGenericChartSetup@1000 : TEMPORARY Record 9180) : Text[50];
     VAR
       TempGenericChartQueryColumn@1001 : TEMPORARY Record 9183;
@@ -789,6 +806,7 @@
       EXIT(TempGenericChartQueryColumn."Column Name");
     END;
 
+    [Internal]
     PROCEDURE CheckDataTypeAggregationCompliance@34(TempGenericChartSetup@1002 : TEMPORARY Record 9180;ColumnName@1000 : Text[50];Aggregation@1001 : 'None,Count,Sum,Min,Max,Avg');
     VAR
       TempGenericChartQueryColumn@1003 : TEMPORARY Record 9183;
@@ -816,6 +834,7 @@
         ERROR(Text005,SELECTSTR(Aggregation + 1,AggregationTxt));
     END;
 
+    [External]
     PROCEDURE TextMLAssistEdit@36(VAR TempGenericChartCaptionsBuf@1000 : TEMPORARY Record 9185;CaptionCode@1003 : Code[10]) : Text[250];
     VAR
       GenericChartTextEditor@1002 : Page 9185;
@@ -823,6 +842,7 @@
       EXIT(GenericChartTextEditor.AssistEdit(TempGenericChartCaptionsBuf,CaptionCode))
     END;
 
+    [External]
     PROCEDURE MemoMLAssistEdit@48(VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186;MemoCode@1003 : Code[10]) : Text;
     VAR
       GenericChartMemoEditor@1002 : Page 9189;
@@ -830,7 +850,7 @@
       EXIT(GenericChartMemoEditor.AssistEdit(TempGenericChartMemoBuf,MemoCode))
     END;
 
-    LOCAL PROCEDURE BuildMultilanguageText@38(VAR TempGenericChartCaptionsBuf@1000 : TEMPORARY Record 9185;CaptionCode@1004 : Code[10];VAR MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
+    LOCAL PROCEDURE BuildMultilanguageText@38(VAR TempGenericChartCaptionsBuf@1000 : TEMPORARY Record 9185;CaptionCode@1004 : Code[10];VAR MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
     VAR
       Language@1003 : Record 8;
     BEGIN
@@ -845,7 +865,7 @@
       TempGenericChartCaptionsBuf.SETRANGE(Code)
     END;
 
-    LOCAL PROCEDURE BuildCaptionBuf@49(VAR TempGenericChartCaptionsBuf@1000 : TEMPORARY Record 9185;CaptionCode@1004 : Code[10];MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
+    LOCAL PROCEDURE BuildCaptionBuf@49(VAR TempGenericChartCaptionsBuf@1000 : TEMPORARY Record 9185;CaptionCode@1004 : Code[10];MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
     VAR
       Language@1006 : Record 8;
       Index@1005 : Integer;
@@ -864,7 +884,7 @@
       TempGenericChartCaptionsBuf.SETRANGE(Code)
     END;
 
-    LOCAL PROCEDURE BuildMemoMultilanguageText@52(VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186;MemoCode@1004 : Code[10];VAR MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
+    LOCAL PROCEDURE BuildMemoMultilanguageText@52(VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186;MemoCode@1004 : Code[10];VAR MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
     VAR
       Language@1002 : Record 8;
     BEGIN
@@ -879,7 +899,7 @@
       TempGenericChartMemoBuf.SETRANGE(Code)
     END;
 
-    LOCAL PROCEDURE BuildMemoBuf@50(VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186;MemoCode@1004 : Code[10];MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
+    LOCAL PROCEDURE BuildMemoBuf@50(VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186;MemoCode@1004 : Code[10];MultilanguageText@1001 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartMultiLanguageText");
     VAR
       Language@1006 : Record 8;
       Index@1005 : Integer;
@@ -898,6 +918,7 @@
       TempGenericChartMemoBuf.SETRANGE(Code);
     END;
 
+    [External]
     PROCEDURE GetUserLanguage@22() : Code[10];
     VAR
       Language@1000 : Record 8;
@@ -905,16 +926,19 @@
       EXIT(Language.GetUserLanguage)
     END;
 
+    [External]
     PROCEDURE DescriptionCode@39() : Code[10];
     BEGIN
       EXIT(DescriptionTok)
     END;
 
+    [External]
     PROCEDURE XAxisTitleCode@40() : Code[10];
     BEGIN
       EXIT(XAxisTitleTok)
     END;
 
+    [External]
     PROCEDURE YAxisTitleCode@41() : Code[10];
     BEGIN
       EXIT(YAxisTitleTok)
@@ -925,41 +949,49 @@
       EXIT(ZAxisTitleTok)
     END;
 
+    [External]
     PROCEDURE XAxisCaptionCode@53() : Code[10];
     BEGIN
       EXIT(XAxisCaptionTok)
     END;
 
+    [External]
     PROCEDURE ZAxisCaptionCode@51() : Code[10];
     BEGIN
       EXIT(ZAxisCaptionTok)
     END;
 
+    [External]
     PROCEDURE RequiredMeasureCode@42() : Code[10];
     BEGIN
       EXIT(RequiredTok)
     END;
 
+    [External]
     PROCEDURE OptionalMeasure1Code@47() : Code[10];
     BEGIN
       EXIT(Optional1Tok)
     END;
 
+    [External]
     PROCEDURE OptionalMeasure2Code@46() : Code[10];
     BEGIN
       EXIT(Optional2Tok)
     END;
 
+    [External]
     PROCEDURE OptionalMeasure3Code@45() : Code[10];
     BEGIN
       EXIT(Optional3Tok)
     END;
 
+    [External]
     PROCEDURE OptionalMeasure4Code@44() : Code[10];
     BEGIN
       EXIT(Optional4Tok)
     END;
 
+    [External]
     PROCEDURE OptionalMeasure5Code@43() : Code[10];
     BEGIN
       EXIT(Optional5Tok)

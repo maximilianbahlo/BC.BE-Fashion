@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,FN9.02,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
       UserIsNotWhseEmployeeAtWMSLocationErr@1010 : TextConst '@@@=%1: USERID;DEU=Sie müssen zuerst Benutzer %1 als Lagermitarbeiter an einem Lagerplatz mit der Einstellung "Lagerplatz notwendig" einrichten.;ENU=You must first set up user %1 as a warehouse employee at a location with the Bin Mandatory setting.';
       DefaultLocationNotDirectedPutawayPickErr@1024 : TextConst '@@@=%1: USERID;DEU=Sie müssen einen Lagerplatz mit der Einstellung "Gesteuerte Einlag. u. Kommiss." einrichten und ihn Benutzer %1 zuweisen.;ENU=You must set up a location with the Directed Put-away and Pick setting and assign it to user %1.';
 
+    [External]
     PROCEDURE CreateWhseJnlLine@1(ItemJnlLine@1000 : Record 83;ItemJnlTemplateType@1002 : Option;VAR WhseJnlLine@1001 : Record 7311;ToTransfer@1003 : Boolean) : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
@@ -57,139 +58,29 @@
         IF ToTransfer THEN
           "Location Code" := "New Location Code";
         GetLocation("Location Code");
-
-        WhseJnlLine.INIT;
-        WhseJnlLine."Journal Template Name" := "Journal Template Name";
-        WhseJnlLine."Journal Batch Name" := "Journal Batch Name";
-        WhseJnlLine."Location Code" := "Location Code";
-        WhseJnlLine."Item No." := "Item No.";
-        WhseJnlLine."Registering Date" := "Posting Date";
-        WhseJnlLine."User ID" := USERID;
-        WhseJnlLine."Variant Code" := "Variant Code";
-
-        // Fashion WHS...
-        WhseJnlLine.EAN := "EAN-Code";
-        WhseJnlLine."Vendor Item No." := "Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := "Item Category Code";
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        // ...Fashion WHS
-
-        IF (("Entry Type" IN
-             ["Entry Type"::Purchase,"Entry Type"::"Positive Adjmt.","Entry Type"::"Assembly Output"]) AND
-            (Quantity > 0)) OR
-           (("Entry Type" IN
-             ["Entry Type"::Sale,"Entry Type"::"Negative Adjmt.","Entry Type"::"Assembly Consumption"]) AND
-            (Quantity < 0)) OR
-           ToTransfer
-        THEN BEGIN
-          IF "Entry Type" = "Entry Type"::Transfer THEN
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::Movement
-          ELSE
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
-          IF Location."Directed Put-away and Pick" THEN
-            IF "Entry Type" IN ["Entry Type"::"Assembly Output","Entry Type"::"Assembly Consumption"] THEN
-              WhseJnlLine."To Bin Code" := "Bin Code"
-            ELSE
-              WhseJnlLine."To Bin Code" := GetWhseJnlLineBinCode("Source Code","Bin Code",Location."Adjustment Bin Code")
-          ELSE
-            IF ToTransfer THEN
-              WhseJnlLine."To Bin Code" := "New Bin Code"
-            ELSE
-              WhseJnlLine."To Bin Code" := "Bin Code";
-          GetBin("Location Code",WhseJnlLine."To Bin Code");
-          WhseJnlLine."To Zone Code" := Bin."Zone Code";
-        END ELSE
-          IF (("Entry Type" IN
-               ["Entry Type"::Purchase,"Entry Type"::"Positive Adjmt.","Entry Type"::"Assembly Output"]) AND
-              (Quantity < 0)) OR
-             (("Entry Type" IN
-               ["Entry Type"::Sale,"Entry Type"::"Negative Adjmt.","Entry Type"::"Assembly Consumption"]) AND
-              (Quantity > 0)) OR
-             (("Entry Type" = "Entry Type"::Transfer) AND (NOT ToTransfer))
-          THEN BEGIN
-            IF "Entry Type" = "Entry Type"::Transfer THEN
-              WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::Movement
-            ELSE
-              WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
-            IF Location."Directed Put-away and Pick" THEN
-              IF "Entry Type" IN ["Entry Type"::"Assembly Output","Entry Type"::"Assembly Consumption"] THEN
-                WhseJnlLine."From Bin Code" := "Bin Code"
-              ELSE
-                WhseJnlLine."From Bin Code" := GetWhseJnlLineBinCode("Source Code","Bin Code",Location."Adjustment Bin Code")
-            ELSE
-              WhseJnlLine."From Bin Code" := "Bin Code";
-
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-
-              GetBin("Location Code",WhseJnlLine."From Bin Code");
-              WhseJnlLine."From Zone Code" := Bin."Zone Code";
-              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
-
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
-
-          END ELSE
-            IF "Phys. Inventory" AND (Quantity = 0) AND ("Invoiced Quantity" = 0) THEN BEGIN
-              WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
-              IF Location."Directed Put-away and Pick" THEN
-                WhseJnlLine."To Bin Code" := Location."Adjustment Bin Code"
-              ELSE
-                WhseJnlLine."To Bin Code" := "Bin Code";
-              GetBin("Location Code",WhseJnlLine."To Bin Code");
-              WhseJnlLine."To Zone Code" := Bin."Zone Code";
-            END;
-        IF Location."Directed Put-away and Pick" THEN BEGIN
-          WhseJnlLine.Quantity := ROUND("Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
-          WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
-          WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-        END ELSE BEGIN
-          WhseJnlLine.Quantity := "Quantity (Base)";
-          WhseJnlLine."Unit of Measure Code" := GetBaseUOM("Item No.");
-          WhseJnlLine."Qty. per Unit of Measure" := 1;
-        END;
-        WhseJnlLine."Qty. (Base)" := "Quantity (Base)";
-        WhseJnlLine."Qty. (Absolute)" := ABS(WhseJnlLine.Quantity);
-        WhseJnlLine."Qty. (Absolute, Base)" := ABS("Quantity (Base)");
+        InitWhseJnlLine(ItemJnlLine,WhseJnlLine,"Quantity (Base)");
+        SetZoneAndBins(ItemJnlLine,WhseJnlLine,ToTransfer);
         IF ("Journal Template Name" <> '') AND ("Journal Batch Name" <> '') THEN BEGIN
-          WhseJnlLine."Source Type" := DATABASE::"Item Journal Line";
-          WhseJnlLine."Source Subtype" := ItemJnlTemplateType;
+          WhseJnlLine.SetSource(DATABASE::"Item Journal Line",ItemJnlTemplateType,"Document No.","Line No.",0);
           WhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(WhseJnlLine."Source Type",WhseJnlLine."Source Subtype");
-          WhseJnlLine."Source No." := "Document No.";
-          WhseJnlLine."Source Line No." := "Line No.";
         END ELSE
           IF "Job No." <> '' THEN BEGIN
-            WhseJnlLine."Source Type" := DATABASE::"Job Journal Line";
-            WhseJnlLine."Source Subtype" := ItemJnlTemplateType;
+            WhseJnlLine.SetSource(DATABASE::"Job Journal Line",ItemJnlTemplateType,"Document No.","Line No.",0);
             WhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(WhseJnlLine."Source Type",WhseJnlLine."Source Subtype");
-            WhseJnlLine."Source No." := "Document No.";
-            WhseJnlLine."Source Line No." := "Line No.";
           END;
-        WhseJnlLine."Source Code" := "Source Code";
-        WhseJnlLine."Reason Code" := "Reason Code";
-        WhseJnlLine."Registering No. Series" := "Posting No. Series";
         WhseJnlLine."Whse. Document Type" := WhseJnlLine."Whse. Document Type"::" ";
         IF "Job No." = '' THEN
           WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Item Journal"
         ELSE
           WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Job Journal";
         WhseJnlLine."Reference No." := "Document No.";
-        IF Location."Directed Put-away and Pick" THEN
-          CalcCubageAndWeight(
-            "Item No.","Unit of Measure Code",WhseJnlLine."Qty. (Absolute)",
-            WhseJnlLine.Cubage,WhseJnlLine.Weight);
-        WhseJnlLine."Registering No. Series" := "Posting No. Series";
         TransferWhseItemTrkg(WhseJnlLine,ItemJnlLine);
         WhseJnlLine.Description := Description;
         EXIT(TRUE);
       END;
     END;
 
+    [External]
     PROCEDURE CreateWhseJnlLineFromOutputJnl@5(ItemJnlLine@1000 : Record 83;VAR WhseJnlLine@1001 : Record 7311) : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
@@ -198,96 +89,21 @@
         THEN
           EXIT(FALSE);
 
-        GetLocation("Location Code");
-        WhseJnlLine.INIT;
-        WhseJnlLine."Journal Template Name" := "Journal Template Name";
-        WhseJnlLine."Journal Batch Name" := "Journal Batch Name";
-        WhseJnlLine."Location Code" := "Location Code";
-        WhseJnlLine."Item No." := "Item No.";
-        WhseJnlLine."Registering Date" := "Posting Date";
-        WhseJnlLine."User ID" := USERID;
-        WhseJnlLine."Variant Code" := "Variant Code";
-
-        // Fashion WHS...
-        WhseJnlLine.EAN := "EAN-Code";
-        WhseJnlLine."Vendor Item No." := "Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := "Item Category Code";
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        // ...Fashion WHS
-
-        IF "Output Quantity" >= 0 THEN BEGIN
-          WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
-          WhseJnlLine."To Bin Code" := "Bin Code";
-
-          // Fashion WHS...
-          // IF Location."Directed Put-away and Pick" THEN BEGIN
-          // ...Fashion WHS
-            GetBin("Location Code",WhseJnlLine."To Bin Code");
-            WhseJnlLine."To Zone Code" := Bin."Zone Code";
-
-          // Fashion WHS...
-          // END;
-          // ...Fashion WHS
-        END ELSE BEGIN
-          WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
-          WhseJnlLine."From Bin Code" := "Bin Code";
-
-          // Fashion WHS...
-          // IF Location."Directed Put-away and Pick" THEN BEGIN
-          // ...Fashion WHS
-
-            GetBin("Location Code",WhseJnlLine."From Bin Code");
-            WhseJnlLine."From Zone Code" := Bin."Zone Code";
-
-          // Fashion WHS...
-          // END;
-          // ...Fashion WHS
-        END;
-        IF "Qty. per Unit of Measure" = 0 THEN
-          "Qty. per Unit of Measure" := 1;
-        IF Location."Directed Put-away and Pick" THEN BEGIN
-          WhseJnlLine.Quantity := ROUND("Output Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
-          WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
-          WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-        END ELSE BEGIN
-          WhseJnlLine.Quantity := "Output Quantity (Base)";
-          WhseJnlLine."Unit of Measure Code" := GetBaseUOM("Item No.");
-          WhseJnlLine."Qty. per Unit of Measure" := 1;
-        END;
-        WhseJnlLine."Qty. (Base)" := "Output Quantity (Base)";
-        WhseJnlLine."Qty. (Absolute)" := ABS(WhseJnlLine.Quantity);
-        WhseJnlLine."Qty. (Absolute, Base)" := ABS("Output Quantity (Base)");
-
-        WhseJnlLine."Source Type" := DATABASE::"Item Journal Line";
-        WhseJnlLine."Source Subtype" := 5; // Output Journal
-        WhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(WhseJnlLine."Source Type",WhseJnlLine."Source Subtype");
         TESTFIELD("Order Type","Order Type"::Production);
-        WhseJnlLine."Source No." := "Order No.";
-        WhseJnlLine."Source Line No." := "Order Line No.";
-        WhseJnlLine."Source Code" := "Source Code";
-        WhseJnlLine."Reason Code" := "Reason Code";
-        WhseJnlLine."Registering No. Series" := "Posting No. Series";
-        WhseJnlLine."Whse. Document Type" := WhseJnlLine."Whse. Document Type"::Production;
-        WhseJnlLine."Whse. Document No." := "Order No.";
-        WhseJnlLine."Whse. Document Line No." := "Order Line No.";
+        GetLocation("Location Code");
+        InitWhseJnlLine(ItemJnlLine,WhseJnlLine,"Output Quantity (Base)");
+        SetZoneAndBinsForOutput(ItemJnlLine,WhseJnlLine);
+        WhseJnlLine.SetSource(DATABASE::"Item Journal Line",5,"Order No.","Order Line No.",0); // Output Journal
+        WhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(WhseJnlLine."Source Type",WhseJnlLine."Source Subtype");
+        WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Production,"Order No.","Order Line No.");
         WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Prod.";
         WhseJnlLine."Reference No." := "Order No.";
-        IF Location."Directed Put-away and Pick" THEN
-          CalcCubageAndWeight(
-            "Item No.","Unit of Measure Code",WhseJnlLine."Qty. (Absolute)",
-            WhseJnlLine.Cubage,WhseJnlLine.Weight);
         TransferWhseItemTrkg(WhseJnlLine,ItemJnlLine);
       END;
     END;
 
+    [External]
     PROCEDURE CreateWhseJnlLineFromConsumJnl@18(ItemJnlLine@1000 : Record 83;VAR WhseJnlLine@1001 : Record 7311) : Boolean;
-    VAR
-      ProdOrderCompLine@1004 : Record 5407;
-      SourceLineFound@1002 : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         IF Adjustment OR
@@ -295,127 +111,20 @@
         THEN
           EXIT(FALSE);
 
-        GetLocation("Location Code");
-        WhseJnlLine.INIT;
-        WhseJnlLine."Journal Template Name" := "Journal Template Name";
-        WhseJnlLine."Journal Batch Name" := "Journal Batch Name";
-        WhseJnlLine."Location Code" := "Location Code";
-        WhseJnlLine."Item No." := "Item No.";
-        WhseJnlLine."Registering Date" := "Posting Date";
-        WhseJnlLine."User ID" := USERID;
-        WhseJnlLine."Variant Code" := "Variant Code";
-
-        // Fashion WHS...
-        WhseJnlLine.EAN := "EAN-Code";
-        WhseJnlLine."Vendor Item No." := "Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := "Item Category Code";
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        // ...Fashion WHS
-
         TESTFIELD("Order Type","Order Type"::Production);
-        SourceLineFound := GetProdOrderCompLine(ProdOrderCompLine,ProdOrderCompLine.Status::Released,
-            "Order No.","Order Line No.","Prod. Order Comp. Line No.");
-        IF SourceLineFound THEN BEGIN
-          IF Quantity > 0 THEN BEGIN
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
-            WhseJnlLine."From Bin Code" := "Bin Code";
-            IF Location."Bin Mandatory" AND Location."Require Pick" AND Location."Require Shipment" THEN BEGIN
-              IF (ProdOrderCompLine."Planning Level Code" = 0) AND
-                 ((ProdOrderCompLine."Flushing Method" = ProdOrderCompLine."Flushing Method"::Manual) OR
-                  (ProdOrderCompLine."Flushing Method" = ProdOrderCompLine."Flushing Method"::"Pick + Backward") OR
-                  ((ProdOrderCompLine."Flushing Method" = ProdOrderCompLine."Flushing Method"::"Pick + Forward") AND
-                   (ProdOrderCompLine."Routing Link Code" <> '')))
-              THEN
-                IF ProdOrderCompLine."Qty. Picked (Base)" < "Quantity (Base)" THEN
-                  ProdOrderCompLine.FIELDERROR("Qty. Picked (Base)");
-              GetBin("Location Code",WhseJnlLine."From Bin Code");
-              WhseJnlLine."From Zone Code" := Bin."Zone Code";
-              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
-            END;
-          END ELSE BEGIN
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
-            WhseJnlLine."To Bin Code" := "Bin Code";
-
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-
-              GetBin("Location Code",WhseJnlLine."To Bin Code");
-              WhseJnlLine."To Zone Code" := Bin."Zone Code";
-
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
-          END;
-        END ELSE
-          IF Quantity > 0 THEN BEGIN
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
-            WhseJnlLine."From Bin Code" := "Bin Code";
-
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-
-              GetBin("Location Code",WhseJnlLine."From Bin Code");
-              WhseJnlLine."From Zone Code" := Bin."Zone Code";
-              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
-
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
-          END ELSE BEGIN
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
-            WhseJnlLine."To Bin Code" := "Bin Code";
-
-            // Fashion WHS...
-            // IF Location."Directed Put-away and Pick" THEN BEGIN
-            // ...Fashion WHS
-
-              GetBin("Location Code",WhseJnlLine."To Bin Code");
-              WhseJnlLine."To Zone Code" := Bin."Zone Code";
-
-            // Fashion WHS...
-            // END;
-            // ...Fashion WHS
-          END;
-        IF Location."Directed Put-away and Pick" THEN BEGIN
-          WhseJnlLine.Quantity := ROUND("Quantity (Base)" / "Qty. per Unit of Measure",0.00001);
-          WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
-          WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-        END ELSE BEGIN
-          WhseJnlLine.Quantity := "Quantity (Base)";
-          WhseJnlLine."Unit of Measure Code" := GetBaseUOM("Item No.");
-          WhseJnlLine."Qty. per Unit of Measure" := 1;
-        END;
-        WhseJnlLine."Qty. (Base)" := "Quantity (Base)";
-        WhseJnlLine."Qty. (Absolute)" := ABS(WhseJnlLine.Quantity);
-        WhseJnlLine."Qty. (Absolute, Base)" := ABS("Quantity (Base)");
-        WhseJnlLine."Source Type" := DATABASE::"Item Journal Line";
-        WhseJnlLine."Source Subtype" := 4; // Consumption Journal
+        GetLocation("Location Code");
+        InitWhseJnlLine(ItemJnlLine,WhseJnlLine,"Quantity (Base)");
+        SetZoneAndBinsForConsumption(ItemJnlLine,WhseJnlLine);
+        WhseJnlLine.SetSource(DATABASE::"Item Journal Line",4,"Order No.","Order Line No.","Prod. Order Comp. Line No."); // Consumption Journal
         WhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(WhseJnlLine."Source Type",WhseJnlLine."Source Subtype");
-        WhseJnlLine."Source No." := "Order No.";
-        WhseJnlLine."Source Line No." := "Order Line No.";
-        WhseJnlLine."Source Subline No." := "Prod. Order Comp. Line No.";
-        WhseJnlLine."Source Code" := "Source Code";
-        WhseJnlLine."Reason Code" := "Reason Code";
-        WhseJnlLine."Registering No. Series" := "Posting No. Series";
-        WhseJnlLine."Whse. Document Type" := WhseJnlLine."Whse. Document Type"::Production;
-        WhseJnlLine."Whse. Document No." := "Order No.";
-        WhseJnlLine."Whse. Document Line No." := "Order Line No.";
+        WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Production,"Order No.","Order Line No.");
         WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Prod.";
         WhseJnlLine."Reference No." := "Order No.";
-        IF Location."Directed Put-away and Pick" THEN
-          CalcCubageAndWeight(
-            "Item No.","Unit of Measure Code",WhseJnlLine."Qty. (Absolute)",
-            WhseJnlLine.Cubage,WhseJnlLine.Weight);
         TransferWhseItemTrkg(WhseJnlLine,ItemJnlLine);
       END;
     END;
 
+    [External]
     PROCEDURE CheckWhseJnlLine@2(VAR WhseJnlLine@1000 : Record 7311;SourceJnl@1001 : ' ,ItemJnl,OutputJnl,ConsumpJnl,WhseJnl';DecreaseQtyBase@1002 : Decimal;ToTransfer@1004 : Boolean);
     VAR
       BinContent@1003 : Record 7302;
@@ -631,6 +340,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckItemJnlLineFieldChange@54(ItemJnlLine@1000 : Record 83;xItemJnlLine@1001 : Record 83;CurrFieldCaption@1005 : Text[30]);
     VAR
       ProdOrderLine@1004 : Record 5406;
@@ -639,10 +349,6 @@
       WhsePhysInvJnl@1003 : Page 7326;
       BinIsEligible@1007 : Boolean;
     BEGIN
-      // Fashion WHS...
-      EXIT;
-      // ...Fashion WHS
-
       WITH ItemJnlLine DO BEGIN
         IF ("Order Type" = "Order Type"::Production) AND ("Entry Type" = "Entry Type"::Output) THEN
           IF ProdOrderLine.GET(ProdOrderLine.Status::Released,"Order No.","Order Line No.") THEN
@@ -697,15 +403,12 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckItemJnlLineLocation@57(VAR ItemJnlLine@1001 : Record 83;xItemJnlLine@1000 : Record 83);
     VAR
       WhseItemJnl@1005 : Page 7324;
       TransferOrder@1003 : Page 5740;
     BEGIN
-      // Fashion WHS...
-      EXIT;
-      // ...Fashion WHS
-
       WITH ItemJnlLine DO BEGIN
         IF "Entry Type" IN
            ["Entry Type"::"Negative Adjmt.","Entry Type"::"Positive Adjmt.","Entry Type"::Sale,"Entry Type"::Purchase]
@@ -742,6 +445,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckItemTrackingChange@55(TrackingSpecification@1000 : Record 336;xTrackingSpecification@1001 : Record 336);
     BEGIN
       WITH TrackingSpecification DO
@@ -799,6 +503,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE CheckAdjmtBin@3(Location@1002 : Record 14;Quantity@1000 : Decimal;PosEntryType@1001 : Boolean);
     BEGIN
       IF NOT Location."Directed Put-away and Pick" THEN
@@ -829,6 +534,7 @@
             Bin."Block Movement"));
     END;
 
+    [External]
     PROCEDURE CheckInbOutbBin@7(LocationCode@1000 : Code[10];BinCode@1001 : Code[20];CheckInbound@1002 : Boolean);
     BEGIN
       GetLocation(LocationCode);
@@ -844,19 +550,19 @@
           Bin.FIELDERROR("Block Movement",STRSUBSTNO(Text000,Bin."Block Movement"));
     END;
 
+    [External]
     PROCEDURE CheckUserIsWhseEmployee@67();
     VAR
       WhseEmployee@1000 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(UserIsNotWhseEmployeeErr,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 06.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(UserIsNotWhseEmployeeErr,USERID);
+      END;
     END;
 
+    [External]
     PROCEDURE CalcCubageAndWeight@15(ItemNo@1002 : Code[20];UOMCode@1003 : Code[10];Qty@1004 : Decimal;VAR Cubage@1000 : Decimal;VAR Weight@1001 : Decimal);
     BEGIN
       IF ItemNo <> '' THEN BEGIN
@@ -869,26 +575,22 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDefaultLocation@16() : Code[10];
     VAR
       WhseEmployee@1000 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETCURRENTKEY(Default);
-          WhseEmployee.SETRANGE(Default,TRUE);
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF NOT WhseEmployee.FINDFIRST THEN
-            ERROR(Text003,USERID);
-          EXIT(WhseEmployee."Location Code");
-        END;
-
-      // Fashion BEDAV CLI 06.04.16 ...
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETCURRENTKEY(Default);
+        WhseEmployee.SETRANGE(Default,TRUE);
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF NOT WhseEmployee.FINDFIRST THEN
+          ERROR(Text003,USERID);
+        EXIT(WhseEmployee."Location Code");
       END;
-      EXIT('');
-      // ... Fashion BEDAV CLI 06.04.16
     END;
 
+    [External]
     PROCEDURE GetWMSLocation@68(VAR CurrentLocationCode@1002 : Code[10]);
     VAR
       Location@1001 : Record 14;
@@ -912,7 +614,8 @@
       ERROR(UserIsNotWhseEmployeeAtWMSLocationErr,USERID);
     END;
 
-    PROCEDURE GetDefaultDirectedPutawayAndPickLocation@12() : Code[10];
+    [External]
+    PROCEDURE GetDefaultDirectedPutawayAndPickLocation@37() : Code[10];
     VAR
       Location@1001 : Record 14;
     BEGIN
@@ -922,6 +625,7 @@
       ERROR(DefaultLocationNotDirectedPutawayPickErr,USERID);
     END;
 
+    [External]
     PROCEDURE GetDefaultBin@4(ItemNo@1000 : Code[20];VariantCode@1002 : Code[10];LocationCode@1001 : Code[10];VAR BinCode@1004 : Code[20]) : Boolean;
     VAR
       BinContent@1005 : Record 7302;
@@ -937,6 +641,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckDefaultBin@25(ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LocationCode@1005 : Code[10];BinCode@1003 : Code[20]) : Boolean;
     VAR
       BinContent@1000 : Record 7302;
@@ -950,6 +655,7 @@
       EXIT(NOT BinContent.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE CheckBalanceQtyToHandle@19(VAR WhseActivLine2@1000 : Record 5767);
     VAR
       WhseActivLine@1004 : Record 5767;
@@ -972,8 +678,7 @@
 
               WhseActivLine3.SETRANGE("Item No.","Item No.");
               WhseActivLine3.SETRANGE("Variant Code","Variant Code");
-              WhseActivLine3.SETRANGE("Serial No.","Serial No.");
-              WhseActivLine3.SETRANGE("Lot No.","Lot No.");
+              WhseActivLine3.SetTrackingFilter("Serial No.","Lot No.");
 
               IF (WhseActivLine2."Action Type" = WhseActivLine2."Action Type"::Take) OR
                  (WhseActivLine2.GETFILTER("Action Type") = '')
@@ -1027,6 +732,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckPutAwayAvailability@14(BinCode@1006 : Code[20];CheckFieldCaption@1003 : Text[100];CheckTableCaption@1002 : Text[100];ValueToPutAway@1000 : Decimal;ValueAvailable@1001 : Decimal;Prohibit@1005 : Boolean);
     BEGIN
       IF ValueToPutAway <= ValueAvailable THEN
@@ -1045,6 +751,42 @@
         ERROR(Text007);
     END;
 
+    LOCAL PROCEDURE InitWhseJnlLine@12(ItemJnlLine@1000 : Record 83;VAR WhseJnlLine@1001 : Record 7311;QuantityBase@1002 : Decimal);
+    BEGIN
+      WITH WhseJnlLine DO BEGIN
+        INIT;
+        "Journal Template Name" := ItemJnlLine."Journal Template Name";
+        "Journal Batch Name" := ItemJnlLine."Journal Batch Name";
+        "Location Code" := ItemJnlLine."Location Code";
+        "Item No." := ItemJnlLine."Item No.";
+        "Registering Date" := ItemJnlLine."Posting Date";
+        "User ID" := USERID;
+        "Variant Code" := ItemJnlLine."Variant Code";
+        IF ItemJnlLine."Qty. per Unit of Measure" = 0 THEN
+          ItemJnlLine."Qty. per Unit of Measure" := 1;
+        IF Location."Directed Put-away and Pick" THEN BEGIN
+          Quantity := ROUND(QuantityBase / ItemJnlLine."Qty. per Unit of Measure",0.00001);
+          "Unit of Measure Code" := ItemJnlLine."Unit of Measure Code";
+          "Qty. per Unit of Measure" := ItemJnlLine."Qty. per Unit of Measure";
+        END ELSE BEGIN
+          Quantity := QuantityBase;
+          "Unit of Measure Code" := GetBaseUOM(ItemJnlLine."Item No.");
+          "Qty. per Unit of Measure" := 1;
+        END;
+        "Qty. (Base)" := QuantityBase;
+        "Qty. (Absolute)" := ABS(Quantity);
+        "Qty. (Absolute, Base)" := ABS(QuantityBase);
+
+        "Source Code" := ItemJnlLine."Source Code";
+        "Reason Code" := ItemJnlLine."Reason Code";
+        "Registering No. Series" := ItemJnlLine."Posting No. Series";
+        IF Location."Directed Put-away and Pick" THEN
+          CalcCubageAndWeight(
+            ItemJnlLine."Item No.",ItemJnlLine."Unit of Measure Code","Qty. (Absolute)",Cubage,Weight);
+      END;
+    END;
+
+    [External]
     PROCEDURE InitErrorLog@27();
     BEGIN
       LogErrors := TRUE;
@@ -1081,35 +823,26 @@
       NextLineNo := NextLineNo + 1;
     END;
 
+    [External]
     PROCEDURE GetAllowedLocation@65(LocationCode@1000 : Code[10]) : Code[10];
     VAR
       WhseEmployee@1001 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        CheckUserIsWhseEmployee;
-        IF WhseEmployee.GET(USERID,LocationCode) THEN
-          EXIT(LocationCode);
-        EXIT(GetDefaultLocation);
-
-      // Fashion BEDAV CLI 06.04.16 ...
-      END;
-      EXIT(LocationCode);
-      // ...Fashion BEDAV CLI 06.04.16
+      CheckUserIsWhseEmployee;
+      IF WhseEmployee.GET(USERID,LocationCode) THEN
+        EXIT(LocationCode);
+      EXIT(GetDefaultLocation);
     END;
 
+    [External]
     PROCEDURE LocationIsAllowed@17(LocationCode@1001 : Code[10]) : Boolean;
     VAR
       WhseEmployee@1002 : Record 7301;
     BEGIN
-      IF CheckWhseEmployee_FN THEN  // Fashion BEDAV CLI 06.04.16
-        EXIT(WhseEmployee.GET(USERID,LocationCode) OR (USERID = ''))
-
-      // Fashion BEDAV CLI 06.04.16...
-      ELSE
-        EXIT(TRUE);
-      // ...Fashion BEDAV CLI 06.04.16
+      EXIT(WhseEmployee.GET(USERID,LocationCode) OR (USERID = ''))
     END;
 
+    [External]
     PROCEDURE LocationIsAllowedToView@56(LocationCode@1000 : Code[10]) : Boolean;
     BEGIN
       EXIT((LocationCode = '') OR LocationIsAllowed(LocationCode))
@@ -1145,6 +878,7 @@
           ItemUnitOfMeasure.INIT;
     END;
 
+    [External]
     PROCEDURE GetBaseUOM@31(ItemNo@1000 : Code[20]) : Code[10];
     BEGIN
       GetItem(ItemNo);
@@ -1183,6 +917,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowWhseDocLine@13(WhseDocType@1008 : 'Receipt,Posted Receipt,Shipment,Internal Put-away,Internal Pick,Production,,Assembly';WhseDocNo@1009 : Code[20];WhseDocLineNo@1010 : Integer);
     VAR
       WhseRcptLine@1011 : Record 7317;
@@ -1247,6 +982,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowPostedWhseShptLine@46(WhseDocNo@1009 : Code[20];WhseDocLineNo@1010 : Integer);
     VAR
       PostedWhseShptLine@1007 : Record 7323;
@@ -1258,6 +994,7 @@
       PAGE.RUNMODAL(PAGE::"Posted Whse. Shipment Lines",PostedWhseShptLine);
     END;
 
+    [External]
     PROCEDURE ShowSourceDocLine@21(SourceType@1004 : Integer;SourceSubType@1011 : Option;SourceNo@1012 : Code[20];SourceLineNo@1013 : Integer;SourceSubLineNo@1014 : Integer);
     VAR
       SalesLine@1001 : Record 37;
@@ -1266,8 +1003,6 @@
       ProdOrderComp@1005 : Record 5407;
       AssemblyLine@1000 : Record 901;
       ServiceLine@1006 : Record 5902;
-      AdviceLine_LT@5079200 : Record 5079407;
-      AdviceLinesLookup_LP@5079201 : Page 5232563;
     BEGIN
       CASE SourceType OF
         DATABASE::"Sales Line":
@@ -1319,19 +1054,10 @@
             ServiceLine.SETRANGE("Line No.",SourceLineNo);
             PAGE.RUN(PAGE::"Service Line List",ServiceLine);
           END;
-
-        // Fashion...
-        DATABASE::"Advice Line" :
-          BEGIN
-            AdviceLine_LT.SETRANGE("Document No.",SourceNo);
-            AdviceLine_LT.SETRANGE("Line No.",SourceLineNo);
-            AdviceLinesLookup_LP.SETTABLEVIEW(AdviceLine_LT);
-            AdviceLinesLookup_LP.RUNMODAL;
-          END;
-        // ...Fashion
       END;
     END;
 
+    [External]
     PROCEDURE ShowPostedSourceDoc@22(PostedSourceDoc@1004 : ' ,Posted Receipt,,Posted Return Receipt,,Posted Shipment,,Posted Return Shipment,,Posted Transfer Receipt,Posted Transfer Shipment';PostedSourceNo@1012 : Code[20]);
     VAR
       SalesShipmentHeader@1001 : Record 110;
@@ -1381,6 +1107,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowSourceDocCard@41(SourceType@1002 : Integer;SourceSubType@1001 : Option;SourceNo@1000 : Code[20]);
     VAR
       SalesHeader@1008 : Record 36;
@@ -1448,14 +1175,12 @@
       WhseJnlLine."Expiration Date" := ItemJnlLine."Item Expiration Date";
     END;
 
+    [External]
     PROCEDURE SetTransferLine@29(TransferLine@1000 : Record 5741;VAR WhseJnlLine@1001 : Record 7311;PostingType@1002 : 'Shipment,Receipt';PostedDocNo@1003 : Code[20]);
     BEGIN
       WITH TransferLine DO BEGIN
-        WhseJnlLine."Source Type" := DATABASE::"Transfer Line";
-        WhseJnlLine."Source Subtype" := PostingType;
+        WhseJnlLine.SetSource(DATABASE::"Transfer Line",PostingType,"Document No.","Line No.",0);
         WhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(WhseJnlLine."Source Type",WhseJnlLine."Source Subtype");
-        WhseJnlLine."Source No." := "Document No.";
-        WhseJnlLine."Source Line No." := "Line No.";
         IF PostingType = PostingType::Shipment THEN
           WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted T. Shipment"
         ELSE
@@ -1465,6 +1190,142 @@
       END;
     END;
 
+    LOCAL PROCEDURE SetZoneAndBins@71(ItemJnlLine@1001 : Record 83;VAR WhseJnlLine@1000 : Record 7311;ToTransfer@1002 : Boolean);
+    BEGIN
+      WITH ItemJnlLine DO
+        IF (("Entry Type" IN
+             ["Entry Type"::Purchase,"Entry Type"::"Positive Adjmt.","Entry Type"::"Assembly Output"]) AND
+            (Quantity > 0)) OR
+           (("Entry Type" IN
+             ["Entry Type"::Sale,"Entry Type"::"Negative Adjmt.","Entry Type"::"Assembly Consumption"]) AND
+            (Quantity < 0)) OR
+           ToTransfer
+        THEN BEGIN
+          IF "Entry Type" = "Entry Type"::Transfer THEN
+            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::Movement
+          ELSE
+            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
+          IF Location."Directed Put-away and Pick" THEN
+            IF "Entry Type" IN ["Entry Type"::"Assembly Output","Entry Type"::"Assembly Consumption"] THEN
+              WhseJnlLine."To Bin Code" := "Bin Code"
+            ELSE
+              WhseJnlLine."To Bin Code" := GetWhseJnlLineBinCode("Source Code","Bin Code",Location."Adjustment Bin Code")
+          ELSE
+            IF ToTransfer THEN
+              WhseJnlLine."To Bin Code" := "New Bin Code"
+            ELSE
+              WhseJnlLine."To Bin Code" := "Bin Code";
+          GetBin("Location Code",WhseJnlLine."To Bin Code");
+          WhseJnlLine."To Zone Code" := Bin."Zone Code";
+        END ELSE
+          IF (("Entry Type" IN
+               ["Entry Type"::Purchase,"Entry Type"::"Positive Adjmt.","Entry Type"::"Assembly Output"]) AND
+              (Quantity < 0)) OR
+             (("Entry Type" IN
+               ["Entry Type"::Sale,"Entry Type"::"Negative Adjmt.","Entry Type"::"Assembly Consumption"]) AND
+              (Quantity > 0)) OR
+             (("Entry Type" = "Entry Type"::Transfer) AND (NOT ToTransfer))
+          THEN BEGIN
+            IF "Entry Type" = "Entry Type"::Transfer THEN
+              WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::Movement
+            ELSE
+              WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
+            IF Location."Directed Put-away and Pick" THEN
+              IF "Entry Type" IN ["Entry Type"::"Assembly Output","Entry Type"::"Assembly Consumption"] THEN
+                WhseJnlLine."From Bin Code" := "Bin Code"
+              ELSE
+                WhseJnlLine."From Bin Code" := GetWhseJnlLineBinCode("Source Code","Bin Code",Location."Adjustment Bin Code")
+            ELSE
+              WhseJnlLine."From Bin Code" := "Bin Code";
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."From Bin Code");
+              WhseJnlLine."From Zone Code" := Bin."Zone Code";
+              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
+            END;
+          END ELSE
+            IF "Phys. Inventory" AND (Quantity = 0) AND ("Invoiced Quantity" = 0) THEN BEGIN
+              WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
+              IF Location."Directed Put-away and Pick" THEN
+                WhseJnlLine."To Bin Code" := Location."Adjustment Bin Code"
+              ELSE
+                WhseJnlLine."To Bin Code" := "Bin Code";
+              GetBin("Location Code",WhseJnlLine."To Bin Code");
+              WhseJnlLine."To Zone Code" := Bin."Zone Code";
+            END;
+    END;
+
+    LOCAL PROCEDURE SetZoneAndBinsForOutput@23(ItemJnlLine@1002 : Record 83;VAR WhseJnlLine@1000 : Record 7311);
+    BEGIN
+      WITH ItemJnlLine DO
+        IF "Output Quantity" >= 0 THEN BEGIN
+          WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
+          WhseJnlLine."To Bin Code" := "Bin Code";
+          IF Location."Directed Put-away and Pick" THEN BEGIN
+            GetBin("Location Code",WhseJnlLine."To Bin Code");
+            WhseJnlLine."To Zone Code" := Bin."Zone Code";
+          END;
+        END ELSE BEGIN
+          WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
+          WhseJnlLine."From Bin Code" := "Bin Code";
+          IF Location."Directed Put-away and Pick" THEN BEGIN
+            GetBin("Location Code",WhseJnlLine."From Bin Code");
+            WhseJnlLine."From Zone Code" := Bin."Zone Code";
+          END;
+        END;
+    END;
+
+    LOCAL PROCEDURE SetZoneAndBinsForConsumption@69(ItemJnlLine@1001 : Record 83;VAR WhseJnlLine@1000 : Record 7311);
+    VAR
+      ProdOrderCompLine@1002 : Record 5407;
+    BEGIN
+      WITH ItemJnlLine DO
+        IF GetProdOrderCompLine(
+             ProdOrderCompLine,ProdOrderCompLine.Status::Released,"Order No.","Order Line No.","Prod. Order Comp. Line No.")
+        THEN
+          IF Quantity > 0 THEN BEGIN
+            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
+            WhseJnlLine."From Bin Code" := "Bin Code";
+            IF Location."Bin Mandatory" AND Location."Require Pick" AND Location."Require Shipment" THEN BEGIN
+              IF (ProdOrderCompLine."Planning Level Code" = 0) AND
+                 ((ProdOrderCompLine."Flushing Method" = ProdOrderCompLine."Flushing Method"::Manual) OR
+                  (ProdOrderCompLine."Flushing Method" = ProdOrderCompLine."Flushing Method"::"Pick + Backward") OR
+                  ((ProdOrderCompLine."Flushing Method" = ProdOrderCompLine."Flushing Method"::"Pick + Forward") AND
+                   (ProdOrderCompLine."Routing Link Code" <> '')))
+              THEN
+                IF ProdOrderCompLine."Qty. Picked (Base)" < "Quantity (Base)" THEN
+                  ProdOrderCompLine.FIELDERROR("Qty. Picked (Base)");
+              GetBin("Location Code",WhseJnlLine."From Bin Code");
+              WhseJnlLine."From Zone Code" := Bin."Zone Code";
+              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
+            END;
+          END ELSE BEGIN
+            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
+            WhseJnlLine."To Bin Code" := "Bin Code";
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."To Bin Code");
+              WhseJnlLine."To Zone Code" := Bin."Zone Code";
+            END;
+          END
+        ELSE
+          IF Quantity > 0 THEN BEGIN
+            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
+            WhseJnlLine."From Bin Code" := "Bin Code";
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."From Bin Code");
+              WhseJnlLine."From Zone Code" := Bin."Zone Code";
+              WhseJnlLine."From Bin Type Code" := Bin."Bin Type Code";
+            END;
+          END ELSE BEGIN
+            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Positive Adjmt.";
+            WhseJnlLine."To Bin Code" := "Bin Code";
+            IF Location."Directed Put-away and Pick" THEN BEGIN
+              GetBin("Location Code",WhseJnlLine."To Bin Code");
+              WhseJnlLine."To Zone Code" := Bin."Zone Code";
+            END;
+          END;
+    END;
+
+    [External]
     PROCEDURE SerialNoOnInventory@34(LocationCode@1003 : Code[10];ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];SerialNo@1002 : Code[20]) : Boolean;
     VAR
       WhseEntry@1004 : Record 7312;
@@ -1508,6 +1369,7 @@
           "Quantity (Base)",STRSUBSTNO(Text000,BinContent."Quantity (Base)" - ABS(QuantityBase)));
     END;
 
+    [External]
     PROCEDURE BinLookUp@38(LocationCode@1002 : Code[10];ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];ZoneCode@1004 : Code[10]) : Code[20];
     VAR
       Bin@1003 : Record 7354;
@@ -1521,11 +1383,13 @@
         EXIT(Bin.Code);
     END;
 
+    [External]
     PROCEDURE BinContentLookUp@39(LocationCode@1002 : Code[10];ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];ZoneCode@1004 : Code[10];CurrBinCode@1005 : Code[20]) : Code[20];
     BEGIN
       EXIT(BinContentLookUp2(LocationCode,ItemNo,VariantCode,ZoneCode,'','',CurrBinCode));
     END;
 
+    [External]
     PROCEDURE BinContentLookUp2@53(LocationCode@1002 : Code[10];ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];ZoneCode@1004 : Code[10];LotNo@1005 : Code[20];SerialNo@1006 : Code[20];CurrBinCode@1007 : Code[20]) : Code[20];
     VAR
       BinContent@1003 : Record 7302;
@@ -1554,6 +1418,7 @@
         EXIT(BinContent."Bin Code");
     END;
 
+    [External]
     PROCEDURE FindBin@36(LocationCode@1004 : Code[10];BinCode@1005 : Code[20];ZoneCode@1001 : Code[10]);
     VAR
       Bin@1000 : Record 7354;
@@ -1568,6 +1433,7 @@
         Bin.GET(LocationCode,BinCode);
     END;
 
+    [External]
     PROCEDURE FindBinContent@40(LocationCode@1002 : Code[10];BinCode@1004 : Code[20];ItemNo@1001 : Code[20];VariantCode@1000 : Code[10];ZoneCode@1005 : Code[10]);
     VAR
       BinContent@1003 : Record 7302;
@@ -1581,6 +1447,7 @@
       BinContent.FINDFIRST;
     END;
 
+    [External]
     PROCEDURE CalcLineReservedQtyNotonInvt@52(SourceType@1000 : Integer;SourceSubType@1004 : Option;SourceNo@1001 : Code[20];SourceLineNo@1002 : Integer;SourceSubLineNo@1003 : Integer) : Decimal;
     VAR
       ReservEntry@1005 : Record 337;
@@ -1589,16 +1456,12 @@
       ReservEntry.SETCURRENTKEY(
         "Source ID","Source Ref. No.","Source Type","Source Subtype",
         "Source Batch Name","Source Prod. Order Line","Reservation Status");
-      ReservEntry.SETRANGE("Source ID",SourceNo);
-      ReservEntry.SETRANGE("Source Type",SourceType);
-      ReservEntry.SETRANGE("Source Subtype",SourceSubType);
-      ReservEntry.SETRANGE("Source Batch Name",'');
       IF SourceType = DATABASE::"Prod. Order Component" THEN BEGIN
-        ReservEntry.SETRANGE("Source Ref. No.",SourceSubLineNo);
-        ReservEntry.SETRANGE("Source Prod. Order Line",SourceLineNo);
+        ReservEntry.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceSubLineNo,TRUE);
+        ReservEntry.SetSourceFilter2('',SourceLineNo);
       END ELSE BEGIN
-        ReservEntry.SETRANGE("Source Ref. No.",SourceLineNo);
-        ReservEntry.SETRANGE("Source Prod. Order Line",0);
+        ReservEntry.SetSourceFilter(SourceType,SourceSubType,SourceNo,SourceLineNo,TRUE);
+        ReservEntry.SetSourceFilter2('',0);
       END;
       ReservEntry.SETRANGE("Reservation Status",ReservEntry."Reservation Status"::Reservation);
       ReservEntry.SETFILTER("Expected Receipt Date",'<>%1',0D);
@@ -1610,6 +1473,7 @@
       EXIT(ReservQtyNotonInvt);
     END;
 
+    [External]
     PROCEDURE GetCaption@44(DestType@1004 : ' ,Customer,Vendor,Location,Item,Family,Sales Order';SourceDoc@1009 : ' ,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output';Selection@1000 : Integer) : Text[50];
     VAR
       PurchHeader@1003 : Record 38;
@@ -1676,6 +1540,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDestinationName@42(DestType@1000 : ' ,Customer,Vendor,Location,Item,Family,Sales Order';DestNo@1007 : Code[20]) : Text[50];
     VAR
       Vendor@1006 : Record 23;
@@ -1712,28 +1577,21 @@
       ReservEntry@1000 : Record 337;
     BEGIN
       WITH WhseJnlLine DO BEGIN
-        ReservEntry.SETCURRENTKEY(
-          "Source ID","Source Ref. No.","Source Type","Source Subtype",
-          "Source Batch Name","Source Prod. Order Line","Reservation Status");
-        ReservEntry.SETRANGE("Source ID","Journal Template Name");
-        ReservEntry.SETRANGE("Source Type","Source Type");
-        ReservEntry.SETRANGE("Source Subtype","Source Subtype");
-        ReservEntry.SETRANGE("Source Batch Name","Journal Batch Name");
         IF "Source Type" = DATABASE::"Prod. Order Component" THEN BEGIN
-          ReservEntry.SETRANGE("Source Ref. No.","Source Subline No.");
-          ReservEntry.SETRANGE("Source Prod. Order Line","Source Line No.");
+          ReservEntry.SetSourceFilter("Source Type","Source Subtype","Journal Template Name","Source Subline No.",TRUE);
+          ReservEntry.SetSourceFilter2("Journal Batch Name","Source Line No.");
         END ELSE BEGIN
-          ReservEntry.SETRANGE("Source Ref. No.","Source Line No.");
-          ReservEntry.SETRANGE("Source Prod. Order Line",0);
+          ReservEntry.SetSourceFilter("Source Type","Source Subtype","Journal Template Name","Source Line No.",TRUE);
+          ReservEntry.SetSourceFilter2("Journal Batch Name",0);
         END;
-        ReservEntry.SETRANGE("Serial No.","Serial No.");
-        ReservEntry.SETRANGE("Lot No.","Lot No.");
+        ReservEntry.SetTrackingFilter("Serial No.","Lot No.");
         IF ReservEntry.FINDFIRST THEN
           EXIT(ReservEntry."Quantity (Base)");
         EXIT("Qty. (Base)");
       END;
     END;
 
+    [External]
     PROCEDURE GetATOSalesLine@43(SourceType@1003 : Integer;SourceSubtype@1002 : Option;SourceID@1001 : Code[20];SourceRefNo@1000 : Integer;VAR SalesLine@1004 : Record 37) : Boolean;
     BEGIN
       IF SourceType <> DATABASE::"Sales Line" THEN
@@ -1746,10 +1604,7 @@
     BEGIN
       WITH WhseActivityLine DO BEGIN
         SETRANGE("Activity Type","Activity Type"::"Invt. Pick");
-        SETRANGE("Source Type",DATABASE::"Sales Line");
-        SETRANGE("Source Subtype",SalesLine."Document Type");
-        SETRANGE("Source No.",SalesLine."Document No.");
-        SETRANGE("Source Line No.",SalesLine."Line No.");
+        SetSourceFilter(DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",0,FALSE);
         SETRANGE("Assemble to Order",TRUE);
         IF "Serial No." <> '' THEN
           SETRANGE("Serial No.","Serial No.");
@@ -1758,6 +1613,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ATOInvtPickExists@47(SalesLine@1000 : Record 37) : Boolean;
     VAR
       WhseActivityLine@1001 : Record 5767;
@@ -1766,6 +1622,7 @@
       EXIT(NOT WhseActivityLine.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE CalcQtyBaseOnATOInvtPick@48(SalesLine@1000 : Record 37;SerialNo@1002 : Code[20];LotNo@1001 : Code[20]) QtyBase : Decimal;
     VAR
       WhseActivityLine@1004 : Record 5767;
@@ -1779,11 +1636,13 @@
         UNTIL WhseActivityLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckOutboundBlockedBin@49(LocationCode@1000 : Code[10];BinCode@1001 : Code[20];ItemNo@1002 : Code[20];VariantCode@1003 : Code[10];UnitOfMeasureCode@1004 : Code[10]);
     BEGIN
       CheckBlockedBin(LocationCode,BinCode,ItemNo,VariantCode,UnitOfMeasureCode,FALSE);
     END;
 
+    [External]
     PROCEDURE CheckInboundBlockedBin@58(LocationCode@1004 : Code[10];BinCode@1003 : Code[20];ItemNo@1002 : Code[20];VariantCode@1001 : Code[10];UnitOfMeasureCode@1000 : Code[10]);
     BEGIN
       CheckBlockedBin(LocationCode,BinCode,ItemNo,VariantCode,UnitOfMeasureCode,TRUE);
@@ -1792,14 +1651,12 @@
     LOCAL PROCEDURE SetFiltersOnATOWhseShpt@60(SalesLine@1000 : Record 37;VAR WhseShptLine@1001 : Record 7321);
     BEGIN
       WITH WhseShptLine DO BEGIN
-        SETRANGE("Source Type",DATABASE::"Sales Line");
-        SETRANGE("Source Subtype",SalesLine."Document Type");
-        SETRANGE("Source No.",SalesLine."Document No.");
-        SETRANGE("Source Line No.",SalesLine."Line No.");
+        SetSourceFilter(DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",FALSE);
         SETRANGE("Assemble to Order",TRUE);
       END;
     END;
 
+    [External]
     PROCEDURE ATOWhseShptExists@51(SalesLine@1000 : Record 37) : Boolean;
     VAR
       WhseShptLine@1001 : Record 7321;
@@ -1843,6 +1700,7 @@
       EXIT(AdjBinCode);
     END;
 
+    [External]
     PROCEDURE GetLastOperationLocationCode@70(RoutingNo@1000 : Code[20];RoutingVersionCode@1001 : Code[20]) : Code[10];
     VAR
       RoutingLine@1003 : Record 99000764;
@@ -1855,6 +1713,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetLastOperationFromBinCode@26(RoutingNo@1000 : Code[20];RoutingVersionCode@1001 : Code[20];LocationCode@1002 : Code[10];UseFlushingMethod@1006 : Boolean;FlushingMethod@1007 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward') : Code[20];
     VAR
       RoutingLine@1003 : Record 99000764;
@@ -1867,6 +1726,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetProdRtngLastOperationFromBinCode@61(ProdOrderStatus@1001 : Option;ProdOrderNo@1006 : Code[20];RoutingRefNo@1007 : Integer;RoutingNo@1000 : Code[20];LocationCode@1002 : Code[10]) : Code[20];
     VAR
       ProdOrderRoutingLine@1003 : Record 5409;
@@ -1881,6 +1741,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPlanningRtngLastOperationFromBinCode@64(WkshTemplateName@1000 : Code[10];WkshBatchName@1003 : Code[10];WkshLineNo@1004 : Integer;LocationCode@1005 : Code[10]) : Code[20];
     VAR
       PlanningRoutingLine@1001 : Record 99000830;
@@ -1894,6 +1755,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetProdCenterLocationCode@72(Type@1004 : 'Work Center,Machine Center';No@1003 : Code[20]) : Code[10];
     VAR
       WorkCenter@1000 : Record 99000754;
@@ -1913,6 +1775,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetProdCenterBinCode@66(Type@1004 : 'Work Center,Machine Center';No@1003 : Code[20];LocationCode@1002 : Code[10];UseFlushingMethod@1001 : Boolean;FlushingMethod@1000 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward') : Code[20];
     BEGIN
       CASE Type OF
@@ -1946,34 +1809,7 @@
           EXIT(WorkCenter.GetBinCode(UseFlushingMethod,FlushingMethod));
     END;
 
-    LOCAL PROCEDURE "###Fashion###"@5079202();
     BEGIN
-    END;
-
-    PROCEDURE CheckWhseEmployee_FN@5079200() : Boolean;
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
-    BEGIN
-      // Fashion BEDAV CLI 06.04.16...
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Check Warehouse Employee" THEN
-        EXIT(TRUE)
-      ELSE
-        EXIT(FALSE);
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion WHS
-
-      BEDAV CLI 06.04.16 Ticket 519: Prüfung Lagermitarbeiter schaltbar gemacht
-                         - Fkt. "CheckWhseEmployee" hinzugefügt
-                         - Fkt. "CheckUserIsWhseEmployee" angepasst
-                         - Fkt. "GetDefaultLocation" angepasst
-                         - Fkt. "GetAllowedLocation" angepasst
-                         - Fkt. "LocationIsAllowed" angepasst
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -40,13 +40,14 @@
       LoggingConstTxt@1012 : TextConst 'DEU=OCR-Dienst;ENU=OCR Service';
       UploadSuccessMsg@1021 : TextConst 'DEU=Der Beleg wurde erfolgreich an den OCR-Dienst gesendet.;ENU=The document was successfully sent to the OCR service.';
       NoOCRDataCorrectionMsg@1022 : TextConst 'DEU=Sie haben keine Korrekturen an OCR-Daten vorgenommen.;ENU=You have made no OCR data corrections.';
-      VerifyMsg@1023 : TextConst 'DEU=Der Beleg muss am Standort des OCR-Dienstes manuell geprüft werden.\\Wählen Sie im OCR-Statusfeld den Link ''Wartet auf Verifizierung''.;ENU=The document is awaiting your manual verification on┬ the OCR service site.\\Choose the Awaiting Verification link in the OCR Status field.';
+      VerifyMsg@1023 : TextConst 'DEU=Der Beleg muss am Standort des OCR-Dienstes manuell geprüft werden.\\Wählen Sie im OCR-Statusfeld den Link ''Wartet auf Verifizierung''.;ENU=The document is awaiting your manual verification on the OCR service site.\\Choose the Awaiting Verification link in the OCR Status field.';
       FailedMsg@1024 : TextConst 'DEU=Der Beleg konnte nicht verarbeitet werden.;ENU=The document failed to be processed.';
       MethodGetTok@1038 : TextConst '@@@={Locked};DEU=GET;ENU=GET';
       MethodPutTok@1037 : TextConst '@@@={Locked};DEU=PUT;ENU=PUT';
       MethodPostTok@1039 : TextConst '@@@={Locked};DEU=POST;ENU=POST';
       MethodDeleteTok@1040 : TextConst '@@@={Locked};DEU=DELETE;ENU=DELETE';
 
+    [External]
     PROCEDURE SetURLsToDefaultRSO@2(VAR OCRServiceSetup@1000 : Record 1270);
     BEGIN
       OCRServiceSetup."Sign-up URL" := 'https://store.readsoftonline.com/nav';
@@ -54,6 +55,7 @@
       OCRServiceSetup."Sign-in URL" := 'https://nav.readsoftonline.com';
     END;
 
+    [External]
     PROCEDURE CheckCredentials@4();
     VAR
       OCRServiceSetup@1000 : Record 1270;
@@ -80,11 +82,13 @@
           ("User Name" <> ''));
     END;
 
+    [External]
     PROCEDURE GetCredentialsErrText@3() : Text;
     BEGIN
       EXIT(MissingCredentialsErr);
     END;
 
+    [External]
     PROCEDURE GetCredentialsQstText@8() : Text;
     VAR
       OCRServiceSetup@1000 : Record 1270;
@@ -92,6 +96,7 @@
       EXIT(STRSUBSTNO(MissingCredentialsQst,GetCredentialsErrText,OCRServiceSetup.TABLECAPTION));
     END;
 
+    [Internal]
     PROCEDURE Authenticate@5() : Boolean;
     VAR
       ResponseString@1000 : Text;
@@ -133,6 +138,7 @@
       HttpWebRequestMgt.GetCookie(AuthCookie);
     END;
 
+    [Internal]
     PROCEDURE UpdateOrganizationInfo@16(VAR OCRServiceSetup@1001 : Record 1270);
     VAR
       XMLDOMManagement@1008 : Codeunit 6224;
@@ -157,6 +163,7 @@
       OCRServiceSetup.MODIFY;
     END;
 
+    [Internal]
     PROCEDURE UpdateOcrDocumentTemplates@9();
     VAR
       OCRServiceDocumentTemplate@1003 : Record 1271;
@@ -184,13 +191,15 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RsoGetRequest@13(PathQuery@1015 : Text;VAR ResponseStr@1000 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodGetTok,'',ResponseStr));
     END;
 
     [TryFunction]
-    PROCEDURE RsoGetRequestBinary@26(PathQuery@1015 : Text;VAR ResponseStr@1000 : InStream;VAR ContentType@1004 : Text);
+    [Internal]
+    PROCEDURE RsoGetRequestBinary@26(PathQuery@1015 : Text;VAR ResponseStr@1000 : InStream;VAR ContentType@1005 : Text);
     VAR
       HttpWebRequestMgt@1001 : Codeunit 1297;
       HttpStatusCode@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
@@ -208,16 +217,19 @@
       ContentType := ResponseHeaders.Item('Content-Type');
     END;
 
+    [Internal]
     PROCEDURE RsoPutRequest@10(PathQuery@1015 : Text;Data@1001 : Text;VAR ResponseStr@1000 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodPutTok,Data,ResponseStr));
     END;
 
+    [Internal]
     PROCEDURE RsoPostRequest@41(PathQuery@1015 : Text;Data@1000 : Text;VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodPostTok,Data,ResponseStr));
     END;
 
+    [Internal]
     PROCEDURE RsoDeleteRequest@57(PathQuery@1015 : Text;Data@1000 : Text;VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
       EXIT(RsoRequest(PathQuery,MethodDeleteTok,Data,ResponseStr));
@@ -270,6 +282,7 @@
       EXIT(SystemWebHttpUtility.UrlEncode(InText));
     END;
 
+    [External]
     PROCEDURE DateConvertYYYYMMDD2XML@25(YYYYMMDD@1000 : Text) : Text;
     BEGIN
       IF STRLEN(YYYYMMDD) <> 8 THEN
@@ -277,6 +290,7 @@
       EXIT(STRSUBSTNO('%1-%2-%3',COPYSTR(YYYYMMDD,1,4),COPYSTR(YYYYMMDD,5,2),COPYSTR(YYYYMMDD,7,2)));
     END;
 
+    [External]
     PROCEDURE DateConvertXML2YYYYMMDD@37(XMLDate@1000 : Text) : Text;
     BEGIN
       EXIT(DELCHR(XMLDate,'=','-'))
@@ -298,6 +312,7 @@
       OCRServiceSetup.TESTFIELD("Service URL");
     END;
 
+    [Internal]
     PROCEDURE StartUpload@18(NumberOfUploads@1000 : Integer) : Boolean;
     VAR
       ResponseStr@1001 : InStream;
@@ -318,6 +333,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE UploadImage@17(VAR TempBlob@1008 : Record 99008535;FileName@1010 : Text;ExternalReference@1014 : Text[50];Template@1002 : Code[20];LoggingRecordId@1003 : RecordID) : Boolean;
     VAR
       HttpRequestURL@1000 : Text;
@@ -331,6 +347,7 @@
       EXIT(UploadFile(TempBlob,HttpRequestURL,'*/*','application/octet-stream',LoggingRecordId));
     END;
 
+    [Internal]
     PROCEDURE UploadLearningDocument@36(VAR TempBlob@1008 : Record 99008535;DocumentId@1014 : Text;LoggingRecordId@1002 : RecordID) : Boolean;
     VAR
       HttpRequestURL@1003 : Text;
@@ -387,6 +404,7 @@
       LogActivityFailed(LoggingRecordId,UploadFileMsg,STRSUBSTNO(UploadFileFailedMsg,ResponseText));
     END;
 
+    [Internal]
     PROCEDURE UploadAttachment@21(VAR TempBlob@1008 : Record 99008535;FileName@1010 : Text;ExternalReference@1014 : Text[50];Template@1000 : Code[20];RelatedRecordId@1001 : RecordID) : Boolean;
     BEGIN
       IF NOT TempBlob.Blob.HASVALUE THEN
@@ -398,6 +416,7 @@
       EXIT(UploadImage(TempBlob,FileName,ExternalReference,Template,RelatedRecordId));
     END;
 
+    [Internal]
     PROCEDURE UploadCorrectedOCRFile@33(IncomingDocument@1001 : Record 130) : Boolean;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -419,6 +438,7 @@
       EXIT(UploadLearningDocument(TempBlob,DocumentId,IncomingDocument.RECORDID));
     END;
 
+    [Internal]
     PROCEDURE CorrectOCRFile@38(IncomingDocument@1001 : Record 130;VAR TempBlob@1000 : Record 99008535);
     VAR
       OCRFileXMLRootNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -449,6 +469,7 @@
       OCRFileXMLRootNode.OwnerDocument.Save(OutStream);
     END;
 
+    [Internal]
     PROCEDURE CorrectOCRFileNode@32(VAR OCRFileXMLRootNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";IncomingDocument@1001 : Record 130;FieldNo@1003 : Integer);
     VAR
       XMLDOMManagement@1002 : Codeunit 6224;
@@ -503,11 +524,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateUpdatedOCRFields@28(IncomingDocument@1000 : Record 130);
     BEGIN
       IncomingDocument.TESTFIELD("Vendor Name");
     END;
 
+    [Internal]
     PROCEDURE GetOriginalOCRXMLRootNode@49(IncomingDocument@1004 : Record 130;VAR OriginalXMLRootNode@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -533,6 +556,7 @@
       XMLDOMManagement.LoadXMLNodeFromInStream(InStream,OriginalXMLRootNode);
     END;
 
+    [External]
     PROCEDURE GetOCRServiceDocumentReference@35(IncomingDocument@1004 : Record 130) : Text[50];
     VAR
       IncomingDocumentAttachment@1000 : Record 133;
@@ -544,11 +568,13 @@
       EXIT(IncomingDocumentAttachment."OCR Service Document Reference");
     END;
 
+    [Internal]
     PROCEDURE GetDocumentList@15(VAR ResponseStr@1001 : InStream) : Boolean;
     BEGIN
       EXIT(RsoGetRequest('currentuser/documents?pageIndex=0&pageSize=1000',ResponseStr));
     END;
 
+    [Internal]
     PROCEDURE GetDocuments@12(ExternalBatchFilter@1002 : Text) : Integer;
     VAR
       TypeHelper@1005 : Codeunit 10;
@@ -599,6 +625,7 @@
       EXIT(DocCount);
     END;
 
+    [Internal]
     PROCEDURE GetDocumentsExcludeProcessed@23();
     VAR
       IncomingDocument@1009 : Record 130;
@@ -622,6 +649,7 @@
       GetBatches(TempIncomingDocumentAttachment,'');
     END;
 
+    [Internal]
     PROCEDURE GetDocumentStatus@43(ExternalBatchFilter@1002 : Text);
     VAR
       IncomingDocument@1009 : Record 130;
@@ -644,6 +672,7 @@
       GetBatches(TempIncomingDocumentAttachment,ExternalBatchFilter);
     END;
 
+    [Internal]
     PROCEDURE GetDocumentForAttachment@7(VAR IncomingDocumentAttachment@1003 : Record 133) : Integer;
     VAR
       IncomingDocument@1000 : Record 130;
@@ -741,6 +770,7 @@
         UNTIL TempIncomingDocumentAttachment.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE GetDocumentId@50(ExternalBatchFilter@1000 : Text) : Text;
     VAR
       XMLDOMManagement@1003 : Codeunit 6224;
@@ -768,7 +798,7 @@
       ImageInStr@1011 : InStream;
       ResponseStr@1010 : InStream;
       XMLRootNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
-      AttachmentName@1001 : Text[50];
+      AttachmentName@1001 : Text[250];
       ContentType@1008 : Text[50];
     BEGIN
       RsoGetRequest(STRSUBSTNO('documents/rest/%1',DocId),ResponseStr);
@@ -812,6 +842,7 @@
       EXIT(1);
     END;
 
+    [Internal]
     PROCEDURE UpdateIncomingDocWithOCRData@24(VAR IncomingDocument@1000 : Record 130;VAR XMLRootNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       Vendor@1006 : Record 23;
@@ -875,6 +906,7 @@
     END;
 
     [EventSubscriber(Table,1400,OnRegisterServiceConnection)]
+    [External]
     PROCEDURE HandleOCRRegisterServiceConnection@20(VAR ServiceConnection@1003 : Record 1400);
     VAR
       OCRServiceSetup@1001 : Record 1270;
@@ -995,21 +1027,14 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetExtensionFromContentType@56(AttachmentName@1001 : Text;ContentType@1000 : Text) : Text;
-    VAR
-      FileManagement@1002 : Codeunit 419;
-    BEGIN
-      IF STRPOS(ContentType,'application/pdf') <> 0 THEN
-        EXIT('pdf');
-      EXIT(FileManagement.GetExtension(AttachmentName));
-    END;
-
+    [Internal]
     PROCEDURE TestConnection@46(VAR OCRServiceSetup@1000 : Record 1270);
     BEGIN
       IF SetupConnection(OCRServiceSetup) THEN
         MESSAGE(ConnectionSuccessMsg);
     END;
 
+    [Internal]
     PROCEDURE SetupConnection@40(VAR OCRServiceSetup@1000 : Record 1270) : Boolean;
     BEGIN
       IF NOT HasCredentials(OCRServiceSetup) THEN
@@ -1033,6 +1058,7 @@
       PAGE.RUN(PAGE::"Incoming Documents",IncomingDocument);
     END;
 
+    [External]
     PROCEDURE OcrServiceIsEnable@52() : Boolean;
     BEGIN
       IF NOT OCRServiceSetup.GET THEN
@@ -1047,6 +1073,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE GetStatusHyperLink@83(IncomingDocument@1000 : Record 130) : Text;
     VAR
       IncomingDocumentAttachment@1001 : Record 133;
@@ -1063,6 +1090,15 @@
 
       IF OCRServiceSetup.Enabled AND (OCRServiceSetup."Sign-in URL" <> '') THEN
         EXIT(OCRServiceSetup."Sign-in URL");
+    END;
+
+    LOCAL PROCEDURE GetExtensionFromContentType@66(AttachmentName@1001 : Text;ContentType@1000 : Text) : Text;
+    VAR
+      FileManagement@1002 : Codeunit 419;
+    BEGIN
+      IF STRPOS(ContentType,'application/pdf') <> 0 THEN
+        EXIT('pdf');
+      EXIT(FileManagement.GetExtension(AttachmentName));
     END;
 
     BEGIN

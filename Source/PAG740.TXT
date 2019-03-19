@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDE10.00;
+    Version List=NAVW111.00,NAVDE11.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
     SourceTable=Table740;
     SourceTableView=WHERE(VAT Report Config. Code=CONST(VIES));
     PageType=Document;
+    PromotedActionCategoriesML=DEU=Neu,Verarbeiten,Bericht,MwSt.-Abrechnung;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -285,6 +286,7 @@
 
     { 13  ;1   ;Part      ;
                 Name=VATReportLines;
+                CaptionML=DEU=Berichtszeilen;
                 ApplicationArea=#Basic,#Suite;
                 SubPageLink=VAT Report No.=FIELD(No.);
                 PagePartID=Page741 }

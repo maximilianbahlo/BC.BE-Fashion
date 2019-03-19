@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -81,7 +81,7 @@
                SourceExpr=PeriodText }
 
     { 67  ;2   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 1   ;2   ;Column  ;AccScheduleName_Description;
                SourceExpr=AccScheduleName.Description }
@@ -310,8 +310,9 @@
       OnOpenPage=BEGIN
                    GLSetup.GET;
                    TransferValues;
-                   IF (AccSchedName <> '') AND (ColumnLayoutName = '') THEN
-                     ValidateAccSchedName;
+                   IF AccSchedName <> '' THEN
+                     IF (ColumnLayoutName = '') OR NOT AccSchedNameEditable THEN
+                       ValidateAccSchedName;
                    SetBudgetFilterEnable;
                  END;
 
@@ -441,6 +442,9 @@
                   Name=CostBudgetFilter;
                   CaptionML=[DEU=Kostenbudgetfilter;
                              ENU=Cost Budget Filter];
+                  ToolTipML=[DEU=Gibt einen Code für ein Kostenbudget an, nach dem die Kontenschemazeile gefiltert wird.;
+                             ENU=Specifies a code for a cost budget that the account schedule line will be filtered on.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostBudgetFilter;
                   TableRelation="Cost Budget Name".Name;
                   Importance=Additional;
@@ -455,6 +459,9 @@
                   Name=BusinessUnitFilter;
                   CaptionML=[DEU=Konzernmandantenfilter;
                              ENU=Business Unit Filter];
+                  ToolTipML=[DEU=Gibt den Konzernmandantenfilter für das Kontenschema an.;
+                             ENU=Specifies the business unit filter for the account schedule.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=BusinessUnitFilter;
                   TableRelation="Business Unit";
                   Importance=Additional;
@@ -537,6 +544,9 @@
       { 1   ;3   ;Field     ;
                   CaptionML=[DEU=Kostenstellenfilter;
                              ENU=Cost Center Filter];
+                  ToolTipML=[DEU="Gibt einen Kostenstellenfilter für Dimensionswerte innerhalb einer Dimension an. Für den Filter wird die Dimension verwendet, die Sie als ""Dimension 1"" für die Analyseansicht bestimmt haben, die Sie im Feld ""Analyseansichtscode"" gewählt haben. Wenn Sie keine Dimension 1 für eine Analyseansicht bestimmt haben, ist dieses Feld nicht aktiviert. ";
+                             ENU="Specifies a cost center filter for dimension values within a dimension. The filter uses the dimension you have defined as Dimension 1 for the Analysis View selected in the Analysis View Code field. If you have not defined a Dimension 1 for an analysis view, this field will be disabled. "];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostCenterFilter;
                   Importance=Additional;
                   OnLookup=VAR
@@ -549,6 +559,9 @@
       { 6   ;3   ;Field     ;
                   CaptionML=[DEU=Kostenträgerfilter;
                              ENU=Cost Object Filter];
+                  ToolTipML=[DEU=Gibt den anzuwendenden Kostenträgerfilter an.;
+                             ENU=Specifies the cost object filter that applies.];
+                  ApplicationArea=#CostAccounting;
                   SourceExpr=CostObjectFilter;
                   Importance=Additional;
                   OnLookup=VAR
@@ -561,6 +574,9 @@
       { 8   ;3   ;Field     ;
                   CaptionML=[DEU=Cashflowfilter;
                              ENU=Cash Flow Filter];
+                  ToolTipML=[DEU=Gibt einen Cashflowfilter für die Planung an.;
+                             ENU=Specifies a cash flow filter for the schedule.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CashFlowFilter;
                   Importance=Additional;
                   OnLookup=VAR
@@ -955,7 +971,7 @@
       StartDateEnabled := TRUE;
       IF ColumnLayoutName = '' THEN
         EXIT;
-      ColumnLayout.SETRANGE("Column Layout Name",ColumnLayoutName);
+      ColumnLayout.SETRANGE("Column Layout Name",AccScheduleName."Default Column Layout");
       ColumnLayout.SETRANGE("Ledger Entry Type",ColumnLayout."Ledger Entry Type"::"Budget Entries");
       BudgetFilterEnable := NOT ColumnLayout.ISEMPTY;
       IF NOT BudgetFilterEnable THEN
@@ -1012,7 +1028,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1020,6 +1036,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>aa735c03-5860-44b4-bb96-53a55f9ca503</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -1211,7 +1228,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!RowNoCaption.Value</Value>
+                                      <Value>=Fields!RowNoCaption.Value</Value>
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
@@ -1243,7 +1260,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Parameters!AccSchedLineSpec_DescriptionCaptionLbl.Value</Value>
+                                      <Value>=Parameters!AccSchedLineSpec_DescriptionCaptionLbl.Value</Value>
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
@@ -1273,7 +1290,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
@@ -1304,7 +1321,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!Header.Value</Value>
+                                      <Value>=Fields!Header.Value</Value>
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                         <FontWeight>Bold</FontWeight>
@@ -1340,7 +1357,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1374,7 +1391,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1409,7 +1426,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1439,7 +1456,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!RoundingHeader.Value</Value>
+                                      <Value>=Fields!RoundingHeader.Value</Value>
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1479,7 +1496,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1516,7 +1533,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1554,7 +1571,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1591,7 +1608,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1633,7 +1650,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1664,7 +1681,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1696,7 +1713,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1727,7 +1744,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1763,7 +1780,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -1794,7 +1811,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1826,7 +1843,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1860,7 +1877,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1898,7 +1915,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!Acc__Schedule_Line__Row_No.Value</Value>
+                                      <Value>=Fields!Acc__Schedule_Line__Row_No.Value</Value>
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1935,7 +1952,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!Acc__Schedule_Line_Description.Value</Value>
+                                      <Value>=Fields!Acc__Schedule_Line_Description.Value</Value>
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -1970,7 +1987,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -2008,7 +2025,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!ColumnValuesAsText.Value</Value>
+                                      <Value>=Fields!ColumnValuesAsText.Value</Value>
                                       <Style>
                                         <FontStyle>=IIF(Fields!Italic_control.Value=TRUE,"Italic","Normal")</FontStyle>
                                         <FontSize>7pt</FontSize>
@@ -2054,7 +2071,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -2085,7 +2102,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -2116,7 +2133,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -2146,7 +2163,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontSize>7pt</FontSize>
                                       </Style>
@@ -2342,7 +2359,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!FiscalStartDateCaption.Value</Value>
+                      <Value>=Fields!FiscalStartDateCaption.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2369,7 +2386,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!COMPANYNAME.Value</Value>
+                      <Value>=Fields!COMPANYNAME.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2395,7 +2412,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!PeriodText.Value</Value>
+                      <Value>=Fields!PeriodText.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2421,7 +2438,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!FiscalStartDate.Value</Value>
+                      <Value>=Fields!FiscalStartDate.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>d</Format>
@@ -2452,7 +2469,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!HeaderText.Value</Value>
+                      <Value>=Fields!HeaderText.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2484,7 +2501,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!AccSchedLineFilter.Value</Value>
+                      <Value>=Fields!AccSchedLineFilter.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2517,7 +2534,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!AccScheduleName_Description.Value</Value>
+                      <Value>=Fields!AccScheduleName_Description.Value</Value>
                       <Style>
                         <FontSize>16pt</FontSize>
                       </Style>
@@ -2544,7 +2561,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=User!UserID</Value>
+                      <Value>=User!UserID</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2570,7 +2587,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Globals!ExecutionTime</Value>
+                      <Value>=Globals!ExecutionTime</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>d</Format>
@@ -2597,7 +2614,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=First(Fields!CurrReport_PAGENOCaption.Value,"DataSet_Result") &amp; " " &amp; Globals!PageNumber</Value>
+                      <Value>=First(Fields!CurrReport_PAGENOCaption.Value,"DataSet_Result") &amp; " " &amp; Globals!PageNumber</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2643,6 +2660,19 @@
       <Prompt>AccSchedLineSpec_DescriptionCaptionLbl</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>AccSchedLineSpec_DescriptionCaptionLbl</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

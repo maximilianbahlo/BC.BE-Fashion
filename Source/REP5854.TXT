@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -78,6 +78,9 @@
                   Name=CalculationDate;
                   CaptionML=[DEU=Berechnungsdatum;
                              ENU=Calculation Date];
+                  ToolTipML=[DEU=Gibt das Datum an, zu dem Kosten berechnet werden sollen.;
+                             ENU=Specifies the date you want the cost shares to be calculated.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=CalculationDate;
                   OnValidate=BEGIN
                                IF CalculationDate = 0D THEN

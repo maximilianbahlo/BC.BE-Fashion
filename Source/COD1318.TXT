@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,29 +26,30 @@
       LessRowsThanExpectedErr@1002 : TextConst 'DEU=Das Diagramm für die Probebilanz ist nicht ordnungsgemäß eingerichtet. In den Kontenschemata befinden sich weniger Zeilen als erwartet.;ENU=The Trial Balance chart is not set up correctly. There are fewer rows in the account schedules than expected.';
       MoreRowsThanExpectedErr@1003 : TextConst 'DEU=Das Diagramm für die Probebilanz ist nicht ordnungsgemäß eingerichtet. In den Kontenschemata befinden sich mehr Zeilen als erwartet.;ENU=The Trial Balance chart is not set up correctly. There are more rows in the account schedules than expected.';
 
+    [Internal]
     PROCEDURE LoadData@7(VAR DescriptionsArr@1003 : ARRAY [9] OF Text[80];VAR ValuesArr@1002 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1001 : ARRAY [2] OF Text;NoOfColumns@1004 : Integer);
     BEGIN
       PeriodType := PeriodType::"Accounting Period";
-      IF Initialize THEN BEGIN
-        AccSchedManagement.FindPeriod(AccScheduleLine,'',PeriodType);
-        UpdateArrays(DescriptionsArr,ValuesArr,PeriodCaptionTxt,NoOfColumns);
-      END;
+      Initialize;
+      AccSchedManagement.FindPeriod(AccScheduleLine,'',PeriodType);
+      UpdateArrays(DescriptionsArr,ValuesArr,PeriodCaptionTxt,NoOfColumns);
     END;
 
-    LOCAL PROCEDURE Initialize@1() : Boolean;
+    LOCAL PROCEDURE Initialize@1();
     VAR
       TrialBalanceSetup@1000 : Record 1312;
     BEGIN
-      IF TrialBalanceSetup.GET THEN BEGIN
-        CurrentColumnLayoutName := TrialBalanceSetup."Column Layout Name";
-        CurrentAccScheduleName := TrialBalanceSetup."Account Schedule Name";
+      TrialBalanceSetup.GET;
+      TrialBalanceSetup.TESTFIELD("Account Schedule Name");
+      TrialBalanceSetup.TESTFIELD("Column Layout Name");
 
-        AccSchedManagement.CopyColumnsToTemp(CurrentColumnLayoutName,TempColumnLayout);
-        AccSchedManagement.OpenSchedule(CurrentAccScheduleName,AccScheduleLine);
-        AccSchedManagement.OpenColumns(CurrentColumnLayoutName,TempColumnLayout);
-        AccSchedManagement.CheckAnalysisView(CurrentAccScheduleName,CurrentColumnLayoutName,TRUE);
-        EXIT(TRUE);
-      END;
+      CurrentColumnLayoutName := TrialBalanceSetup."Column Layout Name";
+      CurrentAccScheduleName := TrialBalanceSetup."Account Schedule Name";
+
+      AccSchedManagement.CopyColumnsToTemp(CurrentColumnLayoutName,TempColumnLayout);
+      AccSchedManagement.OpenSchedule(CurrentAccScheduleName,AccScheduleLine);
+      AccSchedManagement.OpenColumns(CurrentColumnLayoutName,TempColumnLayout);
+      AccSchedManagement.CheckAnalysisView(CurrentAccScheduleName,CurrentColumnLayoutName,TRUE);
     END;
 
     LOCAL PROCEDURE UpdateArrays@131(VAR DescriptionsArr@1002 : ARRAY [9] OF Text[80];VAR ValuesArr@1001 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1000 : ARRAY [2] OF Text;NoOfColumns@1008 : Integer);
@@ -102,6 +103,7 @@
         ERROR(LessRowsThanExpectedErr);
     END;
 
+    [External]
     PROCEDURE DrillDown@5(RowNo@1001 : Integer;ColumnNo@1000 : Integer);
     BEGIN
       TempColumnLayout := ColumnLayoutArr[RowNo,ColumnNo];
@@ -109,11 +111,13 @@
       AccSchedManagement.DrillDown(TempColumnLayout,AccScheduleLine,PeriodType::Month);
     END;
 
+    [Internal]
     PROCEDURE NextPeriod@8(VAR DescriptionsArr@1001 : ARRAY [9] OF Text[80];VAR ValuesArr@1000 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1003 : ARRAY [2] OF Text;NoOfColumns@1002 : Integer);
     BEGIN
       UpdatePeriod(DescriptionsArr,ValuesArr,PeriodCaptionTxt,'>=',NoOfColumns);
     END;
 
+    [Internal]
     PROCEDURE PreviousPeriod@9(VAR DescriptionsArr@1001 : ARRAY [9] OF Text[80];VAR ValuesArr@1000 : ARRAY [9,2] OF Decimal;VAR PeriodCaptionTxt@1002 : ARRAY [2] OF Text;NoOfColumns@1003 : Integer);
     BEGIN
       UpdatePeriod(DescriptionsArr,ValuesArr,PeriodCaptionTxt,'<=',NoOfColumns);

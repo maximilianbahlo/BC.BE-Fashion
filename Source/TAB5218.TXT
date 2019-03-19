@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Employee Nos.       ;Code10        ;TableRelation="No. Series";
+    { 2   ;   ;Employee Nos.       ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Mitarbeiternummern;
                                                               ENU=Employee Nos.] }
     { 3   ;   ;Base Unit of Measure;Code10        ;TableRelation="Human Resource Unit of Measure";

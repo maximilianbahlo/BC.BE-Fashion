@@ -2,18 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     OnDelete=VAR
                ConfigPackageTable@1000 : Record 8613;
                ConfigLine@1001 : Record 8622;
+               ConfigMediaBuffer@1002 : Record 8630;
              BEGIN
                ConfigPackageTable.SETRANGE("Package Code",Code);
                ConfigPackageTable.DELETEALL(TRUE);
+
+               ConfigMediaBuffer.SETRANGE("Package Code",Code);
+               ConfigMediaBuffer.DELETEALL;
 
                ConfigLine.SETRANGE("Package Code",Code);
                ConfigLine.MODIFYALL("Package Code",'');

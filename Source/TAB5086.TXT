@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,8 @@
                                                    CaptionML=[DEU=Kontaktunternehmensnummer;
                                                               ENU=Contact Company No.];
                                                    NotBlank=Yes }
-    { 2   ;   ;Field               ;Option        ;CaptionML=[DEU=Feld;
-                                                              ENU=Field];
-                                                   OptionCaptionML=[DEU=Name,Name 2,Adresse,Adresse 2,PLZ-Code,Ort,Telefonnr.,USt-IdNr.;
-                                                                    ENU=Name,Name 2,Address,Address 2,Post Code,City,Phone No.,VAT Registration No.];
-                                                   OptionString=Name,Name 2,Address,Address 2,Post Code,City,Phone No.,VAT Registration No. }
+    { 2   ;   ;Field No.           ;Integer       ;CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.] }
     { 3   ;   ;Part of Field       ;Option        ;CaptionML=[DEU=Teil des Feldes;
                                                               ENU=Part of Field];
                                                    OptionCaptionML=[DEU=Am Beginn,Am Ende;
@@ -32,8 +29,9 @@
   }
   KEYS
   {
-    {    ;Contact Company No.,Field,Part of Field ;Clustered=Yes }
-    {    ;Field,Part of Field,Search String        }
+    {    ;Contact Company No.,Field No.,Part of Field;
+                                                   Clustered=Yes }
+    {    ;Field No.,Part of Field,Search String    }
   }
   FIELDGROUPS
   {

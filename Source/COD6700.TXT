@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       NoUserAccessErr@1007 : TextConst '@@@="%1 = The Bookings company; %2 = The user";DEU=Ändern in %1 nicht möglich. Stellen Sie sicher, dass %2 ein Administrator im Booking-Postfach ist.;ENU=Could not connect to %1. Verify that %2 is an administrator in the Bookings mailbox.';
 
     [TryFunction]
+    [Internal]
     PROCEDURE GetBookingMailboxes@21(BookingSync@1000 : Record 6702;VAR TempBookingMailbox@1002 : TEMPORARY Record 6704;MailboxName@1003 : Text);
     VAR
       BookingMailbox@1001 : Record 6704;
@@ -51,6 +52,7 @@
         UNTIL BookingMailbox.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE CreateExchangeConnection@17(VAR ExchangeSync@1000 : Record 6700) Valid : Boolean;
     VAR
       User@1001 : Record 2000000120;
@@ -59,15 +61,11 @@
       IsO365Setup(FALSE);
       IF GetUser(User,ExchangeSync."User ID") THEN BEGIN
         AuthenticationEmail := User."Authentication Email";
-        Valid := ValidatePPEExchangeConnection(AuthenticationEmail,ExchangeSync);
-        IF NOT Valid THEN
-          Valid := ValidateExchangeConnection(AuthenticationEmail,ExchangeSync);
+        Valid := ValidateExchangeConnection(AuthenticationEmail,ExchangeSync);
       END;
-
-      IF NOT Valid THEN
-        Valid := ValidatePPEExchangeConnection(AuthenticationEmail,ExchangeSync);
     END;
 
+    [Internal]
     PROCEDURE IsO365Setup@8(AddOnTheFly@1000 : Boolean) : Boolean;
     VAR
       User@1001 : Record 2000000120;
@@ -94,6 +92,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE OpenSetupWindow@16() : Boolean;
     VAR
       ExchangeSyncSetup@1000 : Page 6700;
@@ -106,27 +105,23 @@
     LOCAL PROCEDURE SetupContactSyncJobQueue@22();
     VAR
       JobQueueEntry@1000 : Record 472;
+      TwentyFourHours@1001 : Integer;
     BEGIN
-      IF CheckJobQueueO365SyncMgtExists THEN
-        EXIT;
-      JobQueueEntry.INIT;
-      JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
-      JobQueueEntry."Earliest Start Date/Time" := CREATEDATETIME(TODAY,TIME);
-      JobQueueEntry."Object ID to Run" := CODEUNIT::"O365 Sync. Management";
-      JobQueueEntry."Recurring Job" := TRUE;
-      JobQueueEntry."Run on Mondays" := TRUE;
-      JobQueueEntry."Run on Tuesdays" := TRUE;
-      JobQueueEntry."Run on Wednesdays" := TRUE;
-      JobQueueEntry."Run on Thursdays" := TRUE;
-      JobQueueEntry."Run on Fridays" := TRUE;
-      JobQueueEntry."Run on Saturdays" := TRUE;
-      JobQueueEntry."Run on Sundays" := TRUE;
-      JobQueueEntry."No. of Minutes between Runs" := 1440;
-      JobQueueEntry."Job Queue Category Code" := '';
-      JobQueueEntry."Maximum No. of Attempts to Run" := 0;
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+      WITH JobQueueEntry DO BEGIN
+        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
+        SETRANGE("Object ID to Run",CODEUNIT::"O365 Sync. Management");
+
+        IF ISEMPTY THEN BEGIN
+          TwentyFourHours := 24 * 60;
+          InitRecurringJob(TwentyFourHours);
+          "Object Type to Run" := "Object Type to Run"::Codeunit;
+          "Object ID to Run" := CODEUNIT::"O365 Sync. Management";
+          CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
+        END;
+      END;
     END;
 
+    [Internal]
     PROCEDURE SyncBookingCustomers@6(VAR BookingSync@1000 : Record 6702);
     VAR
       BookingCustomerSync@1003 : Codeunit 6704;
@@ -138,6 +133,7 @@
       BookingCustomerSync.SyncRecords(BookingSync);
     END;
 
+    [Internal]
     PROCEDURE SyncBookingServices@13(VAR BookingSync@1000 : Record 6702);
     VAR
       BookingServiceSync@1003 : Codeunit 6705;
@@ -149,6 +145,7 @@
       BookingServiceSync.SyncRecords(BookingSync);
     END;
 
+    [Internal]
     PROCEDURE SyncExchangeContacts@14(ExchangeSync@1003 : Record 6700;FullSync@1001 : Boolean);
     VAR
       ExchangeContactSync@1000 : Codeunit 6703;
@@ -159,6 +156,7 @@
       ExchangeContactSync.SyncRecords(ExchangeSync,FullSync);
     END;
 
+    [Internal]
     PROCEDURE LogActivityFailed@7(RecordID@1002 : Variant;UserID@1005 : Code[50];ActivityDescription@1001 : Text;ActivityMessage@1000 : Text);
     VAR
       ActivityLog@1003 : Record 710;
@@ -170,6 +168,7 @@
         ActivityDescription,ActivityMessage,UserID);
     END;
 
+    [Internal]
     PROCEDURE BuildBookingsConnectionString@15(VAR BookingSync@1000 : Record 6702) ConnectionString : Text;
     VAR
       User@1003 : Record 2000000120;
@@ -195,14 +194,11 @@
           Token,
           BookingSync."Booking Mailbox Address");
 
-      // Attempt use of the PPE endpoint (instead of autodiscover) when in PPE and the credential validates there.
-      IF ValidatePPEExchangeConnection(User."Authentication Email",ExchangeSync) THEN
-        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.PPEEndpoint)
-      ELSE
-        IF Token <> '' THEN
-          ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.GetEndpoint);
+      IF Token <> '' THEN
+        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.GetEndpoint);
     END;
 
+    [Internal]
     PROCEDURE BuildExchangeConnectionString@1(VAR ExchangeSync@1000 : Record 6700) ConnectionString : Text;
     VAR
       User@1001 : Record 2000000120;
@@ -226,14 +222,11 @@
           Token,
           ExchangeSync."Folder ID");
 
-      // Attempt use of the PPE endpoint (instead of autodiscover) when in PPE and the credential validates there.
-      IF ValidatePPEExchangeConnection(User."Authentication Email",ExchangeSync) THEN
-        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.PPEEndpoint)
-      ELSE
-        IF Token <> '' THEN
-          ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.GetEndpoint);
+      IF Token <> '' THEN
+        ConnectionString := STRSUBSTNO('%1;{Uri}=%2',ConnectionString,ExchangeWebServicesServer.GetEndpoint);
     END;
 
+    [Internal]
     PROCEDURE RegisterBookingsConnection@20(BookingSync@1001 : Record 6702);
     VAR
       ExchangeSync@1002 : Record 6700;
@@ -254,6 +247,7 @@
         SetConnection(ExchangeSync,BookingsConnectionID);
     END;
 
+    [Internal]
     PROCEDURE RegisterExchangeConnection@25(ExchangeSync@1000 : Record 6700);
     BEGIN
       IF BookingsConnectionID <> '' THEN
@@ -316,18 +310,7 @@
       END;
     END;
 
-    PROCEDURE ValidatePPEExchangeConnection@9(AuthenticationEmail@1001 : Text[250];VAR ExchangeSync@1000 : Record 6700) Valid : Boolean;
-    VAR
-      ExchangeWebServicesServer@1003 : Codeunit 5321;
-      Credentials@1002 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";
-    BEGIN
-      IF ExchangeWebServicesServer.IsPPE THEN BEGIN
-        CreateExchangeAccountCredentials(ExchangeSync,Credentials);
-        Valid := ExchangeWebServicesServer.Initialize(AuthenticationEmail,ExchangeWebServicesServer.PPEEndpoint,Credentials,FALSE);
-        Valid := (Valid AND ExchangeWebServicesServer.ValidCredentials);
-      END;
-    END;
-
+    [Internal]
     PROCEDURE ValidateExchangeConnection@10(AuthenticationEmail@1001 : Text[250];VAR ExchangeSync@1000 : Record 6700) Valid : Boolean;
     VAR
       ExchangeWebServicesServer@1003 : Codeunit 5321;
@@ -368,6 +351,7 @@
       EXIT(User.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE ShowProgress@18(Message@1000 : Text);
     BEGIN
       IF GUIALLOWED THEN BEGIN
@@ -376,6 +360,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CloseProgress@19();
     BEGIN
       IF GUIALLOWED THEN
@@ -411,8 +396,7 @@
       ServicePassword@1003 : Record 1261;
       AzureADMgt@1004 : Codeunit 6300;
     BEGIN
-      IF ExchangeSync."User ID" <> '' THEN
-        Token := AzureADMgt.GetAccessTokenForUser(AzureADMgt.GetO365Resource,ExchangeSync."User ID");
+      Token := AzureADMgt.GetAccessToken(AzureADMgt.GetO365Resource,AzureADMgt.GetO365ResourceName,FALSE);
 
       IF (Token = '') AND NOT ISNULLGUID(ExchangeSync."Exchange Account Password Key") THEN
         IF ServicePassword.GET(ExchangeSync."Exchange Account Password Key") THEN
@@ -426,8 +410,8 @@
       ExchangeSync@1004 : Record 6700;
       ExchangeWebServicesServer@1003 : Codeunit 5321;
       Credentials@1005 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.ExchangeCredentials";
-      ExchangeServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
-      ExchangeService@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
+      ExchangeServiceFactory@1002 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ServiceWrapperFactory";
+      ExchangeService@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.ExchangeServiceWrapper";
     BEGIN
       ExchangeSync.GET(BookingSync."User ID");
       ExchangeService := ExchangeServiceFactory.CreateServiceWrapper2013;
@@ -437,15 +421,6 @@
 
       IF NOT ExchangeService.CanAccessBookingMailbox(BookingSync."Booking Mailbox Address") THEN
         ERROR(NoUserAccessErr,BookingSync."Booking Mailbox Name",BookingSync."User ID");
-    END;
-
-    LOCAL PROCEDURE CheckJobQueueO365SyncMgtExists@29() : Boolean;
-    VAR
-      JobQueueEntry@1000 : Record 472;
-    BEGIN
-      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
-      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"O365 Sync. Management");
-      EXIT(NOT JobQueueEntry.ISEMPTY);
     END;
 
     BEGIN

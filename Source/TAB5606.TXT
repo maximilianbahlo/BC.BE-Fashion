@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Acquisition Cost Account;Code20    ;TableRelation="G/L Account";
@@ -334,23 +334,16 @@
 
                                                    CaptionML=[DEU=Kto. Buchwert b. Verk. (Verl.);
                                                               ENU=Book Val. Acc. on Disp. (Loss)] }
-    { 5483220;;Book Val. Acc. on Scrap (Loss);Code20;
-                                                   TableRelation="G/L Account";
-                                                   OnValidate=BEGIN
-                                                                CheckGLAcc("Book Val. Acc. on Scrap (Loss)",FALSE);
-                                                              END;
-
-                                                   CaptionML=[DEU=Kto. Buchwert b. Verschr. (Verl.);
-                                                              ENU=Book Val. Acc. on Scrap. (Loss)];
-                                                   Description=FA }
-    { 5483221;;Losses Acc. on Scrapping;Code20    ;TableRelation="G/L Account";
-                                                   OnValidate=BEGIN
-                                                                CheckGLAcc("Losses Acc. on Scrapping",FALSE);
-                                                              END;
-
-                                                   CaptionML=[DEU=Kto. Verlust b. Verschr.;
-                                                              ENU=Losses Acc. on  Scrapping];
-                                                   Description=FA }
+    { 51  ;   ;Used in Fixed Assets;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Fixed Asset" WHERE (FA Posting Group=FIELD(Code)));
+                                                   CaptionML=[DEU=In Anlagen verwendet;
+                                                              ENU=Used in Fixed Assets];
+                                                   Editable=No }
+    { 52  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("FA Ledger Entry" WHERE (FA Posting Group=FIELD(Code)));
+                                                   CaptionML=[DEU=In Posten verwendet;
+                                                              ENU=Used in Ledger Entries];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -376,22 +369,230 @@
         GLAcc.TESTFIELD("Direct Posting");
     END;
 
+    [External]
     PROCEDURE IsReadyForAcqusition@2() : Boolean;
     BEGIN
       EXIT("Acquisition Cost Account" <> '');
     END;
 
+    [External]
+    PROCEDURE GetAcquisitionCostAccount@3() : Code[20];
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      TESTFIELD("Acquisition Cost Account");
+      EXIT("Acquisition Cost Account");
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Fields added
-      -----------------------------------------------------
-    }
+    [External]
+    PROCEDURE GetAcquisitionCostAccountOnDisposal@9() : Code[20];
+    BEGIN
+      TESTFIELD("Acq. Cost Acc. on Disposal");
+      EXIT("Acq. Cost Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetAcquisitionCostBalanceAccount@25() : Code[20];
+    BEGIN
+      TESTFIELD("Acquisition Cost Bal. Acc.");
+      EXIT("Acquisition Cost Bal. Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetAccumDepreciationAccount@4() : Code[20];
+    BEGIN
+      TESTFIELD("Accum. Depreciation Account");
+      EXIT("Accum. Depreciation Account");
+    END;
+
+    [External]
+    PROCEDURE GetAccumDepreciationAccountOnDisposal@10() : Code[20];
+    BEGIN
+      TESTFIELD("Accum. Depr. Acc. on Disposal");
+      EXIT("Accum. Depr. Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetAppreciationAccount@6() : Code[20];
+    BEGIN
+      TESTFIELD("Appreciation Account");
+      EXIT("Appreciation Account");
+    END;
+
+    [External]
+    PROCEDURE GetAppreciationAccountOnDisposal@12() : Code[20];
+    BEGIN
+      TESTFIELD("Appreciation Acc. on Disposal");
+      EXIT("Appreciation Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetAppreciationBalanceAccount@28() : Code[20];
+    BEGIN
+      TESTFIELD("Appreciation Bal. Account");
+      EXIT("Appreciation Bal. Account");
+    END;
+
+    [External]
+    PROCEDURE GetAppreciationBalAccountOnDisposal@20() : Code[20];
+    BEGIN
+      TESTFIELD("Apprec. Bal. Acc. on Disp.");
+      EXIT("Apprec. Bal. Acc. on Disp.");
+    END;
+
+    [External]
+    PROCEDURE GetBookValueAccountOnDisposalGain@17() : Code[20];
+    BEGIN
+      TESTFIELD("Book Val. Acc. on Disp. (Gain)");
+      EXIT("Book Val. Acc. on Disp. (Gain)");
+    END;
+
+    [External]
+    PROCEDURE GetBookValueAccountOnDisposalLoss@33() : Code[20];
+    BEGIN
+      TESTFIELD("Book Val. Acc. on Disp. (Loss)");
+      EXIT("Book Val. Acc. on Disp. (Loss)");
+    END;
+
+    [External]
+    PROCEDURE GetCustom1Account@7() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 1 Account");
+      EXIT("Custom 1 Account");
+    END;
+
+    [External]
+    PROCEDURE GetCustom2Account@8() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 2 Account");
+      EXIT("Custom 2 Account");
+    END;
+
+    [External]
+    PROCEDURE GetCustom1AccountOnDisposal@13() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 1 Account on Disposal");
+      EXIT("Custom 1 Account on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetCustom2AccountOnDisposal@14() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 2 Account on Disposal");
+      EXIT("Custom 2 Account on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetCustom1BalAccountOnDisposal@21() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 1 Bal. Acc. on Disposal");
+      EXIT("Custom 1 Bal. Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetCustom2BalAccountOnDisposal@22() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 2 Bal. Acc. on Disposal");
+      EXIT("Custom 2 Bal. Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetCustom1ExpenseAccount@29() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 1 Expense Acc.");
+      EXIT("Custom 1 Expense Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetCustom2ExpenseAccount@30() : Code[20];
+    BEGIN
+      TESTFIELD("Custom 2 Expense Acc.");
+      EXIT("Custom 2 Expense Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetDepreciationExpenseAccount@26() : Code[20];
+    BEGIN
+      TESTFIELD("Depreciation Expense Acc.");
+      EXIT("Depreciation Expense Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetGainsAccountOnDisposal@15() : Code[20];
+    BEGIN
+      TESTFIELD("Gains Acc. on Disposal");
+      EXIT("Gains Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetLossesAccountOnDisposal@16() : Code[20];
+    BEGIN
+      TESTFIELD("Losses Acc. on Disposal");
+      EXIT("Losses Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetMaintenanceExpenseAccount@23() : Code[20];
+    BEGIN
+      TESTFIELD("Maintenance Expense Account");
+      EXIT("Maintenance Expense Account");
+    END;
+
+    [External]
+    PROCEDURE GetMaintenanceBalanceAccount@24() : Code[20];
+    BEGIN
+      TESTFIELD("Maintenance Bal. Acc.");
+      EXIT("Maintenance Bal. Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetSalesBalanceAccount@31() : Code[20];
+    BEGIN
+      TESTFIELD("Sales Bal. Acc.");
+      EXIT("Sales Bal. Acc.");
+    END;
+
+    [External]
+    PROCEDURE GetSalesAccountOnDisposalGain@18() : Code[20];
+    BEGIN
+      TESTFIELD("Sales Acc. on Disp. (Gain)");
+      EXIT("Sales Acc. on Disp. (Gain)");
+    END;
+
+    [External]
+    PROCEDURE GetSalesAccountOnDisposalLoss@32() : Code[20];
+    BEGIN
+      TESTFIELD("Sales Acc. on Disp. (Loss)");
+      EXIT("Sales Acc. on Disp. (Loss)");
+    END;
+
+    [External]
+    PROCEDURE GetWriteDownAccount@5() : Code[20];
+    BEGIN
+      TESTFIELD("Acq. Cost Acc. on Disposal");
+      EXIT("Acq. Cost Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetWriteDownAccountOnDisposal@36() : Code[20];
+    BEGIN
+      TESTFIELD("Write-Down Acc. on Disposal");
+      EXIT("Write-Down Acc. on Disposal");
+    END;
+
+    [External]
+    PROCEDURE GetWriteDownBalAccountOnDisposal@19() : Code[20];
+    BEGIN
+      TESTFIELD("Write-Down Bal. Acc. on Disp.");
+      EXIT("Write-Down Bal. Acc. on Disp.");
+    END;
+
+    [External]
+    PROCEDURE GetWriteDownExpenseAccount@27() : Code[20];
+    BEGIN
+      TESTFIELD("Write-Down Expense Acc.");
+      EXIT("Write-Down Expense Acc.");
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -260,6 +260,7 @@
                              ENU=By Location];
                   ToolTipML=[DEU=Gibt an, ob der Lagerbestand nach Ort berechnet werden soll.;
                              ENU=Specifies whether to calculate inventory by location.];
+                  ApplicationArea=#Location;
                   SourceExpr=ByLocation;
                   Enabled=ByLocationEnable }
 
@@ -512,10 +513,7 @@
         VALIDATE("Document No.",NextDocNo);
         VALIDATE("Item No.",ItemNo2);
         "Reason Code" := ItemJnlBatch."Reason Code";
-        // FN BSF 27.01.2015 ...
-        // statt: "Variant Code" := VariantCode2;
-        VALIDATE("Variant Code",VariantCode2);
-        // ... FN BSF 27.01.2015
+        "Variant Code" := VariantCode2;
         "Location Code" := LocationCode2;
         "Source Code" := SourceCodeSetup."Revaluation Journal";
         VALIDATE("Unit Amount",0);
@@ -575,6 +573,7 @@
         "Partial Revaluation" := TRUE;
         "Applied Amount" := AppliedAmount;
         INSERT;
+        OnAfterInsertItemJnlLine(ItemJnlLine);
       END;
     END;
 
@@ -653,6 +652,11 @@
           Item."No.",VariantCode,LocationCode,ValJnlBuffer.Quantity,ValJnlBuffer."Inventory Value (Calculated)",
           0,AppliedAmount);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertItemJnlLine@1001(VAR ItemJournalLine@1000 : Record 83);
+    BEGIN
     END;
 
     BEGIN

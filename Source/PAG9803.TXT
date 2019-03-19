@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -141,8 +141,8 @@
                       Name=AllowReadNo;
                       CaptionML=[DEU=Nein;
                                  ENU=No];
-                      ToolTipML=[DEU=Lesezugriff nicht zulassen;
-                                 ENU=Do not allow read access.];
+                      ToolTipML=[DEU=Nicht zulassen;
+                                 ENU=Disallow];
                       ApplicationArea=#Basic,#Suite;
                       Image=Reject;
                       OnAction=BEGIN
@@ -186,8 +186,8 @@
                       Name=AllowInsertNo;
                       CaptionML=[DEU=Nein;
                                  ENU=No];
-                      ToolTipML=[DEU=Einfügezugriff nicht zulassen;
-                                 ENU=Do not allow insertion access.];
+                      ToolTipML=[DEU=Nicht zulassen;
+                                 ENU=Disallow];
                       ApplicationArea=#Basic,#Suite;
                       Image=Reject;
                       OnAction=BEGIN
@@ -231,8 +231,8 @@
                       Name=AllowModifyNo;
                       CaptionML=[DEU=Nein;
                                  ENU=No];
-                      ToolTipML=[DEU=Änderungszugriff nicht zulassen;
-                                 ENU=Do not allow modification access.];
+                      ToolTipML=[DEU=Nicht zulassen;
+                                 ENU=Disallow];
                       ApplicationArea=#Basic,#Suite;
                       Image=Reject;
                       OnAction=BEGIN
@@ -276,8 +276,8 @@
                       Name=AllowDeleteNo;
                       CaptionML=[DEU=Nein;
                                  ENU=No];
-                      ToolTipML=[DEU=Löschzugriff nicht zulassen;
-                                 ENU=Do not allow delete access.];
+                      ToolTipML=[DEU=Nicht zulassen;
+                                 ENU=Disallow];
                       ApplicationArea=#Basic,#Suite;
                       Image=Reject;
                       OnAction=BEGIN
@@ -321,8 +321,8 @@
                       Name=AllowExecuteNo;
                       CaptionML=[DEU=Nein;
                                  ENU=No];
-                      ToolTipML=[DEU=Ausführungszugriff nicht zulassen;
-                                 ENU=Do not allow execution access.];
+                      ToolTipML=[DEU=Nicht zulassen;
+                                 ENU=Disallow];
                       ApplicationArea=#Basic,#Suite;
                       Image=Reject;
                       OnAction=BEGIN
@@ -366,8 +366,8 @@
                       Name=AllowAllNo;
                       CaptionML=[DEU=Nein;
                                  ENU=No];
-                      ToolTipML=[DEU=Vollzugriff nicht zulassen;
-                                 ENU=Do not allow full access.];
+                      ToolTipML=[DEU=Nicht zulassen;
+                                 ENU=Disallow];
                       ApplicationArea=#Basic,#Suite;
                       Image=Reject;
                       OnAction=BEGIN
@@ -443,8 +443,8 @@
                       Name=Start;
                       CaptionML=[DEU=Start;
                                  ENU=Start];
-                      ToolTipML=[DEU=Erfassung starten;
-                                 ENU=Start recording.];
+                      ToolTipML=[DEU=Starten Sie die Aufzeichnung von UI-Aktivitäten, um den erforderlichen Berechtigungssatz zu generieren.;
+                                 ENU=Start recording UI activities to generate the required permission set.];
                       ApplicationArea=#Basic,#Suite;
                       Enabled=NOT PermissionLoggingRunning;
                       Image=Start;
@@ -540,6 +540,7 @@
                            ENU=Permission Set];
                 ToolTipML=[DEU=Gibt die ID der Berechtigungssätze an, die in der aktuellen Datenbank vorhanden sind. Dieses Feld wird intern verwendet.;
                            ENU=Specifies the ID of the permission sets that exist in the current database. This field is used internally.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Role ID";
                 Visible=FALSE;
                 Enabled=FALSE }

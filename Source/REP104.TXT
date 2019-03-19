@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -87,7 +87,7 @@
                SourceExpr=STRSUBSTNO(Text000,CustDateFilter) }
 
     { 6   ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 42  ;1   ;Column  ;PrintAmountsInLCY   ;
                SourceExpr=PrintAmountsInLCY }
@@ -413,7 +413,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -661,10 +661,10 @@
                   <Width>2.00916cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.1347cm</Width>
+                  <Width>2.13263cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.98607cm</Width>
+                  <Width>2.09397cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.59964cm</Width>
@@ -5998,7 +5998,7 @@
             <DataSetName>DataSet_Result</DataSetName>
             <Top>20pt</Top>
             <Height>6.0766cm</Height>
-            <Width>17.9031cm</Width>
+            <Width>18.00893cm</Width>
             <Style />
           </Tablix>
           <Textbox Name="CustTABLECAPTIONFilter">
@@ -6021,7 +6021,7 @@
             </Paragraphs>
             <Top>10pt</Top>
             <Height>11pt</Height>
-            <Width>17.9031cm</Width>
+            <Width>18.00893cm</Width>
             <ZIndex>1</ZIndex>
             <Visibility>
               <Hidden>=IIF(Fields!CustFilter.Value="",TRUE,FALSE)</Hidden>
@@ -6048,7 +6048,7 @@
               </Paragraph>
             </Paragraphs>
             <Height>11pt</Height>
-            <Width>17.9031cm</Width>
+            <Width>18.00893cm</Width>
             <ZIndex>2</ZIndex>
             <Visibility>
               <Hidden>=IIF(Fields!ExcludeBalanceOnly.Value=TRUE,TRUE,FALSE)</Hidden>
@@ -6062,7 +6062,7 @@
         <Height>2.67014in</Height>
         <Style />
       </Body>
-      <Width>7.04846in</Width>
+      <Width>7.09013in</Width>
       <Page>
         <PageHeader>
           <Height>0.97222in</Height>
@@ -6087,7 +6087,7 @@
               </Paragraphs>
               <Top>40pt</Top>
               <Height>11pt</Height>
-              <Width>17.9031cm</Width>
+              <Width>17.93838cm</Width>
               <Visibility>
                 <Hidden>=IIF(Fields!PrintAmountsInLCY.Value=FALSE,TRUE,FALSE)</Hidden>
               </Visibility>
@@ -6118,7 +6118,7 @@
               <Top>10pt</Top>
               <Left>12.97687cm</Left>
               <Height>11pt</Height>
-              <Width>4.92623cm</Width>
+              <Width>5.02098cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6166,7 +6166,7 @@
               </Paragraphs>
               <Top>30pt</Top>
               <Height>11pt</Height>
-              <Width>17.9031cm</Width>
+              <Width>17.99785cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6217,7 +6217,7 @@
               </Paragraphs>
               <Left>12.97687cm</Left>
               <Height>11pt</Height>
-              <Width>4.92623cm</Width>
+              <Width>5.03206cm</Width>
               <ZIndex>5</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6245,7 +6245,7 @@
               <Top>20pt</Top>
               <Left>12.97687cm</Left>
               <Height>11pt</Height>
-              <Width>4.92623cm</Width>
+              <Width>5.03206cm</Width>
               <ZIndex>6</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -6313,6 +6313,39 @@
       <Prompt>EntryNo_CustLedgEntryCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>5</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>PhoneNo_CustCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>DocType_CustLedgEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>DocNo_CustLedgEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>Desc_CustLedgEntryCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>EntryNo_CustLedgEntryCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

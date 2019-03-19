@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,FN7.05,BC;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,10 +32,6 @@
                                                    CaptionML=[DEU=Windows Sprachenname;
                                                               ENU=Windows Language Name];
                                                    Editable=No }
-    { 5407541;;Webshop Description Language;Boolean;
-                                                   CaptionML=[DEU=Webshopbeschreibungssprache;
-                                                              ENU=Webshop Description Language];
-                                                   Description=FN BE.Commerce }
   }
   KEYS
   {
@@ -48,15 +44,21 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetUserLanguage@1() : Code[10];
+    VAR
+      UserLanguageId@1000 : Integer;
+      Handled@1001 : Boolean;
     BEGIN
-      CLEAR(Rec);
-      SETRANGE("Windows Language ID",GLOBALLANGUAGE);
-      IF FINDFIRST THEN;
-      SETRANGE("Windows Language ID");
-      EXIT(Code);
+      OnGetUserLanguageId(UserLanguageId,Handled);
+
+      IF NOT Handled THEN
+        UserLanguageId := GLOBALLANGUAGE;
+
+      EXIT(GetLanguageCode(UserLanguageId));
     END;
 
+    [External]
     PROCEDURE GetLanguageID@2(LanguageCode@1000 : Code[10]) : Integer;
     BEGIN
       CLEAR(Rec);
@@ -67,10 +69,41 @@
       EXIT("Windows Language ID");
     END;
 
+    [External]
+    PROCEDURE GetUserSelectedLanguageId@4() : Integer;
+    VAR
+      UserPersonalization@1000 : Record 2000000073;
+      BlankGuid@1001 : GUID;
+      LanguageId@1002 : Integer;
     BEGIN
-    {
-      Fashion BE.Commerce (BC)
-    }
+      UserPersonalization.SETRANGE("User ID",USERID);
+      IF NOT UserPersonalization.FINDFIRST THEN BEGIN
+        UserPersonalization.SETRANGE("User ID",BlankGuid);
+        IF NOT UserPersonalization.FINDFIRST THEN;
+      END;
+
+      LanguageId := UserPersonalization."Language ID";
+      IF LanguageId = 0 THEN
+        LanguageId := GLOBALLANGUAGE;
+
+      EXIT(LanguageId);
+    END;
+
+    LOCAL PROCEDURE GetLanguageCode@7(LanguageId@1000 : Integer) : Code[10];
+    BEGIN
+      CLEAR(Rec);
+      SETRANGE("Windows Language ID",LanguageId);
+      IF FINDFIRST THEN;
+      SETRANGE("Windows Language ID");
+      EXIT(Code);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetUserLanguageId@3(VAR UserLanguageId@1000 : Integer;VAR Handled@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

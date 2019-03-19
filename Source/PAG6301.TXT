@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -47,13 +47,14 @@
                 ToolTipML=[DEU=Gibt die Antwort-URL an, die eingegeben werden muss, wenn eine Azure-Anwendung registriert wird.;
                            ENU=Specifies the reply URL to enter when registering an Azure application.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=RedirectUrl;
-                Editable=FALSE }
+                SourceExpr=RedirectUrl }
 
     { 2   ;1   ;Field     ;
                 Name=AppId;
                 CaptionML=[DEU=Anwendungs-ID;
                            ENU=Application ID];
+                ToolTipML=[DEU=Gibt die ID an, die der Anwendung zugewiesen wird, wenn sie in Azure AD registriert wird. Die ID wird für die Authentifizierung bei Azure AD verwendet. Diese wird auch als die Client-ID bezeichnet.;
+                           ENU=Specifies the ID that is assigned to the application when it is registered in Azure AD.  The ID is used for authenticating with Azure AD. This is also referred to as the client ID.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AppId;
                 ShowMandatory=True }
@@ -62,6 +63,8 @@
                 Name=SecretKey;
                 CaptionML=[DEU=Schlüssel;
                            ENU=Key];
+                ToolTipML=[DEU=Gibt den Geheimschlüssel (oder geheimer Client-Schlüssel) an, der zusammen mit der Bewerbungskennung für die Authentifizierung bei Azure AD verwendet wird.;
+                           ENU=Specifies the secret key (or client secret) that is used along with the Application ID for authenticating with Azure AD.];
                 ApplicationArea=#Basic,#Suite;
                 NotBlank=Yes;
                 SourceExpr=SecretKey;
@@ -78,6 +81,7 @@
       InvalidAppIdErr@1003 : TextConst 'DEU=Geben Sie eine gültige GUID für die Anwendungs-ID ein.;ENU=Enter valid GUID for Application ID.';
       InvalidClientSecretErr@1002 : TextConst 'DEU=Der Schlüssel ist erforderlich.;ENU=Key is required.';
 
+    [External]
     PROCEDURE Save@5();
     BEGIN
       "Redirect URL" := RedirectUrl;
@@ -88,6 +92,7 @@
         INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE ValidateFields@1();
     BEGIN
       IF ISNULLGUID(AppId) THEN
@@ -95,6 +100,13 @@
 
       IF SecretKey = '' THEN
         ERROR(InvalidClientSecretErr);
+    END;
+
+    PROCEDURE SetReplyURLWithDefault@3();
+    VAR
+      AzureADMgt@1000 : Codeunit 6300;
+    BEGIN
+      RedirectUrl := AzureADMgt.GetDefaultRedirectUrl;
     END;
 
     BEGIN

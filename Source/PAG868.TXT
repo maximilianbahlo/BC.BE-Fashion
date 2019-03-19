@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,7 @@
                            ENU=Service Orders];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Serviceaufträge beziehen.;
                            ENU=Specifies amounts related to service orders.];
+                ApplicationArea=#Service;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Service Orders"];
                 OnDrillDown=BEGIN
                               DrillDownEntriesFromSource("Source Type Filter"::"Service Orders");
@@ -87,6 +88,7 @@
                            ENU=Fixed Assets Disposal];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Anlagenabgänge beziehen.;
                            ENU=Specifies amounts related to fixed assets disposal.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Fixed Assets Disposal"];
                 OnDrillDown=BEGIN
                               DrillDownEntriesFromSource("Source Type Filter"::"Fixed Assets Disposal");
@@ -126,6 +128,7 @@
                            ENU=Purchase Orders];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Bestellungen beziehen.;
                            ENU=Specifies amounts related to purchase orders.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Purchase Order"];
                 OnDrillDown=BEGIN
                               DrillDownEntriesFromSource("Source Type Filter"::"Purchase Order");
@@ -138,6 +141,7 @@
                            ENU=Fixed Assets Budget];
                 ToolTipML=[DEU=Gibt Beträge an, die sich auf Anlagenbudgets beziehen.;
                            ENU=Specifies amounts related to fixed asset budgets.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Amounts[CFForecastEntry."Source Type"::"Fixed Assets Budget"];
                 OnDrillDown=BEGIN
                               DrillDownEntriesFromSource("Source Type Filter"::"Fixed Assets Budget");

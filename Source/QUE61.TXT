@@ -1,0 +1,41 @@
+﻿OBJECT Query 61 Power BI Cust. Item Ledg. Ent.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Power BI - Debitoren-/Artikelposten;
+               ENU=Power BI Cust. Item Ledg. Ent.];
+  }
+  ELEMENTS
+  {
+    { 1   ;    ;DataItem;                    ;
+               DataItemTable=Table18 }
+
+    { 2   ;1   ;Column  ;                    ;
+               DataSource=No. }
+
+    { 1170000002;1;DataItem;                 ;
+               DataItemTable=Table32;
+               DataItemTableFilter=Source Type=CONST(Customer);
+               DataItemLink=Source No.=Customer."No." }
+
+    { 1170000003;2;Column;                   ;
+               DataSource=Item No. }
+
+    { 1170000005;2;Column;                   ;
+               DataSource=Quantity }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

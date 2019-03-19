@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       UoMforPieceINUNECERec20ListIDTxt@1013 : TextConst '@@@={Locked};DEU=EA;ENU=EA';
       NoUnitOfMeasureErr@1014 : TextConst '@@@=1: document type, 2: document no 3 Unit of Measure Code;DEU=%1 %2 enthält Positionen, in denen das Feld %3 leer ist.;ENU=The %1 %2 contains lines on which the %3 field is empty.';
 
+    [External]
     PROCEDURE GetGeneralInfo@11(SalesHeader@1014 : Record 36;VAR ID@1010 : Text;VAR IssueDate@1009 : Text;VAR InvoiceTypeCode@1008 : Text;VAR InvoiceTypeCodeListID@1007 : Text;VAR Note@1006 : Text;VAR TaxPointDate@1005 : Text;VAR DocumentCurrencyCode@1004 : Text;VAR DocumentCurrencyCodeListID@1003 : Text;VAR TaxCurrencyCode@1002 : Text;VAR TaxCurrencyCodeListID@1001 : Text;VAR AccountingCost@1000 : Text);
     VAR
       GLSetup@1015 : Record 98;
@@ -50,17 +51,20 @@
       AccountingCost := '';
     END;
 
+    [External]
     PROCEDURE GetInvoicePeriodInfo@12(VAR StartDate@1000 : Text;VAR EndDate@1001 : Text);
     BEGIN
       StartDate := '';
       EndDate := '';
     END;
 
+    [External]
     PROCEDURE GetOrderReferenceInfo@13(SalesHeader@1001 : Record 36;VAR OrderReferenceID@1000 : Text);
     BEGIN
       OrderReferenceID := SalesHeader."External Document No.";
     END;
 
+    [External]
     PROCEDURE GetContractDocRefInfo@14(SalesHeader@1004 : Record 36;VAR ContractDocumentReferenceID@1000 : Text;VAR DocumentTypeCode@1001 : Text;VAR ContractRefDocTypeCodeListID@1002 : Text;VAR DocumentType@1003 : Text);
     BEGIN
       ContractDocumentReferenceID := SalesHeader."No.";
@@ -69,6 +73,7 @@
       DocumentType := '';
     END;
 
+    [External]
     PROCEDURE GetAdditionalDocRefInfo@15(VAR AdditionalDocumentReferenceID@1000 : Text;VAR AdditionalDocRefDocumentType@1001 : Text;VAR URI@1002 : Text;VAR MimeCode@1003 : Text;VAR EmbeddedDocumentBinaryObject@1004 : Text);
     BEGIN
       AdditionalDocumentReferenceID := '';
@@ -78,6 +83,7 @@
       EmbeddedDocumentBinaryObject := '';
     END;
 
+    [External]
     PROCEDURE GetAccountingSupplierPartyInfo@16(VAR SupplierEndpointID@1005 : Text;VAR SupplierSchemeID@1006 : Text;VAR SupplierName@1007 : Text);
     VAR
       CompanyInfo@1002 : Record 79;
@@ -95,6 +101,7 @@
       SupplierName := CompanyInfo.Name;
     END;
 
+    [External]
     PROCEDURE GetAccountingSupplierPartyPostalAddr@1(SalesHeader@1003 : Record 36;VAR StreetName@1008 : Text;VAR SupplierAdditionalStreetName@1009 : Text;VAR CityName@1010 : Text;VAR PostalZone@1011 : Text;VAR CountrySubentity@1012 : Text;VAR IdentificationCode@1013 : Text;VAR ListID@1014 : Text);
     VAR
       CompanyInfo@1002 : Record 79;
@@ -121,18 +128,20 @@
       ListID := GetISO3166_1Alpha2;
     END;
 
+    [External]
     PROCEDURE GetAccountingSupplierPartyTaxScheme@4(VAR CompanyID@1015 : Text;VAR CompanyIDSchemeID@1016 : Text;VAR TaxSchemeID@1017 : Text);
     VAR
       CompanyInfo@1000 : Record 79;
     BEGIN
       CompanyInfo.GET;
       IF CompanyInfo."VAT Registration No." <> '' THEN BEGIN
-        CompanyID := GetCompanyID(CompanyInfo."VAT Registration No.");
+        CompanyID := CompanyInfo."VAT Registration No.";
         CompanyIDSchemeID := GetVATScheme(CompanyInfo."Country/Region Code");
         TaxSchemeID := VATTxt;
       END;
     END;
 
+    [External]
     PROCEDURE GetAccountingSupplierPartyLegalEntity@6(VAR PartyLegalEntityRegName@1018 : Text;VAR PartyLegalEntityCompanyID@1019 : Text;VAR PartyLegalEntitySchemeID@1020 : Text;VAR SupplierRegAddrCityName@1021 : Text;VAR SupplierRegAddrCountryIdCode@1022 : Text;VAR SupplRegAddrCountryIdListId@1023 : Text);
     VAR
       CompanyInfo@1000 : Record 79;
@@ -154,6 +163,7 @@
       SupplRegAddrCountryIdListId := GetISO3166_1Alpha2;
     END;
 
+    [External]
     PROCEDURE GetAccountingSupplierPartyContact@7(SalesHeader@1003 : Record 36;VAR ContactID@1024 : Text;VAR ContactName@1025 : Text;VAR Telephone@1026 : Text;VAR Telefax@1027 : Text;VAR ElectronicMail@1028 : Text);
     VAR
       CompanyInfo@1000 : Record 79;
@@ -168,6 +178,7 @@
       ElectronicMail := Salesperson."E-Mail";
     END;
 
+    [External]
     PROCEDURE GetAccountingCustomerPartyInfo@17(SalesHeader@1003 : Record 36;VAR CustomerEndpointID@1004 : Text;VAR CustomerSchemeID@1005 : Text;VAR CustomerPartyIdentificationID@1006 : Text;VAR CustomerPartyIDSchemeID@1007 : Text;VAR CustomerName@1008 : Text);
     VAR
       Cust@1001 : Record 18;
@@ -187,6 +198,7 @@
       CustomerName := SalesHeader."Bill-to Name";
     END;
 
+    [External]
     PROCEDURE GetAccountingCustomerPartyPostalAddr@8(SalesHeader@1003 : Record 36;VAR CustomerStreetName@1009 : Text;VAR CustomerAdditionalStreetName@1010 : Text;VAR CustomerCityName@1011 : Text;VAR CustomerPostalZone@1012 : Text;VAR CustomerCountrySubentity@1013 : Text;VAR CustomerIdentificationCode@1014 : Text;VAR CustomerListID@1015 : Text);
     BEGIN
       CustomerStreetName := SalesHeader."Bill-to Address";
@@ -198,6 +210,7 @@
       CustomerListID := GetISO3166_1Alpha2;
     END;
 
+    [External]
     PROCEDURE GetAccountingCustomerPartyTaxScheme@20(SalesHeader@1003 : Record 36;VAR CustPartyTaxSchemeCompanyID@1017 : Text;VAR CustPartyTaxSchemeCompIDSchID@1018 : Text;VAR CustTaxSchemeID@1019 : Text);
     BEGIN
       IF SalesHeader."VAT Registration No." <> '' THEN BEGIN
@@ -207,6 +220,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAccountingCustomerPartyLegalEntity@24(SalesHeader@1000 : Record 36;VAR CustPartyLegalEntityRegName@1020 : Text;VAR CustPartyLegalEntityCompanyID@1021 : Text;VAR CustPartyLegalEntityIDSchemeID@1022 : Text);
     VAR
       Customer@1002 : Record 18;
@@ -224,6 +238,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAccountingCustomerPartyContact@25(SalesHeader@1003 : Record 36;VAR CustContactID@1023 : Text;VAR CustContactName@1024 : Text;VAR CustContactTelephone@1025 : Text;VAR CustContactTelefax@1026 : Text;VAR CustContactElectronicMail@1027 : Text);
     VAR
       Customer@1000 : Record 18;
@@ -238,6 +253,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetPayeePartyInfo@18(VAR PayeePartyID@1000 : Text;VAR PayeePartyIDSchemeID@1001 : Text;VAR PayeePartyNameName@1002 : Text;VAR PayeePartyLegalEntityCompanyID@1003 : Text;VAR PayeePartyLegalCompIDSchemeID@1004 : Text);
     VAR
       CompanyInfo@1005 : Record 79;
@@ -251,6 +267,7 @@
       PayeePartyLegalCompIDSchemeID := GetVATScheme(CompanyInfo."Country/Region Code");
     END;
 
+    [External]
     PROCEDURE GetTaxRepresentativePartyInfo@19(VAR TaxRepPartyNameName@1000 : Text;VAR PayeePartyTaxSchemeCompanyID@1001 : Text;VAR PayeePartyTaxSchCompIDSchemeID@1002 : Text;VAR PayeePartyTaxSchemeTaxSchemeID@1003 : Text);
     BEGIN
       TaxRepPartyNameName := '';
@@ -259,6 +276,7 @@
       PayeePartyTaxSchemeTaxSchemeID := '';
     END;
 
+    [External]
     PROCEDURE GetDeliveryInfo@53(VAR ActualDeliveryDate@1000 : Text;VAR DeliveryID@1001 : Text;VAR DeliveryIDSchemeID@1002 : Text);
     BEGIN
       ActualDeliveryDate := '';
@@ -266,6 +284,7 @@
       DeliveryIDSchemeID := '';
     END;
 
+    [External]
     PROCEDURE GetDeliveryAddress@33(SalesHeader@1010 : Record 36;VAR DeliveryStreetName@1003 : Text;VAR DeliveryAdditionalStreetName@1004 : Text;VAR DeliveryCityName@1005 : Text;VAR DeliveryPostalZone@1006 : Text;VAR DeliveryCountrySubentity@1007 : Text;VAR DeliveryCountryIdCode@1008 : Text;VAR DeliveryCountryListID@1009 : Text);
     BEGIN
       DeliveryStreetName := SalesHeader."Ship-to Address";
@@ -277,6 +296,7 @@
       DeliveryCountryListID := GetISO3166_1Alpha2;
     END;
 
+    [External]
     PROCEDURE GetPaymentMeansInfo@21(SalesHeader@1015 : Record 36;VAR PaymentMeansCode@1000 : Text;VAR PaymentMeansListID@1001 : Text;VAR PaymentDueDate@1002 : Text;VAR PaymentChannelCode@1003 : Text;VAR PaymentID@1004 : Text;VAR PrimaryAccountNumberID@1005 : Text;VAR NetworkID@1006 : Text);
     BEGIN
       PaymentMeansCode := PaymentMeansFundsTransferCodeTxt;
@@ -288,6 +308,7 @@
       NetworkID := '';
     END;
 
+    [External]
     PROCEDURE GetPaymentMeansPayeeFinancialAcc@37(VAR PayeeFinancialAccountID@1007 : Text;VAR PaymentMeansSchemeID@1008 : Text;VAR FinancialInstitutionBranchID@1009 : Text;VAR FinancialInstitutionID@1010 : Text;VAR FinancialInstitutionSchemeID@1011 : Text;VAR FinancialInstitutionName@1012 : Text);
     VAR
       CompanyInfo@1016 : Record 79;
@@ -308,6 +329,7 @@
       FinancialInstitutionName := CompanyInfo."Bank Name";
     END;
 
+    [External]
     PROCEDURE GetPaymentMeansFinancialInstitutionAddr@34(VAR FinancialInstitutionStreetName@1013 : Text;VAR AdditionalStreetName@1014 : Text;VAR FinancialInstitutionCityName@1017 : Text;VAR FinancialInstitutionPostalZone@1018 : Text;VAR FinancialInstCountrySubentity@1019 : Text;VAR FinancialInstCountryIdCode@1020 : Text;VAR FinancialInstCountryListID@1021 : Text);
     BEGIN
       FinancialInstitutionStreetName := '';
@@ -319,6 +341,7 @@
       FinancialInstCountryListID := '';
     END;
 
+    [External]
     PROCEDURE GetPaymentTermsInfo@35(SalesHeader@1001 : Record 36;VAR PaymentTermsNote@1002 : Text);
     VAR
       PmtTerms@1000 : Record 3;
@@ -333,6 +356,7 @@
       PaymentTermsNote := PmtTerms.Description;
     END;
 
+    [External]
     PROCEDURE GetAllowanceChargeInfo@22(VATAmtLine@1000 : Record 290;SalesHeader@1011 : Record 36;VAR ChargeIndicator@1001 : Text;VAR AllowanceChargeReasonCode@1002 : Text;VAR AllowanceChargeListID@1003 : Text;VAR AllowanceChargeReason@1004 : Text;VAR Amount@1005 : Text;VAR AllowanceChargeCurrencyID@1006 : Text;VAR TaxCategoryID@1007 : Text;VAR TaxCategorySchemeID@1008 : Text;VAR Percent@1009 : Text;VAR AllowanceChargeTaxSchemeID@1010 : Text);
     BEGIN
       IF VATAmtLine."Invoice Discount Amount" = 0 THEN BEGIN
@@ -352,6 +376,7 @@
       AllowanceChargeTaxSchemeID := VATTxt;
     END;
 
+    [External]
     PROCEDURE GetTaxExchangeRateInfo@32(SalesHeader@1008 : Record 36;VAR SourceCurrencyCode@1001 : Text;VAR SourceCurrencyCodeListID@1002 : Text;VAR TargetCurrencyCode@1003 : Text;VAR TargetCurrencyCodeListID@1004 : Text;VAR CalculationRate@1005 : Text;VAR MathematicOperatorCode@1006 : Text;VAR Date@1007 : Text);
     VAR
       GLSetup@1000 : Record 98;
@@ -369,6 +394,7 @@
       Date := FORMAT(SalesHeader."Posting Date",0,9);
     END;
 
+    [External]
     PROCEDURE GetTaxTotalInfo@23(SalesHeader@1003 : Record 36;VAR VATAmtLine@1004 : Record 290;VAR TaxAmount@1000 : Text;VAR TaxTotalCurrencyID@1001 : Text);
     BEGIN
       VATAmtLine.CALCSUMS(VATAmtLine."VAT Amount");
@@ -376,6 +402,7 @@
       TaxTotalCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
     END;
 
+    [Internal]
     PROCEDURE GetTaxSubtotalInfo@89(VATAmtLine@1010 : Record 290;SalesHeader@1012 : Record 36;VAR TaxableAmount@1000 : Text;VAR TaxAmountCurrencyID@1001 : Text;VAR SubtotalTaxAmount@1002 : Text;VAR TaxSubtotalCurrencyID@1003 : Text;VAR TransactionCurrencyTaxAmount@1004 : Text;VAR TransCurrTaxAmtCurrencyID@1005 : Text;VAR TaxTotalTaxCategoryID@1006 : Text;VAR schemeID@1007 : Text;VAR TaxCategoryPercent@1008 : Text;VAR TaxTotalTaxSchemeID@1009 : Text);
     VAR
       GLSetup@1011 : Record 98;
@@ -400,6 +427,7 @@
       TaxTotalTaxSchemeID := VATTxt;
     END;
 
+    [External]
     PROCEDURE GetLegalMonetaryInfo@64(SalesHeader@1019 : Record 36;VAR VATAmtLine@1020 : Record 290;VAR LineExtensionAmount@1000 : Text;VAR LegalMonetaryTotalCurrencyID@1001 : Text;VAR TaxExclusiveAmount@1002 : Text;VAR TaxExclusiveAmountCurrencyID@1003 : Text;VAR TaxInclusiveAmount@1004 : Text;VAR TaxInclusiveAmountCurrencyID@1005 : Text;VAR AllowanceTotalAmount@1006 : Text;VAR AllowanceTotalAmountCurrencyID@1007 : Text;VAR ChargeTotalAmount@1008 : Text;VAR ChargeTotalAmountCurrencyID@1009 : Text;VAR PrepaidAmount@1010 : Text;VAR PrepaidCurrencyID@1011 : Text;VAR PayableRoundingAmount@1012 : Text;VAR PayableRndingAmountCurrencyID@1013 : Text;VAR PayableAmount@1014 : Text;VAR PayableAmountCurrencyID@1015 : Text);
     BEGIN
       VATAmtLine.RESET;
@@ -432,6 +460,7 @@
       PayableAmountCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
     END;
 
+    [External]
     PROCEDURE GetLineGeneralInfo@65(SalesLine@1009 : Record 37;SalesHeader@1010 : Record 36;VAR InvoiceLineID@1001 : Text;VAR InvoiceLineNote@1002 : Text;VAR InvoicedQuantity@1003 : Text;VAR InvoiceLineExtensionAmount@1006 : Text;VAR LineExtensionAmountCurrencyID@1007 : Text;VAR InvoiceLineAccountingCost@1008 : Text);
     BEGIN
       InvoiceLineID := FORMAT(SalesLine."Line No.",0,9);
@@ -442,6 +471,7 @@
       InvoiceLineAccountingCost := '';
     END;
 
+    [External]
     PROCEDURE GetLineUnitCodeInfo@39(SalesLine@1009 : Record 37;VAR unitCode@1004 : Text;VAR unitCodeListID@1005 : Text);
     VAR
       UOM@1000 : Record 204;
@@ -473,16 +503,19 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetLineInvoicePeriodInfo@26(VAR InvLineInvoicePeriodStartDate@1000 : Text;VAR InvLineInvoicePeriodEndDate@1001 : Text);
     BEGIN
       InvLineInvoicePeriodStartDate := '';
       InvLineInvoicePeriodEndDate := '';
     END;
 
+    [External]
     PROCEDURE GetLineOrderLineRefInfo@27();
     BEGIN
     END;
 
+    [External]
     PROCEDURE GetLineDeliveryInfo@28(VAR InvoiceLineActualDeliveryDate@1000 : Text;VAR InvoiceLineDeliveryID@1001 : Text;VAR InvoiceLineDeliveryIDSchemeID@1002 : Text);
     BEGIN
       InvoiceLineActualDeliveryDate := '';
@@ -490,6 +523,7 @@
       InvoiceLineDeliveryIDSchemeID := '';
     END;
 
+    [External]
     PROCEDURE GetLineDeliveryPostalAddr@36(VAR InvoiceLineDeliveryStreetName@1003 : Text;VAR InvLineDeliveryAddStreetName@1004 : Text;VAR InvoiceLineDeliveryCityName@1005 : Text;VAR InvoiceLineDeliveryPostalZone@1006 : Text;VAR InvLnDeliveryCountrySubentity@1007 : Text;VAR InvLnDeliveryCountryIdCode@1008 : Text;VAR InvLineDeliveryCountryListID@1009 : Text);
     BEGIN
       InvoiceLineDeliveryStreetName := '';
@@ -501,6 +535,7 @@
       InvLineDeliveryCountryListID := GetISO3166_1Alpha2;
     END;
 
+    [External]
     PROCEDURE GetLineAllowanceChargeInfo@29(SalesLine@1004 : Record 37;SalesHeader@1005 : Record 36;VAR InvLnAllowanceChargeIndicator@1000 : Text;VAR InvLnAllowanceChargeReason@1001 : Text;VAR InvLnAllowanceChargeAmount@1002 : Text;VAR InvLnAllowanceChargeAmtCurrID@1003 : Text);
     BEGIN
       InvLnAllowanceChargeIndicator := '';
@@ -516,12 +551,14 @@
       InvLnAllowanceChargeAmtCurrID := GetSalesDocCurrencyCode(SalesHeader);
     END;
 
+    [External]
     PROCEDURE GetLineTaxTotal@81(SalesLine@1002 : Record 37;SalesHeader@1003 : Record 36;VAR InvoiceLineTaxAmount@1000 : Text;VAR currencyID@1001 : Text);
     BEGIN
       InvoiceLineTaxAmount := FORMAT(SalesLine."Amount Including VAT" - SalesLine.Amount,0,9);
       currencyID := GetSalesDocCurrencyCode(SalesHeader);
     END;
 
+    [External]
     PROCEDURE GetLineItemInfo@30(SalesLine@1011 : Record 37;VAR Description@1000 : Text;VAR Name@1001 : Text;VAR SellersItemIdentificationID@1002 : Text;VAR StandardItemIdentificationID@1003 : Text;VAR StdItemIdIDSchemeID@1004 : Text;VAR OriginCountryIdCode@1005 : Text;VAR OriginCountryIdCodeListID@1006 : Text);
     VAR
       Item@1007 : Record 27;
@@ -545,6 +582,7 @@
         OriginCountryIdCodeListID := GetISO3166_1Alpha2
     END;
 
+    [External]
     PROCEDURE GetLineItemCommodityClassficationInfo@61(VAR CommodityCode@1007 : Text;VAR CommodityCodeListID@1006 : Text;VAR ItemClassificationCode@1005 : Text;VAR ItemClassificationCodeListID@1004 : Text);
     BEGIN
       CommodityCode := '';
@@ -554,6 +592,7 @@
       ItemClassificationCodeListID := '';
     END;
 
+    [External]
     PROCEDURE GetLineItemClassfiedTaxCategory@40(SalesLine@1004 : Record 37;VAR ClassifiedTaxCategoryID@1003 : Text;VAR ItemSchemeID@1002 : Text;VAR InvoiceLineTaxPercent@1001 : Text;VAR ClassifiedTaxCategorySchemeID@1000 : Text);
     VAR
       VATPostingSetup@1005 : Record 325;
@@ -565,6 +604,7 @@
       ClassifiedTaxCategorySchemeID := VATTxt;
     END;
 
+    [External]
     PROCEDURE GetLineAdditionalItemPropertyInfo@97(SalesLine@1003 : Record 37;VAR AdditionalItemPropertyName@1001 : Text;VAR AdditionalItemPropertyValue@1002 : Text);
     VAR
       ItemVariant@1000 : Record 5401;
@@ -583,6 +623,7 @@
       AdditionalItemPropertyValue := ItemVariant.Description;
     END;
 
+    [External]
     PROCEDURE GetLinePriceInfo@31(SalesLine@1003 : Record 37;SalesHeader@1004 : Record 36;VAR InvoiceLinePriceAmount@1000 : Text;VAR InvLinePriceAmountCurrencyID@1001 : Text;VAR BaseQuantity@1002 : Text;VAR UnitCode@1005 : Text);
     VAR
       unitCodeListID@1006 : Text;
@@ -593,6 +634,7 @@
       GetLineUnitCodeInfo(SalesLine,UnitCode,unitCodeListID);
     END;
 
+    [External]
     PROCEDURE GetLinePriceAllowanceChargeInfo@90(VAR PriceChargeIndicator@1000 : Text;VAR PriceAllowanceChargeAmount@1001 : Text;VAR PriceAllowanceAmountCurrencyID@1002 : Text;VAR PriceAllowanceChargeBaseAmount@1003 : Text;VAR PriceAllowChargeBaseAmtCurrID@1004 : Text);
     BEGIN
       PriceChargeIndicator := '';
@@ -622,6 +664,7 @@
         Salesperson.GET(SalesHeader."Salesperson Code");
     END;
 
+    [External]
     PROCEDURE GetCrMemoBillingReferenceInfo@5(SalesCrMemoHeader@1005 : Record 114;VAR InvoiceDocRefID@1003 : Text;VAR InvoiceDocRefIssueDate@1004 : Text);
     VAR
       SalesInvoiceHeader@1000 : Record 112;
@@ -634,6 +677,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTotals@1170000009(SalesLine@1000 : Record 37;VAR VATAmtLine@1007 : Record 290);
     VAR
       VATPostingSetup@1001 : Record 325;
@@ -710,15 +754,7 @@
       EXIT(CountryRegion."VAT Scheme");
     END;
 
-    LOCAL PROCEDURE GetCompanyID@1021(CompanyNo@1000 : Text) : Text;
-    VAR
-      CompanyInformation@1001 : Record 79;
-    BEGIN
-      CompanyInformation.GET;
-      CompanyInformation.TESTFIELD("Country/Region Code");
-      EXIT(CompanyInformation."Country/Region Code" + ' ' + CompanyNo);
-    END;
-
+    [External]
     PROCEDURE MapServiceLineTypeToSalesLineType@9(ServiceLineType@1000 : Option) : Integer;
     VAR
       SalesLine@1001 : Record 37;
@@ -736,6 +772,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferHeaderToSalesHeader@42(FromRecord@1000 : Variant;VAR ToSalesHeader@1001 : Record 36);
     VAR
       ToRecord@1003 : Variant;
@@ -745,6 +782,7 @@
       ToSalesHeader := ToRecord;
     END;
 
+    [External]
     PROCEDURE TransferLineToSalesLine@44(FromRecord@1000 : Variant;VAR ToSalesLine@1001 : Record 37);
     VAR
       ToRecord@1003 : Variant;
@@ -754,6 +792,7 @@
       ToSalesLine := ToRecord;
     END;
 
+    [External]
     PROCEDURE RecRefTransferFields@10(FromRecord@1004 : Variant;VAR ToRecord@1005 : Variant);
     VAR
       FromRecRef@1000 : RecordRef;

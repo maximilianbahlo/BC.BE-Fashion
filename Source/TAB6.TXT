@@ -2,23 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.05.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    OnDelete=VAR
-               RecRefToCheck_LTR@5079200 : RecordRef;
-               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
-             BEGIN
-               // Fashion...
-               // BEDAV THK 10.02.16...
-               RecRefToCheck_LTR.GETTABLE(Rec);
-               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-               // ...BEDAV THK 10.02.16
-               // ...Fashion
-
+    OnDelete=BEGIN
                UpdateSalesPrices(FALSE);
              END;
 
@@ -50,7 +40,7 @@
     { 5   ;   ;Allow Invoice Disc. ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Rech.-Rabatt zulassen;
                                                               ENU=Allow Invoice Disc.] }
-    { 6   ;   ;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
+    { 6   ;   ;VAT Bus. Posting Gr. (Price);Code20;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
                                                               ENU=VAT Bus. Posting Gr. (Price)] }
     { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
@@ -58,10 +48,6 @@
     { 7001;   ;Allow Line Disc.    ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
-    { 5079300;;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   CaptionML=[DEU=Währungscode;
-                                                              ENU=Currency Code];
-                                                   Description=FN BEDAV FL 26.09.14 }
   }
   KEYS
   {
@@ -92,11 +78,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV FL 26.09.14 Feld 5079300
-      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
-    }
     END.
   }
 }

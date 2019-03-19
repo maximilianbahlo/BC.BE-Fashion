@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.03,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -33,7 +33,6 @@
       WhseJnlLine@1012 : Record 7311;
       WhseJnlLine2@1013 : Record 7311;
       WhseJnlLine3@1014 : Record 7311;
-      WhseEntry@1015 : Record 7312;
       WhseReg@1016 : Record 7313;
       TempBinContentBuffer@1007 : TEMPORARY Record 7330;
       NoSeries@1019 : TEMPORARY Record 308;
@@ -65,9 +64,6 @@
       PhysInvtCountMgt@1007 : Codeunit 7380;
       WhseSNRequired@1003 : Boolean;
       WhseLNRequired@1004 : Boolean;
-      "---FN WHS---"@5232651 : Integer;
-      WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
-      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseJnlLine DO BEGIN
         LOCKTABLE;
@@ -96,10 +92,6 @@
 
         Window.UPDATE(1,"Journal Batch Name");
         CheckItemAvailability(WhseJnlLine);
-        // Fashion WHS...
-        CLEAR(WHSGoodDataMgt_LC);
-        WHSGoodDataMgt_LC.CheckBinForWhseJnlLine(WhseJnlLine,TRUE);
-        // ...Fashion WHS
 
         // Check Lines
         LineCount := 0;
@@ -121,6 +113,7 @@
             IF WhseJnlTemplate.Type <> WhseJnlTemplate.Type::"Physical Inventory" THEN
               CreateTrackingSpecification(WhseJnlLine,TempHandlingSpecification)
             ELSE BEGIN
+              OnCheckWhseJnlLine(WhseJnlLine);
               IF WhseSNRequired THEN
                 TESTFIELD("Serial No.");
               IF WhseLNRequired THEN
@@ -128,6 +121,7 @@
             END;
           END;
           ItemTrackingMgt.CollectItemTrkgInfWhseJnlLine(WhseJnlLine);
+          OnAfterCollectTrackingInformation(WhseJnlLine);
           IF NEXT = 0 THEN
             FIND('-');
         UNTIL "Line No." = StartLineNo;
@@ -136,13 +130,7 @@
         NoOfRecords := LineCount;
 
         // Find next register no.
-        WhseEntry.LOCKTABLE;
-        IF WhseEntry.FINDLAST THEN;
-        WhseReg.LOCKTABLE;
-        IF WhseReg.FINDLAST THEN
-          WhseRegNo := WhseReg."No." + 1
-        ELSE
-          WhseRegNo := 1;
+        WhseRegNo := FindWhseRegNo;
 
         PhysInvtCount := FALSE;
 
@@ -204,6 +192,8 @@
             IF CreateItemJnlLine(WhseJnlLine,ItemJnlLine) THEN
               ItemJnlPostLine.RunWithCheck(ItemJnlLine);
 
+          OnAfterItemJnlPostLine(WhseJnlLine);
+
           IF IsPhysInvtCount(WhseJnlTemplate,"Phys Invt Counting Period Code","Phys Invt Counting Period Type") THEN BEGIN
             IF NOT PhysInvtCount THEN BEGIN
               PhysInvtCountMgt.InitTempItemSKUList;
@@ -227,18 +217,7 @@
           WhseJnlLine2.SETFILTER("Item No.",'<>%1','');
           IF WhseJnlLine2.FINDLAST THEN; // Remember the last line
 
-          // Fashion WHS...
-          {
-          // ...Fashion WHS
-
           IF FIND('-') THEN BEGIN
-
-          // Fashion WHS...
-          }
-          IF NOT ISEMPTY THEN BEGIN
-            FIND('-');
-          // ...Fashion WHS
-
             REPEAT
               ItemTrackingMgt.DeleteWhseItemTrkgLines(
                 DATABASE::"Warehouse Journal Line",0,"Journal Batch Name",
@@ -338,6 +317,8 @@
 
       IF WhseItemTrkgLine.FIND('-') THEN
         REPEAT
+          OnBeforeInsertTempHandlingSpecs(WhseJnlLine,WhseItemTrkgLine);
+
           TempHandlingSpecification.INIT;
           TempHandlingSpecification.TRANSFERFIELDS(WhseItemTrkgLine);
           TempHandlingSpecification."Quantity actual Handled (Base)" := WhseItemTrkgLine."Qty. to Handle (Base)";
@@ -393,18 +374,7 @@
     BEGIN
       WITH TempBinContentBuffer DO BEGIN
         SETFILTER("Qty. to Handle (Base)",'>0');
-        // Fashion WHS...
-        {
-        // ...Fashion WHS
-
         IF FIND('-') THEN
-
-        // Fashion WHS...
-        }
-        IF NOT ISEMPTY THEN
-          FIND('-');
-        // ...Fashion WHS
-
           REPEAT
             Bin.GET("Location Code","Bin Code");
             Bin.CheckIncreaseBin(
@@ -413,6 +383,20 @@
       END;
     END;
 
+    LOCAL PROCEDURE FindWhseRegNo@5() : Integer;
+    VAR
+      WhseEntry@1000 : Record 7312;
+    BEGIN
+      WhseEntry.LOCKTABLE;
+      IF WhseEntry.FINDLAST THEN;
+      WhseReg.LOCKTABLE;
+      IF WhseReg.FINDLAST THEN
+        EXIT(WhseReg."No." + 1);
+
+      EXIT(1);
+    END;
+
+    [External]
     PROCEDURE GetWhseRegNo@6() : Integer;
     BEGIN
       EXIT(WhseRegNo);
@@ -434,19 +418,7 @@
       WhseItemTrkgLine.SETRANGE("Source Ref. No.",WhseJnlLine2."Line No.");
       WhseItemTrkgLine.SETRANGE("Location Code",WhseJnlLine2."Location Code");
 
-      // Fashion WHS...
-      {
-      // ...Fashion WHS
-
       IF WhseItemTrkgLine.FINDSET THEN BEGIN
-
-      // Fashion WHS...
-      }
-
-      IF NOT WhseItemTrkgLine.ISEMPTY THEN BEGIN
-        WhseItemTrkgLine.FINDSET;
-      // ...Fashion WHS
-
         ItemJnlLine.INIT;
         ItemJnlLine."Line No." := 0;
         ItemJnlLine.VALIDATE("Entry Type",ItemJnlLine."Entry Type"::Transfer);
@@ -593,10 +565,27 @@
       EXIT(WhseJnlLine."Qty. (Base)");
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCheckWhseJnlLine@15(VAR WhseJnlLine@1000 : Record 7311);
     BEGIN
-    {
-      Fashion WHS
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertTempHandlingSpecs@16(VAR WhseJnlLine@1000 : Record 7311;VAR WhseItemTrackingLine@1001 : Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCollectTrackingInformation@17(VAR WhseJnlLine@1000 : Record 7311);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterItemJnlPostLine@19(VAR WhseJnlLine@1000 : Record 7311);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
                            ENU=Description];
                 ToolTipML=[DEU=Gibt den Namen der Sicherheitsrolle an, die für diese Windows-Anmeldung in der aktuellen Datenbank vergeben wurde.;
                            ENU=Specifies the name of the security role that has been given to this Windows login in the current database.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Role Name";
                 Visible=FALSE;
                 Editable=FALSE }

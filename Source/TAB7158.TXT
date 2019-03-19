@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -69,6 +69,7 @@
       Text002@1002 : TextConst 'DEU="Geben Sie die Änderungen in das Fenster ""Dimensionsauswahl"" ein, indem Sie auf die AssistButton im Feld %1 klicken. ";ENU="Enter your changes again in the Dimension Selection window by clicking the AssistButton in the %1 field. "';
       AnalysisSelectedDim@1004 : Record 7159;
 
+    [External]
     PROCEDURE CompareDimText@2(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisArea@1007 : Integer;AnalysisViewCode@1002 : Code[10];SelectedDimText@1003 : Text[250];DimTextFieldName@1004 : Text[100]);
     VAR
       AnalysisSelectedDim@1005 : Record 7159;
@@ -104,6 +105,7 @@
           Text := STRSUBSTNO('%1;...',Text)
     END;
 
+    [External]
     PROCEDURE SetDimSelection@5(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisArea@1005 : Integer;AnalysisViewCode@1002 : Code[10];VAR SelectedDimText@1003 : Text[250];VAR AnalysisDimSelBuf@1004 : Record 7158);
     BEGIN
       AnalysisSelectedDim.SETRANGE("User ID",USERID);
@@ -131,6 +133,7 @@
         UNTIL AnalysisDimSelBuf.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetDimSelectionLevel@40(ObjectType@1000 : Integer;ObjectID@1001 : Integer;AnalysisArea@1009 : Integer;AnalysisViewCode@1002 : Code[10];VAR SelectedDimText@1003 : Text[250]);
     VAR
       Item@1007 : Record 27;

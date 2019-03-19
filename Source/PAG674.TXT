@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04,NOT;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,23 @@
                                    MarkAsError;
                                END;
                                 }
+      { 19      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 20      ;1   ;Action    ;
+                      Name=Details;
+                      CaptionML=[DEU=Details;
+                                 ENU=Details];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über den Aufgabenwarteschlangen-Protokolleintrag an.;
+                                 ENU=View detailed information about the job queue log entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 OnShowDetails(Rec);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -90,8 +107,8 @@
                 SourceExpr=Status }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Aufgabe in die Aufgabenwarteschlange eingefügt hat.;
-                           ENU=Specifies the ID of the user who inserted the job in the job queue.];
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
@@ -129,6 +146,9 @@
                 Name=Duration;
                 CaptionML=[DEU=Dauer;
                            ENU=Duration];
+                ToolTipML=[DEU=Gibt an, wie lange die Ausführung des Aufgabenwarteschlangenpostens dauert.;
+                           ENU=Specifies how long the job queue log entry will take to run.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Duration }
 
     { 6   ;2   ;Field     ;
@@ -153,22 +173,16 @@
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Benutzer-ID des Aufgabenwarteschlangenposten-Bearbeiters an. Die Benutzer-ID stammt von der Karte für den Aufgabenwarteschlangenposten.;
                            ENU=Specifies the user ID of the job queue entry processor. The user ID comes from the job queue entry card.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Processed by User ID";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Kategoriecode für den Eintrag im Aufgabenwarteschlangenprotokoll an.;
                            ENU=Specifies the category code for the entry in the job queue log.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Job Queue Category Code";
                 Visible=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Error Notification sent";
-                Editable=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Success Notification sent";
-                Editable=false }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -189,10 +203,12 @@
     VAR
       JobQueueEntryRunningQst@1000 : TextConst 'DEU=Dieser Posten der Aufgabenwarteschlange wird möglicherweise noch ausgeführt. Wenn Sie den Status jetzt auf "Fehler" setzen, wird er möglicherweise im Hintergrund weiter ausgeführt. Möchten Sie den Status wirklich auf "Fehler" setzen?;ENU=This job queue entry may be still running. If you set the status to Error, it may keep running in the background. Are you sure you want to set the status to Error?';
 
+    [Integration]
+    LOCAL PROCEDURE OnShowDetails@2(JobQueueLogEntry@1000 : Record 474);
     BEGIN
-    {
-      Fashion NOT Benachrichtigung
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

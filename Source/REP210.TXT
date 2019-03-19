@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00,FN7.00;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,11 @@
                    GLSetup.GET;
                    SalesSetup.GET;
                  END;
+
+    OnPreReport=BEGIN
+                  IF NOT CurrReport.USEREQUESTPAGE THEN
+                    InitLogInteraction;
+                END;
 
     PreviewMode=PrintLayout;
   }
@@ -35,7 +40,7 @@
 
                                   IF NOT CurrReport.PREVIEW THEN BEGIN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last Parameter "FALSE" added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -915,7 +920,7 @@
 
       OnOpenPage=BEGIN
                    ArchiveDocument := SalesSetup."Archiving Blanket Sales Order";
-                   LogInteraction := SegManagement.FindInteractTmplCode(2) <> '';
+                   InitLogInteraction;
                    LogInteractionEnable := LogInteraction;
                  END;
 
@@ -933,18 +938,26 @@
                   Name=NoOfCopies;
                   CaptionML=[DEU=Anzahl Kopien;
                              ENU=No. of Copies];
+                  ToolTipML=[DEU=Gibt an, wie viele Kopien des Belegs gedruckt werden sollen.;
+                             ENU=Specifies how many copies of the document to print.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=NoOfCopies }
 
       { 2   ;2   ;Field     ;
                   Name=ShowInternalInfo;
                   CaptionML=[DEU=Interne Informationen anzeigen;
                              ENU=Show Internal Information];
+                  ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Informationen anzeigen soll, die nur für die interne Verwendung sind.;
+                             ENU=Specifies if you want the printed report to show information that is only for internal use.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowInternalInfo }
 
       { 1140000;2;Field     ;
                   Name=ArchiveDocument;
                   CaptionML=[DEU=Beleg archivieren;
                              ENU=Archive Document];
+                  ToolTipML=[DEU=Gibt an, ob der Auftrag archiviert werden soll.;
+                             ENU=Specifies whether to archive the order.];
                   SourceExpr=ArchiveDocument;
                   OnValidate=BEGIN
                                IF NOT ArchiveDocument THEN
@@ -956,6 +969,9 @@
                   Name=LogInteraction;
                   CaptionML=[DEU=Aktivität protokollieren;
                              ENU=Log Interaction];
+                  ToolTipML=[DEU=Gibt an, ob das Programm diese Aktivität protokollieren soll.;
+                             ENU=Specifies if you want the program to log this interaction.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=LogInteraction;
                   Enabled=LogInteractionEnable }
 
@@ -1070,6 +1086,11 @@
       LogInteraction := NewLogInteraction;
     END;
 
+    LOCAL PROCEDURE InitLogInteraction@6();
+    BEGIN
+      LogInteraction := SegManagement.FindInteractTmplCode(2) <> '';
+    END;
+
     LOCAL PROCEDURE FormatAddressFields@4(VAR SalesHeader@1000 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
@@ -1098,7 +1119,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1838,7 +1859,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>
@@ -1877,7 +1898,7 @@ Fields!CompanyAddr_6_.Value, 1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>
@@ -1913,7 +1934,7 @@ Fields!CompanyInfo__Bank_Account_No__.Value, 2)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value></Value>
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>

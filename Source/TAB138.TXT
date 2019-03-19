@@ -1,0 +1,76 @@
+﻿OBJECT Table 138 Unlinked Attachment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF ISNULLGUID(Id) THEN
+                 Id := CREATEGUID;
+             END;
+
+    CaptionML=[DEU=Verknüpfung von Dateianhang aufh.;
+               ENU=Unlinked Attachment];
+  }
+  FIELDS
+  {
+    { 3   ;   ;Created Date-Time   ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
+                                                              ENU=Created Date-Time] }
+    { 5   ;   ;File Name           ;Text250       ;OnValidate=VAR
+                                                                FileManagement@1001 : Codeunit 419;
+                                                                Extension@1000 : Text;
+                                                              BEGIN
+                                                                Extension := FileManagement.GetExtension("File Name");
+                                                                CASE LOWERCASE(Extension) OF
+                                                                  'jpg','jpeg','bmp','png','tiff','tif','gif':
+                                                                    Type := Type::Image;
+                                                                  'pdf':
+                                                                    Type := Type::PDF;
+                                                                  'docx','doc':
+                                                                    Type := Type::Word;
+                                                                  'xlsx','xls':
+                                                                    Type := Type::Excel;
+                                                                  'pptx','ppt':
+                                                                    Type := Type::PowerPoint;
+                                                                  'msg':
+                                                                    Type := Type::Email;
+                                                                  'xml':
+                                                                    Type := Type::XML;
+                                                                  ELSE
+                                                                    Type := Type::Other;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Bild,PDF,Word,Excel,PowerPoint,E-Mail,XML,Sonstiges";
+                                                                    ENU=" ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other"];
+                                                   OptionString=[ ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other] }
+    { 8   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
+                                                              ENU=Content];
+                                                   SubType=Bitmap }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+  }
+  KEYS
+  {
+    {    ;Id                                      ;Clustered=Yes }
+    {    ;Created Date-Time                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,10 +21,10 @@
 
     OnRename=VAR
                SalesLine@1000 : Record 37;
-               PurchLine@1001 : Record 39;
+               PurchaseLine@1001 : Record 39;
              BEGIN
                SalesLine.RenameNo(SalesLine.Type::"Charge (Item)",xRec."No.","No.");
-               PurchLine.RenameNo(PurchLine.Type::"Charge (Item)",xRec."No.","No.");
+               PurchaseLine.RenameNo(PurchaseLine.Type::"Charge (Item)",xRec."No.","No.");
              END;
 
     CaptionML=[DEU=Artikel Zu-/Abschlag;
@@ -45,7 +45,7 @@
 
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 3   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=VAR
                                                                 GenProdPostingGrp@1000 : Record 251;
                                                               BEGIN
@@ -56,10 +56,10 @@
 
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
-    { 4   ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 4   ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 5   ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 5   ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 6   ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;

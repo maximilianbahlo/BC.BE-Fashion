@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,8 +25,14 @@
                  SetRespCenterFilter;
                  SETRANGE("Date Filter",0D,WORKDATE - 1);
                  SETFILTER("Date Filter2",'>=%1',WORKDATE);
+                 SETFILTER("User ID Filter",USERID);
 
                  RoleCenterNotificationMgt.ShowNotifications;
+
+                 IF PageNotifier.IsAvailable THEN BEGIN
+                   PageNotifier := PageNotifier.Create;
+                   PageNotifier.NotifyPageReady;
+                 END;
                END;
 
     OnAfterGetRecord=VAR
@@ -37,6 +43,12 @@
                        IF DocExchServiceSetup.GET THEN
                          ShowDocumentsPendingDodExchService := DocExchServiceSetup.Enabled;
                      END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
 
     ActionList=ACTIONS
     {
@@ -182,6 +194,7 @@
                                              ENU=New Sales Return Order];
                                   ToolTipML=[DEU=Verarbeitet eine Rücksendung oder Erstattung, die eine Lagerbestandsbearbeitung erfordert, durch das Erstellen einer neuen Verkaufsreklamation.;
                                              ENU=Process a return or refund that requires inventory handling by creating a new sales return order.];
+                                  ApplicationArea=#Advanced;
                                   RunObject=Page 6630;
                                   RunPageMode=Create }
                   { 27      ;0   ;Action    ;
@@ -198,6 +211,7 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufsreklamationsbelege an, die im Rollencenter im Verkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
                            ENU=Specifies the number of sales return orders documents that are displayed in the Sales Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Sales Return Orders - Open";
                 DrillDownPageID=Sales Return Order List }
 
@@ -228,11 +242,27 @@
                 SourceExpr="Sales CrM. - Pending Doc.Exch.";
                 Visible=ShowDocumentsPendingDodExchService }
 
+    { 15  ;1   ;Group     ;
+                CaptionML=[DEU=Meine Benutzeraufgaben;
+                           ENU=My User Tasks];
+                GroupType=CueGroup }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Ausstehende Benutzeraufgaben;
+                           ENU=Pending User Tasks];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
+                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pending Tasks";
+                Image=Checklist;
+                DrillDownPageID=User Task List }
+
   }
   CODE
   {
     VAR
       CueSetup@1000 : Codeunit 9701;
+      PageNotifier@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       ShowDocumentsPendingDodExchService@1001 : Boolean;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();
@@ -248,6 +278,13 @@
 
       IF FIELDACTIVE(Delayed) THEN
         Delayed := CountOrders(FIELDNO(Delayed));
+    END;
+
+    EVENT PageNotifier@1002::PageReady@9();
+    VAR
+      NetPromoterScoreMgt@1000 : Codeunit 1432;
+    BEGIN
+      NetPromoterScoreMgt.ShowNpsDialog;
     END;
 
     BEGIN

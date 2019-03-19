@@ -2,16 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140,FN7.03,WHS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=5740;
     OnRun=VAR
-            "---FN WHS---"@5232650 : Integer;
-            WHSGoodDataMgt_LC@5232651 : Codeunit 5232650;
             TransLine@1000 : Record 5741;
           BEGIN
             IF Status = Status::Released THEN
@@ -20,14 +18,10 @@
             OnBeforeReleaseTransferDoc(Rec);
             TESTFIELD("Transfer-from Code");
             TESTFIELD("Transfer-to Code");
-            // Fashion WHS PSB...
-            // IF "Transfer-from Code" = "Transfer-to Code" THEN
-              // ERROR
-              // (Text001,
-                // "No.",FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"));
-            // ...Fashion WHS PSB
-
-            // TESTFIELD("In-Transit Code");   // Fashion
+            IF "Transfer-from Code" = "Transfer-to Code" THEN
+              ERROR(Text001,"No.",FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"));
+            IF NOT "Direct Transfer" THEN
+              TESTFIELD("In-Transit Code");
             TESTFIELD(Status,Status::Open);
 
             TransLine.SETRANGE("Document No.","No.");
@@ -36,11 +30,6 @@
               ERROR(Text002,"No.");
 
             VALIDATE(Status,Status::Released);
-
-            // Fashion WHS PSB...
-            WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(Rec);
-            // ...Fashion WHS PSB
-
             MODIFY;
 
             WhseTransferRelease.SetCallFromTransferOrder(TRUE);
@@ -57,6 +46,7 @@
       Text002@1002 : TextConst 'DEU=Für den Umlagerungsauftrag %1 gibt es nichts freizugeben.;ENU=There is nothing to release for transfer order %1.';
       WhseTransferRelease@1005 : Codeunit 5773;
 
+    [External]
     PROCEDURE Reopen@1(VAR TransHeader@1000 : Record 5740);
     BEGIN
       WITH TransHeader DO BEGIN
@@ -64,12 +54,6 @@
           EXIT;
         WhseTransferRelease.Reopen(TransHeader);
         VALIDATE(Status,Status::Open);
-
-        // Fashion WHS PSB...
-        TransHeader."Transfer-from Zone Code" := '';
-        TransHeader."Transfer-to Zone Code" := '';
-        // ...Fashion WHS PSB
-
         MODIFY;
       END;
     END;
@@ -85,9 +69,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-    }
     END.
   }
 }

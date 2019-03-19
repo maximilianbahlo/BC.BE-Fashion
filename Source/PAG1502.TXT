@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,13 @@
     SourceTableTemporary=Yes;
     AutoSplitKey=Yes;
     ShowFilter=No;
+    OnOpenPage=VAR
+                 ApplicationAreaSetup@1000 : Record 9178;
+               BEGIN
+                 IF ApplicationAreaSetup.IsBasicOnlyEnabled THEN
+                   CurrPage.EDITABLE := FALSE;
+               END;
+
     OnFindRecord=BEGIN
                    FILTERGROUP(4);
                    IF WorkflowCode <> GETRANGEMAX("Workflow Code") THEN BEGIN
@@ -112,8 +119,9 @@
 
     { 11  ;2   ;Field     ;
                 Width=1;
-                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
-                           ENU=This field is used internally.];
+                ToolTipML=[DEU=Gibt die Beziehung des Workflowschritts unter übergeordneten Workflowschritten an.;
+                           ENU=Specifies the relationship of the workflow step under parent workflow steps.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Indent;
                 Visible=FALSE;
                 Editable=FALSE }
@@ -124,7 +132,7 @@
                            ENU=When Event];
                 ToolTipML=[DEU=Gibt das Workflowereignis an, das die dazugehörige Workflowreaktion auslöst.;
                            ENU=Specifies the workflow event that triggers the related workflow response.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Event Description";
                 Editable=IsNotTemplate;
                 OnValidate=BEGIN
@@ -139,18 +147,21 @@
                            ENU=On Condition];
                 ToolTipML=[DEU=Gibt die Bedingung an, die das Workflowereignis moderiert, das Sie im Feld "Ereignisbeschreibung" angegeben haben. Wenn Sie das Feld auswählen, wird das Fenster "Ereignisbedingungen" geöffnet, in dem Sie Bedingungswerte für vordefinierte Listen der entsprechenden Felder angeben können.;
                            ENU=Specifies the condition that moderates the workflow event that you specified in the Event Description field. When you choose the field, the Event Conditions window opens in which you can specify condition values for predefined lists of relevant fields.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=Condition;
                 Editable=FALSE;
                 OnAssistEdit=BEGIN
-                               OpenEventConditions;
-                               CurrPage.UPDATE(TRUE);
+                               IF CurrPage.EDITABLE THEN BEGIN
+                                 OpenEventConditions;
+                                 CurrPage.UPDATE(TRUE);
+                               END;
                              END;
                               }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Workflowschritt an, der den Workflow startet. Der erste Workflowschritt weist immer den Typ "Einstiegspunkt" auf.;
                            ENU=Specifies the workflow step that starts the workflow. The first workflow step is always of type Entry Point.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Entry Point";
                 Visible=FALSE;
                 Editable=IsNotTemplate }
@@ -162,13 +173,15 @@
                            ENU=Then Response];
                 ToolTipML=[DEU=Gibt die Workflowreaktion an, die von dem dazugehörigen Workflowereignis ausgelöst wird.;
                            ENU=Specifies the workflow response that is that triggered by the related workflow event.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Response Description";
                 Editable=FALSE;
                 StyleExpr="Response Description Style";
                 OnAssistEdit=BEGIN
-                               OpenEventResponses;
-                               CurrPage.UPDATE(FALSE);
+                               IF CurrPage.EDITABLE THEN BEGIN
+                                 OpenEventResponses;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
                              END;
                               }
 
@@ -197,6 +210,7 @@
         ((NOT ISNULLGUID(WorkflowStep.Argument)) OR WorkflowStep.FindWorkflowRules(WorkflowRule));
     END;
 
+    [External]
     PROCEDURE RefreshBuffer@2();
     BEGIN
       ClearBuffer;

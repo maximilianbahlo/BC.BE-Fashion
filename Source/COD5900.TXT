@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       Text011@1011 : TextConst 'DEU=Kein %1 für %2 %3.;ENU=There is no %1 for %2 %3.';
       Text012@1012 : TextConst 'DEU=Sie können %1 %2 nicht buchen.\\Dies wird durch %3 %4 in %5, Zeilennr. %6, verhindert.;ENU=You can not post %1 %2.\\%3 %4 in %5 line %6 is preventing it.';
 
+    [External]
     PROCEDURE ServHeaderLookup@5(DocumentType@1003 : Integer;VAR DocumentNo@1000 : Code[20]) : Boolean;
     VAR
       ServHeader@1001 : Record 5900;
@@ -42,6 +43,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdateResponseDateTime@7(VAR ServItemLine@1000 : Record 5901;Deleting@1005 : Boolean);
     VAR
       ServItemLine2@1006 : Record 5901;
@@ -87,6 +89,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateNewCustomer@2(VAR ServHeader@1000 : Record 5900);
     VAR
       Cust@1001 : Record 18;
@@ -150,6 +153,7 @@
           Cust."VAT Bus. Posting Group" := CustTempl."VAT Bus. Posting Group";
           Cust.VALIDATE("Payment Terms Code",CustTempl."Payment Terms Code");
           Cust.VALIDATE("Payment Method Code",CustTempl."Payment Method Code");
+          Cust."Prices Including VAT" := CustTempl."Prices Including VAT";
           Cust."Shipment Method Code" := CustTempl."Shipment Method Code";
           Cust.INSERT(TRUE);
 
@@ -188,6 +192,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReplacementCreateServItem@1(FromServItem@1000 : Record 5940;ServiceLine@1001 : Record 5902;ServShptDocNo@1011 : Code[20];ServShptLineNo@1012 : Integer;VAR TempTrackingSpecification@1008 : TEMPORARY Record 336);
     VAR
       ServMgtSetup@1006 : Record 5911;
@@ -267,6 +272,7 @@
         NewServItem.TABLECAPTION,NewServItem."No.");
     END;
 
+    [External]
     PROCEDURE InsertServCost@4(ServInvLine@1000 : Record 5902;CostType@1001 : Integer;LinktoServItemLine@1007 : Boolean) : Boolean;
     VAR
       ServMgtSetup@1002 : Record 5911;
@@ -339,6 +345,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindContactInformation@3(CustNo@1000 : Code[20]) : Code[20];
     VAR
       ServMgtSetup@1006 : Record 5911;
@@ -375,6 +382,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindResLocationCode@8(ResourceNo@1000 : Code[20];StartDate@1001 : Date) : Code[10];
     VAR
       ResLocation@1002 : Record 5952;
@@ -387,6 +395,7 @@
         EXIT(ResLocation."Location Code");
     END;
 
+    [External]
     PROCEDURE CalcServTime@6(StartingDate@1000 : Date;StartingTime@1001 : Time;FinishingDate@1002 : Date;FinishingTime@1003 : Time;ContractNo@1004 : Code[20];ContractCalendarExists@1005 : Boolean) : Decimal;
     VAR
       CalChange@1015 : Record 7602;
@@ -465,6 +474,7 @@
       EXIT(ROUND(TotTime / 3600000,0.01));
     END;
 
+    [External]
     PROCEDURE LookupServItemNo@9(VAR ServItemLine@1005 : Record 5901);
     VAR
       ServHeader@1004 : Record 5900;
@@ -514,6 +524,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdatePriority@10(VAR ServItemLine@1000 : Record 5901;Deleting@1001 : Boolean);
     VAR
       ServItemLine2@1006 : Record 5901;
@@ -571,11 +582,13 @@
       CODEUNIT.RUN(CODEUNIT::"ServComponent-Copy from BOM",NewServItem);
     END;
 
+    [External]
     PROCEDURE InServiceContract@13(VAR ServInvLine@1000 : Record 5902) : Boolean;
     BEGIN
       EXIT(ServInvLine."Contract No." <> '');
     END;
 
+    [External]
     PROCEDURE CheckServItemRepairStatus@59(ServHeader@1000 : Record 5900;VAR ServItemLine@1003 : TEMPORARY Record 5901;VAR ServLine@1002 : Record 5902);
     VAR
       RepairStatus@1001 : Record 5927;
@@ -591,6 +604,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE CopyCommentLines@22(FromDocumentType@1000 : Integer;ToDocumentType@1001 : Integer;FromNo@1002 : Code[20];ToNo@1003 : Code[20]);
     VAR
       ServCommentLine@1005 : Record 5906;
@@ -609,6 +623,7 @@
         UNTIL ServCommentLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CalcContractDates@56(VAR ServHeader@1000 : Record 5900;VAR ServItemLine@1002 : Record 5901);
     VAR
       ServContractLine@1001 : Record 5964;
@@ -631,6 +646,7 @@
       ServContractLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE CalcServItemDates@14(VAR ServHeader@1000 : Record 5900;ServItemNo@1002 : Code[20]);
     VAR
       ServItem@1001 : Record 5940;

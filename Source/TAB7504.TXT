@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,19 +16,11 @@
     { 1   ;   ;Attribute Name      ;Text250       ;OnValidate=VAR
                                                                 ItemAttribute@1000 : Record 7500;
                                                               BEGIN
-                                                                xRec.SETRANGE("Attribute Name","Attribute Name");
-                                                                IF NOT xRec.ISEMPTY THEN
-                                                                  ERROR(AttributeValueAlreadySpecifiedErr,"Attribute Name");
-                                                                ItemAttribute.SETRANGE(Name,"Attribute Name");
-                                                                ItemAttribute.FINDFIRST;
-                                                                IF ItemAttribute.Blocked THEN
-                                                                  ERROR(AttributeBlockedErr,ItemAttribute.Name);
-                                                                IF "Attribute ID" <> ItemAttribute.ID THEN BEGIN
-                                                                  VALIDATE("Attribute ID",ItemAttribute.ID);
-                                                                  VALIDATE("Attribute Type",ItemAttribute.Type);
-                                                                  VALIDATE("Unit of Measure",ItemAttribute."Unit of Measure");
-                                                                  VALIDATE(Value,'');
-                                                                END;
+                                                                FindItemAttributeCaseInsensitive(ItemAttribute);
+                                                                CheckForDuplicate;
+                                                                CheckIfBlocked(ItemAttribute);
+                                                                AdjustAttributeName(ItemAttribute);
+                                                                ValidateChangedAttribute(ItemAttribute);
                                                               END;
 
                                                    CaptionML=[DEU=Attributname;
@@ -44,15 +36,18 @@
                                                                   EXIT;
 
                                                                 ItemAttribute.GET("Attribute ID");
+                                                                IF FindItemAttributeValueCaseSensitive(ItemAttributeValue) THEN
+                                                                  CheckIfValueBlocked(ItemAttributeValue);
+
                                                                 CASE "Attribute Type" OF
                                                                   "Attribute Type"::Option:
                                                                     BEGIN
-                                                                      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
-                                                                      ItemAttributeValue.SETRANGE(Value,Value);
-                                                                      IF NOT ItemAttributeValue.FINDFIRST THEN
-                                                                        ERROR(AttributeValueDoesntExistErr,Value);
-                                                                      IF ItemAttributeValue.Blocked THEN
-                                                                        ERROR(AttributeValueBlockedErr,ItemAttributeValue.Value);
+                                                                      IF ItemAttributeValue.Value = '' THEN BEGIN
+                                                                        IF NOT FindItemAttributeValueCaseInsensitive(ItemAttributeValue) THEN
+                                                                          ERROR(AttributeValueDoesntExistErr,Value);
+                                                                        CheckIfValueBlocked(ItemAttributeValue);
+                                                                      END;
+                                                                      AdjustAttributeValue(ItemAttributeValue);
                                                                     END;
                                                                   "Attribute Type"::Decimal:
                                                                     ValidateType(DecimalValue,Value,ItemAttribute);
@@ -95,12 +90,14 @@
   CODE
   {
     VAR
+      AttributeDoesntExistErr@1005 : TextConst '@@@=%1 - arbitrary name;DEU=Das Artikelattribut "%1" ist nicht vorhanden.;ENU=The item attribute ''%1'' doesn''t exist.';
       AttributeBlockedErr@1001 : TextConst '@@@=%1 - arbitrary name;DEU=Das Artikelattribut "%1" ist gesperrt.;ENU=The item attribute ''%1'' is blocked.';
       AttributeValueBlockedErr@1002 : TextConst '@@@=%1 - arbitrary name;DEU=Der Artikelattributwert "%1" ist gesperrt.;ENU=The item attribute value ''%1'' is blocked.';
       AttributeValueDoesntExistErr@1003 : TextConst '@@@=%1 - arbitrary name;DEU=Der Artikelattributwert "%1" ist nicht vorhanden.;ENU=The item attribute value ''%1'' doesn''t exist.';
       AttributeValueAlreadySpecifiedErr@1004 : TextConst '@@@=%1 - attribute name;DEU=Sie haben bereits einen Wert für das Artikelattribut "%1" angegeben.;ENU=You have already specified a value for item attribute ''%1''.';
       AttributeValueTypeMismatchErr@1000 : TextConst '@@@=" %1 is arbitrary string, %2 is type name";DEU=Der Wert "%1" stimmt nicht mit dem Artikelattribut vom Typ "%2" überein.;ENU=The value ''%1'' does not match the item attribute of type %2.';
 
+    [External]
     PROCEDURE PopulateItemAttributeValueSelection@16(VAR TempItemAttributeValue@1001 : TEMPORARY Record 7501);
     BEGIN
       IF TempItemAttributeValue.FINDSET THEN
@@ -109,6 +106,7 @@
         UNTIL TempItemAttributeValue.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE PopulateItemAttributeValue@43(VAR TempNewItemAttributeValue@1001 : TEMPORARY Record 7501);
     VAR
       ItemAttributeValue@1003 : Record 7501;
@@ -131,13 +129,15 @@
                 ItemAttributeValue.SETRANGE(Value,Value);
               END;
             "Attribute Type"::Decimal:
-              IF Value <> '' THEN BEGIN
-                EVALUATE(ValDecimal,Value);
-                ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal,0,9));
-                IF ItemAttributeValue.ISEMPTY THEN BEGIN
-                  ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal));
-                  IF ItemAttributeValue.ISEMPTY THEN
-                    ItemAttributeValue.SETRANGE(Value,Value);
+              BEGIN
+                IF Value <> '' THEN BEGIN
+                  EVALUATE(ValDecimal,Value);
+                  ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal,0,9));
+                  IF ItemAttributeValue.ISEMPTY THEN BEGIN
+                    ItemAttributeValue.SETRANGE(Value,FORMAT(ValDecimal));
+                    IF ItemAttributeValue.ISEMPTY THEN
+                      ItemAttributeValue.SETRANGE(Value,Value);
+                  END;
                 END;
                 TempNewItemAttributeValue.Value := FORMAT(ValDecimal);
               END;
@@ -149,6 +149,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertItemAttributeValue@4(VAR ItemAttributeValue@1000 : Record 7501;TempItemAttributeValueSelection@1001 : TEMPORARY Record 7504);
     VAR
       ValDecimal@1003 : Decimal;
@@ -171,6 +172,7 @@
       ItemAttributeValue.INSERT;
     END;
 
+    [External]
     PROCEDURE InsertRecord@2(VAR TempItemAttributeValue@1000 : TEMPORARY Record 7501;DefinedOnTableID@1003 : Integer;DefinedOnKeyValue@1004 : Code[20]);
     VAR
       ItemAttribute@1002 : Record 7500;
@@ -201,6 +203,99 @@
     BEGIN
       IF (ValueToValidate <> '') AND NOT TypeHelper.Evaluate(Variant,ValueToValidate,'',CultureInfo.CurrentCulture.Name) THEN
         ERROR(AttributeValueTypeMismatchErr,ValueToValidate,ItemAttribute.Type);
+    END;
+
+    LOCAL PROCEDURE FindItemAttributeCaseInsensitive@6(VAR ItemAttribute@1000 : Record 7500);
+    VAR
+      AttributeName@1001 : Text[250];
+    BEGIN
+      ItemAttribute.SETRANGE(Name,"Attribute Name");
+      IF ItemAttribute.FINDFIRST THEN
+        EXIT;
+
+      AttributeName := LOWERCASE("Attribute Name");
+      ItemAttribute.SETRANGE(Name);
+      IF ItemAttribute.FINDSET THEN
+        REPEAT
+          IF LOWERCASE(ItemAttribute.Name) = AttributeName THEN
+            EXIT;
+        UNTIL ItemAttribute.NEXT = 0;
+
+      ERROR(AttributeDoesntExistErr,"Attribute Name");
+    END;
+
+    LOCAL PROCEDURE FindItemAttributeValueCaseSensitive@22(VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
+    BEGIN
+      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
+      ItemAttributeValue.SETRANGE(Value,Value);
+      EXIT(ItemAttributeValue.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE FindItemAttributeValueCaseInsensitive@46(VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
+    VAR
+      AttributeValue@1002 : Text[250];
+    BEGIN
+      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
+      ItemAttributeValue.SETRANGE(Value);
+      IF ItemAttributeValue.FINDSET THEN BEGIN
+        AttributeValue := LOWERCASE(Value);
+        REPEAT
+          IF LOWERCASE(ItemAttributeValue.Value) = AttributeValue THEN
+            EXIT(TRUE);
+        UNTIL ItemAttributeValue.NEXT = 0;
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckForDuplicate@34();
+    VAR
+      TempItemAttributeValueSelection@1001 : TEMPORARY Record 7504;
+      AttributeName@1003 : Text[250];
+    BEGIN
+      IF ISEMPTY THEN
+        EXIT;
+      AttributeName := LOWERCASE("Attribute Name");
+      TempItemAttributeValueSelection.COPY(Rec,TRUE);
+      IF TempItemAttributeValueSelection.FINDSET THEN
+        REPEAT
+          IF TempItemAttributeValueSelection."Attribute ID" <> "Attribute ID" THEN
+            IF LOWERCASE(TempItemAttributeValueSelection."Attribute Name") = AttributeName THEN
+              ERROR(AttributeValueAlreadySpecifiedErr,"Attribute Name");
+        UNTIL TempItemAttributeValueSelection.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckIfBlocked@13(VAR ItemAttribute@1000 : Record 7500);
+    BEGIN
+      IF ItemAttribute.Blocked THEN
+        ERROR(AttributeBlockedErr,ItemAttribute.Name);
+    END;
+
+    LOCAL PROCEDURE CheckIfValueBlocked@10(ItemAttributeValue@1000 : Record 7501);
+    BEGIN
+      IF ItemAttributeValue.Blocked THEN
+        ERROR(AttributeValueBlockedErr,ItemAttributeValue.Value);
+    END;
+
+    LOCAL PROCEDURE AdjustAttributeName@7(VAR ItemAttribute@1000 : Record 7500);
+    BEGIN
+      IF "Attribute Name" <> ItemAttribute.Name THEN
+        "Attribute Name" := ItemAttribute.Name;
+    END;
+
+    LOCAL PROCEDURE AdjustAttributeValue@12(VAR ItemAttributeValue@1000 : Record 7501);
+    BEGIN
+      IF Value <> ItemAttributeValue.Value THEN
+        Value := ItemAttributeValue.Value;
+    END;
+
+    LOCAL PROCEDURE ValidateChangedAttribute@5(VAR ItemAttribute@1002 : Record 7500);
+    BEGIN
+      IF "Attribute ID" <> ItemAttribute.ID THEN BEGIN
+        VALIDATE("Attribute ID",ItemAttribute.ID);
+        VALIDATE("Attribute Type",ItemAttribute.Type);
+        VALIDATE("Unit of Measure",ItemAttribute."Unit of Measure");
+        VALIDATE(Value,'');
+      END;
     END;
 
     PROCEDURE FindAttributeValue@3(VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
@@ -240,8 +335,10 @@
     VAR
       ItemAttribute@1000 : Record 7500;
     BEGIN
+      IF TextValue = '' THEN
+        EXIT(FALSE);
       ItemAttribute.GET("Attribute ID");
-      EXIT((TextValue <> '') AND (ItemAttribute.Type = ItemAttribute.Type::Decimal));
+      EXIT(ItemAttribute.Type = ItemAttribute.Type::Decimal);
     END;
 
     BEGIN

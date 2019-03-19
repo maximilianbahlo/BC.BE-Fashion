@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       Text001@1027 : TextConst 'DEU=Der Knoten existiert nicht.;ENU=The Node does not exist.';
 
+    [Internal]
     PROCEDURE ReceiveXML@1(xmlin@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       MiniFormHeader@1000 : Record 7700;
@@ -43,6 +44,7 @@
         ERROR(Text001);
     END;
 
+    [External]
     PROCEDURE Initialize@2(VAR MiniformHeader@1008 : Record 7700;VAR Rec@1009 : Record 7700;VAR DOMxmlin@1007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR ReturnedNode@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR RootNode@1005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR XMLDOMMgt@1004 : Codeunit 6224;VAR ADCSCommunication@1003 : Codeunit 7701;VAR ADCSUserId@1002 : Text[250];VAR CurrentCode@1001 : Text[250];VAR StackCode@1000 : Text[250];VAR WhseEmpId@1011 : Text[250];VAR LocationFilter@1010 : Text[250]);
     BEGIN
       DOMxmlin := DOMxmlin.XmlDocument;

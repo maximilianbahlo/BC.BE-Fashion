@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -74,7 +74,7 @@
                                                               ENU=Duration (Min.)];
                                                    DecimalPlaces=0:0;
                                                    Editable=No }
-    { 12  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+    { 12  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 13  ;   ;Register No.        ;Integer       ;TableRelation="Logged Segment";
@@ -102,6 +102,18 @@
       Text000@1000 : TextConst 'DEU=%1 %2 ist als %3 gekennzeichnet.\Möchten Sie das Kennzeichen entfernen?;ENU=%1 %2 is marked %3.\Do you wish to remove the checkmark?';
       Text002@1002 : TextConst 'DEU=Möchten Sie den %1 %2 als %3 kennzeichnen?;ENU=Do you wish to mark %1 %2 as %3?';
 
+    [External]
+    PROCEDURE CopyFromSegment@11(SegLine@1001 : Record 5077);
+    BEGIN
+      "Campaign No." := SegLine."Campaign No.";
+      Date := SegLine.Date;
+      "Segment No." := SegLine."Segment No.";
+      "Salesperson Code" := SegLine."Salesperson Code";
+      "User ID" := USERID;
+      "Document Type" := SegLine."Document Type";
+    END;
+
+    [External]
     PROCEDURE ToggleCanceledCheckmark@2();
     VAR
       MasterCanceledCheckmark@1000 : Boolean;
@@ -112,6 +124,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCanceledCheckmark@1(CanceledCheckmark@1001 : Boolean);
     VAR
       InteractLogEntry@1000 : Record 5065;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       CostCalcMgt@1007 : Codeunit 5836;
       RndgSetupRead@1009 : Boolean;
 
+    [External]
     PROCEDURE CheckReceiptOrderStatus@7(VAR SalesLine@1000 : Record 37);
     VAR
       CheckReceiptOrderStatus@1001 : Codeunit 99000777;
@@ -33,6 +34,7 @@
       CheckReceiptOrderStatus.SalesLineCheck(SalesLine);
     END;
 
+    [External]
     PROCEDURE ValidateProdOrderOnPurchLine@9(VAR PurchLine@1000 : Record 39);
     VAR
       Item@1001 : Record 27;
@@ -55,6 +57,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ResetReqLineFields@5(VAR ReqLine@1000 : Record 246);
     BEGIN
       WITH ReqLine DO BEGIN
@@ -66,6 +69,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateProdOrderOnReqLine@6(VAR ReqLine@1000 : Record 246);
     VAR
       Item@1001 : Record 27;
@@ -92,6 +96,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitMfgSetup@1();
     VAR
       MfgSetup@1000 : Record 99000765;
@@ -103,6 +108,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE TransferFromReqLineToPurchLine@4(VAR PurchOrderLine@1000 : Record 39;ReqLine@1001 : Record 246);
     VAR
       MfgSetup@1002 : Record 99000765;

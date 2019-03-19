@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -22,8 +22,8 @@
                       Name=Setup;
                       CaptionML=[DEU=Debitoren & Verkauf Einr.;
                                  ENU=Sales & Receivables Setup];
-                      ToolTipML=[DEU=Öffnet das Fenster "Debitoren und Verkauf Einr.".;
-                                 ENU=Open the Sales & Receivables Setup window.];
+                      ToolTipML=[DEU=Definieren Sie Ihre allgemeinen Richtlinien für die Fakturierung von Verkäufen und Reklamationen, wann etwa Kreditlimit- und Lagerbestandswarnungen angezeigt und wie Verkaufsrabatte gebucht werden sollen. Richten Sie Ihre Nummernserie zum Erstellen von Debitoren und verschiedenen Verkaufsbelegen ein.;
+                                 ENU=Define your general policies for sales invoicing and returns, such as when to show credit and stockout warnings and how to post sales discounts. Set up your number series for creating customers and different sales documents.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 459;
                       Promoted=Yes;
@@ -67,7 +67,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummernserie an, die zum Zuweisen von Nummern zu neuen Verkaufsreklamationen verwendet wird.;
                            ENU=Specifies the number series that is used to assign numbers to new sales return orders.];
-                ApplicationArea=#All;
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Return Order Nos.";
                 Visible=ReturnOrderNosVisible }
 
@@ -95,6 +95,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Nummernserie an, die verwendet wird, um Zinsrechnungen Nummern zuzuweisen. Um die bereits in der Tabelle "Nummernserie" eingerichteten Nummernserien anzuzeigen, klicken Sie auf das Feld.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos. To see the number series that have been set up in the No. Series table, click the field.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Fin. Chrg. Memo Nos.";
                 Visible=FinChMemoNosVisible }
 
@@ -111,6 +112,7 @@
       ReminderNosVisible@1006 : Boolean;
       FinChMemoNosVisible@1007 : Boolean;
 
+    [External]
     PROCEDURE SetFieldsVisibility@1(DocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Reminder,FinChMemo');
     BEGIN
       QuoteNosVisible := (DocType = DocType::Quote);

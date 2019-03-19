@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -247,6 +247,7 @@
       AllObj.GET("Object Type","Object ID");
     END;
 
+    [Internal]
     PROCEDURE GetODataUrl@2() : Text;
     VAR
       WebService@1000 : Record 2000000076;
@@ -278,13 +279,13 @@
           "Object Type"::Page:
             BEGIN
               ODataServiceRootUrl := GETURL(CLIENTTYPE::OData,COMPANYNAME,OBJECTTYPE::Page,"Object ID",TenantWebService);
-              ODataUrl := ODataUtility.GenerateUrl(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Page);
+              ODataUrl := ODataUtility.GenerateODataV3Url(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Page);
               EXIT(ODataUrl);
             END;
           "Object Type"::Query:
             BEGIN
               ODataServiceRootUrl := GETURL(CLIENTTYPE::OData,COMPANYNAME,OBJECTTYPE::Query,"Object ID",TenantWebService);
-              ODataUrl := ODataUtility.GenerateUrl(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Query);
+              ODataUrl := ODataUtility.GenerateODataV3Url(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Query);
               EXIT(ODataUrl);
             END;
           ELSE
@@ -293,6 +294,7 @@
       END
     END;
 
+    [External]
     PROCEDURE GetSOAPUrl@3() : Text;
     VAR
       WebService@1000 : Record 2000000076;
@@ -327,6 +329,7 @@
       END
     END;
 
+    [External]
     PROCEDURE PopulateTable@1();
     VAR
       WebService@1000 : Record 2000000076;
@@ -371,6 +374,7 @@
         UNTIL TenantWebService.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE GetODataV4Url@6() : Text;
     VAR
       WebService@1005 : Record 2000000076;
@@ -402,13 +406,13 @@
           "Object Type"::Page:
             BEGIN
               ODataServiceRootUrl := GETURL(CLIENTTYPE::ODataV4,COMPANYNAME,OBJECTTYPE::Page,"Object ID",TenantWebService);
-              ODataUrl := ODataUtility.GenerateUrl(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Page);
+              ODataUrl := ODataUtility.GenerateODataV4Url(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Page);
               EXIT(ODataUrl);
             END;
           "Object Type"::Query:
             BEGIN
               ODataServiceRootUrl := GETURL(CLIENTTYPE::ODataV4,COMPANYNAME,OBJECTTYPE::Query,"Object ID",TenantWebService);
-              ODataUrl := ODataUtility.GenerateUrl(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Query);
+              ODataUrl := ODataUtility.GenerateODataV4Url(ODataServiceRootUrl,TenantWebService."Service Name",ObjectTypeParam::Query);
               EXIT(ODataUrl);
             END;
           ELSE

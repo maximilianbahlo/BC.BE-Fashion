@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.12.17;
     Time=12:00:00;
     Version List=;
   }
@@ -32,6 +32,8 @@
                                                               ENU=Archive Table Name] }
     { 9   ;   ;Metadata            ;BLOB          ;CaptionML=[DEU=Metadaten;
                                                               ENU=Metadata] }
+    { 10  ;   ;Table Blob Version  ;Integer       ;CaptionML=[DEU=Tabellen-Blob-Version;
+                                                              ENU=Table Blob Version] }
   }
   KEYS
   {

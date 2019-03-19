@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -77,11 +77,17 @@
                 Editable=FALSE }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die eingehende Belegzeile erstellt wurde.;
+                           ENU=Specifies when the incoming document line was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Created Date-Time";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die eingehende Belegzeile erstellt hat.;
+                           ENU=Specifies the name of the user who created the incoming document line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Created By User Name";
                 Visible=FALSE }
 
@@ -91,6 +97,7 @@
     VAR
       StyleTxt@1001 : Text;
 
+    [External]
     PROCEDURE LoadDataIntoPart@3(IncomingDocument@1003 : Record 130);
     BEGIN
       DELETEALL;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.05.03;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW13.70;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
     VAR
       Res@1000 : Record 156;
 
+    [External]
     PROCEDURE HumanResToRes@1(OldEmployee@1000 : Record 5200;Employee@1001 : Record 5200);
     BEGIN
       IF (Employee."Resource No." <> '') AND
@@ -36,6 +37,7 @@
         EXIT;
     END;
 
+    [External]
     PROCEDURE ResUpdate@4(Employee@1000 : Record 5200);
     BEGIN
       Res.GET(Employee."Resource No.");

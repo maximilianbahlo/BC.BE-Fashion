@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,7 @@
       FinCategoryDescTxt@1088 : TextConst 'DEU=Finanzen;ENU=Finance';
       CustomTemplateToken@1008 : Code[3];
 
+    [External]
     PROCEDURE InitWorkflow@23();
     VAR
       Workflow@1000 : Record 1501;
@@ -177,6 +178,7 @@
       OnInsertWorkflowTemplates;
     END;
 
+    [External]
     PROCEDURE InsertWorkflowCategories@126();
     BEGIN
       InsertWorkflowCategory(IntegrationCategoryTxt,IntegrationCategoryDescTxt);
@@ -196,6 +198,7 @@
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnAddWorkflowCategoriesToLibrary@134();
     BEGIN
     END;
@@ -220,6 +223,7 @@
       IF Workflow.INSERT THEN;
     END;
 
+    [External]
     PROCEDURE InsertApprovalsTableRelations@50();
     VAR
       IncomingDocument@1003 : Record 130;
@@ -454,6 +458,7 @@
       InsertNotificationArgument(NotifyResponseID,'',PAGE::"Payment Journal",'');
     END;
 
+    [Internal]
     PROCEDURE InsertIncomingDocumentApprovalWorkflowTemplate@110();
     VAR
       Workflow@1000 : Record 1501;
@@ -958,6 +963,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
+    [External]
     PROCEDURE InsertOverdueApprovalsWorkflow@18() : Code[20];
     VAR
       Workflow@1002 : Record 1501;
@@ -985,6 +991,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
+    [Internal]
     PROCEDURE InsertCustomerApprovalWorkflow@78();
     VAR
       Workflow@1000 : Record 1501;
@@ -1019,6 +1026,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
+    [Internal]
     PROCEDURE InsertVendorApprovalWorkflow@142();
     VAR
       Workflow@1000 : Record 1501;
@@ -1053,6 +1061,7 @@
       MarkWorkflowAsTemplate(Workflow);
     END;
 
+    [Internal]
     PROCEDURE InsertItemApprovalWorkflow@145();
     VAR
       Workflow@1000 : Record 1501;
@@ -1189,146 +1198,175 @@
         FALSE,FALSE);
     END;
 
+    [External]
     PROCEDURE IncomingDocumentWorkflowCode@3() : Code[17];
     BEGIN
       EXIT(IncDocWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE IncomingDocumentApprovalWorkflowCode@184() : Code[17];
     BEGIN
       EXIT(IncomingDocumentApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE IncomingDocumentOCRWorkflowCode@146() : Code[17];
     BEGIN
       EXIT(IncDocOCRWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE IncomingDocumentToGenJnlLineOCRWorkflowCode@10() : Code[17];
     BEGIN
       EXIT(IncDocToGenJnlLineOCRWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseInvoiceWorkflowCode@9() : Code[17];
     BEGIN
       EXIT(PurchInvWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseInvoiceApprovalWorkflowCode@11() : Code[17];
     BEGIN
       EXIT(PurchInvoiceApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseBlanketOrderApprovalWorkflowCode@38() : Code[17];
     BEGIN
       EXIT(PurchBlanketOrderApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseCreditMemoApprovalWorkflowCode@39() : Code[17];
     BEGIN
       EXIT(PurchCreditMemoApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseQuoteApprovalWorkflowCode@40() : Code[17];
     BEGIN
       EXIT(PurchQuoteApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseOrderApprovalWorkflowCode@45() : Code[17];
     BEGIN
       EXIT(PurchOrderApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE PurchaseReturnOrderApprovalWorkflowCode@46() : Code[17];
     BEGIN
       EXIT(PurchReturnOrderApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesInvoiceApprovalWorkflowCode@48() : Code[17];
     BEGIN
       EXIT(SalesInvoiceApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesBlanketOrderApprovalWorkflowCode@47() : Code[17];
     BEGIN
       EXIT(SalesBlanketOrderApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesCreditMemoApprovalWorkflowCode@29() : Code[17];
     BEGIN
       EXIT(SalesCreditMemoApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesQuoteApprovalWorkflowCode@28() : Code[17];
     BEGIN
       EXIT(SalesQuoteApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesOrderApprovalWorkflowCode@27() : Code[17];
     BEGIN
       EXIT(SalesOrderApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesReturnOrderApprovalWorkflowCode@26() : Code[17];
     BEGIN
       EXIT(SalesReturnOrderApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE OverdueNotificationsWorkflowCode@20() : Code[17];
     BEGIN
       EXIT(OverdueWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesInvoiceCreditLimitApprovalWorkflowCode@25() : Code[17];
     BEGIN
       EXIT(SalesInvoiceCreditLimitApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SalesOrderCreditLimitApprovalWorkflowCode@49() : Code[17];
     BEGIN
       EXIT(SalesOrderCreditLimitApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE CustomerWorkflowCode@75() : Code[17];
     BEGIN
       EXIT(CustomerApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE CustomerCreditLimitChangeApprovalWorkflowCode@132() : Code[17];
     BEGIN
       EXIT(CustomerCredLmtChangeApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE VendorWorkflowCode@136() : Code[17];
     BEGIN
       EXIT(VendorApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE ItemWorkflowCode@139() : Code[17];
     BEGIN
       EXIT(ItemApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE ItemUnitPriceChangeApprovalWorkflowCode@137() : Code[17];
     BEGIN
       EXIT(ItemUnitPriceChangeApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE GeneralJournalBatchApprovalWorkflowCode@4() : Code[17];
     BEGIN
       EXIT(GeneralJournalBatchApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE GeneralJournalLineApprovalWorkflowCode@6() : Code[17];
     BEGIN
       EXIT(GeneralJournalLineApprWorkflowCodeTxt);
     END;
 
+    [External]
     PROCEDURE SendToOCRWorkflowCode@180() : Code[17];
     BEGIN
       EXIT(SendToOCRWorkflowCodeTxt);
     END;
 
+    [Internal]
     PROCEDURE InsertDocApprovalWorkflowSteps@7(Workflow@1003 : Record 1501;DocSendForApprovalConditionString@1006 : Text;DocSendForApprovalEventCode@1001 : Code[128];DocCanceledConditionString@1009 : Text;DocCanceledEventCode@1004 : Code[128];WorkflowStepArgument@1000 : Record 1523;ShowConfirmationMessage@1019 : Boolean);
     VAR
       SentForApprovalEventID@1010 : Integer;
@@ -1408,6 +1446,7 @@
       SetNextStep(Workflow,SentApprovalRequestResponseID3,SendApprovalRequestResponseID);
     END;
 
+    [Internal]
     PROCEDURE InsertRecApprovalWorkflowSteps@76(Workflow@1003 : Record 1501;ConditionString@1006 : Text;RecSendForApprovalEventCode@1001 : Code[128];RecCreateApprovalRequestsCode@1005 : Code[128];RecSendApprovalRequestForApprovalCode@1007 : Code[128];RecCanceledEventCode@1004 : Code[128];WorkflowStepArgument@1000 : Record 1523;ShowConfirmationMessage@1009 : Boolean;RemoveRestrictionOnCancel@1019 : Boolean);
     VAR
       SentForApprovalEventID@1010 : Integer;
@@ -1485,6 +1524,7 @@
       SetNextStep(Workflow,SentApprovalRequestResponseID3,SendApprovalRequestResponseID);
     END;
 
+    [Internal]
     PROCEDURE InsertRecChangedApprovalWorkflowSteps@135(Workflow@1003 : Record 1501;RuleOperator@1006 : Option;RecChangedEventCode@1001 : Code[128];RecCreateApprovalRequestsCode@1005 : Code[128];RecSendApprovalRequestForApprovalCode@1007 : Code[128];VAR WorkflowStepArgument@1000 : Record 1523;TableNo@1024 : Integer;FieldNo@1027 : Integer;RecordChangeApprovalMsg@1019 : Text);
     VAR
       CustomerChangedEventID@1010 : Integer;
@@ -1551,6 +1591,7 @@
       SetNextStep(Workflow,SentApprovalRequestResponseID3,ShowMessageResponseID);
     END;
 
+    [Internal]
     PROCEDURE InsertGenJnlBatchApprovalWorkflowSteps@8(Workflow@1003 : Record 1501;ConditionString@1006 : Text;RecSendForApprovalEventCode@1001 : Code[128];RecCreateApprovalRequestsCode@1005 : Code[128];RecSendApprovalRequestForApprovalCode@1007 : Code[128];RecCanceledEventCode@1004 : Code[128];WorkflowStepArgument@1000 : Record 1523;ShowConfirmationMessage@1024 : Boolean);
     VAR
       SentForApprovalEventID@1010 : Integer;
@@ -1632,6 +1673,7 @@
       InsertMessageArgument(ShowMessageResponseID,GeneralJournalBatchIsNotBalancedMsg);
     END;
 
+    [Internal]
     PROCEDURE InsertGenJnlLineApprovalWorkflow@140(VAR Workflow@1001 : Record 1501;EventConditions@1002 : Text;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];SpecificApprover@1008 : Code[50];DueDateFormula@1003 : DateFormula);
     VAR
       WorkflowStepArgument@1007 : Record 1523;
@@ -1649,6 +1691,7 @@
         FALSE,FALSE);
     END;
 
+    [Internal]
     PROCEDURE InsertPurchaseDocumentApprovalWorkflow@69(VAR Workflow@1001 : Record 1501;DocumentType@1002 : Option;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];DueDateFormula@1003 : DateFormula);
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -1683,6 +1726,7 @@
         WorkflowStepArgument,TRUE);
     END;
 
+    [Internal]
     PROCEDURE InsertSalesDocumentApprovalWorkflow@57(VAR Workflow@1001 : Record 1501;DocumentType@1002 : Option;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];DueDateFormula@1003 : DateFormula);
     VAR
       SalesHeader@1000 : Record 36;
@@ -1717,6 +1761,7 @@
         WorkflowStepArgument,TRUE);
     END;
 
+    [Internal]
     PROCEDURE InsertSalesDocumentCreditLimitApprovalWorkflow@53(VAR Workflow@1001 : Record 1501;DocumentType@1002 : Option;ApproverType@1004 : Option;LimitType@1005 : Option;WorkflowUserGroupCode@1006 : Code[20];DueDateFormula@1003 : DateFormula);
     VAR
       SalesHeader@1000 : Record 36;
@@ -1818,6 +1863,7 @@
       WorkflowStep.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE InsertTableRelation@1(TableId@1000 : Integer;FieldId@1001 : Integer;RelatedTableId@1002 : Integer;RelatedFieldId@1003 : Integer);
     VAR
       WorkflowTableRelation@1004 : Record 1505;
@@ -1962,11 +2008,13 @@
       EXIT(COPYSTR(FORMAT(Workflow.COUNT + 1) + '-' + WorkflowCode,1,MAXSTRLEN(Workflow.Code)));
     END;
 
+    [External]
     PROCEDURE GetWorkflowTemplateCode@84(WorkflowCode@1000 : Code[17]) : Code[20];
     BEGIN
       EXIT(GetWorkflowTemplateToken + WorkflowCode);
     END;
 
+    [External]
     PROCEDURE GetWorkflowTemplateToken@89() : Code[3];
     BEGIN
       IF CustomTemplateToken <> '' THEN
@@ -1975,16 +2023,19 @@
       EXIT(MsTemplateTok);
     END;
 
+    [External]
     PROCEDURE GetWorkflowWizardCode@101(WorkflowCode@1000 : Code[17]) : Code[20];
     BEGIN
       EXIT(MsWizardWorkflowTok + WorkflowCode);
     END;
 
+    [External]
     PROCEDURE GetWorkflowWizardToken@123() : Code[3];
     BEGIN
       EXIT(MsWizardWorkflowTok);
     END;
 
+    [External]
     PROCEDURE SetTemplateForWorkflowStep@70(Workflow@1000 : Record 1501;FunctionName@1005 : Code[128]);
     VAR
       WorkflowStepArgument@1001 : Record 1523;
@@ -2032,6 +2083,7 @@
       EXIT(STRSUBSTNO(PendingApprovalsCondnTxt,Encode(ApprovalEntry.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildIncomingDocumentTypeConditions@182(Status@1002 : Option) : Text;
     VAR
       IncomingDocument@1000 : Record 130;
@@ -2043,6 +2095,7 @@
           IncomingDocumentTypeCondnTxt,Encode(IncomingDocument.GETVIEW(FALSE)),Encode(IncomingDocumentAttachment.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildIncomingDocumentOCRTypeConditions@128(OCRStatus@1003 : Option) : Text;
     VAR
       IncomingDocument@1000 : Record 130;
@@ -2054,6 +2107,7 @@
           IncomingDocumentTypeCondnTxt,Encode(IncomingDocument.GETVIEW(FALSE)),Encode(IncomingDocumentAttachment.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildPurchHeaderTypeConditions@64(DocumentType@1002 : Option;Status@1003 : Option) : Text;
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -2064,6 +2118,7 @@
       EXIT(STRSUBSTNO(PurchHeaderTypeCondnTxt,Encode(PurchaseHeader.GETVIEW(FALSE)),Encode(PurchaseLine.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildSalesHeaderTypeConditions@67(DocumentType@1002 : Option;Status@1003 : Option) : Text;
     VAR
       SalesHeader@1000 : Record 36;
@@ -2074,6 +2129,7 @@
       EXIT(STRSUBSTNO(SalesHeaderTypeCondnTxt,Encode(SalesHeader.GETVIEW(FALSE)),Encode(SalesLine.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildCustomerTypeConditions@160() : Text;
     VAR
       Customer@1000 : Record 18;
@@ -2081,6 +2137,7 @@
       EXIT(STRSUBSTNO(CustomerTypeCondnTxt,Encode(Customer.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildVendorTypeConditions@148() : Text;
     VAR
       Vendor@1000 : Record 23;
@@ -2088,6 +2145,7 @@
       EXIT(STRSUBSTNO(VendorTypeCondnTxt,Encode(Vendor.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildItemTypeConditions@149() : Text;
     VAR
       Item@1000 : Record 27;
@@ -2102,11 +2160,13 @@
       EXIT(BuildGeneralJournalBatchTypeConditionsFromRec(GenJournalBatch));
     END;
 
+    [Internal]
     PROCEDURE BuildGeneralJournalBatchTypeConditionsFromRec@131(VAR GenJournalBatch@1001 : Record 232) : Text;
     BEGIN
       EXIT(STRSUBSTNO(GeneralJournalBatchTypeCondnTxt,Encode(GenJournalBatch.GETVIEW(FALSE))));
     END;
 
+    [Internal]
     PROCEDURE BuildGeneralJournalLineTypeConditions@33(VAR GenJournalLine@1000 : Record 81) : Text;
     BEGIN
       EXIT(STRSUBSTNO(GeneralJournalLineTypeCondnTxt,Encode(GenJournalLine.GETVIEW(FALSE))));
@@ -2119,6 +2179,7 @@
       CreateJobQueueEntry(JobQueueEntry."Object Type to Run"::Report,REPORT::"Delegate Approval Requests",CURRENTDATETIME,1440);
     END;
 
+    [External]
     PROCEDURE CreateJobQueueEntry@17(ObjectTypeToRun@1001 : Option;ObjectIdToRun@1002 : Integer;NotBefore@1004 : DateTime;NoOfMinutesBetweenRuns@1003 : Integer);
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -2129,20 +2190,12 @@
         SETRANGE("Recurring Job",TRUE);
         IF NOT ISEMPTY THEN
           EXIT;
-        INIT;
+
+        InitRecurringJob(NoOfMinutesBetweenRuns);
         "Earliest Start Date/Time" := NotBefore;
         "Object Type to Run" := ObjectTypeToRun;
         "Object ID to Run" := ObjectIdToRun;
-        "Recurring Job" := TRUE;
-        "Run on Mondays" := TRUE;
-        "Run on Tuesdays" := TRUE;
-        "Run on Wednesdays" := TRUE;
-        "Run on Thursdays" := TRUE;
-        "Run on Fridays" := TRUE;
-        "Run on Saturdays" := TRUE;
-        "Run on Sundays" := TRUE;
         "Report Output Type" := "Report Output Type"::"None (Processing only)";
-        "No. of Minutes between Runs" := NoOfMinutesBetweenRuns;
         "Maximum No. of Attempts to Run" := 3;
         CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
       END;
@@ -2153,6 +2206,11 @@
       XMLDOMManagement@1000 : Codeunit 6224;
     BEGIN
       EXIT(XMLDOMManagement.XMLEscape(Text));
+    END;
+
+    PROCEDURE GetGeneralJournalBatchIsNotBalancedMsg@37() Message : Text[250];
+    BEGIN
+      Message := GeneralJournalBatchIsNotBalancedMsg;
     END;
 
     BEGIN

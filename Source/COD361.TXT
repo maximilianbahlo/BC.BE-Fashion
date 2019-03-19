@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -62,7 +62,9 @@
       Text014@1029 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da offene vorausbezahlte Vertragsposten in den %3 vorhanden sind.;ENU=You cannot delete %1 %2, because open prepaid contract entries exist in %3.';
       Text015@1030 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch Einkaufsreklamationszeilen vorhanden sind.;ENU=You cannot delete %1 %2 because there are outstanding purchase return order lines.';
       TimeSheetLinesErr@1033 : TextConst '@@@=You cannot delete job JOB001 because it has open or submitted time sheet lines.;DEU=Projekt %1 kann nicht gelöscht werden, da es offene oder übermittelte Arbeitszeitnachweiszeilen aufweist.;ENU=You cannot delete job %1 because it has open or submitted time sheet lines.';
+      CannotDeleteBecauseInInvErr@1032 : TextConst '@@@="%1 = the object to be deleted (example: Item, Customer).";DEU=Sie können %1 nicht löschen, weil diese Angabe in einigen Rechnungen verwendet wird.;ENU=You cannot delete %1 because it is used in some invoices.';
 
+    [External]
     PROCEDURE MoveGLEntries@1(GLAcc@1000 : Record 15);
     VAR
       GLSetup@1004 : Record 98;
@@ -111,7 +113,10 @@
       GLEntry.MODIFYALL("G/L Account No.",'');
     END;
 
+    [External]
     PROCEDURE MoveCustEntries@2(Cust@1000 : Record 18);
+    VAR
+      IdentityManagement@1001 : Codeunit 9801;
     BEGIN
       CustLedgEntry.RESET;
       CustLedgEntry.SETCURRENTKEY("Customer No.","Posting Date");
@@ -119,10 +124,16 @@
       AccountingPeriod.SETRANGE(Closed,FALSE);
       IF AccountingPeriod.FINDFIRST THEN
         CustLedgEntry.SETFILTER("Posting Date",'>=%1',AccountingPeriod."Starting Date");
-      IF NOT CustLedgEntry.ISEMPTY THEN
+      IF NOT CustLedgEntry.ISEMPTY THEN BEGIN
+        IF IdentityManagement.IsInvAppId THEN
+          ERROR(
+            CannotDeleteBecauseInInvErr,
+            Cust.TABLECAPTION);
+
         ERROR(
           Text000,
           Cust.TABLECAPTION,Cust."No.");
+      END;
 
       CustLedgEntry.RESET;
       IF NOT CustLedgEntry.SETCURRENTKEY("Customer No.",Open) THEN
@@ -191,6 +202,7 @@
       WarrantyLedgEntry.MODIFYALL("Bill-to Customer No.",'');
     END;
 
+    [External]
     PROCEDURE MoveVendorEntries@3(Vend@1000 : Record 23);
     BEGIN
       VendLedgEntry.RESET;
@@ -222,6 +234,7 @@
       WarrantyLedgEntry.MODIFYALL("Vendor No.",'');
     END;
 
+    [External]
     PROCEDURE MoveBankAccEntries@5(BankAcc@1000 : Record 270);
     BEGIN
       BankAccLedgEntry.RESET;
@@ -252,7 +265,10 @@
       CheckLedgEntry.MODIFYALL("Bank Account No.",'');
     END;
 
+    [External]
     PROCEDURE MoveItemEntries@4(Item@1000 : Record 27);
+    VAR
+      IdentityManagement@1001 : Codeunit 9801;
     BEGIN
       ItemLedgEntry.RESET;
       ItemLedgEntry.SETCURRENTKEY("Item No.");
@@ -260,10 +276,16 @@
       AccountingPeriod.SETRANGE(Closed,FALSE);
       IF AccountingPeriod.FINDFIRST THEN
         ItemLedgEntry.SETFILTER("Posting Date",'>=%1',AccountingPeriod."Starting Date");
-      IF NOT ItemLedgEntry.ISEMPTY THEN
+      IF NOT ItemLedgEntry.ISEMPTY THEN BEGIN
+        IF IdentityManagement.IsInvAppId THEN
+          ERROR(
+            CannotDeleteBecauseInInvErr,
+            Item.TABLECAPTION);
+
         ERROR(
           Text000,
           Item.TABLECAPTION,Item."No.");
+      END;
 
       ItemLedgEntry.RESET;
       ItemLedgEntry.SETCURRENTKEY("Item No.");
@@ -376,6 +398,7 @@
       WarrantyLedgEntry.MODIFYALL("No.",'');
     END;
 
+    [External]
     PROCEDURE MoveResEntries@6(Res@1000 : Record 156);
     BEGIN
       ResLedgEntry.RESET;
@@ -421,6 +444,7 @@
       WarrantyLedgEntry.MODIFYALL("No.",'');
     END;
 
+    [External]
     PROCEDURE MoveJobEntries@7(Job@1000 : Record 167);
     VAR
       TimeSheetLine@1001 : Record 951;
@@ -473,6 +497,7 @@
       ServLedgEntry.MODIFYALL("Job No.",'');
     END;
 
+    [External]
     PROCEDURE MoveServiceItemLedgerEntries@8(ServiceItem@1000 : Record 5940);
     VAR
       ResultDescription@1001 : Text;
@@ -490,6 +515,7 @@
       WarrantyLedgEntry.MODIFYALL("Service Item No. (Serviced)",'');
     END;
 
+    [External]
     PROCEDURE MoveServContractLedgerEntries@9(ServiceContractHeader@1000 : Record 5965);
     BEGIN
       IF ServiceContractHeader.Prepaid THEN BEGIN
@@ -557,6 +583,7 @@
       WarrantyLedgEntry.MODIFYALL("Service Contract No.",'');
     END;
 
+    [External]
     PROCEDURE MoveServiceCostLedgerEntries@13(ServiceCost@1000 : Record 5905);
     BEGIN
       ServLedgEntry.RESET;
@@ -586,6 +613,7 @@
       WarrantyLedgEntry.MODIFYALL("No.",'');
     END;
 
+    [External]
     PROCEDURE MoveCashFlowEntries@10(CashFlowAccount@1004 : Record 841);
     VAR
       CFForecastEntry@1003 : Record 847;
@@ -642,6 +670,7 @@
       CFForecastEntry.MODIFYALL("Cash Flow Account No.",'');
     END;
 
+    [External]
     PROCEDURE MoveDocRelatedEntries@67(TableNo@1003 : Integer;DocNo@1001 : Code[20]);
     VAR
       ItemLedgEntry2@1002 : Record 32;
@@ -663,6 +692,7 @@
       ValueEntry2.MODIFYALL("Document Line No.",0);
     END;
 
+    [External]
     PROCEDURE CheckIfServiceItemCanBeDeleted@11(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceItemNo@1001 : Code[20]) : Text;
     VAR
       ServiceItem@1003 : Record 5940;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -79,6 +79,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Beleg anzeigen;
                                  ENU=Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      ApplicationArea=#SalesReturnOrder;
                       Image=View;
                       OnAction=BEGIN
                                  ShowPostedShipment;
@@ -92,6 +95,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -102,6 +106,9 @@
                       ShortCutKey=Shift+Ctrl+I;
                       CaptionML=[DEU=Artikel&verfolgungszeilen;
                                  ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buch.-Blattzeile zugewiesen sind, an oder bearbeitet diese.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      ApplicationArea=#ItemTracking;
                       Image=ItemTrackingLines;
                       OnAction=BEGIN
                                  ItemTrackingLines;
@@ -119,115 +126,199 @@
 
     { 2   ;2   ;Field     ;
                 Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Belegs an.;
+                           ENU=Specifies the number of the related document.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Document No.";
                 HideValue=DocumentNoHideValue;
                 StyleExpr='Strong' }
 
     { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Shipment Date" }
 
     { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Customer No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Type }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No." }
 
     { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
+                           ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Cross-Reference No.";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
     { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Artikel in der Verkaufszeile ein Katalogartikel ist (d. h., dass er normalerweise nicht im Lager geführt wird).;
+                           ENU=Specifies that the item on the sales line is a nonstock item, which means it is not normally kept in inventory.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Nonstock;
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt entweder den Namen oder die Beschreibung des Artikels, Sachkontos oder Artikel Zu-/Abschlags an.;
+                           ENU=Specifies either the name of or the description of the item, general ledger account or item charge.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Description }
 
     { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
+                           ENU=Specifies the code explaining why the item was returned.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
 
     { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, für den die Rechnungszeile erfasst wurde.;
+                           ENU=Specifies the location in which the invoice line was registered.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Location Code";
                 Visible=FALSE }
 
     { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel kommissioniert oder eingelagert werden.;
+                           ENU=Specifies the bin where the items are picked or put away.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Unit of Measure Code" }
 
     { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels, Sachkontos oder Artikel Zu-/Abschlags in der Zeile an.;
+                           ENU=Specifies the number of units of the item, general ledger account, or item charge on the line.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=Quantity }
 
     { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des gelieferten Artikels an, die als geliefert, aber noch nicht als fakturiert, gebucht wurde.;
+                           ENU=Specifies the quantity of the shipped item that has been posted as shipped but that has not yet been posted as invoiced.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Qty. Shipped Not Invoiced" }
 
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Mge. nicht zurückgesendet;
                            ENU=Qty. Not Returned];
+                ToolTipML=[DEU=Gibt die Menge aus der gebuchten Belegzeile an, die an den Debitor geliefert und von diesem nicht zurückgesendet wurde.;
+                           ENU=Specifies the quantity from the posted document line that has been shipped to the customer and not returned by the customer.];
+                ApplicationArea=#SalesReturnOrder;
                 DecimalPlaces=0:5;
                 SourceExpr=QtyNotReturned }
 
     { 22  ;2   ;Field     ;
                 CaptionML=[DEU=Mge. zurückgesendet;
                            ENU=Qty. Returned];
+                ToolTipML=[DEU=Gibt die Menge an, die zurückgesendet wurde.;
+                           ENU=Specifies the quantity that was returned.];
+                ApplicationArea=#SalesReturnOrder;
                 DecimalPlaces=0:5;
                 SourceExpr=CalcQtyReturned }
 
     { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Unit of Measure";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der Mandantenwährung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Unit Cost (LCY)";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 CaptionML=[DEU=Einstandspreis stornieren (MW);
                            ENU=Reverse Unit Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandspreis an, der in den neuen Belegzeilen angezeigt wird.;
+                           ENU=Specifies the unit cost that will appear on the new document lines.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr=RevUnitCostLCY;
                 AutoFormatType=2;
                 Visible=FALSE }
 
     { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugehörigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Job No.";
                 Visible=FALSE }
 
     { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem der Datensatz stammt.;
+                           ENU=Specifies the number of the blanket order that the record originates from.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Blanket Order No.";
                 Visible=FALSE }
 
     { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der der Datensatz stammt.;
+                           ENU=Specifies the number of the blanket order line that the record originates from.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Blanket Order Line No.";
                 Visible=FALSE }
 
     { 84  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied from.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Appl.-from Item Entry";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Appl.-to Item Entry" }
 
   }
@@ -296,6 +387,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE Initialize@4(NewRevQtyFilter@1000 : Boolean;NewFillExactCostReverse@1001 : Boolean;NewVisible@1002 : Boolean);
     BEGIN
       RevQtyFilter := NewRevQtyFilter;
@@ -308,6 +400,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetSelectedLine@1(VAR FromSalesShptLine@1000 : Record 111);
     BEGIN
       FromSalesShptLine.COPY(Rec);

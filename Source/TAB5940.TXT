@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN6.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -483,10 +483,9 @@
     { 33  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 34  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Code20 -> Code35 }
-    { 47  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 34  ;   ;Vendor Item No.     ;Code20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 47  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 48  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
@@ -865,6 +864,7 @@
       CancelResSkillAssignment@1036 : Boolean;
       ChgCustomerErr@1010 : TextConst '@@@="%1 - Field Caption; %2 - Service Order No.;%3 - Serice Line No.;%4 - Service Item No.;%5 - Serial No.;%6 - Customer No.;%7 - Ship to Code.";DEU=Sie können %1 im Serviceartikel aufgrund folgender ausstehender Serviceauftragszeile nicht ändern:\\ Auftrag %2, Zeile %3, Nummer des Serviceartikels %4, Seriennummer %5, Debitor %6, Lief. an Code %7.;ENU=You cannot change the %1 in the service item because of the following outstanding service order line:\\ Order %2, line %3, service item number %4, serial number %5, customer %6, ship-to code %7.';
 
+    [External]
     PROCEDURE AssistEdit@3(OldServItem@1000 : Record 5940) : Boolean;
     BEGIN
       WITH ServItem DO BEGIN
@@ -932,6 +932,7 @@
       EXIT(ServContractLine.FIND('-'));
     END;
 
+    [External]
     PROCEDURE CheckIfCanBeDeleted@5() : Text;
     VAR
       ServiceLedgerEntry@1000 : Record 5907;
@@ -964,6 +965,7 @@
       EXIT(MoveEntries.CheckIfServiceItemCanBeDeleted(ServiceLedgerEntry,"No."));
     END;
 
+    [External]
     PROCEDURE OmitAssignResSkills@10(IsSetOmitted@1000 : Boolean);
     BEGIN
       CancelResSkillAssignment := IsSetOmitted;

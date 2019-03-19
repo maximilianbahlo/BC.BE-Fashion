@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,7 @@
                                  WHERE(Number=CONST(1)) }
 
     { 64  ;1   ;Column  ;CompanyName         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 16  ;1   ;Column  ;ShowLotSN           ;
                SourceExpr=ShowLotSN }
@@ -225,12 +225,18 @@
                   Name=ShowCalculatedQty;
                   CaptionML=[DEU=Menge (berechnet) anzeigen;
                              ENU=Show Qty. (Calculated)];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht die berechnete Mengen der Artikel anzeigen soll.;
+                             ENU=Specifies if you want the report to show the calculated quantity of the items.];
+                  ApplicationArea=#Advanced;
                   SourceExpr=ShowQtyCalculated }
 
       { 4   ;2   ;Field     ;
                   Name=ShowSerialLotNumber;
                   CaptionML=[DEU=Seriennr./Chargennr. anzeigen;
                              ENU=Show Serial/Lot Number];
+                  ToolTipML=[DEU=Gibt an, ob der Bericht Chargen- und Seriennummern anzeigen soll.;
+                             ENU=Specifies if you want the report to show lot and serial numbers.];
+                  ApplicationArea=#ItemTracking;
                   SourceExpr=ShowLotSN }
 
     }
@@ -265,6 +271,7 @@
       QtyPhysInventoryCaptionLbl@5566 : TextConst 'DEU=Inventurmenge;ENU=Qty. (Phys. Inventory)';
       SummaryperItemCaptionLbl@5262 : TextConst 'DEU=Zusammenfassung pro Artikel*;ENU=Summary per Item *';
 
+    [External]
     PROCEDURE Initialize@7380(ShowQtyCalculated2@1000 : Boolean);
     BEGIN
       ShowQtyCalculated := ShowQtyCalculated2;
@@ -454,7 +461,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -3947,6 +3954,44 @@
       <Prompt>BinCode_ItemJournalLineCaption</Prompt>
     </ReportParameter>
   </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>6</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>DocNo_ItemJournalLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>ItemNo_ItemJournalLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
+          <ParameterName>Desc_ItemJournalLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>LocCode_ItemJournalLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>QtyCalculated_ItemJnlLinCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>BinCode_ItemJournalLineCaption</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -221,6 +221,7 @@
       Text005@1011 : TextConst 'DEU=Das Feld %1 darf nicht leer sein, weil die %2-Einheit mit Synchronisierung verwendet wird.;ENU=The %1 field cannot be blank because the %2 entity is used with synchronization.';
       Text006@1012 : TextConst 'DEU=Diese Einheit kann nicht geändert werden, weil sie mit Synchronisierung für den Benutzer %1 verwendet wird.;ENU=You cannot change this entity because it is used with synchronization for the user %1.';
 
+    [External]
     PROCEDURE ShowEntityFields@1();
     BEGIN
       TESTFIELD("Outlook Item");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
     { 20  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 29  ;   ;Job Posting Group   ;Code10        ;TableRelation="Inventory Posting Group";
+    { 29  ;   ;Job Posting Group   ;Code20        ;TableRelation="Inventory Posting Group";
                                                    CaptionML=[DEU=Projektbuchungsgruppe;
                                                               ENU=Job Posting Group] }
     { 30  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
@@ -137,10 +137,10 @@
     { 79  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
-    { 80  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 80  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 81  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 81  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 82  ;   ;Entry/Exit Point    ;Code10        ;TableRelation="Entry/Exit Point";
@@ -156,7 +156,7 @@
     { 86  ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
                                                    CaptionML=[DEU=Verfahren;
                                                               ENU=Transaction Specification] }
-    { 87  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 87  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }
     { 88  ;   ;Additional-Currency Total Cost;Decimal;
@@ -305,6 +305,7 @@
       Job@1001 : Record 167;
       DimMgt@1000 : Codeunit 408;
 
+    [External]
     PROCEDURE ShowDimensions@1();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609,FN8.02;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -16,8 +16,13 @@
                     ORDER(Descending);
     PageType=List;
     CardPageID=Posted Return Receipt;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 HasFilters@1000 : Boolean;
+               BEGIN
+                 HasFilters := GETFILTERS <> '';
                  SetSecurityFilterOnRespCenter;
+                 IF HasFilters THEN
+                   IF FINDFIRST THEN;
                END;
 
     ActionList=ACTIONS
@@ -32,6 +37,9 @@
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#SalesReturnOrder;
                       RunObject=Page 6665;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
@@ -40,6 +48,9 @@
       { 33      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#SalesReturnOrder;
                       RunObject=Page 67;
                       RunPageLink=Document Type=CONST(Posted Return Receipt),
                                   No.=FIELD(No.);
@@ -51,6 +62,7 @@
                                  ENU=Dimensions];
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
                       Image=Dimensions;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -62,6 +74,9 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=D&rucken;
                                  ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
@@ -73,6 +88,9 @@
       { 22      ;1   ;Action    ;
                       CaptionML=[DEU=&Navigate;
                                  ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=Navigate;
                       PromotedCategory=Process;
@@ -91,122 +109,194 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No." }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Customer No." }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the name of the customer.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Customer Name" }
 
     { 23  ;2   ;Field     ;
-                SourceExpr="Sell-to Post Code" }
+                ToolTipML=[DEU=Gibt die Postleitzahl der Hauptadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's main address.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Sell-to Post Code";
+                Visible=FALSE }
 
     { 19  ;2   ;Field     ;
-                SourceExpr="Sell-to Country/Region Code" }
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Hauptadresse des Debitors an.;
+                           ENU=Specifies the country/region code of the customer's main address.];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Sell-to Country/Region Code";
+                Visible=FALSE }
 
     { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Hauptadresse des Debitors an.;
+                           ENU=Specifies the name of the contact person at the customer's main address.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Sell-to Contact";
                 Visible=FALSE }
 
     { 99  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the number of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Customer No.";
                 Visible=FALSE }
 
     { 97  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung oder Gutschrift senden oder gesendet haben.;
+                           ENU=Specifies the name of the customer that you send or sent the invoice or credit memo to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Name";
                 Visible=FALSE }
 
     { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the postal code of the customer's billing address.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Post Code";
                 Visible=FALSE }
 
     { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the country/region code of the customer's billing address.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Country/Region Code";
                 Visible=FALSE }
 
     { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson des Debitors an der Rechnungsadresse an.;
+                           ENU=Specifies the name of the contact person at the customer's billing address.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Bill-to Contact";
                 Visible=FALSE }
 
     { 83  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.;
+                           ENU=Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Code";
                 Visible=FALSE }
 
     { 81  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the name of the customer at the address that the items are shipped to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Name";
                 Visible=FALSE }
 
     { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the postal code of the address that the items are shipped to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Post Code";
                 Visible=FALSE }
 
     { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the country/region code of the address that the items are shipped to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Country/Region Code";
                 Visible=FALSE }
 
     { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.;
+                           ENU=Specifies the name of the contact person at the address that the items are shipped to.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Ship-to Contact";
                 Visible=FALSE }
 
     { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Posting Date";
                 Visible=FALSE }
 
     { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkäufers an, der den gebuchten Rücksendungen zugeordnet ist.;
+                           ENU=Specifies which salesperson is associated with the posted return receipts.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Salesperson Code";
                 Visible=FALSE }
 
     { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
                 Visible=FALSE }
 
     { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die im Posten verwendete Währung an.;
+                           ENU=Specifies the currency that is used on the entry.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Currency Code" }
 
     { 61  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
                            ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Location Code" }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig der Beleg gedruckt wurde.;
+                           ENU=Specifies how many times the document has been printed.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="No. Printed" }
 
     { 1102601001;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
+                           ENU=Specifies the date when the related document was created.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Document Date";
                 Visible=FALSE }
 
+    { 1102601003;2;Field  ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#SalesReturnOrder;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
-                           ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Shipping Agent Code";
                 Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Paketnummer des Zustellers an.;
                            ENU=Specifies the shipping agent's package number.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Package Tracking No.";
                 Visible=FALSE }
 
     { 1102601005;2;Field  ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
-
-    { 5079201;2;Field     ;
-                SourceExpr="External Document No." }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Code" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -227,9 +317,6 @@
       ReturnRcptHeader@1000 : Record 6660;
 
     BEGIN
-    {
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-    }
     END.
   }
 }

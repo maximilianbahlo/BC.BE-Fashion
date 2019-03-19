@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Arbeitszeittabelle für Manager nach Projekt;
+    CaptionML=[DEU=Arbeitszeitnachweis für Manager nach Projekt;
                ENU=Manager Time Sheet by Job];
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -31,12 +31,14 @@
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 20      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Arbei&tszeittabelle;
+                      CaptionML=[DEU=&Arbeitszeitnachweis;
                                  ENU=&Time Sheet] }
       { 7       ;2   ;Action    ;
                       ShortCutKey=Ctrl+PgUp;
                       CaptionML=[DEU=Vor&periode;
                                  ENU=&Previous Period];
+                      ToolTipML=[DEU=Zeigt die Informationen auf Grundlage der Vorperiode an. Wenn Sie das Feld "Anzeigen nach" auf "Tag" festlegen, wird der Datumsfilter auf den Vortag geändert.;
+                                 ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -50,6 +52,8 @@
                       ShortCutKey=Ctrl+PgDn;
                       CaptionML=[DEU=&Folgeperiode;
                                  ENU=&Next Period];
+                      ToolTipML=[DEU=Informationen für die nächste Periode anzeigen.;
+                                 ENU=View information for the next period.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -66,6 +70,9 @@
       { 12      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 955;
                       RunPageLink=No.=FIELD(Time Sheet No.),
                                   Time Sheet Line No.=FIELD(Line No.);
@@ -90,7 +97,7 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Aktions&details;
                                  ENU=Activity &Details];
-                      ToolTipML=[DEU=Zeigt die Anzahl der Stunden für jeden Status der Arbeitszeittabelle an.;
+                      ToolTipML=[DEU=Zeigt die Anzahl der Stunden für jeden Status des Arbeitszeitnachweises an.;
                                  ENU=View the quantity of hours for each time sheet status.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -110,7 +117,7 @@
                       ShortCutKey=Ctrl+F9;
                       CaptionML=[DEU=&Genehmigen;
                                  ENU=&Approve];
-                      ToolTipML=[DEU=Genehmigt die Zeilen in der Arbeitszeittabelle. Wählen Sie "Alle", um alle Zeilen zu genehmigen. Wählen Sie "Ausgewählt", um nur ausgewählte Zeilen zu genehmigen.;
+                      ToolTipML=[DEU=Genehmigt die Zeilen im Arbeitszeitnachweis. Wählen Sie "Alle", um alle Zeilen zu genehmigen. Wählen Sie "Ausgewählt", um nur ausgewählte Zeilen zu genehmigen.;
                                  ENU=Approve the lines on the time sheet. Choose All to approve all lines. Choose Selected to approve only selected lines.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -124,7 +131,7 @@
       { 46      ;2   ;Action    ;
                       CaptionML=[DEU=Abl&ehnen;
                                  ENU=&Reject];
-                      ToolTipML=[DEU=Lehnt die Genehmigung der Zeilen in der Arbeitszeittabelle ab. Wählen Sie "Alle", um alle Zeilen zu abzulehnen. Wählen Sie "Ausgewählt", um nur ausgewählte Zeilen abzulehnen.;
+                      ToolTipML=[DEU=Lehnt die Genehmigung der Zeilen im Arbeitszeitnachweis ab. Wählen Sie "Alle", um alle Zeilen zu abzulehnen. Wählen Sie "Ausgewählt", um nur ausgewählte Zeilen abzulehnen.;
                                  ENU=Reject to approve the lines on the time sheet. Choose All to reject all lines. Choose Selected to reject only selected lines.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
@@ -138,8 +145,8 @@
       { 14      ;2   ;Action    ;
                       CaptionML=[DEU=Stat&us zurücksetzen;
                                  ENU=Re&open];
-                      ToolTipML=[DEU=Öffnet die Arbeitszeittabelle noch einmal, um sie nach der Genehmigung zu ändern.;
-                                 ENU=Reopen the time sheet to change it after it has been approved.];
+                      ToolTipML=[DEU=Öffnet den Arbeitszeitnachweis, um ihn zu ändern.;
+                                 ENU=Reopen the time sheet to change it.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -182,23 +189,23 @@
                 GroupType=Repeater }
 
     { 23  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Projekts an, das mit der Arbeitszeittabellenzeile verknüpft ist.;
-                           ENU=Specifies the number for the job associated with the time sheet line.];
+                ToolTipML=[DEU=Gibt die Nummer das Projekts an, das mit der Arbeitszeitnachweiszeile verknüpft ist.;
+                           ENU=Specifies the number for the job that is associated with the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job No.";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 29  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Projektaufgabe an, die mit der Arbeitszeittabellenzeile verknüpft ist.;
-                           ENU=Specifies the number for the job task associated with the time sheet line.];
+                ToolTipML=[DEU=Gibt die Nummer der zugehörigen Projektaufgaben an.;
+                           ENU=Specifies the number of the related job task.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Job Task No.";
                 Visible=FALSE;
                 Editable=FALSE }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeittabellenzeile an.;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Arbeitszeitnachweiszeile an.;
                            ENU=Specifies a description of the time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Description;
@@ -304,13 +311,13 @@
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt Informationen zum Status einer Arbeitszeittabellenzeile an.;
+                ToolTipML=[DEU=Gibt Informationen zum Status einer Arbeitszeitnachweiszeile an.;
                            ENU=Specifies information about the status of a time sheet line.];
                 ApplicationArea=#Jobs;
                 SourceExpr=Status }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Gesamtanzahl der Stunden an, die in einer Arbeitszeittabelle eingegeben wurden.;
+                ToolTipML=[DEU=Gibt die Gesamtanzahl der Stunden an, die in einen Arbeitszeitnachweis eingegeben wurden.;
                            ENU=Specifies the total number of hours that have been entered on a time sheet.];
                 ApplicationArea=#Jobs;
                 SourceExpr="Total Quantity";
@@ -334,6 +341,7 @@
       WorkTypeCodeAllowEdit@1006 : Boolean;
       ChargeableAllowEdit@1005 : Boolean;
 
+    [Internal]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;

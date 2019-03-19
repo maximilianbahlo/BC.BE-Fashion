@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197;
+    Version List=NAVW111.00,NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,12 @@
     SourceTable=Table2000000006;
     PageType=List;
     RefreshOnActivate=Yes;
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             SoftwareAsAService := PermissionManager.SoftwareAsAService;
+           END;
+
     OnAfterGetRecord=VAR
                        AssistedCompanySetupStatus@1000 : Record 1802;
                      BEGIN
@@ -20,15 +26,26 @@
                          EnableAssistedCompanySetup := AssistedCompanySetupStatus.Enabled
                        ELSE
                          EnableAssistedCompanySetup := FALSE;
+                       SetupStatus := AssistedCompanySetupStatus.GetCompanySetupStatus(Name);
                      END;
 
     OnNewRecord=BEGIN
                   EnableAssistedCompanySetup := FALSE;
                 END;
 
+    OnInsertRecord=BEGIN
+                     IF SoftwareAsAService THEN
+                       ERROR(InsertNotAllowedErr);
+                   END;
+
     OnDeleteRecord=VAR
                      AssistedCompanySetupStatus@1000 : Record 1802;
                    BEGIN
+                     IF SoftwareAsAService AND (COUNT = 1) THEN BEGIN
+                       MESSAGE(DeleteLastCompanyMsg);
+                       ERROR('');
+                     END;
+
                      IF NOT CONFIRM(DeleteCompanyQst,FALSE) THEN
                        EXIT(FALSE);
 
@@ -42,6 +59,24 @@
     {
       { 3       ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=Create New Company;
+                      AccessByPermission=TableData 2000000006=I;
+                      CaptionML=[DEU=Neues Unternehmen erstellen;
+                                 ENU=Create New Company];
+                      ToolTipML=[DEU=Erhalten Sie Unterstützung beim Erstellen eines neuen Unternehmens.;
+                                 ENU=Get assistance with creating a new company.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=SoftwareAsAService;
+                      PromotedIsBig=Yes;
+                      Image=Company;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 // Action invoked through event subscriber to avoid hard coupling to other objects,
+                                 // as this page is part of the Cloud Manager.
+                               END;
+                                }
       { 4       ;1   ;Action    ;
                       Name=CopyCompany;
                       CaptionML=[DEU=Kopieren;
@@ -81,10 +116,36 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Name }
 
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an, der für den Mandanten auf der Benutzeroberfläche anstelle des Texts angezeigt wird, der im Feld "Name" angegeben wurde.;
+                           ENU=Specifies the name to display for the company in the user interface instead of the text that is specified in the Name field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Display Name" }
+
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt an, dass das Unternehmen nur zu Testzwecken dient und kein Abonnement gekauft wurde. ";
+                           ENU="Specifies that the company is for trial purposes only, and that a subscription has not been purchased. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Evaluation Company";
                 Editable=FALSE }
+
+    { 9   ;2   ;Field     ;
+                Name=SetupStatus;
+                CaptionML=[DEU=Einrichtungsstatus;
+                           ENU=Setup Status];
+                ToolTipML=[DEU=Gibt den Einrichtungsstatus des Unternehmens an.;
+                           ENU=Specifies the setup status of the company.];
+                OptionCaptionML=[DEU=" ,Abgeschlossen,In Bearbeitung,Fehler,Fehlende Berechtigung";
+                                 ENU=" ,Completed,In Progress,Error,Missing Permission"];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SetupStatus;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              AssistedCompanySetupStatus@1000 : Record 1802;
+                            BEGIN
+                              AssistedCompanySetupStatus.DrillDownSetupStatus(Name);
+                            END;
+                             }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -104,7 +165,11 @@
   {
     VAR
       DeleteCompanyQst@1000 : TextConst 'DEU=Möchten Sie den Mandanten löschen?\Alle Mandantendaten werden gelöscht.\\Möchten Sie fortfahren?;ENU=Do you want to delete the company?\All company data will be deleted.\\Do you want to continue?';
+      SetupStatus@1004 : ' ,Completed,In Progress,Error,Missing Permission';
       EnableAssistedCompanySetup@1001 : Boolean;
+      SoftwareAsAService@1002 : Boolean;
+      InsertNotAllowedErr@1003 : TextConst 'DEU=Um ein neues Unternehmen zu erstellen, wählen Sie die Schaltfläche "Neues Unternehmen erstellen" aus. Ein unterstütztes Setup gewährleistet, dass Sie alles erhalten, was Sie für den Einstieg benötigen.;ENU=To create a new company, choose the Create New Company button. An assisted setup guide will make sure you get everything you need to get started.';
+      DeleteLastCompanyMsg@1005 : TextConst 'DEU=Dieses Unternehmen kann nicht gelöscht werden. Es ist das einzige Unternehmen. Es muss mindestens ein Unternehmen vorhanden sein.;ENU=Cannot delete this company. It''s the only company you have, and you must have at least one.';
 
     BEGIN
     END.

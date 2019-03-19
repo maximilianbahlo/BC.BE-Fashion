@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN9.02;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -265,6 +265,7 @@
       Text010@1001 : TextConst 'DEU=Für den Lagerortcode %1, Artikelnr. %2 und Variantencode %3 ist bereits ein Standardlagerplatzinhalt vorhanden.;ENU=There is already a default bin content for location code %1, item no. %2 and variant code %3.';
       OpenFromBatch@1010 : Boolean;
 
+    [External]
     PROCEDURE EmptyLine@7() : Boolean;
     BEGIN
       IF Type = Type::Bin THEN
@@ -274,6 +275,7 @@
         ("Item No." = '') AND ("Unit of Measure Code" = ''))
     END;
 
+    [External]
     PROCEDURE SetUpNewLine@8(CurrentWkshTemplateName@1000 : Code[10]);
     BEGIN
       IF BinCreateWkshTemplate.Name <> CurrentWkshTemplateName THEN
@@ -281,6 +283,7 @@
       Type := BinCreateWkshTemplate.Type;
     END;
 
+    [External]
     PROCEDURE TemplateSelection@18(PageID@1004 : Integer;PageTemplate@1000 : Option;VAR BinCreateWkshLine@1003 : Record 7338;VAR WkshSelected@1002 : Boolean);
     VAR
       BinCreateWkshTemplate@1001 : Record 7336;
@@ -321,6 +324,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@9(VAR BinCreateWkshName@1003 : Record 7337);
     VAR
       BinCreateWkshLine@1000 : Record 7338;
@@ -333,6 +337,7 @@
       TemplateSelection(0,BinCreateWkshName."Template Type",BinCreateWkshLine,JnlSelected);
     END;
 
+    [External]
     PROCEDURE OpenWksh@17(VAR CurrentWkshName@1000 : Code[10];VAR CurrentLocationCode@1002 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
     BEGIN
       WMSMgt.CheckUserIsWhseEmployee;
@@ -348,6 +353,7 @@
       BinCreateWkshLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenWkshBatch@3(VAR BinCreateWkshName@1005 : Record 7337);
     VAR
       CopyOfBinCreateWkshName@1000 : Record 7337;
@@ -396,22 +402,20 @@
       CurrentWkshName := BinCreateWkshName.Name;
     END;
 
+    [External]
     PROCEDURE CheckName@14(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1003 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
     VAR
       BinCreateWkshName@1002 : Record 7337;
       WhseEmployee@1004 : Record 7301;
-      WMSManagement_LC@1117300000 : Codeunit 7302;
     BEGIN
       BinCreateWkshName.GET(
         BinCreateWkshLine.GETRANGEMAX(
           "Worksheet Template Name"),CurrentWkshName,CurrentLocationCode);
-
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 07.04.16
-        IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
-          ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
-      END;  // Fashion BEDAV CLI 07.04.16
+      IF (USERID <> '') AND NOT WhseEmployee.GET(USERID,CurrentLocationCode) THEN
+        ERROR(Text008,CurrentLocationCode,CurrentWkshName,USERID);
     END;
 
+    [External]
     PROCEDURE SetName@13(CurrentWkshName@1000 : Code[10];CurrentLocationCode@1002 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
     BEGIN
       BinCreateWkshLine.FILTERGROUP := 2;
@@ -421,6 +425,7 @@
       IF BinCreateWkshLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupBinCreationName@19(VAR CurrentWkshName@1000 : Code[10];VAR CurrentLocationCode@1003 : Code[10];VAR BinCreateWkshLine@1001 : Record 7338);
     VAR
       BinCreateWkshName@1002 : Record 7337;
@@ -522,6 +527,7 @@
           ItemUnitOfMeasure.GET(Item."No.",Item."Base Unit of Measure");
     END;
 
+    [External]
     PROCEDURE GetItemDescr@20(ItemNo@1000 : Code[20];VariantCode@1005 : Code[10];VAR ItemDescription@1001 : Text[50]);
     VAR
       Item@1002 : Record 27;
@@ -542,6 +548,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetUnitOfMeasureDescr@24(UOMCode@1002 : Code[10];VAR UOMDescription@1000 : Text[50]);
     VAR
       UOM@1001 : Record 204;
@@ -556,11 +563,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

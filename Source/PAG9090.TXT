@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
                            ENU=Item No.];
                 ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
                            ENU=Specifies the number of the item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No.";
                 OnDrillDown=BEGIN
                               ShowDetails;
@@ -32,6 +33,7 @@
     { 1   ;1   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn der Artikel aufgefüllt werden muss.;
                            ENU=Specifies the type of supply order that is created by the planning system when the item needs to be replenished.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Replenishment System" }
 
     { 17  ;1   ;Group     ;
@@ -42,6 +44,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt den Code des Kreditors an, von dem dieser Artikel standardmäßig geliefert wird.;
                            ENU=Specifies the code of the vendor from whom this item is supplied by default.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor No.";
                 OnDrillDown=VAR
                               Vendor@1001 : Record 23;
@@ -56,6 +59,7 @@
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
                            ENU=Specifies the number that the vendor uses for this item.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor Item No." }
 
     { 18  ;1   ;Group     ;
@@ -63,14 +67,16 @@
                            ENU=Production] }
 
     { 11  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob zusätzliche Aufträge für verknüpfte Komponenten berechnet werden.;
-                           ENU=Defines whether additional orders for any related components are calculated.];
+                ToolTipML=[DEU=Gibt an, ob zusätzliche Aufträge für verknüpfte Komponenten berechnet werden.;
+                           ENU=Specifies if additional orders for any related components are calculated.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Manufacturing Policy" }
 
     { 13  ;2   ;Field     ;
                 Lookup=No;
                 ToolTipML=[DEU=Gibt die Nummer des Arbeitsplans an.;
                            ENU=Specifies the number of the routing.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing No.";
                 OnDrillDown=VAR
                               RoutingHeader@1001 : Record 99000763;
@@ -83,8 +89,9 @@
 
     { 15  ;2   ;Field     ;
                 Lookup=No;
-                ToolTipML=[DEU=Gibt die Nummer der Fertigungsstückliste an.;
-                           ENU=Specifies the number of the production BOM.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels in der Fertigungsstückliste an.;
+                           ENU=Specifies the number of the production BOM that the item represents.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Production BOM No.";
                 OnDrillDown=VAR
                               ProdBomHeader@1001 : Record 99000771;
@@ -101,8 +108,7 @@
 
     LOCAL PROCEDURE ShowDetails@1102601000();
     BEGIN
-      // Fashion: PAGE.RUN(PAGE::"Item Card",Rec);
-      OpenItemDetailsPage_FN(Rec);  // Fashion
+      PAGE.RUN(PAGE::"Item Card",Rec);
     END;
 
     BEGIN

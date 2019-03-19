@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       OutsideFYErr@1000 : TextConst 'DEU=Das Datum liegt außerhalb der aktuellen Buchhaltungsperiode.;ENU=The date is outside of the current accounting period.';
 
+    [External]
     PROCEDURE GenerateMonthlyOverview@2(VAR TempNameValueBuffer@1000 : TEMPORARY Record 823);
     VAR
       O365SalesCue@1006 : Record 9069;
@@ -46,6 +47,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GenerateWeeklyOverview@3(VAR TempNameValueBuffer@1000 : TEMPORARY Record 823;Month@1005 : Integer);
     VAR
       O365SalesCue@1004 : Record 9069;
@@ -90,7 +92,8 @@
       UNTIL CurrentMonth <> Month + 1;
     END;
 
-    PROCEDURE GenerateChart@1(Chart@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn";VAR TempNameValueBuffer@1001 : TEMPORARY Record 823;XCaption@1002 : Text;YCaption@1006 : Text);
+    [Internal]
+    PROCEDURE GenerateChart@1(Chart@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartAddIn";VAR TempNameValueBuffer@1001 : TEMPORARY Record 823;XCaption@1002 : Text;YCaption@1006 : Text);
     VAR
       TempBusinessChartBuffer@1000 : TEMPORARY Record 485;
       GLSetup@1007 : Record 98;
@@ -102,7 +105,7 @@
       TempBusinessChartBuffer.Initialize;
       TempBusinessChartBuffer.SetXAxis(XCaption,TempBusinessChartBuffer."Data Type"::String);
       TempBusinessChartBuffer.AddMeasure(
-        YCaption,1,TempBusinessChartBuffer."Data Type"::Decimal,TempBusinessChartBuffer."Chart Type"::Line);
+        YCaption,1,TempBusinessChartBuffer."Data Type"::Decimal,TempBusinessChartBuffer."Chart Type"::Column);
 
       TempNameValueBuffer.FINDSET;
       FOR I := 0 TO TempNameValueBuffer.COUNT - 1 DO BEGIN
@@ -115,6 +118,7 @@
       TempBusinessChartBuffer.Update(Chart);
     END;
 
+    [External]
     PROCEDURE GenerateMonthlyCustomers@4(Month@1000 : Integer;VAR ResultingCustomer@1001 : Record 18) : Boolean;
     VAR
       CustLedgerEntry@1002 : Record 21;
@@ -134,6 +138,7 @@
       EXIT(GetCustomersFromCustLedgerEntries(CustLedgerEntry,ResultingCustomer));
     END;
 
+    [External]
     PROCEDURE GetCurrentAccountingPeriod@5(VAR AccountingPeriod@1000 : Record 50);
     BEGIN
       AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
@@ -179,6 +184,7 @@
       EXIT(Result);
     END;
 
+    [External]
     PROCEDURE GetCustomersFromCustLedgerEntries@7(VAR CustLedgerEntry@1000 : Record 21;VAR ResultingCustomer@1001 : Record 18) : Boolean;
     BEGIN
       IF NOT CustLedgerEntry.FINDSET THEN
@@ -192,6 +198,7 @@
       EXIT(ResultingCustomer.MARKEDONLY(TRUE));
     END;
 
+    [External]
     PROCEDURE GetRelativeMonthToFY@8() : Integer;
     VAR
       AccountingPeriod@1000 : Record 50;

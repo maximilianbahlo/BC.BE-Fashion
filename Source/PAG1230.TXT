@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -41,6 +41,7 @@
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Debitor an, für den das Lastschriftmandat aktiviert ist.;
                            ENU=Specifies the customer that the direct-debit mandate is activated for.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customer No.";
                 Visible=FALSE }
 
@@ -88,8 +89,8 @@
                 Editable=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass das Lastschriftmandat gesperrt ist und nicht zum Verarbeiten von Lastschrifteinzügen verwendet werden kann. Sie können z. B. ein Lastschriftmandat sperren, weil der Debitor als zahlungsunfähig deklariert wurde.;
-                           ENU=Specifies that the direct-debit mandate is blocked and cannot be used to process direct debit collections. For example, you can block a direct-debit mandate because the customer is declared insolvent.];
+                ToolTipML=[DEU=Gibt an, dass der dazugehörige Datensatz nicht in Transaktionen gebucht werden kann, weil er gesperrt ist, z. B. ein Debitor, der als zahlungsunfähig deklariert wurde, oder ein Artikel, der sich in Quarantäne befindet.;
+                           ENU=Specifies that the related record is blocked from being posted in transactions, for example a customer that is declared insolvent or an item that is placed in quarantine.];
                 ApplicationArea=#Suite;
                 SourceExpr=Blocked }
 

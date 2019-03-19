@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE DrillDown@1(VAR BusChartBuf@1001 : Record 485;AnalysisReportChartSetup@1000 : Record 770);
     VAR
       AnalysisLine@1002 : Record 7114;
@@ -66,6 +67,7 @@
       AnalysisReportMgt.CalcCell(AnalysisLine,AnalysisColumn,TRUE);
     END;
 
+    [Internal]
     PROCEDURE UpdateData@2(VAR BusChartBuf@1002 : Record 485;AnalysisReportChartSetup@1000 : Record 770;Period@1001 : ' ,Next,Previous');
     VAR
       BusChartMapColumn@1011 : Record 486;
@@ -308,6 +310,7 @@
       AnalysisLine.SETRANGE("Date Filter",FromDate,ToDate);
     END;
 
+    [External]
     PROCEDURE CheckDuplicateAnalysisLineDescription@10(AnalysisArea@1000 : Option;AnalysisLineTemplate@1001 : Code[10]);
     VAR
       AnalysisLineDescCountQuery@1002 : Query 770;
@@ -319,6 +322,7 @@
         ERROR(DuplicateDescERR,AnalysisLineTemplate);
     END;
 
+    [External]
     PROCEDURE CheckDuplicateAnalysisColumnHeader@11(AnalysisArea@1000 : Option;AnalysisColumnTemplate@1001 : Code[10]);
     VAR
       AnalysisColHeaderCountQuery@1002 : Query 771;
@@ -330,6 +334,7 @@
         ERROR(DuplicateColHdrERR,AnalysisColumnTemplate);
     END;
 
+    [External]
     PROCEDURE SelectAll@5(AnalysisReportChartLine@1000 : Record 771;IsMeasure@1002 : Boolean);
     VAR
       AnalysisReportChartSetup@1001 : Record 770;
@@ -342,6 +347,7 @@
         AnalysisReportChartSetup.SetDimensionChartTypesToDefault(AnalysisReportChartLine);
     END;
 
+    [External]
     PROCEDURE DeselectAll@4(AnalysisReportChartLine@1000 : Record 771;IsMeasure@1001 : Boolean);
     VAR
       AnalysisReportChartSetup@1002 : Record 770;
@@ -367,6 +373,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE UpdateChart@9(Period@1000 : ',Next,Previous';VAR AnalysisReportChartSetup@1001 : Record 770;AnalysisArea@1002 : Option;VAR BusChartBuffer@1003 : Record 485;VAR StatusText@1004 : Text[250]);
     BEGIN
       GetSetup(AnalysisReportChartSetup,AnalysisArea,AnalysisReportChartSetup.Name);
@@ -376,6 +383,7 @@
           AnalysisReportChartSetup,BusChartBuffer."Period Filter Start Date",BusChartBuffer."Period Filter End Date");
     END;
 
+    [External]
     PROCEDURE SelectChart@12(VAR AnalysisReportChartSetup@1001 : Record 770;VAR BusChartBuffer@1002 : Record 485) Selected : Boolean;
     VAR
       AnalysisReportChartSetup2@1000 : Record 770;

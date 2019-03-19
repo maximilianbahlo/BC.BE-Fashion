@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer der Lieferanmahnung an, zu der die Bemerkung gehört.;
+                ToolTipML=[DEU=Gibt die Belegnummer der Lieferbenachrichtigung an, zu der die Bemerkung gehört.;
                            ENU=Specifies the document number of the delivery reminder to which the comment applies.];
                 ApplicationArea=#All;
                 SourceExpr="No." }

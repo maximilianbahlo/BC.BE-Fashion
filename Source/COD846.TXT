@@ -2,15 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     TableNo=846;
-    Permissions=TableData 847=imd,
-                TableData 848=imd;
+    Permissions=TableData 847=imd;
     OnRun=BEGIN
             GLSetup.GET;
             RunWithCheck(Rec);
@@ -28,6 +27,7 @@
       CFWkshCheckLine@1008 : Codeunit 845;
       NextEntryNo@1010 : Integer;
 
+    [External]
     PROCEDURE RunWithCheck@1001(VAR CFWkshLine2@1000 : Record 846);
     BEGIN
       CFWkshLine.COPY(CFWkshLine2);
@@ -60,6 +60,7 @@
         CFForecastEntry."Cash Flow Forecast No." := "Cash Flow Forecast No.";
         CFForecastEntry."Cash Flow Date" := "Cash Flow Date";
         CFForecastEntry."Document No." := "Document No.";
+        CFForecastEntry."Document Date" := "Document Date";
         CFForecastEntry."Cash Flow Account No." := "Cash Flow Account No.";
         CFForecastEntry."Source Type" := "Source Type";
         CFForecastEntry."Source No." := "Source No.";

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,21 +49,33 @@
       { 2   ;2   ;Field     ;
                   CaptionML=[DEU=Von Datum;
                              ENU=From Date];
+                  ToolTipML=[DEU=Gibt das früheste Serviceauftrags-Buchungsdatum an, das in der Stapelverarbeitung enthalten sein soll.;
+                             ENU=Specifies the earliest service order posting date that you want to include in the batch job.];
+                  ApplicationArea=#Service;
                   SourceExpr=FromDate }
 
       { 7   ;2   ;Field     ;
                   CaptionML=[DEU=Bis Datum;
                              ENU=To Date];
+                  ToolTipML=[DEU=Gibt das letzte Serviceauftrags-Buchungsdatum an, das in der Stapelverarbeitung enthalten sein soll.;
+                             ENU=Specifies the last service order posting date that you want to include in the batch job.];
+                  ApplicationArea=#Service;
                   SourceExpr=ToDate }
 
       { 4   ;2   ;Field     ;
                   CaptionML=[DEU=Zuordnung basierend auf Serviceartikelgruppe;
                              ENU=Relation Based on Service Item Group];
+                  ToolTipML=[DEU=Gibt an, ob die Stapelverarbeitung Problem-/Lösungszuordnungen pro Serviceartikelgruppe finden soll.;
+                             ENU=Specifies if you want the batch job to find fault/resolution codes relationships per service item group.];
+                  ApplicationArea=#Service;
                   SourceExpr=BasedOnServItemGr }
 
       { 5   ;2   ;Field     ;
                   CaptionML=[DEU=Manuell eingefügte Datensätze behalten;
                              ENU=Retain Manually Inserted Rec.];
+                  ToolTipML=[DEU=Gibt an, ob die Stapelverarbeitung vorhandene, vom System eingefügte Datensätze nur löschen soll, bevor sie neue Datensätze einfügt.;
+                             ENU=Specifies if you want the batch job to delete existing system inserted records only before it inserts new records.];
+                  ApplicationArea=#Service;
                   SourceExpr=RetainManuallyInserted }
 
     }

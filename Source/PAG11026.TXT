@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -27,12 +27,16 @@
     { 1101100001;2;Field  ;
                 CaptionML=[DEU=Nr.;
                            ENU=No.];
+                ToolTipML=[DEU=Gibt die Schlüsselnummer an.;
+                           ENU=Specifies the number of the key.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
     { 1101100003;2;Field  ;
                 CaptionML=[DEU=Schlüssel;
                            ENU=Key];
+                ToolTipML=[DEU=Gibt den Schlüssel an.;
+                           ENU=Specifies the key.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Key }
 
@@ -51,6 +55,8 @@
     { 1101100009;2;Field  ;
                 CaptionML=[DEU=Aktiviert;
                            ENU=Enabled];
+                ToolTipML=[DEU=Gibt an, dass der Schlüssel für den Export von Daten aus einer Tabelle aktiviert ist, um die Leistung zu verbessern. Um z. B. die Leistung beim Export von Daten aus der Tabelle "Sachposten" zu verbessern, können Sie den Schlüssel "Sachkonten Kontonr., Buchungsdatum" angeben.;
+                           ENU=Specifies that the key is enabled for export of data from a table to improve performance. For example, to increase performance for exporting data from the G/L Entry table, you can specify the G/L Account No.,Posting Date key.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Enabled }
 
@@ -69,6 +75,8 @@
     { 1101100015;2;Field  ;
                 CaptionML=[DEU=Gruppiert;
                            ENU=Clustered];
+                ToolTipML=[DEU=Gibt an, ob die Tabellendaten gruppiert werden.;
+                           ENU=Specifies if the table data is clustered.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Clustered }
 

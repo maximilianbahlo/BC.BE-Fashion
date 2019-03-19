@@ -1,0 +1,63 @@
+﻿OBJECT Table 6305 Power BI Chart Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Power BI-Diagrammpuffer;
+               ENU=Power BI Chart Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 20  ;   ;Row No.             ;Code20        ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Row No.] }
+    { 30  ;   ;Value               ;Decimal       ;CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+    { 40  ;   ;Period Type         ;Option        ;CaptionML=[DEU=Periodentyp;
+                                                              ENU=Period Type];
+                                                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
+                                                                    ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                                                   OptionString=Day,Week,Month,Quarter,Year,Accounting Period }
+    { 50  ;   ;Date                ;Text30        ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 60  ;   ;Measure Name        ;Text120       ;CaptionML=[DEU=Kennzahl - Name;
+                                                              ENU=Measure Name] }
+    { 70  ;   ;Date Filter         ;Text50        ;CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 80  ;   ;Date Sorting        ;Integer       ;CaptionML=[DEU=Datumssortierung;
+                                                              ENU=Date Sorting] }
+    { 90  ;   ;Chart Type          ;Option        ;CaptionML=[DEU=Diagrammart;
+                                                              ENU=Chart Type];
+                                                   OptionCaptionML=[DEU=" ,Zeile,Schrittlinie,Spalte,Gestapelte Säule";
+                                                                    ENU=" ,Line,StepLine,Column,StackedColumn"];
+                                                   OptionString=[ ,Line,StepLine,Column,StackedColumn] }
+    { 100 ;   ;Measure No.         ;Code20        ;CaptionML=[DEU=Kennzahl-Nr.;
+                                                              ENU=Measure No.] }
+    { 110 ;   ;Period Type Sorting ;Integer       ;CaptionML=[DEU=Periodentypsortierung;
+                                                              ENU=Period Type Sorting] }
+    { 120 ;   ;Show Orders         ;Text50        ;CaptionML=[DEU=Aufträge anzeigen;
+                                                              ENU=Show Orders] }
+    { 130 ;   ;Values to Calculate ;Text50        ;CaptionML=[DEU=Zu berechnende Werte;
+                                                              ENU=Values to Calculate] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

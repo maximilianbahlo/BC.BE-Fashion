@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,31 +18,24 @@
                DataItemTable=Table900;
                DataItemTableView=SORTING(Document Type,No.)
                                  WHERE(Document Type=CONST(Order));
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               BatchProcessingMgt@1000 : Codeunit 1380;
+                               BatchPostParameterTypes@1002 : Codeunit 1370;
+                               RecRef@1001 : RecordRef;
+                             BEGIN
                                IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
                                  ERROR(Text000);
 
-                               CounterTotal := COUNT;
-                               Window.OPEN(Text001);
+                               BatchProcessingMgt.SetProcessingCodeunit(CODEUNIT::"Assembly-Post");
+                               BatchProcessingMgt.AddParameter(BatchPostParameterTypes.ReplacePostingDate,ReplacePostingDate);
+                               BatchProcessingMgt.AddParameter(BatchPostParameterTypes.PostingDate,PostingDateReq);
+
+                               RecRef.GETTABLE("Assembly Header");
+                               BatchProcessingMgt.BatchProcess(RecRef);
+                               RecRef.SETTABLE("Assembly Header");
+
+                               CurrReport.BREAK;
                              END;
-
-               OnAfterGetRecord=BEGIN
-                                  Counter := Counter + 1;
-                                  Window.UPDATE(1,"No.");
-                                  Window.UPDATE(2,ROUND(Counter / CounterTotal * 10000,1));
-                                  CLEAR(AssemblyPost);
-                                  AssemblyPost.SetPostingDate(ReplacePostingDate,PostingDateReq);
-                                  IF AssemblyPost.RUN("Assembly Header") THEN BEGIN
-                                    CounterOK := CounterOK + 1;
-                                    IF MARKEDONLY THEN
-                                      MARK(FALSE);
-                                  END;
-                                END;
-
-               OnPostDataItem=BEGIN
-                                Window.CLOSE;
-                                MESSAGE(Text002,CounterOK,CounterTotal);
-                              END;
 
                ReqFilterFields=No. }
 
@@ -70,12 +63,18 @@
                   Name=PostingDate;
                   CaptionML=[DEU=Buchungsdatum;
                              ENU=Posting Date];
+                  ToolTipML=[DEU="Gibt das Datum an, das beim Buchen als Belegdatum oder Buchungsdatum dienen soll. ";
+                             ENU="Specifies the date that you want to use as the document date or the posting date when you post. "];
+                  ApplicationArea=#Assembly;
                   SourceExpr=PostingDateReq }
 
       { 4   ;2   ;Field     ;
                   Name=ReplacePostingDate;
                   CaptionML=[DEU=Buchungsdatum ersetzen;
                              ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das Buchungsdatum der Aufträge durch das im Feld "Buchungsdatum" eingegebene Datum ersetzt werden soll.;
+                             ENU=Specifies if you want to replace the posting date of the orders with the date that is entered in the Posting Date field.];
+                  ApplicationArea=#Assembly;
                   SourceExpr=ReplacePostingDate }
 
     }
@@ -87,16 +86,10 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Geben Sie das Buchungsdatum ein.;ENU=Enter the posting date.';
-      Text001@1001 : TextConst 'DEU=Bestellungen werden gebucht... #1########## @2@@@@@@@@@@@@@;ENU=Posting orders  #1########## @2@@@@@@@@@@@@@';
-      Text002@1002 : TextConst 'DEU=%1 Bestellungen von insgesamt %2 wurden gebucht.;ENU=%1 orders out of a total of %2 have now been posted.';
-      AssemblyPost@1008 : Codeunit 900;
-      Window@1009 : Dialog;
       PostingDateReq@1012 : Date;
-      CounterTotal@1013 : Integer;
-      Counter@1014 : Integer;
-      CounterOK@1015 : Integer;
       ReplacePostingDate@1016 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewPostingDateReq@1000 : Date;NewReplacePostingDate@1001 : Boolean);
     BEGIN
       PostingDateReq := NewPostingDateReq;

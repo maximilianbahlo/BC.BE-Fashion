@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -88,8 +88,8 @@
     { 4   ;2   ;Field     ;
                 CaptionML=[DEU=Authentifizierungsschlüssel;
                            ENU=Authentication Key];
-                ToolTipML=[DEU=Gibt den Authentifizierungsschlüssel an, der generiert wird, nachdem Sie im Dialogfeld "ACS-Benutzereinrichtung" die Option "Auth.schlüssel generieren" gewählt haben. Senden Sie diesen Wert und den Wert von "Benutzername" an den Benutzer, nachdem Sie die Azure-Bereitstellung und die Microsoft Dynamics NAV-Komponenten für ACS konfiguriert haben. Fordern Sie den Benutzer dann zum Angeben dieser Werte auf, wenn er sich an einem Microsoft Dynamics NAV-Client anmelden möchte.;
-                           ENU=Specifies the authentication key that is generated after you choose Generate Auth Key in the User ACS Setup dialog box. After you configure your Azure deployment and your Microsoft Dynamics NAV components for ACS, send this value and the User Name value to the user, and then direct the user to provide these values when they log on to a Microsoft Dynamics NAV client.];
+                ToolTipML=[DEU=Gibt den Authentifizierungsschlüssel an, der generiert wird, nachdem Sie im Dialogfeld "ACS-Benutzereinrichtung" die Option "Auth.schlüssel generieren" gewählt haben. Senden Sie diesen Wert und den Wert von "Benutzername" an den Benutzer, nachdem Sie die Azure-Bereitstellung und die Dynamics NAV-Komponenten für ACS konfiguriert haben. Fordern Sie den Benutzer dann zum Angeben dieser Werte auf, wenn er sich an einem Dynamics NAV-Client anmelden möchte.;
+                           ENU=Specifies the authentication key that is generated after you choose Generate Auth Key in the User ACS Setup dialog box. After you configure your Azure deployment and your Dynamics NAV components for ACS, send this value and the User Name value to the user, and then direct the user to provide these values when they log on to a Dynamics NAV client.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AuthenticationID;
                 OnValidate=BEGIN

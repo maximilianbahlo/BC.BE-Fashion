@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,36 @@
   CODE
   {
 
-    PROCEDURE GetBookingItems@1(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
+    PROCEDURE GetAppointmentConnectionName@11() : Text;
     BEGIN
-      OnGetBookingItems(TempBookingItem);
+      EXIT('BOOKINGAPPOINTMENTS');
+    END;
+
+    PROCEDURE GetBookingItems@1(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
+    VAR
+      BookingItem@1001 : Record 6707;
+      BookingSync@1004 : Record 6702;
+      DateFilterCalc@1002 : Codeunit 358;
+      Now@1003 : DateTime;
+    BEGIN
+      IF NOT BookingSync.IsSetup THEN
+        EXIT;
+
+      RegisterAppointmentConnection;
+
+      BookingItem.SETRANGE("Invoice Status",BookingItem."Invoice Status"::draft);
+      BookingItem.SETFILTER("Invoice No.",'=''''');
+      Now := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+      IF TryFindAppointments(BookingItem) THEN
+        REPEAT
+          TempBookingItem.INIT;
+          BookingItem.CALCFIELDS("Start Date","End Date");
+          TempBookingItem.TRANSFERFIELDS(BookingItem);
+          WITH BookingItem DO
+            IF ("Invoice No." = '') AND ("Invoice Status" = "Invoice Status"::draft) THEN
+              IF GetStartDate < Now THEN
+                TempBookingItem.INSERT;
+        UNTIL BookingItem.NEXT = 0;
     END;
 
     PROCEDURE GetBookingMailboxes@2(VAR TempBookingMailbox@1000 : TEMPORARY Record 6704);
@@ -25,7 +52,7 @@
       OnGetBookingMailboxes(TempBookingMailbox);
     END;
 
-    PROCEDURE GetBookingServiceForBooking@10(TempBookingItem@1000 : TEMPORARY Record 6707;VAR TempBookingService@1001 : TEMPORARY Record 6703);
+    PROCEDURE GetBookingServiceForBooking@10(VAR TempBookingItem@1000 : TEMPORARY Record 6707;VAR TempBookingService@1001 : TEMPORARY Record 6703);
     BEGIN
       OnGetBookingServiceForBooking(TempBookingItem,TempBookingService);
     END;
@@ -35,9 +62,12 @@
       TempBookingItem@1000 : TEMPORARY Record 6707;
     BEGIN
       GetBookingItems(TempBookingItem);
-      TempBookingItem.SETRANGE(Invoiced,FALSE);
-      TempBookingItem.SETFILTER(Start,'<%1',CURRENTDATETIME);
       PAGE.RUN(PAGE::"Booking Items",TempBookingItem);
+    END;
+
+    PROCEDURE RegisterAppointmentConnection@15();
+    BEGIN
+      OnRegisterAppointmentConnection;
     END;
 
     PROCEDURE SetBookingItemInvoiced@9(InvoicedBookingItem@1001 : Record 1638);
@@ -45,9 +75,88 @@
       OnSetBookingItemInvoiced(InvoicedBookingItem);
     END;
 
-    PROCEDURE Synchronize@8(TempBookingItem@1000 : TEMPORARY Record 6707);
+    PROCEDURE Synchronize@8(VAR BookingItem@1000 : Record 6707);
     BEGIN
-      OnSynchronize(TempBookingItem);
+      OnSynchronize(BookingItem);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryFindAppointments@5(VAR BookingItem@1000 : Record 6707);
+    BEGIN
+      BookingItem.FINDSET;
+    END;
+
+    LOCAL PROCEDURE CanHandleHeader@21(SalesHeader@1000 : Record 36) : Boolean;
+    BEGIN
+      IF SalesHeader.ISTEMPORARY THEN
+        EXIT(FALSE);
+
+      IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CanHandleLine@14(SalesLine@1000 : Record 37) : Boolean;
+    BEGIN
+      IF SalesLine.ISTEMPORARY THEN
+        EXIT(FALSE);
+
+      IF SalesLine."Document Type" <> SalesLine."Document Type"::Invoice THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifySalesHeader@12(VAR Rec@1000 : Record 36;VAR xRec@1001 : Record 36;RunTrigger@1002 : Boolean);
+    VAR
+      InvoicedBookingItem@1003 : Record 1638;
+    BEGIN
+      IF NOT CanHandleHeader(Rec) THEN
+        EXIT;
+
+      InvoicedBookingItem.SETRANGE("Document No.",Rec."No.");
+      IF InvoicedBookingItem.FINDFIRST THEN
+        SetBookingItemInvoiced(InvoicedBookingItem);
+    END;
+
+    [EventSubscriber(Table,37,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertSalesLine@20(VAR Rec@1000 : Record 37;RunTrigger@1001 : Boolean);
+    VAR
+      InvoicedBookingItem@1002 : Record 1638;
+    BEGIN
+      IF NOT CanHandleLine(Rec) THEN
+        EXIT;
+
+      InvoicedBookingItem.SETRANGE("Document No.",Rec."Document No.");
+      IF InvoicedBookingItem.FINDFIRST THEN
+        SetBookingItemInvoiced(InvoicedBookingItem);
+    END;
+
+    [EventSubscriber(Table,1638,OnAfterInsertEvent)]
+    PROCEDURE OnAfterInsertInvoicedBookingItem@16(VAR Rec@1000 : Record 1638;RunTrigger@1001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF NOT RunTrigger THEN
+        EXIT;
+
+      SetBookingItemInvoiced(Rec);
+    END;
+
+    [EventSubscriber(Table,37,OnAfterModifyEvent)]
+    LOCAL PROCEDURE OnAfterModifySalesLine@18(VAR Rec@1000 : Record 37;VAR xRec@1001 : Record 37;RunTrigger@1003 : Boolean);
+    VAR
+      InvoicedBookingItem@1002 : Record 1638;
+    BEGIN
+      IF NOT CanHandleLine(Rec) THEN
+        EXIT;
+
+      InvoicedBookingItem.SETRANGE("Document No.",Rec."Document No.");
+      IF InvoicedBookingItem.FINDFIRST THEN
+        SetBookingItemInvoiced(InvoicedBookingItem);
     END;
 
     [EventSubscriber(Codeunit,80,OnAfterPostSalesDoc)]
@@ -55,14 +164,18 @@
     VAR
       InvoicedBookingItem@1007 : Record 1638;
     BEGIN
+      IF NOT CanHandleHeader(SalesHeader) THEN
+        EXIT;
+
       InvoicedBookingItem.SETRANGE("Document No.",SalesHeader."No.");
-      IF InvoicedBookingItem.FINDSET THEN
-        REPEAT
-          InvoicedBookingItem."Document No." := SalesInvHdrNo;
-          InvoicedBookingItem.Posted := TRUE;
-          InvoicedBookingItem.MODIFY;
-          SetBookingItemInvoiced(InvoicedBookingItem);
-        UNTIL InvoicedBookingItem.NEXT = 0;
+      IF InvoicedBookingItem.ISEMPTY THEN
+        EXIT;
+
+      InvoicedBookingItem.MODIFYALL(Posted,TRUE);
+      InvoicedBookingItem.MODIFYALL("Document No.",SalesInvHdrNo);
+      InvoicedBookingItem.SETRANGE("Document No.",SalesInvHdrNo);
+      IF InvoicedBookingItem.FINDFIRST THEN
+        SetBookingItemInvoiced(InvoicedBookingItem);
     END;
 
     [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
@@ -70,15 +183,12 @@
     VAR
       InvoicedBookingItem@1002 : Record 1638;
     BEGIN
-      IF RunTrigger THEN BEGIN
-        InvoicedBookingItem.SETRANGE("Document No.",Rec."No.");
-        InvoicedBookingItem.DELETEALL;
-      END;
-    END;
+      IF NOT (RunTrigger AND CanHandleHeader(Rec)) THEN
+        EXIT;
 
-    [Integration]
-    LOCAL PROCEDURE OnGetBookingItems@5(VAR TempBookingItem@1000 : TEMPORARY Record 6707);
-    BEGIN
+      InvoicedBookingItem.SETRANGE("Document No.",Rec."No.");
+      IF InvoicedBookingItem.FINDFIRST THEN
+        SetBookingItemInvoiced(InvoicedBookingItem);
     END;
 
     [Integration]
@@ -87,17 +197,22 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnGetBookingServiceForBooking@19(TempBookingItem@1000 : TEMPORARY Record 6707;VAR TempBookingService@1001 : TEMPORARY Record 6703);
+    LOCAL PROCEDURE OnGetBookingServiceForBooking@19(VAR TempBookingItem@1000 : TEMPORARY Record 6707;VAR TempBookingService@1001 : TEMPORARY Record 6703);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnSetBookingItemInvoiced@14(InvoicedBookingItem@1000 : Record 1638);
+    LOCAL PROCEDURE OnRegisterAppointmentConnection@17();
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnSynchronize@13(TempBookingItem@1000 : TEMPORARY Record 6707);
+    LOCAL PROCEDURE OnSetBookingItemInvoiced@22(VAR InvoicedBookingItem@1000 : Record 1638);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSynchronize@13(VAR BookingItem@1000 : Record 6707);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -220,6 +220,7 @@
       ExcelFileExtensionTok@1012 : TextConst '@@@={Locked};DEU=.xlsx;ENU=.xlsx';
       TestMode@1018 : Boolean;
 
+    [External]
     PROCEDURE SetOptions@3(VAR AnalysisLine2@1000 : Record 7114;ColumnLayoutName2@1001 : Code[10];NewAnalysisTemplateName@1002 : Code[10]);
     BEGIN
       AnalysisTemplateName := NewAnalysisTemplateName;
@@ -277,16 +278,19 @@
       EXIT(COPYSTR(Dimension.GetMLFilterCaption(GLOBALLANGUAGE),1,80));
     END;
 
+    [External]
     PROCEDURE SetUpdateExistingWorksheet@1(UpdateExistingWorksheet@1000 : Boolean);
     BEGIN
       DoUpdateExistingWorksheet := UpdateExistingWorksheet;
     END;
 
+    [External]
     PROCEDURE SetFileNameSilent@6(NewFileName@1000 : Text);
     BEGIN
       ServerFileName := NewFileName;
     END;
 
+    [External]
     PROCEDURE SetTestMode@7(NewTestMode@1000 : Boolean);
     BEGIN
       TestMode := NewTestMode;

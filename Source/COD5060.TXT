@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       Text000@1000 : TextConst 'DEU=Es wurden Kontaktdubletten gefunden. Möchten Sie diese verarbeiten?;ENU=Duplicate Contacts were found. Would you like to process these?';
       RMSetup@1001 : Record 5079;
 
+    [External]
     PROCEDURE MakeContIndex@1(Cont@1000 : Record 5050);
     VAR
       DuplSearchStringSetup@1001 : Record 5095;
@@ -34,6 +35,7 @@
       InsDuplCont(Cont,RMSetup."Search Hit %");
     END;
 
+    [External]
     PROCEDURE RemoveContIndex@2(Cont@1000 : Record 5050;KeepAccepted@1001 : Boolean);
     VAR
       DuplContSearchString@1002 : Record 5086;
@@ -43,12 +45,16 @@
       IF DuplContSearchString.FINDFIRST THEN
         DuplContSearchString.DELETEALL;
 
+      DuplCont.FILTERGROUP(-1);
       DuplCont.SETRANGE("Contact No.",Cont."No.");
+      DuplCont.SETRANGE("Duplicate Contact No.",Cont."No.");
+      DuplCont.FILTERGROUP(0);
       IF KeepAccepted THEN
         DuplCont.SETRANGE("Separate Contacts",FALSE);
       DuplCont.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE DuplicateExist@5(Cont@1000 : Record 5050) : Boolean;
     VAR
       DuplCont@1001 : Record 5085;
@@ -56,11 +62,15 @@
       RMSetup.GET;
       IF NOT RMSetup."Autosearch for Duplicates" THEN
         EXIT(FALSE);
+      DuplCont.FILTERGROUP(-1);
       DuplCont.SETRANGE("Contact No.",Cont."No.");
+      DuplCont.SETRANGE("Duplicate Contact No.",Cont."No.");
+      DuplCont.FILTERGROUP(0);
       DuplCont.SETRANGE("Separate Contacts",FALSE);
       EXIT(DuplCont.FIND('=<>'));
     END;
 
+    [External]
     PROCEDURE LaunchDuplicateForm@7(Cont@1000 : Record 5050);
     VAR
       DuplCont@1001 : Record 5085;
@@ -74,38 +84,18 @@
     LOCAL PROCEDURE InsDuplContIndex@4(Cont@1000 : Record 5050;DuplSearchStringSetup@1001 : Record 5095);
     VAR
       DuplContSearchString@1002 : Record 5086;
+      ContactRecRef@1003 : RecordRef;
     BEGIN
+      ContactRecRef.GETTABLE(Cont);
+
       DuplContSearchString.INIT;
       DuplContSearchString."Contact Company No." := Cont."No.";
-      DuplContSearchString.Field := DuplSearchStringSetup.Field;
+      DuplContSearchString."Field No." := DuplSearchStringSetup."Field No.";
       DuplContSearchString."Part of Field" := DuplSearchStringSetup."Part of Field";
-      CASE DuplSearchStringSetup.Field OF
-        DuplSearchStringSetup.Field::Name:
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont.Name,DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::"Name 2":
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont."Name 2",DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::Address:
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont.Address,DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::"Address 2":
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont."Address 2",DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::"Post Code":
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont."Post Code",DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::City:
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont.City,DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::"Phone No.":
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont."Phone No.",DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
-        DuplSearchStringSetup.Field::"VAT Registration No.":
-          DuplContSearchString."Search String" :=
-            ComposeIndexString(Cont."VAT Registration No.",DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.
-              Length);
-      END;
+      DuplContSearchString."Search String" :=
+        ComposeIndexString(
+          ContactRecRef,DuplContSearchString."Field No.",
+          DuplSearchStringSetup."Part of Field",DuplSearchStringSetup.Length);
 
       IF DuplContSearchString."Search String" <> '' THEN
         DuplContSearchString.INSERT;
@@ -122,8 +112,8 @@
       DuplContSearchString.SETRANGE("Contact Company No.",Cont."No.");
       IF DuplContSearchString.FIND('-') THEN
         REPEAT
-          DuplContSearchString2.SETCURRENTKEY(Field,"Part of Field","Search String");
-          DuplContSearchString2.SETRANGE(Field,DuplContSearchString.Field);
+          DuplContSearchString2.SETCURRENTKEY("Field No.","Part of Field","Search String");
+          DuplContSearchString2.SETRANGE("Field No.",DuplContSearchString."Field No.");
           DuplContSearchString2.SETRANGE("Part of Field",DuplContSearchString."Part of Field");
           DuplContSearchString2.SETRANGE("Search String",DuplContSearchString."Search String");
           DuplContSearchString2.SETFILTER("Contact Company No.",'<>%1',DuplContSearchString."Contact Company No.");
@@ -148,15 +138,22 @@
       IF DuplCont.FIND('-') THEN BEGIN
         REPEAT
           DuplCont2 := DuplCont;
-          IF NOT DuplCont2.GET(DuplCont."Contact No.",DuplCont."Duplicate Contact No.") THEN
+          IF NOT DuplCont2.GET(DuplCont."Contact No.",DuplCont."Duplicate Contact No.") AND
+             NOT DuplCont2.GET(DuplCont."Duplicate Contact No.",DuplCont."Contact No.")
+          THEN
             DuplCont2.INSERT(TRUE);
         UNTIL DuplCont.NEXT = 0;
         DuplCont.DELETEALL;
       END;
     END;
 
-    LOCAL PROCEDURE ComposeIndexString@6(InString@1000 : Text[260];Part@1001 : 'First,Last';ChrToCopy@1002 : Integer) : Text[10];
+    LOCAL PROCEDURE ComposeIndexString@6(VAR RecRef@1003 : RecordRef;FieldNo@1004 : Integer;Part@1001 : 'First,Last';ChrToCopy@1002 : Integer) : Text[10];
+    VAR
+      FieldRef@1005 : FieldRef;
+      InString@1000 : Text[260];
     BEGIN
+      FieldRef := RecRef.FIELD(FieldNo);
+      InString := FORMAT(FieldRef.VALUE);
       InString := DELCHR(InString,'=',' +"&/,.;:-_(){}#!£$\');
 
       IF STRLEN(InString) < ChrToCopy THEN

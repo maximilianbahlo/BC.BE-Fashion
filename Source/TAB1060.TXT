@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
       UpdateExistingInvoicesQst@1004 : TextConst 'DEU=Möchten Sie die laufenden Verkaufsrechnungen mit diesen Zahlungsverkehrinformationen aktualisieren?;ENU=Do you want to update the ongoing Sales Invoices with this Payment Service information?';
       ReminderToSendAgainMsg@1005 : TextConst 'DEU=Der Zahlungsverkehr wurde geändert.\\Der Rechnungsempfänger sieht die Änderung, wenn Sie die Rechnung senden oder erneut senden.;ENU=The payment service was successfully changed.\\The invoice recipient will see the change when you send, or resend, the invoice.';
 
+    [External]
     PROCEDURE OpenSetupCard@14();
     VAR
       DataTypeManagement@1001 : Codeunit 701;
@@ -86,6 +87,7 @@
       PAGE.RUNMODAL("Setup Page ID",SetupRecordVariant);
     END;
 
+    [External]
     PROCEDURE CreateReportingArgs@11(VAR PaymentReportingArgument@1000 : Record 1062;DocumentRecordVariant@1001 : Variant);
     VAR
       DummySalesHeader@1006 : Record 36;
@@ -122,6 +124,7 @@
       UNTIL TempPaymentServiceSetup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetDefaultPaymentServices@15(VAR SetID@1001 : Integer) : Boolean;
     VAR
       TempPaymentServiceSetup@1000 : TEMPORARY Record 1060;
@@ -143,6 +146,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE SelectPaymentService@13(VAR SetID@1004 : Integer) : Boolean;
     VAR
       TempPaymentServiceSetup@1003 : TEMPORARY Record 1060;
@@ -234,6 +238,7 @@
       UNTIL TempPaymentServiceSetup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetSelectedPaymentsText@4(SetID@1000 : Integer) SelectedPaymentServices : Text;
     VAR
       TempPaymentServiceSetup@1001 : TEMPORARY Record 1060;
@@ -258,6 +263,7 @@
       SelectedPaymentServices := COPYSTR(SelectedPaymentServices,2);
     END;
 
+    [External]
     PROCEDURE CanChangePaymentService@6(DocumentVariant@1000 : Variant) : Boolean;
     VAR
       SalesInvoiceHeader@1003 : Record 112;
@@ -296,6 +302,7 @@
       EXIT(PaymentMethod."Bal. Account No." = '');
     END;
 
+    [External]
     PROCEDURE ChangePaymentServicePostedInvoice@19(VAR SalesInvoiceHeader@1000 : Record 112);
     VAR
       PaymentServiceSetup@1002 : Record 1060;
@@ -351,6 +358,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsPaymentServiceVisible@7() : Boolean;
     VAR
       TempPaymentServiceSetup@1000 : TEMPORARY Record 1060;
@@ -359,6 +367,7 @@
       EXIT(NOT TempPaymentServiceSetup.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE NewPaymentService@1() : Boolean;
     VAR
       TempPaymentServiceSetup@1000 : TEMPORARY Record 1060;
@@ -384,11 +393,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE AssignPrimaryKey@9(VAR PaymentServiceSetup@1000 : Record 1060);
     BEGIN
       PaymentServiceSetup."No." := FORMAT(PaymentServiceSetup."Setup Record ID");
     END;
 
+    [External]
     PROCEDURE DeletePaymentServiceSetup@5(RunTrigger@1000 : Boolean);
     VAR
       DataTypeManagement@1001 : Codeunit 701;
@@ -398,6 +409,7 @@
       SetupRecordRef.DELETE(RunTrigger);
     END;
 
+    [External]
     PROCEDURE TermsOfServiceDrillDown@17();
     BEGIN
       IF "Terms of Service" <> '' THEN
@@ -405,16 +417,19 @@
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnRegisterPaymentServices@8(VAR PaymentServiceSetup@1000 : Record 1060);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnRegisterPaymentServiceProviders@2(VAR PaymentServiceSetup@1000 : Record 1060);
     BEGIN
     END;
 
     [Integration]
+    [External]
     PROCEDURE OnCreatePaymentService@3(VAR PaymentServiceSetup@1000 : Record 1060);
     BEGIN
     END;

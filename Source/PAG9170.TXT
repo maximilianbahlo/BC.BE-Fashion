@@ -2,28 +2,47 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Profilkarte;
                ENU=Profile Card];
-    SourceTable=Table2000000072;
+    SourceTable=Table2000000178;
     DataCaptionExpr="Profile ID" + ' ' + Description;
     PageType=Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ressourcenübersetzung;
                                 ENU=New,Process,Report,Resource Translation];
     OnOpenPage=VAR
                  FileManagement@1000 : Codeunit 419;
+                 PermissionManager@1001 : Codeunit 9002;
                BEGIN
                  RoleCenterSubtype := RoleCenterTxt;
                  CanRunDotNetOnClient := FileManagement.CanRunDotNetOnClient;
+                 IsSaaS := PermissionManager.SoftwareAsAService;
+                 IF "Profile ID" = '' THEN
+                   IsNewProfile := TRUE;
                END;
 
+    OnNewRecord=BEGIN
+                  IF IsSaaS THEN
+                    Scope := Scope::Tenant;
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF "Default Role Center" THEN
+                       ConfPersonalizationMgt.ChangeDefaultRoleCenter(Rec);
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF "Default Role Center" THEN
+                       ConfPersonalizationMgt.ChangeDefaultRoleCenter(Rec);
+                   END;
+
     OnDeleteRecord=BEGIN
-                     ConfPersonalizationMgt.DeleteProfile(Rec);
+                     ConfPersonalizationMgt.ValidateDeleteProfile(Rec);
                    END;
 
     ActionList=ACTIONS
@@ -66,14 +85,14 @@
                       ApplicationArea=#Basic,#Suite;
                       Image=Copy;
                       OnAction=VAR
-                                 Profile@1035 : Record 2000000072;
+                                 Profile@1035 : Record 2000000178;
                                  CopyProfile@1034 : Report 9170;
                                BEGIN
                                  Profile.SETRANGE("Profile ID","Profile ID");
                                  CopyProfile.SETTABLEVIEW(Profile);
                                  CopyProfile.RUNMODAL;
 
-                                 IF GET(CopyProfile.GetProfileID) THEN;
+                                 IF GET(Profile.Scope,Profile."App ID",CopyProfile.GetProfileID) THEN;
                                END;
                                 }
       { 23      ;2   ;Action    ;
@@ -82,6 +101,8 @@
                       ToolTipML=[DEU=Löscht alle Konfigurationen, die für das Profil erstellt wurden.;
                                  ENU=Delete all configurations that are made for the profile.];
                       ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsSaaS;
+                      Enabled=Scope = Scope::System;
                       Image=Cancel;
                       OnAction=BEGIN
                                  ConfPersonalizationMgt.ClearProfileConfiguration(Rec);
@@ -92,12 +113,14 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Profile e&xportieren;
                                  ENU=E&xport Profiles];
-                      ToolTipML=[DEU=Exportiert ein Profil, zum Beispiel, um UI-Konfigurationen in anderen Dynamics NAV-Datenbanken wiederzuverwenden.;
+                      ToolTipML=[DEU=Ein Profil exportierten, zum Beispiel zum Wiederverwenden von Benutzeroberflächenkonfigurationen in anderen Dynamics NAV-Datenbanken.;
                                  ENU=Export a profile, for example to reuse UI configurations in other Dynamics NAV databases.];
                       ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsSaaS;
+                      Enabled=Scope = Scope::System;
                       Image=Export;
                       OnAction=VAR
-                                 Profile@1001 : Record 2000000072;
+                                 Profile@1001 : Record 2000000178;
                                BEGIN
                                  Profile.SETRANGE("Profile ID","Profile ID");
                                  REPORT.RUN(REPORT::"Export Profiles",TRUE,FALSE,Profile);
@@ -114,11 +137,12 @@
                                  ENU=Import the translated profile data into the profile from a folder.];
                       ApplicationArea=#All;
                       Promoted=Yes;
-                      Visible=CanRunDotNetOnClient;
+                      Visible=CanRunDotNetOnClient AND (NOT IsSaaS);
+                      Enabled=Scope = Scope::System;
                       Image=Language;
                       PromotedCategory=Category4;
                       OnAction=VAR
-                                 Profile@1002 : Record 2000000072;
+                                 Profile@1002 : Record 2000000178;
                                  ConfPersonalizationMgt@1001 : Codeunit 9170;
                                BEGIN
                                  Profile.SETRANGE("Profile ID","Profile ID");
@@ -133,10 +157,12 @@
                                  ENU=Import the translated profile data into the profile from a Zip file.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=NOT IsSaaS;
+                      Enabled=Scope = Scope::System;
                       Image=Language;
                       PromotedCategory=Category4;
                       OnAction=VAR
-                                 Profile@1000 : Record 2000000072;
+                                 Profile@1000 : Record 2000000178;
                                  ConfPersonalizationMgt@1001 : Codeunit 9170;
                                BEGIN
                                  Profile.SETRANGE("Profile ID","Profile ID");
@@ -151,13 +177,16 @@
                                  ENU=Prepare to perform customized translation of profiles by exporting and importing resource (.resx) files.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=NOT IsSaaS;
+                      Enabled=Scope = Scope::System;
                       Image=ExportAttachment;
                       PromotedCategory=Category4;
                       OnAction=VAR
-                                 Profile@1002 : Record 2000000072;
+                                 Profile@1002 : Record 2000000178;
                                  ConfPersonalizationMgt@1001 : Codeunit 9170;
                                BEGIN
                                  Profile.SETRANGE("Profile ID","Profile ID");
+                                 Profile.SETRANGE(Scope,Profile.Scope::System);
                                  ConfPersonalizationMgt.ExportTranslatedResourcesWithFolderSelection(Profile);
                                END;
                                 }
@@ -169,13 +198,16 @@
                                  ENU=Remove the translated resource from the profile.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=NOT IsSaaS;
+                      Enabled=Scope = Scope::System;
                       Image=RemoveLine;
                       PromotedCategory=Category4;
                       OnAction=VAR
-                                 Profile@1002 : Record 2000000072;
+                                 Profile@1002 : Record 2000000178;
                                  ConfPersonalizationMgt@1001 : Codeunit 9170;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Profile);
+                                 Profile.SETRANGE(Scope,Profile.Scope::System);
                                  ConfPersonalizationMgt.RemoveTranslatedResourcesWithLanguageSelection(Profile);
                                END;
                                 }
@@ -188,23 +220,47 @@
 
     { 1   ;1   ;Group     ;
                 CaptionML=[DEU=Allgemein;
-                           ENU=General] }
+                           ENU=General];
+                Editable=(NOT IsSaaS) OR ((Scope = Scope::Tenant) AND IsSaaS) }
 
-    { 2   ;2   ;Field     ;
+    { 24  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 7   ;3   ;Field     ;
+                Name=Scope;
+                CaptionML=[DEU=Bereich;
+                           ENU=Scope];
+                ToolTipML=[DEU=Gibt an, ob das Profil allgemein für das System ist, oder für die Tenant-Datenbank angewendet wird.;
+                           ENU=Specifies if the profile is general for the system or applies to a tenant database.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Scope;
+                Enabled=IsNewProfile AND NOT (IsSaaS) }
+
+    { 21  ;3   ;Field     ;
+                CaptionML=[DEU=Erweiterungsname;
+                           ENU=Extension Name];
+                ToolTipML=[DEU=Gibt den Namen der Erweiterung an, die das Profil bereitgestellt hat.;
+                           ENU=Specifies the name of the extension that provided the profile.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="App Name";
+                Enabled=False }
+
+    { 2   ;3   ;Field     ;
                 CaptionML=[DEU=Profil-ID;
                            ENU=Profile ID];
                 ToolTipML=[DEU=Gibt die (D (den Namen) des Profils an.;
                            ENU=Specifies the ID (name) of the profile.];
                 ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
                 SourceExpr="Profile ID" }
 
-    { 8   ;2   ;Field     ;
+    { 8   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Profils an.;
                            ENU=Specifies a description of the profile.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 11  ;2   ;Field     ;
+    { 11  ;3   ;Field     ;
                 CaptionML=[DEU=Rollencenter-ID;
                            ENU=Role Center ID];
                 ToolTipML=[DEU=Gibt die ID des Rollencenters an, das mit dem Profil verknüpft ist.;
@@ -241,22 +297,21 @@
                          END;
                           }
 
-    { 4   ;2   ;Field     ;
+    { 4   ;3   ;Field     ;
                 CaptionML=[DEU=Standardrollencenter;
                            ENU=Default Role Center];
                 ToolTipML=[DEU=Gibt an, ob das mit diesem Profil verknüpfte Rollencenter das Standardrollencenter ist.;
                            ENU=Specifies whether the Role Center associated with this profile is the default Role Center.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Default Role Center";
+                Enabled=NOT IsSaaS;
                 OnValidate=BEGIN
                              TESTFIELD("Profile ID");
                              TESTFIELD("Role Center ID");
-
-                             ConfPersonalizationMgt.ChangeDefaultRoleCenter("Profile ID");
                            END;
                             }
 
-    { 5   ;2   ;Field     ;
+    { 5   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Anpassung für Benutzer des Profils deaktiviert ist.;
                            ENU=Specifies whether personalization is disabled for users of the profile.];
                 ApplicationArea=#Basic,#Suite;
@@ -265,6 +320,7 @@
     { 3   ;2   ;Group     ;
                 CaptionML=[DEU=OneNote;
                            ENU=OneNote];
+                Enabled=Scope = Scope::System;
                 GroupType=Group }
 
     { 9   ;3   ;Field     ;
@@ -312,6 +368,8 @@
       RoleCenterSubtype@1102601000 : Text[30];
       RoleCenterTxt@1001 : TextConst '@@@={Locked};DEU=RoleCenter;ENU=RoleCenter';
       CanRunDotNetOnClient@1002 : Boolean;
+      IsNewProfile@1003 : Boolean;
+      IsSaaS@1004 : Boolean;
 
     BEGIN
     END.

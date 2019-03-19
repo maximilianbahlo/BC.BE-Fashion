@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,9 @@
       { 12      ;2   ;Action    ;
                       CaptionML=[DEU=Q&ualifikationsmatrix;
                                  ENU=Q&ualification Overview];
+                      ToolTipML=[DEU=Qualifikationen anzeigen, die für den Mitarbeiter registriert sind.;
+                                 ENU=View qualifications that are registered for the employee.];
+                      ApplicationArea=#Advanced;
                       RunObject=Page 5230;
                       Image=QualificationOverview }
     }
@@ -38,16 +41,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Qualifikationscode an.;
                            ENU=Specifies a qualification code.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung für die Qualifikation an.;
                            ENU=Specifies a description for the qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Description }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, das Unternehmen Mitarbeiter mit dieser Qualifikation hat.;
                            ENU=Specifies if the company has employees with this qualification.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Qualified Employees" }
 
     { 1900000007;0;Container;

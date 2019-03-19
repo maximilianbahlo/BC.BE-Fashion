@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -198,10 +198,10 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
                                                                     ENU=" ,Purchase,Sale"];
                                                    OptionString=[ ,Purchase,Sale] }
-    { 44  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 44  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 45  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 45  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 47  ;   ;Debit Amount        ;Decimal       ;FieldClass=FlowField;
@@ -277,13 +277,13 @@
                                                               ENU=Tax Area Code] }
     { 55  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 56  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 56  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 57  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 57  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 58  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 58  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
     { 60  ;   ;Additional-Currency Net Change;Decimal;
@@ -450,6 +450,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyDimFilters@2(VAR AccSchedLine@1000 : Record 85);
     BEGIN
       AccSchedLine.COPYFILTER("Dimension 1 Filter","Dimension 1 Filter");
@@ -458,6 +459,7 @@
       AccSchedLine.COPYFILTER("Dimension 4 Filter","Dimension 4 Filter");
     END;
 
+    [External]
     PROCEDURE SetDimFilters@3(DimFilter1@1000 : Text;DimFilter2@1001 : Text;DimFilter3@1002 : Text;DimFilter4@1003 : Text);
     BEGIN
       SETFILTER("Dimension 1 Filter",DimFilter1);

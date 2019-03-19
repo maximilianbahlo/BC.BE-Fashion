@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die Nummer des Kreditors an, dem der Standardeinkaufscode zugeordnet ist.;
                            ENU=Specifies the number of the vendor to which the standard purchase code is assigned.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vendor No.";
                 Visible=FALSE }
 
@@ -80,6 +81,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetSelected@1(VAR StdVendPurchCode@1000 : Record 175);
     BEGIN
       CurrPage.SETSELECTIONFILTER(StdVendPurchCode);

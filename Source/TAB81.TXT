@@ -2,18 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421,NAVDACH10.00.00.19421,OPP11.00,FN10.00,IC;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
-    Permissions=TableData 1221=rimd;
+    Permissions=TableData 112=r,
+                TableData 1221=rimd;
     OnInsert=BEGIN
                GenJnlAlloc.LOCKTABLE;
                LOCKTABLE;
+
+               SetLastModifiedDateTime;
+
                GenJnlTemplate.GET("Journal Template Name");
                GenJnlBatch.GET("Journal Template Name","Journal Batch Name");
+               "Copy VAT Setup to Jnl. Lines" := GenJnlBatch."Copy VAT Setup to Jnl. Lines";
                "Posting No. Series" := GenJnlBatch."Posting No. Series";
                "Check Printed" := FALSE;
 
@@ -22,6 +27,8 @@
              END;
 
     OnModify=BEGIN
+               SetLastModifiedDateTime;
+
                TESTFIELD("Check Printed",FALSE);
                IF ("Applies-to ID" = '') AND (xRec."Applies-to ID" <> '') THEN
                  ClearCustVendApplnEntry;
@@ -51,7 +58,7 @@
              END;
 
     OnRename=BEGIN
-               ApprovalsMgmt.RenameApprovalEntries(xRec.RECORDID,RECORDID);
+               ApprovalsMgmt.OnRenameRecordInApprovalRequest(xRec.RECORDID,RECORDID);
 
                TESTFIELD("Check Printed",FALSE);
              END;
@@ -68,20 +75,21 @@
                                                               ENU=Line No.] }
     { 3   ;   ;Account Type        ;Option        ;OnValidate=BEGIN
                                                                 IF ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Fixed Asset",
-                                                                                       "Account Type"::"IC Partner"]) AND
+                                                                                       "Account Type"::"IC Partner","Account Type"::Employee]) AND
                                                                    ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Fixed Asset",
-                                                                                            "Bal. Account Type"::"IC Partner"])
+                                                                                            "Bal. Account Type"::"IC Partner","Bal. Account Type"::Employee])
                                                                 THEN
                                                                   ERROR(
                                                                     Text000,
                                                                     FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type"));
+
+                                                                IF ("Account Type" = "Account Type"::Employee) AND ("Currency Code" <> '') THEN
+                                                                  ERROR(OnlyLocalCurrencyForEmployeeErr);
+
                                                                 VALIDATE("Account No.",'');
-                                                                // gbedv OPP ------------------------------------------------- BEGIN
-                                                                IF "Pmt. Import Entry No." = 0 THEN
-                                                                // gbedv OPP ------------------------------------------------- END
                                                                 VALIDATE(Description,'');
                                                                 VALIDATE("IC Partner G/L Acc. No.",'');
-                                                                IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN BEGIN
+                                                                IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account","Account Type"::Employee] THEN BEGIN
                                                                   VALIDATE("Gen. Posting Type","Gen. Posting Type"::" ");
                                                                   VALIDATE("Gen. Bus. Posting Group",'');
                                                                   VALIDATE("Gen. Prod. Posting Group",'');
@@ -121,16 +129,17 @@
 
                                                    CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 4   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account" WHERE (Account Type=CONST(Posting),
                                                                                                                            Blocked=CONST(No))
                                                                                                                            ELSE IF (Account Type=CONST(Customer)) Customer
                                                                                                                            ELSE IF (Account Type=CONST(Vendor)) Vendor
                                                                                                                            ELSE IF (Account Type=CONST(Bank Account)) "Bank Account"
                                                                                                                            ELSE IF (Account Type=CONST(Fixed Asset)) "Fixed Asset"
-                                                                                                                           ELSE IF (Account Type=CONST(IC Partner)) "IC Partner";
+                                                                                                                           ELSE IF (Account Type=CONST(IC Partner)) "IC Partner"
+                                                                                                                           ELSE IF (Account Type=CONST(Employee)) Employee;
                                                    OnValidate=BEGIN
                                                                 IF "Account No." <> xRec."Account No." THEN BEGIN
                                                                   ClearAppliedAutomatically;
@@ -152,6 +161,8 @@
                                                                     GetCustomerAccount;
                                                                   "Account Type"::Vendor:
                                                                     GetVendorAccount;
+                                                                  "Account Type"::Employee:
+                                                                    GetEmployeeAccount;
                                                                   "Account Type"::"Bank Account":
                                                                     GetBankAccount;
                                                                   "Account Type"::"Fixed Asset":
@@ -160,9 +171,6 @@
                                                                     GetICPartnerAccount;
                                                                 END;
 
-                                                                // gbedv OPP ------------------------------------------------- BEGIN
-                                                                IF NOT "Suppress CurrCode Validation" THEN
-                                                                // gbedv OPP ------------------------------------------------- END
                                                                 VALIDATE("Currency Code");
                                                                 VALIDATE("VAT Prod. Posting Group");
                                                                 UpdateLineBalance;
@@ -176,6 +184,13 @@
 
                                                                 VALIDATE("IC Partner G/L Acc. No.",GetDefaultICPartnerGLAccNo);
                                                                 ValidateApplyRequirements(Rec);
+
+                                                                CASE "Account Type" OF
+                                                                  "Account Type"::"G/L Account":
+                                                                    UpdateAccountID;
+                                                                  "Account Type"::Customer:
+                                                                    UpdateCustomerID;
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Kontonr.;
@@ -285,11 +300,6 @@
                                                                 "VAT Base Amount" := Amount - "VAT Amount";
                                                                 "VAT Difference" := 0;
 
-                                                                // gbedv PMT CC -
-                                                                IF (Amount = 0) AND ("Amount (LCY)" <> 0) THEN
-                                                                  "VAT Amount (LCY)" := "VAT Amount"
-                                                                ELSE BEGIN
-                                                                // gbedv PMT CC +
                                                                 IF "Currency Code" = '' THEN
                                                                   "VAT Amount (LCY)" := "VAT Amount"
                                                                 ELSE
@@ -298,9 +308,6 @@
                                                                       CurrExchRate.ExchangeAmtFCYToLCY(
                                                                         "Posting Date","Currency Code",
                                                                         "VAT Amount","Currency Factor"));
-                                                                // gbedv PMT CC -
-                                                                END;
-                                                                // gbedv PMT CC +
                                                                 "VAT Base Amount (LCY)" := "Amount (LCY)" - "VAT Amount (LCY)";
 
                                                                 UpdateSalesPurchLCY;
@@ -321,7 +328,8 @@
                                                                                                                                 ELSE IF (Bal. Account Type=CONST(Vendor)) Vendor
                                                                                                                                 ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account"
                                                                                                                                 ELSE IF (Bal. Account Type=CONST(Fixed Asset)) "Fixed Asset"
-                                                                                                                                ELSE IF (Bal. Account Type=CONST(IC Partner)) "IC Partner";
+                                                                                                                                ELSE IF (Bal. Account Type=CONST(IC Partner)) "IC Partner"
+                                                                                                                                ELSE IF (Bal. Account Type=CONST(Employee)) Employee;
                                                    OnValidate=BEGIN
                                                                 VALIDATE("Job No.",'');
 
@@ -357,6 +365,8 @@
                                                                     GetCustomerBalAccount;
                                                                   "Bal. Account Type"::Vendor:
                                                                     GetVendorBalAccount;
+                                                                  "Bal. Account Type"::Employee:
+                                                                    GetEmployeeBalAccount;
                                                                   "Bal. Account Type"::"Bank Account":
                                                                     GetBankBalAccount;
                                                                   "Bal. Account Type"::"Fixed Asset":
@@ -365,9 +375,6 @@
                                                                     GetICPartnerBalAccount;
                                                                 END;
 
-                                                                // gbedv OPP ------------------------------------------------- BEGIN
-                                                                IF NOT "Suppress CurrCode Validation" THEN
-                                                                // gbedv OPP ------------------------------------------------- END
                                                                 VALIDATE("Currency Code");
                                                                 VALIDATE("Bal. VAT Prod. Posting Group");
                                                                 UpdateLineBalance;
@@ -405,11 +412,9 @@
                                                                     Text001,
                                                                     FIELDCAPTION("Currency Code"),FIELDCAPTION("Recurring Method"),"Recurring Method");
 
-                                                                  // gbedv OPP ------------------------------------------------- BEGIN
-                                                                  IF ("Currency Code" <> xRec."Currency Code") THEN
-                                                                    OPPTriggerMgt.CheckValidateAllowed(Rec,TRUE,FIELDCAPTION("Currency Code"));
-                                                                  // gbedv OPP ------------------------------------------------- END
                                                                 IF "Currency Code" <> '' THEN BEGIN
+                                                                  IF ("Bal. Account Type" = "Bal. Account Type"::Employee) OR ("Account Type" = "Account Type"::Employee) THEN
+                                                                    ERROR(OnlyLocalCurrencyForEmployeeErr);
                                                                   GetCurrency;
                                                                   IF ("Currency Code" <> xRec."Currency Code") OR
                                                                      ("Posting Date" <> xRec."Posting Date") OR
@@ -477,8 +482,10 @@
                                                                 GetCurrency;
                                                                 "Debit Amount" := ROUND("Debit Amount",Currency."Amount Rounding Precision");
                                                                 Correction := "Debit Amount" < 0;
-                                                                Amount := "Debit Amount";
-                                                                VALIDATE(Amount);
+                                                                IF ("Credit Amount" = 0) OR ("Debit Amount" <> 0) THEN BEGIN
+                                                                  Amount := "Debit Amount";
+                                                                  VALIDATE(Amount);
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Sollbetrag;
@@ -490,8 +497,10 @@
                                                                 GetCurrency;
                                                                 "Credit Amount" := ROUND("Credit Amount",Currency."Amount Rounding Precision");
                                                                 Correction := "Credit Amount" < 0;
-                                                                Amount := -"Credit Amount";
-                                                                VALIDATE(Amount);
+                                                                IF ("Debit Amount" = 0) OR ("Credit Amount" <> 0) THEN BEGIN
+                                                                  Amount := -"Credit Amount";
+                                                                  VALIDATE(Amount);
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Habenbetrag;
@@ -504,10 +513,6 @@
                                                                   Amount := "Amount (LCY)";
                                                                   VALIDATE(Amount);
                                                                 END ELSE BEGIN
-                                                                  // gbedv OPP ------------------------------------------------- BEGIN
-                                                                  IF (CurrFieldNo = FIELDNO("Amount (LCY)")) AND ("Amount (LCY)" <> xRec."Amount (LCY)") THEN
-                                                                    OPPTriggerMgt.CheckValidateAllowed(Rec,TRUE,FIELDCAPTION("Amount (LCY)"));
-                                                                  // gbedv OPP ------------------------------------------------- END
                                                                   IF CheckFixedCurrency THEN BEGIN
                                                                     GetCurrency;
                                                                     Amount := ROUND(
@@ -569,7 +574,7 @@
                                                    CaptionML=[DEU=Rech. an/Zahlung an Nr.;
                                                               ENU=Bill-to/Pay-to No.];
                                                    Editable=No }
-    { 23  ;   ;Posting Group       ;Code10        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Posting Group"
+    { 23  ;   ;Posting Group       ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Posting Group"
                                                                  ELSE IF (Account Type=CONST(Vendor)) "Vendor Posting Group"
                                                                  ELSE IF (Account Type=CONST(Fixed Asset)) "FA Posting Group";
                                                    CaptionML=[DEU=Buchungsgruppe;
@@ -593,7 +598,7 @@
                                                    CaptionML=[DEU=Shortcutdimensionscode 2;
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
-    { 26  ;   ;Salespers./Purch. Code;Code10      ;TableRelation=Salesperson/Purchaser;
+    { 26  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
                                                    OnValidate=BEGIN
                                                                 CreateDim(
                                                                   DATABASE::"Salesperson/Purchaser","Salespers./Purch. Code",
@@ -632,61 +637,68 @@
                                                                 IF "Applies-to Doc. No." <> xRec."Applies-to Doc. No." THEN
                                                                   ClearCustVendApplnEntry;
 
-                                                                // gbedv OPP ------------------------------------------------- BEGIN
-                                                                GetTemplate;
-                                                                IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) AND OPPLicenseInfo.IsBasics THEN BEGIN
-                                                                  IF "Applies-to Doc. No." <> xRec."Applies-to Doc. No." THEN BEGIN
-                                                                    "Posting Payment Discount Amt." := 0;
-                                                                    "Posting Payment Discount %" := 0;
-                                                                    "ID Applied-Entry" := 0;
-                                                                  END;
-                                                                  IF "Applies-to Doc. No." = '' THEN
-                                                                    GLTools.SetApplicationStatus(Rec)
-                                                                  ELSE
-                                                                    GLTools.DeleteAppLineDetails(Rec);
-                                                                END;
-                                                                // gbedv OPP ------------------------------------------------- END;
                                                                 IF ("Applies-to Doc. No." = '') AND (xRec."Applies-to Doc. No." <> '') THEN BEGIN
                                                                   PaymentToleranceMgt.DelPmtTolApllnDocNo(Rec,xRec."Applies-to Doc. No.");
 
                                                                   TempGenJnlLine := Rec;
                                                                   IF (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Customer) OR
-                                                                     (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Vendor)
+                                                                     (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Vendor) OR
+                                                                     (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Employee)
                                                                   THEN
                                                                     CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line",TempGenJnlLine);
 
-                                                                  IF TempGenJnlLine."Account Type" = TempGenJnlLine."Account Type"::Customer THEN BEGIN
-                                                                    CustLedgEntry.SETCURRENTKEY("Document No.");
-                                                                    CustLedgEntry.SETRANGE("Document No.",xRec."Applies-to Doc. No.");
-                                                                    IF NOT (xRec."Applies-to Doc. Type" = "Document Type"::" ") THEN
-                                                                      CustLedgEntry.SETRANGE("Document Type",xRec."Applies-to Doc. Type");
-                                                                    CustLedgEntry.SETRANGE("Customer No.",TempGenJnlLine."Account No.");
-                                                                    CustLedgEntry.SETRANGE(Open,TRUE);
-                                                                    IF CustLedgEntry.FINDFIRST THEN BEGIN
-                                                                      IF CustLedgEntry."Amount to Apply" <> 0 THEN  BEGIN
-                                                                        CustLedgEntry."Amount to Apply" := 0;
-                                                                        CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
-                                                                      END;
-                                                                      "Exported to Payment File" := CustLedgEntry."Exported to Payment File";
-                                                                      "Applies-to Ext. Doc. No." := '';
-                                                                    END;
-                                                                  END ELSE
-                                                                    IF TempGenJnlLine."Account Type" = TempGenJnlLine."Account Type"::Vendor THEN BEGIN
-                                                                      VendLedgEntry.SETCURRENTKEY("Document No.");
-                                                                      VendLedgEntry.SETRANGE("Document No.",xRec."Applies-to Doc. No.");
-                                                                      IF NOT (xRec."Applies-to Doc. Type" = "Document Type"::" ") THEN
-                                                                        VendLedgEntry.SETRANGE("Document Type",xRec."Applies-to Doc. Type");
-                                                                      VendLedgEntry.SETRANGE("Vendor No.",TempGenJnlLine."Account No.");
-                                                                      VendLedgEntry.SETRANGE(Open,TRUE);
-                                                                      IF VendLedgEntry.FINDFIRST THEN BEGIN
-                                                                        IF VendLedgEntry."Amount to Apply" <> 0 THEN  BEGIN
-                                                                          VendLedgEntry."Amount to Apply" := 0;
-                                                                          CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+                                                                  CASE TempGenJnlLine."Account Type" OF
+                                                                    TempGenJnlLine."Account Type"::Customer:
+                                                                      BEGIN
+                                                                        CustLedgEntry.SETCURRENTKEY("Document No.");
+                                                                        CustLedgEntry.SETRANGE("Document No.",xRec."Applies-to Doc. No.");
+                                                                        IF NOT (xRec."Applies-to Doc. Type" = "Document Type"::" ") THEN
+                                                                          CustLedgEntry.SETRANGE("Document Type",xRec."Applies-to Doc. Type");
+                                                                        CustLedgEntry.SETRANGE("Customer No.",TempGenJnlLine."Account No.");
+                                                                        CustLedgEntry.SETRANGE(Open,TRUE);
+                                                                        IF CustLedgEntry.FINDFIRST THEN BEGIN
+                                                                          IF CustLedgEntry."Amount to Apply" <> 0 THEN  BEGIN
+                                                                            CustLedgEntry."Amount to Apply" := 0;
+                                                                            CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
+                                                                          END;
+                                                                          "Exported to Payment File" := CustLedgEntry."Exported to Payment File";
+                                                                          "Applies-to Ext. Doc. No." := '';
                                                                         END;
-                                                                        "Exported to Payment File" := VendLedgEntry."Exported to Payment File";
                                                                       END;
-                                                                      "Applies-to Ext. Doc. No." := '';
-                                                                    END;
+                                                                    TempGenJnlLine."Account Type"::Vendor:
+                                                                      BEGIN
+                                                                        VendLedgEntry.SETCURRENTKEY("Document No.");
+                                                                        VendLedgEntry.SETRANGE("Document No.",xRec."Applies-to Doc. No.");
+                                                                        IF NOT (xRec."Applies-to Doc. Type" = "Document Type"::" ") THEN
+                                                                          VendLedgEntry.SETRANGE("Document Type",xRec."Applies-to Doc. Type");
+                                                                        VendLedgEntry.SETRANGE("Vendor No.",TempGenJnlLine."Account No.");
+                                                                        VendLedgEntry.SETRANGE(Open,TRUE);
+                                                                        IF VendLedgEntry.FINDFIRST THEN BEGIN
+                                                                          IF VendLedgEntry."Amount to Apply" <> 0 THEN  BEGIN
+                                                                            VendLedgEntry."Amount to Apply" := 0;
+                                                                            CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+                                                                          END;
+                                                                          "Exported to Payment File" := VendLedgEntry."Exported to Payment File";
+                                                                        END;
+                                                                        "Applies-to Ext. Doc. No." := '';
+                                                                      END;
+                                                                    TempGenJnlLine."Account Type"::Employee:
+                                                                      BEGIN
+                                                                        EmplLedgEntry.SETCURRENTKEY("Document No.");
+                                                                        EmplLedgEntry.SETRANGE("Document No.",xRec."Applies-to Doc. No.");
+                                                                        IF NOT (xRec."Applies-to Doc. Type" = "Document Type"::" ") THEN
+                                                                          EmplLedgEntry.SETRANGE("Document Type",xRec."Applies-to Doc. Type");
+                                                                        EmplLedgEntry.SETRANGE("Employee No.",TempGenJnlLine."Account No.");
+                                                                        EmplLedgEntry.SETRANGE(Open,TRUE);
+                                                                        IF EmplLedgEntry.FINDFIRST THEN BEGIN
+                                                                          IF EmplLedgEntry."Amount to Apply" <> 0 THEN BEGIN
+                                                                            EmplLedgEntry."Amount to Apply" := 0;
+                                                                            CODEUNIT.RUN(CODEUNIT::"Empl. Entry-Edit",EmplLedgEntry);
+                                                                          END;
+                                                                          "Exported to Payment File" := EmplLedgEntry."Exported to Payment File";
+                                                                        END;
+                                                                      END;
+                                                                  END;
                                                                 END;
 
                                                                 IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND (Amount <> 0) THEN BEGIN
@@ -702,34 +714,22 @@
                                                                     GetCustLedgerEntry;
                                                                   "Account Type"::Vendor:
                                                                     GetVendLedgerEntry;
+                                                                  "Account Type"::Employee:
+                                                                    GetEmplLedgerEntry;
                                                                 END;
-                                                                // gbedv OPP ------------------------------------------------- BEGIN
-                                                                IF OPPLicenseInfo.IsBasics THEN BEGIN
-                                                                  IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) THEN
-                                                                    IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND ("Applies-to Doc. No." <> '') THEN
-                                                                      OPPTriggerMgt.CheckApply(Rec);
-                                                                  OPPDimTools.ApplyGetDimValues(Rec);
-                                                                  GLTools.SetApplicationStatus(Rec);
-                                                                END;
-                                                                // gbedv OPP ------------------------------------------------- END
 
                                                                 ValidateApplyRequirements(Rec);
                                                                 SetJournalLineFieldsFromApplication;
+
+                                                                IF "Applies-to Doc. Type" = "Applies-to Doc. Type"::Invoice THEN
+                                                                  UpdateAppliesToInvoiceID;
                                                               END;
 
                                                    OnLookup=VAR
                                                               PaymentToleranceMgt@1001 : Codeunit 426;
-                                                              AccType@1002 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
+                                                              AccType@1002 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
                                                               AccNo@1003 : Code[20];
-                                                              "+++OPplus+++"@5157806 : Integer;
-                                                              GLAcc2@5157805 : Record 15;
-                                                              GLOpenEntry@5157804 : Record 17;
-                                                              ApplyGLEntries@5157803 : Page 5157856;
-                                                              BalAccount@5157802 : Boolean;
                                                             BEGIN
-                                                              // gbedv OPP ------------------------------------------------- BEGIN
-                                                              GetTemplate;
-                                                              // gbedv OPP ------------------------------------------------- END
                                                               xRec.Amount := Amount;
                                                               xRec."Currency Code" := "Currency Code";
                                                               xRec."Posting Date" := "Posting Date";
@@ -738,124 +738,22 @@
                                                               CLEAR(CustLedgEntry);
                                                               CLEAR(VendLedgEntry);
 
-                                                              // gbedv OPP --------------------------------------------------- BEGIN
-                                                              IF ("Applied Account Type" IN ["Applied Account Type"::"G/L Account", "Applied Account Type"::"Bank Account"]) AND
-                                                                 ("Applied Account No." <> '')
-                                                              THEN BEGIN
-                                                                GLOpenEntries := FALSE;
-                                                                BalAccount := FALSE;
-                                                                IF NOT GLAcc2.GET("Applied Account No.") THEN
-                                                                  GLAcc2.INIT;
-                                                                GLOpenEntries := GLAcc2."Build Open Entries";
-                                                                IF GLOpenEntries THEN BEGIN
-                                                                  CLEAR(GLOpenEntry);
-                                                                  AccNo := GLAcc2."No.";
-                                                                  AccType := AccType::"G/L Account";
-                                                                  BalAccount := "Applied by" = "Applied by"::"Bal. Account";
-                                                                END;
-                                                              END;
-                                                              // gbedv OPP --------------------------------------------------- END
                                                               CASE AccType OF
                                                                 AccType::Customer:
                                                                   LookUpAppliesToDocCust(AccNo);
                                                                 AccType::Vendor:
                                                                   LookUpAppliesToDocVend(AccNo);
-                                                                // gbedv OPP --------------------------------------------------- BEGIN
-                                                                AccType::"G/L Account":
-                                                                  BEGIN
-                                                                    IF GLOpenEntries THEN BEGIN
-                                                                      GLOpenEntry.RESET;
-                                                                      GLOpenEntry.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
-                                                                      GLOpenEntry.SETRANGE("G/L Account No.",AccNo);
-                                                                      GLOpenEntry.SETRANGE(Open,TRUE);
-                                                                      IF "Applies-to Doc. No." <> '' THEN BEGIN
-                                                                        GLOpenEntry.SETRANGE("Document Type","Applies-to Doc. Type");
-                                                                        GLOpenEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-                                                                        IF NOT GLOpenEntry.FIND('-') THEN BEGIN
-                                                                          GLOpenEntry.SETRANGE("Document Type");
-                                                                          GLOpenEntry.SETRANGE("Document No.");
-                                                                        END;
-                                                                      END;
-                                                                      IF "Applies-to ID" <> '' THEN BEGIN
-                                                                        GLOpenEntry.SETRANGE("Applies-to ID","Applies-to ID");
-                                                                        IF NOT GLOpenEntry.FINDFIRST THEN
-                                                                          GLOpenEntry.SETRANGE("Applies-to ID");
-                                                                      END;
-                                                                      IF "Applies-to Doc. Type" <> "Applies-to Doc. Type"::" " THEN BEGIN
-                                                                        GLOpenEntry.SETRANGE("Document Type","Applies-to Doc. Type");
-                                                                        IF NOT GLOpenEntry.FIND('-') THEN
-                                                                          GLOpenEntry.SETRANGE("Document Type");
-                                                                      END;
-                                                                      IF "Applies-to Doc. No." <> '' THEN BEGIN
-                                                                        GLOpenEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-                                                                        IF NOT GLOpenEntry.FIND('-') THEN
-                                                                          GLOpenEntry.SETRANGE("Document No.");
-                                                                      END;
-                                                                      IF Amount <> 0 THEN BEGIN
-                                                                        GLOpenEntry.SETRANGE(Positive,Amount < 0);
-                                                                        IF GLOpenEntry.FIND('-') THEN;
-                                                                        GLOpenEntry.SETRANGE(Positive);
-                                                                      END;
-                                                                      ApplyGLEntries.SetGenJnlLine(Rec,GenJnlLine.FIELDNO("Applies-to Doc. No."));
-                                                                      ApplyGLEntries.SETTABLEVIEW(GLOpenEntry);
-                                                                      ApplyGLEntries.SETRECORD(GLOpenEntry);
-                                                                      ApplyGLEntries.LOOKUPMODE(TRUE);
-                                                                      IF ApplyGLEntries.RUNMODAL = ACTION::LookupOK THEN BEGIN
-                                                                        ApplyGLEntries.GETRECORD(GLOpenEntry);
-                                                                        CLEAR(ApplyGLEntries);
-
-                                                                        IF "Currency Code" <> '' THEN
-                                                                          IF Amount = 0 THEN BEGIN
-                                                                            FromCurrencyCode := GetShowCurrencyCode("Currency Code");
-                                                                            ToCurrencyCode := GetShowCurrencyCode('');
-                                                                            IF NOT
-                                                                               CONFIRM(
-                                                                                 Text003,TRUE,FIELDCAPTION("Currency Code"),TABLECAPTION,FromCurrencyCode,ToCurrencyCode)
-                                                                            THEN
-                                                                              ERROR(Text005);
-                                                                            VALIDATE("Currency Code",'');
-                                                                          END ELSE
-                                                                            GenJnlApply.CheckAgainstApplnCurrency(
-                                                                              "Currency Code",'',
-                                                                              GenJnlLine."Account Type"::"G/L Account",TRUE);
-                                                                        IF Amount = 0 THEN BEGIN
-                                                                          Amount := -GLOpenEntry."Amount to Apply";
-                                                                          IF BalAccount THEN
-                                                                            Amount := -Amount;
-                                                                          VALIDATE(Amount);
-                                                                        END;
-                                                                        "Applies-to Doc. Type" := GLOpenEntry."Document Type";
-                                                                        "Applies-to Doc. No." := GLOpenEntry."Document No.";
-                                                                        // gbedv OPP ------------------------------------------------- BEGIN
-                                                                        IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) AND
-                                                                           OPPLicenseInfo.IsBasics
-                                                                        THEN BEGIN
-                                                                          "ID Applied-Entry" := GLOpenEntry."Entry No.";
-                                                                          IF "Pmt. Import Entry No." > 0 THEN
-                                                                            "Application Status" := "Application Status"::Finished;
-                                                                          GLTools.DeleteAppLineDetails(Rec);
-                                                                        END;
-                                                                        // gbedv OPP ------------------------------------------------- END
-                                                                        "Applies-to ID" := '';
-                                                                      END ELSE
-                                                                        CLEAR(ApplyGLEntries);
-                                                                    END;
-                                                                  END;
-                                                                // gbedv OPP --------------------------------------------------- END
+                                                                AccType::Employee:
+                                                                  LookUpAppliesToDocEmpl(AccNo);
                                                               END;
                                                               SetJournalLineFieldsFromApplication;
 
-                                                              // gbedv OPP ------------------------------------------------- BEGIN
-                                                              IF OPPLicenseInfo.IsBasics THEN BEGIN
-                                                                OPPDimTools.ApplyGetDimValues(Rec);
-                                                                IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) THEN
-                                                                  IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND ("Applies-to Doc. No." <> '') THEN
-                                                                    OPPTriggerMgt.CheckApply(Rec);
-                                                              END;
-                                                              // gbedv OPP ------------------------------------------------- END
                                                               IF xRec.Amount <> 0 THEN
                                                                 IF NOT PaymentToleranceMgt.PmtTolGenJnl(Rec) THEN
                                                                   EXIT;
+
+                                                              IF "Applies-to Doc. Type" = "Applies-to Doc. Type"::Invoice THEN
+                                                                UpdateAppliesToInvoiceID;
                                                             END;
 
                                                    CaptionML=[DEU=Ausgleich mit Belegnr.;
@@ -1024,6 +922,10 @@
                                                    CaptionML=[DEU=Konzernmandantencode;
                                                               ENU=Business Unit Code] }
     { 51  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   OnValidate=BEGIN
+                                                                UpdateJournalBatchID;
+                                                              END;
+
                                                    CaptionML=[DEU=Buch.-Blattname;
                                                               ENU=Journal Batch Name] }
     { 52  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
@@ -1071,7 +973,7 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 58  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+    { 58  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("Gen. Bus. Posting Group",'');
@@ -1082,7 +984,7 @@
 
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 59  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+    { 59  ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("Gen. Prod. Posting Group",'');
@@ -1107,17 +1009,21 @@
                                                               ENU=Allow Application] }
     { 63  ;   ;Bal. Account Type   ;Option        ;OnValidate=BEGIN
                                                                 IF ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Fixed Asset",
-                                                                                       "Account Type"::"IC Partner"]) AND
+                                                                                       "Account Type"::"IC Partner","Account Type"::Employee]) AND
                                                                    ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Fixed Asset",
-                                                                                            "Bal. Account Type"::"IC Partner"])
+                                                                                            "Bal. Account Type"::"IC Partner","Bal. Account Type"::Employee])
                                                                 THEN
                                                                   ERROR(
                                                                     Text000,
                                                                     FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type"));
+
+                                                                IF ("Bal. Account Type" = "Bal. Account Type"::Employee) AND ("Currency Code" <> '') THEN
+                                                                  ERROR(OnlyLocalCurrencyForEmployeeErr);
+
                                                                 VALIDATE("Bal. Account No.",'');
                                                                 VALIDATE("IC Partner G/L Acc. No.",'');
                                                                 IF "Bal. Account Type" IN
-                                                                   ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"]
+                                                                   ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account","Bal. Account Type"::Employee]
                                                                 THEN BEGIN
                                                                   VALIDATE("Bal. Gen. Posting Type","Bal. Gen. Posting Type"::" ");
                                                                   VALIDATE("Bal. Gen. Bus. Posting Group",'');
@@ -1127,6 +1033,7 @@
                                                                                         "Bal. Account Type"::"G/L Account","Account Type"::"Bank Account","Account Type"::"Fixed Asset"]
                                                                   THEN
                                                                     VALIDATE("Payment Terms Code",'');
+
                                                                 UpdateSource;
                                                                 IF ("Account Type" <> "Account Type"::"Fixed Asset") AND
                                                                    ("Bal. Account Type" <> "Bal. Account Type"::"Fixed Asset")
@@ -1160,9 +1067,9 @@
 
                                                    CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner }
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee }
     { 64  ;   ;Bal. Gen. Posting Type;Option      ;OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("Bal. Gen. Posting Type","Bal. Gen. Posting Type"::" ");
@@ -1186,7 +1093,7 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Ausgleich";
                                                                     ENU=" ,Purchase,Sale,Settlement"];
                                                    OptionString=[ ,Purchase,Sale,Settlement] }
-    { 65  ;   ;Bal. Gen. Bus. Posting Group;Code10;TableRelation="Gen. Business Posting Group";
+    { 65  ;   ;Bal. Gen. Bus. Posting Group;Code20;TableRelation="Gen. Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("Bal. Gen. Bus. Posting Group",'');
@@ -1197,7 +1104,7 @@
 
                                                    CaptionML=[DEU=Gegenkonto Geschäftsbuchungsgr;
                                                               ENU=Bal. Gen. Bus. Posting Group] }
-    { 66  ;   ;Bal. Gen. Prod. Posting Group;Code10;
+    { 66  ;   ;Bal. Gen. Prod. Posting Group;Code20;
                                                    TableRelation="Gen. Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"] THEN
@@ -1339,9 +1246,9 @@
                                                    AccessByPermission=TableData 270=R;
                                                    CaptionML=[DEU=Bankkontozahlungsart;
                                                               ENU=Bank Payment Type];
-                                                   OptionCaptionML=[DEU=" ,Computer Scheck,Manueller Scheck";
-                                                                    ENU=" ,Computer Check,Manual Check"];
-                                                   OptionString=[ ,Computer Check,Manual Check] }
+                                                   OptionCaptionML=[DEU=" ,Computer Scheck,Manueller Scheck,Elektronische Zahlung,Elektronische IAT-Zahlung";
+                                                                    ENU=" ,Computer Check,Manual Check,Electronic Payment,Electronic Payment-IAT"];
+                                                   OptionString=[ ,Computer Check,Manual Check,Electronic Payment,Electronic Payment-IAT] }
     { 71  ;   ;VAT Base Amount     ;Decimal       ;OnValidate=BEGIN
                                                                 GetCurrency;
                                                                 "VAT Base Amount" := ROUND("VAT Base Amount",Currency."Amount Rounding Precision");
@@ -1462,13 +1369,14 @@
 
                                                    CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
-                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Bankkonto,Anlage";
-                                                                    ENU=" ,Customer,Vendor,Bank Account,Fixed Asset"];
-                                                   OptionString=[ ,Customer,Vendor,Bank Account,Fixed Asset] }
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter";
+                                                                    ENU=" ,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee"];
+                                                   OptionString=[ ,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee] }
     { 79  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
                                                                  ELSE IF (Source Type=CONST(Vendor)) Vendor
                                                                  ELSE IF (Source Type=CONST(Bank Account)) "Bank Account"
-                                                                 ELSE IF (Source Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                                 ELSE IF (Source Type=CONST(Fixed Asset)) "Fixed Asset"
+                                                                 ELSE IF (Source Type=CONST(Employee)) Employee;
                                                    OnValidate=BEGIN
                                                                 IF ("Account Type" <> "Account Type"::"G/L Account") AND ("Account No." <> '') OR
                                                                    ("Bal. Account Type" <> "Bal. Account Type"::"G/L Account") AND ("Bal. Account No." <> '')
@@ -1478,7 +1386,7 @@
 
                                                    CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.] }
-    { 80  ;   ;Posting No. Series  ;Code10        ;TableRelation="No. Series";
+    { 80  ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Buchungsnr.-Serie;
                                                               ENU=Posting No. Series] }
     { 82  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
@@ -1494,7 +1402,7 @@
 
                                                    CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
-    { 84  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+    { 84  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("VAT %");
                                                               END;
@@ -1523,7 +1431,7 @@
 
                                                    CaptionML=[DEU=Gegenkonto Steuerpflichtig;
                                                               ENU=Bal. Tax Liable] }
-    { 88  ;   ;Bal. Tax Group Code ;Code10        ;TableRelation="Tax Group";
+    { 88  ;   ;Bal. Tax Group Code ;Code20        ;TableRelation="Tax Group";
                                                    OnValidate=BEGIN
                                                                 VALIDATE("Bal. VAT %");
                                                               END;
@@ -1539,7 +1447,7 @@
 
                                                    CaptionML=[DEU=Gegenkonto Verbrauchssteuer;
                                                               ENU=Bal. Use Tax] }
-    { 90  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+    { 90  ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("VAT Bus. Posting Group",'');
@@ -1554,7 +1462,7 @@
 
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
-    { 91  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+    { 91  ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Bank Account"] THEN
                                                                   TESTFIELD("VAT Prod. Posting Group",'');
@@ -1573,31 +1481,9 @@
                                                                     "VAT Calculation Type"::"Full VAT":
                                                                       CASE "Gen. Posting Type" OF
                                                                         "Gen. Posting Type"::Sale:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Sales VAT Account");
-                                                                            TESTFIELD("Account No.",VATPostingSetup."Sales VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Account No.",VATPostingSetup.GetSalesAccount(FALSE));
                                                                         "Gen. Posting Type"::Purchase:
-                                                                          BEGIN
-                                                                            // gbedv OPP ------------------------------------------------- BEGIN
-                                                                            IF NOT IsRepostingVAT THEN BEGIN
-                                                                            // gbedv OPP ------------------------------------------------- END
-                                                                            VATPostingSetup.TESTFIELD("Purchase VAT Account");
-                                                                            TESTFIELD("Account No.",VATPostingSetup."Purchase VAT Account");
-                                                                            // gbedv OPP ------------------------------------------------- BEGIN
-                                                                            END ELSE BEGIN
-                                                                              OPplusAnalysisSetup.GET;
-                                                                              IF RepostingVATPeriod = RepostingVATPeriod::"Next period"  THEN BEGIN
-                                                                                OPplusAnalysisSetup.TESTFIELD("Account VAT Base Next Month");
-                                                                                TESTFIELD("Account No.",OPplusAnalysisSetup."Account VAT Base Next Month");
-                                                                              END;
-                                                                              IF RepostingVATPeriod = RepostingVATPeriod::"Last period" THEN BEGIN
-                                                                                OPplusAnalysisSetup.TESTFIELD("Account VAT Amount Last Month");
-                                                                                TESTFIELD("Account No.",OPplusAnalysisSetup."Account VAT Amount Last Month");
-                                                                              END;
-                                                                            END;
-                                                                            // gbedv OPP ------------------------------------------------- END
-                                                                          END;
+                                                                          TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
                                                                       END;
                                                                   END;
                                                                 END;
@@ -1611,7 +1497,7 @@
 
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 92  ;   ;Bal. VAT Bus. Posting Group;Code10 ;TableRelation="VAT Business Posting Group";
+    { 92  ;   ;Bal. VAT Bus. Posting Group;Code20 ;TableRelation="VAT Business Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN
                                                                    ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"]
@@ -1623,7 +1509,7 @@
 
                                                    CaptionML=[DEU=Gegenkto. MwSt.-Gesch.-Buch.-G;
                                                               ENU=Bal. VAT Bus. Posting Group] }
-    { 93  ;   ;Bal. VAT Prod. Posting Group;Code10;TableRelation="VAT Product Posting Group";
+    { 93  ;   ;Bal. VAT Prod. Posting Group;Code20;TableRelation="VAT Product Posting Group";
                                                    OnValidate=BEGIN
                                                                 IF "Bal. Account Type" IN
                                                                    ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Bank Account"]
@@ -1642,15 +1528,9 @@
                                                                     "Bal. VAT Calculation Type"::"Full VAT":
                                                                       CASE "Bal. Gen. Posting Type" OF
                                                                         "Bal. Gen. Posting Type"::Sale:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Sales VAT Account");
-                                                                            TESTFIELD("Bal. Account No.",VATPostingSetup."Sales VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Bal. Account No.",VATPostingSetup.GetSalesAccount(FALSE));
                                                                         "Bal. Gen. Posting Type"::Purchase:
-                                                                          BEGIN
-                                                                            VATPostingSetup.TESTFIELD("Purchase VAT Account");
-                                                                            TESTFIELD("Bal. Account No.",VATPostingSetup."Purchase VAT Account");
-                                                                          END;
+                                                                          TESTFIELD("Bal. Account No.",VATPostingSetup.GetPurchAccount(FALSE));
                                                                       END;
                                                                   END;
                                                                 END;
@@ -1792,6 +1672,11 @@
     { 122 ;   ;Financial Void      ;Boolean       ;CaptionML=[DEU=Finanziell entwertet;
                                                               ENU=Financial Void];
                                                    Editable=No }
+    { 123 ;   ;Copy VAT Setup to Jnl. Lines;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=MwSt.Einr. in Bu.Bl.Zeilen kop.;
+                                                              ENU=Copy VAT Setup to Jnl. Lines];
+                                                   Editable=No }
     { 165 ;   ;Incoming Document Entry No.;Integer;TableRelation="Incoming Document";
                                                    OnValidate=VAR
                                                                 IncomingDocument@1000 : Record 130;
@@ -1812,29 +1697,27 @@
     { 170 ;   ;Creditor No.        ;Code20        ;CaptionML=[DEU=Gläubiger-Identifikationsnummer;
                                                               ENU=Creditor No.];
                                                    Numeric=Yes }
-    { 171 ;   ;Payment Reference   ;Code50        ;OnValidate=BEGIN
-                                                                IF "Payment Reference" <> '' THEN
-                                                                  TESTFIELD("Creditor No.");
-                                                              END;
-
-                                                   CaptionML=[DEU=Zahlungsreferenz;
+    { 171 ;   ;Payment Reference   ;Code50        ;CaptionML=[DEU=Zahlungsreferenz;
                                                               ENU=Payment Reference];
                                                    Numeric=Yes }
     { 172 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   OnValidate=BEGIN
+                                                                UpdatePaymentMethodId;
+                                                              END;
+
                                                    CaptionML=[DEU=Zahlungsformcode;
                                                               ENU=Payment Method Code] }
     { 173 ;   ;Applies-to Ext. Doc. No.;Code35    ;CaptionML=[DEU=Ausgleich ext. Belegnr.;
                                                               ENU=Applies-to Ext. Doc. No.] }
-    { 288 ;   ;Recipient Bank Account;Code10      ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Bank Account".Code WHERE (Customer No.=FIELD(Account No.))
+    { 288 ;   ;Recipient Bank Account;Code20      ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Bank Account".Code WHERE (Customer No.=FIELD(Account No.))
                                                                  ELSE IF (Account Type=CONST(Vendor)) "Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Account No.))
+                                                                 ELSE IF (Account Type=CONST(Employee)) Employee.No. WHERE (Employee No. Filter=FIELD(Account No.))
                                                                  ELSE IF (Bal. Account Type=CONST(Customer)) "Customer Bank Account".Code WHERE (Customer No.=FIELD(Bal. Account No.))
-                                                                 ELSE IF (Bal. Account Type=CONST(Vendor)) "Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Bal. Account No.));
+                                                                 ELSE IF (Bal. Account Type=CONST(Vendor)) "Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Bal. Account No.))
+                                                                 ELSE IF (Bal. Account Type=CONST(Employee)) Employee.No. WHERE (Employee No. Filter=FIELD(Bal. Account No.));
                                                    OnValidate=BEGIN
                                                                 IF "Recipient Bank Account" = '' THEN
                                                                   EXIT;
-                                                                // gbedv PMT -------------------------------------------------- BEGIN
-                                                                IF NOT OPPLicenseInfo.IsPmt THEN
-                                                                // gbedv PMT -------------------------------------------------- END
                                                                 IF ("Document Type" = "Document Type"::Invoice) AND
                                                                    (("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) OR
                                                                     ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor]))
@@ -2303,145 +2186,51 @@
                                                               ENU=Source Line No.] }
     { 5618;   ;Comment             ;Text250       ;CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment] }
-    { 5157802;;Applied Account Type;Option        ;CaptionML=[DEU=Ausgleichskontoart;
-                                                              ENU=Applied Account Type];
-                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
-                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
-                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset;
-                                                   Description=EA }
-    { 5157803;;Applied Account No. ;Code20        ;TableRelation=IF (Applied Account Type=CONST(G/L Account)) "G/L Account"
-                                                                 ELSE IF (Applied Account Type=CONST(Customer)) Customer
-                                                                 ELSE IF (Applied Account Type=CONST(Vendor)) Vendor
-                                                                 ELSE IF (Applied Account Type=CONST(Bank Account)) "Bank Account";
-                                                   CaptionML=[DEU=Ausgleichskontonr.;
-                                                              ENU=Applied Account No.];
-                                                   Description=EA }
-    { 5157804;;Applied by          ;Option        ;CaptionML=[DEU=Ausgeglichen durch;
-                                                              ENU=Applied by];
-                                                   OptionCaptionML=[DEU=,Konto,Gegenkonto;
-                                                                    ENU=,Account,Bal. Account];
-                                                   OptionString=,Account,Bal. Account;
-                                                   Description=EA }
-    { 5157805;;ID Applied-Entry    ;Integer       ;CaptionML=[DEU=ID Ausgleichsposten;
-                                                              ENU=ID Applied-Entry];
-                                                   Description=EA }
-    { 5157806;;Posting Payment Discount Amt.;Decimal;
-                                                   CaptionML=[DEU=Zu buchender Skontobetrag;
-                                                              ENU=Posting Payment Discount];
-                                                   Description=EA }
-    { 5157807;;Posting Payment Discount %;Decimal ;CaptionML=[DEU=Zu buchender Skonto %;
-                                                              ENU=Posting Payment Discount %];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   Description=EA }
-    { 5157808;;Allocated Application Amount;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Application Line Detail".Amount WHERE (Journal Template Name=FIELD(Journal Template Name),
-                                                                                                           Journal Batch Name=FIELD(Journal Batch Name),
-                                                                                                           Line No.=FIELD(Line No.)));
-                                                   CaptionML=[DEU=Zugeordneter Ausgleichsbetrag;
-                                                              ENU=Allocated Application Amount];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157809;;Allocated Pmt. Disc. Amount;Decimal;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Application Line Detail"."Posting Payment Discount" WHERE (Journal Template Name=FIELD(Journal Template Name),
-                                                                                                                               Journal Batch Name=FIELD(Journal Batch Name),
-                                                                                                                               Line No.=FIELD(Line No.)));
-                                                   CaptionML=[DEU=Zugeordneter Skontobetrag;
-                                                              ENU=Allocated Pmt. Disc. Amount];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157810;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Zlg. Importposten Lfd. Nr.;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA }
-    { 5157811;;Suppress CurrCode Validation;Boolean;
-                                                   CaptionML=[DEU=Währungscode Validierung unterdrücken;
-                                                              ENU=Suppress CurrCode Validation];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157812;;Application Status  ;Option        ;CaptionML=[DEU=Ausgleichsstatus;
-                                                              ENU=Application Status];
-                                                   OptionCaptionML=[DEU=,Offen,Kontiert,Erledigt,Automatisch,Vervollständigen;
-                                                                    ENU=,Open,Accounted,Finished,System,To Complete];
-                                                   OptionString=[ ,Open,Accounted,Finished,System,Complete];
-                                                   BlankZero=Yes;
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157813;;Payback             ;Boolean       ;CaptionML=[DEU=Rücklastschrift;
-                                                              ENU=Payback];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157814;;Reopen-to ID        ;Code50        ;OnLookup=BEGIN
-                                                              // gbedv OPP -------------------------------------------------- BEGIN
-                                                              GLTools.OnLookupGenJnlLineReopen(Rec);
-                                                              // gbedv OPP -------------------------------------------------- END
-                                                            END;
+    { 5701;   ;Check Exported      ;Boolean       ;CaptionML=[DEU=Scheck exportiert;
+                                                              ENU=Check Exported] }
+    { 5702;   ;Check Transmitted   ;Boolean       ;CaptionML=[DEU=Scheck übertragen;
+                                                              ENU=Check Transmitted] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 8001;   ;Account Id          ;GUID          ;TableRelation="G/L Account".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateAccountNo;
+                                                              END;
 
-                                                   CaptionML=[DEU=Öffnen von-ID;
-                                                              ENU=Reopen-to ID];
-                                                   Description=EA }
-    { 5157815;;Payback Processed   ;Boolean       ;CaptionML=[DEU=Rücklastschrift verarbeitet;
-                                                              ENU=Payback processed];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157840;;Bank Account No./IBAN Code;Code50  ;CaptionML=[DEU=Bankkontonummer/IBAN;
-                                                              ENU=Bank Account No./IBAN];
-                                                   Description=EA }
-    { 5157841;;Bank Branch Code/BIC-Code;Code20   ;OnLookup=BEGIN
-                                                              // gbedv OPP -------------------------------------------------- BEGIN
-                                                              PmtTools.OnLookUpGenJnlLineBranchCode(Rec);
-                                                              // gbedv OPP -------------------------------------------------- END
-                                                            END;
+                                                   CaptionML=[DEU=Konto-ID;
+                                                              ENU=Account Id] }
+    { 8002;   ;Customer Id         ;GUID          ;TableRelation=Customer.Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateCustomerNo;
+                                                              END;
 
-                                                   CaptionML=[DEU=Bankleitzahl/BIC-Code;
-                                                              ENU=Bank Branch Code/BIC-Code];
-                                                   Description=EA }
-    { 5157842;;Check No.           ;Code20        ;CaptionML=[DEU=Schecknummer;
-                                                              ENU=Check No.];
-                                                   Description=EA }
-    { 5157843;;Original Currency Factor;Decimal   ;CaptionML=[DEU=Urspr. Währungsfaktor;
-                                                              ENU=Original Currency Factor];
-                                                   DecimalPlaces=0:15;
-                                                   MinValue=0;
-                                                   Description=PMT CC }
-    { 5157844;;Allocated Appln. Amount (LCY);Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Application Line Detail"."Amount (LCY)" WHERE (Journal Template Name=FIELD(Journal Template Name),
-                                                                                                                   Journal Batch Name=FIELD(Journal Batch Name),
-                                                                                                                   Line No.=FIELD(Line No.)));
-                                                   CaptionML=[DEU=Zugeordneter Ausgleichsbetrag (MW);
-                                                              ENU=Allocated Application Amount (LCY)];
-                                                   Description=PMT CC;
-                                                   Editable=No }
-    { 5157882;;Invoice Entrance Date;Date         ;CaptionML=[DEU=Belegeingangsdatum;
-                                                              ENU=Document Entrance Date];
-                                                   Description=TAX }
-    { 5157893;;Payment in Process  ;Boolean       ;CaptionML=[DEU=Zahlung in Bearbeitung;
-                                                              ENU=Payment in Process];
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157895;;Mandate ID          ;Code35        ;TableRelation=IF (Applied Account Type=CONST(Customer)) "Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                                                                      Account No.=FIELD(Applied Account No.))
-                                                                                                                                                      ELSE IF (Applied Account Type=CONST(Vendor)) "Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
-                                                                                                                                                                                                                                              Account No.=FIELD(Applied Account No.));
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
-    { 5157896;;PIP Account Type    ;Option        ;CaptionML=[DEU=Sachkonto Zahlung in Bearbeitung;
-                                                              ENU=Payment in Process Account];
-                                                   OptionCaptionML=[DEU=,Konto,Gegenkonto;
-                                                                    ENU=,Account,Bal. Account];
-                                                   OptionString=,Account,Bal. Account;
-                                                   Description=PMT;
-                                                   Editable=No }
-    { 5157960;;Customer Reference No.;Code35      ;CaptionML=[DEU=Kundendaten;
-                                                              ENU=Customer Reference No.];
-                                                   Description=PMT }
-    { 5232600;;IC Transaction No.  ;Integer       ;CaptionML=[DEU=IC Transaktionsnr.;
-                                                              ENU=IC Transaction No.];
-                                                   Description=FN IC;
-                                                   Editable=No }
+                                                   CaptionML=[DEU=Debitoren-ID;
+                                                              ENU=Customer Id] }
+    { 8003;   ;Applies-to Invoice Id;GUID         ;TableRelation="Sales Invoice Header".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateAppliesToInvoiceNo;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausgleichsrechnungs-ID;
+                                                              ENU=Applies-to Invoice Id] }
+    { 8004;   ;Contact Graph Id    ;Text250       ;CaptionML=[DEU=Kontakt-Graph-ID;
+                                                              ENU=Contact Graph Id] }
+    { 8005;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified DateTime] }
+    { 8006;   ;Journal Batch Id    ;GUID          ;TableRelation="Gen. Journal Batch".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateJournalBatchName;
+                                                              END;
+
+                                                   CaptionML=[DEU=Buch.-Blattname-ID;
+                                                              ENU=Journal Batch Id] }
+    { 8007;   ;Payment Method Id   ;GUID          ;TableRelation="Payment Method".Id;
+                                                   OnValidate=BEGIN
+                                                                UpdatePaymentMethodCode;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungsformkennung;
+                                                              ENU=Payment Method Id] }
   }
   KEYS
   {
@@ -2450,18 +2239,12 @@
                                                    MaintainSIFTIndex=No;
                                                    Clustered=Yes }
     {    ;Journal Template Name,Journal Batch Name,Posting Date,Document No.;
-                                                   MaintainSQLIndex=No;
-                                                   MaintainSIFTIndex=No }
-    {    ;Account Type,Account No.,Applies-to Doc. Type,Applies-to Doc. No.;
-                                                   MaintainSIFTIndex=No }
-    {    ;Document No.                            ;MaintainSQLIndex=No;
-                                                   MaintainSIFTIndex=No }
+                                                   MaintainSQLIndex=No }
+    {    ;Account Type,Account No.,Applies-to Doc. Type,Applies-to Doc. No. }
+    {    ;Document No.                            ;MaintainSQLIndex=No }
     {    ;Journal Template Name,Journal Batch Name,Account Type,Document Type;
-                                                   SumIndexFields=Amount (LCY);
-                                                   MaintainSIFTIndex=No }
+                                                   SumIndexFields=Amount (LCY) }
     {    ;Incoming Document Entry No.              }
-    {    ;ID Applied-Entry                        ;KeyGroups=EA }
-    {    ;Pmt. Import Entry No.                   ;KeyGroups=EA }
   }
   FIELDGROUPS
   {
@@ -2472,8 +2255,8 @@
       Text000@1000 : TextConst '@@@="%1=Account Type,%2=Balance Account Type";DEU=%1 oder %2 muss ein Sachkonto oder Bankkonto sein.;ENU=%1 or %2 must be a G/L Account or Bank Account.';
       Text001@1001 : TextConst 'DEU=Sie dürfen nicht %1 angeben, wenn %2 %3 ist.;ENU=You must not specify %1 when %2 is %3.';
       Text002@1002 : TextConst 'DEU=kann nicht ohne %1 spezifiziert werden;ENU=cannot be specified without %1';
-      Text003@1003 : TextConst '@@@="%1=Caption of Currency Code field, %2=Caption of table Gen Journal, %3=FromCurrencyCode, %4=ToCurrencyCode";DEU=%1 in %2 wird von %3 zu %4 geändert.\\Möchten Sie fortfahren?;ENU=The %1 in the %2 will be changed from %3 to %4.\\Do you want to continue?';
-      Text005@1005 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The update has been interrupted to respect the warning.';
+      ChangeCurrencyQst@1003 : TextConst '@@@="%1=FromCurrencyCode, %2=ToCurrencyCode";DEU=Der Währungscode in der Fibu Buch.-Blattzeile ändert sich von %1 auf %2.\\Möchten Sie fortfahren?;ENU=The Currency Code in the Gen. Journal Line will be changed from %1 to %2.\\Do you want to continue?';
+      UpdateInterruptedErr@1005 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The update has been interrupted to respect the warning.';
       Text006@1006 : TextConst 'DEU=Die Option %1 kann nur vom System intern verwendet werden.;ENU=The %1 option can only be used internally in the system.';
       Text007@1007 : TextConst '@@@="%1=Account Type,%2=Balance Account Type";DEU=%1 oder %2 muss ein Bankkonto sein.;ENU=%1 or %2 must be a bank account.';
       Text008@1008 : TextConst 'DEU=" muss 0 sein, wenn %1 %2 ist.";ENU=" must be 0 when %1 is %2."';
@@ -2490,6 +2273,7 @@
       PaymentTerms@1024 : Record 3;
       CustLedgEntry@1025 : Record 21;
       VendLedgEntry@1026 : Record 25;
+      EmplLedgEntry@1020 : Record 5222;
       GenJnlAlloc@1027 : Record 221;
       VATPostingSetup@1028 : Record 325;
       GenBusPostingGrp@1035 : Record 250;
@@ -2505,14 +2289,13 @@
       GenJnlShowCTEntries@1039 : Codeunit 16;
       CustEntrySetApplID@1044 : Codeunit 101;
       VendEntrySetApplID@1045 : Codeunit 111;
+      EmplEntrySetApplID@1029 : Codeunit 112;
       DimMgt@1046 : Codeunit 408;
       PaymentToleranceMgt@1053 : Codeunit 426;
       DeferralUtilities@1051 : Codeunit 1720;
       ApprovalsMgmt@1069 : Codeunit 1535;
       Window@1004 : Dialog;
       DeferralDocType@1050 : 'Purchase,Sales,G/L';
-      FromCurrencyCode@1048 : Code[10];
-      ToCurrencyCode@1049 : Code[10];
       CurrencyCode@1052 : Code[10];
       Text014@1054 : TextConst '@@@="%1=Caption of Table Customer, %2=Customer No, %3=Caption of field Bill-to Customer No, %4=Value of Bill-to customer no.";DEU=%1 %2 hat %3 %4.\\Möchten Sie %1 %2 in dieser Zeile verwenden?;ENU=The %1 %2 has a %3 %4.\\Do you still want to use %1 %2 in this journal line?';
       TemplateFound@1056 : Boolean;
@@ -2530,27 +2313,18 @@
       DocNoFilterErr@1047 : TextConst 'DEU=Die Belegnummern können nicht neu nummeriert werden, wenn für das Feld "Belegnr." ein Filter aktiv ist.;ENU=The document numbers cannot be renumbered while there is an active filter on the Document No. field.';
       DueDateMsg@1150 : TextConst 'DEU=Dieses Buchungsdatum verursacht eine Zahlung nach dem Fälligkeitsdatum des Ausgleichspostens.;ENU=This posting date will cause an overdue payment.';
       CalcPostDateMsg@1169 : TextConst 'DEU=Zahlungs-Buch.-Blattzeilen #1########## werden verarbeitet;ENU=Processing payment journal lines #1##########';
-      "+++OPplus+++"@5157812 : Integer;
-      OPPLicenseInfo@5157814 : Codeunit 5158000;
-      GLTools@5157805 : Codeunit 5157802;
-      OPPDimTools@5157802 : Codeunit 5157812;
-      OPPTriggerMgt@5157811 : Codeunit 5158001;
-      GLOpenEntries@5157804 : Boolean;
-      PmtTools@5157892 : Codeunit 5157892;
-      OPplusAnalysisSetup@5157815 : Record 5157882;
-      IsRepostingVAT@5157817 : Boolean;
-      RepostingVATPeriod@5157818 : ',Next period,Last period';
+      NoEntriesToVoidErr@1018 : TextConst 'DEU=Es sind keine zu stornierenden Posten vorhanden.;ENU=There are no entries to void.';
+      OnlyLocalCurrencyForEmployeeErr@1030 : TextConst 'DEU=Der Wert des Felds "Währungscode" muss leer sein. Fibu Buch.-Blattzeilen in Fremdwährung werden für Mitarbeiterkontentypen nicht unterstützt.;ENU=The value of the Currency Code field must be empty. General journal lines in foreign currency are not supported for employee account type.';
 
+    [External]
     PROCEDURE EmptyLine@5() : Boolean;
     BEGIN
       EXIT(
         ("Account No." = '') AND (Amount = 0) AND
-      // gbedv OPP ------------------------------------------------- BEGIN
-        ("Posting Payment Discount Amt." = 0) AND
-      // gbedv OPP ------------------------------------------------- END
         (("Bal. Account No." = '') OR NOT "System-Created Entry"));
     END;
 
+    [External]
     PROCEDURE UpdateLineBalance@2();
     BEGIN
       IF ((Amount > 0) AND (NOT Correction)) OR
@@ -2558,10 +2332,11 @@
       THEN BEGIN
         "Debit Amount" := Amount;
         "Credit Amount" := 0
-      END ELSE BEGIN
-        "Debit Amount" := 0;
-        "Credit Amount" := -Amount;
-      END;
+      END ELSE
+        IF Amount <> 0 THEN BEGIN
+          "Debit Amount" := 0;
+          "Credit Amount" := -Amount;
+        END;
       IF "Currency Code" = '' THEN
         "Amount (LCY)" := Amount;
       CASE TRUE OF
@@ -2582,6 +2357,7 @@
         VALIDATE("Deferral Code");
     END;
 
+    [External]
     PROCEDURE SetUpNewLine@9(LastGenJnlLine@1000 : Record 81;Balance@1001 : Decimal;BottomLine@1002 : Boolean);
     BEGIN
       GenJnlTemplate.GET("Journal Template Name");
@@ -2622,32 +2398,21 @@
       "Reason Code" := GenJnlBatch."Reason Code";
       "Posting No. Series" := GenJnlBatch."Posting No. Series";
       "Bal. Account Type" := GenJnlBatch."Bal. Account Type";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF (("Source Type" = "Source Type"::Vendor) OR
-          ("Account Type" = "Account Type"::Vendor) OR
-          ("Bal. Account Type" = "Bal. Account Type"::Vendor)) AND
-         ("Document Type" IN ["Document Type"::"Credit Memo","Document Type"::Invoice])
-      THEN
-        OPPTriggerMgt.OnValidatePostingDate("Invoice Entrance Date","Posting Date");
-      // gbedv OPP ------------------------------------------------- END
       IF ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Fixed Asset"]) AND
          ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Fixed Asset"])
       THEN
         "Account Type" := "Account Type"::"G/L Account";
       VALIDATE("Bal. Account No.",GenJnlBatch."Bal. Account No.");
       Description := '';
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF ("Account No." <> '') AND (Amount <> 0) THEN
-        "Pmt. Import Entry No." := LastGenJnlLine."Pmt. Import Entry No.";
-      IF "Pmt. Import Entry No." <> 0 THEN BEGIN
-        "Document No." := LastGenJnlLine."Document No.";
-        Description := LastGenJnlLine.Description;
-      END;
-      // gbedv OPP ------------------------------------------------- END
       IF GenJnlBatch."Suggest Balancing Amount" THEN
         SuggestBalancingAmount(LastGenJnlLine,BottomLine);
+
+      UpdateJournalBatchID;
+
+      OnAfterSetupNewLine(Rec,GenJnlTemplate,GenJnlBatch,LastGenJnlLine,Balance,BottomLine);
     END;
 
+    [External]
     PROCEDURE InitNewLine@94(PostingDate@1000 : Date;DocumentDate@1001 : Date;PostingDescription@1002 : Text[50];ShortcutDim1Code@1003 : Code[20];ShortcutDim2Code@1004 : Code[20];DimSetID@1005 : Integer;ReasonCode@1006 : Code[10]);
     BEGIN
       INIT;
@@ -2660,6 +2425,7 @@
       "Reason Code" := ReasonCode;
     END;
 
+    [External]
     PROCEDURE CheckDocNoOnLines@78();
     VAR
       GenJnlBatch@1002 : Record 232;
@@ -2681,7 +2447,8 @@
       UNTIL GenJnlLine.NEXT = 0;
     END;
 
-    PROCEDURE CheckDocNoBasedOnNoSeries@74(LastDocNo@1002 : Code[20];NoSeriesCode@1000 : Code[10];VAR NoSeriesMgtInstance@1001 : Codeunit 396);
+    [External]
+    PROCEDURE CheckDocNoBasedOnNoSeries@74(LastDocNo@1002 : Code[20];NoSeriesCode@1000 : Code[20];VAR NoSeriesMgtInstance@1001 : Codeunit 396);
     BEGIN
       IF NoSeriesCode = '' THEN
         EXIT;
@@ -2690,6 +2457,7 @@
         TESTFIELD("Document No.",NoSeriesMgtInstance.GetNextNo(NoSeriesCode,"Posting Date",FALSE));
     END;
 
+    [External]
     PROCEDURE RenumberDocumentNo@68();
     VAR
       GenJnlLine2@1006 : Record 81;
@@ -2843,6 +2611,7 @@
       EXIT("Currency Code" <> '');
     END;
 
+    [External]
     PROCEDURE SetCurrencyFactor@130(CurrencyCode@1000 : Code[10];CurrencyFactor@1001 : Decimal);
     BEGIN
       "Currency Code" := CurrencyCode;
@@ -2873,6 +2642,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE UpdateSource@6();
     VAR
       SourceExists1@1000 : Boolean;
@@ -2896,10 +2666,6 @@
           "Source No." := '';
         END;
       END;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsBasics THEN
-        GLTools.SetApplicationStatus(Rec);
-      // gbedv OPP ------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckGLAcc@7(GLAcc@1000 : Record 15);
@@ -2926,6 +2692,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetFAAddCurrExchRate@8();
     VAR
       DeprBook@1000 : Record 5611;
@@ -2970,6 +2737,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetShowCurrencyCode@10(CurrencyCode@1000 : Code[10]) : Code[10];
     BEGIN
       IF CurrencyCode <> '' THEN
@@ -2978,16 +2746,14 @@
       EXIT(Text009);
     END;
 
+    [External]
     PROCEDURE ClearCustVendApplnEntry@11();
     VAR
       TempCustLedgEntry@1000 : TEMPORARY Record 21;
       TempVendLedgEntry@1001 : TEMPORARY Record 25;
-      AccType@1004 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
+      TempEmplLedgEntry@1002 : TEMPORARY Record 5222;
+      AccType@1004 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
       AccNo@1005 : Code[20];
-      "+++OPplus+++"@5157805 : Integer;
-      GLOpenEntry@5157802 : Record 17;
-      GLOpenEntriesTools@5157804 : Codeunit 5157852;
-      TempGLEntry@5157807 : Record 17;
     BEGIN
       GetAccTypeAndNo(Rec,AccType,AccNo);
       CASE AccType OF
@@ -3017,22 +2783,19 @@
                 ClearVendApplnEntryFields;
                 CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
               END;
-        // gbedv GLOE --------------------------------------------------- BEGIN
-        AccType::"G/L Account",AccType::"Bank Account":
-          IF OPPLicenseInfo.IsGLOE THEN BEGIN
-            IF "Applied Account No." <> '' THEN BEGIN
-              IF xRec."Applies-to ID" <> '' THEN BEGIN
-                GLOpenEntry.RESET;
-                GLOpenEntry.SETCURRENTKEY("G/L Account No.",Open);
-                GLOpenEntry.SETRANGE("G/L Account No.","Applied Account No.");
-                GLOpenEntry.SETRANGE(Open,TRUE);
-                GLOpenEntry.SETRANGE("Applies-to ID",xRec."Applies-to ID");
-                IF GLOpenEntry.FINDFIRST THEN
-                  GLOpenEntriesTools.SetApplId(GLOpenEntry,TempGLEntry,0,'');
+        AccType::Employee:
+          IF xRec."Applies-to ID" <> '' THEN BEGIN
+            IF FindFirstEmplLedgEntryWithAppliesToID(AccNo,xRec."Applies-to ID") THEN BEGIN
+              ClearEmplApplnEntryFields;
+              TempEmplLedgEntry.DELETEALL;
+              EmplEntrySetApplID.SetApplId(EmplLedgEntry,TempEmplLedgEntry,'');
+            END
+          END ELSE
+            IF xRec."Applies-to Doc. No." <> '' THEN
+              IF FindFirstEmplLedgEntryWithAppliesToDocNo(AccNo,xRec."Applies-to Doc. No.") THEN BEGIN
+                ClearEmplApplnEntryFields;
+                CODEUNIT.RUN(CODEUNIT::"Empl. Entry-Edit",EmplLedgEntry);
               END;
-            END;
-          END;
-        // gbedv GLOE --------------------------------------------------- END
       END;
     END;
 
@@ -3050,6 +2813,12 @@
       VendLedgEntry."Amount to Apply" := 0;
     END;
 
+    LOCAL PROCEDURE ClearEmplApplnEntryFields@193();
+    BEGIN
+      EmplLedgEntry."Amount to Apply" := 0;
+    END;
+
+    [External]
     PROCEDURE CheckFixedCurrency@12() : Boolean;
     VAR
       CurrExchRate@1000 : Record 330;
@@ -3079,6 +2848,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE CreateDim@13(Type1@1000 : Integer;No1@1001 : Code[20];Type2@1002 : Integer;No2@1003 : Code[20];Type3@1004 : Integer;No3@1005 : Code[20];Type4@1006 : Integer;No4@1007 : Code[20];Type5@1008 : Integer;No5@1009 : Code[20]);
     VAR
       TableID@1010 : ARRAY [10] OF Integer;
@@ -3094,19 +2864,23 @@
       No[4] := No4;
       TableID[5] := Type5;
       No[5] := No5;
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+
       "Shortcut Dimension 1 Code" := '';
       "Shortcut Dimension 2 Code" := '';
       "Dimension Set ID" :=
-        DimMgt.GetDefaultDimID(
-          TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+        DimMgt.GetRecDefaultDimID(
+          Rec,CurrFieldNo,TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
     END;
 
+    [External]
     PROCEDURE ValidateShortcutDimCode@14(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       TESTFIELD("Check Printed",FALSE);
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE LookupShortcutDimCode@18(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     BEGIN
       TESTFIELD("Check Printed",FALSE);
@@ -3114,11 +2888,13 @@
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     END;
 
+    [External]
     PROCEDURE ShowShortcutDimCode@15(VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     BEGIN
       DimMgt.GetShortcutDimensions("Dimension Set ID",ShortcutDimCode);
     END;
 
+    [External]
     PROCEDURE ShowDimensions@26();
     BEGIN
       "Dimension Set ID" :=
@@ -3127,9 +2903,10 @@
           "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
     END;
 
+    [External]
     PROCEDURE GetFAVATSetup@17();
     VAR
-      LocalGlAcc@1000 : Record 15;
+      LocalGLAcc@1000 : Record 15;
       FAPostingGr@1001 : Record 5606;
       FABalAcc@1002 : Boolean;
     BEGIN
@@ -3150,49 +2927,43 @@
         "Bal. Tax Group Code" := '';
         VALIDATE("Bal. VAT Prod. Posting Group");
       END;
-      IF NOT GenJnlBatch.GET("Journal Template Name","Journal Batch Name") OR
-         GenJnlBatch."Copy VAT Setup to Jnl. Lines"
-      THEN
+      IF "Copy VAT Setup to Jnl. Lines" THEN
         IF (("FA Posting Type" = "FA Posting Type"::"Acquisition Cost") OR
             ("FA Posting Type" = "FA Posting Type"::Disposal) OR
             ("FA Posting Type" = "FA Posting Type"::Maintenance)) AND
            ("Posting Group" <> '')
         THEN
           IF FAPostingGr.GET("Posting Group") THEN BEGIN
-            IF "FA Posting Type" = "FA Posting Type"::"Acquisition Cost" THEN BEGIN
-              FAPostingGr.TESTFIELD("Acquisition Cost Account");
-              LocalGlAcc.GET(FAPostingGr."Acquisition Cost Account");
+            CASE "FA Posting Type" OF
+              "FA Posting Type"::"Acquisition Cost":
+                LocalGLAcc.GET(FAPostingGr.GetAcquisitionCostAccount);
+              "FA Posting Type"::Disposal:
+                LocalGLAcc.GET(FAPostingGr.GetAcquisitionCostAccountOnDisposal);
+              "FA Posting Type"::Maintenance:
+                LocalGLAcc.GET(FAPostingGr.GetMaintenanceExpenseAccount);
             END;
-            IF "FA Posting Type" = "FA Posting Type"::Disposal THEN BEGIN
-              FAPostingGr.TESTFIELD("Acq. Cost Acc. on Disposal");
-              LocalGlAcc.GET(FAPostingGr."Acq. Cost Acc. on Disposal");
-            END;
-            IF "FA Posting Type" = "FA Posting Type"::Maintenance THEN BEGIN
-              FAPostingGr.TESTFIELD("Maintenance Expense Account");
-              LocalGlAcc.GET(FAPostingGr."Maintenance Expense Account");
-            END;
-            LocalGlAcc.CheckGLAcc;
+            LocalGLAcc.CheckGLAcc;
             IF NOT FABalAcc THEN BEGIN
-              "Gen. Posting Type" := LocalGlAcc."Gen. Posting Type";
-              "Gen. Bus. Posting Group" := LocalGlAcc."Gen. Bus. Posting Group";
-              "Gen. Prod. Posting Group" := LocalGlAcc."Gen. Prod. Posting Group";
-              "VAT Bus. Posting Group" := LocalGlAcc."VAT Bus. Posting Group";
-              "VAT Prod. Posting Group" := LocalGlAcc."VAT Prod. Posting Group";
-              "Tax Group Code" := LocalGlAcc."Tax Group Code";
+              "Gen. Posting Type" := LocalGLAcc."Gen. Posting Type";
+              "Gen. Bus. Posting Group" := LocalGLAcc."Gen. Bus. Posting Group";
+              "Gen. Prod. Posting Group" := LocalGLAcc."Gen. Prod. Posting Group";
+              "VAT Bus. Posting Group" := LocalGLAcc."VAT Bus. Posting Group";
+              "VAT Prod. Posting Group" := LocalGLAcc."VAT Prod. Posting Group";
+              "Tax Group Code" := LocalGLAcc."Tax Group Code";
               VALIDATE("VAT Prod. Posting Group");
             END ELSE BEGIN;
-              "Bal. Gen. Posting Type" := LocalGlAcc."Gen. Posting Type";
-              "Bal. Gen. Bus. Posting Group" := LocalGlAcc."Gen. Bus. Posting Group";
-              "Bal. Gen. Prod. Posting Group" := LocalGlAcc."Gen. Prod. Posting Group";
-              "Bal. VAT Bus. Posting Group" := LocalGlAcc."VAT Bus. Posting Group";
-              "Bal. VAT Prod. Posting Group" := LocalGlAcc."VAT Prod. Posting Group";
-              "Bal. Tax Group Code" := LocalGlAcc."Tax Group Code";
+              "Bal. Gen. Posting Type" := LocalGLAcc."Gen. Posting Type";
+              "Bal. Gen. Bus. Posting Group" := LocalGLAcc."Gen. Bus. Posting Group";
+              "Bal. Gen. Prod. Posting Group" := LocalGLAcc."Gen. Prod. Posting Group";
+              "Bal. VAT Bus. Posting Group" := LocalGLAcc."VAT Bus. Posting Group";
+              "Bal. VAT Prod. Posting Group" := LocalGLAcc."VAT Prod. Posting Group";
+              "Bal. Tax Group Code" := LocalGLAcc."Tax Group Code";
               VALIDATE("Bal. VAT Prod. Posting Group");
             END;
           END;
     END;
 
-    LOCAL PROCEDURE GetFADeprBook@114();
+    LOCAL PROCEDURE GetFADeprBook@114(FANo@1003 : Code[20]);
     VAR
       FASetup@1000 : Record 5603;
       FADeprBook@1001 : Record 5612;
@@ -3201,13 +2972,13 @@
       IF "Depreciation Book Code" = '' THEN BEGIN
         FASetup.GET;
 
-        DefaultFADeprBook.SETRANGE("FA No.","Account No.");
+        DefaultFADeprBook.SETRANGE("FA No.",FANo);
         DefaultFADeprBook.SETRANGE("Default FA Depreciation Book",TRUE);
 
         CASE TRUE OF
           DefaultFADeprBook.FINDFIRST:
             "Depreciation Book Code" := DefaultFADeprBook."Depreciation Book Code";
-          FADeprBook.GET("Account No.",FASetup."Default Depr. Book"):
+          FADeprBook.GET(FANo,FASetup."Default Depr. Book"):
             "Depreciation Book Code" := FASetup."Default Depr. Book";
           ELSE
             "Depreciation Book Code" := '';
@@ -3215,11 +2986,12 @@
       END;
 
       IF "Depreciation Book Code" <> '' THEN BEGIN
-        FADeprBook.GET("Account No.","Depreciation Book Code");
+        FADeprBook.GET(FANo,"Depreciation Book Code");
         "Posting Group" := FADeprBook."FA Posting Group";
       END;
     END;
 
+    [External]
     PROCEDURE GetTemplate@16();
     BEGIN
       IF NOT TemplateFound THEN
@@ -3238,6 +3010,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE LookUpAppliesToDocCust@35(AccNo@1000 : Code[20]);
     VAR
       ApplyCustEntries@1002 : Page 232;
@@ -3287,23 +3060,10 @@
         "Applies-to Doc. Type" := CustLedgEntry."Document Type";
         "Applies-to Doc. No." := CustLedgEntry."Document No.";
         "Applies-to ID" := '';
-        // gbedv OPP ------------------------------------------------- BEGIN
-        IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) AND
-           OPPLicenseInfo.IsBasics
-        THEN BEGIN
-          "ID Applied-Entry" := CustLedgEntry."Entry No.";
-          IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlCust(Rec,CustLedgEntry,0,FALSE) THEN
-            "Posting Payment Discount Amt." := -CustLedgEntry."Remaining Pmt. Disc. Possible";
-          // turn the discount amount if necessary
-          IF "Applied Account Type" = "Bal. Account Type" THEN
-            "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
-          GLTools.SetApplicationStatus(Rec);
-          GLTools.DeleteAppLineDetails(Rec);
-        END;
-        // gbedv OPP ------------------------------------------------- END
       END;
     END;
 
+    [Internal]
     PROCEDURE LookUpAppliesToDocVend@36(AccNo@1000 : Code[20]);
     VAR
       ApplyVendEntries@1001 : Page 233;
@@ -3358,90 +3118,151 @@
         "Applies-to Doc. Type" := VendLedgEntry."Document Type";
         "Applies-to Doc. No." := VendLedgEntry."Document No.";
         "Applies-to ID" := '';
-        // gbedv OPP ------------------------------------------------- BEGIN
-        IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) AND
-           OPPLicenseInfo.IsBasics
-        THEN BEGIN
-          "ID Applied-Entry" := VendLedgEntry."Entry No.";
-          IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(Rec,VendLedgEntry,0,FALSE) THEN
-            "Posting Payment Discount Amt." := -VendLedgEntry."Remaining Pmt. Disc. Possible";
-          // turn the discount amount if necessary
-          IF "Applied Account Type" = "Bal. Account Type" THEN
-            "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
-          GLTools.SetApplicationStatus(Rec);
-          GLTools.DeleteAppLineDetails(Rec);
-        END;
-        // gbedv OPP ------------------------------------------------- END
       END;
     END;
 
-    PROCEDURE SetApplyToAmount@20();
+    [Internal]
+    PROCEDURE LookUpAppliesToDocEmpl@171(AccNo@1000 : Code[20]);
+    VAR
+      ApplyEmplEntries@1001 : Page 234;
     BEGIN
-      IF "Account Type" = "Account Type"::Customer THEN BEGIN
-        CustLedgEntry.SETCURRENTKEY("Document No.");
-        CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-        CustLedgEntry.SETRANGE("Customer No.","Account No.");
-        CustLedgEntry.SETRANGE(Open,TRUE);
-        IF CustLedgEntry.FIND('-') THEN
-          IF CustLedgEntry."Amount to Apply" = 0 THEN BEGIN
-            CustLedgEntry.CALCFIELDS("Remaining Amount");
-            CustLedgEntry."Amount to Apply" := CustLedgEntry."Remaining Amount";
-            CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
-          END;
-      END ELSE
-        IF "Account Type" = "Account Type"::Vendor THEN BEGIN
-          VendLedgEntry.SETCURRENTKEY("Document No.");
-          VendLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
-          VendLedgEntry.SETRANGE("Vendor No.","Account No.");
-          VendLedgEntry.SETRANGE(Open,TRUE);
-          IF VendLedgEntry.FIND('-') THEN
-            IF VendLedgEntry."Amount to Apply" = 0 THEN  BEGIN
-              VendLedgEntry.CALCFIELDS("Remaining Amount");
-              VendLedgEntry."Amount to Apply" := VendLedgEntry."Remaining Amount";
-              CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
-            END;
+      CLEAR(EmplLedgEntry);
+      EmplLedgEntry.SETCURRENTKEY("Employee No.",Open,Positive);
+      IF AccNo <> '' THEN
+        EmplLedgEntry.SETRANGE("Employee No.",AccNo);
+      EmplLedgEntry.SETRANGE(Open,TRUE);
+      IF "Applies-to Doc. No." <> '' THEN BEGIN
+        EmplLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+        EmplLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+        IF EmplLedgEntry.ISEMPTY THEN BEGIN
+          EmplLedgEntry.SETRANGE("Document Type");
+          EmplLedgEntry.SETRANGE("Document No.");
         END;
+      END;
+      IF "Applies-to ID" <> '' THEN BEGIN
+        EmplLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
+        IF EmplLedgEntry.ISEMPTY THEN
+          EmplLedgEntry.SETRANGE("Applies-to ID");
+      END;
+      IF "Applies-to Doc. Type" <> "Applies-to Doc. Type"::" " THEN BEGIN
+        EmplLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+        IF EmplLedgEntry.ISEMPTY THEN
+          EmplLedgEntry.SETRANGE("Document Type");
+      END;
+      IF  "Applies-to Doc. No." <> '' THEN BEGIN
+        EmplLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+        IF EmplLedgEntry.ISEMPTY THEN
+          EmplLedgEntry.SETRANGE("Document No.");
+      END;
+      IF Amount <> 0 THEN BEGIN
+        EmplLedgEntry.SETRANGE(Positive,Amount < 0);
+        IF EmplLedgEntry.ISEMPTY THEN;
+        EmplLedgEntry.SETRANGE(Positive);
+      END;
+      ApplyEmplEntries.SetGenJnlLine(Rec,GenJnlLine.FIELDNO("Applies-to Doc. No."));
+      ApplyEmplEntries.SETTABLEVIEW(EmplLedgEntry);
+      ApplyEmplEntries.SETRECORD(EmplLedgEntry);
+      ApplyEmplEntries.LOOKUPMODE(TRUE);
+      IF ApplyEmplEntries.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        ApplyEmplEntries.GETRECORD(EmplLedgEntry);
+        IF AccNo = '' THEN BEGIN
+          AccNo := EmplLedgEntry."Employee No.";
+          IF "Bal. Account Type" = "Bal. Account Type"::Employee THEN
+            VALIDATE("Bal. Account No.",AccNo)
+          ELSE
+            VALIDATE("Account No.",AccNo);
+        END;
+        SetAmountWithEmplLedgEntry;
+        "Applies-to Doc. Type" := EmplLedgEntry."Document Type";
+        "Applies-to Doc. No." := EmplLedgEntry."Document No.";
+        "Applies-to ID" := '';
+      END;
     END;
 
+    [External]
+    PROCEDURE SetApplyToAmount@20();
+    BEGIN
+      CASE "Account Type" OF
+        "Account Type"::Customer:
+          BEGIN
+            CustLedgEntry.SETCURRENTKEY("Document No.");
+            CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+            CustLedgEntry.SETRANGE("Customer No.","Account No.");
+            CustLedgEntry.SETRANGE(Open,TRUE);
+            IF CustLedgEntry.FIND('-') THEN
+              IF CustLedgEntry."Amount to Apply" = 0 THEN BEGIN
+                CustLedgEntry.CALCFIELDS("Remaining Amount");
+                CustLedgEntry."Amount to Apply" := CustLedgEntry."Remaining Amount";
+                CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
+              END;
+          END;
+        "Account Type"::Vendor:
+          BEGIN
+            VendLedgEntry.SETCURRENTKEY("Document No.");
+            VendLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+            VendLedgEntry.SETRANGE("Vendor No.","Account No.");
+            VendLedgEntry.SETRANGE(Open,TRUE);
+            IF VendLedgEntry.FIND('-') THEN
+              IF VendLedgEntry."Amount to Apply" = 0 THEN  BEGIN
+                VendLedgEntry.CALCFIELDS("Remaining Amount");
+                VendLedgEntry."Amount to Apply" := VendLedgEntry."Remaining Amount";
+                CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+              END;
+          END;
+        "Account Type"::Employee:
+          BEGIN
+            EmplLedgEntry.SETCURRENTKEY("Document No.");
+            EmplLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+            EmplLedgEntry.SETRANGE("Employee No.","Account No.");
+            EmplLedgEntry.SETRANGE(Open,TRUE);
+            IF EmplLedgEntry.FIND('-') THEN
+              IF EmplLedgEntry."Amount to Apply" = 0 THEN BEGIN
+                EmplLedgEntry.CALCFIELDS("Remaining Amount");
+                EmplLedgEntry."Amount to Apply" := EmplLedgEntry."Remaining Amount";
+                CODEUNIT.RUN(CODEUNIT::"Empl. Entry-Edit",EmplLedgEntry);
+              END;
+          END;
+      END;
+    END;
+
+    [External]
     PROCEDURE ValidateApplyRequirements@21(TempGenJnlLine@1000 : TEMPORARY Record 81);
     BEGIN
       IF (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Customer) OR
+         (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Vendor) OR
          (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Vendor)
       THEN
         CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line",TempGenJnlLine);
 
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT (OPPTriggerMgt.IsPaymentAllowed(TempGenJnlLine)) THEN
-      // gbedv OPP ------------------------------------------------- END
-      IF TempGenJnlLine."Account Type" = TempGenJnlLine."Account Type"::Customer THEN BEGIN
-        IF TempGenJnlLine."Applies-to ID" <> '' THEN BEGIN
-          CustLedgEntry.SETCURRENTKEY("Customer No.","Applies-to ID",Open);
-          CustLedgEntry.SETRANGE("Customer No.",TempGenJnlLine."Account No.");
-          CustLedgEntry.SETRANGE("Applies-to ID",TempGenJnlLine."Applies-to ID");
-          CustLedgEntry.SETRANGE(Open,TRUE);
-          IF CustLedgEntry.FIND('-') THEN
-            REPEAT
-              IF TempGenJnlLine."Posting Date" < CustLedgEntry."Posting Date" THEN
-                ERROR(
-                  Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
-                  CustLedgEntry."Document Type",CustLedgEntry."Document No.");
-            UNTIL CustLedgEntry.NEXT = 0;
-        END ELSE
-          IF TempGenJnlLine."Applies-to Doc. No." <> '' THEN BEGIN
-            CustLedgEntry.SETCURRENTKEY("Document No.");
-            CustLedgEntry.SETRANGE("Document No.",TempGenJnlLine."Applies-to Doc. No.");
-            IF TempGenJnlLine."Applies-to Doc. Type" <> TempGenJnlLine."Applies-to Doc. Type"::" " THEN
-              CustLedgEntry.SETRANGE("Document Type",TempGenJnlLine."Applies-to Doc. Type");
+      CASE TempGenJnlLine."Account Type" OF
+        TempGenJnlLine."Account Type"::Customer:
+          IF TempGenJnlLine."Applies-to ID" <> '' THEN BEGIN
+            CustLedgEntry.SETCURRENTKEY("Customer No.","Applies-to ID",Open);
             CustLedgEntry.SETRANGE("Customer No.",TempGenJnlLine."Account No.");
+            CustLedgEntry.SETRANGE("Applies-to ID",TempGenJnlLine."Applies-to ID");
             CustLedgEntry.SETRANGE(Open,TRUE);
             IF CustLedgEntry.FIND('-') THEN
-              IF TempGenJnlLine."Posting Date" < CustLedgEntry."Posting Date" THEN
-                ERROR(
-                  Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
-                  CustLedgEntry."Document Type",CustLedgEntry."Document No.");
-          END;
-      END ELSE
-        IF TempGenJnlLine."Account Type" = TempGenJnlLine."Account Type"::Vendor THEN
+              REPEAT
+                IF TempGenJnlLine."Posting Date" < CustLedgEntry."Posting Date" THEN
+                  ERROR(
+                    Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
+                    CustLedgEntry."Document Type",CustLedgEntry."Document No.");
+              UNTIL CustLedgEntry.NEXT = 0;
+          END ELSE
+            IF TempGenJnlLine."Applies-to Doc. No." <> '' THEN BEGIN
+              CustLedgEntry.SETCURRENTKEY("Document No.");
+              CustLedgEntry.SETRANGE("Document No.",TempGenJnlLine."Applies-to Doc. No.");
+              IF TempGenJnlLine."Applies-to Doc. Type" <> TempGenJnlLine."Applies-to Doc. Type"::" " THEN
+                CustLedgEntry.SETRANGE("Document Type",TempGenJnlLine."Applies-to Doc. Type");
+              CustLedgEntry.SETRANGE("Customer No.",TempGenJnlLine."Account No.");
+              CustLedgEntry.SETRANGE(Open,TRUE);
+              IF CustLedgEntry.FIND('-') THEN
+                IF TempGenJnlLine."Posting Date" < CustLedgEntry."Posting Date" THEN
+                  ERROR(
+                    Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
+                    CustLedgEntry."Document Type",CustLedgEntry."Document No.");
+            END;
+        TempGenJnlLine."Account Type"::Vendor:
           IF TempGenJnlLine."Applies-to ID" <> '' THEN BEGIN
             VendLedgEntry.SETCURRENTKEY("Vendor No.","Applies-to ID",Open);
             VendLedgEntry.SETRANGE("Vendor No.",TempGenJnlLine."Account No.");
@@ -3469,6 +3290,35 @@
                     Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
                     VendLedgEntry."Document Type",VendLedgEntry."Document No.");
             END;
+        TempGenJnlLine."Account Type"::Employee:
+          IF TempGenJnlLine."Applies-to ID" <> '' THEN BEGIN
+            EmplLedgEntry.SETCURRENTKEY("Employee No.","Applies-to ID",Open);
+            EmplLedgEntry.SETRANGE("Employee No.",TempGenJnlLine."Account No.");
+            EmplLedgEntry.SETRANGE("Applies-to ID",TempGenJnlLine."Applies-to ID");
+            EmplLedgEntry.SETRANGE(Open,TRUE);
+            REPEAT
+              IF TempGenJnlLine."Posting Date" < EmplLedgEntry."Posting Date" THEN
+                ERROR(
+                  Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
+                  EmplLedgEntry."Document Type",EmplLedgEntry."Document No.");
+            UNTIL EmplLedgEntry.NEXT = 0;
+            IF EmplLedgEntry.FIND('-') THEN
+              ;
+          END ELSE
+            IF TempGenJnlLine."Applies-to Doc. No." <> '' THEN BEGIN
+              EmplLedgEntry.SETCURRENTKEY("Document No.");
+              EmplLedgEntry.SETRANGE("Document No.",TempGenJnlLine."Applies-to Doc. No.");
+              IF TempGenJnlLine."Applies-to Doc. Type" <> EmplLedgEntry."Applies-to Doc. Type"::" " THEN
+                EmplLedgEntry.SETRANGE("Document Type",TempGenJnlLine."Applies-to Doc. Type");
+              EmplLedgEntry.SETRANGE("Employee No.",TempGenJnlLine."Account No.");
+              EmplLedgEntry.SETRANGE(Open,TRUE);
+              IF EmplLedgEntry.FIND('-') THEN
+                IF TempGenJnlLine."Posting Date" < EmplLedgEntry."Posting Date" THEN
+                  ERROR(
+                    Text015,TempGenJnlLine."Document Type",TempGenJnlLine."Document No.",
+                    EmplLedgEntry."Document Type",EmplLedgEntry."Document No.");
+            END;
+      END;
     END;
 
     LOCAL PROCEDURE UpdateCountryCodeAndVATRegNo@25(No@1000 : Code[20]);
@@ -3499,15 +3349,19 @@
       END;
     END;
 
+    [External]
     PROCEDURE JobTaskIsSet@28() : Boolean;
     BEGIN
       EXIT(("Job No." <> '') AND ("Job Task No." <> '') AND ("Account Type" = "Account Type"::"G/L Account"));
     END;
 
+    [Internal]
     PROCEDURE CreateTempJobJnlLine@27();
     VAR
       TmpJobJnlOverallCurrencyFactor@1001 : Decimal;
     BEGIN
+      OnBeforeCreateTempJobJnlLine(TempJobJnlLine,Rec,xRec,CurrFieldNo);
+
       TESTFIELD("Posting Date");
       CLEAR(TempJobJnlLine);
       TempJobJnlLine.DontCheckStdCost;
@@ -3556,8 +3410,11 @@
         TempJobJnlLine."Line Discount Amount" := xRec."Job Line Discount Amount";
         TempJobJnlLine.VALIDATE("Unit Price");
       END;
+
+      OnAfterCreateTempJobJnlLine(TempJobJnlLine,Rec,xRec,CurrFieldNo);
     END;
 
+    [External]
     PROCEDURE UpdatePricesFromJobJnlLine@22();
     BEGIN
       "Job Unit Price" := TempJobJnlLine."Unit Price";
@@ -3574,8 +3431,11 @@
       "Job Line Disc. Amount (LCY)" := TempJobJnlLine."Line Discount Amount (LCY)";
       "Job Unit Cost (LCY)" := TempJobJnlLine."Unit Cost (LCY)";
       "Job Total Cost (LCY)" := TempJobJnlLine."Total Cost (LCY)";
+
+      OnAfterUpdatePricesFromJobJnlLine(Rec,TempJobJnlLine);
     END;
 
+    [External]
     PROCEDURE SetHideValidation@23(NewHideValidationDialog@1000 : Boolean);
     BEGIN
       HideValidationDialog := NewHideValidationDialog;
@@ -3596,6 +3456,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsApplied@30() : Boolean;
     BEGIN
       IF "Applies-to Doc. No." <> '' THEN
@@ -3605,6 +3466,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE DataCaption@29() : Text[250];
     VAR
       GenJnlBatch@1000 : Record 232;
@@ -3649,6 +3511,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetCustLedgerEntry@33();
     BEGIN
       IF ("Account Type" = "Account Type"::Customer) AND ("Account No." = '') AND
@@ -3671,27 +3534,11 @@
         ELSE
           Amount := -CustLedgEntry."Remaining Amount";
 
-        IF "Currency Code" <> CustLedgEntry."Currency Code" THEN BEGIN
-          FromCurrencyCode := GetShowCurrencyCode("Currency Code");
-          ToCurrencyCode := GetShowCurrencyCode(CustLedgEntry."Currency Code");
-          IF NOT
-             CONFIRM(
-               STRSUBSTNO(Text003,FIELDCAPTION("Currency Code"),TABLECAPTION,FromCurrencyCode,ToCurrencyCode),
-               TRUE)
-          THEN
-            ERROR(Text005);
-          VALIDATE("Currency Code",CustLedgEntry."Currency Code");
-        END;
+        IF "Currency Code" <> CustLedgEntry."Currency Code" THEN
+          UpdateCurrencyCode(CustLedgEntry."Currency Code");
 
-        "Document Type" := "Document Type"::Payment;
-        "Applies-to Doc. Type" := CustLedgEntry."Document Type";
-        "Applies-to Doc. No." := CustLedgEntry."Document No.";
-        "Applies-to ID" := '';
-        IF ("Applies-to Doc. Type" = "Applies-to Doc. Type"::Invoice) AND
-           ("Document Type" = "Document Type"::Payment)
-        THEN
-          "External Document No." := CustLedgEntry."External Document No.";
-        "Bal. Account Type" := "Bal. Account Type"::"G/L Account";
+        SetAppliesToFields(
+          CustLedgEntry."Document Type",CustLedgEntry."Document No.",CustLedgEntry."External Document No.");
 
         GenJnlBatch.GET("Journal Template Name","Journal Batch Name");
         IF GenJnlBatch."Bal. Account No." <> '' THEN BEGIN
@@ -3699,24 +3546,10 @@
           VALIDATE("Bal. Account No.",GenJnlBatch."Bal. Account No.");
         END ELSE
           VALIDATE(Amount);
-        // gbedv OPP ------------------------------------------------- BEGIN
-        IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) AND
-           OPPLicenseInfo.IsBasics
-        THEN BEGIN
-          "ID Applied-Entry" := CustLedgEntry."Entry No.";
-          IF "Posting Date" >= CustLedgEntry."Posting Date" THEN BEGIN
-            IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlCust(Rec,CustLedgEntry,0,FALSE) THEN
-              "Posting Payment Discount Amt." := -CustLedgEntry."Remaining Pmt. Disc. Possible";
-            // turn the discount amount if necessary
-            IF "Applied Account Type" = "Bal. Account Type" THEN
-              "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
-          END ELSE
-            VALIDATE(Amount,-CustLedgEntry."Remaining Amount");
-        END;
-        // gbedv OPP ------------------------------------------------- END
       END;
     END;
 
+    [External]
     PROCEDURE GetVendLedgerEntry@37();
     BEGIN
       IF ("Account Type" = "Account Type"::Vendor) AND ("Account No." = '') AND
@@ -3736,27 +3569,11 @@
         ELSE
           Amount := -VendLedgEntry."Remaining Amount";
 
-        IF "Currency Code" <> VendLedgEntry."Currency Code" THEN BEGIN
-          FromCurrencyCode := GetShowCurrencyCode("Currency Code");
-          ToCurrencyCode := GetShowCurrencyCode(VendLedgEntry."Currency Code");
-          IF NOT
-             CONFIRM(
-               STRSUBSTNO(Text003,FIELDCAPTION("Currency Code"),TABLECAPTION,FromCurrencyCode,ToCurrencyCode),
-               TRUE)
-          THEN
-            ERROR(Text005);
-          VALIDATE("Currency Code",VendLedgEntry."Currency Code");
-        END;
+        IF "Currency Code" <> VendLedgEntry."Currency Code" THEN
+          UpdateCurrencyCode(VendLedgEntry."Currency Code");
 
-        "Document Type" := "Document Type"::Payment;
-        "Applies-to Doc. Type" := VendLedgEntry."Document Type";
-        "Applies-to Doc. No." := VendLedgEntry."Document No.";
-        "Applies-to ID" := '';
-        IF ("Applies-to Doc. Type" = "Applies-to Doc. Type"::Invoice) AND
-           ("Document Type" = "Document Type"::Payment)
-        THEN
-          "External Document No." := VendLedgEntry."External Document No.";
-        "Bal. Account Type" := "Bal. Account Type"::"G/L Account";
+        SetAppliesToFields(
+          VendLedgEntry."Document Type",VendLedgEntry."Document No.",VendLedgEntry."External Document No.");
 
         GenJnlBatch.GET("Journal Template Name","Journal Batch Name");
         IF GenJnlBatch."Bal. Account No." <> '' THEN BEGIN
@@ -3764,22 +3581,60 @@
           VALIDATE("Bal. Account No.",GenJnlBatch."Bal. Account No.");
         END ELSE
           VALIDATE(Amount);
-        // gbedv OPP ------------------------------------------------- BEGIN
-        IF (GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended) AND
-           OPPLicenseInfo.IsBasics
-        THEN BEGIN
-          "ID Applied-Entry" := VendLedgEntry."Entry No.";
-          IF "Posting Date" >= VendLedgEntry."Posting Date" THEN BEGIN
-            IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(Rec,VendLedgEntry,0,FALSE) THEN
-              "Posting Payment Discount Amt." := -VendLedgEntry."Remaining Pmt. Disc. Possible";
-            // turn the discount amount if necessary
-            IF "Applied Account Type" = "Bal. Account Type" THEN
-              "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
-          END ELSE
-            VALIDATE(Amount,-VendLedgEntry."Remaining Amount");
-        END;
-        // gbedv OPP ------------------------------------------------- END
       END;
+    END;
+
+    [External]
+    PROCEDURE GetEmplLedgerEntry@183();
+    BEGIN
+      IF ("Account Type" = "Account Type"::Employee) AND ("Account No." = '') AND
+         ("Applies-to Doc. No." <> '') AND (Amount = 0)
+      THEN BEGIN
+        EmplLedgEntry.RESET;
+        EmplLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+        EmplLedgEntry.SETRANGE(Open,TRUE);
+        IF NOT EmplLedgEntry.FINDFIRST THEN
+          ERROR(NotExistErr,"Applies-to Doc. No.");
+
+        VALIDATE("Account No.",EmplLedgEntry."Employee No.");
+        EmplLedgEntry.CALCFIELDS("Remaining Amount");
+
+        Amount := -EmplLedgEntry."Remaining Amount";
+
+        SetAppliesToFields(EmplLedgEntry."Document Type",EmplLedgEntry."Document No.",'');
+
+        GenJnlBatch.GET("Journal Template Name","Journal Batch Name");
+        IF GenJnlBatch."Bal. Account No." <> '' THEN BEGIN
+          "Bal. Account Type" := GenJnlBatch."Bal. Account Type";
+          VALIDATE("Bal. Account No.",GenJnlBatch."Bal. Account No.");
+        END ELSE
+          VALIDATE(Amount);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateCurrencyCode@143(NewCurrencyCode@1000 : Code[10]);
+    VAR
+      FromCurrencyCode@1002 : Code[10];
+      ToCurrencyCode@1001 : Code[10];
+    BEGIN
+      FromCurrencyCode := GetShowCurrencyCode("Currency Code");
+      ToCurrencyCode := GetShowCurrencyCode(NewCurrencyCode);
+      IF NOT CONFIRM(STRSUBSTNO(ChangeCurrencyQst,FromCurrencyCode,ToCurrencyCode),TRUE) THEN
+        ERROR(UpdateInterruptedErr);
+      VALIDATE("Currency Code",CurrencyCode);
+    END;
+
+    LOCAL PROCEDURE SetAppliesToFields@140(DocType@1000 : Option;DocNo@1001 : Code[20];ExtDocNo@1002 : Code[35]);
+    BEGIN
+      "Document Type" := "Document Type"::Payment;
+      "Applies-to Doc. Type" := DocType;
+      "Applies-to Doc. No." := DocNo;
+      "Applies-to ID" := '';
+      IF ("Applies-to Doc. Type" = "Applies-to Doc. Type"::Invoice) AND
+         ("Document Type" = "Document Type"::Payment)
+      THEN
+        "External Document No." := ExtDocNo;
+      "Bal. Account Type" := "Bal. Account Type"::"G/L Account";
     END;
 
     LOCAL PROCEDURE CustVendAccountNosModified@32() : Boolean;
@@ -3798,6 +3653,7 @@
           PaymentToleranceMgt.PmtTolGenJnl(Rec);
     END;
 
+    [External]
     PROCEDURE IncludeVATAmount@38() : Boolean;
     BEGIN
       EXIT(
@@ -3805,6 +3661,7 @@
         ("VAT Calculation Type" <> "VAT Calculation Type"::"Reverse Charge VAT"));
     END;
 
+    [Internal]
     PROCEDURE ConvertAmtFCYToLCYForSourceCurrency@39(Amount@1000 : Decimal) : Decimal;
     VAR
       Currency@1001 : Record 4;
@@ -3823,17 +3680,20 @@
           Currency."Amount Rounding Precision"));
     END;
 
+    [External]
     PROCEDURE MatchSingleLedgerEntry@40();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Match General Journal Lines",Rec);
     END;
 
+    [External]
     PROCEDURE GetStyle@41() : Text;
     BEGIN
       IF "Applied Automatically" THEN
         EXIT('Favorable')
     END;
 
+    [External]
     PROCEDURE GetOverdueDateInteractions@75(VAR OverdueWarningText@1001 : Text) : Text;
     VAR
       DueDate@1000 : Date;
@@ -3847,6 +3707,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE ClearDataExchangeEntries@42(DeleteHeaderEntries@1002 : Boolean);
     VAR
       DataExchField@1001 : Record 1221;
@@ -3862,6 +3723,7 @@
         DataExchField.DeleteRelatedRecords("Data Exch. Entry No.",0);
     END;
 
+    [External]
     PROCEDURE ClearAppliedGenJnlLine@49();
     VAR
       GenJournalLine@1000 : Record 81;
@@ -3878,6 +3740,7 @@
       GenJournalLine.MODIFYALL("Account No.",'');
     END;
 
+    [Internal]
     PROCEDURE GetIncomingDocumentURL@50() : Text[1000];
     VAR
       IncomingDocument@1000 : Record 130;
@@ -3889,6 +3752,7 @@
       EXIT(IncomingDocument.GetURL);
     END;
 
+    [External]
     PROCEDURE InsertPaymentFileError@64(Text@1001 : Text);
     VAR
       PaymentJnlExportErrorText@1000 : Record 1228;
@@ -3896,6 +3760,7 @@
       PaymentJnlExportErrorText.CreateNew(Rec,Text,'','');
     END;
 
+    [External]
     PROCEDURE InsertPaymentFileErrorWithDetails@83(ErrorText@1001 : Text;AddnlInfo@1002 : Text;ExtSupportInfo@1003 : Text);
     VAR
       PaymentJnlExportErrorText@1000 : Record 1228;
@@ -3903,6 +3768,7 @@
       PaymentJnlExportErrorText.CreateNew(Rec,ErrorText,AddnlInfo,ExtSupportInfo);
     END;
 
+    [External]
     PROCEDURE DeletePaymentFileBatchErrors@67();
     VAR
       PaymentJnlExportErrorText@1000 : Record 1228;
@@ -3910,6 +3776,7 @@
       PaymentJnlExportErrorText.DeleteJnlBatchErrors(Rec);
     END;
 
+    [External]
     PROCEDURE DeletePaymentFileErrors@61();
     VAR
       PaymentJnlExportErrorText@1000 : Record 1228;
@@ -3917,6 +3784,7 @@
       PaymentJnlExportErrorText.DeleteJnlLineErrors(Rec);
     END;
 
+    [External]
     PROCEDURE HasPaymentFileErrors@24() : Boolean;
     VAR
       PaymentJnlExportErrorText@1000 : Record 1228;
@@ -3924,6 +3792,7 @@
       EXIT(PaymentJnlExportErrorText.JnlLineHasErrors(Rec));
     END;
 
+    [External]
     PROCEDURE HasPaymentFileErrorsInBatch@65() : Boolean;
     VAR
       PaymentJnlExportErrorText@1000 : Record 1228;
@@ -3945,6 +3814,7 @@
       BankAccount@1003 : Record 270;
       FixedAsset@1004 : Record 5600;
       ICPartner@1005 : Record 413;
+      Employee@1006 : Record 5200;
     BEGIN
       IF Description = '' THEN
         EXIT(FALSE);
@@ -3964,15 +3834,18 @@
           EXIT(FixedAsset.GET(xRec."Account No.") AND (FixedAsset.Description <> Description));
         xRec."Account Type"::"IC Partner":
           EXIT(ICPartner.GET(xRec."Account No.") AND (ICPartner.Name <> Description));
+        xRec."Account Type"::Employee:
+          EXIT(Employee.GET(xRec."Account No.") AND (Employee.FullName <> Description));
       END;
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetAppliesToDocEntryNo@63() : Integer;
     VAR
       CustLedgEntry@1000 : Record 21;
       VendLedgEntry@1001 : Record 25;
-      AccType@1003 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
+      AccType@1003 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
       AccNo@1002 : Code[20];
     BEGIN
       GetAccTypeAndNo(Rec,AccType,AccNo);
@@ -3987,9 +3860,15 @@
             GetAppliesToDocVendLedgEntry(VendLedgEntry,AccNo);
             EXIT(VendLedgEntry."Entry No.");
           END;
+        AccType::Employee:
+          BEGIN
+            GetAppliesToDocEmplLedgEntry(EmplLedgEntry,AccNo);
+            EXIT(EmplLedgEntry."Entry No.");
+          END;
       END;
     END;
 
+    [External]
     PROCEDURE GetAppliesToDocDueDate@62() : Date;
     VAR
       CustLedgEntry@1000 : Record 21;
@@ -4042,9 +3921,24 @@
         END;
     END;
 
+    LOCAL PROCEDURE GetAppliesToDocEmplLedgEntry@180(VAR EmplLedgEntry@1000 : Record 5222;AccNo@1001 : Code[20]);
+    BEGIN
+      EmplLedgEntry.SETRANGE("Employee No.",AccNo);
+      EmplLedgEntry.SETRANGE(Open,TRUE);
+      IF "Applies-to Doc. No." <> '' THEN BEGIN
+        EmplLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+        EmplLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+        IF EmplLedgEntry.FINDFIRST THEN;
+      END ELSE
+        IF "Applies-to ID" <> '' THEN BEGIN
+          EmplLedgEntry.SETRANGE("Applies-to ID","Applies-to ID");
+          IF EmplLedgEntry.FINDFIRST THEN;
+        END;
+    END;
+
     LOCAL PROCEDURE SetJournalLineFieldsFromApplication@51();
     VAR
-      AccType@1005 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
+      AccType@1005 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
       AccNo@1004 : Code[20];
     BEGIN
       "Exported to Payment File" := FALSE;
@@ -4074,13 +3968,23 @@
                 "Exported to Payment File" := VendLedgEntry."Exported to Payment File";
                 "Applies-to Ext. Doc. No." := VendLedgEntry."External Document No.";
               END;
+        AccType::Employee:
+          IF "Applies-to ID" <> '' THEN BEGIN
+            IF FindFirstEmplLedgEntryWithAppliesToID(AccNo,"Applies-to ID") THEN BEGIN
+              EmplLedgEntry.SETRANGE("Exported to Payment File",TRUE);
+              "Exported to Payment File" := EmplLedgEntry.FINDFIRST;
+            END
+          END ELSE
+            IF "Applies-to Doc. No." <> '' THEN
+              IF FindFirstEmplLedgEntryWithAppliesToDocNo(AccNo,"Applies-to Doc. No.") THEN
+                "Exported to Payment File" := EmplLedgEntry."Exported to Payment File";
       END;
     END;
 
     LOCAL PROCEDURE GetAccTypeAndNo@52(GenJnlLine2@1002 : Record 81;VAR AccType@1000 : Option;VAR AccNo@1001 : Code[20]);
     BEGIN
       IF GenJnlLine2."Bal. Account Type" IN
-         [GenJnlLine2."Bal. Account Type"::Customer,GenJnlLine2."Bal. Account Type"::Vendor]
+         [GenJnlLine2."Bal. Account Type"::Customer,GenJnlLine2."Bal. Account Type"::Vendor,GenJnlLine2."Bal. Account Type"::Employee]
       THEN BEGIN
         AccType := GenJnlLine2."Bal. Account Type";
         AccNo := GenJnlLine2."Bal. Account No.";
@@ -4132,6 +4036,27 @@
       EXIT(VendLedgEntry.FINDFIRST)
     END;
 
+    LOCAL PROCEDURE FindFirstEmplLedgEntryWithAppliesToID@191(AccNo@1000 : Code[20];AppliesToID@1001 : Code[50]) : Boolean;
+    BEGIN
+      EmplLedgEntry.RESET;
+      EmplLedgEntry.SETCURRENTKEY("Employee No.","Applies-to ID",Open);
+      EmplLedgEntry.SETRANGE("Employee No.",AccNo);
+      EmplLedgEntry.SETRANGE("Applies-to ID",AppliesToID);
+      EmplLedgEntry.SETRANGE(Open,TRUE);
+      EXIT(EmplLedgEntry.FINDFIRST)
+    END;
+
+    LOCAL PROCEDURE FindFirstEmplLedgEntryWithAppliesToDocNo@190(AccNo@1000 : Code[20];AppliestoDocNo@1001 : Code[20]) : Boolean;
+    BEGIN
+      EmplLedgEntry.RESET;
+      EmplLedgEntry.SETCURRENTKEY("Document No.");
+      EmplLedgEntry.SETRANGE("Document No.",AppliestoDocNo);
+      EmplLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+      EmplLedgEntry.SETRANGE("Employee No.",AccNo);
+      EmplLedgEntry.SETRANGE(Open,TRUE);
+      EXIT(EmplLedgEntry.FINDFIRST)
+    END;
+
     LOCAL PROCEDURE ClearPostingGroups@45();
     BEGIN
       "Gen. Posting Type" := "Gen. Posting Type"::" ";
@@ -4139,6 +4064,8 @@
       "Gen. Prod. Posting Group" := '';
       "VAT Bus. Posting Group" := '';
       "VAT Prod. Posting Group" := '';
+
+      OnAfterClearPostingGroups(Rec);
     END;
 
     LOCAL PROCEDURE ClearBalancePostingGroups@48();
@@ -4148,6 +4075,8 @@
       "Bal. Gen. Prod. Posting Group" := '';
       "Bal. VAT Bus. Posting Group" := '';
       "Bal. VAT Prod. Posting Group" := '';
+
+      OnAfterClearBalPostingGroups(Rec);
     END;
 
     LOCAL PROCEDURE CleanLine@66();
@@ -4172,25 +4101,30 @@
         "Sell-to/Buy-from No." := '';
         UpdateCountryCodeAndVATRegNo('');
       END;
+
+      CASE "Account Type" OF
+        "Account Type"::"G/L Account":
+          UpdateAccountID;
+        "Account Type"::Customer:
+          UpdateCustomerID;
+      END;
     END;
 
     LOCAL PROCEDURE ReplaceDescription@84() : Boolean;
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF ("Pmt. Import Entry No." <> 0) AND (Description <> '') THEN
-        EXIT(FALSE);
-      // gbedv OPP ------------------------------------------------- END
       IF "Bal. Account No." = '' THEN
         EXIT(TRUE);
       GenJnlBatch.GET("Journal Template Name","Journal Batch Name");
       EXIT(GenJnlBatch."Bal. Account No." <> '');
     END;
 
+    [External]
     PROCEDURE IsExportedToPaymentFile@1020() : Boolean;
     BEGIN
       EXIT(IsPaymentJournallLineExported OR IsAppliedToVendorLedgerEntryExported);
     END;
 
+    [External]
     PROCEDURE IsPaymentJournallLineExported@80() : Boolean;
     VAR
       GenJnlLine@1001 : Record 81;
@@ -4209,6 +4143,7 @@
       EXIT(HasExportedLines);
     END;
 
+    [External]
     PROCEDURE IsAppliedToVendorLedgerEntryExported@79() : Boolean;
     VAR
       GenJnlLine@1001 : Record 81;
@@ -4249,6 +4184,7 @@
         "Applied Automatically" := FALSE;
     END;
 
+    [External]
     PROCEDURE SetPostingDateAsDueDate@77(DueDate@1002 : Date;DateOffset@1000 : DateFormula) : Boolean;
     VAR
       NewPostingDate@1001 : Date;
@@ -4266,6 +4202,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE CalculatePostingDate@76();
     VAR
       GenJnlLine@1000 : Record 81;
@@ -4287,6 +4224,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportBankStatement@73();
     VAR
       ProcessGenJnlLines@1000 : Codeunit 1247;
@@ -4294,6 +4232,7 @@
       ProcessGenJnlLines.ImportBankStatement(Rec);
     END;
 
+    [External]
     PROCEDURE ExportPaymentFile@81();
     VAR
       BankAcc@1000 : Record 270;
@@ -4319,22 +4258,24 @@
         CODEUNIT.RUN(CODEUNIT::"Exp. Launcher Gen. Jnl.",Rec);
     END;
 
+    [External]
     PROCEDURE TotalExportedAmount@85() : Decimal;
     VAR
       CreditTransferEntry@1000 : Record 1206;
     BEGIN
-      IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) THEN
+      IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee]) THEN
         EXIT(0);
       GenJnlShowCTEntries.SetFiltersOnCreditTransferEntry(Rec,CreditTransferEntry);
       CreditTransferEntry.CALCSUMS("Transfer Amount");
       EXIT(CreditTransferEntry."Transfer Amount");
     END;
 
+    [External]
     PROCEDURE DrillDownExportedAmount@95();
     VAR
       CreditTransferEntry@1000 : Record 1206;
     BEGIN
-      IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) THEN
+      IF NOT ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee]) THEN
         EXIT;
       GenJnlShowCTEntries.SetFiltersOnCreditTransferEntry(Rec,CreditTransferEntry);
       PAGE.RUN(PAGE::"Credit Transfer Reg. Entries",CreditTransferEntry);
@@ -4347,7 +4288,8 @@
       "Shortcut Dimension 2 Code" := TempJobJnlLine."Shortcut Dimension 2 Code";
     END;
 
-    PROCEDURE CopyDocumentFields@129(DocType@1004 : Option;DocNo@1003 : Code[20];ExtDocNo@1002 : Text[35];SourceCode@1001 : Code[10];NoSeriesCode@1000 : Code[10]);
+    [External]
+    PROCEDURE CopyDocumentFields@129(DocType@1004 : Option;DocNo@1003 : Code[20];ExtDocNo@1002 : Text[35];SourceCode@1001 : Code[10];NoSeriesCode@1000 : Code[20]);
     BEGIN
       "Document Type" := DocType;
       "Document No." := DocNo;
@@ -4357,6 +4299,7 @@
         "Posting No. Series" := NoSeriesCode;
     END;
 
+    [External]
     PROCEDURE CopyCustLedgEntry@134(CustLedgerEntry@1000 : Record 21);
     BEGIN
       "Document Type" := CustLedgerEntry."Document Type";
@@ -4367,8 +4310,11 @@
       "Posting Group" := CustLedgerEntry."Customer Posting Group";
       "Source Type" := "Source Type"::Customer;
       "Source No." := CustLedgerEntry."Customer No.";
+
+      OnAfterCopyGenJnlLineFromCustLedgEntry(CustLedgEntry,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromGenJnlAllocation@113(GenJnlAlloc@1000 : Record 221);
     BEGIN
       "Account No." := GenJnlAlloc."Account No.";
@@ -4391,8 +4337,11 @@
       "Source Currency Amount" := GenJnlAlloc."Additional-Currency Amount";
       Amount := GenJnlAlloc.Amount;
       "Amount (LCY)" := GenJnlAlloc.Amount;
+
+      OnAfterCopyGenJnlLineFromGenJnlAllocation(GenJnlAlloc,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromInvoicePostBuffer@112(InvoicePostBuffer@1001 : Record 49);
     BEGIN
       "Account No." := InvoicePostBuffer."G/L Account";
@@ -4419,8 +4368,11 @@
       "VAT Amount" := InvoicePostBuffer."VAT Amount";
       "Source Curr. VAT Amount" := InvoicePostBuffer."VAT Amount (ACY)";
       "VAT Difference" := InvoicePostBuffer."VAT Difference";
+
+      OnAfterCopyGenJnlLineFromInvPostBuffer(InvoicePostBuffer,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromInvoicePostBufferFA@111(InvoicePostBuffer@1001 : Record 49);
     BEGIN
       "Account Type" := "Account Type"::"Fixed Asset";
@@ -4434,8 +4386,11 @@
       "Budgeted FA No." := InvoicePostBuffer."Budgeted FA No.";
       "Duplicate in Depreciation Book" := InvoicePostBuffer."Duplicate in Depreciation Book";
       "Use Duplication List" := InvoicePostBuffer."Use Duplication List";
+
+      OnAfterCopyGenJnlLineFromInvPostBufferFA(InvoicePostBuffer,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromPrepmtInvoiceBuffer@110(PrepmtInvLineBuffer@1001 : Record 461);
     BEGIN
       "Account No." := PrepmtInvLineBuffer."G/L Account No.";
@@ -4456,8 +4411,11 @@
       "VAT Amount" := PrepmtInvLineBuffer."VAT Amount";
       "Source Curr. VAT Amount" := PrepmtInvLineBuffer."VAT Amount (ACY)";
       "VAT Difference" := PrepmtInvLineBuffer."VAT Difference";
+
+      OnAfterCopyGenJnlLineFromPrepmtInvBuffer(PrepmtInvLineBuffer,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromPurchHeader@109(PurchHeader@1001 : Record 38);
     BEGIN
       "Source Currency Code" := PurchHeader."Currency Code";
@@ -4472,14 +4430,16 @@
       "Source No." := PurchHeader."Pay-to Vendor No.";
       "Posting No. Series" := PurchHeader."Posting No. Series";
       "IC Partner Code" := PurchHeader."Pay-to IC Partner Code";
-      "IC Transaction No." := PurchHeader."IC Transaction No.";  // Fashion IC
       "Ship-to/Order Address Code" := PurchHeader."Order Address Code";
       "Salespers./Purch. Code" := PurchHeader."Purchaser Code";
       "On Hold" := PurchHeader."On Hold";
       IF "Account Type" = "Account Type"::Vendor THEN
         "Posting Group" := PurchHeader."Vendor Posting Group";
+
+      OnAfterCopyGenJnlLineFromPurchHeader(PurchHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromPurchHeaderPrepmt@127(PurchHeader@1000 : Record 38);
     BEGIN
       "Source Currency Code" := PurchHeader."Currency Code";
@@ -4493,8 +4453,11 @@
       "VAT Posting" := "VAT Posting"::"Manual VAT Entry";
       "System-Created Entry" := TRUE;
       Prepayment := TRUE;
+
+      OnAfterCopyGenJnlLineFromPurchHeaderPrepmt(PurchHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromPurchHeaderPrepmtPost@137(PurchHeader@1000 : Record 38;UsePmtDisc@1001 : Boolean);
     BEGIN
       "Account Type" := "Account Type"::Vendor;
@@ -4515,16 +4478,22 @@
         "Pmt. Discount Date" := PurchHeader."Prepmt. Pmt. Discount Date";
         "Payment Discount %" := PurchHeader."Prepmt. Payment Discount %";
       END;
+
+      OnAfterCopyGenJnlLineFromPurchHeaderPrepmtPost(PurchHeader,Rec,UsePmtDisc);
     END;
 
+    [External]
     PROCEDURE CopyFromPurchHeaderApplyTo@107(PurchHeader@1001 : Record 38);
     BEGIN
       "Applies-to Doc. Type" := PurchHeader."Applies-to Doc. Type";
       "Applies-to Doc. No." := PurchHeader."Applies-to Doc. No.";
       "Applies-to ID" := PurchHeader."Applies-to ID";
       "Allow Application" := PurchHeader."Bal. Account No." = '';
+
+      OnAfterCopyGenJnlLineFromPurchHeaderApplyTo(PurchHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromPurchHeaderPayment@104(PurchHeader@1001 : Record 38);
     BEGIN
       "Due Date" := PurchHeader."Due Date";
@@ -4534,8 +4503,11 @@
       "Creditor No." := PurchHeader."Creditor No.";
       "Payment Reference" := PurchHeader."Payment Reference";
       "Payment Method Code" := PurchHeader."Payment Method Code";
+
+      OnAfterCopyGenJnlLineFromPurchHeaderPayment(PurchHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesHeader@103(SalesHeader@1001 : Record 36);
     BEGIN
       "Source Currency Code" := SalesHeader."Currency Code";
@@ -4552,13 +4524,15 @@
       "Posting No. Series" := SalesHeader."Posting No. Series";
       "Ship-to/Order Address Code" := SalesHeader."Ship-to Code";
       "IC Partner Code" := SalesHeader."Sell-to IC Partner Code";
-      "IC Transaction No." := SalesHeader."IC Transaction No.";  // Fashion IC
       "Salespers./Purch. Code" := SalesHeader."Salesperson Code";
       "On Hold" := SalesHeader."On Hold";
       IF "Account Type" = "Account Type"::Customer THEN
         "Posting Group" := SalesHeader."Customer Posting Group";
+
+      OnAfterCopyGenJnlLineFromSalesHeader(SalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesHeaderPrepmt@119(SalesHeader@1000 : Record 36);
     BEGIN
       "Source Currency Code" := SalesHeader."Currency Code";
@@ -4573,8 +4547,11 @@
       "VAT Posting" := "VAT Posting"::"Manual VAT Entry";
       "System-Created Entry" := TRUE;
       Prepayment := TRUE;
+
+      OnAfterCopyGenJnlLineFromSalesHeaderPrepmt(SalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesHeaderPrepmtPost@138(SalesHeader@1000 : Record 36;UsePmtDisc@1001 : Boolean);
     BEGIN
       "Account Type" := "Account Type"::Customer;
@@ -4595,16 +4572,22 @@
         "Pmt. Discount Date" := SalesHeader."Prepmt. Pmt. Discount Date";
         "Payment Discount %" := SalesHeader."Prepmt. Payment Discount %";
       END;
+
+      OnAfterCopyGenJnlLineFromSalesHeaderPrepmtPost(SalesHeader,Rec,UsePmtDisc);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesHeaderApplyTo@100(SalesHeader@1001 : Record 36);
     BEGIN
       "Applies-to Doc. Type" := SalesHeader."Applies-to Doc. Type";
       "Applies-to Doc. No." := SalesHeader."Applies-to Doc. No.";
       "Applies-to ID" := SalesHeader."Applies-to ID";
       "Allow Application" := SalesHeader."Bal. Account No." = '';
+
+      OnAfterCopyGenJnlLineFromSalesHeaderApplyTo(SalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromSalesHeaderPayment@99(SalesHeader@1001 : Record 36);
     BEGIN
       "Due Date" := SalesHeader."Due Date";
@@ -4613,8 +4596,11 @@
       "Pmt. Discount Date" := SalesHeader."Pmt. Discount Date";
       "Payment Discount %" := SalesHeader."Payment Discount %";
       "Direct Debit Mandate ID" := SalesHeader."Direct Debit Mandate ID";
+
+      OnAfterCopyGenJnlLineFromSalesHeaderPayment(SalesHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromServiceHeader@98(ServiceHeader@1001 : Record 5900);
     BEGIN
       "Source Currency Code" := ServiceHeader."Currency Code";
@@ -4630,16 +4616,22 @@
       "Ship-to/Order Address Code" := ServiceHeader."Ship-to Code";
       "EU 3-Party Trade" := ServiceHeader."EU 3-Party Trade";
       "Salespers./Purch. Code" := ServiceHeader."Salesperson Code";
+
+      OnAfterCopyGenJnlLineFromServHeader(ServiceHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromServiceHeaderApplyTo@97(ServiceHeader@1001 : Record 5900);
     BEGIN
       "Applies-to Doc. Type" := ServiceHeader."Applies-to Doc. Type";
       "Applies-to Doc. No." := ServiceHeader."Applies-to Doc. No.";
       "Applies-to ID" := ServiceHeader."Applies-to ID";
       "Allow Application" := ServiceHeader."Bal. Account No." = '';
+
+      OnAfterCopyGenJnlLineFromServHeaderApplyTo(ServiceHeader,Rec);
     END;
 
+    [External]
     PROCEDURE CopyFromServiceHeaderPayment@96(ServiceHeader@1001 : Record 5900);
     BEGIN
       "Due Date" := ServiceHeader."Due Date";
@@ -4647,6 +4639,44 @@
       "Payment Method Code" := ServiceHeader."Payment Method Code";
       "Pmt. Discount Date" := ServiceHeader."Pmt. Discount Date";
       "Payment Discount %" := ServiceHeader."Payment Discount %";
+
+      OnAfterCopyGenJnlLineFromServHeaderPayment(ServiceHeader,Rec);
+    END;
+
+    [External]
+    PROCEDURE CopyFromPaymentCustLedgEntry@205(CustLedgEntry@1000 : Record 21);
+    BEGIN
+      "Document No." := CustLedgEntry."Document No.";
+      "Account Type" := "Account Type"::Customer;
+      "Account No." := CustLedgEntry."Customer No.";
+      "Shortcut Dimension 1 Code" := CustLedgEntry."Global Dimension 1 Code";
+      "Shortcut Dimension 2 Code" := CustLedgEntry."Global Dimension 2 Code";
+      "Dimension Set ID" := CustLedgEntry."Dimension Set ID";
+      "Posting Group" := CustLedgEntry."Customer Posting Group";
+      "Source Type" := "Source Type"::Customer;
+      "Source No." := CustLedgEntry."Customer No.";
+      "Source Currency Code" := CustLedgEntry."Currency Code";
+      "System-Created Entry" := TRUE;
+      "Financial Void" := TRUE;
+      Correction := TRUE;
+    END;
+
+    [External]
+    PROCEDURE CopyFromPaymentVendLedgEntry@202(VendLedgEntry@1000 : Record 25);
+    BEGIN
+      "Document No." := VendLedgEntry."Document No.";
+      "Account Type" := "Account Type"::Vendor;
+      "Account No." := VendLedgEntry."Vendor No.";
+      "Shortcut Dimension 1 Code" := VendLedgEntry."Global Dimension 1 Code";
+      "Shortcut Dimension 2 Code" := VendLedgEntry."Global Dimension 2 Code";
+      "Dimension Set ID" := VendLedgEntry."Dimension Set ID";
+      "Posting Group" := VendLedgEntry."Vendor Posting Group";
+      "Source Type" := "Source Type"::Vendor;
+      "Source No." := VendLedgEntry."Vendor No.";
+      "Source Currency Code" := VendLedgEntry."Currency Code";
+      "System-Created Entry" := TRUE;
+      "Financial Void" := TRUE;
+      Correction := TRUE;
     END;
 
     LOCAL PROCEDURE SetAmountWithCustLedgEntry@102();
@@ -4673,18 +4703,20 @@
       END;
     END;
 
-    PROCEDURE CheckModifyCurrencyCode@105(AccountType@1000 : Option;CustVendLedgEntryCurrencyCode@1001 : Code[10]);
+    LOCAL PROCEDURE SetAmountWithEmplLedgEntry@176();
     BEGIN
       IF Amount = 0 THEN BEGIN
-        FromCurrencyCode := GetShowCurrencyCode("Currency Code");
-        ToCurrencyCode := GetShowCurrencyCode(CustVendLedgEntryCurrencyCode);
-        IF NOT
-           CONFIRM(
-             Text003,TRUE,FIELDCAPTION("Currency Code"),TABLECAPTION,FromCurrencyCode,ToCurrencyCode)
-        THEN
-          ERROR(Text005);
-        VALIDATE("Currency Code",CustVendLedgEntryCurrencyCode);
-      END ELSE
+        EmplLedgEntry.CALCFIELDS("Remaining Amount");
+        SetAmountWithRemaining(FALSE,EmplLedgEntry."Amount to Apply",EmplLedgEntry."Remaining Amount",0.0);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CheckModifyCurrencyCode@105(AccountType@1000 : Option;CustVendLedgEntryCurrencyCode@1001 : Code[10]);
+    BEGIN
+      IF Amount = 0 THEN
+        UpdateCurrencyCode(CustVendLedgEntryCurrencyCode)
+      ELSE
         GenJnlApply.CheckAgainstApplnCurrency(
           "Currency Code",CustVendLedgEntryCurrencyCode,AccountType,TRUE);
     END;
@@ -4706,6 +4738,7 @@
       VALIDATE(Amount);
     END;
 
+    [External]
     PROCEDURE IsOpenedFromBatch@87() : Boolean;
     VAR
       GenJournalBatch@1002 : Record 232;
@@ -4724,6 +4757,7 @@
       EXIT((("Journal Batch Name" <> '') AND ("Journal Template Name" = '')) OR (BatchFilter <> ''));
     END;
 
+    [External]
     PROCEDURE GetDeferralAmount@88() DeferralAmount : Decimal;
     BEGIN
       IF "VAT Base Amount" <> 0 THEN
@@ -4732,6 +4766,7 @@
         DeferralAmount := Amount;
     END;
 
+    [Internal]
     PROCEDURE ShowDeferrals@108(PostingDate@1000 : Date;CurrencyCode@1001 : Code[10]) : Boolean;
     VAR
       DeferralUtilities@1002 : Codeunit 1720;
@@ -4742,11 +4777,13 @@
           GetDeferralAmount,PostingDate,Description,CurrencyCode));
     END;
 
+    [External]
     PROCEDURE GetDeferralDocType@106() : Integer;
     BEGIN
       EXIT(DeferralDocType::"G/L");
     END;
 
+    [External]
     PROCEDURE IsForPurchase@86() : Boolean;
     BEGIN
       IF ("Account Type" = "Account Type"::Vendor) OR ("Bal. Account Type" = "Bal. Account Type"::Vendor) THEN
@@ -4755,6 +4792,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsForSales@89() : Boolean;
     BEGIN
       IF ("Account Type" = "Account Type"::Customer) OR ("Bal. Account Type" = "Bal. Account Type"::Customer) THEN
@@ -4764,16 +4802,19 @@
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnCheckGenJournalLinePostRestrictions@90();
     BEGIN
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnCheckGenJournalLinePrintCheckRestrictions@92();
     BEGIN
     END;
 
     [Integration(TRUE)]
+    [External]
     PROCEDURE OnMoveGenJournalLine@93(ToRecordID@1000 : RecordID);
     BEGIN
     END;
@@ -4792,6 +4833,7 @@
         "Document No." := INCSTR("Document No.");
     END;
 
+    [External]
     PROCEDURE NeedCheckZeroAmount@196() : Boolean;
     BEGIN
       EXIT(
@@ -4801,6 +4843,7 @@
         ("Account Type" <> "Account Type"::"Fixed Asset"));
     END;
 
+    [External]
     PROCEDURE IsRecurring@199() : Boolean;
     VAR
       GenJournalTemplate@1000 : Record 80;
@@ -4864,18 +4907,10 @@
         "Posting Group" := '';
         "Salespers./Purch. Code" := '';
         "Payment Terms Code" := '';
-        // gbedv OPP ------------------------------------------------- BEGIN
-        "Payment Method Code" := '';
-        // gbedv OPP ------------------------------------------------- END
       END;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN
-      // gbedv OPP ------------------------------------------------- END
       IF "Bal. Account No." = '' THEN
         "Currency Code" := '';
-      IF NOT GenJnlBatch.GET("Journal Template Name","Journal Batch Name") OR
-         GenJnlBatch."Copy VAT Setup to Jnl. Lines"
-      THEN BEGIN
+      IF "Copy VAT Setup to Jnl. Lines" THEN BEGIN
         "Gen. Posting Type" := GLAcc."Gen. Posting Type";
         "Gen. Bus. Posting Group" := GLAcc."Gen. Bus. Posting Group";
         "Gen. Prod. Posting Group" := GLAcc."Gen. Prod. Posting Group";
@@ -4889,6 +4924,8 @@
         IF "Posting Date" = CLOSINGDATE("Posting Date") THEN
           ClearPostingGroups;
       VALIDATE("Deferral Code",GLAcc."Default Deferral Template Code");
+
+      OnAfterAccountNoOnValidateGetGLAccount(Rec,GLAcc);
     END;
 
     LOCAL PROCEDURE GetGLBalAccount@121();
@@ -4908,13 +4945,8 @@
         "Posting Group" := '';
         "Salespers./Purch. Code" := '';
         "Payment Terms Code" := '';
-        // gbedv OPP ------------------------------------------------- BEGIN
-        "Payment Method Code" := '';
-        // gbedv OPP ------------------------------------------------- END
       END;
-      IF NOT GenJnlBatch.GET("Journal Template Name","Journal Batch Name") OR
-         GenJnlBatch."Copy VAT Setup to Jnl. Lines"
-      THEN BEGIN
+      IF "Copy VAT Setup to Jnl. Lines" THEN BEGIN
         "Bal. Gen. Posting Type" := GLAcc."Gen. Posting Type";
         "Bal. Gen. Bus. Posting Group" := GLAcc."Gen. Bus. Posting Group";
         "Bal. Gen. Prod. Posting Group" := GLAcc."Gen. Prod. Posting Group";
@@ -4927,6 +4959,8 @@
       IF "Posting Date" <> 0D THEN
         IF "Posting Date" = CLOSINGDATE("Posting Date") THEN
           ClearBalancePostingGroups;
+
+      OnAfterAccountNoOnValidateGetGLBalAccount(Rec,GLAcc);
     END;
 
     LOCAL PROCEDURE GetCustomerAccount@47();
@@ -4944,14 +4978,8 @@
       "Payment Terms Code" := Cust."Payment Terms Code";
       VALIDATE("Bill-to/Pay-to No.","Account No.");
       VALIDATE("Sell-to/Buy-from No.","Account No.");
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF NOT SetCurrencyCode("Bal. Account Type","Bal. Account No.") THEN
         "Currency Code" := Cust."Currency Code";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
       ClearPostingGroups;
       IF (Cust."Bill-to Customer No." <> '') AND (Cust."Bill-to Customer No." <> "Account No.") AND
          NOT HideValidationDialog
@@ -4962,6 +4990,8 @@
           ERROR('');
       VALIDATE("Payment Terms Code");
       CheckPaymentTolerance;
+
+      OnAfterAccountNoOnValidateGetCustomerAccount(Rec,Cust);
     END;
 
     LOCAL PROCEDURE GetCustomerBalAccount@122();
@@ -4980,16 +5010,10 @@
       "Payment Terms Code" := Cust."Payment Terms Code";
       VALIDATE("Bill-to/Pay-to No.","Bal. Account No.");
       VALIDATE("Sell-to/Buy-from No.","Bal. Account No.");
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF ("Account No." = '') OR ("Account Type" = "Account Type"::"G/L Account") THEN
         "Currency Code" := Cust."Currency Code";
       IF ("Account Type" = "Account Type"::"Bank Account") AND ("Currency Code" = '') THEN
         "Currency Code" := Cust."Currency Code";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
       ClearBalancePostingGroups;
       IF (Cust."Bill-to Customer No." <> '') AND (Cust."Bill-to Customer No." <> "Bal. Account No.") THEN
         IF NOT CONFIRM(Text014,FALSE,Cust.TABLECAPTION,Cust."No.",Cust.FIELDCAPTION("Bill-to Customer No."),
@@ -4998,6 +5022,8 @@
           ERROR('');
       VALIDATE("Payment Terms Code");
       CheckPaymentTolerance;
+
+      OnAfterAccountNoOnValidateGetCustomerBalAccount(Rec,Cust);
     END;
 
     LOCAL PROCEDURE GetVendorAccount@115();
@@ -5010,20 +5036,17 @@
       UpdateDescription(Vend.Name);
       "Payment Method Code" := Vend."Payment Method Code";
       "Creditor No." := Vend."Creditor No.";
+
+      OnGenJnlLineGetVendorAccount(Vend);
+
       VALIDATE("Recipient Bank Account",Vend."Preferred Bank Account Code");
       "Posting Group" := Vend."Vendor Posting Group";
       "Salespers./Purch. Code" := Vend."Purchaser Code";
       "Payment Terms Code" := Vend."Payment Terms Code";
       VALIDATE("Bill-to/Pay-to No.","Account No.");
       VALIDATE("Sell-to/Buy-from No.","Account No.");
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF NOT SetCurrencyCode("Bal. Account Type","Bal. Account No.") THEN
         "Currency Code" := Vend."Currency Code";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
       ClearPostingGroups;
       IF (Vend."Pay-to Vendor No." <> '') AND (Vend."Pay-to Vendor No." <> "Account No.") AND
          NOT HideValidationDialog
@@ -5034,6 +5057,22 @@
           ERROR('');
       VALIDATE("Payment Terms Code");
       CheckPaymentTolerance;
+
+      OnAfterAccountNoOnValidateGetVendorAccount(Rec,Vend);
+    END;
+
+    LOCAL PROCEDURE GetEmployeeAccount@188();
+    VAR
+      Employee@1000 : Record 5200;
+    BEGIN
+      Employee.GET("Account No.");
+      UpdateDescriptionWithEmployeeName(Employee);
+      "Posting Group" := Employee."Employee Posting Group";
+      "Salespers./Purch. Code" := Employee."Salespers./Purch. Code";
+      "Currency Code" := '';
+      ClearPostingGroups;
+
+      OnAfterAccountNoOnValidateGetEmployeeAccount(Rec,Employee);
     END;
 
     LOCAL PROCEDURE GetVendorBalAccount@123();
@@ -5052,16 +5091,10 @@
       "Payment Terms Code" := Vend."Payment Terms Code";
       VALIDATE("Bill-to/Pay-to No.","Bal. Account No.");
       VALIDATE("Sell-to/Buy-from No.","Bal. Account No.");
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF ("Account No." = '') OR ("Account Type" = "Account Type"::"G/L Account") THEN
         "Currency Code" := Vend."Currency Code";
       IF ("Account Type" = "Account Type"::"Bank Account") AND ("Currency Code" = '') THEN
         "Currency Code" := Vend."Currency Code";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
       ClearBalancePostingGroups;
       IF (Vend."Pay-to Vendor No." <> '') AND (Vend."Pay-to Vendor No." <> "Bal. Account No.") AND
          NOT HideValidationDialog
@@ -5072,6 +5105,23 @@
           ERROR('');
       VALIDATE("Payment Terms Code");
       CheckPaymentTolerance;
+
+      OnAfterAccountNoOnValidateGetVendorBalAccount(Rec,Vend);
+    END;
+
+    LOCAL PROCEDURE GetEmployeeBalAccount@177();
+    VAR
+      Employee@1000 : Record 5200;
+    BEGIN
+      Employee.GET("Bal. Account No.");
+      IF "Account No." = '' THEN
+        UpdateDescriptionWithEmployeeName(Employee);
+      "Posting Group" := Employee."Employee Posting Group";
+      "Salespers./Purch. Code" := Employee."Salespers./Purch. Code";
+      "Currency Code" := '';
+      ClearBalancePostingGroups;
+
+      OnAfterAccountNoOnValidateGetEmployeeBalAccount(Rec,Employee);
     END;
 
     LOCAL PROCEDURE GetBankAccount@116();
@@ -5089,13 +5139,7 @@
         "Posting Group" := '';
         "Salespers./Purch. Code" := '';
         "Payment Terms Code" := '';
-        // gbedv OPP ------------------------------------------------- BEGIN
-        "Payment Method Code" := '';
-        // gbedv OPP ------------------------------------------------- END
       END;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF BankAcc."Currency Code" = '' THEN BEGIN
         IF "Bal. Account No." = '' THEN
           "Currency Code" := '';
@@ -5104,10 +5148,9 @@
           BankAcc.TESTFIELD("Currency Code","Currency Code")
         ELSE
           "Currency Code" := BankAcc."Currency Code";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
       ClearPostingGroups;
+
+      OnAfterAccountNoOnValidateGetBankAccount(Rec,BankAcc);
     END;
 
     LOCAL PROCEDURE GetBankBalAccount@124();
@@ -5126,13 +5169,7 @@
         "Posting Group" := '';
         "Salespers./Purch. Code" := '';
         "Payment Terms Code" := '';
-        // gbedv OPP ------------------------------------------------- BEGIN
-        "Payment Method Code" := '';
-        // gbedv OPP ------------------------------------------------- END
       END;
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT "Suppress CurrCode Validation" THEN BEGIN
-      // gbedv OPP ------------------------------------------------- END
       IF BankAcc."Currency Code" = '' THEN BEGIN
         IF "Account No." = '' THEN
           "Currency Code" := '';
@@ -5141,10 +5178,9 @@
           BankAcc.TESTFIELD("Currency Code","Currency Code")
         ELSE
           "Currency Code" := BankAcc."Currency Code";
-      // gbedv OPP ------------------------------------------------- BEGIN
-      END;
-      // gbedv OPP ------------------------------------------------- END
       ClearBalancePostingGroups;
+
+      OnAfterAccountNoOnValidateGetBankBalAccount(Rec,BankAcc);
     END;
 
     LOCAL PROCEDURE GetFAAccount@117();
@@ -5156,9 +5192,11 @@
       FA.TESTFIELD(Inactive,FALSE);
       FA.TESTFIELD("Budgeted Asset",FALSE);
       UpdateDescription(FA.Description);
-      GetFADeprBook;
+      GetFADeprBook("Account No.");
       GetFAVATSetup;
       GetFAAddCurrExchRate;
+
+      OnAfterAccountNoOnValidateGetFAAccount(Rec,FA);
     END;
 
     LOCAL PROCEDURE GetFABalAccount@125();
@@ -5171,9 +5209,11 @@
       FA.TESTFIELD("Budgeted Asset",FALSE);
       IF "Account No." = '' THEN
         Description := FA.Description;
-      GetFADeprBook;
+      GetFADeprBook("Bal. Account No.");
       GetFAVATSetup;
       GetFAAddCurrExchRate;
+
+      OnAfterAccountNoOnValidateGetFABalAccount(Rec,FA);
     END;
 
     LOCAL PROCEDURE GetICPartnerAccount@118();
@@ -5189,6 +5229,8 @@
         "Currency Code" := ICPartner."Currency Code";
       ClearPostingGroups;
       "IC Partner Code" := "Account No.";
+
+      OnAfterAccountNoOnValidateGetICPartnerAccount(Rec,ICPartner);
     END;
 
     LOCAL PROCEDURE GetICPartnerBalAccount@126();
@@ -5205,12 +5247,15 @@
         "Currency Code" := ICPartner."Currency Code";
       ClearBalancePostingGroups;
       "IC Partner Code" := "Bal. Account No.";
+
+      OnAfterAccountNoOnValidateGetICPartnerBalAccount(Rec,ICPartner);
     END;
 
+    [External]
     PROCEDURE CreateFAAcquisitionLines@131(VAR FAGenJournalLine@1008 : Record 81);
     VAR
       BalancingGenJnlLine@1006 : Record 81;
-      LocalGlAcc@1001 : Record 15;
+      LocalGLAcc@1001 : Record 15;
       FAPostingGr@1000 : Record 5606;
     BEGIN
       TESTFIELD("Journal Template Name");
@@ -5247,14 +5292,14 @@
 
       // Inserting additional fields in Fixed Asset line required for acquisition
       IF FAPostingGr.GET(FAGenJournalLine."Posting Group") THEN BEGIN
-        LocalGlAcc.GET(FAPostingGr."Acquisition Cost Account");
-        LocalGlAcc.CheckGLAcc;
-        FAGenJournalLine.VALIDATE("Gen. Posting Type",LocalGlAcc."Gen. Posting Type");
-        FAGenJournalLine.VALIDATE("Gen. Bus. Posting Group",LocalGlAcc."Gen. Bus. Posting Group");
-        FAGenJournalLine.VALIDATE("Gen. Prod. Posting Group",LocalGlAcc."Gen. Prod. Posting Group");
-        FAGenJournalLine.VALIDATE("VAT Bus. Posting Group",LocalGlAcc."VAT Bus. Posting Group");
-        FAGenJournalLine.VALIDATE("VAT Prod. Posting Group",LocalGlAcc."VAT Prod. Posting Group");
-        FAGenJournalLine.VALIDATE("Tax Group Code",LocalGlAcc."Tax Group Code");
+        LocalGLAcc.GET(FAPostingGr."Acquisition Cost Account");
+        LocalGLAcc.CheckGLAcc;
+        FAGenJournalLine.VALIDATE("Gen. Posting Type",LocalGLAcc."Gen. Posting Type");
+        FAGenJournalLine.VALIDATE("Gen. Bus. Posting Group",LocalGLAcc."Gen. Bus. Posting Group");
+        FAGenJournalLine.VALIDATE("Gen. Prod. Posting Group",LocalGLAcc."Gen. Prod. Posting Group");
+        FAGenJournalLine.VALIDATE("VAT Bus. Posting Group",LocalGLAcc."VAT Bus. Posting Group");
+        FAGenJournalLine.VALIDATE("VAT Prod. Posting Group",LocalGLAcc."VAT Prod. Posting Group");
+        FAGenJournalLine.VALIDATE("Tax Group Code",LocalGLAcc."Tax Group Code");
         FAGenJournalLine.VALIDATE("VAT Prod. Posting Group");
         FAGenJournalLine.MODIFY(TRUE)
       END;
@@ -5286,6 +5331,7 @@
           EXIT(GETRANGEMAX("Account No."));
     END;
 
+    [External]
     PROCEDURE SetAccountNoFromFilter@135();
     VAR
       AccountNo@1000 : Code[20];
@@ -5300,6 +5346,7 @@
         "Account No." := AccountNo;
     END;
 
+    [External]
     PROCEDURE GetNewLineNo@136(TemplateName@1000 : Code[10];BatchName@1001 : Code[10]) : Integer;
     VAR
       GenJournalLine@1002 : Record 81;
@@ -5313,36 +5360,437 @@
       EXIT(10000);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157803();
+    PROCEDURE VoidPaymentFile@139();
+    VAR
+      TempGenJnlLine@1000 : TEMPORARY Record 81;
+      GenJournalLine2@1002 : Record 81;
+      VoidTransmitElecPmnts@1001 : Report 9200;
+    BEGIN
+      TempGenJnlLine.RESET;
+      TempGenJnlLine := Rec;
+      TempGenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+      TempGenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+      GenJournalLine2.COPYFILTERS(TempGenJnlLine);
+      GenJournalLine2.SETFILTER("Document Type",'Payment|Refund');
+      GenJournalLine2.SETFILTER("Bank Payment Type",'Electronic Payment|Electronic Payment-IAT');
+      GenJournalLine2.SETRANGE("Exported to Payment File",TRUE);
+      GenJournalLine2.SETRANGE("Check Transmitted",FALSE);
+      IF NOT GenJournalLine2.FINDFIRST THEN
+        ERROR(NoEntriesToVoidErr);
+
+      CLEAR(VoidTransmitElecPmnts);
+      VoidTransmitElecPmnts.SetUsageType(1);   // Void
+      VoidTransmitElecPmnts.SETTABLEVIEW(TempGenJnlLine);
+      IF "Account Type" = "Account Type"::"Bank Account" THEN
+        VoidTransmitElecPmnts.SetBankAccountNo("Account No.")
+      ELSE
+        IF "Bal. Account Type" = "Bal. Account Type"::"Bank Account" THEN
+          VoidTransmitElecPmnts.SetBankAccountNo("Bal. Account No.");
+      VoidTransmitElecPmnts.RUNMODAL;
+    END;
+
+    PROCEDURE TransmitPaymentFile@142();
+    VAR
+      TempGenJnlLine@1000 : TEMPORARY Record 81;
+      VoidTransmitElecPmnts@1001 : Report 9200;
+    BEGIN
+      TempGenJnlLine.RESET;
+      TempGenJnlLine := Rec;
+      TempGenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+      TempGenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+      CLEAR(VoidTransmitElecPmnts);
+      VoidTransmitElecPmnts.SetUsageType(2);   // Transmit
+      VoidTransmitElecPmnts.SETTABLEVIEW(TempGenJnlLine);
+      IF "Account Type" = "Account Type"::"Bank Account" THEN
+        VoidTransmitElecPmnts.SetBankAccountNo("Account No.")
+      ELSE
+        IF "Bal. Account Type" = "Bal. Account Type"::"Bank Account" THEN
+          VoidTransmitElecPmnts.SetBankAccountNo("Bal. Account No.");
+      VoidTransmitElecPmnts.RUNMODAL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetupNewLine@161(VAR GenJournalLine@1000 : Record 81;GenJournalTemplate@1001 : Record 80;GenJournalBatch@1002 : Record 232;LastGenJournalLine@1003 : Record 81;Balance@1004 : Decimal;BottomLine@1005 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE SetVATRepostingStatus@5157804(NewRepostingVATPeriod@5157802 : ',Next period,Last period');
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromCustLedgEntry@181(CustLedgerEntry@1000 : Record 21;VAR GenJournalLine@1001 : Record 81);
     BEGIN
-      // gbedv OPP ------------------------------------------------- BEGIN
-      IF NOT OPPLicenseInfo.IsAnalysis THEN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromGenJnlAllocation@182(GenJnlAllocation@1000 : Record 221;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromSalesHeader@160(SalesHeader@1001 : Record 36;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromSalesHeaderPrepmt@195(SalesHeader@1000 : Record 36;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromSalesHeaderPrepmtPost@197(SalesHeader@1000 : Record 36;VAR GenJournalLine@1001 : Record 81;UsePmtDisc@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromSalesHeaderApplyTo@200(SalesHeader@1000 : Record 36;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromSalesHeaderPayment@201(SalesHeader@1000 : Record 36;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPurchHeader@141(PurchaseHeader@1001 : Record 38;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPurchHeaderPrepmt@186(PurchaseHeader@1001 : Record 38;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPurchHeaderPrepmtPost@187(PurchaseHeader@1000 : Record 38;VAR GenJournalLine@1001 : Record 81;UsePmtDisc@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPurchHeaderApplyTo@192(PurchaseHeader@1000 : Record 38;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPurchHeaderPayment@194(PurchaseHeader@1000 : Record 38;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromServHeader@163(ServiceHeader@1001 : Record 5900;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromServHeaderApplyTo@203(ServiceHeader@1001 : Record 5900;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromServHeaderPayment@204(ServiceHeader@1001 : Record 5900;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromInvPostBuffer@144(InvoicePostBuffer@1001 : Record 49;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromInvPostBufferFA@184(InvoicePostBuffer@1000 : Record 49;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyGenJnlLineFromPrepmtInvBuffer@148(PrepmtInvLineBuffer@1001 : Record 461;VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetGLAccount@145(VAR GenJournalLine@1000 : Record 81;VAR GLAccount@1001 : Record 15);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetGLBalAccount@147(VAR GenJournalLine@1000 : Record 81;VAR GLAccount@1001 : Record 15);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetCustomerAccount@149(VAR GenJournalLine@1000 : Record 81;VAR Customer@1001 : Record 18);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetCustomerBalAccount@152(VAR GenJournalLine@1000 : Record 81;VAR Customer@1001 : Record 18);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetVendorAccount@150(VAR GenJournalLine@1000 : Record 81;VAR Vendor@1001 : Record 23);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetVendorBalAccount@153(VAR GenJournalLine@1000 : Record 81;VAR Vendor@1001 : Record 23);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetEmployeeAccount@189(VAR GenJournalLine@1000 : Record 81;VAR Employee@1001 : Record 5200);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetEmployeeBalAccount@179(VAR GenJournalLine@1000 : Record 81;VAR Employee@1001 : Record 5200);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetBankAccount@155(VAR GenJournalLine@1000 : Record 81;VAR BankAccount@1001 : Record 270);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetBankBalAccount@154(VAR GenJournalLine@1000 : Record 81;VAR BankAccount@1001 : Record 270);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetFAAccount@157(VAR GenJournalLine@1000 : Record 81;VAR FixedAsset@1001 : Record 5600);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetFABalAccount@156(VAR GenJournalLine@1000 : Record 81;VAR FixedAsset@1001 : Record 5600);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetICPartnerAccount@159(VAR GenJournalLine@1000 : Record 81;VAR ICPartner@1001 : Record 413);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAccountNoOnValidateGetICPartnerBalAccount@158(VAR GenJournalLine@1000 : Record 81;VAR ICPartner@1001 : Record 413);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateTempJobJnlLine@151(VAR JobJournalLine@1003 : Record 210;GenJournalLine@1002 : Record 81;xGenJournalLine@1001 : Record 81;CurrFieldNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateTempJobJnlLine@162(VAR JobJournalLine@1003 : Record 210;GenJournalLine@1000 : Record 81;xGenJournalLine@1002 : Record 81;CurrFieldNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdatePricesFromJobJnlLine@166(VAR GenJournalLine@1000 : Record 81;JobJournalLine@1001 : Record 210);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR GenJournalLine@1000 : Record 81;FieldNo@1001 : Integer;TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearPostingGroups@168(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterClearBalPostingGroups@169(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetLastModifiedDateTime@1165();
+    VAR
+      DateFilterCalc@1000 : Codeunit 358;
+    BEGIN
+      "Last Modified DateTime" := DateFilterCalc.ConvertToUtcDateTime(CURRENTDATETIME);
+    END;
+
+    PROCEDURE UpdateAccountID@1166();
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      IF "Account Type" <> "Account Type"::"G/L Account" THEN
         EXIT;
-      OPplusAnalysisSetup.GET;
-      IsRepostingVAT := NewRepostingVATPeriod IN [NewRepostingVATPeriod::"Next period",NewRepostingVATPeriod::"Last period"];
-      RepostingVATPeriod := NewRepostingVATPeriod;
-      // gbedv OPP ------------------------------------------------- END
+
+      IF "Account No." = '' THEN BEGIN
+        CLEAR("Account Id");
+        EXIT;
+      END;
+
+      IF NOT GLAccount.GET("Account No.") THEN
+        EXIT;
+
+      "Account Id" := GLAccount.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateAccountNo@1164();
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      IF ISNULLGUID("Account Id") THEN
+        EXIT;
+
+      GLAccount.SETRANGE(Id,"Account Id");
+      IF NOT GLAccount.FINDFIRST THEN
+        EXIT;
+
+      "Account No." := GLAccount."No.";
+    END;
+
+    PROCEDURE UpdateCustomerID@175();
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      IF "Account Type" <> "Account Type"::Customer THEN
+        EXIT;
+
+      IF "Account No." = '' THEN BEGIN
+        CLEAR("Customer Id");
+        EXIT;
+      END;
+
+      IF NOT Customer.GET("Account No.") THEN
+        EXIT;
+
+      "Customer Id" := Customer.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateCustomerNo@174();
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      IF ISNULLGUID("Customer Id") THEN
+        EXIT;
+
+      Customer.SETRANGE(Id,"Customer Id");
+      IF NOT Customer.FINDFIRST THEN
+        EXIT;
+
+      "Account No." := Customer."No.";
+    END;
+
+    PROCEDURE UpdateAppliesToInvoiceID@167();
+    VAR
+      SalesInvoiceHeader@1000 : Record 112;
+    BEGIN
+      IF "Applies-to Doc. Type" <> "Applies-to Doc. Type"::Invoice THEN
+        EXIT;
+
+      IF "Applies-to Doc. No." = '' THEN BEGIN
+        CLEAR("Applies-to Invoice Id");
+        EXIT;
+      END;
+
+      IF NOT SalesInvoiceHeader.GET("Applies-to Doc. No.") THEN
+        EXIT;
+
+      "Applies-to Invoice Id" := SalesInvoiceHeader.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateAppliesToInvoiceNo@165();
+    VAR
+      SalesInvoiceHeader@1001 : Record 112;
+    BEGIN
+      IF ISNULLGUID("Applies-to Invoice Id") THEN
+        EXIT;
+
+      SalesInvoiceHeader.SETRANGE(Id,"Applies-to Invoice Id");
+      IF NOT SalesInvoiceHeader.FINDFIRST THEN
+        EXIT;
+
+      "Applies-to Doc. No." := SalesInvoiceHeader."No.";
+    END;
+
+    PROCEDURE UpdateGraphContactId@170();
+    VAR
+      Customer@1003 : Record 18;
+      Contact@1002 : Record 5050;
+      GraphIntContact@1001 : Codeunit 5461;
+      GraphID@1000 : Text[250];
+    BEGIN
+      IF ISNULLGUID("Customer Id") THEN
+        CLEAR("Contact Graph Id");
+
+      Customer.SETRANGE(Id,"Customer Id");
+      IF NOT Customer.FINDFIRST THEN
+        CLEAR("Contact Graph Id");
+
+      IF NOT GraphIntContact.FindGraphContactIdFromCustomer(GraphID,Customer,Contact) THEN
+        CLEAR("Contact Graph Id");
+
+      "Contact Graph Id" := GraphID;
+    END;
+
+    PROCEDURE UpdateJournalBatchID@173();
+    VAR
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      IF NOT GenJournalBatch.GET("Journal Template Name","Journal Batch Name") THEN
+        EXIT;
+
+      "Journal Batch Id" := GenJournalBatch.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateJournalBatchName@172();
+    VAR
+      GenJournalBatch@1001 : Record 232;
+    BEGIN
+      GenJournalBatch.SETRANGE(Id,"Journal Batch Id");
+      IF NOT GenJournalBatch.FINDFIRST THEN
+        EXIT;
+
+      "Journal Batch Name" := GenJournalBatch.Name;
+    END;
+
+    PROCEDURE UpdatePaymentMethodId@198();
+    VAR
+      PaymentMethod@1000 : Record 289;
+    BEGIN
+      IF "Payment Method Code" = '' THEN BEGIN
+        CLEAR("Payment Method Id");
+        EXIT;
+      END;
+
+      IF NOT PaymentMethod.GET("Payment Method Code") THEN
+        EXIT;
+
+      "Payment Method Id" := PaymentMethod.Id;
+    END;
+
+    LOCAL PROCEDURE UpdatePaymentMethodCode@185();
+    VAR
+      PaymentMethod@1001 : Record 289;
+    BEGIN
+      IF ISNULLGUID("Payment Method Id") THEN
+        EXIT;
+
+      PaymentMethod.SETRANGE(Id,"Payment Method Id");
+      IF NOT PaymentMethod.FINDFIRST THEN
+        EXIT;
+
+      "Payment Method Code" := PaymentMethod.Code;
+    END;
+
+    LOCAL PROCEDURE UpdateDescriptionWithEmployeeName@178(Employee@1000 : Record 5200);
+    BEGIN
+      IF STRLEN(Employee.FullName) <= MAXSTRLEN(Description) THEN
+        UpdateDescription(COPYSTR(Employee.FullName,1,MAXSTRLEN(Description)))
+      ELSE
+        UpdateDescription(Employee.Initials);
+    END;
+
+    [Integration(TRUE)]
+    PROCEDURE OnGenJnlLineGetVendorAccount@1217(Vendor@1213 : Record 23);
+    BEGIN
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.08   - New Fields added
-                      - New Keys added
-                        ID Applied-Entry
-                        Pmt. Import Entry No.
-                      - New Functions
-      -----------------------------------------------------
-      Fashion IC
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -84,6 +84,7 @@
       Text000@1000 : TextConst 'DEU=Sie müssen %1 angeben.;ENU=You must specify %1.';
       DeprBook@1001 : Record 5611;
 
+    [External]
     PROCEDURE GenJnlName@1(VAR DeprBook@1000 : Record 5611;VAR GenJnlLine@1001 : Record 81;VAR NextLineNo@1002 : Integer);
     VAR
       FAJnlSetup@1003 : Record 5605;
@@ -105,6 +106,7 @@
       NextLineNo := GenJnlLine."Line No.";
     END;
 
+    [External]
     PROCEDURE FAJnlName@2(VAR DeprBook@1000 : Record 5611;VAR FAJnlLine@1001 : Record 5621;VAR NextLineNo@1002 : Integer);
     VAR
       FAJnlSetup@1003 : Record 5605;
@@ -126,6 +128,7 @@
       NextLineNo := FAJnlLine."Line No.";
     END;
 
+    [External]
     PROCEDURE InsuranceJnlName@3(VAR DeprBook@1000 : Record 5611;VAR InsuranceJnlLine@1001 : Record 5635;VAR NextLineNo@1002 : Integer);
     VAR
       FAJnlSetup@1003 : Record 5605;
@@ -147,6 +150,7 @@
       NextLineNo := InsuranceJnlLine."Line No.";
     END;
 
+    [External]
     PROCEDURE SetGenJnlTrailCodes@6(VAR GenJnlLine@1000 : Record 81);
     VAR
       GenJnlTemplate@1001 : Record 80;
@@ -162,6 +166,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetFAJnlDocumentNo@4(VAR FAJnlLine@1000 : Record 5621;PostingDate@1001 : Date;CreateError@1002 : Boolean) : Code[20];
     VAR
       FAJnlBatch@1003 : Record 5620;
@@ -178,6 +183,7 @@
       EXIT(DocumentNo);
     END;
 
+    [External]
     PROCEDURE GetGenJnlDocumentNo@8(VAR GenJnlLine@1000 : Record 81;PostingDate@1001 : Date;CreateError@1002 : Boolean) : Code[20];
     VAR
       GenJnlBatch@1003 : Record 232;
@@ -194,6 +200,7 @@
       EXIT(DocumentNo);
     END;
 
+    [External]
     PROCEDURE GetInsuranceJnlDocumentNo@11(VAR InsuranceJnlLine@1000 : Record 5635;PostingDate@1001 : Date) : Code[20];
     VAR
       InsuranceJnlBatch@1002 : Record 5634;
@@ -210,6 +217,7 @@
       EXIT(DocumentNo);
     END;
 
+    [External]
     PROCEDURE GetFANoSeries@5(VAR FAJnlLine@1000 : Record 5621) : Code[10];
     VAR
       FAJnlBatch@1001 : Record 5620;
@@ -220,6 +228,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetGenNoSeries@7(VAR GenJnlLine@1000 : Record 81) : Code[10];
     VAR
       GenJnlBatch@1001 : Record 232;
@@ -230,6 +239,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetInsuranceNoSeries@9(VAR InsuranceJnlLine@1000 : Record 5635) : Code[10];
     VAR
       InsuranceJnlBatch@1001 : Record 5634;
@@ -240,6 +250,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE SetFAJnlTrailCodes@10(VAR FAJnlLine@1000 : Record 5621);
     VAR
       FAJnlTemplate@1001 : Record 5619;
@@ -253,6 +264,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetInsuranceJnlTrailCodes@12(VAR InsuranceJnlLine@1000 : Record 5635);
     VAR
       InsuranceJnlTempl@1001 : Record 5633;
@@ -266,6 +278,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IncFAJnlBatchName@13(VAR FAJnlBatch@1000 : Record 5620);
     VAR
       FAJnlSetup@1001 : Record 5605;
@@ -281,6 +294,7 @@
         UNTIL FAJnlSetup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE IncGenJnlBatchName@15(VAR GenJnlBatch@1000 : Record 232);
     VAR
       FAJnlSetup@1001 : Record 5605;
@@ -296,6 +310,7 @@
         UNTIL FAJnlSetup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE IncInsuranceJnlBatchName@14(VAR InsuranceJnlBatch@1000 : Record 5634);
     VAR
       FAJnlSetup@1001 : Record 5605;

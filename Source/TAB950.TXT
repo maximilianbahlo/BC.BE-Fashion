@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
                END;
              END;
 
-    CaptionML=[DEU=Arbeitszeittabellenkopf;
+    CaptionML=[DEU=Arbeitszeitnachweiskopf;
                ENU=Time Sheet Header];
   }
   FIELDS
@@ -172,8 +172,9 @@
       TimeSheetLine@1000 : Record 951;
       Text001@1004 : TextConst 'DEU=''%1'' enthält keine Zeilen.;ENU=%1 does not contain lines.';
       TimeSheetMgt@1005 : Codeunit 950;
-      Text002@1006 : TextConst 'DEU=Keine Arbeitszeittabellen verfügbar. Der Arbeitszeittabellen-Administrator muss Arbeitszeittabellen erstellen, bevor Sie sie in diesem Fenster aufrufen können.;ENU=No time sheets are available. The time sheet administrator must create time sheets before you can access them in this window.';
+      Text002@1006 : TextConst 'DEU=Keine Arbeitszeitnachweise verfügbar. Der Arbeitszeitnachweis-Administrator muss Arbeitszeitnachweise erstellen, bevor Sie sie in diesem Fenster aufrufen können.;ENU=No time sheets are available. The time sheet administrator must create time sheets before you can access them in this window.';
 
+    [External]
     PROCEDURE CalcQtyWithStatus@1(Status@1000 : 'Open,Submitted,Rejected,Approved') : Decimal;
     BEGIN
       SETRANGE("Status Filter",Status);
@@ -181,6 +182,7 @@
       EXIT(Quantity);
     END;
 
+    [External]
     PROCEDURE Check@2();
     BEGIN
       TimeSheetLine.SETRANGE("Time Sheet No.","No.");
@@ -193,6 +195,7 @@
         ERROR(Text001,"No.");
     END;
 
+    [External]
     PROCEDURE GetLastLineNo@5() : Integer;
     BEGIN
       TimeSheetLine.RESET;
@@ -201,6 +204,7 @@
       EXIT(TimeSheetLine."Line No.");
     END;
 
+    [External]
     PROCEDURE FindLastTimeSheetNo@25(FilterFieldNo@1002 : Integer) : Code[20];
     BEGIN
       RESET;

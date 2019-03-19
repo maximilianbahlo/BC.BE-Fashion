@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
                            ENU=User Security ID];
                 ToolTipML=[DEU=Gibt die Windows-Sicherheitskennung (SID) für jede Windows-Anmeldung an, die in der aktuellen Datenbank erstellt wurde.;
                            ENU=Specifies the Windows security identification (SID) of each Windows login that has been created in the current database.];
+                ApplicationArea=#Advanced;
                 SourceExpr="User Security ID";
                 Visible=FALSE;
                 Editable=FALSE }

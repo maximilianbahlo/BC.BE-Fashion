@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
       Text002@1001 : TextConst 'DEU=Der Kostenabschluss übersteigt 100 Prozent.;ENU=Cost completion is greater than 100%.';
       Text003@1002 : TextConst 'DEU=%1 ist negativ.;ENU=%1 is negative.';
 
+    [External]
     PROCEDURE CreateEntries@1(JobWIPTotal@1000 : Record 1021);
     VAR
       Job@1001 : Record 167;
@@ -74,6 +75,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteEntries@3(JobWIPTotal@1000 : Record 1021);
     BEGIN
       SETRANGE("Job WIP Total Entry No.",JobWIPTotal."Entry No.");

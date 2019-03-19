@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
       { 1901313404;2 ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
                       Image=ViewComments;
                       OnAction=BEGIN
                                  ShowComment;
@@ -33,6 +36,9 @@
       { 1902759804;2 ;Action    ;
                       CaptionML=[DEU=Werkzeuge;
                                  ENU=Tools];
+                      ToolTipML=[DEU=Informationen über Tools für die Vorgänge, die den Standardkatalog darstellen, anzeigen oder bearbeiten.;
+                                 ENU=View or edit information about tools that apply to operations that represent the standard task.];
+                      ApplicationArea=#Manufacturing;
                       Image=Tools;
                       OnAction=BEGIN
                                  ShowTools;
@@ -41,6 +47,9 @@
       { 1900206204;2 ;Action    ;
                       CaptionML=[DEU=Personal;
                                  ENU=Personnel];
+                      ToolTipML=[DEU=Informationen über das Personal für die Vorgänge, die den Standardkatalog darstellen, anzeigen oder bearbeiten.;
+                                 ENU=View or edit information about personnel that applies to operations that represent the standard task.];
+                      ApplicationArea=#Manufacturing;
                       Image=User;
                       OnAction=BEGIN
                                  ShowPersonnel;
@@ -49,6 +58,9 @@
       { 1901652604;2 ;Action    ;
                       CaptionML=[DEU=Prüfmaßnahmen;
                                  ENU=Quality Measures];
+                      ToolTipML=[DEU=Informationen über Tools für die Prüfmaßnahmen, die den Standardkatalog darstellen, anzeigen oder bearbeiten.;
+                                 ENU=View or edit information about quality measures that apply to operations that represent the standard task.];
+                      ApplicationArea=#Manufacturing;
                       OnAction=BEGIN
                                  ShowQualityMeasures;
                                END;
@@ -66,120 +78,142 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Arbeitsgangnummer für diese Arbeitsgangzeile an.;
                            ENU=Specifies the operation number for this routing line.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Operation No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die nächste Arbeitsgangnummer an. Verwenden Sie dieses Feld, wenn Sie mit parallelen Arbeitsgängen arbeiten.;
                            ENU=Specifies the next operation number. You use this field if you use parallel routings.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Next Operation No.";
                 Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Kapazitätsart an, die für den tatsächlichen Vorgang verwendet werden soll.;
                            ENU=Specifies the kind of capacity type to use for the actual operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Type }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Arbeitsplatzgruppen- oder eine Arbeitsplatznummer an, je nachdem, welche Option Sie im Feld "Art" ausgewählt haben.;
-                           ENU=Specifies a work center or machine number depending on the type that you selected in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="No." }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Standardaufgabe an.;
                            ENU=Specifies a standard task.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Standard Task Code";
                 Visible=FALSE }
 
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verbindungscode an.;
                            ENU=Specifies the routing link code.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Routing Link Code";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
                            ENU=Specifies a description of the entry.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Description }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Rüstzeit des Vorgangs an.;
                            ENU=Specifies the setup time of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Setup Time" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Rüstzeit des Vorgangs gilt.;
                            ENU=Specifies the unit of measure code that applies to the setup time of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Setup Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Laufzeit des Auftrags an.;
                            ENU=Specifies the run time of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Run Time" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Laufzeit des Vorgangs gilt.;
                            ENU=Specifies the unit of measure code that applies to the run time of the operation.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Run Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Wartezeit an. Die Wartezeit ist abhängig vom Eintrag im Feld "Wartezeiteinheitencode" zu betrachten.;
                            ENU=Specifies the wait time according to the value in the Wait Time Unit of Measure field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Wait Time" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Wartezeit gilt.;
                            ENU=Specifies the unit of measure code that applies to the wait time.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Wait Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Transportzeit an. Die Transportzeit ist abhängig vom Eintrag im Feld "Transportzeiteinheitencode" zu betrachten.;
                            ENU=Specifies the move time according to the value in the Move Time Unit of Measure field.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Move Time" }
 
     { 48  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Transportzeit gilt.;
                            ENU=Specifies the unit of measure code that applies to the move time.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Move Time Unit of Meas. Code";
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die fixe Ausschussmenge an.;
                            ENU=Specifies the fixed scrap quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Fixed Scrap Quantity" }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ausschussfaktor in Prozent an.;
                            ENU=Specifies the scrap factor in percent.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Scrap Factor %" }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine minimale Prozesszeit an.;
                            ENU=Specifies a minimum process time.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Minimum Process Time";
                 Visible=FALSE }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine maximale Prozesszeit an.;
                            ENU=Specifies a maximum process time.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Maximum Process Time";
                 Visible=FALSE }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Maschinen oder Personen an, die gleichzeitig arbeiten.;
                            ENU=Specifies the number of machines or persons that are working concurrently.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Concurrent Capacities" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Weitergabemenge fest.;
                            ENU=Specifies the send-ahead quantity.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Send-Ahead Quantity" }
 
     { 40  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die aufgabenbezogenen Produktionskosten an.;
-                           ENU=Specifies the task-related production costs.];
+                ToolTipML=[DEU=Gibt den Einstandspreis für diesen Arbeitsgang an, falls er sich vom Einstandspreis der Arbeitsplatzgruppe oder des Arbeitsplatzes unterscheidet.;
+                           ENU=Specifies the unit cost for this operation if it is different than the unit cost on the work center or machine center card.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr="Unit Cost per" }
 
   }

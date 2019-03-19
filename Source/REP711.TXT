@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -113,7 +113,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 6   ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 8   ;1   ;Column  ;STRSUBSTNO_Text002_Sequence_Heading_;
                SourceExpr=STRSUBSTNO(Text002,Sequence,Heading) }
@@ -311,6 +311,7 @@
       ItemSalesCaptionLbl@4045 : TextConst 'DEU=Gesamtumsatz;ENU=Total Sales';
       SalesAmountPctCaptionLbl@2665 : TextConst 'DEU=% des Gesamtumsatzes;ENU=% of Total Sales';
 
+    [External]
     PROCEDURE InitializeRequest@15(NewShowSorting@1000 : Option;NewShowType@1001 : Option;NewNoOfRecordsToPrint@1002 : Integer;NewPrintAlsoIfZero@1003 : Boolean);
     BEGIN
       ShowSorting := NewShowSorting;
@@ -325,7 +326,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -1819,7 +1820,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Globals!ExecutionTime</Value>
+                      <Value EvaluationMode="Auto">=Globals!ExecutionTime</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Format>D</Format>
@@ -1831,9 +1832,9 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Left>15cm</Left>
+              <Left>12.56583cm</Left>
               <Height>0.423cm</Height>
-              <Width>3.15cm</Width>
+              <Width>5.58417cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>

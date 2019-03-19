@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
       Text015@1005 : TextConst 'DEU=Die Buchung des Artikels ''%1'' mit der Variante ''%2'' und der Einheit ''%3'' kann nicht storniert werden, da er am Ort ''%4'' (Lagerplatzcode: %5) nicht verfügbar ist. Erforderliche Menge: %6. Verfügbare Menge: %7.;ENU=You cannot undo posting of item %1 with variant ''%2'' and unit of measure %3 because it is not available at location %4, bin code %5. The required quantity is %6. The available quantity is %7.';
       ItemJnlPostLine@1000 : Codeunit 22;
 
+    [External]
     PROCEDURE TestSalesShptLine@14(SalesShptLine@1003 : Record 111);
     VAR
       SalesLine@1000 : Record 37;
@@ -45,6 +46,7 @@
           "Order Line No.");
     END;
 
+    [External]
     PROCEDURE TestServShptLine@27(ServShptLine@1003 : Record 5991);
     VAR
       ServLine@1000 : Record 5902;
@@ -58,6 +60,7 @@
           "Order Line No.");
     END;
 
+    [External]
     PROCEDURE TestPurchRcptLine@17(PurchRcptLine@1002 : Record 121);
     VAR
       PurchLine@1000 : Record 39;
@@ -71,6 +74,7 @@
           "Order Line No.");
     END;
 
+    [External]
     PROCEDURE TestReturnShptLine@18(ReturnShptLine@1001 : Record 6651);
     VAR
       PurchLine@1000 : Record 39;
@@ -84,6 +88,7 @@
           "Return Order Line No.");
     END;
 
+    [External]
     PROCEDURE TestReturnRcptLine@19(ReturnRcptLine@1000 : Record 6661);
     VAR
       SalesLine@1001 : Record 37;
@@ -97,6 +102,7 @@
           "Return Order Line No.");
     END;
 
+    [External]
     PROCEDURE TestAsmHeader@30(PostedAsmHeader@1003 : Record 910);
     VAR
       AsmHeader@1000 : Record 900;
@@ -110,6 +116,7 @@
           0);
     END;
 
+    [External]
     PROCEDURE TestAsmLine@31(PostedAsmLine@1003 : Record 911);
     VAR
       AsmLine@1000 : Record 901;
@@ -468,6 +475,7 @@
       EXIT(Filter);
     END;
 
+    [External]
     PROCEDURE CheckItemLedgEntries@26(VAR TempItemLedgEntry@1000 : TEMPORARY Record 32;LineRef@1003 : Integer);
     VAR
       ValueEntry@1001 : Record 5802;
@@ -508,6 +516,7 @@
       END; // WITH
     END;
 
+    [External]
     PROCEDURE PostItemJnlLineAppliedToList@22(ItemJnlLine@1002 : Record 83;VAR TempApplyToEntryList@1000 : TEMPORARY Record 32;UndoQty@1009 : Decimal;UndoQtyBase@1010 : Decimal;VAR TempItemLedgEntry@1011 : TEMPORARY Record 32;VAR TempItemEntryRelation@1008 : TEMPORARY Record 6507);
     VAR
       ItemApplicationEntry@1001 : Record 339;
@@ -559,6 +568,7 @@
       UNTIL TempApplyToEntryList.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CollectItemLedgEntries@20(VAR TempItemLedgEntry@1005 : TEMPORARY Record 32;SourceType@1000 : Integer;DocumentNo@1001 : Code[20];LineNo@1002 : Integer;BaseQty@1003 : Decimal;EntryRef@1004 : Integer);
     VAR
       ItemLedgEntry@1006 : Record 32;
@@ -586,6 +596,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdatePurchLine@16(PurchLine@1000 : Record 39;UndoQty@1002 : Decimal;UndoQtyBase@1005 : Decimal;VAR TempUndoneItemLedgEntry@1001 : TEMPORARY Record 32);
     VAR
       xPurchLine@1004 : Record 39;
@@ -623,9 +634,12 @@
         RevertPostedItemTracking(TempUndoneItemLedgEntry,"Expected Receipt Date");
         xPurchLine."Quantity (Base)" := 0;
         ReservePurchLine.VerifyQuantity(PurchLine,xPurchLine);
+
+        OnAfterUpdatePurchline(PurchLine);
       END;
     END;
 
+    [External]
     PROCEDURE UpdateSalesLine@15(SalesLine@1000 : Record 37;UndoQty@1002 : Decimal;UndoQtyBase@1005 : Decimal;VAR TempUndoneItemLedgEntry@1001 : TEMPORARY Record 32);
     VAR
       xSalesLine@1004 : Record 37;
@@ -663,9 +677,12 @@
         RevertPostedItemTracking(TempUndoneItemLedgEntry,"Shipment Date");
         xSalesLine."Quantity (Base)" := 0;
         ReserveSalesLine.VerifyQuantity(SalesLine,xSalesLine);
+
+        OnAfterUpdateSalesLine(SalesLine);
       END;
     END;
 
+    [External]
     PROCEDURE UpdateServLine@28(ServLine@1000 : Record 5902;UndoQty@1002 : Decimal;UndoQtyBase@1005 : Decimal;VAR TempUndoneItemLedgEntry@1001 : TEMPORARY Record 32);
     VAR
       xServLine@1004 : Record 5902;
@@ -690,6 +707,8 @@
         RevertPostedItemTracking(TempUndoneItemLedgEntry,"Posting Date");
         xServLine."Quantity (Base)" := 0;
         ReserveServLine.VerifyQuantity(ServLine,xServLine);
+
+        OnAfterUpdateServLine(ServLine);
       END;
     END;
 
@@ -768,6 +787,7 @@
       END; // WITH
     END;
 
+    [External]
     PROCEDURE PostItemJnlLine@40(VAR ItemJnlLine@1000 : Record 83);
     VAR
       Job@1002 : Record 167;
@@ -809,6 +829,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TransferSourceValues@43(VAR ItemJnlLine@1000 : Record 83;EntryNo@1001 : Integer);
     VAR
       ItemLedgEntry@1003 : Record 32;
@@ -854,6 +875,21 @@
       ItemApplnEntry.RESET;
       ItemApplnEntry.SETRANGE("Item Ledger Entry No.",ItemShipmentEntryNo);
       ItemApplnEntry.FINDFIRST;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateSalesLine@44(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdatePurchline@35(VAR PurchLine@1000 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateServLine@36(VAR ServLine@1000 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

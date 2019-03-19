@@ -1,0 +1,49 @@
+﻿OBJECT Page 621 IC Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Intercompanyeinrichtung;
+               ENU=Intercompany Setup];
+    SourceTable=Table79;
+    PageType=StandardDialog;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Current Company;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Intercompanypartnercode;
+                           ENU=Intercompany Partner Code];
+                ToolTipML=[DEU=Gibt den IC-Partnercode Ihres Unternehmens an. Dies ist der IC-Partnercode, den Ihre IC-Partner zum Senden ihrer Transaktionen verwenden.;
+                           ENU=Specifies the IC partner code of your company. This is the IC partner code that your IC partners will use to send their transactions to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="IC Partner Code" }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Transaktionen autom. senden;
+                           ENU=Auto. Send Transactions];
+                ToolTipML=[DEU=Gibt an, dass Transaktionen beim Eingang im Intercompanyausgang an den Intercompanypartner gesendet werden.;
+                           ENU=Specifies that as soon as transactions arrive in the intercompany outbox, they will be sent to the intercompany partner.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Auto. Send Transactions" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

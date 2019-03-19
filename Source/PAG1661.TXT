@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Lohntransaktionen importieren;
                ENU=Import Payroll Transactions];
+    InsertAllowed=No;
     SourceTable=Table1661;
     PageType=NavigatePage;
     SourceTableTemporary=Yes;
@@ -24,6 +25,7 @@
     OnOpenPage=BEGIN
                  Step := Step::Start;
                  EnableControls;
+                 SETCURRENTKEY("Entry No.");
                END;
 
     OnQueryClosePage=BEGIN
@@ -69,17 +71,20 @@
                                            Rec := TempImportGLTransaction;
                                            INSERT;
                                          UNTIL TempImportGLTransaction.NEXT = 0;
-                                       IF FINDFIRST THEN;
+                                       IF FINDFIRST THEN BEGIN
+                                         SETCURRENTKEY("Entry No.");
+                                         NextStep(FALSE);
+                                       END;
                                      END;
+                                   ELSE
+                                     NextStep(FALSE);
                                  END;
-
-                                 NextStep(FALSE);
                                END;
                                 }
       { 16      ;1   ;Action    ;
                       Name=ActionCreateSampleFile;
-                      CaptionML=[DEU=Laden Sie eine Beispiel-Datei herunter.;
-                                 ENU=Get Sample file.];
+                      CaptionML=[DEU=Beispieldatei herunterladen;
+                                 ENU=Get Sample File];
                       ApplicationArea=#Basic,#Suite;
                       Visible=ShowGetSampleFile;
                       InFooterBar=Yes;
@@ -87,8 +92,7 @@
                       OnAction=BEGIN
                                  OnCreateSampleFile(TempServiceConnection);
                                END;
-
-                      Gesture=None }
+                                }
       { 30      ;1   ;Action    ;
                       Name=ActionResetLinkto;
                       CaptionML=[DEU=Zuordnung entfernen;
@@ -127,7 +131,7 @@
 
     { 97  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -137,7 +141,7 @@
 
     { 99  ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -171,11 +175,16 @@
     { 2   ;1   ;Group     ;
                 Visible=ProviderStepVisible;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Ordnen Sie das externen Konto zu Sachkonten zu.;
-                                     ENU=Map the External Account to G/L Accounts.] }
+                InstructionalTextML=[DEU=Ordnen Sie die externen Konten den entsprechenden Sachkonten zu.;
+                                     ENU=Map the external accounts to the relevant G/L accounts.] }
 
     { 7   ;2   ;Group     ;
                 GroupType=Repeater }
+
+    { 5   ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No.";
+                Visible=False }
 
     { 3   ;3   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
@@ -258,8 +267,8 @@
 
     { 25  ;3   ;Group     ;
                 GroupType=Group;
-                InstructionalTextML=[DEU=Wählen Sie 'Fertigstellen' aus, um den Import von Lohntransaktionen abzuschließen.;
-                                     ENU=To finalize the import of Payroll Transactions, choose Finish.] }
+                InstructionalTextML=[DEU=Wählen Sie "Fertigstellen" aus, um den Import von Lohntransaktionen abzuschließen.;
+                                     ENU=To finalize the import of payroll transactions, choose Finish.] }
 
   }
   CODE
@@ -271,6 +280,9 @@
       AssistedSetup@1005 : Record 1803;
       MediaRepositoryStandard@1040 : Record 9400;
       MediaRepositoryDone@1041 : Record 9400;
+      MediaResourcesStandard@1018 : Record 2000000182;
+      MediaResourcesDone@1003 : Record 2000000182;
+      ClientTypeManagement@1019 : Codeunit 4;
       Step@1012 : 'Start,LinkAccounts,Finish';
       TopBannerVisible@1042 : Boolean;
       FirstStepVisible@1000 : Boolean;
@@ -280,12 +292,12 @@
       FinishActionEnabled@1009 : Boolean;
       BackActionEnabled@1013 : Boolean;
       NextActionEnabled@1014 : Boolean;
-      NAVNotSetUpQst@1004 : TextConst 'DEU=Die Lohntransaktionen wurden nicht importiert.\\Möchten Sie sie wirklich beenden?;ENU=The Payroll Transactions have not been import.\\Are you sure you want to exit?';
+      NAVNotSetUpQst@1004 : TextConst 'DEU=Es wurden keine Lohntransaktionen importiert.\\Möchten Sie den Vorgang wirklich beenden?;ENU=No payroll transactions have been imported.\\Are you sure you want to exit?';
       LinktoLbl@1007 : TextConst 'DEU=Zuordnen zu;ENU=Map to';
-      PayrollImportedMsg@1002 : TextConst 'DEU=Die Lohntransaktionen wurden importiert.;ENU=The Payroll Transactions have now been imported.';
+      PayrollImportedMsg@1002 : TextConst 'DEU=Die Lohntransaktionen werden importiert.;ENU=The payroll transactions are imported.';
       ShowGetSampleFile@1006 : Boolean;
       ShowResetLinks@1008 : Boolean;
-      ResetLinksQst@1017 : TextConst 'DEU=Möchten Sie alle vorhandenen Verknüpfungsvorschläge zurücksetzen?;ENU=Do you want to reset all existing Linking suggestion?';
+      ResetLinksQst@1017 : TextConst 'DEU=Möchten Sie alle vorhandenen Zuordnungsvorschläge zurücksetzen?;ENU=Do you want to reset all existing mapping suggestions?';
       IsDemoCompany@1001 : Boolean;
 
     LOCAL PROCEDURE EnableControls@2();
@@ -312,27 +324,30 @@
       NewGenJournalLine.SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
       IF NewGenJournalLine.FINDLAST THEN
         NextLinieNo := NewGenJournalLine."Line No.";
-      FINDSET;
-      REPEAT
-        NewGenJournalLine.INIT;
-        NewGenJournalLine."Journal Template Name" := GenJournalLine."Journal Template Name";
-        NewGenJournalLine."Journal Batch Name" := GenJournalLine."Journal Batch Name";
-        NextLinieNo += 10000;
-        NewGenJournalLine."Line No." := NextLinieNo;
-        NewGenJournalLine.INSERT;
-        NewGenJournalLine.SetUpNewLine(GenJournalLine,0,FALSE);
-        NewGenJournalLine.VALIDATE("Account Type" ,NewGenJournalLine."Account Type"::"G/L Account");
-        NewGenJournalLine.VALIDATE("Account No.","G/L Account");
-        NewGenJournalLine.VALIDATE("Posting Date","Transaction Date");
-        NewGenJournalLine.VALIDATE(Amount,Amount);
-        NewGenJournalLine.VALIDATE(Description,Description);
-        NewGenJournalLine.MODIFY;
-      UNTIL NEXT = 0;
 
-      GenJournalLine := NewGenJournalLine;
-      AssistedSetup.Status := AssistedSetup.Status::Completed;
+      IF FINDSET THEN BEGIN
+        REPEAT
+          NewGenJournalLine.INIT;
+          NewGenJournalLine."Journal Template Name" := GenJournalLine."Journal Template Name";
+          NewGenJournalLine."Journal Batch Name" := GenJournalLine."Journal Batch Name";
+          NextLinieNo += 10000;
+          NewGenJournalLine."Line No." := NextLinieNo;
+          NewGenJournalLine.INSERT;
+          NewGenJournalLine.SetUpNewLine(GenJournalLine,0,FALSE);
+          NewGenJournalLine.VALIDATE("Account Type" ,NewGenJournalLine."Account Type"::"G/L Account");
+          NewGenJournalLine.VALIDATE("Account No.","G/L Account");
+          NewGenJournalLine.VALIDATE("Posting Date","Transaction Date");
+          NewGenJournalLine.VALIDATE(Amount,Amount);
+          NewGenJournalLine.VALIDATE(Description,Description);
+          NewGenJournalLine.MODIFY;
+        UNTIL NEXT = 0;
 
-      MESSAGE(PayrollImportedMsg);
+        GenJournalLine := NewGenJournalLine;
+        AssistedSetup.Status := AssistedSetup.Status::Completed;
+
+        MESSAGE(PayrollImportedMsg);
+      END;
+
       CurrPage.CLOSE;
     END;
 
@@ -381,22 +396,28 @@
 
     LOCAL PROCEDURE LoadTopBanners@40();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnImportPayrollTransactions@4(VAR TempServiceConnection@1001 : TEMPORARY Record 1400;VAR TempImportGLTransaction@1000 : TEMPORARY Record 1661);
     BEGIN
     END;
 
     [Integration]
+    [External]
     LOCAL PROCEDURE OnCreateSampleFile@3(TempServiceConnection@1000 : TEMPORARY Record 1400);
     BEGIN
     END;
 
+    [External]
     PROCEDURE Set@5(VAR SetServiceConnection@1000 : Record 1400;SetGenJournalLine@1001 : Record 81);
     BEGIN
       TempServiceConnection := SetServiceConnection;

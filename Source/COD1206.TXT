@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       HasErrorsErr@1008 : TextConst 'DEU=Der Dateiexport weist mindestens einen Fehler auf.\\Beheben Sie für jede zu exportierende Zeile die Fehler, die rechts angezeigt werden, und versuchen Sie erneut, einen Export durchzuführen.;ENU=The file export has one or more errors.\\For each line to be exported, resolve the errors displayed to the right and then try to export again.';
       PaymentExportMgt@1003 : Codeunit 1210;
 
+    [Internal]
     PROCEDURE ExportJournalPaymentFileYN@2(VAR GenJnlLine@1001 : Record 81);
     BEGIN
       GenJnlLine.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
@@ -35,6 +36,7 @@
       ExportJournalPaymentFile(GenJnlLine);
     END;
 
+    [Internal]
     PROCEDURE ExportJournalPaymentFile@118(VAR GenJnlLine@1001 : Record 81);
     VAR
       BankAccount@1000 : Record 270;
@@ -57,6 +59,7 @@
       IF GenJnlLine2.FINDSET THEN
         REPEAT
           CODEUNIT.RUN(CODEUNIT::"Payment Export Gen. Jnl Check",GenJnlLine2);
+          OnCheckGenJnlLine(GenJnlLine2);
         UNTIL GenJnlLine2.NEXT = 0;
 
       IF GenJnlLine2.HasPaymentFileErrorsInBatch THEN BEGIN
@@ -65,6 +68,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportGenJnlLine@15(VAR GenJnlLine@1000 : Record 81;VAR CreditTransferRegister@1007 : Record 1205);
     VAR
       GenJnlLine2@1004 : Record 81;
@@ -72,6 +76,11 @@
       CreditTransferEntry@1006 : Record 1206;
       Window@1002 : Dialog;
       LineNo@1003 : Integer;
+      LineAmount@1216 : Decimal;
+      TransferDate@1217 : Date;
+      TotalAmount@1218 : Decimal;
+      HandledGenJnlDataExchLine@1213 : Boolean;
+      HandledPaymentExport@1214 : Boolean;
     BEGIN
       GenJnlLine2.COPYFILTERS(GenJnlLine);
       GenJnlLine2.FINDSET;
@@ -84,7 +93,9 @@
         LineNo += 1;
         Window.UPDATE(1,LineNo);
 
-        CreateGenJnlDataExchLine(DataExch."Entry No.",GenJnlLine2,LineNo);
+        OnBeforeCreateGenJnlDataExchLine(DataExch,GenJnlLine2,LineNo,LineAmount,TotalAmount,TransferDate,HandledGenJnlDataExchLine);
+        IF NOT HandledGenJnlDataExchLine THEN
+          CreateGenJnlDataExchLine(DataExch."Entry No.",GenJnlLine2,LineNo);
 
         CreditTransferEntry.CreateNew(CreditTransferRegister."No.",LineNo,
           GenJnlLine2."Account Type",GenJnlLine2."Account No.",GenJnlLine2.GetAppliesToDocEntryNo,
@@ -93,7 +104,9 @@
       UNTIL GenJnlLine2.NEXT = 0;
       Window.CLOSE;
 
-      PaymentExportMgt.ExportToFile(DataExch."Entry No.");
+      OnBeforePaymentExport(GenJnlLine."Bal. Account No.",DataExch."Entry No.",LineNo,TotalAmount,TransferDate,HandledPaymentExport);
+      IF NOT HandledPaymentExport THEN
+        PaymentExportMgt.ExportToFile(DataExch."Entry No.");
 
       CODEUNIT.RUN(CODEUNIT::"Exp. User Feedback Gen. Jnl.",DataExch);
     END;
@@ -108,6 +121,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PreparePaymentExportDataJnl@12(VAR TempPaymentExportData@1000 : TEMPORARY Record 1226;GenJnlLine@1001 : Record 81;DataExchEntryNo@1003 : Integer;LineNo@1007 : Integer);
     VAR
       GeneralLedgerSetup@1009 : Record 98;
@@ -167,18 +181,41 @@
         IF PaymentMethod.GET(GenJnlLine."Payment Method Code") THEN
           "Data Exch. Line Def Code" := PaymentMethod."Pmt. Export Line Definition";
         "Recipient Creditor No." := GenJnlLine."Creditor No.";
+        OnBeforeInsertPmtExportDataJnlFromGenJnlLine(TempPaymentExportData,GenJnlLine,GeneralLedgerSetup);
         INSERT(TRUE);
       END;
     END;
 
+    [External]
     PROCEDURE EnableExportToServerTempFile@27(SilentServerMode@1000 : Boolean;ServerFileExtension@1001 : Text[3]);
     BEGIN
       PaymentExportMgt.EnableExportToServerTempFile(SilentServerMode,ServerFileExtension);
     END;
 
+    [External]
     PROCEDURE GetServerTempFileName@29() : Text[1024];
     BEGIN
       EXIT(PaymentExportMgt.GetServerTempFileName);
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeInsertPmtExportDataJnlFromGenJnlLine@67(VAR PaymentExportData@1000 : Record 1226;GenJournalLine@1001 : Record 81;GeneralLedgerSetup@1002 : Record 98);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeCreateGenJnlDataExchLine@213(DataExch@1219 : Record 1220;GenJournalLine@1218 : Record 81;LineNo@1217 : Integer;VAR LineAmount@1216 : Decimal;VAR TotalAmount@1215 : Decimal;VAR TransferDate@1214 : Date;VAR Handled@1213 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforePaymentExport@214(BalAccountNo@1213 : Code[20];DataExchEntryNo@1214 : Integer;LineCount@1215 : Integer;TotalAmount@1216 : Decimal;TransferDate@1217 : Date;VAR Handled@1218 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnCheckGenJnlLine@215(GenJournalLine@1213 : Record 81);
+    BEGIN
     END;
 
     BEGIN

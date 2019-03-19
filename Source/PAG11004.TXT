@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,8 @@
       { 1140024 ;2   ;Action    ;
                       CaptionML=[DEU=Überprüfen;
                                  ENU=Validate];
+                      ToolTipML=[DEU=Die angegebenen Daten vor dem Export testen.;
+                                 ENU=Test the specified data before you export it.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Approve;
@@ -51,8 +53,8 @@
       { 1140021 ;2   ;Action    ;
                       CaptionML=[DEU=Einrücken;
                                  ENU=Indent];
-                      ToolTipML=[DEU=Einrücken;
-                                 ENU=Indent];
+                      ToolTipML=[DEU="Die ausgewählte Tabelle einrücken, z. B. nachdem sie der Quelltabelle in der darüber liegenden Zeile als verknüpfte Tabelle hinzugefügt wurde. ";
+                                 ENU="Indent the selected table, for example after you have added it as a related table to the source table on the line above it. "];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Indent;
@@ -65,8 +67,8 @@
       { 1140022 ;2   ;Action    ;
                       CaptionML=[DEU=Ausrücken;
                                  ENU=Unindent];
-                      ToolTipML=[DEU=Ausrücken;
-                                 ENU=Unindent];
+                      ToolTipML=[DEU="Die Einrückung der ausgewählten Tabelle entfernen. ";
+                                 ENU="Remove the indentation of the selected table. "];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=CancelIndent;
@@ -79,6 +81,8 @@
       { 1140012 ;2   ;Action    ;
                       CaptionML=[DEU=Verbindungen;
                                  ENU=Relationships];
+                      ToolTipML=[DEU=Die zugehörigen Tabellen der ausgewählten Tabelle anzeigen.;
+                                 ENU=View the related tables of the selected table.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Relationship;

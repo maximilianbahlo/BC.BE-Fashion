@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       SalesPriceCalcMgt@1002 : Codeunit 7000;
       AvailableToPromise@1005 : Codeunit 5790;
 
+    [External]
     PROCEDURE CalcAvailability@18(VAR SalesLine@1000 : Record 37) : Decimal;
     VAR
       GrossRequirement@1002 : Decimal;
@@ -43,6 +44,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcAvailabilityDate@27(SalesLine@1000 : Record 37) : Date;
     BEGIN
       IF SalesLine."Shipment Date" <> 0D THEN
@@ -51,6 +53,7 @@
       EXIT(WORKDATE);
     END;
 
+    [External]
     PROCEDURE CalcAvailableInventory@9(SalesLine@1000 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -63,6 +66,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcScheduledReceipt@21(SalesLine@1001 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -75,6 +79,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcGrossRequirements@23(SalesLine@1001 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -87,6 +92,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcReservedRequirements@25(SalesLine@1001 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -99,6 +105,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcReservedDemand@26(SalesLine@1000 : Record 37) : Decimal;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -111,6 +118,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfSubstitutions@20(SalesLine@1000 : Record 37) : Integer;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -119,6 +127,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfSalesPrices@19(SalesLine@1000 : Record 37) : Integer;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -127,6 +136,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcNoOfSalesLineDisc@22(SalesLine@1001 : Record 37) : Integer;
     BEGIN
       IF GetItem(SalesLine) THEN BEGIN
@@ -142,13 +152,13 @@
       EXIT(ROUND(Qty / PerUoMQty,0.00001));
     END;
 
+    [External]
     PROCEDURE LookupItem@7(SalesLine@1000 : Record 37);
     BEGIN
       SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
       SalesLine.TESTFIELD("No.");
       GetItem(SalesLine);
-      // Fashion: PAGE.RUNMODAL(PAGE::"Item Card",Item);
-      Item.OpenItemDetailsPage_FN(Item);  // Fashion
+      PAGE.RUNMODAL(PAGE::"Item Card",Item);
     END;
 
     LOCAL PROCEDURE GetItem@24(VAR SalesLine@1000 : Record 37) : Boolean;

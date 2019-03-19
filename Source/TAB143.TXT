@@ -1,0 +1,38 @@
+﻿OBJECT Table 143 ECSL VAT Report Line Relation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Berichtszeilenbeziehung für EU-Verkaufsübersicht;
+               ENU=ECSL VAT Report Line Relation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt.-Posten Lfd. Nr.;
+                                                              ENU=VAT Entry No.] }
+    { 2   ;   ;ECSL Line No.       ;Integer       ;CaptionML=[DEU=Zeilennr. für EU-Verkaufsübersicht;
+                                                              ENU=ECSL Line No.] }
+    { 3   ;   ;ECSL Report No.     ;Code20        ;CaptionML=[DEU=Berichtsnr. für EU-Verkaufsübersicht;
+                                                              ENU=ECSL Report No.] }
+  }
+  KEYS
+  {
+    {    ;VAT Entry No.,ECSL Line No.,ECSL Report No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

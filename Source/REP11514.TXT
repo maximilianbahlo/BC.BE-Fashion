@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                SourceExpr=CurrReport.PAGENO }
 
     { 125 ;1   ;Column  ;COMPANYNAME         ;
-               SourceExpr=COMPANYNAME }
+               SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 3   ;1   ;Column  ;FORMAT_Layout_      ;
                SourceExpr=FORMAT(Layout) }
@@ -1480,6 +1480,8 @@
                   Name=SetupInformation;
                   CaptionML=[DEU=Informationen Einr.;
                              ENU=Setup Information];
+                  ToolTipML=[DEU=Gibt an, dass Sie die Setupinformationen für diesen Bereich prüfen möchten.;
+                             ENU=Specifies that you want to investigate setup information for this area.];
                   OptionCaptionML=[DEU=Sachkontoeinrichtung - Mandantendaten - Konsolidierung,Buchungsgruppen,Buchungsmatrix,MwSt. Einrichtung,Herkunftscode - Ursachencode,Nummernserie überprüfen;
                                    ENU=G/L Setup - Company Data - Consolidation,Posting Groups,Posting Matrix,VAT Setup,Source Code - Reason Code,Check Number Series];
                   ApplicationArea=#Basic,#Suite;
@@ -1587,7 +1589,7 @@
       VAT_Posting_Setup__VAT_Bus__Posting_Group_CaptionLbl@4136 : TextConst 'DEU=MwSt.-Geschäftsbuchungsgruppen;ENU=VAT Business Posting Groups';
       SourceCaptionLbl@2564 : TextConst 'DEU=Herkunft;ENU=Source';
       Source_SetupCaptionLbl@5586 : TextConst 'DEU=Herkunft - Einrichtung;ENU=Source Setup';
-      G_LCaptionLbl@8884 : TextConst 'DEU=Sachkonto;ENU=G/L';
+      G_LCaptionLbl@8884 : TextConst 'DEU=Finanzbuchhaltung;ENU=G/L';
       Cust_VendorCaptionLbl@4643 : TextConst 'DEU=Deb./Kreditor;ENU=Cust/Vendor';
       Date_CompressionCaptionLbl@4882 : TextConst 'DEU=Datumskomprimierung;ENU=Date Compression';
       Misc_CaptionLbl@5582 : TextConst 'DEU=Sonst.;ENU=Misc.';
@@ -1608,7 +1610,7 @@
   RDLDATA
   {
     <?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">

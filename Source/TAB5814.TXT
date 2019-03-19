@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -73,6 +73,7 @@
       EXIT(NOT InvtPeriodEntry.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE IsValidDate@56(VAR EndingDate@1000 : Date) : Boolean;
     VAR
       InvtPeriod@1001 : Record 5814;
@@ -85,11 +86,13 @@
         EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowError@2(PostingDate@1001 : Date);
     BEGIN
       ERROR(Text003,CALCDATE('<+1D>',PostingDate),TABLECAPTION);
     END;
 
+    [External]
     PROCEDURE IsInvtPeriodClosed@3(EndingDate@1000 : Date) : Boolean;
     VAR
       AccPeriod@1001 : Record 50;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       TempChangeLogSetupField@1005 : TEMPORARY Record 404;
       ChangeLogSetupRead@1001 : Boolean;
 
+    [External]
     PROCEDURE GetDatabaseTableTriggerSetup@11(TableID@1004 : Integer;VAR LogInsert@1003 : Boolean;VAR LogModify@1002 : Boolean;VAR LogDelete@1001 : Boolean;VAR LogRename@1000 : Boolean);
     BEGIN
       IF COMPANYNAME = '' THEN
@@ -210,6 +211,7 @@
       ChangeLogEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE LogInsertion@1(VAR RecRef@1000 : RecordRef);
     VAR
       FldRef@1003 : FieldRef;
@@ -229,6 +231,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LogModification@3(VAR RecRef@1000 : RecordRef);
     VAR
       xRecRef@1001 : RecordRef;
@@ -260,6 +263,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LogRename@9(VAR RecRef@1000 : RecordRef;VAR xRecRefParam@1001 : RecordRef);
     VAR
       xRecRef@1005 : RecordRef;
@@ -285,6 +289,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LogDeletion@4(VAR RecRef@1000 : RecordRef);
     VAR
       FldRef@1001 : FieldRef;
@@ -354,6 +359,7 @@
       EXIT(HasValue);
     END;
 
+    [External]
     PROCEDURE InitChangeLog@5();
     BEGIN
       ChangeLogSetupRead := FALSE;
@@ -361,6 +367,7 @@
       TempChangeLogSetupTable.DELETEALL;
     END;
 
+    [External]
     PROCEDURE EvaluateTextToFieldRef@28(InputText@1001 : Text;VAR FieldRef@1000 : FieldRef) : Boolean;
     VAR
       IntVar@1002 : Integer;

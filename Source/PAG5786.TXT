@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,9 @@
                       Name=Run;
                       CaptionML=[DEU=A&usführen;
                                  ENU=&Run];
+                      ToolTipML=[DEU=Ruft die angegebenen Herkunftsbelege ab.;
+                                 ENU=Get the specified source documents.];
+                      ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Start;
                       PromotedCategory=Process;
@@ -90,58 +93,69 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Filterdatensatzes an.;
                            ENU=Specifies the code that identifies the filter record.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Code }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung der Filterkombinationen im Fenster "Herkunftsbeleg-Filterkarte" an, um Zeilen von Herkunftsbelegen abzurufen.;
                            ENU=Specifies the description of filter combinations in the Source Document Filter Card window to retrieve lines from source documents.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Description }
 
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahl oder den Zahlenbereich an, die/der verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the number, or number range, that is used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Source No. Filter" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer an, die verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the item number used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Item No. Filter" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelvariante an, die verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the item variant used to filter the source documents to get.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Variant Code Filter" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit an, die verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the unit of measure used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Filter" }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Liefermethodencode an, der verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the shipment method code used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipment Method Code Filter" }
 
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob das Fenster "Filter z. Holen v. Herk.-Bel." erscheint, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" in einem Warenausgang oder einem Wareneingang auswählen.;
                            ENU=Specifies if the Filters to Get Source Docs. window appears when you choose Use Filters to Get Source Docs on a warehouse shipment or receipt.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Show Filter Request" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass Verkaufsreklamationen abgerufen werden, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" im Fenster "Warenausgang" auswählen.;
                            ENU=Specifies that sales return orders are retrieved when you choose Use Filters to Get Src. Docs in the Warehouse Shipment window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sales Return Orders";
                 Enabled=SalesReturnOrdersEnable }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass Bestellungen abgerufen werden, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" im Fenster "Wareneingang" auswählen.;
                            ENU=Specifies that purchase orders are retrieved when you choose Use Filters to Get Src. Docs in the Warehouse Receipt window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Purchase Orders";
                 Enabled=PurchaseOrdersEnable }
 
     { 54  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass eingehende Umlagerungsaufträge abgerufen werden, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" im Wareneingang auswählen.;
                            ENU=Specifies that inbound transfer orders are retrieved when you choose Use Filters to Get Src. Docs in the Warehouse Receipt.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Inbound Transfers";
                 Enabled=InboundTransfersEnable;
                 OnValidate=BEGIN
@@ -152,18 +166,21 @@
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Zustellercode an, der verwendet wird, um die Herkunftsbelege zu filtern.;
                            ENU=Specifies the shipping agent code used to filter the source documents.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipping Agent Code Filter";
                 Enabled=ShippingAgentCodeFilterEnable }
 
     { 40  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zustellertransportart an, die verwendet wird, um die Herkunftsbelege zu filtern.;
                            ENU=Specifies the shipping agent service used to filter the source documents.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Shipping Agent Service Filter";
                 Enabled=ShippingAgentServiceFilterEnab }
 
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Lagermengen zugeordnet werden, wenn Sie ausgehende Herkunftsbelegzeilen für den Warenausgang erhalten.;
                            ENU=Specifies that inventory quantities are assigned when you get outbound source document lines for shipment.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Do Not Fill Qty. to Handle" }
 
     { 52  ;2   ;Group     ;
@@ -173,6 +190,7 @@
     { 15  ;3   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass Verkaufsaufträge abgerufen werden, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" im Fenster "Warenausgang" auswählen.;
                            ENU=Specifies that sales orders are retrieved when you choose Use Filters to Get Src. Docs in the Warehouse Shipment window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sales Orders";
                 Enabled=SalesOrdersEnable;
                 OnValidate=BEGIN
@@ -183,17 +201,20 @@
     { 3   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Servicezeilen mit dem Status "Für Lieferung freigegeben" durch die Funktion abgerufen werden, die Herkunftsbelege für den Warenausgang abruft.;
                            ENU=Specifies that service lines with a Released to Ship status are retrieved by the function that gets source documents for warehouse shipment.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Service Orders" }
 
     { 38  ;3   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass Einkaufsreklamationen abgerufen werden, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" im Fenster "Warenausgang" auswählen.;
                            ENU=Specifies that purchase return orders are retrieved when you choose Use Filters to Get Src. Docs in the Warehouse Shipment window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Purchase Return Orders";
                 Enabled=PurchaseReturnOrdersEnable }
 
     { 56  ;3   ;Field     ;
                 ToolTipML=[DEU=Legt fest, dass ausgehende Umlagerungsaufträge abgerufen werden, wenn Sie "Filter zum Aufrufen von Herk.-Belegen verwenden" im Fenster "Warenausgang" auswählen.;
                            ENU=Specifies that outbound transfer orders are retrieved when you choose Use Filters to Get Src. Docs in the Warehouse Shipment window.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Outbound Transfers";
                 Enabled=OutboundTransfersEnable;
                 OnValidate=BEGIN
@@ -208,11 +229,13 @@
     { 37  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass im Feld "Versandanweisung" auf Verkaufsaufträgen "Teillieferung" angegeben sein muss, wenn Sie "Filter zum Holen von Herk.-Belegen verwenden" auswählen.;
                            ENU=Specifies the Shipping Advice field on sales orders must contain Partial when you choose Use Filters to Get Src. Docs.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Partial }
 
     { 60  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass im Feld "Versandanweisung" auf Verkaufsaufträgen "Komplettlieferung" angegeben sein muss, wenn Sie "Filter zum Holen von Herk.-Belegen verwenden" auswählen.;
                            ENU=Specifies the Shipping Advice field on sales orders must contain Complete when you choose Use Filters to Get Src. Docs.];
+                ApplicationArea=#Warehouse;
                 SourceExpr=Complete }
 
     { 1904305601;1;Group  ;
@@ -222,6 +245,7 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Verk. an Deb.-Nr. an, die verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the sell-to customer number used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Sell-to Customer No. Filter" }
 
     { 1904412501;1;Group  ;
@@ -231,6 +255,7 @@
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Eink. von Kred.-Nr. an, die verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the buy-from vendor number used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Buy-from Vendor No. Filter" }
 
     { 1905090301;1;Group  ;
@@ -240,16 +265,19 @@
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den In Transit Code an, der verwendet wird, um die Herkunftsbelege zu filtern.;
                            ENU=Specifies the in-transit code used to filter the source documents.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="In-Transit Code Filter" }
 
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Umlag. von Code an, der verwendet wird, um die Herkunftsbelege zu filtern.;
                            ENU=Specifies the transfer-from code used to filter the source documents.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Transfer-from Code Filter" }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Umlag. nach Code an, der verwendet wird, um die aufzurufenden Herkunftsbelege zu filtern.;
                            ENU=Specifies the transfer-to code used to filter the source documents to get.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Transfer-to Code Filter" }
 
     { 5   ;1   ;Group     ;
@@ -260,6 +288,7 @@
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welche Debitoren enthalten sind, wenn Sie das Fenster "Filter z. Holen v. Herk.-Bel." verwenden, um Herkunftsbelegzeilen abzurufen.;
                            ENU=Specifies which customers are included when you use the Filters to Get Source Docs. window to retrieve source document lines.];
+                ApplicationArea=#Warehouse;
                 SourceExpr="Customer No. Filter" }
 
   }
@@ -279,12 +308,14 @@
       ShippingAgentCodeFilterEnable@19010383 : Boolean INDATASET;
       ShippingAgentServiceFilterEnab@19072944 : Boolean INDATASET;
 
+    [External]
     PROCEDURE SetOneCreatedShptHeader@1(WhseShptHeader2@1000 : Record 7320);
     BEGIN
       RequestType := RequestType::Ship;
       WhseShptHeader := WhseShptHeader2;
     END;
 
+    [External]
     PROCEDURE SetOneCreatedReceiptHeader@4(WhseReceiptHeader2@1000 : Record 7316);
     BEGIN
       RequestType := RequestType::Receive;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -216,6 +216,7 @@
       CurrentFormatVersion@1011 : TextConst 'DEU=1.00;ENU=1.00';
       NextGLEntryNo@1000 : Integer;
 
+    [External]
     PROCEDURE SetGlobals@1(NewCompanyName@1000 : Text[30];NewCurrencyLCY@1001 : Code[10];NewCurrencyACY@1002 : Code[10];NewCurrencyPCY@1003 : Code[10];NewCheckSum@1004 : Decimal;NewStartingDate@1005 : Date;NewEndingDate@1006 : Date);
     BEGIN
       product := CurrentProduct;
@@ -242,6 +243,7 @@
         endingDateIsClosing := '1';
     END;
 
+    [External]
     PROCEDURE GetGlobals@2(VAR ImpProductVersion@1000 : Code[10];VAR ImpFormatVersion@1001 : Code[10];VAR ImpCompanyName@1002 : Text[30];VAR ImpCurrencyLCY@1003 : Code[10];VAR ImpCurrencyACY@1004 : Code[10];VAR ImpCurrencyPCY@1005 : Code[10];VAR ImpCheckSum@1006 : Decimal;VAR ImpStartingDate@1007 : Date;VAR ImpEndingDate@1008 : Date);
     BEGIN
       ImpProductVersion := productVersion;
@@ -261,6 +263,7 @@
         ImpEndingDate := CLOSINGDATE(ImpEndingDate);
     END;
 
+    [External]
     PROCEDURE SetGLAccount@7(VAR TempGLAccount@1000 : Record 15);
     BEGIN
       "G/L Account".RESET;
@@ -272,6 +275,7 @@
         UNTIL TempGLAccount.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetGLAccount@8(VAR TempGLAccount@1000 : Record 15);
     BEGIN
       TempGLAccount.RESET;
@@ -284,6 +288,7 @@
         UNTIL "G/L Account".NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetGLEntry@9(VAR TempGLEntry@1000 : Record 17);
     BEGIN
       "G/L Entry".RESET;
@@ -295,6 +300,7 @@
         UNTIL TempGLEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetGLEntry@10(VAR TempGLEntry@1000 : Record 17);
     BEGIN
       TempGLEntry.RESET;
@@ -307,6 +313,7 @@
         UNTIL "G/L Entry".NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetEntryDim@11(VAR TempDimBuf@1000 : TEMPORARY Record 360);
     BEGIN
       "Dimension Buffer".RESET;
@@ -318,6 +325,7 @@
         UNTIL TempDimBuf.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetEntryDim@12(VAR TempDimBuf@1000 : TEMPORARY Record 360);
     BEGIN
       TempDimBuf.RESET;
@@ -330,6 +338,7 @@
         UNTIL "Dimension Buffer".NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetExchRate@13(VAR TempExchRate@1000 : Record 330);
     BEGIN
       "Currency Exchange Rate".RESET;
@@ -341,6 +350,7 @@
         UNTIL TempExchRate.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetExchRate@14(VAR TempExchRate@1000 : Record 330);
     BEGIN
       TempExchRate.RESET;

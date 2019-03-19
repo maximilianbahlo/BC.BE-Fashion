@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,7 @@
       ManufacturingSetup@1000 : Record 99000765;
       InvtSetup@1001 : Record 313;
 
+    [External]
     PROCEDURE ItemChange@3(VAR NewItem@1000 : Record 27;VAR OldItem@1001 : Record 27);
     BEGIN
       IF NewItem."Reordering Policy" = NewItem."Reordering Policy"::" " THEN
@@ -80,6 +81,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SKUChange@9(VAR NewSKU@1000 : Record 5700;VAR OldSKU@1001 : Record 5700);
     BEGIN
       IF NewSKU."Reordering Policy" = NewSKU."Reordering Policy"::" " THEN
@@ -105,6 +107,7 @@
           AssignOne(NewSKU."Item No.",NewSKU."Variant Code",NewSKU."Location Code",WORKDATE);
     END;
 
+    [External]
     PROCEDURE RoutingReplace@11(VAR Item@1000 : Record 27;OldRoutingNo@1001 : Code[20]);
     BEGIN
       IF OldRoutingNo <> Item."Routing No." THEN
@@ -112,6 +115,7 @@
           AssignPlannedOrders(Item."No.",FALSE);
     END;
 
+    [External]
     PROCEDURE BomReplace@8(VAR Item@1000 : Record 27;OldProductionBOMNo@1001 : Code[20]);
     BEGIN
       IF OldProductionBOMNo <> Item."Production BOM No." THEN BEGIN
@@ -122,6 +126,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OldBom@2(ProductionBOMNo@1000 : Code[20]);
     VAR
       Item@1001 : Record 27;
@@ -164,6 +169,7 @@
       UNTIL EndLoop;
     END;
 
+    [External]
     PROCEDURE NewBOM@7(ProductionBOMNo@1000 : Code[20]);
     VAR
       Item@1001 : Record 27;
@@ -177,6 +183,7 @@
         UNTIL Item.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AssignPlannedOrders@4(ItemNo@1000 : Code[20];CheckSKU@1001 : Boolean);
     VAR
       ProdOrderLine@1002 : Record 5406;
@@ -220,6 +227,7 @@
         UNTIL ReqLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE AssignOne@6(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];UpdateDate@1003 : Date);
     BEGIN
       LOCKTABLE;
@@ -239,6 +247,7 @@
       END
     END;
 
+    [External]
     PROCEDURE ChkAssignOne@1(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];UpdateDate@1003 : Date);
     VAR
       Item@1004 : Record 27;

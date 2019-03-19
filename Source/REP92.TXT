@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,12 @@
                   GLSetup@1007 : Record 98;
                   FileManagement@1000 : Codeunit 419;
                 BEGIN
-                  IF FileName = '' THEN
-                    ERROR(Text000);
-                  ServerFileName := FileManagement.UploadFileSilent(FileName);
+                  IF NOT WebClientEnabled THEN BEGIN
+                    IF FileName = '' THEN
+                      ERROR(Text000);
+                    ServerFileName := FileManagement.UploadFileSilent(FileName);
+                  END ELSE
+                    ServerFileName := FileManagement.UploadFile(SelectFileToImportTxt,FileName);
 
                   IF GLDocNo = '' THEN
                     ERROR(Text015);
@@ -174,6 +177,12 @@
     PROPERTIES
     {
       SaveValues=Yes;
+      OnInit=VAR
+               FileManagement@1000 : Codeunit 419;
+             BEGIN
+               WebClientEnabled := FileManagement.IsWebClient;
+             END;
+
     }
     CONTROLS
     {
@@ -187,15 +196,22 @@
       { 3   ;2   ;Field     ;
                   CaptionML=[DEU=Dateiformat;
                              ENU=File Format];
+                  ToolTipML=[DEU=Gibt das Format der Datei an, die für die Konsolidierung verwendet werden soll.;
+                             ENU=Specifies the format of the file that you want to use for consolidation.];
                   OptionCaptionML=[DEU=Version 4.00 oder höher (.xml),Version 3.70 oder früher (.txt);
                                    ENU=Version 4.00 or Later (.xml),Version 3.70 or Earlier (.txt)];
+                  ApplicationArea=#Suite;
                   SourceExpr=FileFormat }
 
       { 2   ;2   ;Field     ;
                   Name=FileNameControl;
                   CaptionML=[DEU=Dateiname;
                              ENU=File Name];
+                  ToolTipML=[DEU=Gibt den Namen der Datei an, die für die Konsolidierung verwendet werden soll.;
+                             ENU=Specifies the name of the file that you want to use for consolidation.];
+                  ApplicationArea=#Suite;
                   SourceExpr=FileName;
+                  Visible=NOT WebClientEnabled;
                   OnAssistEdit=VAR
                                  FileManagement@1000 : Codeunit 419;
                                BEGIN
@@ -209,6 +225,9 @@
       { 1   ;2   ;Field     ;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die Belegnummer an, die für die aus der Konsolidierung hervorgehenden neuen Posten verwendet werden soll.;
+                             ENU=Specifies the document number to be used on all new ledger entries created from the consolidation.];
+                  ApplicationArea=#Suite;
                   SourceExpr=GLDocNo }
 
     }
@@ -254,7 +273,10 @@
       Text037@1005 : TextConst 'DEU=Der eingegebene %1, %2 stimmt nicht mit dem %1 in diesem %3, %4 überein.;ENU=The entered %1, %2, does not equal the %1 on this %3, %4.';
       Text038@1002 : TextConst 'DEU=\Möchten Sie fortfahren?;ENU=\Do you want to continue?';
       ServerFileName@1006 : Text;
+      WebClientEnabled@1008 : Boolean INDATASET;
+      SelectFileToImportTxt@1009 : TextConst 'DEU=Wählen Sie die zu importierende Datei aus.;ENU=Select the file to import.';
 
+    [External]
     PROCEDURE InitializeRequest@3(NewFileFormat@1002 : Option;NewFileName@1000 : Text;NewGLDocNo@1001 : Code[20]);
     BEGIN
       FileFormat := NewFileFormat;

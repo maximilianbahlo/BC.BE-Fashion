@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -199,8 +199,8 @@
       ProfileQuestionnaireLine2@1008 : Record 5088;
       ProfileQuestLineQuestion@1009 : Record 5088;
       ProfileManagement@1002 : Codeunit 5059;
-      CurrentQuestionsChecklistCode@1003 : Code[10];
-      ContactProfileAnswerCode@1006 : Code[10];
+      CurrentQuestionsChecklistCode@1003 : Code[20];
+      ContactProfileAnswerCode@1006 : Code[20];
       ContactProfileAnswerLine@1007 : Integer;
       Set@1004 : Boolean;
       GoNext@1010 : Boolean;
@@ -210,7 +210,8 @@
       StyleIsStrong@1013 : Boolean INDATASET;
       DescriptionIndent@19057867 : Integer INDATASET;
 
-    PROCEDURE SetParameters@1(VAR SetCont@1000 : Record 5050;SetProfileQuestionnaireCode@1001 : Code[10];SetContProfileAnswerCode@1003 : Code[10];SetContProfileAnswerLine@1002 : Integer);
+    [External]
+    PROCEDURE SetParameters@1(VAR SetCont@1000 : Record 5050;SetProfileQuestionnaireCode@1001 : Code[20];SetContProfileAnswerCode@1003 : Code[20];SetContProfileAnswerLine@1002 : Integer);
     BEGIN
       Cont := SetCont;
       CurrentQuestionsChecklistCode := SetProfileQuestionnaireCode;
@@ -218,6 +219,7 @@
       ContactProfileAnswerLine := SetContProfileAnswerLine;
     END;
 
+    [External]
     PROCEDURE UpdateProfileAnswer@2();
     BEGIN
       IF NOT RunFormCode AND Set THEN
@@ -236,7 +238,8 @@
           ContProfileAnswer.DELETE(TRUE);
     END;
 
-    PROCEDURE SetRunFromForm@24(VAR ProfileQuestionnaireLine@1002 : Record 5088;ContactFrom@1000 : Record 5050;CurrQuestionsChecklistCodeFrom@1001 : Code[10]);
+    [External]
+    PROCEDURE SetRunFromForm@24(VAR ProfileQuestionnaireLine@1002 : Record 5088;ContactFrom@1000 : Record 5050;CurrQuestionsChecklistCodeFrom@1001 : Code[20]);
     BEGIN
       Set := TRUE;
       RunFormCode := TRUE;

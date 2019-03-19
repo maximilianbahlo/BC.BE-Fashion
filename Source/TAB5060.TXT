@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE Launch@1();
     VAR
       WebSource@1000 : Record 5059;

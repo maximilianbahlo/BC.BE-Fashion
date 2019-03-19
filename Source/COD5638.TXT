@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       OldFANo@1006 : Code[20];
       OpenFromBatch@1007 : Boolean;
 
+    [External]
     PROCEDURE TemplateSelection@1(PageID@1004 : Integer;RecurringJnl@1000 : Boolean;VAR FAJnlLine@1003 : Record 5621;VAR JnlSelected@1002 : Boolean);
     VAR
       FAJnlTemplate@1001 : Record 5619;
@@ -69,6 +70,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TemplateSelectionFromBatch@10(VAR FAJnlBatch@1000 : Record 5620);
     VAR
       FAJnlLine@1002 : Record 5621;
@@ -88,6 +90,7 @@
       PAGE.RUN(FAJnlTemplate."Page ID",FAJnlLine);
     END;
 
+    [External]
     PROCEDURE OpenJournal@5(VAR CurrentJnlBatchName@1000 : Code[10];VAR FAJnlLine@1001 : Record 5621);
     BEGIN
       CheckTemplateName(FAJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
@@ -96,6 +99,7 @@
       FAJnlLine.FILTERGROUP := 0;
     END;
 
+    [External]
     PROCEDURE OpenJnlBatch@12(VAR FAJnlBatch@1000 : Record 5620);
     VAR
       FAJnlTemplate@1002 : Record 5619;
@@ -143,6 +147,7 @@
       FAJnlBatch.FILTERGROUP(0);
     END;
 
+    [External]
     PROCEDURE CheckName@4(CurrentJnlBatchName@1000 : Code[10];VAR FAJnlLine@1001 : Record 5621);
     VAR
       FAJnlBatch@1002 : Record 5620;
@@ -150,6 +155,7 @@
       FAJnlBatch.GET(FAJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
     END;
 
+    [External]
     PROCEDURE SetName@6(CurrentJnlBatchName@1000 : Code[10];VAR FAJnlLine@1001 : Record 5621);
     BEGIN
       FAJnlLine.FILTERGROUP := 2;
@@ -158,6 +164,7 @@
       IF FAJnlLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE LookupName@7(VAR CurrentJnlBatchName@1000 : Code[10];VAR FAJnlLine@1001 : Record 5621);
     VAR
       FAJnlBatch@1002 : Record 5620;
@@ -193,6 +200,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetFA@2(FANo@1000 : Code[20];VAR FADescription@1001 : Text[50]);
     VAR
       FA@1002 : Record 5600;

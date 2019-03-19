@@ -1,0 +1,100 @@
+﻿OBJECT Page 2132 O365 Invoice Send Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Rechnungssendeoptionen;
+               ENU=Invoice Send Options];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2132;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 InsertMenuItems;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF "Page ID" = PAGE::"O365 Email Account Settings" THEN
+                             Description := GetEmailAccountDescription;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 6       ;1   ;Action    ;
+                      Name=Open;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnen Sie die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Image=DocumentEdit;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 OpenPage;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Title }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Rechnungssende-Einstellung an.;
+                           ENU=Specifies a description of the invoice send setting.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+    VAR
+      EmailAccountTitleTxt@1000 : TextConst 'DEU=E-Mail-Konto;ENU=Email account';
+      EmailAccountDescriptionTxt@1001 : TextConst 'DEU=Richten Sie Ihr E-Mail-Konto ein.;ENU=Set up your email account.';
+      CCAndBCCTitleTxt@1002 : TextConst 'DEU=CC und BCC;ENU=CC and BCC';
+      CCAndBCCDescriptionTxt@1003 : TextConst 'DEU=Fügen Sie allen neuen Rechnungen CC- und BCC-Empfänger hinzu.;ENU=Add CC and BCC recipients on all new invoices.';
+
+    LOCAL PROCEDURE InsertMenuItems@1();
+    BEGIN
+      InsertPageMenuItem(PAGE::"O365 Email Account Settings",EmailAccountTitleTxt,GetEmailAccountDescription);
+      InsertPageMenuItem(PAGE::"O365 Email CC and BCC Settings",CCAndBCCTitleTxt,CCAndBCCDescriptionTxt);
+    END;
+
+    LOCAL PROCEDURE GetEmailAccountDescription@2() : Text[80];
+    VAR
+      SMTPMailSetup@1001 : Record 409;
+      MailManagement@1000 : Codeunit 9520;
+    BEGIN
+      IF MailManagement.IsSMTPEnabled THEN
+        IF SMTPMailSetup.GET THEN
+          IF SMTPMailSetup."User ID" <> '' THEN
+            EXIT(COPYSTR(SMTPMailSetup."User ID",1,MAXSTRLEN(Description)));
+
+      EXIT(EmailAccountDescriptionTxt);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

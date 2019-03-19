@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnOpenPage=VAR
+                 TimeSheetHeader@1002 : Record 950;
                  RoleCenterNotificationMgt@1000 : Codeunit 1430;
                BEGIN
                  RESET;
@@ -23,16 +24,36 @@
                    INSERT;
                  END;
 
-                 SETRANGE("User ID Filter",USERID);
+                 TimeSheetHeader.SETRANGE("Approver User ID",USERID);
+                 IF TimeSheetHeader.FINDFIRST THEN BEGIN
+                   SETRANGE("Approve ID Filter",USERID);
+                   SETRANGE("User ID Filter",USERID);
+                   ShowTimeSheetsToApprove := TRUE;
+                 END ELSE BEGIN
+                   SETRANGE("User ID Filter",USERID);
+                   ShowTimeSheetsToApprove := FALSE;
+                 END;
 
                  ShowOpenTimeSheets := TRUE;
                  ShowRequestToApprove := TRUE;
+
                  RoleCenterNotificationMgt.ShowNotifications;
+
+                 IF PageNotifier.IsAvailable THEN BEGIN
+                   PageNotifier := PageNotifier.Create;
+                   PageNotifier.NotifyPageReady;
+                 END;
                END;
 
     OnAfterGetRecord=BEGIN
                        SetActivityGroupVisibility;
                      END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
 
     ActionList=ACTIONS
     {
@@ -45,18 +66,18 @@
                       Image=Answers }
       { 9       ;2   ;Action    ;
                       Name=Time Sheets;
-                      CaptionML=[DEU=Arbeitszeittabellen anzeigen/ausblenden;
+                      CaptionML=[DEU=Arbeitszeitnachweise anzeigen/ausblenden;
                                  ENU=Show/Hide Time Sheets];
-                      ToolTipML=[DEU=Zeigt offene Arbeitszeittabellen an.;
+                      ToolTipML=[DEU=Zeigt offene Arbeitszeitnachweise an.;
                                  ENU=View open time sheets.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 1340;
                       Image=Timesheet }
       { 13      ;2   ;Action    ;
                       Name=Pending Time Sheets;
-                      CaptionML=[DEU=Ausstehende Arbeitszeittabellen anzeigen/ausblenden;
+                      CaptionML=[DEU=Ausstehende Arbeitszeitnachweise anzeigen/ausblenden;
                                  ENU=Show/Hide Pending Time Sheets];
-                      ToolTipML=[DEU=Zeigt übermittelte, abgelehnte und genehmigte Arbeitszeittabellen an.;
+                      ToolTipML=[DEU=Zeigt übermittelte, abgelehnte und genehmigte Arbeitszeitnachweise an.;
                                  ENU=View submitted, rejected, and approved time sheets.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Codeunit 1342;
@@ -78,40 +99,40 @@
                 ContainerType=ContentArea }
 
     { 7   ;1   ;Group     ;
-                CaptionML=[DEU=Arbeitszeittabellen;
+                CaptionML=[DEU=Arbeitszeitnachweise;
                            ENU=Time Sheets];
                 Visible=ShowOpenTimeSheets;
                 GroupType=CueGroup }
 
     { 1   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeittabellen an, die Ihnen derzeit zugewiesenen sind und nicht zur Genehmigung übermittelt werden.;
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeitnachweise an, die Ihnen derzeit zugewiesenen sind und nicht zur Genehmigung übermittelt werden.;
                            ENU=Specifies the number of time sheets that are currently assigned to you and not submitted for approval.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Open Time Sheets";
                 DrillDownPageID=Time Sheet List }
 
     { 12  ;1   ;Group     ;
-                CaptionML=[DEU=Ausstehende Arbeitszeittabellen;
+                CaptionML=[DEU=Ausstehende Arbeitszeitnachweise;
                            ENU=Pending Time Sheets];
                 Visible=ShowPendingTimeSheets;
                 GroupType=CueGroup }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeittabellen an, die Sie zur Genehmigung übermittelt haben, die aber noch nicht genehmigt wurden.;
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeitnachweise an, die Sie zur Genehmigung übermittelt haben, die aber noch nicht genehmigt wurden.;
                            ENU=Specifies the number of time sheets that you have submitted for approval but are not yet approved.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Submitted Time Sheets";
                 DrillDownPageID=Time Sheet List }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeittabellen an, die Sie zur Genehmigung übermittelt haben, die aber abgelehnt wurden.;
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeitnachweise an, die Sie zur Genehmigung übermittelt haben, die aber abgelehnt wurden.;
                            ENU=Specifies the number of time sheets that you submitted for approval but were rejected.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Rejected Time Sheets";
                 DrillDownPageID=Time Sheet List }
 
     { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeittabellen an, die genehmigt wurden.;
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeitnachweise an, die genehmigt wurden.;
                            ENU=Specifies the number of time sheets that have been approved.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Approved Time Sheets";
@@ -124,19 +145,29 @@
                 GroupType=CueGroup }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anforderung für bestimmte Belege, Karten oder Buch.-Blattzeilen an, die Sie für andere Benutzer genehmigen müssen, bevor diese fortfahren können.;
-                           ENU=Specifies request for certain documents, cards, or journal lines that you must approve for other users before they can proceed.];
+                ToolTipML=[DEU=Gibt Anforderungen für bestimmte Belege, Karten oder Buch.-Blattzeilen an, die Sie für andere Benutzer genehmigen müssen, bevor diese fortfahren können.;
+                           ENU=Specifies requests for certain documents, cards, or journal lines that you must approve for other users before they can proceed.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requests to Approve";
                 DrillDownPageID=Requests to Approve }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Arbeitszeitnachweise an, die genehmigt werden müssen.;
+                           ENU=Specifies the number of time sheets that need to be approved.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Time Sheets to Approve";
+                Visible=ShowTimeSheetsToApprove;
+                DrillDownPageID=Manager Time Sheet List }
 
   }
   CODE
   {
     VAR
+      PageNotifier@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       ShowOpenTimeSheets@1000 : Boolean;
       ShowRequestToApprove@1001 : Boolean;
       ShowPendingTimeSheets@1002 : Boolean;
+      ShowTimeSheetsToApprove@1004 : Boolean;
 
     LOCAL PROCEDURE SetActivityGroupVisibility@12();
     VAR
@@ -147,6 +178,13 @@
       ShowOpenTimeSheets := TeamMemberActivitiesMgt.IsActivitiesVisible;
       ShowPendingTimeSheets := TimeSheetActivitesMgt.IsActivitiesVisible;
       ShowRequestToApprove := ReqToApprActivitiesMgt.IsActivitiesVisible;
+    END;
+
+    EVENT PageNotifier@1003::PageReady@9();
+    VAR
+      NetPromoterScoreMgt@1000 : Codeunit 1432;
+    BEGIN
+      NetPromoterScoreMgt.ShowNpsDialog;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -38,38 +38,44 @@
     { 22  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Artikel Buch.-Blattvorlage ein wiederkehrendes Buch.-Blatt ist.;
                            ENU=Specifies whether the item journal template will be a recurring journal.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Recurring;
                 Visible=FALSE }
 
     { 20  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit der Artikel Buch.-Blattvorlage verknüpft ist.;
-                           ENU=Specifies the source code that is linked to the item journal template.];
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Source Code";
                 Visible=FALSE }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt einen Ursachencode an, der in die Buch.-Blattzeilen eingefügt wird.;
-                           ENU=Specifies a reason code that will be inserted on the journal lines.];
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Reason Code";
                 Visible=FALSE }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Fensters für das Artikel Buch.-Blatt an.;
-                           ENU=Specifies the window number for the item journal.];
+                ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
+                           ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Page ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
 
     { 8   ;2   ;Field     ;
                 DrillDown=No;
-                ToolTipML=[DEU=Gibt den Namen des Fensters der Artikel Buch.-Blattvorlage an.;
-                           ENU=Specifies the name of the item journal template's window.];
+                ToolTipML=[DEU=Gibt den angezeigten Namen des Buch.-Blatts oder Arbeitsblatts an, das diese Vorlage verwendet.;
+                           ENU=Specifies the displayed name of the journal or worksheet that uses the template.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Page Caption";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Testbericht an, der gedruckt wird, wenn Sie auf "Aktionen" klicken, auf "Buchen" zeigen und dann auf "Testbericht" klicken.;
                            ENU=Specifies the test report that is printed when you click Actions, point to Posting, and then click Test Report.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Test Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -78,12 +84,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Testberichts an, der beim Ausdrucken des Artikel Buch.-Blattes gedruckt wird.;
                            ENU=Specifies the name of the test report that is printed when you print the item journal.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Test Report Caption";
                 Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Buchungsbericht an, der gedruckt wird, wenn Sie auf "Buchen und drucken" klicken.;
                            ENU=Specifies the posting report that is printed when you click Post and Print.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Report ID";
                 Visible=FALSE;
                 LookupPageID=Objects }
@@ -92,12 +100,14 @@
                 DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Berichts an, der beim Ausdrucken des Artikel Buch.-Blatts gedruckt wird.;
                            ENU=Specifies the name of the report that is printed when you print the item journal.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Posting Report Caption";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob automatisch ein Bericht gedruckt wird, wenn Sie aus der Buch.-Blattvorlage buchen.;
-                           ENU=Specifies whether a report is printed automatically when you post from the journal template.];
+                ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
+                           ENU=Specifies whether a report is printed automatically when you post.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Force Posting Report";
                 Visible=FALSE }
 

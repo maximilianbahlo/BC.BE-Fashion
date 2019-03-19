@@ -1,0 +1,583 @@
+﻿OBJECT Page 5471 Customer Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=customers;
+               ENU=customers];
+    SourceTable=Table18;
+    DelayedInsert=Yes;
+    PageType=API;
+    EntitySetName=customers;
+    EntityName=customer;
+    OnAfterGetRecord=BEGIN
+                       SetCalculatedFields;
+                     END;
+
+    OnNewRecord=BEGIN
+                  ClearCalculatedFields;
+                END;
+
+    OnInsertRecord=VAR
+                     Customer@1002 : Record 18;
+                     RecRef@1005 : RecordRef;
+                   BEGIN
+                     IF Name = '' THEN
+                       ERROR(NotProvidedCustomerNameErr);
+
+                     Customer.SETRANGE("No.","No.");
+                     IF NOT Customer.ISEMPTY THEN
+                       INSERT;
+
+                     INSERT(TRUE);
+
+                     GraphMgtCustomer.ProcessComplexTypes(Rec,PaymentTermsJSON,ShipmentMethodJSON,PaymentMethodJSON,PostalAddressJSON);
+
+                     RecRef.GETTABLE(Rec);
+                     GraphMgtGeneralTools.ProcessNewRecordFromAPI(RecRef,TempFieldSet,CURRENTDATETIME);
+                     RecRef.SETTABLE(Rec);
+
+                     MODIFY(TRUE);
+                     SetCalculatedFields;
+                     EXIT(FALSE);
+                   END;
+
+    OnModifyRecord=VAR
+                     Customer@1001 : Record 18;
+                     GraphMgtGeneralTools@1000 : Codeunit 5465;
+                     GraphMgtCustomer@1002 : Codeunit 5471;
+                   BEGIN
+                     IF xRec.Id <> Id THEN
+                       GraphMgtGeneralTools.ErrorIdImmutable;
+
+                     Customer.SETRANGE(Id,Id);
+                     Customer.FINDFIRST;
+
+                     GraphMgtCustomer.ProcessComplexTypes(Rec,PaymentTermsJSON,ShipmentMethodJSON,PaymentMethodJSON,PostalAddressJSON);
+
+                     IF "No." = Customer."No." THEN
+                       MODIFY(TRUE)
+                     ELSE BEGIN
+                       Customer.TRANSFERFIELDS(Rec,FALSE);
+                       Customer.RENAME("No.");
+                       TRANSFERFIELDS(Customer);
+                     END;
+
+                     SetCalculatedFields;
+                   END;
+
+    ODataKeyFields=Id;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 24  ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=Id;
+                           ENU=Id];
+                ApplicationArea=#All;
+                SourceExpr=Id }
+
+    { 3   ;2   ;Field     ;
+                Name=number;
+                CaptionML=[@@@={Locked};
+                           DEU=Number;
+                           ENU=Number];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                Name=displayName;
+                CaptionML=[@@@={Locked};
+                           DEU=DisplayName;
+                           ENU=DisplayName];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                OnValidate=BEGIN
+                             IF Name = '' THEN
+                               ERROR(BlankCustomerNameErr);
+                             RegisterFieldSet(FIELDNO(Name));
+                           END;
+                            }
+
+    { 22  ;2   ;Field     ;
+                Name=type;
+                CaptionML=[@@@={Locked};
+                           DEU=type;
+                           ENU=type];
+                ApplicationArea=#All;
+                SourceExpr="Contact Type";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Contact Type"));
+                           END;
+                            }
+
+    { 14  ;2   ;Field     ;
+                Name=address;
+                CaptionML=[@@@={Locked};
+                           DEU=address;
+                           ENU=address];
+                ToolTipML=[DEU=Gibt die Adresse für den Debitor an.;
+                           ENU=Specifies the address for the customer.];
+                ApplicationArea=#All;
+                SourceExpr=PostalAddressJSON;
+                ODataEDMType=POSTALADDRESS }
+
+    { 11  ;2   ;Field     ;
+                Name=phoneNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=PhoneNumber;
+                           ENU=PhoneNumber];
+                ApplicationArea=#All;
+                SourceExpr="Phone No.";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Phone No."));
+                           END;
+                            }
+
+    { 21  ;2   ;Field     ;
+                Name=email;
+                CaptionML=[@@@={Locked};
+                           DEU=Email;
+                           ENU=Email];
+                ApplicationArea=#All;
+                SourceExpr="E-Mail";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("E-Mail"));
+                           END;
+                            }
+
+    { 20  ;2   ;Field     ;
+                Name=website;
+                CaptionML=[@@@={Locked};
+                           DEU=Website;
+                           ENU=Website];
+                ApplicationArea=#All;
+                SourceExpr="Home Page";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Home Page"));
+                           END;
+                            }
+
+    { 26  ;2   ;Field     ;
+                Name=taxLiable;
+                CaptionML=[@@@={Locked};
+                           DEU=TaxLiable;
+                           ENU=TaxLiable];
+                ApplicationArea=#All;
+                SourceExpr="Tax Liable";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Tax Liable"));
+                           END;
+                            }
+
+    { 9   ;2   ;Field     ;
+                Name=taxAreaId;
+                CaptionML=[@@@={Locked};
+                           DEU=taxAreaId;
+                           ENU=taxAreaId];
+                ApplicationArea=#All;
+                SourceExpr="Tax Area ID";
+                OnValidate=VAR
+                             GeneralLedgerSetup@1000 : Record 98;
+                           BEGIN
+                             RegisterFieldSet(FIELDNO("Tax Area ID"));
+
+                             IF NOT GeneralLedgerSetup.UseVat THEN
+                               RegisterFieldSet(FIELDNO("Tax Area Code"))
+                             ELSE
+                               RegisterFieldSet(FIELDNO("VAT Bus. Posting Group"));
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                Name=taxAreaDisplayName;
+                CaptionML=[@@@={Locked};
+                           DEU=taxAreaDisplayName;
+                           ENU=taxAreaDisplayName];
+                ToolTipML=[DEU=Gibt den Anzeigenamen des Steuergebiets an.;
+                           ENU=Specifies the display name of the tax area.];
+                ApplicationArea=#All;
+                SourceExpr=TaxAreaDisplayName;
+                Editable=FALSE }
+
+    { 19  ;2   ;Field     ;
+                Name=taxRegistrationNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=taxRegistrationNumber;
+                           ENU=taxRegistrationNumber];
+                ApplicationArea=#All;
+                SourceExpr="VAT Registration No.";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("VAT Registration No."));
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                Name=currencyId;
+                CaptionML=[@@@={Locked};
+                           DEU=CurrencyId;
+                           ENU=CurrencyId];
+                ApplicationArea=#All;
+                SourceExpr="Currency Id";
+                OnValidate=BEGIN
+                             IF "Currency Id" = BlankGUID THEN
+                               "Currency Code" := ''
+                             ELSE BEGIN
+                               Currency.SETRANGE(Id,"Currency Id");
+                               IF NOT Currency.FINDFIRST THEN
+                                 ERROR(CurrencyIdDoesNotMatchACurrencyErr);
+
+                               "Currency Code" := Currency.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Currency Id"));
+                             RegisterFieldSet(FIELDNO("Currency Code"));
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                Name=currencyCode;
+                CaptionML=[@@@={Locked};
+                           DEU=CurrencyCode;
+                           ENU=CurrencyCode];
+                ApplicationArea=#All;
+                SourceExpr=CurrencyCodeTxt;
+                OnValidate=BEGIN
+                             "Currency Code" :=
+                               GraphMgtGeneralTools.TranslateCurrencyCodeToNAVCurrencyCode(
+                                 LCYCurrencyCode,COPYSTR(CurrencyCodeTxt,1,MAXSTRLEN(LCYCurrencyCode)));
+
+                             IF Currency.Code <> '' THEN BEGIN
+                               IF Currency.Code <> "Currency Code" THEN
+                                 ERROR(CurrencyValuesDontMatchErr);
+                               EXIT;
+                             END;
+
+                             IF "Currency Code" = '' THEN
+                               "Currency Id" := BlankGUID
+                             ELSE BEGIN
+                               IF NOT Currency.GET("Currency Code") THEN
+                                 ERROR(CurrencyCodeDoesNotMatchACurrencyErr);
+
+                               "Currency Id" := Currency.Id;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Currency Id"));
+                             RegisterFieldSet(FIELDNO("Currency Code"));
+                           END;
+                            }
+
+    { 23  ;2   ;Field     ;
+                Name=paymentTermsId;
+                CaptionML=[@@@={Locked};
+                           DEU=PaymentTermsId;
+                           ENU=PaymentTermsId];
+                ApplicationArea=#All;
+                SourceExpr="Payment Terms Id";
+                OnValidate=BEGIN
+                             IF "Payment Terms Id" = BlankGUID THEN
+                               "Payment Terms Code" := ''
+                             ELSE BEGIN
+                               PaymentTerms.SETRANGE(Id,"Payment Terms Id");
+                               IF NOT PaymentTerms.FINDFIRST THEN
+                                 ERROR(PaymentTermsIdDoesNotMatchAPaymentTermsErr);
+
+                               "Payment Terms Code" := PaymentTerms.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Payment Terms Id"));
+                             RegisterFieldSet(FIELDNO("Payment Terms Code"));
+                           END;
+                            }
+
+    { 13  ;2   ;Field     ;
+                Name=paymentTerms;
+                CaptionML=[@@@={Locked};
+                           DEU=PaymentTerms;
+                           ENU=PaymentTerms];
+                ToolTipML=[DEU=Gibt die Zahlungsbedingungen für den Debitor an.;
+                           ENU=Specifies the Payment Terms for the Customer.];
+                ApplicationArea=#All;
+                SourceExpr=PaymentTermsJSON;
+                OnValidate=BEGIN
+                             GraphMgtCustomer.UpdatePaymentTerms(PaymentTermsJSON,Rec);
+
+                             IF PaymentTerms.Code <> '' THEN BEGIN
+                               IF PaymentTerms.Code <> "Payment Terms Code" THEN
+                                 ERROR(PaymentTermsValuesDontMatchErr);
+                               EXIT;
+                             END;
+
+                             IF "Payment Terms Code" = '' THEN
+                               "Payment Terms Id" := BlankGUID
+                             ELSE BEGIN
+                               IF NOT PaymentTerms.GET("Payment Terms Code") THEN
+                                 ERROR(PaymentTermsCodeDoesNotMatchAPaymentTermsErr);
+
+                               "Payment Terms Id" := PaymentTerms.Id;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Payment Terms Id"));
+                             RegisterFieldSet(FIELDNO("Payment Terms Code"));
+                           END;
+
+                ODataEDMType=PAYMENTTERMSTYPE }
+
+    { 25  ;2   ;Field     ;
+                Name=shipmentMethodId;
+                CaptionML=[@@@={Locked};
+                           DEU=ShipmentMethodId;
+                           ENU=ShipmentMethodId];
+                ApplicationArea=#All;
+                SourceExpr="Shipment Method Id";
+                OnValidate=BEGIN
+                             IF "Shipment Method Id" = BlankGUID THEN
+                               "Shipment Method Code" := ''
+                             ELSE BEGIN
+                               ShipmentMethod.SETRANGE(Id,"Shipment Method Id");
+                               IF NOT ShipmentMethod.FINDFIRST THEN
+                                 ERROR(ShipmentMethodIdDoesNotMatchAShipmentMethodErr);
+
+                               "Shipment Method Code" := ShipmentMethod.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Shipment Method Id"));
+                             RegisterFieldSet(FIELDNO("Shipment Method Code"));
+                           END;
+                            }
+
+    { 15  ;2   ;Field     ;
+                Name=shipmentMethod;
+                CaptionML=[@@@={Locked};
+                           DEU=ShipmentMethod;
+                           ENU=ShipmentMethod];
+                ToolTipML=[DEU=Gibt die Lieferbedingung für den Debitor an.;
+                           ENU=Specifies the Shipment Method for the Customer.];
+                ApplicationArea=#All;
+                SourceExpr=ShipmentMethodJSON;
+                OnValidate=BEGIN
+                             GraphMgtCustomer.UpdateShipmentMethod(ShipmentMethodJSON,Rec);
+
+                             IF ShipmentMethod.Code <> '' THEN BEGIN
+                               IF ShipmentMethod.Code <> "Shipment Method Code" THEN
+                                 ERROR(ShipmentMethodValuesDontMatchErr);
+                               EXIT;
+                             END;
+
+                             IF "Shipment Method Code" = '' THEN
+                               "Shipment Method Id" := BlankGUID
+                             ELSE BEGIN
+                               IF NOT ShipmentMethod.GET("Shipment Method Code") THEN
+                                 ERROR(ShipmentMethodCodeDoesNotMatchAShipmentMethodErr);
+
+                               "Shipment Method Id" := ShipmentMethod.Id;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Shipment Method Id"));
+                             RegisterFieldSet(FIELDNO("Shipment Method Code"));
+                           END;
+
+                ODataEDMType=SHIPMENTMETHOD }
+
+    { 27  ;2   ;Field     ;
+                Name=paymentMethodId;
+                CaptionML=[@@@={Locked};
+                           DEU=PaymentMethodId;
+                           ENU=PaymentMethodId];
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Id";
+                OnValidate=BEGIN
+                             IF "Payment Method Id" = BlankGUID THEN
+                               "Payment Method Code" := ''
+                             ELSE BEGIN
+                               PaymentMethod.SETRANGE(Id,"Payment Method Id");
+                               IF NOT PaymentMethod.FINDFIRST THEN
+                                 ERROR(PaymentMethodIdDoesNotMatchAPaymentMethodErr);
+
+                               "Payment Method Code" := PaymentMethod.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Payment Method Id"));
+                             RegisterFieldSet(FIELDNO("Payment Method Code"));
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                Name=paymentMethod;
+                CaptionML=[@@@={Locked};
+                           DEU=PaymentMethod;
+                           ENU=PaymentMethod];
+                ToolTipML=[DEU=Gibt die Zahlungsform für den Kreditor an.;
+                           ENU=Specifies the Payment Method for the Vendor.];
+                ApplicationArea=#All;
+                SourceExpr=PaymentMethodJSON;
+                OnValidate=BEGIN
+                             GraphMgtCustomer.UpdatePaymentMethod(PaymentMethodJSON,Rec);
+
+                             IF PaymentMethod.Code <> '' THEN BEGIN
+                               IF PaymentMethod.Code <> "Payment Method Code" THEN
+                                 ERROR(PaymentMethodValuesDontMatchErr);
+                               EXIT;
+                             END;
+
+                             IF "Payment Method Code" = '' THEN
+                               "Payment Method Id" := BlankGUID
+                             ELSE BEGIN
+                               IF NOT PaymentMethod.GET("Payment Method Code") THEN
+                                 ERROR(PaymentMethodCodeDoesNotMatchAPaymentMethodErr);
+
+                               "Payment Method Id" := PaymentMethod.Id;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Payment Method Id"));
+                             RegisterFieldSet(FIELDNO("Payment Method Code"));
+                           END;
+
+                ODataEDMType=PAYMENTMETHOD }
+
+    { 17  ;2   ;Field     ;
+                Name=blocked;
+                CaptionML=[@@@={Locked};
+                           DEU=Blocked;
+                           ENU=Blocked];
+                ApplicationArea=#All;
+                SourceExpr=Blocked;
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO(Blocked));
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                Name=balance;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance;
+                           ENU=Balance];
+                ApplicationArea=#All;
+                SourceExpr="Balance (LCY)";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                Name=overdueAmount;
+                CaptionML=[@@@={Locked};
+                           DEU=overdueAmount;
+                           ENU=overdueAmount];
+                ApplicationArea=#All;
+                SourceExpr=OverdueAmount;
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                Name=totalSalesExcludingTax;
+                CaptionML=[@@@={Locked};
+                           DEU=totalSalesExcludingTax;
+                           ENU=totalSalesExcludingTax];
+                ApplicationArea=#All;
+                SourceExpr="Sales (LCY)";
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                Name=lastModifiedDateTime;
+                CaptionML=[@@@={Locked};
+                           DEU=LastModifiedDateTime;
+                           ENU=LastModifiedDateTime];
+                ApplicationArea=#All;
+                SourceExpr="Last Modified Date Time" }
+
+  }
+  CODE
+  {
+    VAR
+      Currency@1009 : Record 4;
+      PaymentTerms@1016 : Record 3;
+      ShipmentMethod@1018 : Record 10;
+      PaymentMethod@1025 : Record 289;
+      TempFieldSet@1003 : TEMPORARY Record 2000000041;
+      GraphMgtCustomer@1017 : Codeunit 5471;
+      GraphMgtGeneralTools@1008 : Codeunit 5465;
+      LCYCurrencyCode@1007 : Code[10];
+      PaymentMethodJSON@1002 : Text;
+      PaymentTermsJSON@1000 : Text;
+      CurrencyCodeTxt@1006 : Text;
+      PostalAddressJSON@1004 : Text;
+      ShipmentMethodJSON@1001 : Text;
+      TaxAreaDisplayName@1027 : Text;
+      OverdueAmount@1005 : Decimal;
+      CurrencyValuesDontMatchErr@1012 : TextConst '@@@={Locked};DEU=The currency values do not match to a specific Currency.;ENU=The currency values do not match to a specific Currency.';
+      CurrencyIdDoesNotMatchACurrencyErr@1011 : TextConst '@@@={Locked};DEU=The "currencyId" does not match to a Currency.;ENU=The "currencyId" does not match to a Currency.';
+      CurrencyCodeDoesNotMatchACurrencyErr@1010 : TextConst '@@@={Locked};DEU=The "currencyCode" does not match to a Currency.;ENU=The "currencyCode" does not match to a Currency.';
+      PaymentTermsValuesDontMatchErr@1015 : TextConst '@@@={Locked};DEU=The payment terms values do not match to a specific Payment Terms.;ENU=The payment terms values do not match to a specific Payment Terms.';
+      PaymentTermsIdDoesNotMatchAPaymentTermsErr@1014 : TextConst '@@@={Locked};DEU=The "paymentTermsId" does not match to a Payment Terms.;ENU=The "paymentTermsId" does not match to a Payment Terms.';
+      PaymentTermsCodeDoesNotMatchAPaymentTermsErr@1013 : TextConst '@@@={Locked};DEU=The "paymentTermsCode" does not match to a Payment Terms.;ENU=The "paymentTermsCode" does not match to a Payment Terms.';
+      ShipmentMethodValuesDontMatchErr@1021 : TextConst '@@@={Locked};DEU=The shipment method values do not match to a specific Shipment Method.;ENU=The shipment method values do not match to a specific Shipment Method.';
+      ShipmentMethodIdDoesNotMatchAShipmentMethodErr@1020 : TextConst '@@@={Locked};DEU=The "shipmentMethodId" does not match to a Shipment Method.;ENU=The "shipmentMethodId" does not match to a Shipment Method.';
+      ShipmentMethodCodeDoesNotMatchAShipmentMethodErr@1019 : TextConst '@@@={Locked};DEU=The "shipmentMethodCode" does not match to a Shipment Method.;ENU=The "shipmentMethodCode" does not match to a Shipment Method.';
+      PaymentMethodValuesDontMatchErr@1024 : TextConst '@@@={Locked};DEU=The payment method values do not match to a specific Payment Method.;ENU=The payment method values do not match to a specific Payment Method.';
+      PaymentMethodIdDoesNotMatchAPaymentMethodErr@1023 : TextConst '@@@={Locked};DEU=The "paymentMethodId" does not match to a Payment Method.;ENU=The "paymentMethodId" does not match to a Payment Method.';
+      PaymentMethodCodeDoesNotMatchAPaymentMethodErr@1022 : TextConst '@@@={Locked};DEU=The "paymentMethodCode" does not match to a Payment Method.;ENU=The "paymentMethodCode" does not match to a Payment Method.';
+      BlankGUID@1026 : GUID;
+      NotProvidedCustomerNameErr@1029 : TextConst '@@@={Locked};DEU=A "displayName" must be provided.;ENU=A "displayName" must be provided.';
+      BlankCustomerNameErr@1028 : TextConst '@@@={Locked};DEU=The blank "displayName" is not allowed.;ENU=The blank "displayName" is not allowed.';
+
+    LOCAL PROCEDURE SetCalculatedFields@6();
+    VAR
+      TaxAreaBuffer@1001 : Record 5504;
+      GraphMgtCustomer@1000 : Codeunit 5471;
+    BEGIN
+      PaymentTermsJSON := GraphMgtCustomer.PaymentTermsToJSON("Payment Terms Code");
+      ShipmentMethodJSON := GraphMgtCustomer.ShipmentMethodToJSON("Shipment Method Code");
+      PaymentMethodJSON := GraphMgtCustomer.PaymentMethodToJSON("Payment Method Code");
+      PostalAddressJSON := GraphMgtCustomer.PostalAddressToJSON(Rec);
+      CurrencyCodeTxt := GraphMgtGeneralTools.TranslateNAVCurrencyCodeToCurrencyCode(LCYCurrencyCode,"Currency Code");
+
+      SETRANGE("Date Filter",0D,WORKDATE - 1);
+      CALCFIELDS("Balance Due (LCY)");
+      OverdueAmount := "Balance Due (LCY)";
+      SETRANGE("Date Filter",0D,WORKDATE);
+      CALCFIELDS("Sales (LCY)","Balance (LCY)");
+
+      TaxAreaDisplayName := TaxAreaBuffer.GetTaxAreaDisplayName("Tax Area ID");
+    END;
+
+    LOCAL PROCEDURE ClearCalculatedFields@10();
+    BEGIN
+      CLEAR(Id);
+      CLEAR(PaymentTermsJSON);
+      CLEAR(TaxAreaDisplayName);
+      CLEAR(ShipmentMethodJSON);
+      CLEAR(PaymentMethodJSON);
+      CLEAR(PostalAddressJSON);
+      CLEAR(OverdueAmount);
+      CLEAR("Balance (LCY)");
+      CLEAR("Sales (LCY)");
+      TempFieldSet.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE RegisterFieldSet@11(FieldNo@1000 : Integer);
+    BEGIN
+      IF TempFieldSet.GET(DATABASE::Customer,FieldNo) THEN
+        EXIT;
+
+      TempFieldSet.INIT;
+      TempFieldSet.TableNo := DATABASE::Customer;
+      TempFieldSet.VALIDATE("No.",FieldNo);
+      TempFieldSet.INSERT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

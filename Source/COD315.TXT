@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.05.16;
+    Date=08.06.01;
     Time=12:00:00;
-    Version List=NAVW13.00,FN9.02;
+    Version List=NAVW13.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,6 @@
     OnRun=BEGIN
             FIND;
             "No. Printed" := "No. Printed" + 1;
-            // Fashion BEDAV SF 29.03.16...
-            IF "To Print" THEN
-              Printed := TRUE;
-            // ...Fashion BEDAV SF 29.03.16
             MODIFY;
             COMMIT;
           END;
@@ -26,10 +22,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 29.03.16
-    }
     END.
   }
 }

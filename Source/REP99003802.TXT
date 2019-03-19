@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,8 +63,11 @@
                   Name=Status;
                   CaptionML=[DEU=Status;
                              ENU=Status];
+                  ToolTipML=[DEU=Gibt den Status des Fertigungsauftrags an, von dem Sie kopieren wollen. Klicken Sie auf das Feld, um die vorhandenen Fertigungsauftrags-Statusarten anzuzeigen.;
+                             ENU=Specifies the status of the production order that you want to copy from. Click the field to see the existing production order status types.];
                   OptionCaptionML=[DEU=Simuliert,Geplant,Fest geplant,Freigegeben,Beendet;
                                    ENU=Simulated,Planned,Firm Planned,Released,Finished];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=StatusType;
                   OnValidate=BEGIN
                                DocNo := '';
@@ -75,6 +78,9 @@
                   Name=DocumentNo;
                   CaptionML=[DEU=Belegnr.;
                              ENU=Document No.];
+                  ToolTipML=[DEU="Gibt die Nummer des Fertigungsauftrags an, von dem Sie kopieren wollen. ";
+                             ENU="Specifies the relevant production order number that you want to copy from. "];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=DocNo;
                   OnLookup=BEGIN
                              LookupDocNo;
@@ -85,6 +91,9 @@
                   Name=IncludeHeader;
                   CaptionML=[DEU=Inklusive Kopf;
                              ENU=Include Header];
+                  ToolTipML=[DEU=Gibt an, ob Sie die vorhandenen Kopfinformationen in den neuen Fertigungsauftrag kopieren sollen.;
+                             ENU=Specifies if you also want to copy the existing header information to the new production order record.];
+                  ApplicationArea=#Manufacturing;
                   SourceExpr=IncludeHeader }
 
     }
@@ -103,6 +112,7 @@
       IncludeHeader@1007 : Boolean;
       Text002@1102601000 : TextConst 'DEU=%1 kann nicht in sich selbst kopiert werden.;ENU=The %1 cannot be copied onto itself.';
 
+    [External]
     PROCEDURE SetProdOrder@2(VAR NewProdOrder@1000 : Record 5405);
     BEGIN
       ToProdOrder := NewProdOrder;

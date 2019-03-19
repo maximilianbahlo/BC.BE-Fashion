@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -31,12 +31,15 @@
       AllowPostingTo@1009 : Date;
       Text004@1010 : TextConst '@@@="%1=Item;%2=JobJnlline.""No."";%3=Job;%4=JobJnlline.""Job No."";%5=JobJnlline.""Journal Batch Name"";%6=""Line No"";%7=JobJnlline.""Line No.""";DEU="Sie müssen mehr Verbrauch von %1 %2 in %3 %4 buchen, bevor Sie das Projekt Buch.-Blatt %5 %6 = %7 buchen können.";ENU="You must post more usage of %1 %2 in %3 %4 before you can post job journal %5 %6 = %7."';
 
+    [External]
     PROCEDURE RunCheck@1(VAR JobJnlLine@1000 : Record 210);
     VAR
       Job@1004 : Record 167;
       TableID@1002 : ARRAY [10] OF Integer;
       No@1003 : ARRAY [10] OF Code[20];
     BEGIN
+      OnBeforeRunCheck(JobJnlLine);
+
       WITH JobJnlLine DO BEGIN
         IF EmptyLine THEN
           EXIT;
@@ -138,6 +141,11 @@
           Text004,Item.TABLECAPTION,JobJnlline."No.",Job.TABLECAPTION,
           JobJnlline."Job No.",JobJnlline."Journal Batch Name",
           JobJnlline.FIELDCAPTION("Line No."),JobJnlline."Line No.");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRunCheck@16(VAR JobJnlLine@1000 : Record 210);
+    BEGIN
     END;
 
     BEGIN

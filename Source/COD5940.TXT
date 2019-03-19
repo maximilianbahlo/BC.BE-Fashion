@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.19421;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -63,6 +63,7 @@
       AmountType@1014 : ',Amount,DiscAmount,UnitPrice,UnitCost';
       TempServLedgEntriesIsSet@1023 : Boolean;
 
+    [Internal]
     PROCEDURE CreateInvoice@3(ServContractToInvoice@1001 : Record 5965) InvNo@1000 : Code[20];
     VAR
       InvoicedAmount@1002 : Decimal;
@@ -100,6 +101,7 @@
       CreateAllServLines(InvNo,ServContractToInvoice);
     END;
 
+    [Internal]
     PROCEDURE CreateServiceLedgerEntry@4(ServHeader2@1001 : Record 5900;ContractType@1020 : Integer;ContractNo@1002 : Code[20];InvFrom@1003 : Date;InvTo@1004 : Date;SigningContract@1023 : Boolean;AddingNewLines@1012 : Boolean;LineNo@1018 : Integer) ReturnLedgerEntry@1000 : Integer;
     VAR
       ServContractLine@1022 : Record 5964;
@@ -334,6 +336,7 @@
           -ROUND(ServiceLedgerEntry."Discount Amount" / ServiceLedgerEntry."Unit Price" * 100,0.00001);
     END;
 
+    [Internal]
     PROCEDURE CreateServHeader@5(ServContract2@1001 : Record 5965;PostDate@1003 : Date;ContractExists@1009 : Boolean) ServInvNo@1000 : Code[20];
     VAR
       ServHeader2@1005 : Record 5900;
@@ -425,6 +428,7 @@
         ServHeader2."No.");
     END;
 
+    [Internal]
     PROCEDURE CreateServLine@9(ServHeader@1000 : Record 5900;ContractType@1010 : Integer;ContractNo@1001 : Code[20];InvFrom@1002 : Date;InvTo@1003 : Date;ServiceApplyEntry@1005 : Integer;SignningContract@1011 : Boolean);
     VAR
       ServContractHeader@1009 : Record 5965;
@@ -495,6 +499,7 @@
         ServLine."Document No.");
     END;
 
+    [External]
     PROCEDURE CreateDetailedServLine@11(ServHeader@1000 : Record 5900;ServContractLine@1002 : Record 5964;ContractType@1008 : Integer;ContractNo@1001 : Code[20]);
     VAR
       ServContractHeader@1006 : Record 5965;
@@ -577,8 +582,8 @@
         EXIT;
 
       Cust.GET(ServContractHeader."Bill-to Customer No.");
-      IF ServContractHeader."Print Increase Text" THEN BEGIN
-        IF ServContractHeader."Price Inv. Increase Code" <> '' THEN BEGIN
+      IF ServContractHeader."Print Increase Text" THEN
+        IF ServContractHeader."Price Inv. Increase Code" <> '' THEN
           IF StdText.GET(ServContractHeader."Price Inv. Increase Code") THEN BEGIN
             ServLine.INIT;
             ServLine."Document Type" := ServHeader."Document Type";
@@ -598,8 +603,6 @@
               ServLine.MODIFY;
             END;
           END;
-        END;
-      END;
     END;
 
     LOCAL PROCEDURE CreateOrGetCreditHeader@15(ServContract@1001 : Record 5965;CrMemoDate@1007 : Date) ServInvoiceNo@1000 : Code[20];
@@ -776,6 +779,7 @@
           DATABASE::"Responsibility Center","Responsibility Center");
     END;
 
+    [Internal]
     PROCEDURE CreateContractLineCreditMemo@17(VAR FromContractLine@1001 : Record 5964;Deleting@1010 : Boolean) CreditMemoNo@1000 : Code[20];
     VAR
       ServItem@1009 : Record 5940;
@@ -872,6 +876,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindFirstPrepaidTransaction@21(ContractNo@1000 : Code[20]) : Date;
     VAR
       ServLedgEntry@1001 : Record 5907;
@@ -983,12 +988,14 @@
       UNTIL (OldWDate >= PeriodEnds);
     END;
 
+    [External]
     PROCEDURE GetNextInvoicePeriod@6(InvoicedServContractHeader@1000 : Record 5965;VAR InvFrom@1001 : Date;VAR InvTo@1002 : Date);
     BEGIN
       InvFrom := InvoicedServContractHeader."Next Invoice Period Start";
       InvTo := InvoicedServContractHeader."Next Invoice Period End";
     END;
 
+    [External]
     PROCEDURE NoOfDayInYear@1(InputDate@1000 : Date) : Integer;
     VAR
       W1@1001 : Date;
@@ -1001,6 +1008,7 @@
       EXIT(W2 - W1 + 1);
     END;
 
+    [External]
     PROCEDURE NoOfMonthsAndDaysInPeriod@18(Day1@1000 : Date;Day2@1001 : Date;VAR NoOfMonthsInPeriod@1002 : Integer;VAR NoOfDaysInPeriod@1003 : Integer);
     VAR
       Wdate@1004 : Date;
@@ -1031,6 +1039,7 @@
       UNTIL Wdate > Day2;
     END;
 
+    [External]
     PROCEDURE NoOfMonthsAndMPartsInPeriod@32(Day1@1000 : Date;Day2@1001 : Date) MonthsAndMParts : Decimal;
     VAR
       WDate@1002 : Date;
@@ -1060,6 +1069,7 @@
       UNTIL WDate > Day2;
     END;
 
+    [External]
     PROCEDURE CalcContractAmount@19(ServContractHeader@1001 : Record 5965;PeriodStarts@1002 : Date;PeriodEnds@1003 : Date) AmountCalculated@1000 : Decimal;
     VAR
       ServContractLine@1004 : Record 5964;
@@ -1123,6 +1133,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalcContractLineAmount@24(AnnualAmount@1001 : Decimal;PeriodStarts@1002 : Date;PeriodEnds@1003 : Date) AmountCalculated@1000 : Decimal;
     BEGIN
       AmountCalculated := 0;
@@ -1130,6 +1141,7 @@
         AnnualAmount / 12 * NoOfMonthsAndMPartsInPeriod(PeriodStarts,PeriodEnds);
     END;
 
+    [Internal]
     PROCEDURE CreateRemainingPeriodInvoice@20(VAR CurrServContract@1001 : Record 5965) InvoiceNo@1000 : Code[20];
     VAR
       ServContractLine@1006 : Record 5964;
@@ -1229,6 +1241,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitCodeUnit@8();
     VAR
       ServLedgEntry@1000 : Record 5907;
@@ -1264,12 +1277,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE FinishCodeunit@25();
     BEGIN
       ServiceRegister."To Entry No." := NextEntry - 1;
       ServiceRegister.INSERT;
     END;
 
+    [External]
     PROCEDURE CopyCheckSCDimToTempSCDim@34(ServContract@1001 : Record 5965);
     BEGIN
       CheckDimComb(ServContract,0);
@@ -1306,6 +1321,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateAllServLines@2(InvNo@1001 : Code[20];ServContractToInvoice@1000 : Record 5965);
     VAR
       ServContractLine@1007 : Record 5964;
@@ -1354,6 +1370,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckIfServiceExist@10(ServContractHeader@1000 : Record 5965) : Boolean;
     VAR
       ServContractLine@1001 : Record 5964;
@@ -1369,6 +1386,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetAffectedItemsOnCustChange@13(ContractNoToBeChanged@1002 : Code[20];VAR TempServContract@1001 : Record 5965;VAR TempServItem@1000 : Record 5940;Recursive@1003 : Boolean;ContractTypeToBeChanged@1008 : Integer);
     VAR
       ServContract@1004 : Record 5965;
@@ -1435,13 +1453,15 @@
         UNTIL ServContractLine.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ChangeCustNoOnServContract@23(NewCustomertNo@1000 : Code[20];NewShipToCode@1001 : Code[10];ServContractHeader@1002 : Record 5965);
     VAR
       ServContractLine@1018 : Record 5964;
       Cust@1014 : Record 18;
       ContractChangeLog@1011 : Record 5967;
+      CustCheckCrLimit@1006 : Codeunit 312;
       UserMgt@1003 : Codeunit 5700;
-      OldSalespersonCode@1004 : Code[10];
+      OldSalespersonCode@1004 : Code[20];
       OldCurrencyCode@1005 : Code[10];
     BEGIN
       IF NewCustomertNo = '' THEN
@@ -1458,6 +1478,8 @@
             ContractChangeLog.LogContractChange(
               "Contract No.",0,FIELDCAPTION("Customer No."),0,"Customer No.",NewCustomertNo,'',0);
           "Customer No." := NewCustomertNo;
+          CustCheckCrLimit.OnNewCheckRemoveCustomerNotifications(RECORDID,TRUE);
+
           Cust.GET(NewCustomertNo);
           SetHideValidationDialog(TRUE);
           IF Cust."Bill-to Customer No." <> '' THEN
@@ -1469,6 +1491,7 @@
           CALCFIELDS(
             Name,"Name 2",Address,"Address 2",
             "Post Code",City,County,"Country/Region Code");
+          CustCheckCrLimit.ServiceContractHeaderCheck(ServContractHeader);
         END;
 
         IF "Ship-to Code" <> NewShipToCode THEN BEGIN
@@ -1510,6 +1533,7 @@
       ServContractHeader.MODIFY;
     END;
 
+    [External]
     PROCEDURE ChangeCustNoOnServItem@26(NewCustomertNo@1001 : Code[20];NewShipToCode@1000 : Code[10];ServItem@1002 : Record 5940);
     VAR
       OldServItem@1005 : Record 5940;
@@ -1527,6 +1551,7 @@
       ServItem.MODIFY;
     END;
 
+    [External]
     PROCEDURE CreateHeadingServLine@27(ServHeader@1000 : Record 5900;ContractType@1008 : Integer;ContractNo@1001 : Code[20]);
     VAR
       ServContractHeader@1006 : Record 5965;
@@ -1564,6 +1589,7 @@
       ServLine.INSERT;
     END;
 
+    [External]
     PROCEDURE LookupServItemNo@31(VAR ServiceContractLine@1002 : Record 5964);
     VAR
       ServContractHeader@1003 : Record 5965;
@@ -1606,6 +1632,7 @@
           Currency."Unit-Amount Rounding Precision"));
     END;
 
+    [External]
     PROCEDURE YearContract@37(ContrType@1000 : Integer;ContrNo@1001 : Code[20]) : Boolean;
     VAR
       ServContrHeader@1002 : Record 5965;
@@ -1751,6 +1778,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckMultipleCurrenciesForCustomers@40(VAR ServiceContractHeader@1000 : Record 5965);
     VAR
       ServiceContractHeader2@1001 : Record 5965;
@@ -1831,6 +1859,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetInvoicePeriodText@60(InvoicePeriod@1000 : Option) : Text[4];
     VAR
       ServiceContractHeader@1001 : Record 5965;

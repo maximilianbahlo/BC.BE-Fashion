@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -106,10 +106,10 @@
                                                    OptionCaptionML=[DEU=Seriell,Parallel;
                                                                     ENU=Serial,Parallel];
                                                    OptionString=Serial,Parallel }
-    { 50  ;   ;Version Nos.        ;Code10        ;TableRelation="No. Series";
+    { 50  ;   ;Version Nos.        ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Versionsnummern;
                                                               ENU=Version Nos.] }
-    { 51  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+    { 51  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
@@ -137,6 +137,7 @@
       NoSeriesMgt@1006 : Codeunit 396;
       Text002@1007 : TextConst 'DEU=Sie können den %1 nicht umbenennen, wenn der %2 %3 ist.;ENU=You cannot rename the %1 when %2 is %3.';
 
+    [External]
     PROCEDURE AssistEdit@2(OldRtngHeader@1000 : Record 99000763) : Boolean;
     BEGIN
       WITH RoutingHeader DO BEGIN

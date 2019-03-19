@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -27,8 +27,8 @@
                       Name=PositivePayEntryDetails;
                       CaptionML=[DEU=Positive Pay-Postendetails;
                                  ENU=Positive Pay Entry Details];
-                      ToolTipML=[DEU=Bei Auswahl von "Bewegung" wird die Bewegung des Saldos für das entsprechende Zeitintervall angezeigt.;
-                                 ENU=If you select Net Change, the net change in the balance is displayed for the relevant time interval.];
+                      ToolTipML=[DEU=Legt die Positive Pay-Posten fest. Bei Auswahl von "Bewegung" wird die Bewegung des Saldos für das entsprechende Zeitintervall angezeigt.;
+                                 ENU=Specifies the positive pay entries. If you select Net Change, the net change in the balance is displayed for the relevant time interval.];
                       ApplicationArea=#Suite;
                       RunObject=Page 1232;
                       RunPageLink=Bank Account No.=FIELD(FILTER(Bank Account No.)),

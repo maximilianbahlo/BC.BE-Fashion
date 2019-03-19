@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -141,12 +141,14 @@
       Text005@1001 : TextConst 'DEU=Wählen Sie ein gültiges Feld in der %1-Tabelle aus.;ENU=Choose a valid field in the %1 table.';
       Text006@1009 : TextConst 'DEU=Der Wert in diesem Feld darf nicht länger als %1 sein.;ENU=The value in this field cannot be longer than %1.';
 
+    [External]
     PROCEDURE SetTablesNo@1(TableLeftNo@1000 : Integer;TableRightNo@1001 : Integer);
     BEGIN
       "Table No." := TableLeftNo;
       "Master Table No." := TableRightNo;
     END;
 
+    [Internal]
     PROCEDURE ValidateFieldValuePair@2();
     VAR
       RecRef@1000 : RecordRef;
@@ -212,11 +214,13 @@
       RecRef.CLOSE;
     END;
 
+    [External]
     PROCEDURE RecomposeFilterExpression@3() FilterExpression : Text[250];
     BEGIN
       FilterExpression := OSynchSetupMgt.ComposeFilterExpression("Record GUID","Filter Type");
     END;
 
+    [External]
     PROCEDURE GetFieldCaption@5() : Text;
     BEGIN
       IF Field.GET("Table No.","Field No.") THEN
@@ -224,6 +228,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetFilterExpressionValue@4() : Text[250];
     VAR
       ValueStartIndex@1000 : Integer;
@@ -232,6 +237,7 @@
       EXIT(COPYSTR(FilterExpression,ValueStartIndex + 1,STRLEN(FilterExpression) - ValueStartIndex - 1));
     END;
 
+    [Internal]
     PROCEDURE UpdateFilterExpression@6();
     VAR
       TempRecordRef@1000 : RecordRef;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
     VAR
       ProgressWindowMsg@1000 : TextConst 'DEU=Warten Sie, bis der Vorgang abgeschlossen ist.;ENU=Please wait while the operation is being completed.';
 
+    [Internal]
     PROCEDURE ImportBankStatement@700(GenJnlLine@1004 : Record 81);
     VAR
       GenJnlBatch@1005 : Record 232;
@@ -79,7 +80,7 @@
       ProgressWindow.CLOSE;
     END;
 
-    LOCAL PROCEDURE CreateGeneralJournalLineTemplate@701(VAR GenJournalLineTemplate@1003 : Record 81;GenJournalLine@1002 : Record 81);
+    PROCEDURE CreateGeneralJournalLineTemplate@701(VAR GenJournalLineTemplate@1003 : Record 81;GenJournalLine@1002 : Record 81);
     BEGIN
       WITH GenJournalLineTemplate DO BEGIN
         "Journal Template Name" := GenJournalLine."Journal Template Name";
@@ -97,11 +98,13 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateGenJournalLines@702(VAR GenJournalLineTemplate@1000 : Record 81);
+    PROCEDURE UpdateGenJournalLines@702(VAR GenJournalLineTemplate@1000 : Record 81);
     VAR
       GenJournalLine@1002 : Record 81;
       DocNo@1001 : Code[20];
     BEGIN
+      OnBeforeUpdateGenJnlLines(GenJournalLineTemplate);
+
       GenJournalLine.SETRANGE("Journal Template Name",GenJournalLineTemplate."Journal Template Name");
       GenJournalLine.SETRANGE("Journal Batch Name",GenJournalLineTemplate."Journal Batch Name");
       GenJournalLine.SETFILTER("Line No.",'>%1',GenJournalLineTemplate."Line No.");
@@ -113,6 +116,11 @@
           DocNo := INCSTR(DocNo);
         UNTIL GenJournalLine.NEXT = 0;
       END;
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeUpdateGenJnlLines@1215(VAR GenJournalLineTemplate@1213 : Record 81);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -43,9 +43,10 @@
       TempBinteger@1001 : BigInteger;
     BEGIN
       EVALUATE(TempBinteger,InputText);
-      OutputText := FORMAT(TypeHelper.EvaluateUnixTimestamp(TempBinteger));
+      OutputText := FORMAT(TypeHelper.EvaluateUnixTimestamp(TempBinteger),0,9);
     END;
 
+    [External]
     PROCEDURE GetUnixTimestampCode@24() : Code[20];
     BEGIN
       EXIT(UNIXTimeStampTxt);

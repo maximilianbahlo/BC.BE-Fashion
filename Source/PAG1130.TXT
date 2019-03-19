@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -38,6 +38,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Karte;
                                  ENU=&Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen für die Kostenart an oder bearbeitet diese.;
+                                 ENU=View or edit detailed information for the cost type.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1101;
                       RunPageOnRec=Yes;
                       RunPageLink=No.=FIELD(No.),
@@ -49,6 +52,9 @@
                       ShortCutKey=Ctrl+F7;
                       CaptionML=[DEU=Poste&n;
                                  ENU=E&ntries];
+                      ToolTipML=[DEU=Zeigt die Posten für die Kostenartbilanzmatrix an.;
+                                 ENU=View the entries for the cost type balance matrix.];
+                      ApplicationArea=#CostAccounting;
                       RunObject=Page 1103;
                       RunPageView=SORTING(Cost Type No.,Posting Date);
                       RunPageLink=Cost Type No.=FIELD(No.);
@@ -66,12 +72,18 @@
                 GroupType=Repeater }
 
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr="No.";
                 Editable=FALSE;
                 Style=Strong;
                 StyleExpr=Emphasize }
 
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kostenartbilanzmatrix an.;
+                           ENU=Specifies the name of the cost type balance matrix.];
+                ApplicationArea=#CostAccounting;
                 SourceExpr=Name;
                 Editable=FALSE;
                 Style=Strong;
@@ -79,6 +91,7 @@
 
     { 9   ;2   ;Field     ;
                 Name=Column1;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[1];
                 AutoFormatType=10;
@@ -93,6 +106,7 @@
 
     { 10  ;2   ;Field     ;
                 Name=Column2;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[2];
                 AutoFormatType=10;
@@ -107,6 +121,7 @@
 
     { 11  ;2   ;Field     ;
                 Name=Column3;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[3];
                 AutoFormatType=10;
@@ -121,6 +136,7 @@
 
     { 12  ;2   ;Field     ;
                 Name=Column4;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[4];
                 AutoFormatType=10;
@@ -135,6 +151,7 @@
 
     { 13  ;2   ;Field     ;
                 Name=Column5;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[5];
                 AutoFormatType=10;
@@ -149,6 +166,7 @@
 
     { 14  ;2   ;Field     ;
                 Name=Column6;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[6];
                 AutoFormatType=10;
@@ -163,6 +181,7 @@
 
     { 15  ;2   ;Field     ;
                 Name=Column7;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[7];
                 AutoFormatType=10;
@@ -177,6 +196,7 @@
 
     { 16  ;2   ;Field     ;
                 Name=Column8;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[8];
                 AutoFormatType=10;
@@ -191,6 +211,7 @@
 
     { 17  ;2   ;Field     ;
                 Name=Column9;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[9];
                 AutoFormatType=10;
@@ -205,6 +226,7 @@
 
     { 18  ;2   ;Field     ;
                 Name=Column10;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[10];
                 AutoFormatType=10;
@@ -219,6 +241,7 @@
 
     { 19  ;2   ;Field     ;
                 Name=Column11;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[11];
                 AutoFormatType=10;
@@ -233,6 +256,7 @@
 
     { 20  ;2   ;Field     ;
                 Name=Column12;
+                ApplicationArea=#CostAccounting;
                 BlankZero=Yes;
                 SourceExpr=MATRIX_CellData[12];
                 AutoFormatType=10;
@@ -273,6 +297,7 @@
         SETRANGE("Date Filter",0D,MatrixRecords[MATRIX_ColumnOrdinal]."Period End");
     END;
 
+    [Internal]
     PROCEDURE Load@2(MatrixColumns1@1000 : ARRAY [12] OF Text[80];VAR MatrixRecords1@1001 : ARRAY [12] OF Record 2000000007;CurrentNoOfMatrixColumns@1008 : Integer;CostCenterFilter1@1002 : Code[20];CostObjectFilter1@1003 : Code[20];RoundingFactor1@1005 : 'None,1,1000,1000000';AmtType1@1007 : 'Balance at Date,Net Change');
     VAR
       i@1006 : Integer;

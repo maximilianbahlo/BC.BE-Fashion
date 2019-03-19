@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -32,16 +32,19 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
                            ENU=Specifies the date when the comment was created.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Date }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt die eigentliche Bemerkung an.;
                            ENU=Specifies the actual comment.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Comment }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt einen Code für die Bemerkungen an.;
                            ENU=Specifies a code for the comments.];
+                ApplicationArea=#Manufacturing;
                 SourceExpr=Code;
                 Visible=FALSE }
 

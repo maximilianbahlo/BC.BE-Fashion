@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
   }
   FIELDS
   {
-    { 1   ;   ;Profile Questionnaire Code;Code10  ;TableRelation="Profile Questionnaire Header";
+    { 1   ;   ;Profile Questionnaire Code;Code20  ;TableRelation="Profile Questionnaire Header";
                                                    CaptionML=[DEU=Profilbefragungscode;
                                                               ENU=Profile Questionnaire Code] }
     { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
@@ -348,6 +348,7 @@
       Text012@1015 : TextConst '@@@=Selecting answer B;DEU=B;ENU=B';
       Text013@1016 : TextConst '@@@=Selecting answer C;DEU=C;ENU=C';
 
+    [External]
     PROCEDURE MoveUp@1();
     VAR
       UpperProfileQuestnLine@1000 : Record 5088;
@@ -369,6 +370,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE MoveDown@2();
     VAR
       LowerProfileQuestnLine@1000 : Record 5088;
@@ -390,6 +392,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Question@4() : Text[50];
     BEGIN
       ProfileQuestnLine.RESET;
@@ -400,6 +403,7 @@
         EXIT(ProfileQuestnLine.Description);
     END;
 
+    [External]
     PROCEDURE FindQuestionLine@3() : Integer;
     BEGIN
       ProfileQuestnLine.RESET;
@@ -420,6 +424,7 @@
       "Min. % Questions Answered" := 0;
     END;
 
+    [External]
     PROCEDURE CreateRatingFromProfQuestnLine@6(VAR ProfileQuestnLine@1001 : Record 5088);
     BEGIN
       INIT;
@@ -440,6 +445,7 @@
       PAGE.RUNMODAL(PAGE::"Create Rating",Rec);
     END;
 
+    [External]
     PROCEDURE CheckStatus@9();
     BEGIN
       CASE "Wizard Step" OF
@@ -461,6 +467,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PerformNextWizardStatus@8();
     BEGIN
       CASE "Wizard Step" OF
@@ -496,6 +503,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PerformPrevWizardStatus@17();
     BEGIN
       CASE "Wizard Step" OF
@@ -523,6 +531,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FinishWizard@7();
     VAR
       ProfileQuestionnaireLine@1000 : Record 5088;
@@ -557,6 +566,7 @@
       ProfileMgt.ShowAnswerPoints(ProfileQuestionnaireLine);
     END;
 
+    [External]
     PROCEDURE SetIntervalOption@10();
     BEGIN
       CASE TRUE OF
@@ -571,6 +581,7 @@
       ValidateIntervalOption;
     END;
 
+    [External]
     PROCEDURE ValidateIntervalOption@14();
     BEGIN
       TempProfileQuestionnaireLine.SETFILTER("Line No.",'%1..',"Wizard From Line No.");
@@ -582,6 +593,7 @@
       TempProfileQuestionnaireLine.MODIFY;
     END;
 
+    [External]
     PROCEDURE ValidateAnswerOption@13();
     BEGIN
       IF "Answer Option" = "Answer Option"::Custom THEN
@@ -613,11 +625,13 @@
       TempProfileQuestionnaireLine.INSERT;
     END;
 
+    [External]
     PROCEDURE NoOfProfileAnswers@11() : Decimal;
     BEGIN
       EXIT(TempProfileQuestionnaireLine.COUNT);
     END;
 
+    [External]
     PROCEDURE ShowAnswers@12();
     VAR
       TempProfileQuestionnaireLine2@1000 : TEMPORARY Record 5088;
@@ -648,6 +662,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE GetProfileLineAnswerDesc@18() : Text[100];
     BEGIN
       TempProfileQuestionnaireLine.SETFILTER("Line No.",'%1..',"Wizard From Line No.");
@@ -655,6 +670,7 @@
       EXIT(TempProfileQuestionnaireLine.Description);
     END;
 
+    [External]
     PROCEDURE GetAnswers@19(VAR ProfileQuestionnaireLine@1000 : Record 5088);
     BEGIN
       TempProfileQuestionnaireLine.RESET;

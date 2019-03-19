@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -26,63 +26,75 @@
                 GroupType=Repeater }
 
     { 18  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Servicelieferungskopfs an, der mit dieser Lieferartikelzeile verknüpft ist.;
-                           ENU=Specifies the number of the service shipment header linked to this shipment item line.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Service;
                 SourceExpr="No." }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer dieser Zeile an.;
                            ENU=Specifies the number of this line.];
+                ApplicationArea=#Service;
                 SourceExpr="Line No." }
 
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Nummer des Serviceartikels fest, der in der Tabelle "Serviceartikel" registriert und dem Debitor zugeordnet ist.;
                            ENU=Specifies the number of the service item registered in the Service Item table and associated with the customer.];
+                ApplicationArea=#Service;
                 SourceExpr="Service Item No." }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Nummer des Artikels fest, zu dem dieser gebuchte Serviceartikel gehört.;
                            ENU=Specifies the number of the item to which this posted service item is related.];
+                ApplicationArea=#Service;
                 SourceExpr="Item No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer dieses Serviceartikels an.;
                            ENU=Specifies the serial number of this service item.];
+                ApplicationArea=#ItemTracking;
                 SourceExpr="Serial No." }
 
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Ersatzteilgarantie für diesen Serviceartikel abläuft.;
                            ENU=Specifies the date when the spare parts warranty expires for this service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Warranty Ending Date (Parts)" }
 
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Leihgeräts an, das an den Debitor verliehen wurde, um diesen Serviceartikel zu ersetzen.;
                            ENU=Specifies the number of the loaner that has been lent to the customer to replace this service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Loaner No." }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass entweder auf Teile dieses Serviceartikels oder Arbeit an dem Artikel Garantie gewährt wird.;
                            ENU=Specifies that there is a warranty on either parts or labor for this service item.];
+                ApplicationArea=#Service;
                 SourceExpr=Warranty }
 
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Garantie (Arbeit) für den gebuchten Serviceartikel abläuft.;
                            ENU=Specifies the date when the labor warranty expires on the posted service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Warranty Ending Date (Labor)" }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Ersatzteilgarantie für diese Serviceartikel beginnt.;
                            ENU=Specifies the date when the warranty starts on the service item spare parts.];
+                ApplicationArea=#Service;
                 SourceExpr="Warranty Starting Date (Parts)" }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Garantie (Arbeit) für den gebuchten Serviceartikel beginnt.;
                            ENU=Specifies the date when the labor warranty for the posted service item starts.];
+                ApplicationArea=#Service;
                 SourceExpr="Warranty Starting Date (Labor)" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Vertrags an, der dem gebuchten Serviceartikel zugeordnet ist.;
                            ENU=Specifies the number of the contract associated with the posted service item.];
+                ApplicationArea=#Service;
                 SourceExpr="Contract No." }
 
     { 1900000007;0;Container;

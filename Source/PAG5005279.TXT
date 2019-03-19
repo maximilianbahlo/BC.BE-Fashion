@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Lieferanmahnungsmethoden;
+    CaptionML=[DEU=Lieferbenachrichtigungsmethoden;
                ENU=Delivery Reminder Terms];
     SourceTable=Table5005276;
     PageType=List;
@@ -19,6 +19,8 @@
       { 1140010 ;1   ;Action    ;
                       CaptionML=[DEU=&Stufen;
                                  ENU=&Levels];
+                      ToolTipML=[DEU=Die Mahnstufen anzeigen, mit denen definiert wird, wann Mahnungen erzeugt werden können, welche Gebühren anfallen und welche Texte enthalten sein sollen.;
+                                 ENU=View the reminder levels that are used to define when reminders can be created and what charges and texts they must include.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5005281;
                       RunPageLink=Reminder Terms Code=FIELD(Code);
@@ -36,19 +38,19 @@
                 GroupType=Repeater }
 
     { 1140001;2;Field     ;
-                ToolTipML=[DEU=Gibt einen Code zur Identifizierung der Lieferanmahnungsmethoden an.;
+                ToolTipML=[DEU=Gibt einen Code zur Identifizierung der Lieferbenachrichtigungsmethoden an.;
                            ENU=Specifies a code to identify this set of delivery reminder terms.];
                 ApplicationArea=#All;
                 SourceExpr=Code }
 
     { 1140003;2;Field     ;
-                ToolTipML=[DEU=Gibt eine Beschreibung für die Lieferanmahnungsmethoden an.;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Lieferbenachrichtigungsmethoden an.;
                            ENU=Specifies a description of the delivery reminder terms.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
 
     { 1140005;2;Field     ;
-                ToolTipML=[DEU=Gibt die maximale Anzahl von Lieferanmahnungen an, die für eine Bestellung erstellt werden kann.;
+                ToolTipML=[DEU=Gibt die maximale Anzahl von Lieferbenachrichtigungen an, die für eine Bestellung erstellt werden kann.;
                            ENU=Specifies the maximum number of delivery reminders that can be created for an order.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Max. No. of Delivery Reminders" }

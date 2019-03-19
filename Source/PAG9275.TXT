@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -69,8 +69,8 @@
                 GroupType=Repeater }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine Nummer für die Anlage an.;
-                           ENU=Specifies a number for the fixed asset.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="No." }
 
@@ -571,7 +571,7 @@
       RoundingFactor@1082 : 'None,1,1000,1000000';
       MATRIX_CurrentNoOfMatrixColumn@1085 : Integer;
       MATRIX_CellData@1086 : ARRAY [32] OF Decimal;
-      MATRIX_CaptionSet@1087 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionSet@1087 : ARRAY [32] OF Text[80];
       DateFilter@1003 : Text[250];
       RoundingFactorFormatString@1005 : Text;
       Field1Visible@19069335 : Boolean INDATASET;
@@ -607,6 +607,7 @@
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Load@1093(MatrixColumns1@1005 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1006 : ARRAY [32] OF Record 5628;CurrentNoOfMatrixColumns@1007 : Integer;DateFilterLocal@1003 : Text[250];RoundingFactorLocal@1001 : 'None,1,1000,1000000');
     BEGIN
       COPYARRAY(MATRIX_CaptionSet,MatrixColumns1,1);
@@ -641,6 +642,7 @@
       SetVisible;
     END;
 
+    [External]
     PROCEDURE SetVisible@6();
     BEGIN
       Field1Visible := MATRIX_CaptionSet[1] <> '';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table7504;
     SourceTableView=SORTING(Inheritance Level,Attribute Name)
                     ORDER(Ascending);
-    PageType=List;
+    PageType=ListPart;
     SourceTableTemporary=Yes;
     RefreshOnActivate=Yes;
     OnClosePage=BEGIN
@@ -115,8 +115,8 @@
                             }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Maßeinheit für das Artikelattribut an.;
-                           ENU=Specifies the unit of measure for the item attribute.];
+                ToolTipML=[DEU=Gibt den Namen der Basiseinheit für den Artikel oder die Ressource an, z. B. Stück oder Stunde.;
+                           ENU=Specifies the name of the item or resource's unit of measure, such as piece or hour.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Unit of Measure";
                 StyleExpr=StyleTxt }
@@ -143,6 +143,7 @@
       ChangingDefaultValueMsg@1005 : TextConst '@@@=%1 - item category code;DEU=Der neue Standardwert gilt nicht für Artikel, die die aktuelle Artikelkategorie ''''%1'''' verwenden. Er gilt nur für neue Artikel.;ENU=The new default value will not apply to items that use the current item category, ''''%1''''. It will only apply to new items.';
       DeleteItemInheritedParentCategoryAttributesQst@1004 : TextConst '@@@=%1 - item category code,%2 - item category code;DEU=Mindestens ein Artikel gehört zur Artikelkategorie ''''%1''''.\\Möchten Sie die vererbten Artikelattribute für die betreffenden Artikel löschen?;ENU=One or more items belong to item category ''''%1''''.\\Do you want to delete the inherited item attributes for the items in question?';
 
+    [External]
     PROCEDURE LoadAttributes@29(CategoryCode@1004 : Code[20]);
     VAR
       TempItemAttributeValue@1000 : TEMPORARY Record 7501;
@@ -188,6 +189,7 @@
       SortByInheritance;
     END;
 
+    [External]
     PROCEDURE SaveAttributes@2(CategoryCode@1003 : Code[20]);
     VAR
       TempNewItemAttributeValue@1000 : TEMPORARY Record 7501;
@@ -230,6 +232,7 @@
       CurrPage.SAVERECORD;
     END;
 
+    [External]
     PROCEDURE SetItemCategoryCode@3(CategoryCode@1000 : Code[20]);
     BEGIN
       IF ItemCategoryCode <> CategoryCode THEN BEGIN
@@ -238,6 +241,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SortByInheritance@4();
     BEGIN
       SETCURRENTKEY("Inheritance Level","Attribute Name");

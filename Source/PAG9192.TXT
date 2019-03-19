@@ -2,23 +2,27 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Neues Unternehmen erstellen;
                ENU=Create New Company];
     PageType=NavigatePage;
-    OnInit=BEGIN
+    OnInit=VAR
+             ApplicationAreaSetup@1000 : Record 9178;
+           BEGIN
              LoadTopBanners;
+             IsAdvancedSaaS := ApplicationAreaSetup.IsAdvancedSaaSEnabled;
            END;
 
     OnOpenPage=BEGIN
                  Step := Step::Start;
-                 EnableControls;
+                 NewCompanyData := NewCompanyData::"Standard Data";
                  UpdateDataDescription;
+                 EnableControls;
                END;
 
     OnQueryClosePage=BEGIN
@@ -36,7 +40,6 @@
                       Name=ActionBack;
                       CaptionML=[DEU=Zurück;
                                  ENU=Back];
-                      ToolTipML=;
                       ApplicationArea=#Basic,#Suite;
                       Enabled=BackActionEnabled;
                       InFooterBar=Yes;
@@ -61,7 +64,6 @@
                       Name=ActionFinish;
                       CaptionML=[DEU=Fertig stellen;
                                  ENU=Finish];
-                      ToolTipML=;
                       ApplicationArea=#Basic,#Suite;
                       Enabled=FinishActionEnabled;
                       InFooterBar=Yes;
@@ -84,7 +86,7 @@
 
     { 7   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryStandard.Image;
+                SourceExpr=MediaResourcesStandard."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -95,7 +97,7 @@
 
     { 9   ;2   ;Field     ;
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=MediaRepositoryDone.Image;
+                SourceExpr=MediaResourcesDone."Media Reference";
                 Editable=FALSE;
                 ShowCaption=No }
 
@@ -104,7 +106,7 @@
                 GroupType=Group }
 
     { 11  ;2   ;Group     ;
-                CaptionML=[DEU=Willkommen bei der unterstützten Einrichtung zum Erstellen eines Unternehmens;
+                CaptionML=[DEU=Willkommen beim unterstützten Setup zum Erstellen eines Unternehmens;
                            ENU=Welcome to assisted setup for creating a company];
                 Visible=FirstStepVisible;
                 GroupType=Group }
@@ -119,7 +121,7 @@
                 CaptionML=[DEU=Los geht's!;
                            ENU=Let's go!];
                 GroupType=Group;
-                InstructionalTextML=[DEU=Wählen Sie "Weiter", um zu beginnen.;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um zu beginnen.;
                                      ENU=Choose Next to get started.] }
 
     { 13  ;1   ;Group     ;
@@ -157,12 +159,34 @@
                            ENU=Select the data and setup to get started.];
                 GroupType=Group }
 
-    { 15  ;4   ;Field     ;
+    { 26  ;4   ;Group     ;
+                Visible=NOT IsAdvancedSaaS;
+                GroupType=Group }
+
+    { 15  ;5   ;Field     ;
                 Name=CompanyData;
-                OptionCaptionML=[DEU=Bewertungsdaten,Standarddaten,Keine;
-                                 ENU=Evaluation Data,Standard Data,None];
+                OptionCaptionML=[DEU=Suite-Bewertung - Vollständige Beispieldaten,Suite-Produktion - Nur Daten einrichten,Neu erstellen - Keine Daten;
+                                 ENU=Suite Evaluation - Complete Sample Data,Suite Production - Setup Data Only,Create New - No Data];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=NewCompanyData;
+                Visible=NOT IsAdvancedSaaS;
+                OnValidate=BEGIN
+                             UpdateDataDescription;
+                           END;
+
+                ShowCaption=No }
+
+    { 27  ;4   ;Group     ;
+                Visible=IsAdvancedSaaS;
+                GroupType=Group }
+
+    { 25  ;5   ;Field     ;
+                Name=CompanyFullData;
+                OptionCaptionML=[DEU=Suite-Bewertung - Vollständige Beispieldaten,Suite-Produktion - Nur Daten einrichten,,Vollständige Bewertung - Vollständige Beispieldaten,Neue erstellen - Keine Daten;
+                                 ENU=Suite Evaluation - Complete Sample Data,Suite Production - Setup Data Only,,Full Evaluation - Complete Sample Data,Create New - No Data];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NewCompanyData;
+                Visible=IsAdvancedSaaS;
                 OnValidate=BEGIN
                              UpdateDataDescription;
                            END;
@@ -170,6 +194,7 @@
                 ShowCaption=No }
 
     { 23  ;4   ;Field     ;
+                Name=NewCompanyDataDescription;
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=NewCompanyDataDescription;
                 Editable=FALSE;
@@ -202,6 +227,10 @@
     VAR
       MediaRepositoryStandard@1000 : Record 9400;
       MediaRepositoryDone@1001 : Record 9400;
+      MediaResourcesStandard@1030 : Record 2000000182;
+      MediaResourcesDone@1029 : Record 2000000182;
+      AssistedCompanySetup@1021 : Codeunit 1800;
+      ClientTypeManagement@1077 : Codeunit 4;
       Step@1002 : 'Start,Creation,Finish';
       TopBannerVisible@1003 : Boolean;
       FirstStepVisible@1004 : Boolean;
@@ -213,22 +242,19 @@
       SetupNotCompletedQst@1013 : TextConst 'DEU=Das Unternehmen wurde noch nicht erstellt.\\Möchten Sie den Vorgang wirklich beenden?;ENU=The company has not yet been created.\\Are you sure that you want to exit?';
       ConfigurationPackageExists@1022 : Boolean;
       NewCompanyName@1010 : Text[30];
-      NewCompanyData@1011 : 'Evaluation Data,Standard Data,None';
+      NewCompanyData@1011 : 'Evaluation Data,Standard Data,None,Extended Data,Full No Data';
       CompanyAlreadyExistsErr@1014 : TextConst 'DEU=Ein Unternehmen mit diesem Namen ist bereits vorhanden. Verwenden Sie einen anderen Namen.;ENU=A company with that name already exists. Try a different name.';
       NewCompanyDataDescription@1012 : Text;
       CompanyCreated@1015 : Boolean;
       SpecifyCompanyNameErr@1016 : TextConst 'DEU=Um fortzufahren, müssen Sie einen Namen für das Unternehmen angeben.;ENU=To continue, you must specify a name for the company.';
-      CreatingCompanyMsg@1017 : TextConst 'DEU=Unternehmen wird erstellt...;ENU=Creating company...';
-      CompanySetUpFailedMsg@1021 : TextConst 'DEU=Fehler bei der Einrichtung des neuen Unternehmens. Wenden Sie sich an Ihren Systemadministrator.;ENU=Set up of the new company failed. Contact your system administrator.';
       NoConfigurationPackageFileDefinedMsg@1020 : TextConst 'DEU=Für diesen Unternehmenstyp ist keine Konfigurationspaketdatei definiert. Eine leeres Unternehmen wird erstellt.;ENU=No configuration package file is defined for this company type. An empty company will be created.';
-      NoPermissionsErr@1028 : TextConst 'DEU=Sie haben keine Rechte, um ein neues Unternehmen zu erstellen. Wenden Sie sich an den Systemadministrator.;ENU=You do not have permissions to create a new company. Contact your system administrator.';
-      StandardTxt@1019 : TextConst '@@@=Must be similar to "Data Type" option in table 101900 Demonstration Data Setup;DEU=Standard;ENU=Standard';
-      EvaluationTxt@1018 : TextConst '@@@=Must be similar to "Data Type" option in table 101900 Demonstration Data Setup;DEU=Bewertung;ENU=Evaluation';
-      EvaluationDataTxt@1023 : TextConst 'DEU=\Möchten Sie es nur testen?\\Erstellen Sie ein Unternehmen mit allem, was Sie zum Bewerten des Produkts benötigen. Mit Beispielrechnungen und Posten können Sie z. B. Diagramme und Berichte anzeigen.;ENU=\Just want to try it out?\\Create a company with everything you need to evaluate the product. For example, sample invoices and ledger entries let you view charts and reports.';
-      StandardDataTxt@1024 : TextConst 'DEU=\Möchten Sie mit der Produktion beginnen?\\Erstellen Sie ein Unternehmen mit Daten und Einstellungen wie Nummernserien, einem Kontenplan und Zahlungsmethoden, die direkt genutzt werden können. Richten Sie Ihre eigenen Artikel und Debitoren ein, und beginnen Sie sofort mit dem Buchen.;ENU=\Thinking about going into production?\\Create a company with data and set ups like number series, a chart of accounts, and payment methods ready for use. Set up your own items and customers, and start posting right-away.';
-      NoDataTxt@1025 : TextConst 'DEU=\Möchten Sie alles selbst einrichten?\\Erstellen Sie ein Unternehmen, das keine Daten enthält und noch nicht für die Verwendung eingerichtet wurde. Wählen Sie diese Option, wenn Sie Ihre eigenen Daten verwenden und alle Einstellungen selbst vornehmen möchten.;ENU=\Want to set things up yourself?\\Create a company that does not contain data, and is not already set up for use. For example, select this option when you want to use your own data, and set things up yourself.';
+      EvaluationDataTxt@1023 : TextConst 'DEU=\Suite-Umgebung / Beispieldaten für Demonstrationsunternehmen Cronus / Einrichtungsdaten\\Erstellen Sie einen Mandanten mit Suite-Funktionsumfang, der alle erforderlichen Elemente zur Bewertung des Produkts für Unternehmen mit Standardverfahren enthält. So können Sie beispielsweise mit Beispielrechnungen und Posten Diagramme und Berichte anzeigen.;ENU=\Suite Experience / Cronus Company Sample Data / Setup Data\\Create a company with the Suite functionality scope containing everything you need to evaluate the product for companies with standard processes. For example, sample invoices and ledger entries allow you to view charts and reports.';
+      StandardDataTxt@1024 : TextConst 'DEU=\Suite-Umgebung / Nur Daten einrichten\\Erstellen Sie einen Mandanten mit Suite-Funktionsumfang einschließlich mit Daten und Einrichtung, wie z. B. einem Kontenplan und Zahlungsmethoden, die bereit zur Verwendung durch Mandanten mit Standardverfahren sind. Richten Sie Ihre eigenen Elemente und Debitoren ein, und beginnen Sie sofort mit der Buchung.;ENU=\Suite Experience / Setup Data Only\\Create a company with the Suite functionality scope containing data and setup, such as a chart of accounts and payment methods ready for use by companies with standard processes. Set up your own items and customers, and start posting right away.';
+      NoDataTxt@1025 : TextConst 'DEU=\Jede Umgebung / Keine Beispieldaten / Keine Einrichtungsdaten\\Erstellen Sie einen Mandanten mit der gewünschten Umgebung für Unternehmen mit beliebiger Verfahrenskomplexität, und richten Sie es manuell ein.;ENU=\Any Experience / No Sample Data / No Setup Data\\Create a company with the desired experience for companies with any process complexity, and set it up manually.';
+      ExtendedDataTxt@1019 : TextConst 'DEU=\Vollständige Umgebung / Beispieldaten für Demonstrationsunternehmen Cronus / Einrichtungsdaten\\Erstellen Sie einen Mandanten mit vollständigem Funktionsumfang, der alle erforderlichen Elemente zur Bewertung des Produkts für Unternehmen mit erweiterten Verfahren enthält. So können Sie beispielsweise mit Beispielelementen und -debitoren sofort Buchungen erstellen.;ENU=\Full Experience / Cronus Company Sample Data / Setup Data\\Create a company with the Full functionality scope containing everything you need to evaluate the product for companies with advanced processes. For example, sample items and customers allow you to start posting right away.';
       TrialPeriodTxt@1026 : TextConst 'DEU=\\Sie können dieses Unternehmen für einen 30-tägigen Testzeitraum verwenden.;ENU=\\You will be able to use this company for a 30-day trial period.';
       EvalPeriodTxt@1027 : TextConst 'DEU="\\Sie können das Unternehmen verwenden, um das Produkt so lange Sie möchten zu testen. ";ENU="\\You will be able to use the company to try out the product for as long as you want. "';
+      IsAdvancedSaaS@1018 : Boolean;
 
     LOCAL PROCEDURE EnableControls@1();
     BEGIN
@@ -245,9 +271,11 @@
     END;
 
     LOCAL PROCEDURE FinishAction@2();
+    VAR
+      AssistedCompanySetup@1000 : Codeunit 1800;
     BEGIN
-      CreateNewCompany;
-      SetUpNewCompany;
+      AssistedCompanySetup.CreateNewCompany(NewCompanyName);
+      AssistedCompanySetup.SetUpNewCompany(NewCompanyName,NewCompanyData);
       CompanyCreated := TRUE;
       CurrPage.CLOSE;
     END;
@@ -302,100 +330,21 @@
 
     LOCAL PROCEDURE LoadTopBanners@8();
     BEGIN
-      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
-         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(ClientTypeManagement.GetCurrentClientType))
       THEN
-        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
-    END;
-
-    LOCAL PROCEDURE CreateNewCompany@10();
-    VAR
-      Company@1001 : Record 2000000006;
-      GeneralLedgerSetup@1002 : Record 98;
-      Window@1000 : Dialog;
-    BEGIN
-      Window.OPEN(CreatingCompanyMsg);
-
-      Company.INIT;
-      Company.Name := NewCompanyName;
-      Company.INSERT;
-
-      IF NOT GeneralLedgerSetup.CHANGECOMPANY(NewCompanyName) THEN
-        ERROR(NoPermissionsErr);
-      IF NOT GeneralLedgerSetup.WRITEPERMISSION THEN
-        ERROR(NoPermissionsErr);
-
-      COMMIT;
-
-      Window.CLOSE;
-    END;
-
-    LOCAL PROCEDURE SetUpNewCompany@9();
-    VAR
-      Company@1001 : Record 2000000006;
-      ConfigurationPackageFile@1005 : Record 2000000170;
-      AssistedCompanySetupStatus@1004 : Record 1802;
-      ImportSessionID@1000 : Integer;
-    BEGIN
-      IF NewCompanyData = NewCompanyData::None THEN
-        EXIT;
-
-      CASE NewCompanyData OF
-        NewCompanyData::"Evaluation Data":
-          ConfigurationPackageFile.SETFILTER(Code,'*' + EvaluationTxt + '*');
-        NewCompanyData::"Standard Data":
-          ConfigurationPackageFile.SETFILTER(Code,'*' + StandardTxt + '*');
-      END;
-      ConfigurationPackageFile.SETRANGE("Language ID",GLOBALLANGUAGE);
-      ConfigurationPackageFile.SETRANGE("Setup Type",ConfigurationPackageFile."Setup Type"::Company);
-      IF ConfigurationPackageFile.ISEMPTY THEN
-        EXIT;
-
-      AssistedCompanySetupStatus.SetEnabled(NewCompanyName,NewCompanyData = NewCompanyData::"Standard Data",FALSE);
-      Company.GET(NewCompanyName);
-      Company."Evaluation Company" := NewCompanyData = NewCompanyData::"Evaluation Data";
-      Company.MODIFY;
-      SetApplicationArea;
-
-      COMMIT;
-      ImportSessionID := 0;
-      IF STARTSESSION(ImportSessionID,CODEUNIT::"Import Config. Package Files",NewCompanyName,ConfigurationPackageFile) THEN BEGIN
-        AssistedCompanySetupStatus.GET(NewCompanyName);
-        AssistedCompanySetupStatus."Company Setup Session ID" := ImportSessionID;
-        AssistedCompanySetupStatus.MODIFY;
-      END ELSE
-        MESSAGE(CompanySetUpFailedMsg);
-    END;
-
-    LOCAL PROCEDURE SetApplicationArea@12();
-    VAR
-      ApplicationAreaSetup@1000 : Record 9178;
-    BEGIN
-      ApplicationAreaSetup.INIT;
-      ApplicationAreaSetup."Company Name" := NewCompanyName;
-      ApplicationAreaSetup.Basic := TRUE;
-      ApplicationAreaSetup."Relationship Mgmt" := TRUE;
-      ApplicationAreaSetup.Suite := NewCompanyData = NewCompanyData::"Standard Data";
-      ApplicationAreaSetup.INSERT;
+        IF MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
+           MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+        THEN
+          TopBannerVisible := MediaResourcesDone."Media Reference".HASVALUE;
     END;
 
     LOCAL PROCEDURE ValidateCompanyType@11();
-    VAR
-      ConfigurationPackageFile@1000 : Record 2000000170;
     BEGIN
-      CLEAR(ConfigurationPackageExists);
-
-      IF NewCompanyData = NewCompanyData::None THEN
+      ConfigurationPackageExists := FALSE;
+      IF NewCompanyData IN [NewCompanyData::None,NewCompanyData::"Full No Data"] THEN
         EXIT;
-
-      CASE NewCompanyData OF
-        NewCompanyData::"Evaluation Data":
-          ConfigurationPackageFile.SETFILTER(Code,'*' + EvaluationTxt + '*');
-        NewCompanyData::"Standard Data":
-          ConfigurationPackageFile.SETFILTER(Code,'*' + StandardTxt + '*');
-      END;
-
-      ConfigurationPackageExists := NOT ConfigurationPackageFile.ISEMPTY;
+      ConfigurationPackageExists := AssistedCompanySetup.ExistsConfigurationPackageFile(NewCompanyData);
       IF NOT ConfigurationPackageExists THEN
         MESSAGE(NoConfigurationPackageFileDefinedMsg)
     END;
@@ -409,10 +358,14 @@
           NewCompanyDataDescription := EvaluationDataTxt;
         NewCompanyData::"Standard Data":
           NewCompanyDataDescription := StandardDataTxt;
-        NewCompanyData::None:
+        NewCompanyData::"Extended Data":
+          NewCompanyDataDescription := ExtendedDataTxt;
+        NewCompanyData::None,NewCompanyData::"Full No Data":
           NewCompanyDataDescription := NoDataTxt;
       END;
 
+      IF IsAdvancedSaaS THEN
+        EXIT;
       IF NOT TenantLicenseState.FINDLAST THEN
         EXIT;
       IF TenantLicenseState.State = TenantLicenseState.State::Paid THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
                       Name=PrintCertificateofSupply;
                       CaptionML=[DEU=Gelangensbestätigung drucken;
                                  ENU=Print Certificate of Supply];
+                      ToolTipML=[DEU=Druckt die Gelangensbestätigung aus, die Sie an den Debitor zur Unterschrift als Eingangsbestätigung senden müssen.;
+                                 ENU=Print the certificate of supply that you must send to your customer for signature as confirmation of receipt.];
+                      ApplicationArea=#Advanced;
                       Promoted=Yes;
                       Image=PrintReport;
                       PromotedCategory=Process;
@@ -57,33 +60,39 @@
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, für den die Gelangensbestätigung gilt.;
                            ENU=Specifies the type of the posted document to which the certificate of supply applies.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document Type";
                 Editable=False }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des gebuchten Warenausgangsbelegs an, der der Gelangensbestätigung zugeordnet ist.;
                            ENU=Specifies the document number of the posted shipment document associated with the certificate of supply.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Document No.";
                 Editable=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status für Belege an, für die eine unterzeichnete Gelangensbestätigung vom Debitor erforderlich ist.;
                            ENU=Specifies the status for documents where you must receive a signed certificate of supply from the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Status }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Bestätigung an.;
-                           ENU=Specifies the number of the certificate.];
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Advanced;
                 SourceExpr="No." }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Eingangsdatum der unterzeichneten Gelangensbestätigung an.;
                            ENU=Specifies the receipt date of the signed certificate of supply.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Receipt Date" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Gelangensbestätigung gedruckt und an den Debitor gesendet wurde.;
                            ENU=Specifies whether the certificate of supply has been printed and sent to the customer.];
+                ApplicationArea=#Advanced;
                 SourceExpr=Printed;
                 Editable=FALSE }
 
@@ -91,33 +100,41 @@
                 Name=Customer/Vendor Name;
                 ToolTipML=[DEU=Gibt den Namen des Debitors oder Kreditors an.;
                            ENU=Specifies the name of the customer or vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customer/Vendor Name" }
 
     { 11  ;2   ;Field     ;
                 Name=Shipment Date;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der gebuchte Warenausgang geliefert oder gebucht wurde.;
                            ENU=Specifies the date that the posted shipment was shipped or posted.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipment/Posting Date" }
 
     { 12  ;2   ;Field     ;
                 Name=Shipment Country;
-                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
-                           ENU=Specifies the country/region code of the address.];
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Lieferadresse für die Artikel an.;
+                           ENU=Specifies the country/region code of the address that the items are shipped to.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Ship-to Country/Region Code" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors oder Kreditors an.;
                            ENU=Specifies the number of the customer or vendor.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Customer/Vendor No.";
                 Editable=False }
 
     { 10  ;2   ;Field     ;
                 Name=Shipment Method;
-                ToolTipML=[DEU=Gibt den Code für die Lieferbedingung an. Der Code wird aus dem gebuchten Warenausgangsbeleg kopiert.;
-                           ENU=Specifies the code for the shipment method. The code is copied from the posted shipment document.];
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Advanced;
                 SourceExpr="Shipment Method Code" }
 
     { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Steuernummer des Fahrzeugs an, die mit der Lieferung verknüpft ist.;
+                           ENU=Specifies the vehicle registration number associated with the shipment.];
+                ApplicationArea=#Advanced;
                 SourceExpr="Vehicle Registration No." }
 
   }
