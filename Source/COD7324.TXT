@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN8.01,WHS;
   }
   PROPERTIES
   {
@@ -510,6 +510,9 @@
     LOCAL PROCEDURE CreateWhseJnlLine@22(VAR WhseJnlLine@1001 : Record 7311;WhseActivLine@1000 : Record 5767);
     VAR
       WMSMgt@1003 : Codeunit 7302;
+      "---WHS---"@5079201 : Integer;
+      Item_LT@5079200 : Record 27;
+      "---WHS----"@5079202 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -589,6 +592,19 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
+
+        // Fashion WHS...
+        WhseJnlLine."Item No. 2" := "Item No. 2";
+        WhseJnlLine.Description := Description;
+        WhseJnlLine."Size Run" := "Size Run";
+        WhseJnlLine.Size := Size;
+        WhseJnlLine.Colour := Colour;
+        IF Item_LT.GET(WhseJnlLine."Item No.") THEN BEGIN
+          WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
+          WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
+        END;
+        // ...Fashion WHS
+
       END;
     END;
 
@@ -857,6 +873,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+    }
     END.
   }
 }

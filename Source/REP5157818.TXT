@@ -1,0 +1,121 @@
+﻿OBJECT Report 5157818 Move Pmt. Imp. Line to Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.10.15;
+    Time=12:00:00;
+    Version List=OPP9.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Importzeile ins Archiv verschieben;
+               ENU=Move Pmt. Imp. Line to Archive];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5157802; ;DataItem;                    ;
+               DataItemTable=Table5157808;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               IF GUIALLOWED THEN
+                                 Dlg.OPEN(TABLECAPTION + '#1#############',"No.");
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF GUIALLOWED THEN
+                                    Dlg.UPDATE(1,"No.");
+                                  // Search posted lines in register
+                                  PmtImportLine.SETCURRENTKEY("Import Register No.");
+                                  PmtImportLine.SETRANGE("Import Register No.","No.");
+                                  PmtImportLine.SETRANGE(Posted,TRUE);
+
+                                  IF PmtImportLine.FINDSET(FALSE,FALSE) THEN BEGIN
+                                    // Copy Register into archive
+                                    PmtImportRegister2.GET("No.");
+                                    IF NOT PmtImportRegisterArchive.GET("No.") THEN BEGIN
+                                      PmtImportRegisterArchive.TRANSFERFIELDS(PmtImportRegister2);
+                                      PmtImportRegisterArchive.INSERT;
+                                    END;
+                                    // move lines into archive
+                                    REPEAT
+                                      PmtImportLineArchive.TRANSFERFIELDS(PmtImportLine);
+                                      PmtImportLineArchive.INSERT;
+                                      PmtImportLine.DELETE;
+                                      j := j + 1;
+                                    UNTIL PmtImportLine.NEXT = 0;
+                                    // if all lines are moved then delete register
+                                    PmtImportRegister2.CALCFIELDS("No. of Entries");
+                                    IF PmtImportRegister2."No. of Entries" = 0 THEN BEGIN
+                                      PmtImportRegister2.DELETE;
+                                      i := i + 1;
+                                    END;
+                                  END;
+                                  // Copy Empty Register into archive
+                                  IF PmtImportRegister2.GET("No.") THEN BEGIN
+                                    // if all lines are moved then delete register
+                                    PmtImportRegister2.CALCFIELDS("No. of Entries");
+                                    IF PmtImportRegister2."No. of Entries" = 0 THEN
+                                      IF NOT PmtImportRegisterArchive.GET("No.") THEN BEGIN
+                                        PmtImportRegisterArchive.TRANSFERFIELDS(PmtImportRegister2);
+                                        PmtImportRegisterArchive.INSERT;
+                                        PmtImportRegister2.DELETE;
+                                        i := i + 1;
+                                      END;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF GUIALLOWED THEN
+                                  Dlg.CLOSE;
+
+                                IF (j + i) > 1 THEN
+                                  IF GUIALLOWED THEN
+                                    MESSAGE(IntoArchive,i,PmtImportRegister2.TABLECAPTION,j,PmtImportLine.TABLECAPTION);
+                              END;
+
+               ReqFilterFields=No.,Import Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PmtImportRegister2@5157802 : Record 5157808;
+      PmtImportRegisterArchive@5157803 : Record 5157823;
+      PmtImportLine@5157804 : Record 5157809;
+      PmtImportLineArchive@5157805 : Record 5157824;
+      Dlg@5157806 : Dialog;
+      i@5157807 : Integer;
+      j@5157808 : Integer;
+      IntoArchive@5157809 : TextConst 'DEU=Es wurden %1 %2 und %3 %4 ins Archiv verschoben.;ENU=%1 %2 and %3 %4 have been moved into archive.';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.02.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,95 @@
+﻿OBJECT Table 5079218 Statistic Colour
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Statistikfarbe;
+               ENU=Statistic Colour];
+    LookupPageID=Page5079219;
+    DrillDownPageID=Page5079219;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5138670;;RGB Value           ;Integer       ;OnValidate=BEGIN
+                                                                ValidateColour("RGB Value");
+                                                                IF CurrFieldNo = FIELDNO("RGB Value") THEN
+                                                                  DotNetDialogFunctions_GC.RgbFromNavColorValue("RGB Value","RGB Value (Red)","RGB Value (Green)","RGB Value (Blue)");
+                                                              END;
+
+                                                   CaptionML=[DEU=RGB Wert;
+                                                              ENU=RGB Value];
+                                                   Description=PDM }
+    { 5138671;;RGB Value (Red)     ;Integer       ;OnValidate=BEGIN
+                                                                VALIDATE("RGB Value",DotNetDialogFunctions_GC.RgbToNavColorValue("RGB Value (Red)","RGB Value (Green)","RGB Value (Blue)"));
+                                                              END;
+
+                                                   CaptionML=[DEU=RGB Wert (Rot);
+                                                              ENU=RGB Value (Red)];
+                                                   Description=PDM }
+    { 5138672;;RGB Value (Green)   ;Integer       ;OnValidate=BEGIN
+                                                                VALIDATE("RGB Value",DotNetDialogFunctions_GC.RgbToNavColorValue("RGB Value (Red)","RGB Value (Green)","RGB Value (Blue)"));
+                                                              END;
+
+                                                   CaptionML=[DEU=RGB Wert (Grün);
+                                                              ENU=RGB Value (Green)];
+                                                   Description=PDM }
+    { 5138673;;RGB Value (Blue)    ;Integer       ;OnValidate=BEGIN
+                                                                VALIDATE("RGB Value",DotNetDialogFunctions_GC.RgbToNavColorValue("RGB Value (Red)","RGB Value (Green)","RGB Value (Blue)"));
+                                                              END;
+
+                                                   CaptionML=[DEU=RGB Wert (Blau);
+                                                              ENU=RGB Value (Blue)];
+                                                   Description=PDM }
+    { 5138674;;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   SubType=Bitmap }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      DotNetDialogFunctions_GC@5079200 : Codeunit 5232532;
+
+    PROCEDURE GetColour@1117300002();
+    BEGIN
+      "RGB Value" := DotNetDialogFunctions_GC.ColorSelectionDialog("RGB Value");
+      ValidateColour("RGB Value");
+      DotNetDialogFunctions_GC.RgbFromNavColorValue("RGB Value","RGB Value (Red)","RGB Value (Green)","RGB Value (Blue)");
+    END;
+
+    PROCEDURE ValidateColour@1117300001(Colour_P@1117300000 : Integer);
+    VAR
+      OutStrm_L@1117300001 : OutStream;
+      Width_L@1117300002 : Integer;
+      Height_L@1117300003 : Integer;
+    BEGIN
+      CLEAR(Picture);
+      Picture.CREATEOUTSTREAM(OutStrm_L);
+      Width_L := 40;
+      Height_L := 25;
+      DotNetDialogFunctions_GC.CreateImageFromColor(Colour_P,Width_L,Height_L,OutStrm_L);
+    END;
+
+    BEGIN
+    {
+      beterna DAN 17.11.17 RGB-Werte für Farbkästchen bei Kreditorfarben = interne Farbe
+    }
+    END.
+  }
+}
+

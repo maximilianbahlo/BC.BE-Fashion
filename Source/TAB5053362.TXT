@@ -1,0 +1,128 @@
+﻿OBJECT Table 5053362 POS Cashier Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               ReceiptRoll_LT@1140001 : Record 5053257;
+               POSReceiptLine_LT@1140000 : Record 5053251;
+               CouponAssigned_LT@1117300000 : Record 5053264;
+               ReceiptTerminalText_LT@1117300001 : Record 5053269;
+               POSReceiptTrans_LT@1117300002 : Record 5053371;
+               CampaignCouponAssigned_LT@1117300003 : Record 5053271;
+               LineCampaignAssigned_LT@1117300004 : Record 5053287;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Kassiererinformation;
+               ENU=POS Cashier Information;
+               ESP=Información cajero TPV;
+               FRA=Information caissier;
+               ITA=Informazioni nota cassiere POS;
+               DES=Kassiererinformation;
+               DEA=Kassiererinformation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS;
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Cashier Code        ;Code10        ;OnValidate=VAR
+                                                                CashRegisterSetup_LT@1117300003 : Record 5053250;
+                                                                Customer_LT@1117300002 : Record 18;
+                                                                Contact_LT@1117300001 : Record 5050;
+                                                                POSReceiptLine_LT@1117300000 : Record 5053251;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Kassierercode;
+                                                              ENU=Cashier Code;
+                                                              ESP=Código cajero;
+                                                              FRA=Code caissier;
+                                                              ITA=Codice cassiere;
+                                                              DES=Kassierercode;
+                                                              DEA=Kassierercode] }
+    { 6   ;   ;POS Start           ;Boolean       ;CaptionML=[DEU=POS Start;
+                                                              ENU=POS Start;
+                                                              ESP=POS Start;
+                                                              FRA=POS Start;
+                                                              ITA=POS Start;
+                                                              DES=POS Start;
+                                                              DEA=POS Start] }
+    { 7   ;   ;Change              ;Decimal       ;CaptionML=[DEU=Wechselgeld;
+                                                              ENU=Change;
+                                                              ESP=Cambio;
+                                                              FRA=Monnaie;
+                                                              ITA=Moneta;
+                                                              DES=Wechselgeld;
+                                                              DEA=Wechselgeld] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE PrintRecords@1(ShowRequestForm@1000 : Boolean);
+    VAR
+      ReportSelection@1001 : Record 5053312;
+      BonkopfTab@1002 : Record 5053252;
+    BEGIN
+    END;
+
+    PROCEDURE PrintKaBuRecords@2(ShowRequestForm@1000 : Boolean);
+    VAR
+      ReportSelection@1001 : Record 5053312;
+      BonkopfTab@1002 : Record 5053252;
+    BEGIN
+    END;
+
+    PROCEDURE PrintGSRecords@3(ShowRequestForm@1000 : Boolean);
+    VAR
+      ReportSelection@1001 : Record 5053312;
+      BonkopfTab@1002 : Record 5053252;
+    BEGIN
+    END;
+
+    PROCEDURE FillCustomer@1117300000(Receipt_PT@1117300001 : Record 5053252);
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      ReceiptLine_LT@1117300002 : Record 5053251;
+      Customer_LT@1117300003 : Record 18;
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

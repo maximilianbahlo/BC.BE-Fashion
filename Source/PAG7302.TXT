@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN9.02,WHS;
   }
   PROPERTIES
   {
@@ -53,8 +53,7 @@
                 ToolTipML=[DEU=Gibt den Ort an, von dem aus Sie das Fenster "Lagerplätze" geöffnet haben.;
                            ENU=Specifies the location from which you opened the Bins window.];
                 ApplicationArea=#Advanced;
-                SourceExpr="Location Code";
-                Visible=FALSE }
+                SourceExpr="Location Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code an, der den Lagerplatz eindeutig beschreibt.;
@@ -75,6 +74,24 @@
                            ENU=Specifies a description of the bin.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
+
+    { 5232650;2;Field     ;
+                SourceExpr="Bin Level 1" }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Bin Level 2" }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Bin Level 3" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Bin Level 4" }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Bin Level 5" }
+
+    { 5232655;2;Field     ;
+                SourceExpr="Bin Level 6" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Lagerplatzart an, die für den Lagerplatz gilt.;
@@ -144,11 +161,23 @@
                 SourceExpr="Cross-Dock Bin";
                 Visible=FALSE }
 
+    { 5232656;2;Field     ;
+                SourceExpr="Last Phys. Inv. Date" }
+
+    { 5232657;2;Field     ;
+                SourceExpr="Last Phys. Inv. User" }
+
+    { 5232658;2;Field     ;
+                SourceExpr="Last Phys. Inv. Time" }
+
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass Mengen im Lagerplatz vor der Kommissionierung für andere Bedarfsanforderungen geschützt sind.;
                            ENU=Specifies that quantities in the bin are protected from being picked for other demands.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Dedicated }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. of Bin Contents" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -181,6 +210,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

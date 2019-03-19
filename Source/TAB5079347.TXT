@@ -1,0 +1,58 @@
+﻿OBJECT Table 5079347 Sales Bonus
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               SalesBonusItem_GT.SETRANGE("Bonus Code",Code);
+               IF SalesBonusItem_GT.FIND('-') THEN
+                 ERROR(Text5079201_G);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Verkaufsprämien;
+               ENU=Sales Bonus Codes];
+    LookupPageID=Page5079347;
+    DrillDownPageID=Page5079347;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Betrag,Prozent;
+                                                                    ENU=Amount,Percent];
+                                                   OptionString=Amount,Percent }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      SalesBonusItem_GT@1117300000 : Record 5079348;
+      Text5079201_G@1117300001 : TextConst 'DEU=Löschen ist nicht erlaubt, es existieren Artikelprämien für diesen Code.;ENU=Delete is not allowed, because item bonus exists for this code.';
+      Text5079200_G@1117300002 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Rename is not allowed.';
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -15,6 +15,9 @@
     CardPageID=Vendor Posting Group Card;
     OnOpenPage=BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 INSEnabled := OPPLicenseInfo.IsINS;
+                 // gbedv OPP ------------------------------------------------- END
                END;
 
   }
@@ -124,6 +127,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Used in Ledger Entries" }
 
+    { 5157802;2;Field     ;
+                SourceExpr="Installment Account";
+                Enabled=INSEnabled }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -145,8 +152,20 @@
       PmtToleranceVisible@1002 : Boolean;
       InvRoundingVisible@1001 : Boolean;
       ApplnRoundingVisible@1000 : Boolean;
+      "+++OPplus+++"@5157804 : Integer;
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+      INSEnabled@5157802 : Boolean INDATASET;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
     END.
   }
 }

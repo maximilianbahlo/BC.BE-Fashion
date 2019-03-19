@@ -1,0 +1,112 @@
+﻿OBJECT Query 5407709 Get Pur.Rcpt. OUT SLSRPT Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 72321;   ;DataItem;                    ;
+               DataItemTable=Table5407709 }
+
+    { 72320;1  ;Filter  ;OUTSLSRPTNo_Filter  ;
+               DataSource=OUT Document No. }
+
+    { 72319;1  ;Filter  ;ItemNo_Filter       ;
+               DataSource=Item No. }
+
+    { 72318;1  ;Filter  ;VariantCode_Filter  ;
+               DataSource=Variant Code }
+
+    { 72317;1  ;Filter  ;LocationCode_Filter ;
+               DataSource=Location Code }
+
+    { 72316;1  ;Filter  ;Quantity_Filter     ;
+               DataSource=Quantity }
+
+    { 72315;1  ;Filter  ;PostingDate_Filter  ;
+               DataSource=Posting Date }
+
+    { 72314;1  ;Filter  ;OUTSLSRPTExported_Filter;
+               DataSource=OUT Document Exported }
+
+    { 72313;1  ;Filter  ;OUTSLSRPTCreated_Filter;
+               DataSource=OUT Document Created }
+
+    { 72312;1  ;Column  ;ItemNo              ;
+               DataSource=Item No. }
+
+    { 72311;1  ;Column  ;VariantCode         ;
+               DataSource=Variant Code }
+
+    { 72310;1  ;Column  ;LocationCode        ;
+               DataSource=Location Code }
+
+    { 72308;1  ;Column  ;SuggestedDirectUnitCost;
+               DataSource=Exp. Direct Unit Cost }
+
+    { 72325;1  ;Column  ;OUTSLSRPTNo         ;
+               DataSource=OUT Document No. }
+
+    { 72309;1  ;Column  ;SumQuantity         ;
+               DataSource=Quantity }
+
+    { 72307;1  ;DataItem;                    ;
+               DataItemTable=Table121;
+               DataItemLink=No.=EDI_Export_Entry."Item No.",
+                            Variant Code=EDI_Export_Entry."Variant Code" }
+
+    { 72306;2  ;Filter  ;Type_Filter         ;
+               DataSource=Type }
+
+    { 72305;2  ;Filter  ;QtyRcdNotInvoiced_Filter;
+               DataSource=Qty. Rcd. Not Invoiced }
+
+    { 72304;2  ;Filter  ;DocumentNo_Filter   ;
+               DataSource=Document No. }
+
+    { 72303;2  ;Filter  ;LineNo_Filter       ;
+               DataSource=Line No. }
+
+    { 72327;2  ;Filter  ;CurrencyCode_Filter ;
+               DataSource=Currency Code }
+
+    { 72326;2  ;Filter  ;CompleteinInvoice_Filter;
+               DataSource=Complete in Invoice }
+
+    { 72302;2  ;Column  ;DocumentNo          ;
+               DataSource=Document No. }
+
+    { 72301;2  ;Column  ;LineNo              ;
+               DataSource=Line No. }
+
+    { 72300;2  ;Column  ;QtyRcdNotInvoiced   ;
+               DataSource=Qty. Rcd. Not Invoiced }
+
+    { 72322;2  ;DataItem;                    ;
+               DataItemTable=Table39;
+               DataItemLink=Receipt No.=Purch_Rcpt_Line."Document No.",
+                            Receipt Line No.=Purch_Rcpt_Line."Line No." }
+
+    { 72324;3  ;Filter  ;DocumentType_Filter ;
+               DataSource=Document Type }
+
+    { 72323;3  ;Column  ;SumInvoiceQuantity  ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN9.02,WHS;
   }
   PROPERTIES
   {
@@ -92,6 +92,30 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Cross-Dock Bin Zone" }
 
+    { 5232650;2;Field     ;
+                SourceExpr=Fixed }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Picking Zone" }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Reserve Zone" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Short Name" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Replenish }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Replenish from Location" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Replenish from Zone" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="2 Step Multip. Taget Zone" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -110,6 +134,9 @@
   {
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

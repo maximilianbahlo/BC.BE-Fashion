@@ -1,0 +1,128 @@
+﻿OBJECT Page 5232617 EDI Whole Sale Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Großhandel Aktivitäten;
+               ENU=EDI Whole Sale Activities];
+    SourceTable=Table5079491;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079201 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079202 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079224;1;Group     ;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                GroupType=CueGroup }
+
+    { 5079223;2;Field     ;
+                SourceExpr="EDI IN ORDERS";
+                DrillDownPageID=IN ORDERS List }
+
+    { 5079222;2;Field     ;
+                SourceExpr="EDI IN SLSRPT";
+                DrillDownPageID=IN SLSRPT List }
+
+    { 5079221;2;Field     ;
+                SourceExpr="EDI IN INVRPT";
+                DrillDownPageID=IN INVRPT List }
+
+    { 5079219;1;Group     ;
+                CaptionML=[DEU=Fehlerhaft;
+                           ENU=Error];
+                GroupType=CueGroup }
+
+    { 5079218;2;Field     ;
+                SourceExpr="EDI IN ORDERS Error";
+                DrillDownPageID=IN ORDERS List }
+
+    { 5079217;2;Field     ;
+                SourceExpr="EDI IN SLSRPT Error";
+                DrillDownPageID=IN SLSRPT List }
+
+    { 5079216;2;Field     ;
+                SourceExpr="EDI IN INVRPT Error";
+                DrillDownPageID=IN INVRPT List }
+
+    { 5079229;1;Group     ;
+                CaptionML=[DEU=Zu Erstellen;
+                           ENU=To Create];
+                GroupType=CueGroup }
+
+    { 5079228;2;Field     ;
+                SourceExpr="EDI Export Cont. To Create";
+                DrillDownPageID=EDI Export Handler List }
+
+    { 5079227;2;Field     ;
+                SourceExpr="EDI Export Con To Create Error";
+                DrillDownPageID=EDI Export Handler List }
+
+    { 5079226;1;Group     ;
+                CaptionML=[DEU=Zu Exportieren;
+                           ENU=To Export];
+                GroupType=CueGroup }
+
+    { 5079225;2;Field     ;
+                SourceExpr="EDI Export Cont. To Export";
+                DrillDownPageID=EDI Export Handler List }
+
+    { 5079220;1;Group     ;
+                CaptionML=DEU=Fehler EDI Vorgangsposten;
+                GroupType=CueGroup }
+
+    { 5079215;2;Field     ;
+                CaptionML=[DEU=Fehler EDI Vorgangsposten;
+                           ENU=EDI Event Journal Entries];
+                SourceExpr="EDI Event Journal Error" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 19.07.13 OnOpenPage-Trigger
+      BEDAV BL 18.03.2016 : Layout angepasst
+      beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
+    }
+    END.
+  }
+}
+

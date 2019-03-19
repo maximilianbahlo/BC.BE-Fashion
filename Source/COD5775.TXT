@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,12 @@
           END;
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
+
+        // Fashion...
+        DATABASE::"Advice Line":
+          EXIT(SourceDocument::"Outb. Transfer");
+        // ...Fashion
+
       END;
       ERROR(Text000);
     END;

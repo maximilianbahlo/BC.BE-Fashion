@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.00;
   }
   PROPERTIES
   {
@@ -99,7 +99,8 @@
     BEGIN
       IF Type = Type::Item THEN BEGIN
         Item.GET("No.");
-        PAGE.RUN(PAGE::"Item Card",Item);
+        // PAGE.RUN(PAGE::"Item Card",Item);
+        Item.OpenItemDetailsPage_FN(Item);  // Fashion
       END;
     END;
 

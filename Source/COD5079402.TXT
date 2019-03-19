@@ -1,0 +1,56 @@
+﻿OBJECT Codeunit 5079402 Purchase Header Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###PurchaseHeader###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE InitPurchaseHeader_FN@5079200(VAR PurchaseHeader_PT@5079201 : Record 38);
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+    BEGIN
+      // beterna USC 01.02.2018...
+      // aus T38
+      FashionSetup_LT.GET;
+      PurchaseHeader_PT."Order Season" := FashionSetup_LT."Current Purchase Season";
+      // ...beterna USC 01.02.2018
+    END;
+
+    LOCAL PROCEDURE "###PurchaseReceiptHeader###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeInsertRcptHeaderFromPurchHeader@5079203(VAR PurchRcptHeader_PT@5079201 : Record 120;PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna USC 02.02.2018...
+      // aus C90
+      PurchRcptHeader_PT."Vendor Invoice No." := PurchaseHeader_PT."Vendor Invoice No.";
+      PurchRcptHeader_PT."Received Not Invoiced" := TRUE;
+      // ...beterna USC 02.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Auslagerung aus T38 InitPurchaseHeader_FN
+      beterna USC 02.02.2018 - Auslagerung aus C90 in Fkt. BeforeInsertRcptHeaderFromPurchHeader
+    }
+    END.
+  }
+}
+

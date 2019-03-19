@@ -1,0 +1,470 @@
+﻿OBJECT Page 5157894 Reg. Payment Proposals
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Reg. Zahlungsvorschläge;
+               ENU=Reg. Payment Proposals];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157895;
+    SourceTableView=SORTING(Status)
+                    WHERE(Status=CONST(Posted));
+    PageType=List;
+    OnOpenPage=BEGIN
+                 OPplusPaymSetup.GET;
+                 ReleaseNeeded := OPplusPaymSetup."Release needed";
+                 // gbedv AZV ------------------------------------------------- BEGIN
+                 OPplusAZVEnabled := OPPLicenseInfo.IsDTAZV;
+                 // gbedv AZV ------------------------------------------------- END
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157829 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157817 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F6;
+                      CaptionML=[DEU=Zahlungsköpfe;
+                                 ENU=Payment Headers];
+                      Promoted=Yes;
+                      Image=GetEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowHead;
+                               END;
+                                }
+      { 5157816 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Zahlungszeilen;
+                                 ENU=Payment Lines];
+                      Promoted=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PaymentLine.RESET;
+                                 PaymentLine.FILTERGROUP(2);
+                                 PaymentLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                 PaymentLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 PaymentLine.FILTERGROUP(0);
+                                 PaymentLines.SETTABLEVIEW(PaymentLine);
+                                 PaymentLines.SETRECORD(PaymentLine);
+                                 PaymentLines.RUN;
+                               END;
+                                }
+      { 5157815 ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsübersicht;
+                                 ENU=Payment Proposal List];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowHead;
+                               END;
+                                }
+      { 5157812 ;1   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Zahlungsvorschlags&karte;
+                                 ENU=Pmt. Proposal Card];
+                      Image=SuggestPayment;
+                      OnAction=BEGIN
+                                 PaymentHead.RESET;
+                                 PaymentHead.FILTERGROUP(2);
+                                 PaymentHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                 PaymentHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                 PaymentHead.FILTERGROUP(0);
+                                 IF PaymentHead.FINDFIRST THEN BEGIN
+                                   RegPaymentSuggestions.SETTABLEVIEW(PaymentHead);
+                                   RegPaymentSuggestions.SETRECORD(PaymentHead);
+                                   RegPaymentSuggestions.RUNMODAL;
+                                 END;
+                                 CLEAR(RegPaymentSuggestions);
+                               END;
+                                }
+      { 5157828 ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsposten;
+                                 ENU=Pmt. Entries];
+                      RunObject=Page 5157980;
+                      RunPageView=SORTING(Gen. Journal Template,Gen. Journal Batch);
+                      RunPageLink=Gen. Journal Template=FIELD(Journal Template Name),
+                                  Gen. Journal Batch=FIELD(Journal Batch Name);
+                      Image=CostEntries }
+      { 5157830 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157825 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+P;
+                      CaptionML=[DEU=&Avise neu drucken;
+                                 ENU=Reprint Advice];
+                      Promoted=Yes;
+                      Image=PrepaymentPostPrint;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 IF OPplusPaymSetup."Payment Avis Report ID" <> 0 THEN BEGIN
+                                   PaymentHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                   PaymentHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                   PaymentHead.SETRANGE("Print Payment Advice",TRUE);
+                                   REPORT.RUNMODAL(OPplusPaymSetup."Payment Avis Report ID",TRUE,FALSE,PaymentHead);
+                                 END ELSE BEGIN
+                                   PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                   PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                   PaymentHead.SETRANGE("Print Payment Advice",TRUE);
+                                   PaymentAvis.SETTABLEVIEW(PaymentProposal);
+                                   PaymentAvis.SETTABLEVIEW(PaymentHead);
+                                   PaymentAvis.RUNMODAL;
+                                   CLEAR(PaymentAvis);
+                                 END;
+                               END;
+                                }
+      { 5157824 ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungs&dateien neu erstellen;
+                                 ENU=Create new payment files];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintReport;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPplusClearing@5157802 : Codeunit 5157893;
+                               BEGIN
+                                 OPplusClearing.RepeatClearing(Rec);
+                               END;
+                                }
+      { 5157814 ;1   ;Action    ;
+                      CaptionML=[DEU=Regist. Zahlungsvorschläge löschen;
+                                 ENU=Delete Registered Payment Proposals];
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DeleteRegPmtProposals@5157802 : Report 5157910;
+                               BEGIN
+                                 PaymentProposal.RESET;
+                                 IF GETFILTERS = '' THEN BEGIN
+                                   PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                   PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 END ELSE
+                                   PaymentProposal.COPYFILTERS(Rec);
+                                 DeleteRegPmtProposals.SETTABLEVIEW(PaymentProposal);
+                                 DeleteRegPmtProposals.RUNMODAL;
+                                 CLEAR(DeleteRegPmtProposals);
+                                 PaymentProposal.RESET;
+                               END;
+                                }
+      { 5157822 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5157806 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+P;
+                      CaptionML=[DEU=&Zahlungsliste drucken;
+                                 ENU=Print Payment List];
+                      Image=PrintReport;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                 PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 PaymentList.SETTABLEVIEW(PaymentProposal);
+                                 PaymentList.RUNMODAL;
+                                 CLEAR(PaymentList);
+                               END;
+                                }
+      { 5157803 ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsprotokoll drucken;
+                                 ENU=Print Payment Report];
+                      Image=PrintReport;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                 PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 PaymentProtocol.SETTABLEVIEW(PaymentProposal);
+                                 PaymentProtocol.RUNMODAL;
+                                 CLEAR(PaymentProtocol);
+                               END;
+                                }
+      { 5157827 ;1   ;Action    ;
+                      Name=SendAdvice;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Avise neu Senden;
+                                 ENU=Send];
+                      ToolTipML=[DEU=Über diese Funktion können Sie die Automatik zum Avisversand ausführen. Es wird, je nach Einstellung am Konto, der Belegdruck, Faxdruck oder E-Mail Versand gestartet.;
+                                 ENU=You can use this function to execute the automatic transmission for the advice delivery. Depending on the setting in the account, the document print, fax print or Email is started.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendToMultiple;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PmtPropHead@5157802 : Record 5157896;
+                               BEGIN
+                                 IF NOT CONFIRM(EMailSentQst) THEN
+                                   EXIT;
+
+                                 PmtPropHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                 PmtPropHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                 PmtPropHead.SETRANGE("Print Payment Advice",TRUE);
+                                 IF PmtPropHead.FINDFIRST THEN BEGIN
+                                   PmtPropHead.PreCheckSendAdvice(PmtPropHead);
+                                   PmtPropHead.FINDFIRST;
+                                   PmtPropHead.SendRecords(TRUE);
+                                 END;
+                                 MESSAGE(EmailSentMsg);
+                               END;
+                                }
+      { 5157813 ;1   ;Action    ;
+                      CaptionML=[DEU=&Avise neu drucken;
+                                 ENU=Reprint Advice];
+                      Image=PrepaymentPostPrint;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 IF OPplusPaymSetup."Payment Avis Report ID" <> 0 THEN BEGIN
+                                   PaymentHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                   PaymentHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                   PaymentHead.SETRANGE("Print Payment Advice",TRUE);
+                                   REPORT.RUNMODAL(OPplusPaymSetup."Payment Avis Report ID",TRUE,FALSE,PaymentHead);
+                                 END ELSE BEGIN
+                                   PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                   PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                   PaymentHead.SETRANGE("Print Payment Advice",TRUE);
+                                   PaymentAvis.SETTABLEVIEW(PaymentProposal);
+                                   PaymentAvis.SETTABLEVIEW(PaymentHead);
+                                   PaymentAvis.RUNMODAL;
+                                   CLEAR(PaymentAvis);
+                                 END;
+                               END;
+                                }
+      { 5157820 ;1   ;Action    ;
+                      CaptionML=[DEU=&Begleitzettel neu erstellen;
+                                 ENU=Reprint Payment Letter];
+                      Promoted=Yes;
+                      Image=PrintChecklistReport;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 PaymentLetter@5157802 : Report 5157896;
+                               BEGIN
+                                 PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                 PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                 PaymentLetter.SETTABLEVIEW(PaymentProposal);
+                                 PaymentLetter.RUNMODAL;
+                                 CLEAR(PaymentLetter);
+                               END;
+                                }
+      { 5157818 ;1   ;Action    ;
+                      Name=PrintDTAZVPmtLetter;
+                      CaptionML=[DEU=Begleitzettel AZV neu erstellen;
+                                 ENU=Reprint AZV Payment Letter];
+                      Visible=OPplusAZVEnabled;
+                      Enabled=OPplusAZVEnabled;
+                      Image=PreviewChecks }
+      { 5157819 ;1   ;Action    ;
+                      CaptionML=[DEU=Scheckdruck &wiederholen;
+                                 ENU=Reprint Checks];
+                      Promoted=Yes;
+                      Image=PrintCheck;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 CheckIDBankAccount@5157803 : Record 270;
+                               BEGIN
+                                 OPplusPaymSetup.GET;
+                                 IF CheckIDBankAccount.GET("Bal. Account No.") THEN;
+                                 IF CheckIDBankAccount."Report ID for Check" <> 0 THEN BEGIN
+                                   PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                   PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                   REPORT.RUNMODAL(CheckIDBankAccount."Report ID for Check",TRUE,FALSE,PaymentProposal);
+                                 END ELSE IF OPplusPaymSetup."Check Report ID" <> 0 THEN BEGIN
+                                   PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                   PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                   REPORT.RUNMODAL(OPplusPaymSetup."Check Report ID",TRUE,FALSE,PaymentProposal);
+                                 END ELSE BEGIN
+                                   PaymentProposal.SETRANGE("Journal Template Name","Journal Template Name");
+                                   PaymentProposal.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                   OPplusCheck.SETTABLEVIEW(PaymentProposal);
+                                   OPplusCheck.RUNMODAL;
+                                   CLEAR(OPplusCheck);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157832;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157831;1;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater;
+                FreezeColumnID=Status }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Journal Batch Name";
+                Editable=FALSE }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Pmt. Proposal Template Name" }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Execution Date" }
+
+    { 5157836;2;Field     ;
+                SourceExpr="User ID";
+                Editable=FALSE }
+
+    { 5157835;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5157802;2;Field     ;
+                SourceExpr=Status;
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157837;2;Field     ;
+                SourceExpr="Bal. Account No.";
+                Editable=FALSE }
+
+    { 5157804;2;Field     ;
+                SourceExpr=Amount;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              PmtTools.OnDrillDownPmtLines(Rec,'<>%1');
+                            END;
+                             }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Released by";
+                Visible=ReleaseNeeded }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Bank Country/Region Code" }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Created From Standing Order";
+                Visible=FALSE }
+
+    { 5157838;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157823;1;Part      ;
+                SubPageView=SORTING(Code);
+                SubPageLink=Journal Template Name Filter=FIELD(Journal Template Name),
+                            Journal Batch Name Filter=FIELD(Journal Batch Name),
+                            Payment Total (LCY)=FILTER(<>0);
+                PagePartID=Page5157913;
+                PartType=Page }
+
+    { 5157808;1;Part      ;
+                CaptionML=[DEU=Fehlertexte;
+                           ENU=Error Messages];
+                SubPageView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.)
+                            WHERE(Warning Message=CONST(No));
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name);
+                PagePartID=Page5157914;
+                PartType=Page }
+
+    { 5157805;1;Part      ;
+                CaptionML=[DEU=Warnhinweise;
+                           ENU=Warning Messages];
+                SubPageView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.)
+                            WHERE(Warning Message=CONST(Yes));
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name);
+                PagePartID=Page5157914;
+                PartType=Page }
+
+    { 5157840;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157839;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentProposal@5157812 : Record 5157895;
+      PaymentHead@5157809 : Record 5157896;
+      PaymentHead2@5157813 : Record 5157896;
+      PaymentLine@5157804 : Record 5157897;
+      RegPaymentSuggestions@5157815 : Page 5157905;
+      Lookup@5157811 : Page 5157895;
+      PaymentAvis@5157810 : Report 5157893;
+      PaymentList@5157802 : Report 5157894;
+      OPplusCheck@5157814 : Report 5157897;
+      PmtTools@5157808 : Codeunit 5157892;
+      OPPLicenseInfo@5157820 : Codeunit 5158000;
+      OPplusAZVEnabled@5157816 : Boolean INDATASET;
+      PaymentProtocol@5157821 : Report 5157904;
+      OPplusPaymSetup@5157819 : Record 5157892;
+      ReleaseNeeded@5157818 : Boolean INDATASET;
+      PaymentLines@5157803 : Page 5157907;
+      EmailSentMsg@5157806 : TextConst 'DEU=Die E-Mails wurden erfolgreich automatisch versendet.;ENU=The Emails are sent automatically.';
+      EMailSentQst@5157805 : TextConst 'DEU=Möchten Sie die Avise wirklich automatisch senden / drucken?;ENU=Do you really want to send / print the advices?';
+
+    LOCAL PROCEDURE ShowHead@5157802();
+    BEGIN
+      PaymentHead.RESET;
+      PaymentHead.FILTERGROUP(2);
+      PaymentHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+      PaymentHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+      PaymentHead.FILTERGROUP(0);
+
+      Lookup.SETTABLEVIEW(PaymentHead);
+      Lookup.SETRECORD(PaymentHead);
+      Lookup.LOOKUPMODE(TRUE);
+
+      WHILE Lookup.RUNMODAL = ACTION::LookupOK DO BEGIN
+        Lookup.GETRECORD(PaymentHead);
+        RegPaymentSuggestions.SETTABLEVIEW(PaymentHead);
+        RegPaymentSuggestions.SETRECORD(PaymentHead);
+        RegPaymentSuggestions.RUNMODAL;
+        RegPaymentSuggestions.GETRECORD(PaymentHead2);
+        CLEAR(Lookup);
+        CLEAR(RegPaymentSuggestions);
+        PaymentHead.RESET;
+        PaymentHead.FILTERGROUP(2);
+        PaymentHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+        PaymentHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+        PaymentHead.FILTERGROUP(0);
+        PaymentHead.GET(PaymentHead2."Gen. Journal Template",PaymentHead2."Gen. Journal Batch",PaymentHead2."Gen. Journal Line");
+        Lookup.SETTABLEVIEW(PaymentHead);
+        Lookup.SETRECORD(PaymentHead);
+        Lookup.LOOKUPMODE(TRUE);
+      END;
+      CLEAR(Lookup);
+      CLEAR(RegPaymentSuggestions);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      AZV  13.01.10   OPplus DTAZV
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

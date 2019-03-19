@@ -1,0 +1,92 @@
+﻿OBJECT Page 5053485 Prices Assigned SubPage Arch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zugeordnete Preise Archiv;
+               ENU=Prices Assigned SubPage Archive;
+               ESP=Los costos asociados archivo;
+               FRA=Les coûts associés archivent;
+               ITA=Archivio costi associati;
+               DES=Zugeordnete Preise Archiv;
+               DEA=Zugeordnete Preise Archiv];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053386;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Variant Code" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Unit Price" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Price Includes VAT" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Origin Price incl. VAT" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Allow Invoice Disc." }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="VAT Bus. Posting Gr. (Price)" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="POS Campaign";
+                Visible=false }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Unit of Measure Code" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Allow Line Disc." }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Vendor Colour" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Vendor Colour Desription" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=EAN }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

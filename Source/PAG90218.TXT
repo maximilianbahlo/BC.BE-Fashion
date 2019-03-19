@@ -1,0 +1,98 @@
+﻿OBJECT Page 90218 SQL Migration Record Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.03.17;
+    Time=16:16:21;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Migration Satzarten;
+               ENU=Migration Record Types];
+    SourceTable=Table90212;
+    PageType=List;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300004;1 ;ActionGroup;
+                      CaptionML=DEU=&Tabelle }
+      { 1117300005;2 ;Action    ;
+                      CaptionML=DEU=&Textbeschreibung;
+                      OnAction=BEGIN
+                                 IF MSA.FIND('-') THEN REPEAT
+                                   MSA."Text Description" := '    { ' + FORMAT(MSA."Field No.") + '    ;   ;' + MSA."Field Name" + '          ;Text100     }';
+                                   MSA.MODIFY;
+                                 UNTIL MSA.NEXT = 0;
+                               END;
+                                }
+      { 1117300006;2 ;Action    ;
+                      CaptionML=DEU=&Übernahmetabelle;
+                      OnAction=BEGIN
+                                 IF MSA.FIND('-') THEN REPEAT
+                                   MSA."Transfer Table No." := 92100;
+                                   MSA."Field No. in Transfer Table" := MSA."Field No.";
+                                   MSA.MODIFY;
+                                 UNTIL MSA.NEXT = 0;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Process Type" }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Field No." }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Field Name" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Text Description" }
+
+    { 1000000013;2;Field  ;
+                SourceExpr="Field Length" }
+
+    { 1000000009;2;Field  ;
+                SourceExpr="Field No. in Transfer Table" }
+
+    { 1000000015;2;Field  ;
+                SourceExpr="Transfer Table No." }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Field Name in Transfer Table" }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="Transfer Table Name" }
+
+    { 1000000045;2;Field  ;
+                SourceExpr="Process Type Text" }
+
+    { 1000000047;2;Field  ;
+                SourceExpr="Sign Text" }
+
+    { 1000000019;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Record Length" }
+
+  }
+  CODE
+  {
+    VAR
+      MSA@1117300000 : Record 90212;
+
+    BEGIN
+    END.
+  }
+}
+

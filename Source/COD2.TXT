@@ -621,7 +621,7 @@
           InsertDACHRepSelection(Usage::"Intrastat Form",'1',REPORT::"Intrastat - Form DE");
           InsertDACHRepSelection(Usage::"Intrastat Disk",'1',REPORT::"Intrastat - Disk Tax Auth DE");
           InsertDACHRepSelection(Usage::"Intrastat Checklist",'1',REPORT::"Intrastat - Checklist DE");
-          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat  Disk (Labels)");
+          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat Disk (Labels)");
         END;
     END;
 

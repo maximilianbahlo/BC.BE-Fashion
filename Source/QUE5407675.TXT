@@ -1,0 +1,81 @@
+﻿OBJECT Query 5407675 BinInventory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table7354 }
+
+    { 5079201;1;Filter  ;Location_Code_Filter;
+               DataSource=Location Code }
+
+    { 5079202;1;Filter  ;Bin_Code_Filter     ;
+               DataSource=Code }
+
+    { 5079203;1;Column  ;                    ;
+               DataSource=Location Code }
+
+    { 5079204;1;Column  ;Bin_Code            ;
+               DataSource=Code }
+
+    { 5079205;1;Column  ;                    ;
+               DataSource=Description }
+
+    { 5079206;1;DataItem;                    ;
+               DataItemTable=Table7312;
+               DataItemLink=Location Code=Bin."Location Code",
+                            Bin Code=Bin.Code;
+               DataItemLinkType=Exclude Row If No Match }
+
+    { 5079207;2;Filter  ;Item_No_Filter      ;
+               DataSource=Item No. }
+
+    { 5079208;2;Filter  ;Variant_Code_Filter ;
+               DataSource=Variant Code }
+
+    { 5079209;2;Filter  ;Colour_Filter       ;
+               DataSource=Colour }
+
+    { 5079210;2;Filter  ;Size_Run_Filter     ;
+               DataSource=Size Run }
+
+    { 5079211;2;Filter  ;Size_Filter         ;
+               DataSource=Size }
+
+    { 5079212;2;Column  ;                    ;
+               DataSource=Item No. }
+
+    { 5079213;2;Column  ;                    ;
+               DataSource=Variant Code }
+
+    { 5079214;2;Column  ;                    ;
+               DataSource=Colour }
+
+    { 5079215;2;Column  ;                    ;
+               DataSource=Size Run }
+
+    { 5079216;2;Column  ;                    ;
+               DataSource=Size }
+
+    { 5079217;2;Column  ;                    ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

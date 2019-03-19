@@ -1,0 +1,81 @@
+﻿OBJECT Page 5053292 POS Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Aktivitäten;
+               ENU=POS Activities;
+               ESP=actividades de punto de venta;
+               FRA=activités POS;
+               ITA=attività POS;
+               DES=POS Aktivitäten;
+               DEA=POS Aktivitäten];
+    SourceTable=Table5053281;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=POS Cockpit;
+                           ENU=Not Imported;
+                           ESP=cabina POS;
+                           FRA=cockpit POS;
+                           ITA=POS pozzetto;
+                           DES=POS Cockpit;
+                           DEA=POS Cockpit];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 1117300004;  ;Action    ;
+                                  CaptionML=[DEU=Kassenstämme;
+                                             ENU=Cash Register Setup;
+                                             ESP=tribus efectivo;
+                                             FRA=tribus en espèces;
+                                             ITA=tribù di cassa;
+                                             DES=Kassenstämme;
+                                             DEA=Kassenstämme];
+                                  RunObject=Page 5053261 }
+                }
+                 }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Entries in Importtable";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Quantity in Item Journal" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Quantity in General Journal" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Quantity in Res. Journal" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

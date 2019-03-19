@@ -1,4 +1,4 @@
-﻿OBJECT Codeunit 445 Purch.-Post Prepmt.  (Yes/No)
+﻿OBJECT Codeunit 445 Purch.-Post Prepmt. (Yes/No)
 {
   OBJECT-PROPERTIES
   {

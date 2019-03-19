@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00,NAVDACH11.00,FN7.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
 
                                   IF NOT CurrReport.PREVIEW THEN BEGIN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction,FALSE);  // Fashion: last FALSE added
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
                                       SegManagement.LogDocument(

@@ -1,0 +1,73 @@
+﻿OBJECT Page 5232575 Sales Prices ListPart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verkaufspreise;
+               ENU=Sales Prices];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table7002;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 64200;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 64201;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 64202;2  ;Field     ;
+                SourceExpr="Starting Date" }
+
+    { 64203;2  ;Field     ;
+                SourceExpr="Ending Date" }
+
+    { 64204;2  ;Field     ;
+                SourceExpr="Sales Type" }
+
+    { 64205;2  ;Field     ;
+                SourceExpr="Sales Code" }
+
+    { 73301;2  ;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 64206;2  ;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 64207;2  ;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 64208;2  ;Field     ;
+                SourceExpr="Colour Desription" }
+
+    { 64209;2  ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 64210;2  ;Field     ;
+                SourceExpr=Size }
+
+    { 64211;2  ;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 73300;2  ;Field     ;
+                SourceExpr="Price Includes VAT" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

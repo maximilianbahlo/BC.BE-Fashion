@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -18,6 +18,29 @@
                   SetupNewBatch;
                 END;
 
+    ActionList=ACTIONS
+    {
+      { 5232651 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5232650 ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Buch.-Blatt bearbeiten;
+                                 ENU=Edit Journal];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 "---FN WHS---"@5232651 : Integer;
+                                 WHSPostMgt_LC@5232652 : Codeunit 5232651;
+                                 "-----FN WHS-----"@5232650 : Integer;
+                               BEGIN
+                                 // Fashion WHS...
+                                 WHSPostMgt_LC.WhseTemplateSelectionFromBatch(Rec);
+                                 // ...Fashion WHS
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -99,6 +122,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+    }
     END.
   }
 }

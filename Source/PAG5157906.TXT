@@ -1,0 +1,95 @@
+﻿OBJECT Page 5157906 Bank Identifier Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BIC / SWIFT Codes;
+               ENU=Bank Identifier Codes];
+    SourceTable=Table5157894;
+    DelayedInsert=Yes;
+    SourceTableView=WHERE(Type=CONST(Bank Identifier Code));
+    PageType=List;
+    OnInit=BEGIN
+             Type := Type::"Bank Identifier Code";
+           END;
+
+    OnOpenPage=BEGIN
+                 IF CurrPage.LOOKUPMODE THEN
+                   CurrPage.EDITABLE(FALSE);
+               END;
+
+    OnNewRecord=BEGIN
+                  Type := Type::"Bank Identifier Code";
+                END;
+
+    OnInsertRecord=BEGIN
+                     Code := "Bank Identifier Code";
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 5157806;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Bank Identifier Code" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Bank Branch Code" }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Bank Name" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Country Code" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Post Code" }
+
+    { 5157803;2;Field     ;
+                SourceExpr=City }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Short Description" }
+
+    { 5157809;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157808;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157807;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,505 @@
+﻿OBJECT Table 5079412 Print Matrix Container Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Druckkontainer Kopf;
+               ENU=Print Matrix Container Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation,Lieferung;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment }
+    { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 4   ;   ;DocInfoPageCaption  ;Text20        ;CaptionML=[DEU=Seite;
+                                                              ENU=Page] }
+    { 5   ;   ;DocInfoDocument_Caption;Text50     ;CaptionML=[DEU=Caption des Dokuments;
+                                                              ENU=Caption of Document] }
+    { 6   ;   ;DocInfoNo_Caption   ;Text50        ;CaptionML=[DEU=Caption der Belegnr.;
+                                                              ENU=Caption of Document No.] }
+    { 9   ;   ;DocInfoCurrency     ;Text10        ;CaptionML=[DEU=Währung;
+                                                              ENU=Currency] }
+    { 10  ;   ;DocInfoPaymentTerms_Caption;Text50  }
+    { 11  ;   ;DocInfoPaymentTerms ;Text50         }
+    { 12  ;   ;DocInfoShipmentMethod_Caption;Text50 }
+    { 13  ;   ;DocInfoShipmentMethod;Text50        }
+    { 14  ;   ;DocInfoDocumentDate ;Text20         }
+    { 15  ;   ;DocInfoVAT_Caption  ;Text30        ;CaptionML=[DEU=Caption für UST ID Nr. Empfänger;
+                                                              ENU=Caption for UST ID No. Receiver] }
+    { 16  ;   ;DocInfoVAT          ;Code20        ;CaptionML=[DEU=UST ID Nr. Empfänger;
+                                                              ENU=UST ID No. Receiver] }
+    { 17  ;   ;DocInfoShipAgentName_Caption;Text30 }
+    { 18  ;   ;DocInfoShipAgentName;Text30         }
+    { 19  ;   ;DocInfoDocumentDate_Caption;Text20  }
+    { 20  ;   ;DocInfoSalesAgentName_Caption;Text30 }
+    { 21  ;   ;DocInfoSalesAgentName;Text30        }
+    { 22  ;   ;DocInfoYourReference_Caption;Text30 }
+    { 23  ;   ;DocInfoYourReference;Text30         }
+    { 101 ;   ;BuyFromSellToAdr_1  ;Text50         }
+    { 102 ;   ;BuyFromSellToAdr_2  ;Text50         }
+    { 103 ;   ;BuyFromSellToAdr_3  ;Text50         }
+    { 104 ;   ;BuyFromSellToAdr_4  ;Text50         }
+    { 105 ;   ;BuyFromSellToAdr_5  ;Text50         }
+    { 106 ;   ;BuyFromSellToAdr_6  ;Text50         }
+    { 107 ;   ;BuyFromSellToAdr_7  ;Text50         }
+    { 108 ;   ;BuyFromSellToAdr_8  ;Text50         }
+    { 109 ;   ;BuyFromSellToNo     ;Code20         }
+    { 110 ;   ;BuyFromSellToNo_Caption;Text30      }
+    { 111 ;   ;PayToBillToAdr_1    ;Text50         }
+    { 112 ;   ;PayToBillToAdr_2    ;Text50         }
+    { 113 ;   ;PayToBillToAdr_3    ;Text50         }
+    { 114 ;   ;PayToBillToAdr_4    ;Text50         }
+    { 115 ;   ;PayToBillToAdr_5    ;Text50         }
+    { 116 ;   ;PayToBillToAdr_6    ;Text50         }
+    { 117 ;   ;PayToBillToAdr_7    ;Text50         }
+    { 118 ;   ;PayToBillToAdr_8    ;Text50         }
+    { 119 ;   ;PayToBillToNo       ;Code20         }
+    { 120 ;   ;PayToBillToNo_Caption;Text30        }
+    { 121 ;   ;ShipToAdr_1         ;Text50         }
+    { 122 ;   ;ShipToAdr_2         ;Text50         }
+    { 123 ;   ;ShipToAdr_3         ;Text50         }
+    { 124 ;   ;ShipToAdr_4         ;Text50         }
+    { 125 ;   ;ShipToAdr_5         ;Text50         }
+    { 126 ;   ;ShipToAdr_6         ;Text50         }
+    { 127 ;   ;ShipToAdr_7         ;Text50         }
+    { 128 ;   ;ShipToAdr_8         ;Text50         }
+    { 129 ;   ;ShipToNo            ;Code20         }
+    { 130 ;   ;ShipToNo_Caption    ;Text30         }
+    { 201 ;   ;CompanyAdr_1        ;Text50         }
+    { 202 ;   ;CompanyAdr_2        ;Text50         }
+    { 203 ;   ;CompanyAdr_3        ;Text50         }
+    { 204 ;   ;CompanyAdr_4        ;Text50         }
+    { 205 ;   ;CompanyAdr_5        ;Text50         }
+    { 206 ;   ;CompanyAdr_6        ;Text50         }
+    { 207 ;   ;CompanyAdr_7        ;Text50         }
+    { 208 ;   ;CompanyAdr_8        ;Text50         }
+    { 209 ;   ;CompanyPhone        ;Text30         }
+    { 210 ;   ;CompanyPhone_Caption;Text50         }
+    { 211 ;   ;CompanyFax          ;Text30         }
+    { 212 ;   ;CompanyFax_Caption  ;Text50         }
+    { 213 ;   ;CompanyVAT          ;Text20         }
+    { 214 ;   ;CompanyVAT_Caption  ;Text50         }
+    { 215 ;   ;CompanyBankName     ;Text50         }
+    { 216 ;   ;CompanyBankName_Caption;Text50      }
+    { 217 ;   ;CompanyBankAccNo    ;Text30         }
+    { 218 ;   ;CompanyBankAccNo_Caption;Text50     }
+    { 219 ;   ;CompanyBankBranchNo ;Text20         }
+    { 220 ;   ;CompanyBankBranchNo_Caption;Text50  }
+    { 221 ;   ;CompanyCEO_1        ;Text1          }
+    { 222 ;   ;CompanyCEO_2        ;Text1          }
+    { 223 ;   ;CompanyCEO_3        ;Text1          }
+    { 224 ;   ;CompanyCEO_Caption  ;Text30         }
+    { 225 ;   ;CompanyPicture      ;BLOB           }
+    { 226 ;   ;CompanyHomePage     ;Text30         }
+    { 227 ;   ;CompanyHomePage_Caption;Text30      }
+    { 228 ;   ;CompanyE-Mail       ;Text30         }
+    { 229 ;   ;CompanyE-Mail_Caption;Text30        }
+    { 301 ;   ;AdditionalInformation_1;Text30      }
+    { 302 ;   ;AdditionalInformation_2;Text30      }
+    { 303 ;   ;AdditionalInformation_3;Text30      }
+    { 304 ;   ;AdditionalInformation_4;Text30      }
+    { 305 ;   ;AdditionalInformation_5;Text30      }
+    { 306 ;   ;AdditionalInformation_6;Text30      }
+    { 307 ;   ;AdditionalInformation_7;Text30      }
+    { 308 ;   ;AdditionalInformation_8;Text30      }
+    { 309 ;   ;AdditionalInformation_9;Text30      }
+    { 310 ;   ;AdditionalInformation_10;Text30     }
+    { 311 ;   ;AdditionalInformation_11;Text30     }
+    { 312 ;   ;AdditionalInformation_12;Text30     }
+    { 313 ;   ;AdditionalInformation_13;Text30     }
+    { 314 ;   ;AdditionalInformation_14;Text30     }
+    { 315 ;   ;AdditionalInformation_15;Text30     }
+    { 316 ;   ;AdditionalInformation_16;Text30     }
+    { 317 ;   ;AdditionalInformation_17;Text30     }
+    { 318 ;   ;AdditionalInformation_18;Text30     }
+    { 319 ;   ;AdditionalInformation_19;Text30     }
+    { 320 ;   ;AdditionalInformation_20;Text30     }
+    { 321 ;   ;AdditionalInformation_21;Text30     }
+    { 322 ;   ;AdditionalInformation_22;Text30     }
+    { 323 ;   ;AdditionalInformation_23;Text30     }
+    { 324 ;   ;AdditionalInformation_24;Text30     }
+    { 351 ;   ;AdditionalInformation_Date_1;Date   }
+    { 352 ;   ;AdditionalInformation_Date_2;Date   }
+    { 353 ;   ;AdditionalInformation_Date_3;Date   }
+    { 354 ;   ;AdditionalInformation_Date_4;Date   }
+    { 355 ;   ;AdditionalInformation_Date_5;Date   }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;KeyGroups=1;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InitiatePrintMatrixContainer@1117300011(VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412;VAR PrintMatrixContainer_COPY_PTT@1117300000 : TEMPORARY Record 5079412;DocumentType_P@1117300002 : Integer;DocumentNo_P@1117300003 : Code[20]);
+    BEGIN
+      PrintMatrixContainer_PTT.RESET;
+      PrintMatrixContainer_PTT.DELETEALL;
+      PrintMatrixContainer_COPY_PTT.RESET;
+      PrintMatrixContainer_COPY_PTT.DELETEALL;
+      PrintMatrixContainer_PTT.INIT;
+      PrintMatrixContainer_PTT."Entry No." := 1;
+      PrintMatrixContainer_PTT."Document Type" := DocumentType_P;
+      PrintMatrixContainer_PTT."Document No." := DocumentNo_P;
+    END;
+
+    PROCEDURE SetDocumentInformation@1117300010(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;CurrencyText_P@1117300001 : Text[10];PaymentTermsCaption_P@1117300002 : Text[50];PaymentTermsDescription_P@1117300003 : Text[50];ShipmentMethodCaption_P@1117300004 : Text[50];ShipmentMethodDescription_P@1117300005 : Text[50];PageCaption_P@1117300006 : Text[20];DocumentCaption_P@1117300007 : Text[50];DocumentNoCaption_P@1117300008 : Text[50]);
+    BEGIN
+      PrintMatrixContainer_PTT.DocInfoCurrency := CurrencyText_P;
+      PrintMatrixContainer_PTT.DocInfoPaymentTerms_Caption := PaymentTermsCaption_P;
+      PrintMatrixContainer_PTT.DocInfoPaymentTerms := PaymentTermsDescription_P;
+      PrintMatrixContainer_PTT.DocInfoShipmentMethod_Caption := ShipmentMethodCaption_P;
+      PrintMatrixContainer_PTT.DocInfoShipmentMethod := ShipmentMethodDescription_P;
+      PrintMatrixContainer_PTT.DocInfoPageCaption := PageCaption_P;
+      PrintMatrixContainer_PTT.DocInfoDocument_Caption := DocumentCaption_P;
+      PrintMatrixContainer_PTT.DocInfoNo_Caption := DocumentNoCaption_P;
+    END;
+
+    PROCEDURE SetBuyFromSellToAdr@1117300004(VAR AdrArray_P@1117300000 : ARRAY [8] OF Text;VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412);
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_1 := AdrArray_P[1];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_2 := AdrArray_P[2];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_3 := AdrArray_P[3];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_4 := AdrArray_P[4];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_5 := AdrArray_P[5];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_6 := AdrArray_P[6];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_7 := AdrArray_P[7];
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_8 := AdrArray_P[8];
+    END;
+
+    PROCEDURE SetPayToBillToAdr@1117300005(VAR AdrArray_P@1117300000 : ARRAY [8] OF Text;VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412);
+    BEGIN
+      PrintMatrixContainer_PTT.PayToBillToAdr_1 := AdrArray_P[1];
+      PrintMatrixContainer_PTT.PayToBillToAdr_2 := AdrArray_P[2];
+      PrintMatrixContainer_PTT.PayToBillToAdr_3 := AdrArray_P[3];
+      PrintMatrixContainer_PTT.PayToBillToAdr_4 := AdrArray_P[4];
+      PrintMatrixContainer_PTT.PayToBillToAdr_5 := AdrArray_P[5];
+      PrintMatrixContainer_PTT.PayToBillToAdr_6 := AdrArray_P[6];
+      PrintMatrixContainer_PTT.PayToBillToAdr_7 := AdrArray_P[7];
+      PrintMatrixContainer_PTT.PayToBillToAdr_8 := AdrArray_P[8];
+    END;
+
+    PROCEDURE SetShipToAdr@1117300006(VAR AdrArray_P@1117300000 : ARRAY [8] OF Text;VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412);
+    BEGIN
+      PrintMatrixContainer_PTT.ShipToAdr_1 := AdrArray_P[1];
+      PrintMatrixContainer_PTT.ShipToAdr_2 := AdrArray_P[2];
+      PrintMatrixContainer_PTT.ShipToAdr_3 := AdrArray_P[3];
+      PrintMatrixContainer_PTT.ShipToAdr_4 := AdrArray_P[4];
+      PrintMatrixContainer_PTT.ShipToAdr_5 := AdrArray_P[5];
+      PrintMatrixContainer_PTT.ShipToAdr_6 := AdrArray_P[6];
+      PrintMatrixContainer_PTT.ShipToAdr_7 := AdrArray_P[7];
+      PrintMatrixContainer_PTT.ShipToAdr_8 := AdrArray_P[8];
+    END;
+
+    PROCEDURE SetCompanyInformation@1117300000(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412);
+    VAR
+      CompanyInformation_LT@1117300001 : Record 79;
+      Text001_L@1117300002 : TextConst 'DEU=Telefonnr.;ENU=Tel.:';
+      Text002_L@1117300003 : TextConst 'DEU=Faxnr.;ENU=Fax No.';
+      Text003_L@1117300004 : TextConst 'DEU=Ust-ID.;ENU=Ust ID number:';
+      Text004_L@1117300007 : TextConst 'DEU=Bankname;ENU=Bank Name';
+      Text005_L@1117300006 : TextConst 'DEU=BLZ;ENU=Bank Branch No.';
+      Text006_L@1117300005 : TextConst 'DEU=Bankkontonummer;ENU=Bank Account No.';
+      Text007_L@1117300008 : TextConst 'DEU=Geschäftsführer;ENU=Managing Director';
+      FormatAddress_LC@1117300009 : Codeunit 365;
+      Company_L@1117300010 : ARRAY [8] OF Text[80];
+      Text008_L@1117300011 : TextConst 'DEU=Web;ENU=Web:';
+      Text009_L@1117300012 : TextConst 'DEU=E-Mail;ENU=E-Mail:';
+    BEGIN
+      CompanyInformation_LT.GET;
+      FormatAddress_LC.Company(Company_L,CompanyInformation_LT);
+      PrintMatrixContainer_PTT.CompanyAdr_1 := Company_L[1];
+      PrintMatrixContainer_PTT.CompanyAdr_2 := Company_L[2];
+      PrintMatrixContainer_PTT.CompanyAdr_3 := Company_L[3];
+      PrintMatrixContainer_PTT.CompanyAdr_4 := Company_L[4];
+      PrintMatrixContainer_PTT.CompanyAdr_5 := Company_L[5];
+      PrintMatrixContainer_PTT.CompanyAdr_6 := Company_L[6];
+      PrintMatrixContainer_PTT.CompanyAdr_7 := Company_L[7];
+      PrintMatrixContainer_PTT.CompanyAdr_8 := Company_L[8];
+      PrintMatrixContainer_PTT.CompanyPhone := CompanyInformation_LT."Phone No.";
+      PrintMatrixContainer_PTT.CompanyPhone_Caption := Text001_L;
+      PrintMatrixContainer_PTT."CompanyE-Mail" := CompanyInformation_LT."E-Mail";
+      PrintMatrixContainer_PTT."CompanyE-Mail_Caption" := Text009_L;
+      PrintMatrixContainer_PTT.CompanyHomePage := CompanyInformation_LT."Home Page";
+      PrintMatrixContainer_PTT.CompanyHomePage_Caption := Text008_L;
+      PrintMatrixContainer_PTT.CompanyFax := CompanyInformation_LT."Fax No.";
+      PrintMatrixContainer_PTT.CompanyFax_Caption := Text002_L;
+      PrintMatrixContainer_PTT.CompanyVAT := CompanyInformation_LT."VAT Registration No.";
+      PrintMatrixContainer_PTT.CompanyVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.CompanyBankName := CompanyInformation_LT."Bank Name";
+      PrintMatrixContainer_PTT.CompanyBankName_Caption := Text004_L;
+      PrintMatrixContainer_PTT.CompanyBankAccNo := CompanyInformation_LT."Bank Account No.";
+      PrintMatrixContainer_PTT.CompanyBankAccNo_Caption := Text006_L;
+      PrintMatrixContainer_PTT.CompanyBankBranchNo := CompanyInformation_LT."Bank Branch No.";
+      PrintMatrixContainer_PTT.CompanyBankBranchNo_Caption := Text005_L;
+      PrintMatrixContainer_PTT.CompanyCEO_Caption := Text007_L;
+      CompanyInformation_LT.CALCFIELDS(Picture);
+      PrintMatrixContainer_PTT.CompanyPicture := CompanyInformation_LT.Picture;
+    END;
+
+    PROCEDURE CopyPrintMatrixContainer@1117300001(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;VAR PrintMatrixContainer_COPY_PTT@1117300001 : TEMPORARY Record 5079412);
+    BEGIN
+      PrintMatrixContainer_COPY_PTT.RESET;
+      PrintMatrixContainer_COPY_PTT.INIT;
+      PrintMatrixContainer_COPY_PTT.TRANSFERFIELDS(PrintMatrixContainer_PTT);
+      PrintMatrixContainer_COPY_PTT.INSERT;
+    END;
+
+    PROCEDURE ClearPrintMatrixContainer@1117300002(VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412;VAR PrintMatrixContainer_COPY_PTT@1117300000 : TEMPORARY Record 5079412);
+    BEGIN
+      PrintMatrixContainer_PTT.RESET;
+      PrintMatrixContainer_PTT.DELETEALL;
+      PrintMatrixContainer_PTT.RESET;
+      PrintMatrixContainer_PTT.INIT;
+      PrintMatrixContainer_PTT."Entry No." := PrintMatrixContainer_COPY_PTT."Entry No.";
+      PrintMatrixContainer_PTT."Document Type" := PrintMatrixContainer_COPY_PTT."Document Type";
+      PrintMatrixContainer_PTT."Document No." := PrintMatrixContainer_COPY_PTT."Document No.";
+      PrintMatrixContainer_PTT.DocInfoCurrency := PrintMatrixContainer_COPY_PTT.DocInfoCurrency;  // muss Zeilenweise da sonst nicht im Druck
+      PrintMatrixContainer_PTT.BuyFromSellToAdr_1 := 'X';
+      PrintMatrixContainer_PTT.PayToBillToAdr_1 := 'X';
+      PrintMatrixContainer_PTT.ShipToAdr_1 := 'X';
+      PrintMatrixContainer_PTT.CompanyAdr_1 := 'X';
+      PrintMatrixContainer_PTT.AdditionalInformation_1 := 'X';
+      PrintMatrixContainer_PTT.INSERT;
+    END;
+
+    PROCEDURE ClearCompanyPicture@1117300012(VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412;VAR PrintMatrixContainer_COPY_PTT@1117300000 : TEMPORARY Record 5079412);
+    BEGIN
+      CLEAR(PrintMatrixContainer_PTT.CompanyPicture);
+      CLEAR(PrintMatrixContainer_COPY_PTT.CompanyPicture);
+    END;
+
+    PROCEDURE PageLoopPrintMatrixContainer@1117300003(VAR PrintMatrixContainer_PTT@1117300001 : TEMPORARY Record 5079412;VAR PrintMatrixContainer_COPY_PTT@1117300000 : TEMPORARY Record 5079412);
+    BEGIN
+      PrintMatrixContainer_PTT.RESET;
+      PrintMatrixContainer_PTT.DELETEALL;
+      PrintMatrixContainer_COPY_PTT.GET(1);
+      PrintMatrixContainer_COPY_PTT.CALCFIELDS(CompanyPicture);
+      PrintMatrixContainer_PTT.RESET;
+      PrintMatrixContainer_PTT.INIT;
+      PrintMatrixContainer_PTT.TRANSFERFIELDS(PrintMatrixContainer_COPY_PTT);
+      PrintMatrixContainer_PTT.INSERT;
+    END;
+
+    PROCEDURE "---Purchase---"@1117300008();
+    BEGIN
+    END;
+
+    PROCEDURE SetAdditionalPurchaseInformation@1117300009(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;PurchaseHeader_PT@1117300002 : Record 38);
+    VAR
+      ShippingAgent_LT@1117300003 : Record 291;
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+      Text004_L@1117300006 : TextConst 'DEU=Zusteller;ENU=Shipping Agent';
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := PurchaseHeader_PT."Buy-from Vendor No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := PurchaseHeader_PT.FIELDCAPTION("Buy-from Vendor No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := PurchaseHeader_PT."Pay-to Vendor No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := PurchaseHeader_PT.FIELDCAPTION("Pay-to Vendor No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(PurchaseHeader_PT."Order Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := PurchaseHeader_PT.FIELDCAPTION("Order Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := PurchaseHeader_PT."VAT Registration No.";
+      IF ShippingAgent_LT.GET(PurchaseHeader_PT."Shipping Agent Code") THEN;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName_Caption := Text004_L;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName := ShippingAgent_LT.Name;
+    END;
+
+    PROCEDURE SetAdditionalPurchaseInvoiceInformation@1117300017(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;PurchInvHeader_PT@1117300002 : Record 122);
+    VAR
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := PurchInvHeader_PT."Buy-from Vendor No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := PurchInvHeader_PT.FIELDCAPTION("Buy-from Vendor No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := PurchInvHeader_PT."Pay-to Vendor No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := PurchInvHeader_PT.FIELDCAPTION("Pay-to Vendor No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(PurchInvHeader_PT."Posting Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := PurchInvHeader_PT.FIELDCAPTION("Posting Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := PurchInvHeader_PT."VAT Registration No.";
+    END;
+
+    PROCEDURE SetAdditionalPurchaseCrMemoInformation@1117300018(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;PurchCrMemoHdr_PT@1117300002 : Record 124);
+    VAR
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := PurchCrMemoHdr_PT."Buy-from Vendor No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := PurchCrMemoHdr_PT.FIELDCAPTION("Buy-from Vendor No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := PurchCrMemoHdr_PT."Pay-to Vendor No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := PurchCrMemoHdr_PT.FIELDCAPTION("Pay-to Vendor No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(PurchCrMemoHdr_PT."Posting Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := PurchCrMemoHdr_PT.FIELDCAPTION("Posting Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := PurchCrMemoHdr_PT."VAT Registration No.";
+    END;
+
+    PROCEDURE SetAdditionalSalesInformation@1117300013(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;SalesHeader_PT@1117300002 : Record 36);
+    VAR
+      ShippingAgent_LT@1117300003 : Record 291;
+      Text001_L@1117300001 : TextConst 'DEU=Verkäufer;ENU=Agent';
+      Text002_L@1117300004 : TextConst 'DEU=Ihre Referenz;ENU=Your reference';
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+      Text004_L@1117300006 : TextConst 'DEU=Zusteller;ENU=Shipping Agent';
+      Agent_LT@1117300007 : Record 5079239;
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := SalesHeader_PT."Sell-to Customer No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesHeader_PT.FIELDCAPTION("Sell-to Customer No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := SalesHeader_PT."Bill-to Customer No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesHeader_PT.FIELDCAPTION("Bill-to Customer No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(SalesHeader_PT."Order Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesHeader_PT.FIELDCAPTION("Order Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := SalesHeader_PT."VAT Registration No.";
+      IF ShippingAgent_LT.GET(SalesHeader_PT."Shipping Agent Code") THEN;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName_Caption := Text004_L;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName := ShippingAgent_LT.Name;
+      IF SalesHeader_PT."Agent No." <> '' THEN BEGIN
+        Agent_LT.GET(SalesHeader_PT."Agent No.");
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := Agent_LT.Description;
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := Text001_L;
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := '';
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := '';
+      END;
+      IF SalesHeader_PT."Your Reference" <> '' THEN BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := Text002_L;
+        PrintMatrixContainer_PTT.DocInfoYourReference := SalesHeader_PT."Your Reference";
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := '';
+        PrintMatrixContainer_PTT.DocInfoYourReference := '';
+      END;
+    END;
+
+    PROCEDURE SetAdditionalSalesInvoiceInformation@1117300014(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;SalesInvoiceHeader_PT@1117300002 : Record 112);
+    VAR
+      ShippingAgent_LT@1117300003 : Record 291;
+      Text001_L@1117300001 : TextConst 'DEU=Verkäufer;ENU=Agent';
+      Text002_L@1117300004 : TextConst 'DEU=Ihre Referenz;ENU=Your reference';
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+      Text004_L@1117300006 : TextConst 'DEU=Zusteller;ENU=Shipping Agent';
+      Agent_LT@1117300007 : Record 5079239;
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := SalesInvoiceHeader_PT."Sell-to Customer No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesInvoiceHeader_PT.FIELDCAPTION("Sell-to Customer No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := SalesInvoiceHeader_PT."Bill-to Customer No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesInvoiceHeader_PT.FIELDCAPTION("Bill-to Customer No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(SalesInvoiceHeader_PT."Posting Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesInvoiceHeader_PT.FIELDCAPTION("Posting Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := SalesInvoiceHeader_PT."VAT Registration No.";
+      IF ShippingAgent_LT.GET(SalesInvoiceHeader_PT."Shipping Agent Code") THEN;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName_Caption := Text004_L;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName := ShippingAgent_LT.Name;
+      IF SalesInvoiceHeader_PT."Agent No." <> '' THEN BEGIN
+        Agent_LT.GET(SalesInvoiceHeader_PT."Agent No.");
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := Agent_LT.Description;
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := Text001_L;
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := '';
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := '';
+      END;
+      IF SalesInvoiceHeader_PT."Your Reference" <> '' THEN BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := Text002_L;
+        PrintMatrixContainer_PTT.DocInfoYourReference := SalesInvoiceHeader_PT."Your Reference";
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := '';
+        PrintMatrixContainer_PTT.DocInfoYourReference := '';
+      END;
+    END;
+
+    PROCEDURE SetAdditionalSalesCrMemoInformation@1117300015(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;SalesCrMemoHeader_PT@1117300002 : Record 114);
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Verkäufer;ENU=Agent';
+      Text002_L@1117300004 : TextConst 'DEU=Ihre Referenz;ENU=Your reference';
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+      Agent_LT@1117300007 : Record 5079239;
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := SalesCrMemoHeader_PT."Sell-to Customer No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesCrMemoHeader_PT.FIELDCAPTION("Sell-to Customer No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := SalesCrMemoHeader_PT."Bill-to Customer No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesCrMemoHeader_PT.FIELDCAPTION("Bill-to Customer No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(SalesCrMemoHeader_PT."Posting Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesCrMemoHeader_PT.FIELDCAPTION("Posting Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := SalesCrMemoHeader_PT."VAT Registration No.";
+      IF SalesCrMemoHeader_PT."Agent No." <> '' THEN BEGIN
+        Agent_LT.GET(SalesCrMemoHeader_PT."Agent No.");
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := Agent_LT.Description;
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := Text001_L;
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := '';
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := '';
+      END;
+      IF SalesCrMemoHeader_PT."Your Reference" <> '' THEN BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := Text002_L;
+        PrintMatrixContainer_PTT.DocInfoYourReference := SalesCrMemoHeader_PT."Your Reference";
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := '';
+        PrintMatrixContainer_PTT.DocInfoYourReference := '';
+      END;
+    END;
+
+    PROCEDURE SetAdditionalSalesShipmentInformation@1117300016(VAR PrintMatrixContainer_PTT@1117300000 : TEMPORARY Record 5079412;SalesShipmentHeader_PT@1117300002 : Record 110);
+    VAR
+      ShippingAgent_LT@1117300003 : Record 291;
+      Text001_L@1117300001 : TextConst 'DEU=Verkäufer;ENU=Agent';
+      Text002_L@1117300004 : TextConst 'DEU=Ihre Referenz;ENU=Your reference';
+      Text003_L@1117300005 : TextConst 'DEU=Ust-ID.;ENU=VAT No.';
+      Text004_L@1117300006 : TextConst 'DEU=Zusteller;ENU=Shipping Agent';
+      Agent_LT@1117300007 : Record 5079239;
+    BEGIN
+      PrintMatrixContainer_PTT.BuyFromSellToNo := SalesShipmentHeader_PT."Sell-to Customer No.";
+      PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesShipmentHeader_PT.FIELDCAPTION("Sell-to Customer No.");
+      PrintMatrixContainer_PTT.PayToBillToNo := SalesShipmentHeader_PT."Bill-to Customer No.";
+      PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesShipmentHeader_PT.FIELDCAPTION("Bill-to Customer No.");
+      PrintMatrixContainer_PTT.DocInfoDocumentDate := FORMAT(SalesShipmentHeader_PT."Posting Date",0,4);
+      PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesShipmentHeader_PT.FIELDCAPTION("Posting Date");
+
+      PrintMatrixContainer_PTT.DocInfoVAT_Caption := Text003_L;
+      PrintMatrixContainer_PTT.DocInfoVAT := SalesShipmentHeader_PT."VAT Registration No.";
+      IF ShippingAgent_LT.GET(SalesShipmentHeader_PT."Shipping Agent Code") THEN;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName_Caption := Text004_L;
+      PrintMatrixContainer_PTT.DocInfoShipAgentName := ShippingAgent_LT.Name;
+      IF SalesShipmentHeader_PT."Agent No." <> '' THEN BEGIN
+        Agent_LT.GET(SalesShipmentHeader_PT."Agent No.");
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := Agent_LT.Description;
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := Text001_L;
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName := '';
+        PrintMatrixContainer_PTT.DocInfoSalesAgentName_Caption := '';
+      END;
+      IF SalesShipmentHeader_PT."Your Reference" <> '' THEN BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := Text002_L;
+        PrintMatrixContainer_PTT.DocInfoYourReference := SalesShipmentHeader_PT."Your Reference";
+      END ELSE BEGIN
+        PrintMatrixContainer_PTT.DocInfoYourReference_Caption := '';
+        PrintMatrixContainer_PTT.DocInfoYourReference := '';
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

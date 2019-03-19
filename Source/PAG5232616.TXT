@@ -1,0 +1,135 @@
+﻿OBJECT Page 5232616 EDI Retail Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Einzelhandelaktivitäten;
+               ENU=EDI Retail Activities];
+    SourceTable=Table5079491;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079211 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079212 ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueSetup_LC@5079200 : Codeunit 9701;
+                                 CueRecordRef_L@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef_L.GETTABLE(Rec);
+                                 CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.NUMBER);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                GroupType=CueGroup }
+
+    { 5079202;2;Field     ;
+                SourceExpr="EDI IN PRICAT";
+                DrillDownPageID=IN PRICAT List }
+
+    { 5079203;2;Field     ;
+                SourceExpr="EDI IN ORDRSP";
+                DrillDownPageID=IN ORDRSP List }
+
+    { 5079204;2;Field     ;
+                SourceExpr="EDI IN DESADV";
+                DrillDownPageID=IN DESADV List }
+
+    { 5079205;2;Field     ;
+                SourceExpr="EDI IN INVOIC";
+                DrillDownPageID=IN INVOIC List }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=Fehlerhaft;
+                           ENU=Error];
+                GroupType=CueGroup }
+
+    { 5079207;2;Field     ;
+                SourceExpr="EDI IN PRICAT Error";
+                DrillDownPageID=IN PRICAT List }
+
+    { 5079208;2;Field     ;
+                SourceExpr="EDI IN ORDRSP Error";
+                DrillDownPageID=IN ORDRSP List }
+
+    { 5079209;2;Field     ;
+                SourceExpr="EDI IN DESADV Error";
+                DrillDownPageID=IN DESADV List }
+
+    { 5079210;2;Field     ;
+                SourceExpr="EDI IN INVOIC Error";
+                DrillDownPageID=IN INVOIC List }
+
+    { 5079216;1;Group     ;
+                CaptionML=[DEU=Zu Erstellen;
+                           ENU=To Create];
+                GroupType=CueGroup }
+
+    { 5079218;2;Field     ;
+                SourceExpr="EDI Export Cont. To Create";
+                DrillDownPageID=EDI Export Handler List }
+
+    { 5079217;2;Field     ;
+                SourceExpr="EDI Export Con To Create Error";
+                DrillDownPageID=EDI Export Handler List }
+
+    { 5079221;1;Group     ;
+                CaptionML=[DEU=Zu Exportieren;
+                           ENU=To Export];
+                GroupType=CueGroup }
+
+    { 5079219;2;Field     ;
+                SourceExpr="EDI Export Cont. To Export";
+                DrillDownPageID=EDI Export Handler List }
+
+    { 5079222;1;Group     ;
+                CaptionML=DEU=Fehler EDI Vorgangsposten;
+                GroupType=CueGroup }
+
+    { 5079220;2;Field     ;
+                CaptionML=[DEU=Fehler EDI Vorgangsposten;
+                           ENU=EDI Event Journal Entries];
+                SourceExpr="EDI Event Journal Error" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 19.07.13 OnOpenPage-Trigger
+      beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)
+    }
+    END.
+  }
+}
+

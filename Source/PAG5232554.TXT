@@ -1,0 +1,38 @@
+﻿OBJECT Page 5232554 Location Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerort zugeordnet;
+               ENU=Location Assigned];
+    SourceTable=Table5079409;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079203;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079202;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Location Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

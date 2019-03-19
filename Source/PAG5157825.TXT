@@ -1,0 +1,161 @@
+﻿OBJECT Page 5157825 Ext. Cust. Bank Account List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Erw. Debitor Bankkontenübersicht;
+               ENU=Ext. Customer Bank Account List];
+    SourceTable=Table287;
+    DataCaptionFields=Customer No.;
+    PageType=List;
+    CardPageID=Customer Bank Account Card;
+    ActionList=ACTIONS
+    {
+      { 5157806 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157807 ;1   ;Action    ;
+                      CaptionML=[DEU=Für Import &sperren;
+                                 ENU=&Blocked for Import];
+                      Promoted=Yes;
+                      Image=Lock;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FinanceTools@5157803 : Codeunit 5157802;
+                               BEGIN
+                                 FinanceTools.BlockBankAccount("Bank Branch No.","Bank Account No.","SWIFT Code",IBAN,TRUE);
+                               END;
+                                }
+      { 5157805 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157828 ;1   ;Action    ;
+                      Name=OPplus;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
+      { 5157803 ;1   ;Action    ;
+                      CaptionML=[DEU=Übersicht &gesperrte;
+                                 ENU=List Bloc&ked Accounts];
+                      Image=List;
+                      OnAction=VAR
+                                 FinanceTools@5157803 : Codeunit 5157802;
+                               BEGIN
+                                 FinanceTools.ShowBlockedBankAccounts;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157809;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157808;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157826;2;Field     ;
+                SourceExpr=Code }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Customer No." }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Bank Branch No." }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Bank Account No." }
+
+    { 5157819;2;Field     ;
+                SourceExpr=Name }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Phone No." }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Fax No.";
+                Visible=FALSE }
+
+    { 5157814;2;Field     ;
+                SourceExpr=Contact }
+
+    { 5157813;2;Field     ;
+                SourceExpr="SWIFT Code";
+                Visible=FALSE }
+
+    { 5157812;2;Field     ;
+                SourceExpr=IBAN;
+                Visible=FALSE }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Language Code";
+                Visible=FALSE }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Payment Type Code" }
+
+    { 5157804;2;Field     ;
+                SourceExpr=Owner }
+
+    { 5157825;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157824;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157823;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

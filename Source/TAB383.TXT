@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -146,6 +146,20 @@
                                                    CaptionML=[DEU=Steuerzuständigkeitscode;
                                                               ENU=Tax Jurisdiction Code];
                                                    Editable=No }
+    { 5157802;;VAT Entry Global Dim. 1;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 1;
+                                                              ENU=VAT Entry Global Dim. 1];
+                                                   Description=DC }
+    { 5157803;;VAT Entry Global Dim. 2;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 2;
+                                                              ENU=VAT Entry Global Dim. 2];
+                                                   Description=DC }
+    { 5157804;;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
+                                                              ENU=VAT Entry No.];
+                                                   Description=DC }
+    { 5157805;;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Description=DC;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -174,6 +188,9 @@
   }
   CODE
   {
+    VAR
+      "+++OPplus+++"@5157802 : Integer;
+      FinanceTools@5157803 : Codeunit 5158000;
 
     [External]
     PROCEDURE InsertDtldCVLedgEntry@53(VAR DtldCVLedgEntryBuf@1000 : Record 383;VAR CVLedgEntryBuf@1001 : Record 382;InsertZeroAmout@1004 : Boolean);
@@ -225,6 +242,15 @@
       DtldCVLedgEntryBuf.SETRANGE(
         "Tax Jurisdiction Code",NewDtldCVLedgEntryBuf."Tax Jurisdiction Code");
 
+      // gbedv DC -------------------------------------------------- BEGIN
+      IF FinanceTools.GetPostAtOnce THEN BEGIN
+        NewDtldCVLedgEntryBuf."Entry No." := NextDtldBufferEntryNo;
+        NextDtldBufferEntryNo := NextDtldBufferEntryNo + 1;
+        DtldCVLedgEntryBuf := NewDtldCVLedgEntryBuf;
+        DtldCVLedgEntryBuf.INSERT;
+        FinanceTools.SetPostAtOnce(FALSE);
+      END ELSE
+      // gbedv DC -------------------------------------------------- END
       IF DtldCVLedgEntryBuf.FINDFIRST THEN BEGIN
         DtldCVLedgEntryBuf.Amount := DtldCVLedgEntryBuf.Amount + NewDtldCVLedgEntryBuf.Amount;
         DtldCVLedgEntryBuf."Amount (LCY)" :=
@@ -344,6 +370,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      DC   15.10.13   Dimension Correction
+      -----------------------------------------------------
+    }
     END.
   }
 }

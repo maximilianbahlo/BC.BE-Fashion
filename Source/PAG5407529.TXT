@@ -1,0 +1,600 @@
+﻿OBJECT Page 5407529 Customer Structure List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,KS;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Debitorenstrukturliste;
+               ENU=Customer Structure List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407529;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 DELETEALL;
+                 InactiveFilter_G := InactiveFilter_G::Active;
+                 ShowShipToAdresses_G := TRUE;
+                 ShowCompleteStructure_G := TRUE;
+                 SetParaTallSmall;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       StyleExpression_G := SetStyleExpression(Rec);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 71012   ;    ;ActionContainer;
+                      CaptionML=[DEU=Kundenstruktur;
+                                 ENU=Customer Structure];
+                      ActionContainerType=ActionItems }
+      { 71047   ;1   ;ActionGroup;
+                      ActionContainerType=NewDocumentItems }
+      { 71014   ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Debitorenstrukturliste aktualisieren;
+                                 ENU=Refresh Cust. Struct. List];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RefreshLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CustomerStructureMgt_LC@71000 : Codeunit 5407529;
+                                 Text001_L@71001 : TextConst 'DEU=Aktualisieren?;ENU=Refresh?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L) THEN BEGIN
+                                   RESET;
+                                   DELETEALL;
+                                   CustomerStructureMgt_LC.SetFilters(CustNoFilter_G,
+                                                                      CustNameFilter_G,
+                                                                      CustSearchNameFilter_G,
+                                                                      CustEDIPartnerCodeFilter_G,
+                                                                      ShowCompleteStructure_G,
+                                                                      ShowShipToAdresses_G,
+                                                                      DivisionNoFilter_G,
+                                                                      BranchNoFilter_G,
+                                                                      PostCodeFilter_G,
+                                                                      CountryRegionCodeFilter_G,
+                                                                      InactiveFilter_G,
+                                                                      ShowCase0InSingleLine_G,
+                                                                      SearchOption_G,
+                                                                      ParaTallSmall_G,
+                                                                      CityFilter_G,
+                                                                      CompanyFilter_GT);
+                                   CustomerStructureMgt_LC.TraverseCustomers(Rec);
+                                   InsertCounter_G := CustomerStructureMgt_LC.GetInsertCounter;
+                                   CurrPage.UPDATE(FALSE);
+                                 END;
+                               END;
+                                }
+      { 71044   ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Kopiere Debitor;
+                                 ENU=Copy Customer];
+                      Promoted=Yes;
+                      Enabled=false;
+                      Image=ChangeCustomer;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Customer_LT@71001 : Record 18;
+                               BEGIN
+                                 //TODo
+                                 {
+                                 Customer_LT.GET("Customer No.");
+                                 CopyCustomer_LR.SetSourceCustomer(Customer_LT);
+                                 CopyCustomer_LR.RUNMODAL;
+                                 }
+                               END;
+                                }
+      { 71046   ;2   ;Action    ;
+                      CaptionML=[DEU=Debitor in Debitorenstruktur erstellen;
+                                 ENU=Insert new Customer in Structure];
+                      Promoted=Yes;
+                      Image=Insert;
+                      OnAction=VAR
+                                 Customer_LT@71000 : Record 18;
+                                 CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+                               BEGIN
+                                 Customer_LT.GET("Customer No.");
+                                 CustomerStructureMgt_LC.InsertNewCustomer(Customer_LT,"Line Type");
+                               END;
+                                }
+      { 71078   ;2   ;Action    ;
+                      Name=Update inherited distribution center;
+                      CaptionML=[DEU="Aktualisiere geerbte Zentrallageradressen ";
+                                 ENU=Update inherited distribution center adress.];
+                      Image=ShipAddress;
+                      OnAction=VAR
+                                 Customer_LT@71000 : Record 18;
+                                 CustomerStructureBuffer_LT@71001 : Record 5407529;
+                                 CustStructListMgt_LC@71002 : Codeunit 5407529;
+                                 DialogMgt_LC@71003 : Codeunit 5232540;
+                               BEGIN
+                                 //Customer Structure Buffer
+                                 //CurrPage.SETSELECTIONFILTER()
+                                 IF FINDSET THEN BEGIN
+                                   DialogMgt_LC.OpenDialog(Rec.COUNT,Rec.TABLECAPTION);
+                                   REPEAT
+                                     DialogMgt_LC.UpdateDialog(0);
+                                     Customer_LT.GET("Customer No.");
+                                     CustStructListMgt_LC.UpdateDCAdressInStructure(Customer_LT);
+                                   UNTIL NEXT = 0;
+                                   DialogMgt_LC.CloseDialog;
+                                 END;
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=Auftrag erstellen;
+                                 ENU=Create Order];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+                               BEGIN
+                                 CustomerStructureMgt_LC.CreateSalesOrderFromCustomerStructur(Rec,TRUE);
+                               END;
+                                }
+      { 71076   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 71077   ;1   ;Action    ;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card;
+                                 FRA=Fiche];
+                      Promoted=Yes;
+                      Enabled=true;
+                      PromotedIsBig=Yes;
+                      Image=Customer;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Customer_LT@71000 : Record 18;
+                               BEGIN
+                                 IF Customer_LT.GET("Customer No.") THEN BEGIN
+                                   PAGE.RUN(PAGE::"Customer Card",Customer_LT);
+                                 END;
+                               END;
+                                }
+      { 71018   ;1   ;Action    ;
+                      CaptionML=[DEU=Liefer-an Adressen;
+                                 ENU=Ship-to Addresses];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShipAddress;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ShipToAdress_LT@71000 : Record 222;
+                                 Customer_LT@71001 : Record 18;
+                               BEGIN
+                                 IF Customer_LT.GET("Customer No.") THEN BEGIN
+                                   ShipToAdress_LT.RESET;
+                                   ShipToAdress_LT.SETRANGE("Customer No.",Customer_LT."No.");
+                                   IF ShipToAdress_LT.FINDSET THEN BEGIN
+                                     PAGE.RUN(PAGE::"Ship-to Address List",ShipToAdress_LT);
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 71000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71015;1  ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           FRA=Général] }
+
+    { 71030;2  ;Field     ;
+                Name=Customer No. Filter;
+                CaptionML=[DEU=Debitorennr. Filter;
+                           ENU=Customer No. Filter;
+                           FRA=Filtre n° client];
+                SourceExpr=CustNoFilter_G;
+                TableRelation=Customer;
+                OnAssistEdit=VAR
+                               CustomerSearch_LP@71000 : Page 5407526;
+                             BEGIN
+                               CLEAR(CustomerSearch_LP);
+                               //CustomerSearch_LP.CalledFromSingleField();
+                               CustomerSearch_LP.RUNMODAL;
+                               CustNoFilter_G := CustomerSearch_LP.GetSelectedCustomerNo;
+                             END;
+                              }
+
+    { 71029;2  ;Field     ;
+                Name=Customer Name Filter;
+                CaptionML=[DEU=Debitorenname Filter;
+                           ENU=Customer Name Filter];
+                SourceExpr=CustNameFilter_G }
+
+    { 71028;2  ;Field     ;
+                Name=Customer Search Name Filter;
+                CaptionML=[DEU=Debitorensuchname Filter;
+                           ENU=Customer Search Name Filter];
+                SourceExpr=CustSearchNameFilter_G }
+
+    { 71002;2  ;Field     ;
+                CaptionML=[DEU=EDI Partner Code Filter;
+                           ENU=EDI Partner Code Filter];
+                SourceExpr=CustEDIPartnerCodeFilter_G }
+
+    { 71003;2  ;Field     ;
+                Name=<Division No.2>;
+                CaptionML=[DEU=Abteilungsnr. Filter;
+                           ENU=Division No. Filter];
+                SourceExpr=DivisionNoFilter_G }
+
+    { 71041;2  ;Field     ;
+                Name=<Branch No.2>;
+                CaptionML=[DEU=Filialnr. Filter;
+                           ENU=Branch No. Filter];
+                SourceExpr=BranchNoFilter_G }
+
+    { 71042;2  ;Field     ;
+                CaptionML=[DEU=PLZ-Code Filter;
+                           ENU=Post Code Filter];
+                SourceExpr=PostCodeFilter_G }
+
+    { 71073;2  ;Field     ;
+                CaptionML=[DEU=Ort Filter:;
+                           ENU=City Filter:];
+                SourceExpr=CityFilter_G }
+
+    { 71043;2  ;Field     ;
+                CaptionML=[DEU=Länder-/Regionscode Filter;
+                           ENU=Country/Region Code Filter];
+                SourceExpr=CountryRegionCodeFilter_G }
+
+    { 71040;2  ;Field     ;
+                Name=<Inactive2>;
+                CaptionML=[DEU=Aktivität;
+                           ENU=Activity];
+                OptionCaptionML=[DEU=Alle,Aktiv,Inaktiv;
+                                 ENU=All,Active,Inactive];
+                SourceExpr=InactiveFilter_G;
+                Visible=false }
+
+    { 71019;2  ;Field     ;
+                CaptionML=[DEU=Liefer-an Adressen anzeigen;
+                           ENU=Show Ship-to Adresses];
+                SourceExpr=ShowShipToAdresses_G }
+
+    { 71013;2  ;Field     ;
+                CaptionML=[DEU=Komplette Struktur anzeigen;
+                           ENU=Show Structure];
+                SourceExpr=ShowCompleteStructure_G }
+
+    { 71074;2  ;Field     ;
+                CaptionML=[DEU=Mandant zugeordnet;
+                           ENU=Company assigned];
+                SourceExpr=CompanyFilter_GT.Name;
+                TableRelation=Company;
+                Visible=false }
+
+    { 71075;2  ;Field     ;
+                CaptionML=[DEU=Gefundene Deb.-Zeilen;
+                           ENU=Customer Lines found];
+                SourceExpr=InsertCounter_G;
+                Enabled=false;
+                Editable=False;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 71001;1  ;Group     ;
+                Name=Group;
+                Editable=false;
+                IndentationColumnName="Indentation Level";
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 71004;2  ;Field     ;
+                SourceExpr="Line Type";
+                Enabled=false;
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71005;2  ;Field     ;
+                SourceExpr="Customer No.";
+                Visible=true;
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71006;2  ;Field     ;
+                SourceExpr=Name;
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71007;2  ;Field     ;
+                SourceExpr="Name 2";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71031;2  ;Field     ;
+                SourceExpr="Search Name";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71033;2  ;Field     ;
+                SourceExpr=Address;
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71034;2  ;Field     ;
+                SourceExpr="Address 2";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71008;2  ;Field     ;
+                SourceExpr=City;
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71045;2  ;Field     ;
+                SourceExpr="Post Code";
+                StyleExpr=StyleExpression_G }
+
+    { 71048;2  ;Field     ;
+                SourceExpr="Country/Region Code";
+                StyleExpr=StyleExpression_G }
+
+    { 71049;2  ;Field     ;
+                SourceExpr="Location Code";
+                Visible=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71051;2  ;Field     ;
+                SourceExpr="Phone No.";
+                StyleExpr=StyleExpression_G }
+
+    { 71054;2  ;Field     ;
+                SourceExpr=Contact;
+                Visible=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71027;2  ;Field     ;
+                SourceExpr="Branch No.";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71021;2  ;Field     ;
+                SourceExpr="Division No.";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71025;2  ;Field     ;
+                SourceExpr="EDI Partner Code";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71035;2  ;Field     ;
+                SourceExpr="Bill-to Customer No.";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71020;2  ;Field     ;
+                SourceExpr="Ship-to Adress Code";
+                Visible=false;
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71036;2  ;Field     ;
+                SourceExpr="Distribution Center";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71037;2  ;Field     ;
+                SourceExpr="Source Ship-to-Addr. Cust. No.";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71038;2  ;Field     ;
+                SourceExpr="Source Ship-to Code";
+                Editable=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71056;2  ;Field     ;
+                SourceExpr="Payment Method Code";
+                StyleExpr=StyleExpression_G }
+
+    { 71059;2  ;Field     ;
+                SourceExpr="Payment Terms Code";
+                StyleExpr=StyleExpression_G }
+
+    { 71057;2  ;Field     ;
+                SourceExpr="Planning Dimension Value 1";
+                StyleExpr=StyleExpression_G }
+
+    { 71058;2  ;Field     ;
+                SourceExpr="Planning Dimension Value 2";
+                StyleExpr=StyleExpression_G }
+
+    { 71062;2  ;Field     ;
+                SourceExpr="Agent No.";
+                StyleExpr=StyleExpression_G }
+
+    { 71064;2  ;Field     ;
+                SourceExpr="Agent Name";
+                StyleExpr=StyleExpression_G }
+
+    { 71065;2  ;Field     ;
+                SourceExpr="Basic Gen. Bus. Posting Group";
+                StyleExpr=StyleExpression_G }
+
+    { 71069;2  ;Field     ;
+                SourceExpr="Source Type";
+                Visible=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71070;2  ;Field     ;
+                SourceExpr="VAT Registration No.";
+                Visible=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71071;2  ;Field     ;
+                SourceExpr="Responsibility Center";
+                Visible=false;
+                StyleExpr=StyleExpression_G }
+
+    { 71055;2  ;Field     ;
+                SourceExpr="Customer Price Group";
+                StyleExpr=StyleExpression_G }
+
+    { 71060;2  ;Field     ;
+                SourceExpr="Salesperson Code";
+                StyleExpr=StyleExpression_G }
+
+    { 71072;2  ;Field     ;
+                SourceExpr="Currency Code";
+                StyleExpr=StyleExpression_G }
+
+    { 71053;1  ;Group     ;
+                CaptionML=[DEU=Suchkriterien;
+                           ENU=Search Settings];
+                GroupType=Group }
+
+    { 71052;2  ;Field     ;
+                CaptionML=[DEU=S&uchen nach;
+                           ENU=Find &What];
+                OptionCaptionML=[DEU=Teil des Feldinhaltes suchen,Nur ganzes Feld suchen,Am Beginn des Feldes;
+                                 ENU=Any Part of Field,Whole Field,Beginning of Field];
+                SourceExpr=SearchOption_G }
+
+    { 71050;2  ;Field     ;
+                CaptionML=[DEU=Groß- Kleinschreibung beachten;
+                           ENU=Match &Case];
+                SourceExpr=RespectTallSmall_G;
+                OnValidate=BEGIN
+                             SetParaTallSmall;
+                           END;
+                            }
+
+    { 71009;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 71017;1  ;Part      ;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(Customer No.);
+                PagePartID=Page9082;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 71016;1  ;Part      ;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(Customer No.);
+                PagePartID=Page9084;
+                PartType=Page }
+
+    { 71010;1  ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 71011;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      StyleExpression_G@71000 : Text[30];
+      CustNoFilter_G@71001 : Text[100];
+      CustNameFilter_G@71002 : Text[250];
+      CustSearchNameFilter_G@71003 : Text[100];
+      CustEDIPartnerCodeFilter_G@71006 : Text[100];
+      ShowCompleteStructure_G@71004 : Boolean;
+      ShowShipToAdresses_G@71005 : Boolean;
+      DivisionNoFilter_G@71007 : Text[100];
+      InactiveFilter_G@71008 : 'All,Active,Inactive';
+      BranchNoFilter_G@71009 : Text[100];
+      PostCodeFilter_G@71010 : Text[100];
+      CountryRegionCodeFilter_G@71011 : Text[100];
+      ShowCase0InSingleLine_G@71012 : Boolean;
+      SearchOption_G@71017 : 'Teil des Feldinhaltes suchen,Nur ganzes Feld suchen,Am Beginn des Feldes';
+      RespectTallSmall_G@71016 : Boolean;
+      DirectSearch_G@71015 : Boolean;
+      MaxNoOfEntries_G@71014 : Integer;
+      NoOfItems_G@71013 : Integer;
+      ParaTallSmall_G@71019 : Code[10];
+      CityFilter_G@71018 : Text[100];
+      CompanyFilter_GT@71020 : Record 2000000006;
+      InsertCounter_G@71021 : Integer;
+
+    PROCEDURE SetStyleExpression@5079201(CustStructBuffer_PT@5079200 : Record 5407529) : Text[30];
+    VAR
+      StyleExpression_L@5079201 : Text[30];
+    BEGIN
+      StyleExpression_L := 'Standard';
+
+      CASE TRUE OF
+        CustStructBuffer_PT."Line Type" = CustStructBuffer_PT."Line Type"::"Head Establishment" :
+          StyleExpression_L := 'Strong';
+        CustStructBuffer_PT."Line Type" = CustStructBuffer_PT."Line Type"::"Organization Unit" :
+          StyleExpression_L := 'StrongAccent';
+        CustStructBuffer_PT."Line Type" = CustStructBuffer_PT."Line Type"::Customer :
+          StyleExpression_L := 'Favorable';
+        ELSE
+          StyleExpression_L := 'Standard';
+          //StyleExpression_L := 'Subordinate';
+      END;
+
+      EXIT(StyleExpression_L);
+    END;
+
+    PROCEDURE SetParaTallSmall@71000();
+    BEGIN
+      IF RespectTallSmall_G THEN
+        ParaTallSmall_G := ''
+      ELSE
+        ParaTallSmall_G := '@';
+    END;
+
+    PROCEDURE UpdateDCAdressInStructure@71001(Customer_PT@71000 : Record 18);
+    VAR
+      ShipToAddress_LT@71001 : Record 222;
+      Customer_LT@71002 : Record 18;
+      CustomerStructureMgt_LC@5079200 : Codeunit 5407529;
+      Index_L@71003 : Integer;
+    BEGIN
+      //HB STK 04.02.2015
+      FOR Index_L := 1 TO 2 DO BEGIN
+        ShipToAddress_LT.RESET;
+        CASE Index_L OF
+          1 :
+            BEGIN
+              IF Customer_PT."Head Establishment" <> '' THEN BEGIN
+                ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."Head Establishment");
+              END ELSE
+                ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."No.");
+            END;
+          2 :
+            BEGIN
+              IF Customer_PT."Organization Unit No." <> '' THEN BEGIN
+                ShipToAddress_LT.SETRANGE("Customer No.",Customer_PT."Organization Unit No.");
+              END ELSE
+                EXIT;
+            END;
+        END;
+        ShipToAddress_LT.SETRANGE("Distribution Center",TRUE);
+        IF ShipToAddress_LT.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            CustomerStructureMgt_LC.UpdateDCAddress(ShipToAddress_LT);
+          UNTIL ShipToAddress_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

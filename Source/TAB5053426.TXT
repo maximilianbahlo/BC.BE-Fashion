@@ -1,0 +1,952 @@
+﻿OBJECT Table 5053426 Customer_Repl
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=r;
+    DataCaptionFields=No.,Name;
+    CaptionML=[DEU=Debitor_Repl;
+               ENU=Customer_Repl;
+               ESP=Cliente_Repl;
+               FRA=Client_Repl;
+               ITA=Cliente_Repl;
+               DES=Debitor_Repl;
+               DEA=Debitor_Repl];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;AltSearchField=Search Name;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.;
+                                                              ESP=Nº;
+                                                              FRA=Nº;
+                                                              ITA=Num.;
+                                                              DES=Nr.;
+                                                              DEA=Nr.] }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name;
+                                                              ESP=Name;
+                                                              FRA=Name;
+                                                              ITA=Name;
+                                                              DES=Name;
+                                                              DEA=Name] }
+    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name;
+                                                              ESP=Buscar nombre;
+                                                              FRA=Terme recherche;
+                                                              ITA=Ricerca nome;
+                                                              DES=Suchbegriff;
+                                                              DEA=Suchbegriff] }
+    { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2;
+                                                              ESP=Name 2;
+                                                              FRA=Name 2;
+                                                              ITA=Name 2;
+                                                              DES=Name 2;
+                                                              DEA=Name 2] }
+    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address;
+                                                              ESP=Dirección;
+                                                              FRA=Adresse;
+                                                              ITA=Indirizzo;
+                                                              DES=Adresse;
+                                                              DEA=Adresse] }
+    { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2;
+                                                              ESP=Dirección 2;
+                                                              FRA=Adresse 2;
+                                                              ITA=Indirizzo 2;
+                                                              DES=Adresse 2;
+                                                              DEA=Adresse 2] }
+    { 7   ;   ;City                ;Text30        ;CaptionML=[DEU=Ort;
+                                                              ENU=City;
+                                                              ESP=Ciudad;
+                                                              FRA=Ville;
+                                                              ITA=Città;
+                                                              DES=Ort;
+                                                              DEA=Ort] }
+    { 8   ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+                                                              ENU=Contact;
+                                                              ESP=Contacto;
+                                                              FRA=Contact;
+                                                              ITA=Contatto;
+                                                              DES=Kontakt;
+                                                              DEA=Kontakt] }
+    { 9   ;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Telefonnr.;
+                                                              ENU=Phone No.;
+                                                              ESP=Nº teléfono;
+                                                              FRA=Nº téléphone;
+                                                              ITA=Num. di telefono;
+                                                              DES=Telefonnr.;
+                                                              DEA=Telefonnr.] }
+    { 10  ;   ;Telex No.           ;Text20        ;CaptionML=[DEU=Telexnr.;
+                                                              ENU=Telex No.;
+                                                              ESP=Nº telex;
+                                                              FRA=Nº télex;
+                                                              ITA=Num. telex;
+                                                              DES=Telexnr.;
+                                                              DEA=Telexnr.] }
+    { 14  ;   ;Our Account No.     ;Text20        ;CaptionML=[DEU=Unsere Kontonr.;
+                                                              ENU=Our Account No.;
+                                                              ESP=Nuestro nº cuenta;
+                                                              FRA=Notre nº compte;
+                                                              ITA=Num. nostro conto;
+                                                              DES=Unsere Kontonr.;
+                                                              DEA=Unsere Kontonr.] }
+    { 15  ;   ;Territory Code      ;Code10        ;CaptionML=[DEU=Gebietscode;
+                                                              ENU=Territory Code;
+                                                              ESP=Código territorio;
+                                                              FRA=Code secteur;
+                                                              ITA=Codice territorio;
+                                                              DES=Gebietscode;
+                                                              DEA=Gebietscode] }
+    { 16  ;   ;Global Dimension 1 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code;
+                                                              ESP=Código 1 dimensión global;
+                                                              FRA=Code global dimension 1;
+                                                              ITA=Codice dimensione shortcut globale 1;
+                                                              DES=Globaler Dimensionscode 1;
+                                                              DEA=Globaler Dimensionscode 1];
+                                                   CaptionClass='1,1,1' }
+    { 17  ;   ;Global Dimension 2 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code;
+                                                              ESP=Código 2 dimensión global;
+                                                              FRA=Code global dimension 2;
+                                                              ITA=Codice dimensione shortcut globale 2;
+                                                              DES=Globaler Dimensionscode 2;
+                                                              DEA=Globaler Dimensionscode 2];
+                                                   CaptionClass='1,1,2' }
+    { 18  ;   ;Chain Name          ;Code10        ;CaptionML=[DEU=Unternehmenskette;
+                                                              ENU=Chain Name;
+                                                              ESP=Nombre cadena;
+                                                              FRA=Nom du groupe;
+                                                              ITA=Nome catena;
+                                                              DES=Unternehmenskette;
+                                                              DEA=Unternehmenskette] }
+    { 19  ;   ;Budgeted Amount     ;Decimal       ;CaptionML=[DEU=Budgetierter Betrag;
+                                                              ENU=Budgeted Amount;
+                                                              ESP=Importe presupuestado;
+                                                              FRA=Montant budgété;
+                                                              ITA=Importo preventivato;
+                                                              DES=Budgetierter Betrag;
+                                                              DEA=Budgetierter Betrag];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 20  ;   ;Credit Limit (LCY)  ;Decimal       ;CaptionML=[DEU=Kreditlimit (MW);
+                                                              ENU=Credit Limit (LCY);
+                                                              ESP=Límite crédito (LCY);
+                                                              FRA=Limite de crédit DS;
+                                                              ITA=Limite credito (VL);
+                                                              DES=Kreditlimit (MW);
+                                                              DEA=Kreditlimit (MW)];
+                                                   AutoFormatType=1 }
+    { 21  ;   ;Customer Posting Group;Code10      ;CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group;
+                                                              ESP=Grupo publicación cliente;
+                                                              FRA=Groupe compta. client;
+                                                              ITA=Gruppo registrazione cliente;
+                                                              DES=Debitorenbuchungsgruppe;
+                                                              DEA=Debitorenbuchungsgruppe] }
+    { 22  ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode] }
+    { 23  ;   ;Customer Price Group;Code10        ;CaptionML=[DEU=Debitorenpreisgruppe;
+                                                              ENU=Customer Price Group;
+                                                              ESP=Grupo precio cliente;
+                                                              FRA=Groupe prix client;
+                                                              ITA=Gruppo prezzo cliente;
+                                                              DES=Debitorenpreisgruppe;
+                                                              DEA=Debitorenpreisgruppe] }
+    { 24  ;   ;Language Code       ;Code10        ;CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code;
+                                                              ESP=Código idioma;
+                                                              FRA=Code langue;
+                                                              ITA=Codice lingua;
+                                                              DES=Sprachcode;
+                                                              DEA=Sprachcode] }
+    { 26  ;   ;Statistics Group    ;Integer       ;CaptionML=[DEU=Statistikgruppe;
+                                                              ENU=Statistics Group;
+                                                              ESP=Grupo estadísticas;
+                                                              FRA=Groupe statistiques;
+                                                              ITA=Gruppo statistiche;
+                                                              DES=Statistikgruppe;
+                                                              DEA=Statistikgruppe] }
+    { 27  ;   ;Payment Terms Code  ;Code10        ;CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code;
+                                                              ESP=Código plazos pago;
+                                                              FRA=Code conditions paiement;
+                                                              ITA=Codice termini di pagamento;
+                                                              DES=Zlg.-Bedingungscode;
+                                                              DEA=Zlg.-Bedingungscode] }
+    { 28  ;   ;Fin. Charge Terms Code;Code10      ;CaptionML=[DEU=Zinskonditionencode;
+                                                              ENU=Fin. Charge Terms Code;
+                                                              ESP=Código plazos cambio fin.;
+                                                              FRA=Code conditions intérêts;
+                                                              ITA=Codice termini oneri finanziari;
+                                                              DES=Zinskonditionencode;
+                                                              DEA=Zinskonditionencode] }
+    { 29  ;   ;Salesperson Code    ;Code10        ;CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code;
+                                                              ESP=Código vendedor;
+                                                              FRA=Code vendeur;
+                                                              ITA=Codice addetto alle vendite;
+                                                              DES=Verkäufercode;
+                                                              DEA=Verkäufercode] }
+    { 30  ;   ;Shipment Method Code;Code10        ;CaptionML=[DEU=Lieferbedingungscode;
+                                                              ENU=Shipment Method Code;
+                                                              ESP=Código método envío;
+                                                              FRA=Code condition livraison;
+                                                              ITA=Codice metodo spedizione;
+                                                              DES=Lieferbedingungscode;
+                                                              DEA=Lieferbedingungscode] }
+    { 31  ;   ;Shipping Agent Code ;Code10        ;CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code;
+                                                              ESP=Código agente envío;
+                                                              FRA=Code transporteur;
+                                                              ITA=Codice spedizioniere;
+                                                              DES=Zustellercode;
+                                                              DEA=Zustellercode] }
+    { 32  ;   ;Place of Export     ;Code20        ;CaptionML=[DEU=Transitstelle;
+                                                              ENU=Place of Export;
+                                                              ESP=Lugar de exportación;
+                                                              FRA=Lieu d'exportation;
+                                                              ITA=Luogo di esportazione;
+                                                              DES=Transitstelle;
+                                                              DEA=Transitstelle] }
+    { 33  ;   ;Invoice Disc. Code  ;Code20        ;CaptionML=[DEU=Rechnungsrabattcode;
+                                                              ENU=Invoice Disc. Code;
+                                                              ESP=Código desc. factura;
+                                                              FRA=Code remise facture;
+                                                              ITA=Codice sconto fattura;
+                                                              DES=Rechnungsrabattcode;
+                                                              DEA=Rechnungsrabattcode] }
+    { 34  ;   ;Customer Disc. Group;Code20        ;CaptionML=[DEU=Debitorenrabattgruppe;
+                                                              ENU=Customer Disc. Group;
+                                                              ESP=Grupo desc. cliente;
+                                                              FRA=Groupe réduction client;
+                                                              ITA=Gruppo sconto cliente;
+                                                              DES=Debitorenrabattgruppe;
+                                                              DEA=Debitorenrabattgruppe] }
+    { 35  ;   ;Country/Region Code ;Code10        ;CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code;
+                                                              ESP=Código país/región;
+                                                              FRA=Code pays/région;
+                                                              ITA=Codice paese/regione;
+                                                              DES=Länder-/Regionscode;
+                                                              DEA=Länder-/Regionscode] }
+    { 36  ;   ;Collection Method   ;Code20        ;CaptionML=[DEU=Einzugsverfahren;
+                                                              ENU=Collection Method;
+                                                              ESP=Método recogida;
+                                                              FRA=Méthode de recouvrement;
+                                                              ITA=Metodo raccolta;
+                                                              DES=Einzugsverfahren;
+                                                              DEA=Einzugsverfahren] }
+    { 37  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount;
+                                                              ESP=Importe;
+                                                              FRA=Montant;
+                                                              ITA=Importo;
+                                                              DES=Betrag;
+                                                              DEA=Betrag];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 39  ;   ;Blocked             ;Option        ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked;
+                                                              ESP=Bloqueado;
+                                                              FRA=Bloqué;
+                                                              ITA=Bloccato;
+                                                              DES=Gesperrt;
+                                                              DEA=Gesperrt];
+                                                   OptionCaptionML=[DEU=" ,Liefern,Fakturieren,Alle";
+                                                                    ENU=" ,Ship,Invoice,All";
+                                                                    ESP=" ,Envío,Factura,Todo";
+                                                                    FRA=" ,Livrer,Facturer,Tous";
+                                                                    ITA=" ,Spedire,fattura,tutto";
+                                                                    DES=" ,Liefern,Fakturieren,Alle";
+                                                                    DEA=" ,Liefern,Fakturieren,Alle"];
+                                                   OptionString=[ ,Ship,Invoice,All] }
+    { 40  ;   ;Invoice Copies      ;Integer       ;CaptionML=[DEU=Anzahl Rechnungskopien;
+                                                              ENU=Invoice Copies;
+                                                              ESP=Copias factura;
+                                                              FRA=Nombre exemplaires factures;
+                                                              ITA=Copie fattura;
+                                                              DES=Anzahl Rechnungskopien;
+                                                              DEA=Anzahl Rechnungskopien] }
+    { 41  ;   ;Last Statement No.  ;Integer       ;CaptionML=[DEU=Letzte Kontoauszugsnr.;
+                                                              ENU=Last Statement No.;
+                                                              ESP=Nº última declaración;
+                                                              FRA=Nº dernièrement. relevé;
+                                                              ITA=Num. ultimo estratto conto;
+                                                              DES=Letzte Kontoauszugsnr.;
+                                                              DEA=Letzte Kontoauszugsnr.] }
+    { 42  ;   ;Print Statements    ;Boolean       ;CaptionML=[DEU=Kontoauszüge drucken;
+                                                              ENU=Print Statements;
+                                                              ESP=Imprimir declaraciones;
+                                                              FRA=Imprimer relevés;
+                                                              ITA=Stampa estratti conto;
+                                                              DES=Kontoauszüge drucken;
+                                                              DEA=Kontoauszüge drucken] }
+    { 45  ;   ;Bill-to Customer No.;Code20        ;CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.;
+                                                              ESP=Facturar a nº cliente;
+                                                              FRA=Nº client facturé;
+                                                              ITA=Fatturare a cliente num.;
+                                                              DES=Rech. an Deb.-Nr.;
+                                                              DEA=Rech. an Deb.-Nr.] }
+    { 46  ;   ;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
+                                                              ENU=Priority;
+                                                              ESP=Prioridad;
+                                                              FRA=Priorité;
+                                                              ITA=Priorità;
+                                                              DES=Priorität;
+                                                              DEA=Priorität] }
+    { 47  ;   ;Payment Method Code ;Code10        ;CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code;
+                                                              ESP=Código método pago;
+                                                              FRA=Code mode de règlement;
+                                                              ITA=Codice metodo pagamento;
+                                                              DES=Zahlungsformcode;
+                                                              DEA=Zahlungsformcode] }
+    { 54  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified;
+                                                              ESP=Fecha última modificación;
+                                                              FRA=Date dernière modif.;
+                                                              ITA=Ultima data modificata;
+                                                              DES=Korrigiert am;
+                                                              DEA=Korrigiert am];
+                                                   Editable=No }
+    { 80  ;   ;Application Method  ;Option        ;CaptionML=[DEU=Ausgleichsmethode;
+                                                              ENU=Application Method;
+                                                              ESP=Método de aplicación;
+                                                              FRA=Méthode de lettrage;
+                                                              ITA=Metodo applicazione;
+                                                              DES=Ausgleichsmethode;
+                                                              DEA=Ausgleichsmethode];
+                                                   OptionCaptionML=[DEU=Offener Posten,Saldomethode;
+                                                                    ENU=Manual,Apply to Oldest;
+                                                                    ESP=Manual, Aplicar a más antiguo;
+                                                                    FRA=Manuel,Au plus ancien;
+                                                                    ITA=Manuale,applicare al più vecchio;
+                                                                    DES=Offener Posten,Saldomethode;
+                                                                    DEA=Offener Posten,Saldomethode];
+                                                   OptionString=Manual,Apply to Oldest }
+    { 82  ;   ;Prices Including VAT;Boolean       ;CaptionML=[DEU=Preise inkl. MwSt.;
+                                                              ENU=Prices Including VAT;
+                                                              ESP=Precios con IVA;
+                                                              FRA=Prix TTC;
+                                                              ITA=Prezzi comprensivi di IVA;
+                                                              DES=Preise inkl. MwSt.;
+                                                              DEA=Preise inkl. MwSt.] }
+    { 83  ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code;
+                                                              ESP=Código ubicación;
+                                                              FRA=Code site;
+                                                              ITA=Codice ubicazione;
+                                                              DES=Lagerortcode;
+                                                              DEA=Lagerortcode] }
+    { 84  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Faxnr.;
+                                                              ENU=Fax No.;
+                                                              ESP=Nº fax;
+                                                              FRA=Nº fax;
+                                                              ITA=Num. fax;
+                                                              DES=Faxnr.;
+                                                              DEA=Faxnr.] }
+    { 85  ;   ;Telex Answer Back   ;Text20        ;CaptionML=[DEU=Telex Namengeber;
+                                                              ENU=Telex Answer Back;
+                                                              ESP=Respuesta telex;
+                                                              FRA=Télex retour;
+                                                              ITA=Risposta tramite telex;
+                                                              DES=Telex Namengeber;
+                                                              DEA=Telex Namengeber] }
+    { 86  ;   ;VAT Registration No.;Text20        ;CaptionML=[DEU=USt-IdNr.;
+                                                              ENU=VAT Registration No.;
+                                                              ESP=Nº registro IVA;
+                                                              FRA=Nº identif. intracomm.;
+                                                              ITA=Num. registrazione IVA;
+                                                              DES=USt-IdNr.;
+                                                              DEA=USt-IdNr.] }
+    { 87  ;   ;Combine Shipments   ;Boolean       ;CaptionML=[DEU=Sammelrechnung;
+                                                              ENU=Combine Shipments;
+                                                              ESP=Combinar envíos;
+                                                              FRA=Regroupement B.L.;
+                                                              ITA=Combinare spedizioni;
+                                                              DES=Sammelrechnung;
+                                                              DEA=Sammelrechnung] }
+    { 88  ;   ;Gen. Bus. Posting Group;Code10     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group;
+                                                              ESP=Grupo publicación negocios general;
+                                                              FRA=Groupe comptabilisation commerciale;
+                                                              ITA=Gruppo di registrazione vendite di base;
+                                                              DES=Geschäftsbuchungsgruppe;
+                                                              DEA=Geschäftsbuchungsgruppe] }
+    { 89  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture;
+                                                              ESP=Imagen;
+                                                              FRA=Image;
+                                                              ITA=Immagine;
+                                                              DES=Bild;
+                                                              DEA=Bild];
+                                                   SubType=Bitmap }
+    { 91  ;   ;Post Code           ;Code20        ;CaptionML=[DEU=PLZ-Code;
+                                                              ENU=Post Code;
+                                                              ESP=Código postal;
+                                                              FRA=Code postal;
+                                                              ITA=Codice postale;
+                                                              DES=PLZ-Code;
+                                                              DEA=PLZ-Code] }
+    { 92  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
+                                                              ENU=County;
+                                                              ESP=Provincia;
+                                                              FRA=Région;
+                                                              ITA=Regione;
+                                                              DES=Bundesregion;
+                                                              DEA=Bundesregion] }
+    { 102 ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=E-Mail;
+                                                              ESP=E-Mail;
+                                                              FRA=E-Mail;
+                                                              ITA=E-Mail;
+                                                              DES=E-Mail;
+                                                              DEA=E-Mail] }
+    { 103 ;   ;Home Page           ;Text80        ;ExtendedDatatype=URL;
+                                                   CaptionML=[DEU=Homepage;
+                                                              ENU=Home Page;
+                                                              ESP=Página inicial;
+                                                              FRA=Site Internet;
+                                                              ITA=Home Page;
+                                                              DES=Homepage;
+                                                              DEA=Homepage] }
+    { 104 ;   ;Reminder Terms Code ;Code10        ;CaptionML=[DEU=Mahnmethodencode;
+                                                              ENU=Reminder Terms Code;
+                                                              ESP=Código plazos recordatorio;
+                                                              FRA=Code condition relance;
+                                                              ITA=Codice termini sollecito;
+                                                              DES=Mahnmethodencode;
+                                                              DEA=Mahnmethodencode] }
+    { 107 ;   ;No. Series          ;Code10        ;CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series;
+                                                              ESP=Nº serie;
+                                                              FRA=Souches de nº;
+                                                              ITA=Num. di serie;
+                                                              DES=Nummernserie;
+                                                              DEA=Nummernserie];
+                                                   Editable=No }
+    { 108 ;   ;Tax Area Code       ;Code20        ;CaptionML=[DEU=Steuergebietscode;
+                                                              ENU=Tax Area Code;
+                                                              ESP=Código área fiscal;
+                                                              FRA=Code zone recouvrement;
+                                                              ITA=Codice area fiscale;
+                                                              DES=Steuergebietscode;
+                                                              DEA=Steuergebietscode] }
+    { 109 ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+                                                              ENU=Tax Liable;
+                                                              ESP=Sujeto a impuestos;
+                                                              FRA=Soumis à recouvrement;
+                                                              ITA=Soggetto a imposta;
+                                                              DES=Steuerpflichtig;
+                                                              DEA=Steuerpflichtig] }
+    { 110 ;   ;VAT Bus. Posting Group;Code10      ;CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group;
+                                                              ESP=Grupo publicación negocios IVA;
+                                                              FRA=Groupe compta. marché TVA;
+                                                              ITA=IVA gruppo registrazione vendite;
+                                                              DES=MwSt.-Geschäftsbuchungsgruppe;
+                                                              DEA=MwSt.-Geschäftsbuchungsgruppe] }
+    { 115 ;   ;Reserve             ;Option        ;InitValue=Optional;
+                                                   CaptionML=[DEU=Reservieren;
+                                                              ENU=Reserve;
+                                                              ESP=Reserva;
+                                                              FRA=Réserver;
+                                                              ITA=Prenotare;
+                                                              DES=Reservieren;
+                                                              DEA=Reservieren];
+                                                   OptionCaptionML=[DEU=Nie,Optional,Immer;
+                                                                    ENU=Never,Optional,Always;
+                                                                    ESP=Nunca, Opcional, Siempre;
+                                                                    FRA=Jamais,Manuel,Toujours;
+                                                                    ITA=Mai,opzionale,sempre;
+                                                                    DES=Nie,Optional,Immer;
+                                                                    DEA=Nie,Optional,Immer];
+                                                   OptionString=Never,Optional,Always }
+    { 116 ;   ;Block Payment Tolerance;Boolean    ;CaptionML=[DEU=Zahlungstoleranz sperren;
+                                                              ENU=Block Payment Tolerance;
+                                                              ESP=Bloquear tolerancia pago;
+                                                              FRA=Bloquer écart de règlement;
+                                                              ITA=Bloccare tolleranza pagamento;
+                                                              DES=Zahlungstoleranz sperren;
+                                                              DEA=Zahlungstoleranz sperren] }
+    { 119 ;   ;IC Partner Code     ;Code20        ;CaptionML=[DEU=IC-Partnercode;
+                                                              ENU=IC Partner Code;
+                                                              ESP=Código socio IC;
+                                                              FRA=Code du partenaire IC;
+                                                              ITA=Codice partner IC;
+                                                              DES=IC-Partnercode;
+                                                              DEA=IC-Partnercode] }
+    { 124 ;   ;Prepayment %        ;Decimal       ;CaptionML=[DEU=Vorauszahlung %;
+                                                              ENU=Prepayment %;
+                                                              ESP=Prepago %;
+                                                              FRA=% acompte;
+                                                              ITA=Prepagamento %;
+                                                              DES=Vorauszahlung %;
+                                                              DEA=Vorauszahlung %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 132 ;   ;Partner Type        ;Option        ;CaptionML=[DEU=Partnerart;
+                                                              ENU=Partner Type;
+                                                              ESP=Tipo socio;
+                                                              FRA=Type partenaire;
+                                                              ITA=Tipo partner;
+                                                              DES=Partnerart;
+                                                              DEA=Partnerart];
+                                                   OptionCaptionML=[DEU=" ,Unternehmen,Person";
+                                                                    ENU=" ,Company,Person";
+                                                                    ESP=" ,Empresa, Persona";
+                                                                    FRA=" ,Société,Personne";
+                                                                    ITA=" ,Società,persona";
+                                                                    DES=" ,Unternehmen,Person";
+                                                                    DEA=" ,Unternehmen,Person"];
+                                                   OptionString=[ ,Company,Person] }
+    { 288 ;   ;Preferred Bank Account;Code10      ;CaptionML=[DEU=Bevorzugtes Bankkonto;
+                                                              ENU=Preferred Bank Account;
+                                                              ESP=Cuentan bancaria preferida;
+                                                              FRA=Compte bancaire préféré;
+                                                              ITA=Conto bancario favorito;
+                                                              DES=Bevorzugtes Bankkonto;
+                                                              DEA=Bevorzugtes Bankkonto] }
+    { 840 ;   ;Cash Flow Payment Terms Code;Code10;CaptionML=[DEU=Cashflow - Zlg.-Bedingungscode;
+                                                              ENU=Cash Flow Payment Terms Code;
+                                                              ESP=Código plazo pago flujo efectivo;
+                                                              FRA=Code conditions paiement trésorerie;
+                                                              ITA=Codice dei termini di pagamento flusso di cassa;
+                                                              DES=Cashflow - Zlg.-Bedingungscode;
+                                                              DEA=Cashflow - Zlg.-Bedingungscode] }
+    { 5049;   ;Primary Contact No. ;Code20        ;CaptionML=[DEU=Primäre Kontaktnr.;
+                                                              ENU=Primary Contact No.;
+                                                              ESP=Nº contacto primario;
+                                                              FRA=Nº contact principal;
+                                                              ITA=Num. contatto primario;
+                                                              DES=Primäre Kontaktnr.;
+                                                              DEA=Primäre Kontaktnr.] }
+    { 5700;   ;Responsibility Center;Code10       ;CaptionML=[DEU=Zuständigkeitseinheit;
+                                                              ENU=Responsibility Center;
+                                                              ESP=Centro responsabilidad;
+                                                              FRA=Centre de gestion;
+                                                              ITA=Centro di responsabilità;
+                                                              DES=Zuständigkeitseinheit;
+                                                              DEA=Zuständigkeitseinheit] }
+    { 5750;   ;Shipping Advice     ;Option        ;CaptionML=[DEU=Versandanweisung;
+                                                              ENU=Shipping Advice;
+                                                              ESP=Consejo envío;
+                                                              FRA=Option d'expédition;
+                                                              ITA=Avviso spedizione;
+                                                              DES=Versandanweisung;
+                                                              DEA=Versandanweisung];
+                                                   OptionCaptionML=[DEU=Teillieferung,Komplettlieferung;
+                                                                    ENU=Partial,Complete;
+                                                                    ESP=Parcial,Completo;
+                                                                    FRA=Partielle,Totale;
+                                                                    ITA=Parziale,completo;
+                                                                    DES=Teillieferung,Komplettlieferung;
+                                                                    DEA=Teillieferung,Komplettlieferung];
+                                                   OptionString=Partial,Complete }
+    { 5790;   ;Shipping Time       ;DateFormula   ;CaptionML=[DEU=Transportzeit;
+                                                              ENU=Shipping Time;
+                                                              ESP=Hora envío;
+                                                              FRA=Délai d'expédition;
+                                                              ITA=Ora spedizione;
+                                                              DES=Transportzeit;
+                                                              DEA=Transportzeit] }
+    { 5792;   ;Shipping Agent Service Code;Code10 ;CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code;
+                                                              ESP=Código servicio agente envío;
+                                                              FRA=Code prestation transporteur;
+                                                              ITA=Codice servizio spedizioniere;
+                                                              DES=Zustellertransportartencode;
+                                                              DEA=Zustellertransportartencode] }
+    { 5900;   ;Service Zone Code   ;Code10        ;CaptionML=[DEU=Servicegebietscode;
+                                                              ENU=Service Zone Code;
+                                                              ESP=Código zona servicio;
+                                                              FRA=Code zone service;
+                                                              ITA=Codice zona servizio;
+                                                              DES=Servicegebietscode;
+                                                              DEA=Servicegebietscode] }
+    { 7001;   ;Allow Line Disc.    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Zeilenrabatt zulassen;
+                                                              ENU=Allow Line Disc.;
+                                                              ESP=Permitir descuento línea;
+                                                              FRA=Autoriser réduction ligne;
+                                                              ITA=Consentire sconto riga;
+                                                              DES=Zeilenrabatt zulassen;
+                                                              DEA=Zeilenrabatt zulassen] }
+    { 7600;   ;Base Calendar Code  ;Code10        ;CaptionML=[DEU=Basiskalendercode;
+                                                              ENU=Base Calendar Code;
+                                                              ESP=Código calendario base;
+                                                              FRA=Code calendrier principal;
+                                                              ITA=Codice calendario base;
+                                                              DES=Basiskalendercode;
+                                                              DEA=Basiskalendercode] }
+    { 7601;   ;Copy Sell-to Addr. to Qte From;Option;
+                                                   CaptionML=[DEU=Verk. an Adr. in Ang. v. kop.;
+                                                              ENU=Copy Sell-to Addr. to Qte From;
+                                                              ESP=Copiar dirección Enviar a Oferta de;
+                                                              FRA="Copier adr donn ordre => devis";
+                                                              ITA=Copiare "Indirizzo vendere a" in "Offerta da";
+                                                              DES=Verk. an Adr. in Ang. v. kop.;
+                                                              DEA=Verk. an Adr. in Ang. v. kop.];
+                                                   OptionCaptionML=[DEU=Unternehmen,Person;
+                                                                    ENU=Company,Person;
+                                                                    ESP=Empresa, Persona;
+                                                                    FRA=Société,Personne;
+                                                                    ITA=Società,persona;
+                                                                    DES=Unternehmen,Person;
+                                                                    DEA=Unternehmen,Person];
+                                                   OptionString=Company,Person }
+    { 50000;  ;Federation Code     ;Code10        ;CaptionML=[DEU=Verband Code;
+                                                              ENU=Federation Code;
+                                                              ESP=código de asociación;
+                                                              FRA=Code de l'Association;
+                                                              ITA=codice di associazione;
+                                                              DES=Verband Code;
+                                                              DEA=Verband Code];
+                                                   Description=FN }
+    { 50002;  ;Send Invoice to Customer No.;Code20;CaptionML=[DEU=Rechnungsversand an Debitorennr.;
+                                                              ENU=Send Invoice to Customer No.;
+                                                              ESP=La facturación a los Debitorennr.;
+                                                              FRA=Facturation à Debitorennr.;
+                                                              ITA=Fatturazione a Debitorennr.;
+                                                              DES=Rechnungsversand an Debitorennr.;
+                                                              DEA=Rechnungsversand an Debitorennr.];
+                                                   Description=FN }
+    { 63820;  ;Shipment blocked    ;Boolean       ;OnValidate=VAR
+                                                                Text63800_L@50001 : TextConst 'DEU=Änderung %1 auf alle zugehörigen Kundenaufträge übertragen?;ENU=Modify customer orders?;ESP=1% de cambio transfiere a todos sus pedidos de los clientes?;FRA=Variation %1 transféré à tous ses ordres de clients?;ITA=Variazione %1 trasferito a tutti i suoi ordini dei clienti?;ROM=Modify customer orders?;DES=Änderung %1 auf alle zugehörigen Kundenaufträge übertragen?;DEA=Änderung %1 auf alle zugehörigen Kundenaufträge übertragen?';
+                                                                Text63801_L@50000 : TextConst 'DEU="Kunden, denen dieser Kunde als Rechnungsempfänger zugeordnet ist, ebenfalls entsperren?   ";ESP=Los clientes que se asigna a este cliente como destinatario de la factura, también desbloquear?;FRA=Les clients qui ont ce client est affecté comme destinataire de la facture, déverrouiller aussi?;ITA=I clienti che hanno questo cliente è assegnato come destinatario della fattura, anche sbloccare?;DES="Kunden, denen dieser Kunde als Rechnungsempfänger zugeordnet ist, ebenfalls entsperren?   ";DEA="Kunden, denen dieser Kunde als Rechnungsempfänger zugeordnet ist, ebenfalls entsperren?   "';
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Liefersperre;
+                                                              ENU=Shipment blocked;
+                                                              ESP=bloqueo de entrega;
+                                                              FRA=Bloc de distribution;
+                                                              ITA=blocco di consegna;
+                                                              ROM=Shipment blocked;
+                                                              DES=Liefersperre;
+                                                              DEA=Liefersperre];
+                                                   Description=FN }
+    { 67209;  ;Credit Rating Code  ;Code20        ;CaptionML=[DEU=Bonitätskennzeichen;
+                                                              ENU=Credit Rating Code;
+                                                              ESP=indicador de crédito;
+                                                              FRA=indicateur de crédit;
+                                                              ITA=indicatore di credito;
+                                                              DES=Bonitätskennzeichen;
+                                                              DEA=Bonitätskennzeichen];
+                                                   Description=FN }
+    { 67210;  ;Credit Limit valid to Date;Date    ;CaptionML=[DEU=Kreditlimit gültig bis;
+                                                              ENU=Credit Limit valid to;
+                                                              ESP=límite de crédito expira;
+                                                              FRA=Limite de crédit expire;
+                                                              ITA=Limite di credito scade;
+                                                              DES=Kreditlimit gültig bis;
+                                                              DEA=Kreditlimit gültig bis];
+                                                   Description=FN }
+    { 70106;  ;Value Date Calculation;DateFormula ;CaptionML=[DEU=Valutaformel;
+                                                              ENU=Value Date Calculation;
+                                                              ESP=fórmula Valuta;
+                                                              FRA=Convertisseur de formule;
+                                                              ITA=Valuta formula;
+                                                              DES=Valutaformel;
+                                                              DEA=Valutaformel];
+                                                   Description=FN }
+    { 5053300;;Freifeld Text1      ;Text50        ;CaptionML=DES=Freifeld Text1 }
+    { 5053301;;Freifeld Text2      ;Text50        ;CaptionML=DES=Freifeld Text2 }
+    { 5053302;;Freifeld Text3      ;Text50        ;CaptionML=DES=Freifeld Text3 }
+    { 5053303;;Freifeld Text4      ;Text50        ;CaptionML=DES=Freifeld Text4 }
+    { 5053304;;Freifeld Text5      ;Text50        ;CaptionML=DES=Freifeld Text5 }
+    { 5053305;;Freifeld Boolean1   ;Boolean       ;CaptionML=DES=Freifeld Boolean1 }
+    { 5053306;;Freifeld Boolean2   ;Boolean       ;CaptionML=DES=Freifeld Boolean2 }
+    { 5053307;;Freifeld Boolean3   ;Boolean       ;CaptionML=DES=Freifeld Boolean3 }
+    { 5053308;;Freifeld Boolean4   ;Boolean       ;CaptionML=DES=Freifeld Boolean4 }
+    { 5053309;;Freifeld Boolean5   ;Boolean       ;CaptionML=DES=Freifeld Boolean5 }
+    { 5053310;;Freifeld Option1    ;Option        ;CaptionML=DES=Freifeld Option1;
+                                                   OptionString=0,1 }
+    { 5053311;;Freifeld Option2    ;Option        ;CaptionML=DES=Freifeld Option2;
+                                                   OptionString=0,1 }
+    { 5053312;;Freifeld Option3    ;Option        ;CaptionML=DES=Freifeld Option3;
+                                                   OptionString=0,1 }
+    { 5053313;;Freifeld Option4    ;Option        ;CaptionML=DES=Freifeld Option4;
+                                                   OptionString=0,1 }
+    { 5053314;;Freifeld Option5    ;Option        ;CaptionML=DES=Freifeld Option5;
+                                                   OptionString=0,1 }
+    { 5053315;;Freifeld Integer1   ;Integer       ;CaptionML=DES=Freifeld Integer1 }
+    { 5053316;;Freifeld Integer2   ;Integer       ;CaptionML=DES=Freifeld Integer2 }
+    { 5053317;;Freifeld Integer3   ;Integer       ;CaptionML=DES=Freifeld Integer3 }
+    { 5053318;;Freifeld Integer4   ;Integer       ;CaptionML=DES=Freifeld Integer4 }
+    { 5053319;;Freifeld Integer5   ;Integer       ;CaptionML=DES=Freifeld Integer5 }
+    { 5053320;;Freifeld Code1      ;Code20        ;CaptionML=DES=Freifeld Code1 }
+    { 5053321;;Freifeld Code2      ;Code20        ;CaptionML=DES=Freifeld Code2 }
+    { 5053322;;Freifeld Code3      ;Code20        ;CaptionML=DES=Freifeld Code3 }
+    { 5053323;;Freifeld Code4      ;Code20        ;CaptionML=DES=Freifeld Code4 }
+    { 5053324;;Freifeld Code5      ;Code20        ;CaptionML=DES=Freifeld Code5 }
+    { 5053325;;Freifeld Time1      ;Time          ;CaptionML=DES=Freifeld Time1 }
+    { 5053326;;Freifeld Time2      ;Time          ;CaptionML=DES=Freifeld Time2 }
+    { 5053327;;Freifeld Date1      ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053328;;Freifeld Date2      ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5053329;;Freifeld Decimal1   ;Decimal       ;CaptionML=DES=Freifeld Decimal1 }
+    { 5053330;;Freifeld Decimal2   ;Decimal       ;CaptionML=DES=Freifeld Decimal2 }
+    { 5053331;;Freifeld Decimal3   ;Decimal       ;CaptionML=DES=Freifeld Decimal3 }
+    { 5053332;;Freifeld Decimal4   ;Decimal       ;CaptionML=DES=Freifeld Decimal4 }
+    { 5053333;;Freifeld Decimal5   ;Decimal       ;CaptionML=DES=Freifeld Decimal5 }
+    { 5053334;;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 5053335;;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5079243;;Only One Shipment allowed;Boolean  ;CaptionML=[DEU=Einmal-Lieferung gewünscht;
+                                                              ENU=Only One Shipment allowed;
+                                                              ESP=Los despachos desechables;
+                                                              FRA=Dépêches jetables;
+                                                              ITA=Dispatches monouso;
+                                                              DES=Einmal-Lieferung gewünscht;
+                                                              DEA=Einmal-Lieferung gewünscht];
+                                                   Description=FN }
+    { 5079245;;Transfer Customer   ;Boolean       ;CaptionML=[DEU=Umlagerungsdebitor;
+                                                              ENU=Transfer Customer;
+                                                              ESP=Umlagerungsdebitor;
+                                                              FRA=Umlagerungsdebitor;
+                                                              ITA=Umlagerungsdebitor;
+                                                              DES=Umlagerungsdebitor;
+                                                              DEA=Umlagerungsdebitor];
+                                                   Description=FN }
+    { 5079246;;Transfer Cust. Location Code;Code10;CaptionML=[DEU=Umlagerungsdebitor Lagerortcode;
+                                                              ENU=Transfer Cust. Location Code;
+                                                              ESP=código de ubicación Umlagerungsdebitor;
+                                                              FRA=code de localisation Umlagerungsdebitor;
+                                                              ITA=Umlagerungsdebitor codice di posizione;
+                                                              DES=Umlagerungsdebitor Lagerortcode;
+                                                              DEA=Umlagerungsdebitor Lagerortcode];
+                                                   Description=FN }
+    { 5079361;;Agent No.           ;Code20        ;CaptionML=[DEU=Vertreternr.;
+                                                              ENU=Agent No.;
+                                                              ESP=Vertreternr.;
+                                                              FRA=Vertreternr.;
+                                                              ITA=Vertreternr.;
+                                                              DES=Vertreternr.;
+                                                              DEA=Vertreternr.];
+                                                   Description=FN }
+    { 5079364;;Customer Type       ;Option        ;CaptionML=[DEU=Kundenart;
+                                                              ENU=Customer Type;
+                                                              ESP=Tipo de cliente;
+                                                              FRA=Type de client;
+                                                              ITA=Tipo di cliente;
+                                                              DES=Kundenart;
+                                                              DEA=Kundenart];
+                                                   OptionCaptionML=[DEU=Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner,Diverse;
+                                                                    ENU=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner,Diverse;
+                                                                    ESP=comprador al por mayor, los clientes minoristas, agentes, subagentes, licenciatarios, franquiciados, Diverse;
+                                                                    FRA=Les acheteurs en gros, les clients de détail, agents, sous-agents, concessionnaires, franchisés, Diverse;
+                                                                    ITA=acquirente all'ingrosso, i clienti al dettaglio, agenti, sub-agenti, licenziatari, affiliati, Diverse;
+                                                                    DES=Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner,Diverse;
+                                                                    DEA=Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner,Diverse];
+                                                   OptionString=Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner,Diverse;
+                                                   Description=FN }
+    { 5079365;;Business Type       ;Option        ;CaptionML=[DEU=Geschäftstyp;
+                                                              ENU=Business Type;
+                                                              ESP=tipo de negocio;
+                                                              FRA=type d'entreprise;
+                                                              ITA=tipo di attività;
+                                                              DES=Geschäftstyp;
+                                                              DEA=Geschäftstyp];
+                                                   OptionCaptionML=[DEU=Großhandel,Einzelhandel;
+                                                                    ENU=Whole Sale,Retail;
+                                                                    ESP=Mayorista, minorista;
+                                                                    FRA=Vente en gros, commerce de détail;
+                                                                    ITA=All'ingrosso, al dettaglio;
+                                                                    DES=Großhandel,Einzelhandel;
+                                                                    DEA=Großhandel,Einzelhandel];
+                                                   OptionString=Whole Sale,Retail;
+                                                   Description=FN }
+    { 5079366;;Head Establishment  ;Code20        ;OnValidate=VAR
+                                                                Text001_L@5079201 : TextConst 'DEU=Kunde %1 ist selbst Stammhaus für %2 und darf deshalb kein Stammhaus zugeordnet bekommen!;ENU=Customer %1 head establishment for %2 and must not be get a head establishment!;ESP=Cliente %1 es auto padre %2 y por lo tanto puede conseguir asignado un padre!;FRA=%1 client est auto parent %2 et peut donc obtenir attribué un parent!;ITA=Cliente %1 è auto padre %2 e può quindi ottenere assegnato un genitore!;DES=Kunde %1 ist selbst Stammhaus für %2 und darf deshalb kein Stammhaus zugeordnet bekommen!;DEA=Kunde %1 ist selbst Stammhaus für %2 und darf deshalb kein Stammhaus zugeordnet bekommen!';
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Stammhaus;
+                                                              ENU=Head Establishment;
+                                                              ESP=sede;
+                                                              FRA=siège social;
+                                                              ITA=sede centrale;
+                                                              DES=Stammhaus;
+                                                              DEA=Stammhaus];
+                                                   Description=FN }
+    { 5079367;;Branch No.          ;Code10        ;CaptionML=[DEU=Filialnr.;
+                                                              ENU=Branch No.;
+                                                              ESP=Filialnr.;
+                                                              FRA=Filialnr.;
+                                                              ITA=Filialnr.;
+                                                              DES=Filialnr.;
+                                                              DEA=Filialnr.];
+                                                   Description=FN }
+    { 5079370;;Def. Ship-To-Address;Code10        ;CaptionML=[DEU=Standard-Lieferanschrift;
+                                                              ENU=Def. Ship-To-Address;
+                                                              ESP=dirección de entrega estándar;
+                                                              FRA=adresse de livraison standard;
+                                                              ITA=indirizzo di consegna standard;
+                                                              DES=Standard-Lieferanschrift;
+                                                              DEA=Standard-Lieferanschrift];
+                                                   Description=FN }
+    { 5079371;;Def. Condition      ;Code10        ;CaptionML=[DEU=Standard-Kondition;
+                                                              ENU=Def. Condition;
+                                                              ESP=condición estándar;
+                                                              FRA=Condition standard;
+                                                              ITA=condizione standard;
+                                                              DES=Standard-Kondition;
+                                                              DEA=Standard-Kondition];
+                                                   Description=FN }
+    { 5079373;;Block Order         ;Boolean       ;CaptionML=[DEU=Blockauftrag;
+                                                              ENU=Block Order;
+                                                              ESP=para el bloque;
+                                                              FRA=ordre de bloc;
+                                                              ITA=ordine blocco;
+                                                              DES=Blockauftrag;
+                                                              DEA=Blockauftrag];
+                                                   Description=FN }
+    { 5079377;;Ring                ;Code20        ;CaptionML=[DEU=Ring;
+                                                              ENU=Ring;
+                                                              ESP=Ring;
+                                                              FRA=Ring;
+                                                              ITA=Ring;
+                                                              DES=Ring;
+                                                              DEA=Ring];
+                                                   Description=FN }
+    { 5079378;;Customer Group      ;Code20        ;CaptionML=[DEU=Kundengruppe;
+                                                              ENU=Customer Group;
+                                                              ESP=grupo de clientes;
+                                                              FRA=groupe de clients;
+                                                              ITA=gruppo di clienti;
+                                                              DES=Kundengruppe;
+                                                              DEA=Kundengruppe];
+                                                   Description=FN }
+    { 5079445;;Create OUT DESADV   ;Boolean       ;CaptionML=[DEU=Errichte OUT DESADV;
+                                                              ENU=Create OUT DESADV;
+                                                              ESP=Construir DESADV;
+                                                              FRA=Aménageons DESADV;
+                                                              ITA=Costruire fuori DESADV;
+                                                              DES=Errichte OUT DESADV;
+                                                              DEA=Errichte OUT DESADV];
+                                                   Description=FN }
+    { 5079447;;Check Availability IN ORDERS;Boolean;
+                                                   CaptionML=[DEU=Prüfe Verfügbarkeit IN ORDERS;
+                                                              ENU=Check Availability IN ORDERS;
+                                                              ESP=Comprobar la disponibilidad de los pedidos;
+                                                              FRA=Vérifier la disponibilité DES COMMANDES;
+                                                              ITA=Ricerca disponibilità in ORDINI;
+                                                              DES=Prüfe Verfügbarkeit IN ORDERS;
+                                                              DEA=Prüfe Verfügbarkeit IN ORDERS];
+                                                   Description=FN }
+    { 5079449;;Create OUT INVOIC   ;Boolean       ;CaptionML=[DEU=Errichte OUT INVOIC;
+                                                              ENU=Create OUT INVOIC;
+                                                              ESP=Construir INVOIC;
+                                                              FRA=Aménageons INVOIC;
+                                                              ITA=Costruire fuori INVOIC;
+                                                              DES=Errichte OUT INVOIC;
+                                                              DEA=Errichte OUT INVOIC];
+                                                   Description=FN }
+    { 5079450;;Create OUT PRICAT   ;Boolean       ;CaptionML=[DEU=Errichte OUT PRICAT;
+                                                              ENU=Create OUT PRICAT;
+                                                              ESP=Construir PRICAT;
+                                                              FRA=Aménageons PRICAT;
+                                                              ITA=Costruire fuori PRICAT;
+                                                              DES=Errichte OUT PRICAT;
+                                                              DEA=Errichte OUT PRICAT];
+                                                   Description=FN }
+    { 5079451;;SLSRPT Proccesing Type;Option      ;CaptionML=[DEU=SLSRPT Verarbeitungsart;
+                                                              ENU=SLSRPT Proccesing Type;
+                                                              ESP=Procesamiento SLSRPT;
+                                                              FRA=traitement SLSRPT;
+                                                              ITA=SLSRPT Processing;
+                                                              DES=SLSRPT Verarbeitungsart;
+                                                              DEA=SLSRPT Verarbeitungsart];
+                                                   OptionCaptionML=[DEU=" ,Rechnung ohne Lieferabgleich,Rechnung mit Lieferabgleich,nur Statistik";
+                                                                    ENU=" ,Invoice without Get Shipment,Invoice with Get Shipment,Statistic only";
+                                                                    ESP=, Factura sin balance de la entrega, el balance de la factura de entrega, sólo estadísticas;
+                                                                    FRA=, Facture sans solde de livraison, facture solde de livraison, les statistiques seulement;
+                                                                    ITA=, Fattura senza equilibrio di consegna, l'equilibrio fattura di consegna, solo le statistiche;
+                                                                    DES=" ,Rechnung ohne Lieferabgleich,Rechnung mit Lieferabgleich,nur Statistik";
+                                                                    DEA=" ,Rechnung ohne Lieferabgleich,Rechnung mit Lieferabgleich,nur Statistik"];
+                                                   OptionString=[ ,Invoice without Shipment,Invoice with Get Shipment,Statistic only];
+                                                   Description=FN }
+    { 5079452;;Create OUT ORDRSP   ;Boolean       ;CaptionML=[DEU=Errichte OUT ORDRSP;
+                                                              ENU=Create OUT ORDRSP;
+                                                              ESP=Construir ORDRSP;
+                                                              FRA=Aménageons ORDRSP;
+                                                              ITA=Costruire fuori ORDRSP;
+                                                              DES=Errichte OUT ORDRSP;
+                                                              DEA=Errichte OUT ORDRSP];
+                                                   Description=FN }
+    { 5079453;;Create OUT PRICAT Per Shipment;Boolean;
+                                                   CaptionML=[DEU=Errichte OUT PRICAT pro WA/LS;
+                                                              ENU=Create OUT PRICAT;
+                                                              ESP=Construir PRICAT por WA / LS;
+                                                              FRA=Aménageons PRICAT par WA / LS;
+                                                              ITA=Costruisci OUT PRICAT per WA / LS;
+                                                              DES=Errichte OUT PRICAT pro WA/LS;
+                                                              DEA=Errichte OUT PRICAT pro WA/LS];
+                                                   Description=FN }
+    { 5079454;;Create OUT DESADV for Ret.Rec.;Boolean;
+                                                   CaptionML=[DEU=Errichte OUT DESADV bei VK-Reklamationen;
+                                                              ENU=Create OUT DESADV for Ret.Rec.;
+                                                              ESP=Construir DESADV VK quejas;
+                                                              FRA=Aménageons DESADV VK plaintes;
+                                                              ITA=Costruire fuori DESADV VK-reclami;
+                                                              DES=Errichte OUT DESADV bei VK-Reklamationen;
+                                                              DEA=Errichte OUT DESADV bei VK-Reklamationen];
+                                                   Description=FN }
+    { 5079455;;Create OUT Pricat Daily;Boolean    ;CaptionML=[DEU=Errichte OUT PRICAT täglich;
+                                                              ENU=Create OUT PRICAT Daily;
+                                                              ESP=Construir PRICAT diaria;
+                                                              FRA=Construire quotidiennement PRICAT;
+                                                              ITA=Costruire fuori PRICAT quotidiana;
+                                                              DES=Errichte OUT PRICAT täglich;
+                                                              DEA=Errichte OUT PRICAT täglich];
+                                                   Description=FN }
+    { 5079457;;Message Receiver    ;Code20        ;CaptionML=[DEU=EDI  Nachrichtenempfänger;
+                                                              ENU=EDI Message Receiver Code;
+                                                              ESP=destinatarios de los mensajes EDI;
+                                                              FRA=les destinataires du message EDI;
+                                                              ITA=destinatari dei messaggi EDI;
+                                                              DES=EDI  Nachrichtenempfänger;
+                                                              DEA=EDI  Nachrichtenempfänger];
+                                                   Description=FN }
+    { 5079458;;EDI Consignee       ;Code20        ;CaptionML=[DEU=EDI Warenempfängercode;
+                                                              ENU=EDI Consignee Code;
+                                                              ESP=EDI código consignatario;
+                                                              FRA=EDI Code du destinataire;
+                                                              ITA=EDI Codice destinatario;
+                                                              DES=EDI Warenempfängercode;
+                                                              DEA=EDI Warenempfängercode];
+                                                   Description=FN }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name,City,Post Code,Phone No.,Contact }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

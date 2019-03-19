@@ -1,0 +1,48 @@
+﻿OBJECT Page 5407680 Scan-Page Phys. Inventory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scan-Page Inventur;
+               ENU=Scan-Page Phys. Inventory];
+    DataCaptionExpr=DataCaptionExpr_G;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079204;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079203;1;Group     ;
+                CaptionML=[DEU=Inventur;
+                           ENU=Phys. Inventory];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079200 ;    ;Action    ;
+                                  CaptionML=[DEU=Stellplatz Inventur;
+                                             ENU=Bin Inventory];
+                                  RunObject=Page 5407721 }
+                }
+                 }
+
+  }
+  CODE
+  {
+    VAR
+      DataCaptionExpr_G@5079200 : Text;
+      Text001_G@5079201 : TextConst 'DEU=Inventur;ENU=Phys. Inventory';
+
+    BEGIN
+    END.
+  }
+}
+

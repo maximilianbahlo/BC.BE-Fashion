@@ -1,0 +1,223 @@
+﻿OBJECT Page 5232560 Posted Advice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchtes Avis;
+               ENU=Posted Advice];
+    DeleteAllowed=No;
+    SourceTable=Table5079419;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140025 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Geb. Avis;
+                                 ENU=Posted Advice] }
+      { 5079220 ;2   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AdviceMgt_LC@63000 : Codeunit 5079203;
+                               BEGIN
+                                 AdviceMgt_LC.Navigate("Posting Date","No.");
+                               END;
+                                }
+      { 5079221 ;2   ;Action    ;
+                      Name=ExtDocs;
+                      CaptionML=[DEU=Externe Dokumente;
+                                 ENU=External Documents];
+                      Promoted=Yes;
+                      Image=ExternalDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079201 : RecordRef;
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 // Fashion FDOC ...
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140001;2;Field     ;
+                SourceExpr="No." }
+
+    { 1140015;2;Field     ;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 1140017;2;Field     ;
+                SourceExpr="Buy-from Vendor Name" }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Vendor Shipment No." }
+
+    { 1119402009;2;Field  ;
+                SourceExpr="Order Type (variable)" }
+
+    { 1140003;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 1140005;2;Field     ;
+                SourceExpr="Created by User" }
+
+    { 1140013;2;Field     ;
+                SourceExpr="Expected Receipt Date" }
+
+    { 1140030;2;Field     ;
+                SourceExpr="Automatically created";
+                Editable=FALSE }
+
+    { 1140056;2;Field     ;
+                SourceExpr="Target Location Code" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Purchaser Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Purchaser Name" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="First Order No.";
+                Editable=false }
+
+    { 5079212;1;Group     ;
+                CaptionML=[DEU=Avisinformationen;
+                           ENU=Advice Information];
+                Editable=false;
+                GroupType=Group }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Container Type" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Transport Method" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Transport Method Desc." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Transport Reference" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Est. Time of Departure ETD" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Port of Departure" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Estimated Time of Arrival ETA" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Port of Arrival" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Bill of Lading No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Container No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="No. of Boxes" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Type of shipment" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Unit Volume" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Weight }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Customs Registration No." }
+
+    { 1140024;1;Part      ;
+                Name=SubLines;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5232561 }
+
+    { 1901370701;1;Group  ;
+                CaptionML=[DEU=Information;
+                           ENU=Information];
+                Editable=false }
+
+    { 5079224;2;Field     ;
+                SourceExpr=Finished }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Finished from User" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Finished at Date" }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Finished at Time" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Quantity Received" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Missing Qty. in Adv.Finished" }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Canceled;
+                Editable=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Cancel Date";
+                Editable=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Canceled by";
+                Editable=false }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+    }
+    END.
+  }
+}
+

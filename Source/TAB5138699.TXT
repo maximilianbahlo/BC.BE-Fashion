@@ -1,0 +1,106 @@
+﻿OBJECT Table 5138699 Model Status Matrix Items
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    Permissions=;
+    DataCaptionFields=No.,Description;
+    OnDelete=VAR
+               BinContent@1000 : Record 7302;
+               StdCostWksh@1071 : Record 5841;
+               ItemCrossReference@1001 : Record 5717;
+               AssemblyHeader@1002 : Record 900;
+               OverSize_LT@1119402014 : Record 5079223;
+               SizeRuns_LT@1119402013 : Record 5079206;
+               Colours_LT@1119402012 : Record 5079216;
+               Lots_LT@1119402011 : Record 5079211;
+               EAN_LT@1119402010 : Record 5079220;
+               GrossSalesPriceRedEntry_LT@1119402009 : Record 5079253;
+               RetailAction_LT@1119402008 : Record 5079257;
+               ItemBonusEntries_LT@1119402007 : Record 5079349;
+               KeepInStock_LT@1119402006 : Record 5079395;
+               Attachment_LT@1119402005 : Record 5062;
+               Calculation_LT@1119402004 : Record 5138666;
+               Properties_LT@1119402003 : Record 5138680;
+               Procedures_LT@1119402002 : Record 5138678;
+               AdmeasScales_LT@1119402001 : Record 5138689;
+               AdmeaDevel_LT@1119402000 : Record 5138692;
+               RecRef_LRR@5079200 : RecordRef;
+               FashionExtendedTextMgt_LC@5079201 : Codeunit 5232600;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Artikel;
+               ENU=Item];
+    LookupPageID=Page31;
+    DrillDownPageID=Page31;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;No. 2               ;Code20        ;CaptionML=[DEU=Nummer 2;
+                                                              ENU=No. 2] }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code] }
+    { 11  ;   ;Collection          ;Code20        ;TableRelation="Collection Header";
+                                                   CaptionML=[DEU=Kollektion;
+                                                              ENU=Collection] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Field4,No.,Description,Field21           }
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch ein(e) %3 (oder mehrere) für diesen Artikel vorhanden ist.;ENU=You cannot delete %1 %2 because there is at least one outstanding Purchase %3 that includes this item.';
+      Text001@1001 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch ein(e) %3 (oder mehrere) für diesen Artikel vorhanden ist.;ENU=You cannot delete %1 %2 because there is at least one outstanding Sales %3 that includes this item.';
+      Text002@1002 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch offene Fertigungsaufträge, die diesen Artikel enthalten, vorhanden sind.;ENU=You cannot delete %1 %2 because there are one or more outstanding production orders that include this item.';
+      Text003@1057 : TextConst 'DEU=Möchten Sie %1 ändern?;ENU=Do you want to change %1?';
+      Text004@1064 : TextConst 'DEU=Sie können den %1 %2 nicht löschen, da eine oder mehrere zertifizierte Fert.-Stücklisten mit diesem Artikel vorhanden sind.;ENU=You cannot delete %1 %2 because there are one or more certified Production BOM that include this item.';
+      Text006@1003 : TextConst 'DEU=Preise inkl. MwSt. können nicht berechnet werden, wenn %1 %2 ist.;ENU=Prices including VAT cannot be calculated when %1 is %2.';
+      Text007@1004 : TextConst 'DEU=Sie können %1 nicht ändern, da Buchungen auf diesem Artikel vorhanden sind.;ENU=You cannot change %1 because there are one or more ledger entries for this item.';
+      Text008@1005 : TextConst 'DEU=Sie können %1 nicht ändern, da noch ein(e) %2 (oder mehrere) für diesen Artikel vorhanden ist.;ENU=You cannot change %1 because there is at least one outstanding Purchase %2 that include this item.';
+      Text014@1006 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch Fertigungsauftragskomponentenzeilen vorhanden sind, die diesen Artikel enthalten und deren Restmenge nicht 0 ist.;ENU=You cannot delete %1 %2 because there are one or more production order component lines that include this item with a remaining quantity that is not 0.';
+      Text016@1008 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch offene Umlagerungsaufträge, die diesen Artikel enthalten, vorhanden sind.;ENU=You cannot delete %1 %2 because there are one or more outstanding transfer orders that include this item.';
+      Text017@1009 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da mindestens ein ausstehender Service %3 für diesen Artikel vorhanden ist.;ENU=You cannot delete %1 %2 because there is at least one outstanding Service %3 that includes this item.';
+      Text018@1010 : TextConst 'DEU=%1 muss %2 in %3 %4 sein, wenn %5 %6 ist.;ENU=%1 must be %2 in %3 %4 when %5 is %6.';
+      Text019@1011 : TextConst 'DEU=Sie können %1 nicht ändern, da offene Posten, die diesen Artikel enthalten, vorhanden sind.;ENU=You cannot change %1 because there are one or more open ledger entries for this item.';
+      Text020@1012 : TextConst 'DEU="Es können Aufträge und offene Posten für diesen Artikel vorhanden sein. ";ENU="There may be orders and open ledger entries for the item. "';
+      Text021@1013 : TextConst 'DEU=Wenn Sie %1 ändern, kann dies neue Aufträge und Buchungen beeinflussen.\\;ENU=If you change %1 it may affect new orders and entries.\\';
+      Text022@1014 : TextConst 'DEU=Möchten Sie %1 ändern?;ENU=Do you want to change %1?';
+      Text023@1066 : TextConst 'DEU=Sie können %1 %2 nicht löschen, da noch eine %3 für diesen Artikel vorhanden ist.;ENU=You cannot delete %1 %2 because there is at least one %3 that includes this item.';
+      Text024@1072 : TextConst 'DEU=Wenn Sie %1 ändern, hat das u. U. Einfluss auf vorhandene Fertigungsaufträge.\;ENU=If you change %1 it may affect existing production orders.\';
+      Text025@1055 : TextConst 'DEU=%1 muss eine Ganzzahl sein, da %2 ''%3'' für die Verwendung von ''%4'' eingerichtet ist.;ENU=%1 must be an integer because %2 %3 is set up to use %4.';
+      Text026@1077 : TextConst 'DEU=''%1'' kann nicht in geändert werden, da sich bei ''%2'' etwas in Bearbeitung (WIP) befindet. Durch Ändern des Werts erfolgt möglicherweise eine Gegenbuchung auf dem Unf.-Arbeit-Konto.;ENU=%1 cannot be changed because the %2 has work in process (WIP). Changing the value may offset the WIP account.';
+      Text7380@1058 : TextConst 'DEU=Wenn Sie den %1 ändern, wird das Feld %2 berechnet.\Möchten Sie den %1 wirklich ändern?;ENU=If you change the %1, the %2 is calculated.\Do you still want to change the %1?';
+      Text7381@1056 : TextConst 'DEU=Abgebrochen.;ENU=Cancelled.';
+      Text99000000@1017 : TextConst 'DEU=Die Änderung hat keine Auswirkungen auf bestehende Posten.\;ENU=The change will not affect existing entries.\';
+      Text99000001@1019 : TextConst 'DEU=Wenn Sie eine %1 für bestehende Posten angeben möchten, müssen Sie eine Neuplanung ausführen.;ENU=If you want to generate %1 for existing entries, you must run a regenerative planning.';
+      Text99000002@1021 : TextConst 'DEU=Bedarfsverursacher,Bedarfsverursacher und Ereignismeldungen;ENU=tracking,tracking and action messages';
+      Text027@1078 : TextConst '@@@=starts with "Rounding Precision";DEU=muss größer 0 sein.;ENU=must be greater than 0.';
+      Text028@1080 : TextConst 'DEU=Diese Aktion kann nicht ausgeführt werden, da vom Benutzer ''%3'' der Ausgleich von Posten für den Artikel ''%1'' in ''%2'' aufgehoben wurde.;ENU=You cannot perform this action because entries for item %1 are unapplied in %2 by user %3.';
+      Text5079201_G@5079201 : TextConst 'DEU=Sie können den Identnummerntyp %2 nicht ändern solange offene Posten auf Artikel %1 vorhanden sind.;ENU=Changing Ident No Type %2 not allowed because open entries exists for item %1.';
+      Text5079202_G@5079202 : TextConst 'DEU=Es existieren bereits Buchungen / Belege für Artikel %1.;ENU=Documents / Postings already exist for Item %1.';
+
+    BEGIN
+    {
+      BEDAV USC 07.10.13 Tabelle für die Spalten in der Page Model Status Matrix
+    }
+    END.
+  }
+}
+

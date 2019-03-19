@@ -1,0 +1,45 @@
+﻿OBJECT Table 5079223 Item Oversizes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Item No.,Size Run;
+    CaptionML=[DEU=Artikel Übergrößen;
+               ENU=Item Oversizes];
+    LookupPageID=Page5079223;
+    DrillDownPageID=Page5079223;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 3   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 4   ;   ;Oversize Charge %   ;Decimal       ;CaptionML=[DEU=Übergrößenzuschlag %;
+                                                              ENU=Oversize Charge %] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Size Run,Size                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

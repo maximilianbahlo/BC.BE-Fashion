@@ -1,0 +1,161 @@
+﻿OBJECT Table 5053540 Tender Denomination Exp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TenderDenominationTransfer(Rec);
+             END;
+
+    OnModify=BEGIN
+               TenderDenominationTransfer(Rec);
+             END;
+
+    OnDelete=VAR
+               TenderDenominationExpTrans_LT@1117300000 : Record 5053541;
+             BEGIN
+               TenderDenominationExpTrans_LT.RESET();
+               TenderDenominationExpTrans_LT.SETRANGE(Location,Location);
+               TenderDenominationExpTrans_LT.SETRANGE(POS,POS);
+               TenderDenominationExpTrans_LT.SETRANGE("POS Process No.","POS Process No.");
+               TenderDenominationExpTrans_LT.SETRANGE("Tender Code","Tender Code");
+               TenderDenominationExpTrans_LT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Zahlungsmittel Stückelung;
+               ENU=Tender Denomination;
+               ESP=Denominación medio pago;
+               FRA=Valeur unitaire moyens paiement;
+               ITA=Denominazione mezzo di pagamento;
+               DES=Zahlungsmittel Stückelung;
+               DEA=Zahlungsmittel Stückelung];
+    LookupPageID=Page5053324;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort];
+                                                   Editable=No }
+    { 2   ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Location));
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse];
+                                                   Editable=No }
+    { 3   ;   ;POS Process No.     ;Integer       ;TableRelation="POS Process"."POS Process No." WHERE (Location=FIELD(Location),
+                                                                                                        POS=FIELD(POS));
+                                                   CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.];
+                                                   Editable=No }
+    { 4   ;   ;Tender Code         ;Integer       ;TableRelation=Tender.Tender WHERE (Branch=FIELD(Location),
+                                                                                      Tender - Denomination=CONST(Yes));
+                                                   CaptionML=[DEU=Zahlungsmittelcode;
+                                                              ENU=Tender Code;
+                                                              ESP=Código medio pago;
+                                                              FRA=Code moyens de paiement;
+                                                              ITA=Codice mezzo di pagamento;
+                                                              DES=Zahlungsmittelcode;
+                                                              DEA=Zahlungsmittelcode];
+                                                   Editable=No }
+    { 5   ;   ;Description         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Tender.Description WHERE (Tender=FIELD(Tender Code),
+                                                                                                Branch=FIELD(Location)));
+                                                   CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Bezeichnung;
+                                                              DEA=Bezeichnung];
+                                                   Editable=No }
+    { 7   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode];
+                                                   Editable=No }
+    { 10  ;   ;Amount Expected     ;Decimal       ;CaptionML=[DEU=Betrag Soll;
+                                                              ENU=Amount Expected;
+                                                              ESP=Importe esperado;
+                                                              FRA=Montant attendu;
+                                                              ITA=Importo previsto;
+                                                              DES=Betrag Soll;
+                                                              DEA=Betrag Soll];
+                                                   DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=SQL archiviert;
+                                                              ENU=SQL archived;
+                                                              ESP=Archivado en SQL;
+                                                              FRA=SQL archivé;
+                                                              ITA=Archiviato SQL;
+                                                              DES=SQL archiviert;
+                                                              DEA=SQL archiviert] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Tender Code;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@72300 : TextConst 'DEU=Abschöpfungsbetrag kann nicht höher sein als der gezählte Betrag!;ENU=Withdrawal cannot be more then actual amount!;ESP=Levy no podrá exceder de la cantidad contada!;FRA=Levy ne peut pas dépasser le montant compté!;ITA=Prelievo non può superare l''importo contati!;DES=Abschöpfungsbetrag kann nicht höher sein als der gezählte Betrag!;DEA=Abschöpfungsbetrag kann nicht höher sein als der gezählte Betrag!';
+
+    PROCEDURE TenderDenominationTransfer@1117300000(TenderDenominationExp_LT@1117300000 : Record 5053540);
+    VAR
+      TenderDenominationExpTrans_LT@1117300001 : Record 5053541;
+    BEGIN
+      TenderDenominationExpTrans_LT.RESET();
+      IF TenderDenominationExpTrans_LT.GET(TenderDenominationExp_LT.Location,TenderDenominationExp_LT.POS,
+                                        TenderDenominationExp_LT."POS Process No.",TenderDenominationExp_LT."Tender Code")
+      THEN
+        TenderDenominationExpTrans_LT.DELETE();
+
+      TenderDenominationExpTrans_LT.INIT();
+      TenderDenominationExpTrans_LT.TRANSFERFIELDS(TenderDenominationExp_LT);
+      TenderDenominationExpTrans_LT.INSERT();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

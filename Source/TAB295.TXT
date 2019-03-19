@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00,11;
   }
   PROPERTIES
   {
@@ -374,6 +374,9 @@
     { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 5157840;;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -863,6 +866,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  24.11.17   Views and Lists
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

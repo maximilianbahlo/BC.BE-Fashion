@@ -1,0 +1,129 @@
+﻿OBJECT Page 5079202 Ident Numbers List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Identnummern Übersicht;
+               ENU=Ident Numbers List];
+    SourceTable=Table5079201;
+    DataCaptionFields=No.;
+    PageType=List;
+    CardPageID=Ident Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Identnummer;
+                                 ENU=&Ident Number] }
+      { 1117300008;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=&Statistik;
+                                 ENU=&Statistics];
+                      RunObject=Page 5079279;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1117300009;2 ;ActionGroup;
+                      CaptionML=DEU=Posten;
+                      Image=Entries }
+      { 5079200 ;3   ;Action    ;
+                      CaptionML=[DEU=&Offene Posten;
+                                 ENU=&Remaining Quantity];
+                      Promoted=Yes;
+                      Image=ItemLedger;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowEntries(TRUE);
+                               END;
+                                }
+      { 5079201 ;3   ;Action    ;
+                      CaptionML=[DEU=&Alle Posten;
+                                 ENU=&All Entries];
+                      Promoted=Yes;
+                      Image=ItemLedger;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowEntries(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Main Ident No." }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Item No." }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="Ident Numbers Type" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 27  ;2   ;Field     ;
+                SourceExpr=Colour }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 23  ;2   ;Field     ;
+                SourceExpr=Size }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna DAN 27.09.17 #1011 Neu wiederhergestellt für Identnummern
+    }
+    END.
+  }
+}
+

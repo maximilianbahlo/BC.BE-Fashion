@@ -1,0 +1,201 @@
+﻿OBJECT Page 5157904 Single Pmt. Bank Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einzelzahlung Bankverbindung;
+               ENU=Single Pmt. Bank Account];
+    InsertAllowed=No;
+    SourceTable=Table5157900;
+    OnNewRecord=BEGIN
+                  IF GenJnlLine.GET("Journal Template Name","Journal Batch Name","Line No.") THEN BEGIN
+                    "Account Type" := GenJnlLine."Account Type";
+                    "Account No." := GenJnlLine."Account No.";
+                    "Posting Date" := GenJnlLine."Posting Date";
+                    "Document Type" := GenJnlLine."Document Type";
+                    "Document No." := GenJnlLine."Document No.";
+                  END;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5157808 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157810 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bank&konto;
+                                 ENU=&Bank Acc.] }
+      { 5157812 ;2   ;Action    ;
+                      CaptionML=[DEU=IBAN und SWIFT erzeugen;
+                                 ENU=Create IBAN and SWIFT];
+                      Promoted=Yes;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 CreateIBANSWIFT;
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
+      { 5157837 ;2   ;Action    ;
+                      CaptionML=[DEU=SEPA Mandate;
+                                 ENU=SEPA Mandates];
+                      RunObject=Page 5157982;
+                      RunPageView=SORTING(Account Type,Account No.,Code);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
+                      Image=Add }
+    }
+  }
+  CONTROLS
+  {
+    { 5157829;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157803;2;Field     ;
+                SourceExpr=Name;
+                Importance=Promoted }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Name 2" }
+
+    { 5157807;2;Field     ;
+                SourceExpr=Address }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Address 2" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Post Code";
+                Importance=Promoted }
+
+    { 5157811;2;Field     ;
+                SourceExpr=City }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Country/Region Code" }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Bank Code" }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Bank Name";
+                Importance=Promoted }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Bank Branch No." }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Bank Account No." }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Bank BIC Code" }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Bank IBAN Code" }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Bank Country/Region Code" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Bank Account Owner" }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Alt. Creditor Identifier" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Payment Type Code" }
+
+    { 5157827;1;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=Group }
+
+    { 5157846;2;Field     ;
+                SourceExpr="Mandate ID";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5157847;2;Field     ;
+                SourceExpr="Mandate Type" }
+
+    { 5157848;2;Field     ;
+                SourceExpr="Mandate Status" }
+
+    { 5157849;2;Field     ;
+                SourceExpr="Mandate Date" }
+
+    { 5157850;2;Field     ;
+                SourceExpr="Mandate Frequency" }
+
+    { 5157851;2;Field     ;
+                SourceExpr="Mandate On Behalf of Owner" }
+
+    { 5157852;2;Field     ;
+                SourceExpr="Mandate Last Used";
+                Editable=false }
+
+    { 5157814;1;Group     ;
+                CaptionML=[DEU=Posten;
+                           ENU=Entry] }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Account Type";
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Account No.";
+                Editable=FALSE }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 5157835;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157833;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157831;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GenJnlLine@5157802 : Record 81;
+      OPPLicenseInfo@5158000 : Codeunit 5158000;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

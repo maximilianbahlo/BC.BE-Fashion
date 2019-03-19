@@ -1,0 +1,160 @@
+﻿OBJECT Report 5079336 Freight DTL Label
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versandpapier DTL Aufkleber;
+               ENU=Freight DTL Label];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CharDefinitions;
+                END;
+
+  }
+  DATASET
+  {
+    { 9862;    ;DataItem;FreightDocHeader    ;
+               DataItemTable=Table5079332;
+               DataItemTableView=SORTING(No.)
+                                 ORDER(Ascending) }
+
+    { 4972;1   ;DataItem;FreightDocLine      ;
+               DataItemTable=Table5079333;
+               DataItemTableView=SORTING(Document No.,Line No.)
+                                 ORDER(Ascending)
+                                 WHERE(Bill of Lading=CONST(Yes));
+               DataItemLink=Document No.=FIELD(No.) }
+
+    { 4347;2   ;DataItem;NoCopies            ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 ORDER(Ascending);
+               OnPreDataItem=BEGIN
+                               SETRANGE(Number,1,FreightDocLine."No. of Bill of Lading");
+                             END;
+                              }
+
+    { 6836;3   ;DataItem;                    ;
+               DataItemTable=Table18;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=VAR
+                               Text001_L@1000000000 : TextConst 'DEU=frei;ENU=free';
+                               Text002_L@1000000001 : TextConst 'DEU=unfrei;ENU=unfree';
+                             BEGIN
+                               NoOfRecords_G := COUNT;
+                               NoOfColumns := 1;
+
+                               IF CompanyInfo_GT.GET THEN BEGIN
+                                 CompanyInfoText_G[1] := CompanyInfo_GT.Name;
+                                 CompanyInfoText_G[2] := CompanyInfo_GT.Address;
+                                 CompanyInfoText_G[3] := CompanyInfo_GT."Post Code" + ' ' + CompanyInfo_GT.City;
+                                 CompanyInfoText_G[4] := CompanyInfo_GT."Phone No.";
+                               END;
+
+                               IF FreightDocHeader."Free of Charge" THEN
+                                 FreeVar_G := Text001_L
+                               ELSE
+                                 FreeVar_G := Text002_L;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ShipToAddr_LT@1004 : Record 222;
+                                  File_L@1003 : File;
+                                  CommandProcessor_L@1002 : Text[250];
+                                  Argument_L@1001 : Text[250];
+                                  DOSCommand_L@1000 : Text[250];
+                                  i_L@1005 : Integer;
+                                BEGIN
+                                  IF EXISTS('C:\Fash_drk.txt') THEN
+                                    ERASE('C:\Fash_drk.txt');
+                                  File_L.TEXTMODE(TRUE);
+                                  File_L.WRITEMODE(TRUE);
+                                  File_L.CREATE('C:\Fash_drk.txt');
+                                  {1}File_L.WRITE(FreeSpace_G + FORMAT(CompanyInfo_GT.Name));
+                                  {2}File_L.WRITE(FreeSpace_G + FORMAT(CompanyInfo_GT.Address));
+                                  {3}File_L.WRITE(FreeSpace_G + FORMAT(CompanyInfo_GT."Post Code" + ' ' + CompanyInfo_GT.City));
+                                  {4}File_L.WRITE(FreeSpace_G + 'Tel. ' + FORMAT(CompanyInfo_GT."Phone No."));
+                                  {5}File_L.WRITE(CR_Char_G);
+                                  {6}File_L.WRITE(CR_Char_G);
+                                  {7}File_L.WRITE(FreeSpace_G + FORMAT(Customer."No."));
+                                  IF FreightDocLine."Ship-to Code" <> '' THEN BEGIN
+                                    ShipToAddr_LT.RESET;
+                                    ShipToAddr_LT.SETRANGE("Customer No.",FreightDocLine."Customer No.");
+                                    ShipToAddr_LT.SETRANGE(Code,FreightDocLine."Ship-to Code");
+                                    IF NOT ShipToAddr_LT.FIND('-') THEN
+                                      ShipToAddr_LT.INIT;
+                                    {8}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT.Name));
+                                    {9}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT."Name 2"));
+                                    {10}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT.Address));
+                                    {11}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT."Post Code" + ' ' + ShipToAddr_LT.City));
+                                  END ELSE BEGIN
+                                    {8}File_L.WRITE(FreeSpace_G + FORMAT(Customer.Name));
+                                    {9}File_L.WRITE(FreeSpace_G + FORMAT(Customer."Name 2"));
+                                    {10}File_L.WRITE(FreeSpace_G + FORMAT(Customer.Address));
+                                    {11}File_L.WRITE(FreeSpace_G + FORMAT(Customer."Post Code" + ' ' + Customer.City));
+                                  END;
+                                  {12}File_L.WRITE(CR_Char_G);
+                                  {13}File_L.WRITE(CR_Char_G);
+                                  {14}File_L.WRITE(FreeSpace1_G + FORMAT(FreightDocHeader."Sending Date") + '     ' + FreeVar_G);
+                                  FOR i_L := 15 TO 36 DO
+                                    {15..36}File_L.WRITE(CR_Char_G);
+
+                                  File_L.CLOSE;
+                                  CommandProcessor_L := 'command.com';
+                                  Argument_L := '/c';
+                                  DOSCommand_L := 'copy c:\Fash_drk.txt LPT1';
+                                END;
+
+               DataItemLinkReference=FreightDocLine;
+               DataItemLink=No.=FIELD(Customer No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      AddrArr_G@1000 : ARRAY [1,5] OF Text[250];
+      NoOfRecords_G@1001 : Integer;
+      NoOfColumns@1003 : Integer;
+      CompanyInfo_GT@1006 : Record 79;
+      CompanyInfoText_G@1007 : ARRAY [4] OF Text[50];
+      CR_Char_G@1011 : Char;
+      LF_Char_G@1010 : Char;
+      ESC_Char_G@1009 : Char;
+      FreeSpace_G@1008 : Text[18];
+      FreeSpace1_G@1013 : Text[30];
+      FreeVar_G@1012 : Text[30];
+
+    PROCEDURE CharDefinitions@2();
+    BEGIN
+      CR_Char_G := 13;
+      LF_Char_G := 10;
+      ESC_Char_G := 27;
+      FreeSpace_G := '              ';
+      FreeSpace1_G := '                   ';
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

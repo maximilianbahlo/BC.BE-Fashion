@@ -1,0 +1,166 @@
+﻿OBJECT Table 5232604 Adv. Text Mgt. Table Cat. Ass.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,TB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Textverwaltung Tabelle Kategorien zugeordnet;
+               ENU=Text Management Table Categories assigned];
+    LookupPageID=Page5232642;
+    DrillDownPageID=Page5232642;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Source Table        ;Integer       ;TableRelation="Advanced Text Mgt. Table";
+                                                   OnValidate=BEGIN
+                                                                IF "Source Table" = DATABASE::Resource THEN BEGIN
+                                                                  "Purchase Quote" := FALSE;
+                                                                  "Purchase Invoice" := FALSE;
+                                                                  "Purchase Order" := FALSE;
+                                                                  "Purchase Credit Memo" := FALSE;
+                                                                  "Purchase Blanket Order" := FALSE;
+                                                                  "Purchase Return Order" := FALSE;
+                                                                  "Prepmt. Purchase Invoice" := FALSE;
+                                                                  "Prepmt. Purchase Credit Memo" := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftstabelle;
+                                                              ENU=Source Table] }
+    { 2   ;   ;Category Code       ;Code10        ;TableRelation="Advanced Text Mgt. Category";
+                                                   OnValidate=VAR
+                                                                AdvancedTextMgtCategory_LT@5079200 : Record 5232603;
+                                                              BEGIN
+                                                                IF AdvancedTextMgtCategory_LT.GET("Category Code") THEN
+                                                                  Description := AdvancedTextMgtCategory_LT.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kategorie Code;
+                                                              ENU=Category Code] }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Section Type        ;Option        ;CaptionML=[DEU=Positionsart;
+                                                              ENU=Section Type];
+                                                   OptionCaptionML=[DEU=Kopf,Zeile,Fuss;
+                                                                    ENU=Header,Line,Footer];
+                                                   OptionString=Header,Line,Footer }
+    { 5   ;   ;Category Description;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Advanced Text Mgt. Category".Description WHERE (Code=FIELD(Category Code)));
+                                                   CaptionML=[DEU=Kategorie Beschreibung;
+                                                              ENU=Category Description];
+                                                   Editable=No }
+    { 101 ;   ;Sales Quote         ;Boolean       ;CaptionML=[DEU=Verkaufsangebot;
+                                                              ENU=Sales Quote] }
+    { 102 ;   ;Sales Invoice       ;Boolean       ;CaptionML=[DEU=Verkaufsrechnung;
+                                                              ENU=Sales Invoice] }
+    { 103 ;   ;Sales Order         ;Boolean       ;CaptionML=[DEU=Verkaufsauftrag;
+                                                              ENU=Sales Order] }
+    { 104 ;   ;Sales Credit Memo   ;Boolean       ;CaptionML=[DEU=Verkaufsgutschrift;
+                                                              ENU=Sales Credit Memo] }
+    { 105 ;   ;Sales Blanket Order ;Boolean       ;CaptionML=[DEU=Rahmenauftrag;
+                                                              ENU=Sales Blanket Order] }
+    { 106 ;   ;Sales Return Order  ;Boolean       ;CaptionML=[DEU=Verkaufsreklamation;
+                                                              ENU=Sales Return Order] }
+    { 107 ;   ;Prepmt. Sales Invoice;Boolean      ;CaptionML=[DEU=Vorauszahlungs-Verkaufsrechnung;
+                                                              ENU=Prepmt. Sales Invoice] }
+    { 108 ;   ;Prepmt. Sales Credit Memo;Boolean  ;CaptionML=[DEU=Vorauszahlungs-Verkaufsgutschrift;
+                                                              ENU=Prepmt. Sales Credit Memo] }
+    { 201 ;   ;Purchase Quote      ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Purchase Quote" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsanfrage;
+                                                              ENU=Purchase Quote] }
+    { 202 ;   ;Purchase Invoice    ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Purchase Invoice" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsrechnung;
+                                                              ENU=Purchase Invoice] }
+    { 203 ;   ;Purchase Order      ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Purchase Order" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsbestellung;
+                                                              ENU=Purchase Order] }
+    { 204 ;   ;Purchase Credit Memo;Boolean       ;OnValidate=BEGIN
+                                                                IF "Purchase Credit Memo" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsgutschrift;
+                                                              ENU=Purchase Credit Memo] }
+    { 205 ;   ;Purchase Blanket Order;Boolean     ;OnValidate=BEGIN
+                                                                IF "Purchase Blanket Order" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Rahmenbestellung;
+                                                              ENU=Purchase Blanket Order] }
+    { 206 ;   ;Purchase Return Order;Boolean      ;OnValidate=BEGIN
+                                                                IF "Purchase Return Order" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsreklamation;
+                                                              ENU=Purchase Return Order] }
+    { 207 ;   ;Prepmt. Purchase Invoice;Boolean   ;OnValidate=BEGIN
+                                                                IF "Prepmt. Purchase Invoice" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorauszahlungs-Einkaufsrechung;
+                                                              ENU=Prepmt. Purchase Invoice] }
+    { 208 ;   ;Prepmt. Purchase Credit Memo;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "Prepmt. Purchase Credit Memo" THEN
+                                                                  NoResourcePurch;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorauszahlungs-Einkaufsgutschrift;
+                                                              ENU=Prepmt. Purchase Credit Memo] }
+    { 301 ;   ;Reminder            ;Boolean       ;CaptionML=[DEU=Mahnung;
+                                                              ENU=Reminder] }
+    { 302 ;   ;Delivery Reminder   ;Boolean       ;CaptionML=[DEU=Lieferanmahnung;
+                                                              ENU=Delivery Reminder] }
+    { 303 ;   ;Finance Charge Memo ;Boolean       ;CaptionML=[DEU=Zinsrechnung;
+                                                              ENU=Finance Charge Memo] }
+    { 304 ;   ;Service Order       ;Boolean       ;CaptionML=[DEU=Serviceauftrag;
+                                                              ENU=Service Order] }
+    { 305 ;   ;Service Quote       ;Boolean       ;CaptionML=[DEU=Serviceangebot;
+                                                              ENU=Service Quote] }
+    { 306 ;   ;Service Invoice     ;Boolean       ;CaptionML=[DEU=Servicerechnung;
+                                                              ENU=Service Invoice] }
+    { 307 ;   ;Service Credit Memo ;Boolean       ;CaptionML=[DEU=Servicegutschrift;
+                                                              ENU=Service Credit Memo] }
+  }
+  KEYS
+  {
+    {    ;Source Table,Category Code,Section Type ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE NoResourcePurch@1();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Ressourcen können nicht eingekauft werden.;ENU=You cannot purchase resources.';
+    BEGIN
+      IF "Source Table" = DATABASE::Resource THEN
+        ERROR(Text001_L);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

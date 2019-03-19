@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,OPP10.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
                BEGIN
                  IF GeneralLedgerSetup.GET THEN
                    IsUnrealizedVATEnabled := GeneralLedgerSetup."Unrealized VAT";
+                 // gbedv DC -------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv DC -------------------------------------------------- END
                END;
 
     OnModifyRecord=BEGIN
@@ -36,6 +39,8 @@
 
     ActionList=ACTIONS
     {
+      { 5157810 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 34      ;1   ;Action    ;
@@ -119,6 +124,14 @@
                                  IncomingDocumentAttachment.NewAttachmentFromPostedDocument("Document No.","Posting Date");
                                END;
                                 }
+      { 5157805 ;1   ;Action    ;
+                      Name=ShowDimension;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -286,6 +299,15 @@
                 SourceExpr="Ship-to/Order Address Code";
                 Visible=FALSE }
 
+    { 5157804;2;Field     ;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Invoice Entrance Date" }
+
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
                            ENU=Specifies the country/region of the address.];
@@ -371,8 +393,36 @@
       Navigate@1000 : Page 344;
       HasIncomingDocument@1001 : Boolean;
       IsUnrealizedVATEnabled@1002 : Boolean;
+      "+++OPplus+++"@5157802 : Integer;
+      OPplusEnabled@5157803 : Boolean INDATASET;
+
+    PROCEDURE "++++OPplus++++"@5157802();
+    BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157813();
+    VAR
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+    BEGIN
+      // gbedv DC -------------------------------------------------- BEGIN
+      OPplusEnabled := OPPLicenseInfo.IsBasics;
+      // gbedv DC -------------------------------------------------- END
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      DC   01.11.08   Discount correction
+                      - New Fields added
+                      - New ActionButton added
+                      - New Function added
+                      - OnOpenPage changed
+      -----------------------------------------------------
+    }
     END.
   }
 }

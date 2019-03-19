@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=04.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN11.00,BC,EDI,FK,IC,WHS;
   }
   PROPERTIES
   {
@@ -12,10 +12,26 @@
     Permissions=TableData 6550=r,
                 TableData 7322=im,
                 TableData 7323=i;
-    OnRun=BEGIN
+    OnRun=VAR
+            WhseShptHeader_LT@5079200 : Record 7320;
+          BEGIN
+            // Fashion WHS PSB...
+            WhseJournalLine_GTT.DELETEALL;
+            // ...Fashion WHS PSB
+
             OnBeforeRun(Rec);
 
             WhseShptLine.COPY(Rec);
+
+            // Fashion...
+            WhseShptHeader_LT.GET("No.");
+            OnBeforePostWhseShpt_FN(WhseShptHeader_LT); // BEDAV FD 26.01.17
+            WhseShptHeader_LT.TESTFIELD(Status,WhseShptHeader_LT.Status::Released);
+            CheckQty_FN(WhseShptHeader_LT);
+
+            PreparePosting_FN(WhseShptLine);
+            // ...Fashion
+
             Code;
             Rec := WhseShptLine;
 
@@ -62,8 +78,30 @@
       Text007@1102601000 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=is not within your range of allowed posting dates';
       InvoiceService@1012 : Boolean;
       FullATONotPostedErr@1011 : TextConst 'DEU=Warenausgang %1, Positionsnummer %2 kann nicht gebucht werden, da die vollständige Auftragsmontagemenge im Quellbeleg erst geliefert werden muss.;ENU=Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.';
+      CreateInvoice_G@5079202 : Boolean;
+      PostWhsShipHeader_GTT@5079201 : TEMPORARY Record 7322;
+      SalesInvoiceHeader_GTT@5079200 : TEMPORARY Record 112;
+      "---FN WHS----"@5232652 : Integer;
+      WhseJournalLine_GTT@5232651 : TEMPORARY Record 7311;
+      "-----FN WHS------"@5232650 : Integer;
+      SalesInvoicesToPost_GTT@5079203 : TEMPORARY Record 36;
 
     LOCAL PROCEDURE Code@9();
+    VAR
+      PostedWhseShpmtHeader_LT@5079201 : Record 7322;
+      PackageHeader_LT@5079203 : Record 5079415;
+      PackageHeaderArchiv_LT@5079202 : Record 5079423;
+      CreatePrintjob_LC@5079200 : Codeunit 5079245;
+      ICPostingMgt_LC@5079204 : Codeunit 5232605;
+      "---FN WHS---"@5232654 : Integer;
+      SalesPost_LC@5232656 : Codeunit 80;
+      PurchPost_LC@5232653 : Codeunit 90;
+      TransferPostShipment_LC@5232652 : Codeunit 5704;
+      TransfePostWithoutTransfer_LC@5232651 : Codeunit 5079345;
+      Location_LT@5232650 : Record 14;
+      "-----FN WHS-----"@5232655 : Integer;
+      WebshopMgt_LC@5079205 : Codeunit 5407541;
+      WhseFreightCostMgt_LC@5079206 : Codeunit 5079204;
     BEGIN
       WITH WhseShptLine DO BEGIN
         SETCURRENTKEY("No.");
@@ -98,6 +136,12 @@
         GetLocation("Location Code");
         WhseShptHeader.GET("No.");
         WhseShptHeader.TESTFIELD("Posting Date");
+
+        // Fashion...
+        WhseShptHeader.TESTFIELD("Shipping Agent Code");
+        CreatePrintjob_LC.CheckPrintJobWhsShipment(WhseShptHeader);
+        // ...Fashion
+
         IF WhseShptHeader."Shipping No." = '' THEN BEGIN
           WhseShptHeader.TESTFIELD("Shipping No. Series");
           WhseShptHeader."Shipping No." :=
@@ -106,18 +150,30 @@
         END;
         WhseShptHeader."Create Posted Header" := TRUE;
         WhseShptHeader.MODIFY;
-        COMMIT;
+        // Fashion : COMMIT;
 
         SETCURRENTKEY("No.","Source Type","Source Subtype","Source No.","Source Line No.");
         FINDSET(TRUE,TRUE);
+
+        // Fashion...
+        PostWhsShipHeader_GTT.DELETEALL;
+        SalesInvoiceHeader_GTT.DELETEALL;
+        // ...Fashion
+
         REPEAT
           SetSourceFilter("Source Type","Source Subtype","Source No.",-1,FALSE);
           GetSourceDocument;
           MakePreliminaryChecks;
 
-          InitSourceDocumentLines(WhseShptLine);
+          // Fashion...
+          // statt:
+          // InitSourceDocumentLines(WhseShptLine);
+          // InitSourceDocumentHeader;
           InitSourceDocumentHeader;
-          COMMIT;
+          InitSourceDocumentLines(WhseShptLine);
+          // ...Fashion
+
+          // Fashion : COMMIT;
 
           CounterSourceDocTotal := CounterSourceDocTotal + 1;
           PostSourceDocument(WhseShptLine);
@@ -127,7 +183,64 @@
           SETRANGE("Source Subtype");
           SETRANGE("Source No.");
         UNTIL NEXT = 0;
+
+        // Fashion WHS PSB...
+        FashionWhsePosting_FN(WhseJournalLine_GTT,0,SalesPost_LC,PurchPost_LC,TransferPostShipment_LC,TransfePostWithoutTransfer_LC,TRUE);
+        // ...Fashion WHS PSB
+
+        WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WhseShptHeader."No.",WhseShptHeader."Shipping No.");//BEDAV SF 26.02.16 Bevor die Rechnung erstellt wird!
+
+        // Fashion...
+        IF CreateInvoice_G THEN BEGIN
+          PostedWhseShpmtHeader_LT.GET(WhseShptHeader."Shipping No.");
+          CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeader_LT);
+        END;
+
+        IF "Source Type" = DATABASE::"Sales Line" THEN  // BEDAV CLI 05.10.15 Ticket #544
+          ICPostingMgt_LC.CallCreateSalesShpmtTrans(WhseShptHeader."Shipping No.",FALSE);  // IC
+
+        PostedWhseShpmtHeader_LT.GET(WhseShptHeader."Shipping No.");
+        // BEDAV CZ 12.04.16 erst nach Paketarchiv, CheckDESADV_FN(PostedWhseShpmtHeader_LT);
+
+        // BEDAV BC SF 17.04.15...(Mit oder ohne Pakete)
+        CLEAR(WebshopMgt_LC);
+        WebshopMgt_LC.InsertHistoricalWhseShipmentHeader(PostedWhseShpmtHeader_LT);
+        // ...BEDAV BC SF 17.04.15
+
+        PackageHeader_LT.RESET;
+        PackageHeader_LT.SETCURRENTKEY("Shipment No.");
+        PackageHeader_LT.SETRANGE("Shipment No.",WhseShptHeader."No.");
+        IF PackageHeader_LT.FIND('-') THEN BEGIN
+          REPEAT
+            CLEAR(PackageHeaderArchiv_LT);
+            PackageHeader_LT."Posted Ship. No." := WhseShptHeader."Shipping No.";  // BEDAV LT 30.10.14
+            PackageHeaderArchiv_LT.ArchivePackage(PackageHeader_LT);
+          UNTIL PackageHeader_LT.NEXT = 0;
+        END;
+
+        CheckDESADV_FN(PostedWhseShpmtHeader_LT);   // BEDAV CZ 12.04.16
+
+        IF Print THEN BEGIN
+          COMMIT;  // BEDAV TK 16.10.2016 Ticket 559
+
+          IF PostedWhseShpmtHeader_LT.GET(WhseShptHeader."Shipping No.") THEN BEGIN
+            PostedWhseShpmtHeader_LT.SETRECFILTER;
+            REPORT.RUN(REPORT::"Whse. - Posted Shipment FN",FALSE,FALSE,PostedWhseShpmtHeader_LT);
+          END;
+
+          IF SalesInvoiceHeader_GTT.FIND('-') THEN BEGIN
+            REPEAT
+              SalesInvHeader."No." := SalesInvoiceHeader_GTT."No.";
+              SalesInvHeader.SETRECFILTER;
+              SalesInvHeader.PrintRecords(FALSE);
+            UNTIL SalesInvoiceHeader_GTT.NEXT = 0;
+          END;
+        END;
+        // ...Fashion
       END;
+
+
+      PostSalesInvoice_FN(SalesInvoicesToPost_GTT);  // Fashion BEDAV SF 29.03.16
 
       CLEAR(WMSMgt);
       CLEAR(WhseJnlRegisterLine);
@@ -137,17 +250,26 @@
 
     LOCAL PROCEDURE GetSourceDocument@19();
     BEGIN
-      WITH WhseShptLine DO
+      WITH WhseShptLine DO BEGIN
         CASE "Source Type" OF
-          DATABASE::"Sales Line":
+          DATABASE::"Sales Line": BEGIN
+            SalesHeader.LOCKTABLE;  // Fashion
             SalesHeader.GET("Source Subtype","Source No.");
-          DATABASE::"Purchase Line": // Return Order
+          END;
+          DATABASE::"Purchase Line": BEGIN  // Return Order
+            PurchHeader.LOCKTABLE;  // Fashion
             PurchHeader.GET("Source Subtype","Source No.");
-          DATABASE::"Transfer Line":
+          END;
+          DATABASE::"Transfer Line": BEGIN
+            TransHeader.LOCKTABLE;  // Fashion
             TransHeader.GET("Source No.");
-          DATABASE::"Service Line":
+          END;
+          DATABASE::"Service Line": BEGIN
+            ServiceHeader.LOCKTABLE;  // Fashion
             ServiceHeader.GET("Source Subtype","Source No.");
+          END;
         END;
+      END;
     END;
 
     LOCAL PROCEDURE MakePreliminaryChecks@1102601000();
@@ -166,6 +288,7 @@
       PurchRelease@1002 : Codeunit 415;
       ReleaseServiceDocument@1003 : Codeunit 416;
       ModifyHeader@1000 : Boolean;
+      ReRelease_L@5079200 : Boolean;
     BEGIN
       WITH WhseShptLine DO
         CASE "Source Type" OF
@@ -176,16 +299,24 @@
               THEN BEGIN
                 SalesRelease.Reopen(SalesHeader);
                 SalesHeader.SetHideValidationDialog(TRUE);
+
+                SalesHeader.SetSkipUpdateVATDiscByWhse_FN(TRUE); // Fashion
+
                 SalesHeader.VALIDATE("Posting Date",WhseShptHeader."Posting Date");
-                SalesRelease.RUN(SalesHeader);
+                // SalesRelease.RUN(SalesHeader);  <= Fashion
+
+                SalesHeader.SetSkipUpdateVATDiscByWhse_FN(FALSE); // Fashion
+                ReRelease_L := TRUE; // Fashion
                 ModifyHeader := TRUE;
               END;
-              IF (WhseShptHeader."Shipment Date" <> 0D) AND
-                 (WhseShptHeader."Shipment Date" <> SalesHeader."Shipment Date")
-              THEN BEGIN
-                SalesHeader."Shipment Date" := WhseShptHeader."Shipment Date";
-                ModifyHeader := TRUE;
-              END;
+              // Fashion...
+              // IF (WhseShptHeader."Shipment Date" <> 0D) AND
+                 // (WhseShptHeader."Shipment Date" <> SalesHeader."Shipment Date")
+              // THEN BEGIN
+                // SalesHeader."Shipment Date" := WhseShptHeader."Shipment Date";
+                // ModifyHeader := TRUE;
+              // END;
+              // ..Fashion
               IF (WhseShptHeader."External Document No." <> '') AND
                  (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
               THEN BEGIN
@@ -214,7 +345,13 @@
                 ModifyHeader := TRUE;
               END;
               IF ModifyHeader THEN
+              BEGIN // Fashion
                 SalesHeader.MODIFY;
+                // Fashion...
+                IF ReRelease_L THEN
+                  SalesRelease.RUN(SalesHeader);
+              END;
+              // ...Fashion
             END;
           DATABASE::"Purchase Line": // Return Order
             BEGIN
@@ -332,6 +469,7 @@
       PurchPost@1003 : Codeunit 90;
       TransferPostShipment@1002 : Codeunit 5704;
       ServicePost@1008 : Codeunit 5980;
+      TransfePostWithoutTransfer_LC@5079202 : Codeunit 5079345;
     BEGIN
       WhseSetup.GET;
       WITH WhseShptLine DO BEGIN
@@ -346,10 +484,16 @@
               SalesHeader.Invoice := Invoice;
 
               SalesPost.SetWhseShptHeader(WhseShptHeader);
+
+              // Fashion WHS PSB...
+              SalesHeader.DontPostFashWhsePostingInC80 := TRUE;
+              // ...Fashion WHS PSB
+
               CASE WhseSetup."Shipment Posting Policy" OF
                 WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
                   BEGIN
-                    IF SalesPost.RUN(SalesHeader) THEN
+                    SalesPost.RUN(SalesHeader);  // Fashion
+                    // Fashion: IF SalesPost.RUN(SalesHeader) THEN
                       CounterSourceDocOK := CounterSourceDocOK + 1;
                   END;
                 WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
@@ -359,16 +503,33 @@
                   END;
               END;
 
+              // Fashion WHS PSB...
+              FashionWhsePosting_FN(WhseJournalLine_GTT,0,SalesPost,PurchPost,TransferPostShipment,TransfePostWithoutTransfer_LC,FALSE);
+              // ...Fashion WHS PSB
+
               IF Print THEN
                 IF "Source Document" = "Source Document"::"Sales Order" THEN BEGIN
-                  SalesShptHeader."No." := SalesHeader."Last Shipping No.";
-                  SalesShptHeader.SETRECFILTER;
-                  SalesShptHeader.PrintRecords(FALSE);
-                  IF Invoice THEN BEGIN
-                    SalesInvHeader."No." := SalesHeader."Last Posting No.";
-                    SalesInvHeader.SETRECFILTER;
-                    SalesInvHeader.PrintRecords(FALSE);
+                  // Fashion...
+                  // statt:
+                  //SalesShptHeader."No." := SalesHeader."Last Shipping No.";
+                  //SalesShptHeader.SETRECFILTER;
+                  //SalesShptHeader.PrintRecords(FALSE);
+                  //IF Invoice THEN BEGIN
+                  //  SalesInvHeader."No." := SalesHeader."Last Posting No.";
+                  //  SalesInvHeader.SETRECFILTER;
+                  //  SalesInvHeader.PrintRecords(FALSE);
+                  //END;
+                  IF NOT PostWhsShipHeader_GTT.GET(WhseShptHeader."Shipping No.") THEN BEGIN
+                    PostWhsShipHeader_GTT."No." := WhseShptHeader."Shipping No.";
+                    PostWhsShipHeader_GTT.INSERT;
                   END;
+                  IF Invoice THEN BEGIN
+                    IF NOT SalesInvoiceHeader_GTT.GET(SalesHeader."Last Posting No.") THEN BEGIN
+                      SalesInvoiceHeader_GTT."No." := SalesHeader."Last Posting No.";
+                      SalesInvoiceHeader_GTT.INSERT;
+                    END;
+                  END;
+                  // ...Fashion
                 END;
               CLEAR(SalesPost);
             END;
@@ -379,6 +540,10 @@
               ELSE
                 PurchHeader.Ship := TRUE;
               PurchHeader.Invoice := Invoice;
+
+              // Fashion WHS PSB...
+              PurchHeader.DontPostFashWhsePostingInC80 := TRUE;
+              // ...Fashion WHS PSB
 
               PurchPost.SetWhseShptHeader(WhseShptHeader);
               CASE WhseSetup."Shipment Posting Policy" OF
@@ -393,6 +558,10 @@
                     CounterSourceDocOK := CounterSourceDocOK + 1;
                   END;
               END;
+
+              // Fashion WHS PSB...
+              FashionWhsePosting_FN(WhseJournalLine_GTT,1,SalesPost,PurchPost,TransferPostShipment,TransfePostWithoutTransfer_LC,FALSE);
+              // ...Fashion WHS PSB
 
               IF Print THEN
                 IF "Source Document" = "Source Document"::"Purchase Return Order" THEN BEGIN
@@ -409,26 +578,59 @@
             END;
           DATABASE::"Transfer Line":
             BEGIN
-              TransferPostShipment.SetWhseShptHeader(WhseShptHeader);
-              CASE WhseSetup."Shipment Posting Policy" OF
-                WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
-                  BEGIN
-                    IF TransferPostShipment.RUN(TransHeader) THEN
-                      CounterSourceDocOK := CounterSourceDocOK + 1;
-                  END;
-                WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
-                  BEGIN
-                    TransferPostShipment.RUN(TransHeader);
-                    CounterSourceDocOK := CounterSourceDocOK + 1;
-                  END;
-              END;
+              // Fashion WHS PSB...
+              TransHeader.DontPostFashWhsePostingInC80 := TRUE;
+              // ...Fashion WHS PSB
 
+              // Fashion...
+              // Buchen ohne Transitlager
+              IF TransHeader."In-Transit Code" = '' THEN BEGIN
+                TransfePostWithoutTransfer_LC.SetWhseShptHeader(WhseShptHeader);
+                CASE WhseSetup."Shipment Posting Policy" OF
+                  WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
+                    BEGIN
+                      TransfePostWithoutTransfer_LC.RUN(TransHeader);
+                      CounterSourceDocOK := CounterSourceDocOK + 1;
+                    END;
+                  WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
+                    BEGIN
+                      TransfePostWithoutTransfer_LC.RUN(TransHeader);
+                      CounterSourceDocOK := CounterSourceDocOK + 1;
+                    END;
+                END;
+
+              // Fashion WHS PSB...
+              FashionWhsePosting_FN(WhseJournalLine_GTT,3,SalesPost,PurchPost,TransferPostShipment,TransfePostWithoutTransfer_LC,FALSE);
+              // ...Fashion WHS PSB
+
+              END ELSE BEGIN
+                // ...Fashion
+                TransferPostShipment.SetWhseShptHeader(WhseShptHeader);
+                CASE WhseSetup."Shipment Posting Policy" OF
+                  WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
+                    BEGIN
+                      IF TransferPostShipment.RUN(TransHeader) THEN
+                        CounterSourceDocOK := CounterSourceDocOK + 1;
+                    END;
+                  WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
+                    BEGIN
+                      TransferPostShipment.RUN(TransHeader);
+                      CounterSourceDocOK := CounterSourceDocOK + 1;
+                    END;
+                END;
+
+              // Fashion WHS PSB...
+              FashionWhsePosting_FN(WhseJournalLine_GTT,2,SalesPost,PurchPost,TransferPostShipment,TransfePostWithoutTransfer_LC,FALSE);
+              // ...Fashion WHS PSB
+
+              END;   // Fashion
               IF Print THEN BEGIN
                 TransShptHeader."No." := TransHeader."Last Shipment No.";
                 TransShptHeader.SETRECFILTER;
                 TransShptHeader.PrintRecords(FALSE);
               END;
               CLEAR(TransferPostShipment);
+              CLEAR(TransfePostWithoutTransfer_LC);   // Fashion
             END;
           DATABASE::"Service Line":
             BEGIN
@@ -472,12 +674,18 @@
     PROCEDURE PostUpdateWhseDocuments@14(VAR WhseShptHeaderParam@1000 : Record 7320);
     VAR
       WhseShptLine2@1003 : Record 7321;
+      FashionSetup_LT@5079200 : Record 5079200;
+      WhsShpLineDelete_LT@5079201 : Record 7321;
+      SalesLine_LT@5079202 : Record 37;
     BEGIN
       WITH WhseShptLineBuf DO
         IF FIND('-') THEN BEGIN
+          FashionSetup_LT.GET;  // Fashion
           REPEAT
             WhseShptLine2.GET("No.","Line No.");
-            IF "Qty. Outstanding" = "Qty. to Ship" THEN BEGIN
+            IF ("Qty. Outstanding" = "Qty. to Ship")
+                OR (FashionSetup_LT."Complete Whse. Shipment") // Fashion
+            THEN BEGIN
               ItemTrackingMgt.SetDeleteReservationEntries(TRUE);
               ItemTrackingMgt.DeleteWhseItemTrkgLines(
                 DATABASE::"Warehouse Shipment Line",0,"No.",'',0,"Line No.","Location Code",TRUE);
@@ -489,12 +697,34 @@
               WhseShptLine2."Qty. Shipped (Base)" := "Qty. Shipped (Base)" + "Qty. to Ship (Base)";
               WhseShptLine2."Qty. Outstanding (Base)" := "Qty. Outstanding (Base)" - "Qty. to Ship (Base)";
               WhseShptLine2.Status := WhseShptLine2.CalcStatusShptLine;
+
+              // Fashion...
+              IF (WhseShptHeaderParam."Destination Type" = WhseShptHeaderParam."Destination Type"::Customer)  THEN BEGIN  // BEDAV SF 18.02.16
+                SalesLine_LT.GET(WhseShptLine2."Source Subtype",WhseShptLine2."Source No.",WhseShptLine2."Source Line No.");
+                WhseShptLine2.FillWhseShpmtLineFields_FN(WhseShptLine2,SalesLine_LT);
+              END;  // BEDAV SF 18.02.16
+              // ...Fashion
               WhseShptLine2.MODIFY;
               OnAfterPostUpdateWhseShptLine(WhseShptLine2);
             END;
           UNTIL NEXT = 0;
           DELETEALL;
         END;
+
+      // Fashion WA Teillieferung...
+      WhsShpLineDelete_LT.RESET;
+      WhsShpLineDelete_LT.SETRANGE("No.",WhseShptHeaderParam."No.");  // BEDAV USC 13.03.14 Param korrigiert
+      WhsShpLineDelete_LT.SETRANGE("Source No.",'');
+      IF NOT WhsShpLineDelete_LT.ISEMPTY THEN
+        WhsShpLineDelete_LT.DELETEALL;
+
+      IF FashionSetup_LT."Complete Whse. Shipment" THEN BEGIN
+        WhsShpLineDelete_LT.SETRANGE("Source No.");
+        WhsShpLineDelete_LT.SETRANGE("Qty. to Ship",0);
+        IF NOT WhsShpLineDelete_LT.ISEMPTY THEN
+          WhsShpLineDelete_LT.DELETEALL;
+      END;
+      // ...Fashion
 
       WhseShptLine2.SETRANGE("No.",WhseShptHeaderParam."No.");
       IF NOT WhseShptLine2.FINDFIRST THEN BEGIN
@@ -536,6 +766,7 @@
     VAR
       WhseComment@1005 : Record 5770;
       WhseComment2@1004 : Record 5770;
+      FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
     BEGIN
       LastShptNo := LastShptNo2;
       PostingDate := PostingDate2;
@@ -562,6 +793,46 @@
       PostedWhseShptHeader.Comment := WhseShptHeader.Comment;
       PostedWhseShptHeader."Whse. Shipment No." := WhseShptHeader."No.";
       PostedWhseShptHeader."External Document No." := WhseShptHeader."External Document No.";
+
+      // Fashion...
+      PostedWhseShptHeader."Allocation Document No." := WhseShptHeader."Allocation Document No.";
+      PostedWhseShptHeader."Source Type" := WhseShptHeader."Source Type";
+      PostedWhseShptHeader."Source Subtype" := WhseShptHeader."Source Subtype";
+      PostedWhseShptHeader."Source No." := WhseShptHeader."Source No.";
+      PostedWhseShptHeader."Source Document" := WhseShptHeader."Source Document";
+      PostedWhseShptHeader."Destination Type" := WhseShptHeader."Destination Type";
+      PostedWhseShptHeader."Destination No." := WhseShptHeader."Destination No.";
+      PostedWhseShptHeader."Payment Terms Code" := WhseShptHeader."Payment Terms Code";
+      PostedWhseShptHeader."Payment Method Code" := WhseShptHeader."Payment Method Code";
+      PostedWhseShptHeader."Currency Code" := WhseShptHeader."Currency Code";
+      PostedWhseShptHeader."Pickinglist Printed" := WhseShptHeader."Pickinglist Printed";
+      PostedWhseShptHeader."First Printdate Pickinglist" := WhseShptHeader."First Printdate Pickinglist";
+      PostedWhseShptHeader."No. Printed" := WhseShptHeader."No. Printed";
+      PostedWhseShptHeader."Ship-to Code" := WhseShptHeader."Ship-to Code";  // BEDAV USC 19.09.14
+
+      // BEDAV LT 30.10.14...
+      PostedWhseShptHeader."Ship-to Name" := WhseShptHeader."Ship-to Name";
+      PostedWhseShptHeader."Ship-to Name 2" := WhseShptHeader."Ship-to Name 2";
+      PostedWhseShptHeader."Ship-to Address" := WhseShptHeader."Ship-to Address";
+      PostedWhseShptHeader."Ship-to Address 2" := WhseShptHeader."Ship-to Address 2";
+      PostedWhseShptHeader."Ship-to City" := WhseShptHeader."Ship-to City";
+      PostedWhseShptHeader."Ship-to Contact" := WhseShptHeader."Ship-to Contact";
+      PostedWhseShptHeader."Ship-to Post Code" := WhseShptHeader."Ship-to Post Code";
+      PostedWhseShptHeader."Ship-to County" := WhseShptHeader."Ship-to County";
+      PostedWhseShptHeader."Ship-to Country/Region Code" := WhseShptHeader."Ship-to Country/Region Code";
+      // ...BEDAV LT 30.10.14
+
+      // BEDAV SF 15.03.16...
+      PostedWhseShptHeader."Prepayment Necessary"       := WhseShptHeader."Prepayment Necessary";
+      PostedWhseShptHeader."Prepayment Invoice Posted"  := WhseShptHeader."Prepayment Invoice Posted";
+      PostedWhseShptHeader."Prepayment Cr. Memo Posted" := WhseShptHeader."Prepayment Cr. Memo Posted";
+      PostedWhseShptHeader."Advance Prepayments"        := WhseShptHeader."Advance Prepayments";
+      PostedWhseShptHeader."Advance Prepayments from"   := WhseShptHeader."Advance Prepayments from";
+      PostedWhseShptHeader."Advance Prepayments at"     := WhseShptHeader."Advance Prepayments at";
+      // ...BEDAV SF 15.03.16
+      // ...Fashion
+
+      PostedWhseShptHeader."Last Tracking ID" := WhseShptHeader."Last Tracking ID"; // ... BEDAV FN SAL ...
       PostedWhseShptHeader.INSERT;
 
       WhseComment.SETRANGE("Table Name",WhseComment."Table Name"::"Whse. Shipment");
@@ -575,10 +846,34 @@
           WhseComment2."No." := PostedWhseShptHeader."No.";
           WhseComment2.INSERT;
         UNTIL WhseComment.NEXT = 0;
+
+
+      //BEDAV bf SF 15.07.15...
+      //Ext.Dokumente kopieren
+      CLEAR(FashionDocumentMgt_LC);
+      FashionDocumentMgt_LC.CopyFashionDocuments(DATABASE::"Warehouse Shipment Header",
+                                                 WhseShptHeader."No.",
+                                                 '',
+                                                 '',
+                                                 '',
+                                                 DATABASE::"Posted Whse. Shipment Header",
+                                                 PostedWhseShptHeader."No.",
+                                                 '',
+                                                 '',
+                                                 '',
+                                                 FALSE,
+                                                 TRUE);
+
+      //...BEDAV bf SF 15.07.15
     END;
 
     [External]
     PROCEDURE CreatePostedShptLine@48(VAR WhseShptLine@1000 : Record 7321;VAR PostedWhseShptHeader@1003 : Record 7322;VAR PostedWhseShptLine@1002 : Record 7323;VAR TempHandlingSpecification@1004 : Record 336);
+    VAR
+      SalesShipmentHeader_LT@5079200 : Record 110;
+      "---FN WHS---"@5232650 : Integer;
+      BEWarehouseSetup_LT@5232652 : Record 5232650;
+      "-----FN WHS-----"@5232651 : Integer;
     BEGIN
       UpdateWhseShptLineBuf(WhseShptLine);
       WITH PostedWhseShptLine DO BEGIN
@@ -611,10 +906,22 @@
         "Posting Date" := PostingDate;
         "Whse. Shipment No." := WhseShptLine."No.";
         "Whse Shipment Line No." := WhseShptLine."Line No.";
+
+        // Fashion...
+        "Unit Price" := WhseShptLine."Unit Price";
+        "Line Discount %" := WhseShptLine."Line Discount %";
+        Amount := WhseShptLine."Amount Qty. to Ship";
+        "Amount (LCY)" := WhseShptLine."Amount (LCY) Qty. to Ship";
+        // ...Fashion
+
         INSERT;
       END;
 
-      PostWhseJnlLine(PostedWhseShptLine,TempHandlingSpecification);
+      // Fashion WHS PSB...
+      BEWarehouseSetup_LT.GET;
+      IF NOT BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN
+      // ...Fashion WHS PSB
+        PostWhseJnlLine(PostedWhseShptLine,TempHandlingSpecification);
       OnAfterPostWhseJnlLine(WhseShptLine);
     END;
 
@@ -652,6 +959,9 @@
     LOCAL PROCEDURE CreateWhseJnlLine@11(VAR WhseJnlLine@1002 : Record 7311;PostedWhseShptLine@1001 : Record 7323);
     VAR
       SourceCodeSetup@1000 : Record 242;
+      "---FN WHS---"@5079200 : Integer;
+      Item_LT@5079201 : Record 27;
+      "---FN WHS----"@5079202 : Integer;
     BEGIN
       WITH PostedWhseShptLine DO BEGIN
         WhseJnlLine.INIT;
@@ -665,6 +975,19 @@
         WhseJnlLine."Qty. (Absolute, Base)" := "Qty. (Base)";
         WhseJnlLine."User ID" := USERID;
         WhseJnlLine."Variant Code" := "Variant Code";
+
+        // Fashion WHS...
+        WhseJnlLine.EAN := "EAN-Code";
+        WhseJnlLine."Size Run" := "Size Run";
+        WhseJnlLine.Size := Size;
+        WhseJnlLine.Colour := Colour;
+        WhseJnlLine."Item Category Code" := "Item Category Code";
+        IF Item_LT.GET("Item No.") THEN BEGIN
+          WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
+          WhseJnlLine."Item No. 2" := Item_LT."No. 2";
+        END;
+        // ...Fashion WHS
+
         WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
         WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         WhseJnlLine.SetSource("Source Type","Source Subtype","Source No.","Source Line No.",0);
@@ -776,13 +1099,20 @@
       NonATOLineFound@1005 : Boolean;
       SumOfQtyToShip@1006 : Decimal;
       SumOfQtyToShipBase@1007 : Decimal;
+      Text001_L@5079202 : TextConst 'DEU=Mehr als eine %1 für eine %2 gefunden.;ENU=More than one %1 for one %2 found.';
     BEGIN
       WITH WhseShptLine DO BEGIN
         SalesLine.SETRANGE("Document Type","Source Subtype");
         SalesLine.SETRANGE("Document No.","Source No.");
+        SalesLine.LOCKTABLE;  // Fashion
         IF SalesLine.FIND('-') THEN
           REPEAT
             SETRANGE("Source Line No.",SalesLine."Line No.");
+
+            // Fashion...
+            IF FINDFIRST AND (NEXT = 1) THEN
+              ERROR(Text001_L,WhseShptLine.TABLECAPTION,SalesLine.TABLECAPTION);
+            // ...Fashion
             IF FIND('-') THEN BEGIN
               IF "Source Document" = "Source Document"::"Sales Order" THEN BEGIN
                 SumOfQtyToShip := 0;
@@ -797,7 +1127,7 @@
                   SumOfQtyToShipBase += NonATOWhseShptLine."Qty. to Ship (Base)";
                 END;
 
-                ModifyLine := SalesLine."Qty. to Ship" <> SumOfQtyToShip;
+                ModifyLine := (SalesLine."Qty. to Ship" <> SumOfQtyToShip) OR ModifyLine;  // Fashion: OR ModifyLine added
                 IF ModifyLine THEN BEGIN
                   SalesLine.VALIDATE("Qty. to Ship",SumOfQtyToShip);
                   SalesLine."Qty. to Ship (Base)" := SumOfQtyToShipBase;
@@ -837,20 +1167,24 @@
                   ATOLink.UpdateAsmBinCodeFromWhseShptLine(ATOWhseShptLine);
               END;
             END ELSE BEGIN
-              ModifyLine :=
-                ((SalesHeader."Shipping Advice" <> SalesHeader."Shipping Advice"::Complete) OR
-                 (SalesLine.Type = SalesLine.Type::Item)) AND
-                ((SalesLine."Qty. to Ship" <> 0) OR
-                 (SalesLine."Return Qty. to Receive" <> 0) OR
-                 (SalesLine."Qty. to Invoice" <> 0));
+              IF SalesLine.Type = SalesLine.Type::Item THEN BEGIN
+              // ...Fashion
 
-              IF ModifyLine THEN BEGIN
-                IF "Source Document" = "Source Document"::"Sales Order" THEN
-                  SalesLine.VALIDATE("Qty. to Ship",0)
-                ELSE
-                  SalesLine.VALIDATE("Return Qty. to Receive",0);
-                SalesLine.VALIDATE("Qty. to Invoice",0);
-              END;
+                ModifyLine :=
+                  ((SalesHeader."Shipping Advice" <> SalesHeader."Shipping Advice"::Complete) OR
+                   (SalesLine.Type = SalesLine.Type::Item)) AND
+                  ((SalesLine."Qty. to Ship" <> 0) OR
+                   (SalesLine."Return Qty. to Receive" <> 0) OR
+                   (SalesLine."Qty. to Invoice" <> 0));
+
+                IF ModifyLine THEN BEGIN
+                  IF "Source Document" = "Source Document"::"Sales Order" THEN
+                    SalesLine.VALIDATE("Qty. to Ship",0)
+                  ELSE
+                    SalesLine.VALIDATE("Return Qty. to Receive",0);
+                    SalesLine.VALIDATE("Qty. to Invoice",0);
+                END;
+              END;  // Fashion
             END;
             IF ModifyLine THEN
               SalesLine.MODIFY;
@@ -866,6 +1200,7 @@
       WITH WhseShptLine DO BEGIN
         PurchLine.SETRANGE("Document Type","Source Subtype");
         PurchLine.SETRANGE("Document No.","Source No.");
+        PurchLine.LOCKTABLE;  // Fashion
         IF PurchLine.FIND('-') THEN
           REPEAT
             SETRANGE("Source Line No.",PurchLine."Line No.");
@@ -927,6 +1262,7 @@
       WITH WhseShptLine DO BEGIN
         TransLine.SETRANGE("Document No.","Source No.");
         TransLine.SETRANGE("Derived From Line No.",0);
+        TransLine.LOCKTABLE;  // Fashion
         IF TransLine.FIND('-') THEN
           REPEAT
             SETRANGE("Source Line No.",TransLine."Line No.");
@@ -966,6 +1302,7 @@
       WITH WhseShptLine DO BEGIN
         ServLine.SETRANGE("Document Type","Source Subtype");
         ServLine.SETRANGE("Document No.","Source No.");
+        ServLine.LOCKTABLE;  // Fashion
         IF ServLine.FIND('-') THEN
           REPEAT
             SETRANGE("Source Line No.",ServLine."Line No.");  // Whse Shipment Line
@@ -1023,6 +1360,281 @@
       WhseJnlRegisterLine := NewWhseJnlRegisterLine;
     END;
 
+    PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE SetCreateInvoice_FN@5079203(CreateInvoice_P@5079201 : Boolean);
+    BEGIN
+      CreateInvoice_G := CreateInvoice_P;
+    END;
+
+    PROCEDURE CheckQty_FN@5079205(WhsShipHeader_PT@5079200 : Record 7320);
+    VAR
+      PackageLine_LT@5079201 : Record 5079416;
+      Text001_L@5079203 : TextConst 'DEU=ACHTUNG: Menge Warenausgang %1  Menge Paket %2    Wollen Sie trotzdem buchen?;ENU=Quantity Warehouse Shipment %1 Quantity Package %2';
+      Text002_L@5079202 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Cancel from User.';
+    BEGIN
+      // Fashion...
+      WhsShipHeader_PT.CALCFIELDS("Total Quantity Outstanding");
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETCURRENTKEY("Shipment No.");
+      PackageLine_LT.SETRANGE("Shipment No.",WhsShipHeader_PT."No.");
+      IF PackageLine_LT.ISEMPTY THEN
+        EXIT;
+
+      PackageLine_LT.CALCSUMS(Quantity);
+
+      IF PackageLine_LT.Quantity < WhsShipHeader_PT."Total Quantity Outstanding" THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,WhsShipHeader_PT."Total Quantity Outstanding",PackageLine_LT.Quantity)) THEN
+          ERROR(Text002_L);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckDESADV_FN@5079208(PostedWhseShpmtHeader_PT@5079200 : Record 7322);
+    VAR
+      Customer_LT@5079201 : Record 18;
+      OUTDESADVHeader_LT@5079202 : Record 5079485;
+      EDIExportHandler_LT@5079206 : Record 5407710;
+      OUTDESADVMgt_LC@5079203 : Codeunit 5079460;
+      OUTPRICATMgt_LC@5079204 : Codeunit 5079456;
+      EDIMgt_LC@5079207 : Codeunit 5079459;
+      EDIExportMgt_LC@5079208 : Codeunit 5407707;
+      SalesHeader_LT@5079205 : Record 36;
+      RecRef_L@5079209 : RecordRef;
+    BEGIN
+      // Fashion BEDAV BL 11.04.2016 ...
+      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Posted Whse. Shipment Header",0,PostedWhseShpmtHeader_PT."No.",
+                                                  EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",
+                                                  EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,3); //3: Whse. Shipment Post
+
+      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Posted Whse. Shipment Header",0,PostedWhseShpmtHeader_PT."No.",
+                                                  EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
+                                                  EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,3); //3: Whse. Shipment Post
+
+      // ... BEDAV BL 11.04.2016
+      // ...Fashion
+    END;
+
+    PROCEDURE PreparePosting_FN@5079206(VAR WhseShpmtLine_PT@5079204 : Record 7321);
+    VAR
+      WhseShpmtHeader_LT@5079205 : Record 7320;
+      WhsShipLine_LT@5079203 : Record 7321;
+      PackageHeader_LT@5079202 : Record 5079415;
+      PackageLine_LT@5079201 : Record 5079416;
+      WhseFreightCostMgt_LC@5079206 : Codeunit 5079204;
+      PostWhseFromPackage_L@5079200 : Boolean;
+    BEGIN
+      // Fashion...
+      WhseShpmtHeader_LT.GET(WhseShpmtLine_PT."No.");
+      WhseShpmtHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      WhseShpmtHeader_LT.MODIFY;
+
+      PostWhseFromPackage_L := PackageLine_LT.PackageLinesExistingForWhseDoc(WhseShpmtHeader_LT."No.");
+
+      IF PostWhseFromPackage_L THEN BEGIN
+        // "Zu liefern" auf 0 setzen.....
+        WhsShipLine_LT.RESET;
+        WhsShipLine_LT.SETRANGE("No.",WhseShpmtLine_PT."No.");
+        WhsShipLine_LT.LOCKTABLE;
+        WhsShipLine_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+          WhsShipLine_LT.VALIDATE("Qty. to Ship",0);
+          WhsShipLine_LT.MODIFY;
+        UNTIL WhsShipLine_LT.NEXT = 0;
+
+        // "Zu liefern" aus Paketzeilen holen.....
+        // wenn im Projekt die Anforderung besteht, gewisse Pakete nicht in die zu liefern Mengen zu übernehmen, dann ist die Schleife anzupassen, so dass über die Paketköpfe gelaufen wird
+        WhsShipLine_LT.RESET;
+        WhsShipLine_LT.SETRANGE("No.",WhseShpmtLine_PT."No.");
+        WhsShipLine_LT.LOCKTABLE;
+        WhsShipLine_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+          PackageLine_LT.RESET;
+          PackageLine_LT.SETCURRENTKEY("Shipment No.","Shipment Line No.");
+          PackageLine_LT.SETRANGE("Shipment No.",WhsShipLine_LT."No.");
+          PackageLine_LT.SETRANGE("Shipment Line No.",WhsShipLine_LT."Line No.");
+          PackageLine_LT.CALCSUMS(Quantity);
+          WhsShipLine_LT.VALIDATE("Qty. to Ship",PackageLine_LT.Quantity);
+          WhsShipLine_LT.MODIFY;
+        UNTIL WhsShipLine_LT.NEXT = 0;
+      END;
+
+      // BEDAV SF 01.03.16...
+      CLEAR(WhseFreightCostMgt_LC);
+      WhseFreightCostMgt_LC.CalculateFreightFromWhseDocument(DATABASE::"Warehouse Shipment Header", WhseShpmtHeader_LT."No.");
+      // ...BEDAV SF 01.03.16
+      // ...Fashion
+    END;
+
+    PROCEDURE FashionWhsePosting_FN@5079204(VAR WhseJournalLine_PT@5079206 : Record 7311;PostCodeunitType_P@5079205 : 'Sale,Purchase,InTransit,WithoutTransit';VAR SalesPost_PC@5079204 : Codeunit 80;VAR PurchPost_PC@5079203 : Codeunit 90;VAR TransferPostShipment_PC@5079202 : Codeunit 5704;VAR TransfePostWithoutTransfer_PC@5079201 : Codeunit 5079345;PostBatch_P@5079200 : Boolean);
+    VAR
+      WhseJournalLine_LTT@5079210 : TEMPORARY Record 7311;
+      BEWarehouseSetup_LT@5079209 : Record 5232650;
+      WhseJnlRegLine_LC@5079208 : Codeunit 7301;
+      NextCounter_L@5079207 : Integer;
+    BEGIN
+      // Fashion WHS PSB...
+      BEWarehouseSetup_LT.GET;
+      IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
+        IF PostBatch_P THEN BEGIN
+          IF WhseJournalLine_PT.FIND('-') THEN BEGIN
+            REPEAT
+              CLEAR(WhseJnlRegLine_LC);
+              WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
+            UNTIL WhseJournalLine_PT.NEXT = 0;
+            WhseJournalLine_PT.DELETEALL;
+          END;
+        END ELSE BEGIN
+          CASE PostCodeunitType_P OF
+            PostCodeunitType_P::Sale: SalesPost_PC.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
+            PostCodeunitType_P::Purchase: PurchPost_PC.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
+            PostCodeunitType_P::InTransit: TransferPostShipment_PC.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
+            PostCodeunitType_P::WithoutTransit: TransfePostWithoutTransfer_PC.FashionGetWhseJnlLine(WhseJournalLine_LTT);
+          END;
+
+          IF WhseJournalLine_GTT.FINDLAST THEN
+            NextCounter_L := WhseJournalLine_GTT."Line No." + 10000
+          ELSE
+            NextCounter_L := 10000;
+          IF WhseJournalLine_LTT.FIND('-') THEN
+            REPEAT
+              WhseJournalLine_GTT := WhseJournalLine_LTT;
+              WhseJournalLine_GTT."Line No." := NextCounter_L;
+              NextCounter_L += 1;
+              WhseJournalLine_GTT.INSERT;
+            UNTIL WhseJournalLine_LTT.NEXT = 0;
+        END;
+      END;
+      // ...Fashion WHS PSB
+    END;
+
+    PROCEDURE CreateInvoiceFromPstdWhseSh_FN@5079207(PostedWhseShpmtHeader_PT@5079204 : Record 7322);
+    VAR
+      SalesHeader_LT@5079200 : Record 36;
+      SalesHeaderCreated_LTT@5079209 : TEMPORARY Record 36;
+      SalesShipmentHeader_LT@5079211 : Record 110;
+      SalesShpmtLine_LT@5079206 : Record 111;
+      SalesGetShipment_LC@5079203 : Codeunit 64;
+      GetPostedSourceDocument_LQ@5079202 : Query 5407547;
+      SalesInvoiceList_LP@5079205 : Page 9301;
+      HeaderInserted_L@5079208 : Boolean;
+    BEGIN
+      // Fashion...
+      // BEDAV SF 23.02.16 Umstellung Funktion zum Erstellen der VK-Rechnungen, damit dies mit C64 bei Sammelrechnung einheitlich ist
+      CLEAR(GetPostedSourceDocument_LQ);
+      GetPostedSourceDocument_LQ.SETRANGE(NoFilter,PostedWhseShpmtHeader_PT."No.");
+      GetPostedSourceDocument_LQ.SETRANGE(Destination_TypeFilter,GetPostedSourceDocument_LQ.Destination_TypeFilter :: Customer);
+      GetPostedSourceDocument_LQ.SETRANGE(Posted_Source_DocumentFilter,GetPostedSourceDocument_LQ.Posted_Source_DocumentFilter::"Posted Shipment");
+      IF GetPostedSourceDocument_LQ.OPEN THEN BEGIN
+        WHILE GetPostedSourceDocument_LQ.READ DO BEGIN
+          SalesShipmentHeader_LT.GET(GetPostedSourceDocument_LQ.Posted_Source_No);
+          CLEAR(SalesGetShipment_LC);
+          IF NOT SalesGetShipment_LC.CheckSalesHeaderInFieldsWithSalesShpHeader_FN(0,
+                                                                                SalesHeader_LT,  //wird für Typ 0 nicht verwendet
+                                                                                SalesShipmentHeader_LT,
+                                                                                SalesHeaderCreated_LTT)
+          THEN BEGIN
+            CLEAR(SalesHeader_LT);
+            SalesHeader_LT.INIT;
+            SalesHeader_LT."Document Type" := SalesHeader_LT."Document Type"::Invoice;
+            SalesHeader_LT.INSERT(TRUE);
+
+            SalesHeader_LT."Document Date" := WORKDATE;
+            SalesHeader_LT."Posting Date" := WORKDATE;
+            SalesHeader_LT.VALIDATE("Sell-to Customer No.",SalesShipmentHeader_LT."Sell-to Customer No.");
+
+            IF SalesHeader_LT."Bill-to Customer No." <> SalesShipmentHeader_LT."Bill-to Customer No." THEN
+              SalesHeader_LT.VALIDATE("Bill-to Customer No.",SalesShipmentHeader_LT."Bill-to Customer No.");
+
+            SalesHeader_LT.MODIFY;
+            SalesGetShipment_LC.FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader_LT,SalesShipmentHeader_LT);
+
+            HeaderInserted_L := TRUE;
+            SalesHeaderCreated_LTT.INIT;
+            SalesHeaderCreated_LTT.TRANSFERFIELDS(SalesHeader_LT);
+            SalesHeaderCreated_LTT.INSERT;
+          END ELSE BEGIN
+            SalesHeader_LT.GET(SalesHeaderCreated_LTT."Document Type",SalesHeaderCreated_LTT."No.");
+          END;
+
+          SalesShpmtLine_LT.RESET;
+          SalesShpmtLine_LT.SETRANGE("Document No.",SalesShipmentHeader_LT."No.");
+          SalesShpmtLine_LT.SETRANGE("Bill-to Customer No.",SalesHeader_LT."Bill-to Customer No.");
+          SalesShpmtLine_LT.SETRANGE("Complete in Invoice",FALSE);
+          SalesShpmtLine_LT.SETRANGE("Currency Code",SalesHeader_LT."Currency Code");
+          IF SalesShpmtLine_LT.FINDFIRST THEN BEGIN
+            IF NOT HeaderInserted_L THEN BEGIN
+              SalesHeader_LT.INSERT(TRUE);
+              SalesHeader_LT.VALIDATE("Document Date");
+              SalesHeader_LT.MODIFY;
+              HeaderInserted_L := TRUE;
+            END;
+            SalesGetShipment_LC.SetSalesHeader(SalesHeader_LT);
+            SalesGetShipment_LC.CreateInvLines(SalesShpmtLine_LT);
+          END;
+        END;
+      END;
+
+      // BEDAV SF 29.03.16...
+      IF HeaderInserted_L THEN
+        SetPostSalesInvoice_FN(SalesHeaderCreated_LTT,SalesInvoicesToPost_GTT);
+      // ...BEDAV SF 29.03.16
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE SetPostSalesInvoice_FN@5079214(VAR SalesHeaderCreated_PTT@5079201 : TEMPORARY Record 36;VAR SalesInvoicesToPost_PTT@5079200 : TEMPORARY Record 36);
+    VAR
+      EMailDocumentMgt_LC@5079202 : Codeunit 5079207;
+    BEGIN
+      // Fashion...
+      // BEDAV SF 29.03.16 Wenn Rechnung in Paket, dann Rechnung sofort Buchen
+      SalesHeaderCreated_PTT.RESET;
+      IF SalesHeaderCreated_PTT.FINDSET THEN BEGIN
+        REPEAT
+          IF EMailDocumentMgt_LC.CheckDocumentInPackage(SalesHeaderCreated_PTT."Bill-to Customer No.",0) THEN BEGIN
+            SalesInvoicesToPost_PTT.INIT;
+            SalesInvoicesToPost_PTT.TRANSFERFIELDS(SalesHeaderCreated_PTT);
+            SalesInvoicesToPost_PTT.INSERT;
+          END;
+        UNTIL SalesHeaderCreated_PTT.NEXT = 0;
+      END;
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE PostSalesInvoice_FN@5079201(VAR SalesInvoicesToPost_PTT@5079200 : TEMPORARY Record 36);
+    VAR
+      SalesHeader_LT@5079201 : Record 36;
+      SalesHeaderToPost_LT@5079202 : Record 36;
+    BEGIN
+      // Fashion...
+      // BEDAV SF 29.03.16
+      SalesInvoicesToPost_PTT.RESET;
+      IF SalesInvoicesToPost_PTT.FINDSET THEN BEGIN
+        COMMIT;  // Vor Buchung der Rechnung Commit notwendig, da Lieferschein schon gedruckt (Lieferschein soll auch zuvor gedruckt werden!)
+        REPEAT
+          SalesHeader_LT.GET(SalesInvoicesToPost_PTT."Document Type",SalesInvoicesToPost_PTT."No.");
+          IF  NOT SalesHeader_LT."Need Freight Cost Check" THEN BEGIN  // Wenn Frachtkosten zu prüfen sind, dann nicht buchen!
+
+            CLEAR(SalesHeaderToPost_LT);
+            SalesHeaderToPost_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+            SalesHeaderToPost_LT.SETRANGE("No.",SalesHeader_LT."No.");
+
+            SalesInvoicesToPost_PTT.PostMarkedDocuments_FN(SalesHeaderToPost_LT,
+                                                        TRUE,                   //Print
+                                                        FALSE                  //askConfirm
+                                                        );
+          END;
+        UNTIL SalesInvoicesToPost_PTT.NEXT = 0;
+      END;
+      // ...Fashion
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostWhseShpt_FN@5079202(VAR WhseShptHeader_PT@5079200 : Record 7320);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterRun@17(VAR WarehouseShipmentLine@1000 : Record 7321);
     BEGIN
@@ -1054,6 +1666,31 @@
     END;
 
     BEGIN
+    {
+      Fashion BC,EDI,FK,IC
+      Fashion WHS PSB - Warehouse Entries im Stapel buchen
+
+      BEDAV FL 13.05.14 Fkt. PreparePosting inkl Einbindung in den Buchungsprozess
+      BEDAV USC 19.09.14 - "Ship-to Code" an Posted Warehouse Shipment Header übertragen
+      BEDAV LT 30.10.14 Lieferadressfelder an Posted Warehouse Shipment Header übertragen
+      BEDAV LT 30.10.14 Paket geb. WA Nr. füllen
+      BEDAV LT 20.04.15 CreateInvoiceFromPstdWhseSh_FN Kriterien Rechnungstrennung müssen identisch zu C64 "Lieferzeilen holen" sein
+      BEDAV TK 09.07.15 IC nicht bei WA aus Umlagerungsauftrag
+      BEDAV CLI 05.10.15 Ticket #544: IC nur bei WA aus VK-Auftrag
+      BEDAV TK 16.10.2016 Ticket 559
+      BEDAV SF 18.02.16 Upd. WA Zeilen für Destination Typ Kunde
+      BEDAV SF 23.02.16 Umstellung Funktion zum Erstellen der VK-Rechnungen, damit dies mit C64 bei Sammelrechnung einheitlich ist
+      BEDAV SF 26.02.16 alte Frachtberechnung gelöscht fkt. WriteForwardingExpences_FN und Code in HandleSalesLine
+      BEDAV SF 26.02.16 CreatePostedWhseShipFreightCost
+      BEDAV SF 01.03.16 Frachtberechnung
+      BEDAV SF 15.03.16 Vorauszahlung
+      BEDAV SF 29.03.16 CHECKDESADV auskommentiert, wird durch AxS bearbeitet und einkommentiert - 11.04.2016 BL erledigt
+      BEDAV SF 29.03.16 SetPostSalesInvoice, PostSalesInvoice
+      BEDAV BL 11.04.2016 Anpassung CheckDESADV_FN - OUTPRICAT Erstellung auf neue EDI Routine angepasst
+      BEDAV CZ 12.04.16 Ausführung CheckDESADV_FN erst nach Paketarchiv
+      BEDAV CZ 24.05.16 alter Quellcode für Erstellung OUT DESADV entfernt, da Felder nicht mehr vorhanden
+      BEDAV FD 26.01.17 [IntegrationEvent] OnBeforePostWhseShpt_FN(VAR WhseShptHeader_PT : Record "Warehouse Shipment Header")
+    }
     END.
   }
 }

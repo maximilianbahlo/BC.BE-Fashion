@@ -1,0 +1,339 @@
+﻿OBJECT Page 5138687 Model Procedure Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.16;
+    Time=12:00:00;
+    Version List=FN10.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modellvorgangskarte;
+               ENU=Model Procedur Card];
+    InsertAllowed=No;
+    SourceTable=Table5138678;
+    PageType=Card;
+    OnInit=BEGIN
+             Var4Editable := TRUE;
+             Var3Editable := TRUE;
+             Var2Editable := TRUE;
+             Var1Editable := TRUE;
+             DateText1Visible := TRUE;
+             Date1Visible := TRUE;
+             MengenTyp3Visible := TRUE;
+             MengenTyp2Visible := TRUE;
+             MengenTyp1Visible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 FashItem_GT.INIT;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       FashItem_GT.GET("Item No.");
+
+                       IF Status <> Status::Open THEN BEGIN
+                         MengenTyp1Visible := FALSE;
+                         MengenTyp2Visible := FALSE;
+                         MengenTyp3Visible := FALSE;
+                         Date1Visible := FALSE;
+                         DateText1Visible := FALSE;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300033;1 ;Action    ;
+                      CaptionML=[DEU=&Beleg errichten;
+                                 ENU=&Create Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@1119402001 : TextConst 'DEU=Beleg entsprechend Aufgabe %1 errichten?;ENU=Create document according to task %1?';
+                                 Text002_L@1119402002 : TextConst 'DEU=Bitte ein Lieferdatum vorgeben.;ENU=Define shipment date.';
+                               BEGIN
+                                 TESTFIELD(Status,Status::Open);
+
+                                 IF CONFIRM(Text001_L,FALSE,Description) THEN BEGIN
+                                   IF SourceShipDate_G = 0D THEN
+                                     ERROR(Text002_L);
+                                   CASE "Kind of receiver" OF
+                                     "Kind of receiver"::Vendor:
+                                       CreateVendorSampleOrder(Rec,QtyType_G,SourceShipDate_G);
+                                     "Kind of receiver"::Customer:
+                                       CreateCustomerSampleOrder(Rec,QtyType_G,SourceShipDate_G);
+                                   END;
+                                   COMMIT;
+                                   OpenDocument(Rec);
+                                 END;
+                               END;
+                                }
+      { 1117300005;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300007;1 ;Action    ;
+                      CaptionML=[DEU=Beleg &anzeigen;
+                                 ENU=&Show Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // BEDAV USC 30.06.11
+                                 OpenDocument(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 1000000038;2;Field  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=FashItem_GT.Description }
+
+    { 1000000040;2;Field  ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr=FashItem_GT."Description 2" }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Task Code" }
+
+    { 1000000009;2;Field  ;
+                SourceExpr=Description }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Description 2" }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Preparation Date" }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=Responsibility }
+
+    { 1000000015;2;Field  ;
+                SourceExpr="Due Date" }
+
+    { 1000000013;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1117300010;2;Field  ;
+                AssistEdit=Yes;
+                SourceExpr="Document No.";
+                OnAssistEdit=BEGIN
+                               IF "Document No." <> '' THEN
+                                 OpenDocument(Rec);
+                             END;
+                              }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Sample Type" }
+
+    { 1000000017;2;Field  ;
+                SourceExpr="Kind of receiver" }
+
+    { 1000000019;2;Field  ;
+                SourceExpr=Receiver }
+
+    { 1000000021;2;Field  ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300034;1;Group  ;
+                CaptionML=[DEU=Eingaben;
+                           ENU=Input];
+                GroupType=Group }
+
+    { 1117300021;2;Field  ;
+                Name=MengenTyp1;
+                CaptionML=[DEU=Mengentyp;
+                           ENU=Quantity Type];
+                OptionCaptionML=[DEU=Eine Variante,Pro Farbe eine Variante,Alle Varianten;
+                                 ENU=One Variant,Per Colour one Variant,All Variants];
+                SourceExpr=QtyType_G;
+                OnValidate=BEGIN
+                             IF QtyType_G = QtyType_G::"Alle Varianten" THEN
+                               AlleVariantenQtyTypeGOnValidat;
+                             IF QtyType_G = QtyType_G::"Pro Farbe eine Variante" THEN
+                               ProFarbeeineVarQtyTypeGOnValid;
+                             IF QtyType_G = QtyType_G::"Eine Variante" THEN
+                               EineVarianteQtyTypeGOnValidate;
+                           END;
+                            }
+
+    { 1117300006;2;Field  ;
+                Name=Var1;
+                SourceExpr="Variant Code";
+                Editable=Var1Editable }
+
+    { 1117300000;2;Field  ;
+                Name=Var2;
+                SourceExpr=Colour;
+                Editable=Var2Editable }
+
+    { 1117300035;2;Field  ;
+                CaptionML=[DEU=Menge pro Variante;
+                           ENU=Qty. per Variant];
+                DecimalPlaces=0:3;
+                SourceExpr=Quantity }
+
+    { 1117300008;2;Field  ;
+                Name=Date1;
+                CaptionML=[DEU=Vorgabe Lieferdatum;
+                           ENU=Shipment Date];
+                SourceExpr=SourceShipDate_G;
+                Visible=Date1Visible }
+
+    { 1117300002;2;Field  ;
+                Name=Var3;
+                SourceExpr="Size Run";
+                Editable=Var3Editable }
+
+    { 1117300004;2;Field  ;
+                Name=Var4;
+                CaptionML=[DEU=Größe;
+                           ENU=Size];
+                SourceExpr=Size;
+                Editable=Var4Editable }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300001;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 1117300003;1;Part   ;
+                SubPageLink=Item No.=FIELD(Item No.);
+                PagePartID=Page5232579;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FashItem_GT@1117300002 : Record 27;
+      QtyType_G@1117300000 : 'Eine Variante,Pro Farbe eine Variante,Alle Varianten';
+      SourceShipDate_G@1119402000 : Date;
+      MengenTyp1Visible@19059875 : Boolean INDATASET;
+      MengenTyp2Visible@19052642 : Boolean INDATASET;
+      MengenTyp3Visible@19061346 : Boolean INDATASET;
+      Date1Visible@19063681 : Boolean INDATASET;
+      DateText1Visible@19054423 : Boolean INDATASET;
+      Var1Editable@19031037 : Boolean INDATASET;
+      Var2Editable@19023869 : Boolean INDATASET;
+      Var3Editable@19069565 : Boolean INDATASET;
+      Var4Editable@19062397 : Boolean INDATASET;
+      Text666@19003950 : TextConst 'DEU=%1 ist keine gültige Auswahl.;ENU=%1 is not a valid selection.';
+
+    PROCEDURE SwitchOnOff@1117300000();
+    BEGIN
+      CASE QtyType_G OF
+        QtyType_G::"Eine Variante":
+          BEGIN
+            Var1Editable := TRUE;
+            Var2Editable := TRUE;
+            Var3Editable := TRUE;
+            Var4Editable := TRUE;
+            Quantity:=1;
+          END;
+        QtyType_G::"Pro Farbe eine Variante":
+          BEGIN
+            Var1Editable := FALSE;
+            Var2Editable := FALSE;
+            Var3Editable := TRUE;
+            Var4Editable := TRUE;
+            "Variant Code":='';
+            Colour:='';
+            "Size Run":='';
+            Size:='';
+            Quantity:=1;
+          END;
+        QtyType_G::"Alle Varianten":
+          BEGIN
+            Var1Editable := FALSE;
+            Var2Editable := FALSE;
+            Var3Editable := FALSE;
+            Var4Editable := FALSE;
+            "Variant Code":='';
+            Colour:='';
+            "Size Run":='';
+            Size:='';
+            Quantity:=1;
+          END;
+      END;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE EineVarianteQtyTypeGOnAfterVal@19065733();
+    BEGIN
+      SwitchOnOff();
+    END;
+
+    LOCAL PROCEDURE ProFarbeeineVarQtyTypeGOnAfter@19016650();
+    BEGIN
+      SwitchOnOff();
+    END;
+
+    LOCAL PROCEDURE AlleVariantenQtyTypeGOnAfterVa@19057854();
+    BEGIN
+      SwitchOnOff();
+    END;
+
+    LOCAL PROCEDURE EineVarianteQtyTypeGOnValidate@19050109();
+    BEGIN
+      IF NOT (MengenTyp1Visible) THEN
+        ERROR(Text666, QtyType_G);
+      EineVarianteQtyTypeGOnAfterVal;
+    END;
+
+    LOCAL PROCEDURE ProFarbeeineVarQtyTypeGOnValid@19061491();
+    BEGIN
+      IF NOT (MengenTyp2Visible) THEN
+        ERROR(Text666, QtyType_G);
+      ProFarbeeineVarQtyTypeGOnAfter;
+    END;
+
+    LOCAL PROCEDURE AlleVariantenQtyTypeGOnValidat@19057101();
+    BEGIN
+      IF NOT (MengenTyp3Visible) THEN
+        ERROR(Text666, QtyType_G);
+      AlleVariantenQtyTypeGOnAfterVa;
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
+    }
+    END.
+  }
+}
+

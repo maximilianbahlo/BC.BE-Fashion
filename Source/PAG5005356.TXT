@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00,FN9.01,INV;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                       Name=CopyLine;
                       CaptionML=[DEU=Zeile &kopieren;
                                  ENU=&Copy Line];
+                      Visible=false;
                       OnAction=BEGIN
                                  CopyLine;
                                END;
@@ -43,6 +44,7 @@
                                   Variant Code=FIELD(Variant Code),
                                   Serial No.=FIELD(Serial No.);
                       Promoted=Yes;
+                      Visible=false;
                       PromotedIsBig=Yes;
                       Image=SNInfo;
                       PromotedCategory=Category4 }
@@ -54,6 +56,7 @@
                                   Variant Code=FIELD(Variant Code),
                                   Lot No.=FIELD(Lot No.);
                       Promoted=Yes;
+                      Visible=false;
                       PromotedIsBig=Yes;
                       Image=LotInfo;
                       PromotedCategory=Category4 }
@@ -72,11 +75,30 @@
                            ENU=Specifies the number of the item that was counted when taking the physical inventory.];
                 SourceExpr="Item No." }
 
+    { 5079235;2;Field     ;
+                SourceExpr="No. 2" }
+
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
                 SourceExpr="Variant Code";
                 Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Visible=False }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 1140005;2;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
@@ -100,20 +122,27 @@
                 SourceExpr="Bin Code";
                 Visible=FALSE }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Shelf/Bin No.";
+                Visible=False }
+
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob es notwendig ist, den Artikel unter Verwendung der Seriennummern oder der Chargennummern zu erfassen.;
                            ENU=Specifies if it is necessary to record the item using serial numbers or lot numbers.];
-                SourceExpr="Use Tracking Lines" }
+                SourceExpr="Use Tracking Lines";
+                Visible=False }
 
     { 1140015;2;Field     ;
                 ToolTipML=[DEU=Gibt die Seriennummer des eingegebenen Artikels an.;
                            ENU=Specifies the serial number of the entered item.];
-                SourceExpr="Serial No." }
+                SourceExpr="Serial No.";
+                Visible=False }
 
     { 1140017;2;Field     ;
                 ToolTipML=[DEU=Gibt die Chargennummer des eingegebenen Artikels an.;
                            ENU=Specifies the lot number of the entered item.];
-                SourceExpr="Lot No." }
+                SourceExpr="Lot No.";
+                Visible=False }
 
     { 1140019;2;Field     ;
                 ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an, z. B. Flasche oder Stück.;
@@ -160,6 +189,38 @@
                 SourceExpr="Person Recorded";
                 Visible=FALSE }
 
+    { 5079213;2;Field     ;
+                SourceExpr="Has Error";
+                Editable=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Error Text";
+                Editable=False }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Loc. Code (Phys. Invt. File)";
+                Editable="Has Error" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Quantity (Phys. Invt. File)";
+                Editable="Has Error" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="EAN-Code (Phys. Invt. File)";
+                Editable="Has Error" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Orig. Data (Phys. Invt. File)";
+                Editable="Has Error" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="User Recorded";
+                Editable="Has Error" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Recording Fingerprint";
+                Editable=false }
+
   }
   CODE
   {
@@ -173,7 +234,18 @@
       CLEAR(CopyPhysInvtRecLine);
     END;
 
+    PROCEDURE FindLastRecord@5079202();
     BEGIN
+      CurrPage.SAVERECORD;
+      IF FINDLAST THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      Fashion INV
+      BEDAV RB 28.01.2016 div. Felder hinzugefügt
+    }
     END.
   }
 }

@@ -1,0 +1,223 @@
+﻿OBJECT Page 5232699 MDE Item Bin Content
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,WHS ---PROTOTYP ALT---;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikel - Stellplatz Zuordnung;
+               ENU=Item Bin Content];
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 5232657 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5232658 ;1   ;Action    ;
+                      CaptionML=DEU=Artikel - Stellplätze }
+      { 5232659 ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhalte;
+                                 ENU=Bin Contents];
+                      RunObject=Page 7374 }
+    }
+  }
+  CONTROLS
+  {
+    { 5232650;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5232651;1;Group     ;
+                Name=Scannform;
+                CaptionML=[DEU=Scannform;
+                           ENU=Scannform];
+                GroupType=Group }
+
+    { 5232671;2;Group     ;
+                Name=Barcode;
+                CaptionML=DEU=Barcode;
+                GroupType=Group }
+
+    { 5232652;3;Field     ;
+                Name=Scannfeld;
+                CaptionML=[DEU=Scannfeld;
+                           ENU=Scannfield];
+                SourceExpr=ScannField_G;
+                OnValidate=BEGIN
+                             EvaluateScanField;
+
+                             CurrPage.PingPong.Ping(0);
+                           END;
+                            }
+
+    { 5232656;3;Field     ;
+                Name=Action;
+                CaptionML=[DEU=Aktion;
+                           ENU=Action];
+                OptionCaptionML=[DEU=Anlegen,Löschen;
+                                 ENU=Create,Delete];
+                SourceExpr=ActionType_P }
+
+    { 5232669;2;Field     ;
+                Name=FocusHandler;
+                ControlAddIn=[BEDAV.BeConstruction.NavAddins.FocusHandler;PublicKeyToken=f0efb8837083a750] }
+
+    { 5232670;2;Field     ;
+                Name=PingPong;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
+
+    { 5232654;1;Group     ;
+                Name=Ergebnis;
+                CaptionML=DEU=Ergebnis;
+                Editable=false;
+                GroupType=Group }
+
+    { 5232653;2;Field     ;
+                Name=Item No.;
+                CaptionML=[DEU=Artikel Nr.;
+                           ENU=Item No.];
+                SourceExpr=ItemVariant_GTT."Item No." }
+
+    { 5232662;2;Field     ;
+                Name=Item Description;
+                CaptionML=[DEU=Artikel Beschreibung;
+                           ENU=Item Description];
+                SourceExpr=ItemVariant_GTT.Description }
+
+    { 5232663;2;Field     ;
+                Name=Size Run;
+                CaptionML=[DEU=Größengang;
+                           ENU=Size Run];
+                SourceExpr=ItemVariant_GTT."Size Run" }
+
+    { 5232664;2;Field     ;
+                Name=Size;
+                CaptionML=[DEU=Größe;
+                           ENU=Size];
+                SourceExpr=ItemVariant_GTT.Size }
+
+    { 5232665;2;Field     ;
+                Name=[Colour ];
+                CaptionML=[DEU=Farbe;
+                           ENU=Colour];
+                SourceExpr=ItemVariant_GTT.Colour }
+
+    { 5232666;2;Field     ;
+                Name=Location;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location];
+                SourceExpr=Bin_GTT."Location Code" }
+
+    { 5232667;2;Field     ;
+                Name=Bin;
+                CaptionML=[DEU=Lagerplatz;
+                           ENU=Bin];
+                SourceExpr=Bin_GTT.Code }
+
+    { 5232668;2;Field     ;
+                Name=Zone;
+                CaptionML=[DEU=Zone;
+                           ENU=Zone];
+                SourceExpr=Bin_GTT."Zone Code" }
+
+    { 5232655;2;Field     ;
+                Name=Information;
+                CaptionML=[DEU=Ergebnis;
+                           ENU=Information];
+                SourceExpr=ActionText_G;
+                Editable=false;
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 5232660;1;Part      ;
+                SubPageView=SORTING(Location Code,Bin Code,Item No.,Variant Code,Unit of Measure Code);
+                PagePartID=Page5232698;
+                Editable=false;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ScannField_G@5232650 : Code[20];
+      ItemNo_G@5232656 : Code[20];
+      ItemVariant_G@5232657 : Code[10];
+      Location_G@5232658 : Code[10];
+      Bin_G@5232659 : Code[20];
+      ItemVariant_GTT@5232654 : TEMPORARY Record 5401;
+      Bin_GTT@5232655 : TEMPORARY Record 7354;
+      ActionText_G@5232652 : Text[100];
+      ActionType_P@5232653 : 'Create,Delete';
+
+    PROCEDURE EvaluateScanField@5232650();
+    VAR
+      BarcodeExpression_LTT@5232657 : TEMPORARY Record 5232652;
+      ScanBasicMgt_LC@5232655 : Codeunit 5232659;
+      ScanInformationMgt_LC@5232656 : Codeunit 5232658;
+      BarcodeField1_L@5232653 : Code[20];
+      BarcodeField2_L@5232652 : Code[20];
+      ActionCode_L@5232651 : Integer;
+      ActionText_L@5232650 : Text[100];
+    BEGIN
+      CLEAR(ActionText_G);
+
+      //Scannfeld evaluieren......................................
+      ScanBasicMgt_LC.EvaluateScanField(ScannField_G,
+                                        BarcodeExpression_LTT,
+                                        BarcodeField1_L,
+                                        BarcodeField2_L,
+                                        ActionCode_L,
+                                        ActionText_L);
+
+      ActionText_G := ActionText_L;
+
+      CASE BarcodeExpression_LTT."Barcode Type" OF
+        BarcodeExpression_LTT."Barcode Type"::Quantity:
+          BEGIN
+            ItemNo_G := BarcodeField1_L;
+            ItemVariant_G := BarcodeField2_L;
+          END;
+        BarcodeExpression_LTT."Barcode Type"::"Zone Code":
+          BEGIN
+            Location_G := BarcodeField1_L;
+            Bin_G := BarcodeField2_L;
+          END;
+      END;
+
+
+      //Artikel - Stellplatz anlegen / löschen......................................
+      ScanBasicMgt_LC.CreateDeleteBinContent(ActionType_P,ItemNo_G,ItemVariant_G,Location_G,Bin_G,ActionCode_L,ActionText_L);
+
+
+      //Anzeige Datensätze holen........................................
+      ScanInformationMgt_LC.GetBinInformation(Location_G,'',Bin_G,TRUE,Bin_GTT);
+      ScanInformationMgt_LC.GetItemVariantInformation(ItemNo_G,ItemVariant_G,'','','',TRUE,ItemVariant_GTT);
+
+      IF ActionText_G = '' THEN
+        ActionText_G := ActionText_L;
+
+      ScannField_G := '';
+    END;
+
+    EVENT FocusHandler@-5232669::AddinReady@2();
+    BEGIN
+    END;
+
+    EVENT PingPong@-5232670::AddInReady@2();
+    BEGIN
+    END;
+
+    EVENT PingPong@-5232670::Pong@3();
+    BEGIN
+      CurrPage.FocusHandler.SelectControl(PAGE::"MDE Item Bin Content",5232652);
+    END;
+
+    BEGIN
+    {
+      !!!! PROTOTYP!!!! --> aktuell NUR Verwendung um über BE.Mobile Stellplätze zuzuordnen!!!!!!!!!
+    }
+    END.
+  }
+}
+

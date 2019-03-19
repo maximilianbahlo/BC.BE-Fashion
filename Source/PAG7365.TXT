@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -205,6 +205,9 @@
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
+    { 5232655;2;Field     ;
+                SourceExpr="Entry Type" }
+
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
                            ENU=Specifies the date the line is registered.];
@@ -229,6 +232,9 @@
                            END;
                             }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 63  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -236,11 +242,23 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
+    { 5232651;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232653;2;Field     ;
+                SourceExpr=Size }
+
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
                            ENU=Specifies the description of the item.];
                 ApplicationArea=#Warehouse;
                 SourceExpr=Description }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Location Code" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code der Zone an, aus der der Artikel in der Buch.-Blattzeile entnommen wird.;
@@ -333,6 +351,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

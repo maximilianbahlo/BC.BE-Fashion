@@ -1,0 +1,57 @@
+﻿OBJECT Page 5053251 Cash Register II List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassenstamm II Übersicht;
+               ENU=Cash Register II List;
+               ESP=tribu de caja general II;
+               FRA=tribu Cash II Vue d'ensemble;
+               ITA=Cash tribù II Quadro;
+               DES=Kassenstamm II Übersicht;
+               DEA=Kassenstamm II Übersicht];
+    SourceTable=Table5053261;
+    PageType=List;
+    CardPageID=Cash Register II Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+                 SETFILTER("Date Filter",'%1|>%2',0D,TODAY);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Location }
+
+    { 5079202;2;Field     ;
+                SourceExpr=POS }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Licensed POS" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="License Key New" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

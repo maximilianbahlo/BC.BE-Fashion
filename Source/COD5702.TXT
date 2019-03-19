@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.04;
   }
   PROPERTIES
   {
@@ -59,8 +59,10 @@
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              Description := ItemVariant.Description;
-              "Description 2" := ItemVariant."Description 2";
+              IF ItemVariant.Description <> '' THEN        // Fashion
+                Description := ItemVariant.Description;
+              IF ItemVariant."Description 2" <> '' THEN    // Fashion
+                "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
@@ -141,8 +143,10 @@
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              Description := ItemVariant.Description;
-              "Description 2" := ItemVariant."Description 2";
+              IF ItemVariant.Description <> '' THEN  // Fashion
+                Description := ItemVariant.Description;
+              IF ItemVariant."Description 2" <> '' THEN  // Fashion
+                "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;

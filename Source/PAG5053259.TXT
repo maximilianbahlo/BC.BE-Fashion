@@ -1,0 +1,56 @@
+﻿OBJECT Page 5053259 POS Invoice Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Rechnungstexte;
+               ENU=POS Invoice Text;
+               ESP=textos de factura de punto de venta;
+               FRA=POS textes de facture;
+               ITA=testi fattura POS;
+               DES=POS Rechnungstexte;
+               DEA=POS Rechnungstexte];
+    SourceTable=Table5053365;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Receipt Type" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Location }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Language Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Text1 }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Text2 }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Text3 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

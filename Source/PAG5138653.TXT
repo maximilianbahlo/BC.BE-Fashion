@@ -1,0 +1,2134 @@
+﻿OBJECT Page 5138653 Planning View
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungssicht;
+               ENU=Planning View];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138649;
+    SourceTableView=SORTING(Planning Document No.,Planning Document Level,Index 1,Index 2,Index 3,Index 4,Index 5,Index 6,Date);
+    PageType=Worksheet;
+    CardPageID=Planning View Card;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 PlanDoc_LT@1117300002 : Record 5138642;
+                 PlanDocLevel_LT@5079200 : Record 5138643;
+                 Purchaser_LT@5079201 : Record 13;
+                 PlanSetup_LT@5079202 : Record 5138637;
+                 PlanFunctions_LC@1117300001 : Codeunit 5138647;
+                 ControlDocMgmt_LC@1117300003 : Codeunit 5138635;
+               BEGIN
+                 PlanSetup_LT.GET();
+
+                 PlanFunctions_LC.InitPlanningStatistic();
+                 LockFilters();  //### die übergebenen Filter auf Filterebene 2 heben
+
+                 //### bei Belegart Kontrolle das Umschalten der Vgl.-Zeile ausschalten
+                 FILTERGROUP := 2;
+                 PlanDoc_LT.GET(GETFILTER("Planning Document No."));
+                 DistributionType_G := PlanDoc_LT."Distribution Type";
+                 FILTERGROUP := 0;
+                 PlanDoc_GT := PlanDoc_LT;
+
+                 //### temp. Datumstabelle aufbauen mit Datum und Monatsbeschreibungen (für optionale Angabe der Monatsnamen):
+                 PlanFunctions_LC.CreateDateDescriptions(Date_GTT, PlanDoc_LT);
+
+                 //### Caption anpassen:
+                 CurrPage.CAPTION := PlanDoc_LT."No." + ' - ' + FORMAT(PlanDoc_LT."Document Type");
+
+                 //### Caption des Fensters um Belegbeschreibung erweitern
+                 IF PlanDoc_LT.Description <> '' THEN
+                   CurrPage.CAPTION := CurrPage.CAPTION + ' - ' + PlanDoc_LT.Description;
+
+                 //### Geschäftsjahr:
+                 IF PlanDoc_LT."Financial Year" <> '' THEN
+                   CurrPage.CAPTION := CurrPage.CAPTION + ' - ' + PlanDoc_LT."Financial Year";
+
+                 //### Caption des Fensters um Einkäufer erweitern
+                 IF PlanDoc_LT."Purchaser Code" <> '' THEN BEGIN
+                   PlanDoc_LT.CALCFIELDS("Purchaser Name");
+                   CurrPage.CAPTION := CurrPage.CAPTION + ' - ' + PlanDoc_LT."Purchaser Name";
+                 END;
+
+                 ChangeLevel(0);
+
+                 //### Einstellungen der Matrix prüfen und entsprechende Spalten fixieren
+                 GetFixed();
+
+                 PlanFunctions_LC.InitDescriptionOptions(PlanDoc_LT, DescrOptions_G);
+
+                 //### bei automatischer Filterung die Standardfiterung und Schnellzugriff deaktivieren:
+                 PrevNextEnabled_G := (NOT PlanDoc_LT."Auto Filter On Level Changing");
+
+                 //### Datumsfunktionen deaktivieren, wenn kein Datum verwendet wird:
+                 PlanDocLevel_LT.RESET;
+                 PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_LT."No.");
+                 PlanDocLevel_LT.SETRANGE("Activate Date Level", TRUE);
+                 DocHasDateLevel_G := PlanDocLevel_LT.FINDFIRST;
+
+                 //### BEDAV ASH 160122...
+                 LineInfoVisible_G := PlanSetup_LT."Show Line Information";
+                 BaseCaption_G := CurrPage.CAPTION;
+                 //### ...BEDAV ASH 160122
+               END;
+
+    OnAfterGetRecord=VAR
+                       PlanFunctions_LC@5079200 : Codeunit 5138647;
+                     BEGIN
+                       //### BEDAV ASH 160122...
+                       PlanFunctions_LC.GetDescriptionArray(Rec, PlanDoc_GT, DescrArray_G, DescrOptions_G, LineInformation_G);
+                       IF LineInfoVisible_G AND (LineInformation_G <> '') THEN BEGIN
+                         CurrPage.CAPTION := BaseCaption_G + ' +++ ' + LineInformation_G;
+                       END ELSE BEGIN
+                         CurrPage.CAPTION := BaseCaption_G;
+                       END;
+                       //### ...BEDAV ASH 160122
+
+                       //### Datumsbeschreibung:
+                       IF PlanDoc_GT."Show Date Description" THEN BEGIN
+                         IF Date_GTT.GET(PlanDoc_GT."Date Unit", Date) THEN
+                           DateDescription_G := Date_GTT."Period Name"
+                         ELSE
+                           DateDescription_G := '';
+                       END;
+
+                       UpdateLineColour();
+                     END;
+
+    OnModifyRecord=BEGIN
+                     UndoEnable_G := TRUE;
+                     RedoEnable_G := FALSE;
+                     Changed := TRUE;
+                   END;
+
+    OnAfterGetCurrRecord=VAR
+                           PlanFunctions_LC@5079200 : Codeunit 5138647;
+                         BEGIN
+                           xRec := Rec;
+
+                           PlanFunctions_LC.GetDescriptionArray(Rec, PlanDoc_GT, DescrArray_G, DescrOptions_G, LineInformation_G);
+
+                           SetRefCaptions();   //### Vgl.-Captions anpassen
+                           ShowDim();
+                           CalculateSummary(Rec);
+
+                           GetFixed();
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300297;1 ;ActionGroup;
+                      Name=PlanMenu;
+                      CaptionML=[DEU=Planung;
+                                 ENU=Planning] }
+      { 1117300300;2 ;Action    ;
+                      Name=ShowCard;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 PAGE.RUN(5138652, Rec);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300070;1 ;Action    ;
+                      Name=LevelUp;
+                      Ellipsis=No;
+                      CaptionML=[DEU=Ebene hoch;
+                                 ENU=Level up];
+                      ToolTipML=[DEU=Ebene hoch;
+                                 ENU=Level Up];
+                      Promoted=Yes;
+                      Enabled=LevelUpEnable_G;
+                      PromotedIsBig=Yes;
+                      Image=MoveUp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChangeLevel(1);
+                               END;
+                                }
+      { 1117300072;1 ;Action    ;
+                      Name=LevelDown;
+                      CaptionML=[DEU=Ebene runter;
+                                 ENU=Level down];
+                      ToolTipML=[DEU=Ebene runter;
+                                 ENU=Level Down];
+                      Promoted=Yes;
+                      Enabled=LevelDownEnable_G;
+                      PromotedIsBig=Yes;
+                      Image=MoveDown;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChangeLevel(-1);
+                               END;
+                                }
+      { 1117300253;1 ;Action    ;
+                      Name=ShowDateLevel;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Datumsebene anzeigen;
+                                 ENU=Show Date Level];
+                      Promoted=Yes;
+                      Enabled=DocHasDateLevel_G;
+                      PromotedIsBig=Yes;
+                      Image=Calendar;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChangeDateLevel();
+                               END;
+                                }
+      { 1117300077;1 ;Action    ;
+                      Name=ChangeFilters;
+                      ShortCutKey=Ctrl+E;
+                      CaptionML=[DEU=Filter ändern;
+                                 ENU=Edit Filters];
+                      Promoted=Yes;
+                      Enabled=PrevNextEnabled_G;
+                      PromotedIsBig=Yes;
+                      Image=EditFilter;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EditFilters();
+                               END;
+                                }
+      { 1117300076;1 ;Action    ;
+                      Name=Previous;
+                      CaptionML=[DEU=&Vorherige(r);
+                                 ENU=&Previous];
+                      Promoted=Yes;
+                      Enabled=PrevNextEnabled_G;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 QuickAccessFilter(-1);
+                               END;
+                                }
+      { 1117300075;1 ;Action    ;
+                      Name=Next;
+                      CaptionML=[DEU=&Nächste(r);
+                                 ENU=&Next];
+                      Promoted=Yes;
+                      Enabled=PrevNextEnabled_G;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 QuickAccessFilter(1);
+                               END;
+                                }
+      { 5079206 ;1   ;Action    ;
+                      Name=DefaultSorting;
+                      CaptionML=DEU=Standardsortierung;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetPriorities;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetDefaultSorting();
+                               END;
+                                }
+      { 1117300294;1 ;ActionGroup;
+                      Name=FunctionMenu;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1117300313;2 ;Action    ;
+                      Name=TopDown;
+                      ShortCutKey=Ctrl+T;
+                      CaptionML=[DEU=Top-Down;
+                                 ENU=Top Down];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExplodeBOM;
+                      OnAction=BEGIN
+                                 CalcTopDown();
+                               END;
+                                }
+      { 1117300314;2 ;Action    ;
+                      Name=Layout;
+                      CaptionML=[DEU=Layout;
+                                 ENU=Layout];
+                      Image=SetupColumns;
+                      OnAction=BEGIN
+                                 ChangeLayout();
+                               END;
+                                }
+      { 1117300001;2 ;Action    ;
+                      Name=Print;
+                      CaptionML=[DEU=Planzahlen Drucken;
+                                 ENU=Print Planning Data];
+                      Enabled=false;
+                      Image=PrintDocument;
+                      OnAction=BEGIN
+                                 //Umsatzplanung_LR.SetDocNo("Planning Document No.");
+                                 //Umsatzplanung_LR.RUNMODAL();
+                                 //CLEAR(Umsatzplanung_LR);
+                               END;
+                                }
+      { 1117300326;2 ;Action    ;
+                      Name=CalcReferenceValues;
+                      ShortCutKey=Ctrl+G;
+                      CaptionML=[DEU=Vergleichswerte ermitteln;
+                                 ENU=Calculate Reference Values];
+                      Image=Statistics;
+                      OnAction=BEGIN
+                                 GetReferenceValues();
+                               END;
+                                }
+      { 5079205 ;2   ;Action    ;
+                      Name=CopyValuesInDocument;
+                      CaptionML=[DEU=Planzahlen kopieren;
+                                 ENU=Copy planning values];
+                      Image=CopyBudget;
+                      OnAction=BEGIN
+                                 CopyPlanningValuesWithinDocument();
+                               END;
+                                }
+      { 1117300066;2 ;Action    ;
+                      Name=ImportPlanningValues;
+                      ShortCutKey=Ctrl+B;
+                      CaptionML=[DEU=Planzahlen importieren...;
+                                 ENU=Import Planning Values from Document ...];
+                      Enabled=false;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 ImportPlanningValues();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5079203;1;Group     ;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 1117300069;2;Field  ;
+                Width=1200;
+                CaptionML=[DEU=Ebene;
+                           ENU=Level:];
+                SourceExpr=LevelText_G;
+                Editable=FALSE }
+
+    { 1117300068;2;Field  ;
+                Width=5000;
+                AssistEdit=No;
+                CaptionML=[DEU=Filter;
+                           ENU=Filters:];
+                SourceExpr=FilterText_G;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               date_var@1117300001 : Date;
+                             BEGIN
+                             END;
+                              }
+
+    { 1117300002;2;Field  ;
+                CaptionML=[DEU=Berechnung;
+                           ENU=Calculate];
+                SourceExpr=FixedBlock_G;
+                OnValidate=BEGIN
+                             SetFixed();
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                Name=DistributionType;
+                CaptionML=DEU=Verteilung nach;
+                OptionCaptionML=[DEU=Vergleichswerte,Planwerte,Gleichverteilung,Prozent;
+                                 ENU=Reference Values,Planning Values,Equal,Percent];
+                SourceExpr=DistributionType_G;
+                OnValidate=BEGIN
+                             PlanDoc_GT.GET(PlanDoc_GT."No.");
+                             PlanDoc_GT."Distribution Type" := DistributionType_G;
+                             PlanDoc_GT.MODIFY;
+                           END;
+                            }
+
+    { 5079209;1;Group     ;
+                Name=LineInfo;
+                CaptionML=[DEU=Zeileninformation;
+                           ENU=Line information];
+                Visible=false;
+                GroupType=GridLayout }
+
+    { 5079210;2;Field     ;
+                Name=LineInformation;
+                CaptionML=[DEU=Zeileninformation;
+                           ENU=Line information];
+                SourceExpr=LineInformation_G;
+                Visible=false;
+                Editable=FALSE }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Fixed;
+                OnValidate=BEGIN
+                             SetLineFixed();
+                           END;
+                            }
+
+    { 1117300064;2;Field  ;
+                SourceExpr=Date;
+                Visible=ShowDate_G;
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                CaptionML=[DEU=Monat;
+                           ENU=Month];
+                SourceExpr=DateDescription_G;
+                Visible=ShowDateDescription_G;
+                Editable=false }
+
+    { 1117300062;2;Field  ;
+                Name=I1;
+                SourceExpr=DescrArray_G[1];
+                CaptionClass=IndexCaption_G[1];
+                Visible=I1Visible_G;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                Name=I2;
+                SourceExpr=DescrArray_G[2];
+                CaptionClass=IndexCaption_G[2];
+                Visible=I2Visible_G;
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                Name=I3;
+                SourceExpr=DescrArray_G[3];
+                CaptionClass=IndexCaption_G[3];
+                Visible=I3Visible_G;
+                Editable=FALSE }
+
+    { 1117300007;2;Field  ;
+                Name=I4;
+                SourceExpr=DescrArray_G[4];
+                CaptionClass=IndexCaption_G[4];
+                Visible=I4Visible_G;
+                Editable=FALSE }
+
+    { 1117300009;2;Field  ;
+                Name=I5;
+                SourceExpr=DescrArray_G[5];
+                CaptionClass=IndexCaption_G[5];
+                Visible=I5Visible_G;
+                Editable=FALSE }
+
+    { 1117300011;2;Field  ;
+                Name=I6;
+                SourceExpr=DescrArray_G[6];
+                CaptionClass=IndexCaption_G[6];
+                Visible=I6Visible_G;
+                Editable=FALSE }
+
+    { 1117300164;2;Field  ;
+                CaptionML=[DEU=VK Vorjahr;
+                           ENU=Sales Prev. Year];
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Amount";
+                Visible=Visible042_G;
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                CaptionML=[DEU=%-Anteil Vorjahr;
+                           ENU=Ref. Sales Percentage];
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Sales Percentage";
+                Visible=Visible083_G;
+                Editable=false }
+
+    { 1117300236;2;Field  ;
+                CaptionML=[DEU=Kalk. Vorjahr %;
+                           ENU=Calc. Prev. Year %];
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Calc. Sales %";
+                Visible=Visible075_G;
+                Editable=FALSE }
+
+    { 1117300202;2;Field  ;
+                CaptionML=[DEU=EK Vorjahr;
+                           ENU=Purchase Previous Year];
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Cost of Sales";
+                Visible=Visible059_G;
+                Editable=FALSE }
+
+    { 1117300082;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Amount";
+                Visible=Visible003_G;
+                Editable=Editable027_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 5079208;2;Field     ;
+                CaptionML=[DEU=%-Anteil Plan;
+                           ENU=Plan Sales Percentage];
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Sales Percentage";
+                Visible=Visible084_G;
+                Editable=Editable027_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300154;2;Field  ;
+                CaptionML=[DEU=Kalk. Plan %;
+                           ENU=Calc. Plan %];
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Calc. Sales %";
+                Visible=Visible037_G;
+                Editable=Editable037_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300120;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Cost of Sales";
+                Visible=Visible021_G;
+                Editable=Editable033_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300084;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Sal. Am. Difference %";
+                Visible=Visible082_G;
+                Editable=Editable025_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300168;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sal. Am. incl. Discount";
+                CaptionClass=CaptionArray_G[3];
+                Visible=Visible043_G;
+                Editable=FALSE }
+
+    { 1117300086;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sal. Am. incl. Discount";
+                Visible=Visible004_G;
+                Editable=Editable026_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300170;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Discount";
+                CaptionClass=CaptionArray_G[4];
+                Visible=Visible044_G;
+                Editable=FALSE }
+
+    { 1117300088;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Discount";
+                Visible=Visible005_G;
+                Editable=Editable023_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300172;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Sales Discount %";
+                CaptionClass=CaptionArray_G[5];
+                Visible=Visible045_G;
+                Editable=FALSE }
+
+    { 1117300090;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Sales Discount %";
+                Visible=Visible006_G;
+                Editable=Editable024_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300174;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Init. Inv.";
+                CaptionClass=CaptionArray_G[6];
+                Visible=Visible046_G;
+                Editable=FALSE }
+
+    { 1117300092;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Init. Inv.";
+                Visible=Visible007_G;
+                Editable=Editable020_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300176;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Closing Inv.";
+                CaptionClass=CaptionArray_G[7];
+                Visible=Visible047_G;
+                Editable=FALSE }
+
+    { 1117300094;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Closing Inv.";
+                Visible=Visible008_G;
+                Editable=Editable019_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300178;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Inv. Change";
+                CaptionClass=CaptionArray_G[8];
+                Visible=Visible048_G;
+                Editable=FALSE }
+
+    { 1117300096;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Inv. Change";
+                Visible=Visible009_G;
+                Editable=Editable018_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300180;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Gross Sales Pr. Reduction";
+                CaptionClass=CaptionArray_G[9];
+                Visible=Visible049_G;
+                Editable=FALSE }
+
+    { 1117300098;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Gross Sales Pr. Reduction";
+                Visible=Visible010_G;
+                Editable=Editable021_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300182;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Am. Purchase";
+                CaptionClass=CaptionArray_G[11];
+                Visible=Visible050_G;
+                Editable=FALSE }
+
+    { 1117300100;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Am. Purchase";
+                Visible=Visible011_G;
+                Editable=Editable022_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300184;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Sales Avg. Inv.";
+                CaptionClass=CaptionArray_G[12];
+                Visible=Visible051_G;
+                Editable=FALSE }
+
+    { 1117300102;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Sales Avg. Inv.";
+                Visible=Visible012_G;
+                Editable=Editable028_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300186;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Qty. Sale";
+                CaptionClass=CaptionArray_G[13];
+                Visible=Visible052_G;
+                Editable=FALSE }
+
+    { 1117300104;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Qty. Sale";
+                Visible=Visible013_G;
+                Editable=Editable002_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300106;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Qty. Sale Diff. %";
+                Visible=Visible014_G;
+                Editable=Editable001_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300190;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Qty. Init. Inv.";
+                CaptionClass=CaptionArray_G[15];
+                Visible=Visible053_G;
+                Editable=FALSE }
+
+    { 1117300108;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Qty. Init. Inv.";
+                Visible=Visible015_G;
+                Editable=Editable004_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300192;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Qty. Closing Inv.";
+                CaptionClass=CaptionArray_G[16];
+                Visible=Visible054_G;
+                Editable=FALSE }
+
+    { 1117300110;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Qty. Closing Inv.";
+                Visible=Visible016_G;
+                Editable=Editable005_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300194;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Qty. Inv. Change";
+                CaptionClass=CaptionArray_G[17];
+                Visible=Visible055_G;
+                Editable=FALSE }
+
+    { 1117300112;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Qty. Inv. Change";
+                Visible=Visible017_G;
+                Editable=Editable006_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300196;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Qty. Closing Inv. %";
+                CaptionClass=CaptionArray_G[18];
+                Visible=Visible056_G;
+                Editable=FALSE }
+
+    { 1117300114;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Qty. Closing Inv. %";
+                Visible=Visible018_G;
+                Editable=Editable007_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300198;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Qty. Purchase";
+                CaptionClass=CaptionArray_G[19];
+                Visible=Visible057_G;
+                Editable=FALSE }
+
+    { 1117300116;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Qty. Purchase";
+                Visible=Visible019_G;
+                Editable=Editable003_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300200;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Qty. Avg. Inv.";
+                CaptionClass=CaptionArray_G[20];
+                Visible=Visible058_G;
+                Editable=FALSE }
+
+    { 1117300118;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Qty. Avg. Inv.";
+                Visible=Visible020_G;
+                Editable=Editable008_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300122;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Plan Cost of Sales %";
+                Visible=Visible002_G;
+                Editable=Editable034_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300206;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Cost Init. Inv.";
+                CaptionClass=CaptionArray_G[23];
+                Visible=Visible060_G;
+                Editable=FALSE }
+
+    { 1117300124;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Cost Init. Inv.";
+                Visible=Visible022_G;
+                Editable=Editable029_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300208;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Cost Closing Inv.";
+                CaptionClass=CaptionArray_G[24];
+                Visible=Visible061_G;
+                Editable=FALSE }
+
+    { 1117300126;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Cost Closing Inv.";
+                Visible=Visible023_G;
+                Editable=Editable030_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300210;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Cost Inv. Change";
+                CaptionClass=CaptionArray_G[25];
+                Visible=Visible062_G;
+                Editable=FALSE }
+
+    { 1117300128;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Cost Inv. Change";
+                Visible=Visible024_G;
+                Editable=Editable031_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300212;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Cost Am. Purchase";
+                CaptionClass=CaptionArray_G[26];
+                Visible=Visible063_G;
+                Editable=FALSE }
+
+    { 1117300130;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Cost Am. Purchase";
+                Visible=Visible025_G;
+                Editable=Editable032_G;
+                StyleExpr=LineChangedStyle_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE();
+                             UpdateLineColour();
+                           END;
+                            }
+
+    { 1117300214;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Ref. Cost Avg. Inv.";
+                CaptionClass=CaptionArray_G[27];
+                Visible=Visible064_G;
+                Editable=FALSE }
+
+    { 1117300132;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Plan Cost Avg. Inv.";
+                Visible=Visible026_G;
+                Editable=Editable035_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300216;2;Field  ;
+                DecimalPlaces=2:2;
+                SourceExpr="Ref. S.Price Sales";
+                CaptionClass=CaptionArray_G[28];
+                Visible=Visible065_G;
+                Editable=FALSE }
+
+    { 1117300134;2;Field  ;
+                SourceExpr="Plan S.Price Sales";
+                Visible=Visible027_G;
+                Editable=Editable009_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300218;2;Field  ;
+                SourceExpr="Ref. S.Price incl. Discount";
+                CaptionClass=CaptionArray_G[29];
+                Visible=Visible066_G;
+                Editable=FALSE }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="Plan S.Price incl. Discount";
+                Visible=Visible028_G;
+                Editable=Editable010_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300220;2;Field  ;
+                SourceExpr="Ref. S.Price Purchase";
+                CaptionClass=CaptionArray_G[30];
+                Visible=Visible067_G;
+                Editable=FALSE }
+
+    { 1117300138;2;Field  ;
+                SourceExpr="Plan S.Price Purchase";
+                Visible=Visible029_G;
+                Editable=Editable011_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300222;2;Field  ;
+                SourceExpr="Ref. S.Price Init. Inv.";
+                CaptionClass=CaptionArray_G[31];
+                Visible=Visible068_G;
+                Editable=FALSE }
+
+    { 1117300140;2;Field  ;
+                SourceExpr="Plan S.Price Init. Inv.";
+                Visible=Visible030_G;
+                Editable=Editable012_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300224;2;Field  ;
+                SourceExpr="Ref. S.Price Closing Inv.";
+                CaptionClass=CaptionArray_G[32];
+                Visible=Visible069_G;
+                Editable=FALSE }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="Plan S.Price Closing Inv.";
+                Visible=Visible031_G;
+                Editable=Editable013_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300226;2;Field  ;
+                SourceExpr="Ref. P.Price Sales";
+                CaptionClass=CaptionArray_G[33];
+                Visible=Visible070_G;
+                Editable=FALSE }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="Plan P.Price Sales";
+                Visible=Visible032_G;
+                Editable=Editable017_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300228;2;Field  ;
+                SourceExpr="Ref. P.Price Purchase";
+                CaptionClass=CaptionArray_G[34];
+                Visible=Visible071_G;
+                Editable=FALSE }
+
+    { 1117300146;2;Field  ;
+                SourceExpr="Plan P.Price Purchase";
+                Visible=Visible033_G;
+                Editable=Editable016_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300230;2;Field  ;
+                SourceExpr="Ref. P.Price Init. Inv.";
+                CaptionClass=CaptionArray_G[35];
+                Visible=Visible072_G;
+                Editable=FALSE }
+
+    { 1117300148;2;Field  ;
+                SourceExpr="Plan P.Price Init. Inv.";
+                Visible=Visible034_G;
+                Editable=Editable014_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300232;2;Field  ;
+                SourceExpr="Ref. P.Price Closing Inv.";
+                CaptionClass=CaptionArray_G[36];
+                Visible=Visible073_G;
+                Editable=FALSE }
+
+    { 1117300150;2;Field  ;
+                SourceExpr="Plan P.Price Closing Inv.";
+                Visible=Visible035_G;
+                Editable=Editable015_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300234;2;Field  ;
+                SourceExpr="Ref. Inv. Turnover";
+                CaptionClass=CaptionArray_G[37];
+                Visible=Visible074_G;
+                Editable=FALSE }
+
+    { 1117300152;2;Field  ;
+                SourceExpr="Plan Inv. Turnover";
+                Visible=Visible036_G }
+
+    { 1117300238;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Calc. Sales incl. Disc. %";
+                CaptionClass=CaptionArray_G[39];
+                Visible=Visible076_G;
+                Editable=FALSE }
+
+    { 1117300156;2;Field  ;
+                DecimalPlaces=0:2;
+                SourceExpr="Plan Calc. Sales incl. Disc. %";
+                Visible=Visible038_G;
+                Editable=Editable036_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300240;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Calc. Purchase %";
+                CaptionClass=CaptionArray_G[40];
+                Visible=Visible077_G;
+                Editable=FALSE }
+
+    { 1117300158;2;Field  ;
+                DecimalPlaces=0:2;
+                SourceExpr="Plan Calc. Purchase %";
+                Visible=Visible039_G;
+                Editable=Editable039_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300242;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Calc. Init. Inv. %";
+                CaptionClass=CaptionArray_G[41];
+                Visible=Visible078_G;
+                Editable=FALSE }
+
+    { 1117300160;2;Field  ;
+                DecimalPlaces=0:2;
+                SourceExpr="Plan Calc. Init. Inv. %";
+                Visible=Visible040_G;
+                Editable=Editable038_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 1117300244;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Ref. Calc. Closing Inv. %";
+                CaptionClass=CaptionArray_G[42];
+                Visible=Visible079_G;
+                Editable=FALSE }
+
+    { 1117300162;2;Field  ;
+                DecimalPlaces=0:2;
+                SourceExpr="Plan Calc. Closing Inv. %";
+                Visible=Visible041_G;
+                Editable=Editable040_G;
+                StyleExpr=LineChangedStyle_G }
+
+    { 5079201;1;Group     ;
+                CaptionML=[DEU=Gesamt;
+                           ENU=Total];
+                GroupType=Group }
+
+    { 5079202;2;Part      ;
+                Name=TotalSubform;
+                PagePartID=Page5138659;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PlanDoc_GT@5079201 : Record 5138642;
+      Date_GTT@5079216 : TEMPORARY Record 2000000007;
+      PlanDocFilterMgmt_GC@1117300030 : Codeunit 5138634;
+      IndexCaption_G@1117300002 : ARRAY [6] OF Text[50];
+      CaptionArray_G@1117300038 : ARRAY [50] OF Text[50];
+      IndexLevel_G@1117300031 : Integer;
+      FilterText_G@1117300014 : Text;
+      LevelText_G@1117300015 : Text;
+      IndexTextArray_G@5079203 : ARRAY [10] OF Text;
+      IndexFilterArray_G@5079202 : ARRAY [10] OF Text;
+      DateFilterActivated_G@1117300019 : Boolean;
+      DateFilter_G@1117300018 : Text;
+      QuickAccess_G@1117300045 : ' ,Date,Index1,Index2,Index3,Index4,Index5,Index6';
+      FixedBlock_G@1117300061 : 'Wertplanung (VK fix),Wertplanung (EK fix),Wertplanung (Kalk. fix),Mengenplanung (Werte fix),Mengenplanung (Preise fix)';
+      DescrArray_G@5079211 : ARRAY [6] OF Text;
+      DescrOptions_G@5079212 : ARRAY [6] OF 'Code,Description,Both';
+      PrevNextEnabled_G@5079214 : Boolean;
+      DocHasDateLevel_G@5079215 : Boolean;
+      ShowDate_G@5079205 : Boolean;
+      ShowDateDescription_G@5079204 : Boolean;
+      DateDescription_G@5079217 : Text;
+      LineChangedStyle_G@5079218 : Text;
+      DistributionType_G@5079221 : 'RefValues,PlanValues';
+      "------ PAGE -----------------------------------------------"@5079200 : Integer;
+      FixedEditable_G@5079213 : Boolean;
+      UndoEnable_G@19071163 : Boolean INDATASET;
+      RedoEnable_G@19014139 : Boolean INDATASET;
+      LevelUpEnable_G@19008742 : Boolean INDATASET;
+      LevelDownEnable_G@19009963 : Boolean INDATASET;
+      Visible001_G@19067449 : Boolean INDATASET;
+      Visible002_G@19059049 : Boolean INDATASET;
+      Visible003_G@19005116 : Boolean INDATASET;
+      Visible004_G@19002185 : Boolean INDATASET;
+      Visible005_G@19013959 : Boolean INDATASET;
+      Visible006_G@19066568 : Boolean INDATASET;
+      Visible007_G@19021410 : Boolean INDATASET;
+      Visible008_G@19045007 : Boolean INDATASET;
+      Visible009_G@19056912 : Boolean INDATASET;
+      Visible010_G@19048500 : Boolean INDATASET;
+      Visible011_G@19066909 : Boolean INDATASET;
+      Visible012_G@19013259 : Boolean INDATASET;
+      Visible013_G@19024412 : Boolean INDATASET;
+      Visible014_G@19075172 : Boolean INDATASET;
+      Visible015_G@19072514 : Boolean INDATASET;
+      Visible016_G@19076975 : Boolean INDATASET;
+      Visible017_G@19035704 : Boolean INDATASET;
+      Visible018_G@19060588 : Boolean INDATASET;
+      Visible019_G@19062225 : Boolean INDATASET;
+      Visible020_G@19011632 : Boolean INDATASET;
+      Visible021_G@19031961 : Boolean INDATASET;
+      Visible022_G@19028517 : Boolean INDATASET;
+      Visible023_G@19029188 : Boolean INDATASET;
+      Visible024_G@19038984 : Boolean INDATASET;
+      Visible025_G@19035844 : Boolean INDATASET;
+      Visible026_G@19045137 : Boolean INDATASET;
+      Visible027_G@19040923 : Boolean INDATASET;
+      Visible028_G@19066283 : Boolean INDATASET;
+      Visible029_G@19019536 : Boolean INDATASET;
+      Visible030_G@19009458 : Boolean INDATASET;
+      Visible031_G@19029806 : Boolean INDATASET;
+      Visible032_G@19058138 : Boolean INDATASET;
+      Visible033_G@19068226 : Boolean INDATASET;
+      Visible034_G@19064075 : Boolean INDATASET;
+      Visible035_G@19020387 : Boolean INDATASET;
+      Visible036_G@19044382 : Boolean INDATASET;
+      Visible037_G@19028471 : Boolean INDATASET;
+      Visible038_G@19024166 : Boolean INDATASET;
+      Visible039_G@19063675 : Boolean INDATASET;
+      Visible040_G@19041237 : Boolean INDATASET;
+      Visible041_G@19040814 : Boolean INDATASET;
+      Visible042_G@19001247 : Boolean INDATASET;
+      Visible043_G@19072265 : Boolean INDATASET;
+      Visible044_G@19046087 : Boolean INDATASET;
+      Visible045_G@19024650 : Boolean INDATASET;
+      Visible046_G@19030968 : Boolean INDATASET;
+      Visible047_G@19057625 : Boolean INDATASET;
+      Visible048_G@19076264 : Boolean INDATASET;
+      Visible049_G@19043979 : Boolean INDATASET;
+      Visible050_G@19064016 : Boolean INDATASET;
+      Visible051_G@19060758 : Boolean INDATASET;
+      Visible052_G@19045023 : Boolean INDATASET;
+      Visible053_G@19015702 : Boolean INDATASET;
+      Visible054_G@19013768 : Boolean INDATASET;
+      Visible055_G@19041564 : Boolean INDATASET;
+      Visible056_G@19027943 : Boolean INDATASET;
+      Visible057_G@19003516 : Boolean INDATASET;
+      Visible058_G@19053464 : Boolean INDATASET;
+      Visible059_G@19015258 : Boolean INDATASET;
+      Visible060_G@19038961 : Boolean INDATASET;
+      Visible061_G@19070737 : Boolean INDATASET;
+      Visible062_G@19061425 : Boolean INDATASET;
+      Visible063_G@19075929 : Boolean INDATASET;
+      Visible064_G@19055255 : Boolean INDATASET;
+      Visible065_G@19021264 : Boolean INDATASET;
+      Visible066_G@19035850 : Boolean INDATASET;
+      Visible067_G@19028659 : Boolean INDATASET;
+      Visible068_G@19033763 : Boolean INDATASET;
+      Visible069_G@19030678 : Boolean INDATASET;
+      Visible070_G@19065195 : Boolean INDATASET;
+      Visible071_G@19076140 : Boolean INDATASET;
+      Visible072_G@19004606 : Boolean INDATASET;
+      Visible073_G@19035156 : Boolean INDATASET;
+      Visible074_G@19033440 : Boolean INDATASET;
+      Visible075_G@19062667 : Boolean INDATASET;
+      Visible076_G@19029298 : Boolean INDATASET;
+      Visible077_G@19066492 : Boolean INDATASET;
+      Visible078_G@19064006 : Boolean INDATASET;
+      Visible079_G@19055353 : Boolean INDATASET;
+      Visible080_G@19007369 : Boolean INDATASET;
+      Visible081_G@19031671 : Boolean INDATASET;
+      Visible082_G@5079206 : Boolean;
+      Visible083_G@5079222 : Boolean;
+      Visible084_G@5079223 : Boolean;
+      I1Visible_G@5079220 : Boolean INDATASET;
+      I2Visible_G@5079219 : Boolean INDATASET;
+      I3Visible_G@5079210 : Boolean INDATASET;
+      I4Visible_G@5079209 : Boolean INDATASET;
+      I5Visible_G@5079208 : Boolean INDATASET;
+      I6Visible_G@5079207 : Boolean INDATASET;
+      Editable001_G@19073509 : Boolean INDATASET;
+      Editable002_G@19054324 : Boolean INDATASET;
+      Editable003_G@19028718 : Boolean INDATASET;
+      Editable004_G@19027946 : Boolean INDATASET;
+      Editable005_G@19000786 : Boolean INDATASET;
+      Editable006_G@19003277 : Boolean INDATASET;
+      Editable007_G@19023731 : Boolean INDATASET;
+      Editable008_G@19025565 : Boolean INDATASET;
+      Editable009_G@19051160 : Boolean INDATASET;
+      Editable010_G@19006698 : Boolean INDATASET;
+      Editable011_G@19016583 : Boolean INDATASET;
+      Editable012_G@19001047 : Boolean INDATASET;
+      Editable013_G@19008829 : Boolean INDATASET;
+      Editable014_G@19001154 : Boolean INDATASET;
+      Editable015_G@19000528 : Boolean INDATASET;
+      Editable016_G@19029013 : Boolean INDATASET;
+      Editable017_G@19071269 : Boolean INDATASET;
+      Editable018_G@19074317 : Boolean INDATASET;
+      Editable019_G@19002845 : Boolean INDATASET;
+      Editable020_G@19072173 : Boolean INDATASET;
+      Editable021_G@19044776 : Boolean INDATASET;
+      Editable022_G@19017993 : Boolean INDATASET;
+      Editable023_G@19034514 : Boolean INDATASET;
+      Editable024_G@19049827 : Boolean INDATASET;
+      Editable025_G@19027295 : Boolean INDATASET;
+      Editable026_G@19066302 : Boolean INDATASET;
+      Editable027_G@19011611 : Boolean INDATASET;
+      Editable028_G@19002819 : Boolean INDATASET;
+      Editable029_G@19055859 : Boolean INDATASET;
+      Editable030_G@19014662 : Boolean INDATASET;
+      Editable031_G@19046200 : Boolean INDATASET;
+      Editable032_G@19069105 : Boolean INDATASET;
+      Editable033_G@19038620 : Boolean INDATASET;
+      Editable034_G@19044856 : Boolean INDATASET;
+      Editable035_G@19060794 : Boolean INDATASET;
+      Editable036_G@19033781 : Boolean INDATASET;
+      Editable037_G@19063236 : Boolean INDATASET;
+      Editable038_G@19058269 : Boolean INDATASET;
+      Editable039_G@19006434 : Boolean INDATASET;
+      Editable040_G@19027571 : Boolean INDATASET;
+      Editable041_G@19043452 : Boolean INDATASET;
+      Editable042_G@19042821 : Boolean INDATASET;
+      LineInformation_G@5079224 : Text;
+      LineInfoVisible_G@5079225 : Boolean;
+      BaseCaption_G@5079226 : Text;
+
+    PROCEDURE UpdateLayout@1117300000(PlanDocLevel_PT@1117300000 : Record 5138643);
+    VAR
+      PlanDoc_LT@1117300001 : Record 5138642;
+      PlanSetup_LT@1117300002 : Record 5138637;
+      PlanType_LT@1117300004 : Record 5138648;
+    BEGIN
+      FILTERGROUP := 2;
+      PlanDoc_LT.GET(GETFILTER("Planning Document No."));
+      FILTERGROUP := 0;
+
+      I1Visible_G := PlanDocLevel_PT."Index Code 1" <> '';
+      I2Visible_G := PlanDocLevel_PT."Index Code 2" <> '';
+      I3Visible_G := PlanDocLevel_PT."Index Code 3" <> '';
+      I4Visible_G := PlanDocLevel_PT."Index Code 4" <> '';
+      I5Visible_G := PlanDocLevel_PT."Index Code 5" <> '';
+      I6Visible_G := PlanDocLevel_PT."Index Code 6" <> '';
+
+      Visible001_G := FALSE;    //"Vgl. VK Umsatz Entw. %Visible" := FALSE;
+      Visible002_G := FALSE;
+
+      IF NOT PlanDoc_LT."Use Global Layout" THEN BEGIN
+        Visible003_G := PlanDocLevel_PT."Plan Sales Amount";
+        Visible004_G := PlanDocLevel_PT."Plan Sal. Am. incl. Discount";
+        Visible005_G := PlanDocLevel_PT."Plan Sales Discount";
+        Visible006_G := PlanDocLevel_PT."Plan Sales Discount %";
+        Visible007_G := PlanDocLevel_PT."Plan Sales Init. Inv.";
+        Visible008_G := PlanDocLevel_PT."Plan Sales Closing Inv.";
+        Visible009_G := PlanDocLevel_PT."Plan Sales Inv. Change";
+        Visible010_G := PlanDocLevel_PT."Plan Gross Sales Pr. Reduction";
+        Visible011_G := PlanDocLevel_PT."Plan Sales Am. Purchase";
+        Visible012_G := PlanDocLevel_PT."Plan Sales Avg. Inv.";
+        Visible013_G := PlanDocLevel_PT."Plan Qty. Sale";
+        Visible014_G := PlanDocLevel_PT."Plan Qty. Sale Diff. %";
+        Visible015_G := PlanDocLevel_PT."Plan Qty. Init. Inv.";
+        Visible016_G := PlanDocLevel_PT."Plan Qty. Closing Inv.";
+        Visible017_G := PlanDocLevel_PT."Plan Qty. Inv. Change";
+        Visible018_G := PlanDocLevel_PT."Plan Qty. Closing Inv. %";
+        Visible019_G := PlanDocLevel_PT."Plan Qty. Purchase";
+        Visible020_G := PlanDocLevel_PT."Plan Qty. Avg. Inv.";
+        Visible021_G := PlanDocLevel_PT."Plan Cost of Sales";
+        Visible022_G := PlanDocLevel_PT."Plan Cost Init. Inv.";
+        Visible023_G := PlanDocLevel_PT."Plan Cost Closing Inv.";
+        Visible024_G := PlanDocLevel_PT."Plan Cost Inv. Change";
+        Visible025_G := PlanDocLevel_PT."Plan Cost Am. Purchase";
+        Visible026_G := PlanDocLevel_PT."Plan Cost Avg. Inv.";
+        Visible027_G := PlanDocLevel_PT."Plan S.Price Sales";
+        Visible028_G := PlanDocLevel_PT."Plan S.Price incl. Discount";
+        Visible029_G := PlanDocLevel_PT."Plan S.Price Purchase";
+        Visible030_G := PlanDocLevel_PT."Plan S.Price Init. Inv.";
+        Visible031_G := PlanDocLevel_PT."Plan S.Price Closing Inv.";
+        Visible032_G := PlanDocLevel_PT."Plan P.Price Sales";
+        Visible033_G := PlanDocLevel_PT."Plan P.Price Purchase";
+        Visible034_G := PlanDocLevel_PT."Plan P.Price Init. Inv.";
+        Visible035_G := PlanDocLevel_PT."Plan P.Price Closing Inv.";
+        Visible036_G := PlanDocLevel_PT."Plan Inv. Turnover";
+        Visible037_G := PlanDocLevel_PT."Plan Calc. Sales %";
+        Visible038_G := PlanDocLevel_PT."Plan Calc. Sales incl. Disc. %";
+        Visible039_G := PlanDocLevel_PT."Plan Calc. Purchase %";
+        Visible040_G := PlanDocLevel_PT."Plan Calc. Init. Inv. %";
+        Visible041_G := PlanDocLevel_PT."Plan Calc. Closing Inv. %";
+        Visible042_G := PlanDocLevel_PT."Ref. Sales Amount";
+        Visible043_G := PlanDocLevel_PT."Ref. Sal. Am. incl. Discount";
+        Visible044_G := PlanDocLevel_PT."Ref. Sales Discount";
+        Visible045_G := PlanDocLevel_PT."Ref. Sales Discount %";
+        Visible046_G := PlanDocLevel_PT."Ref. Sales Init. Inv.";
+        Visible047_G := PlanDocLevel_PT."Ref. Sales Closing Inv.";
+        Visible048_G := PlanDocLevel_PT."Ref. Sales Inv. Change";
+        Visible049_G := PlanDocLevel_PT."Ref. Gross Sales Pr. Reduction";
+        Visible050_G := PlanDocLevel_PT."Ref. Sales Am. Purchase";
+        Visible051_G := PlanDocLevel_PT."Ref. Sales Avg. Inv.";
+        Visible052_G := PlanDocLevel_PT."Ref. Qty. Sale";
+        Visible053_G := PlanDocLevel_PT."Ref. Qty. Init. Inv.";
+        Visible054_G := PlanDocLevel_PT."Ref. Qty. Closing Inv.";
+        Visible055_G := PlanDocLevel_PT."Ref. Qty. Inv. Change";
+        Visible056_G := PlanDocLevel_PT."Ref. Qty. Closing Inv. %";
+        Visible057_G := PlanDocLevel_PT."Ref. Qty. Purchase";
+        Visible058_G := PlanDocLevel_PT."Ref. Qty. Avg. Inv.";
+        Visible059_G := PlanDocLevel_PT."Ref. Cost of Sales";
+        Visible060_G := PlanDocLevel_PT."Ref. Cost Init. Inv.";
+        Visible061_G := PlanDocLevel_PT."Ref. Cost Closing Inv.";
+        Visible062_G := PlanDocLevel_PT."Ref. Cost Inv. Change";
+        Visible063_G := PlanDocLevel_PT."Ref. Cost Val. Purchase";
+        Visible064_G := PlanDocLevel_PT."Ref. Cost Avg. Inv.";
+        Visible065_G := PlanDocLevel_PT."Ref. S.Price Sales";
+        Visible066_G := PlanDocLevel_PT."Ref. S.Price incl. Discount";
+        Visible067_G := PlanDocLevel_PT."Ref. S.Price Purchase";
+        Visible068_G := PlanDocLevel_PT."Ref. S.Price Init. Inv.";
+        Visible069_G := PlanDocLevel_PT."Ref. S.Price Closing Inv.";
+        Visible070_G := PlanDocLevel_PT."Ref. P.Price Sales";
+        Visible071_G := PlanDocLevel_PT."Ref. P.Price Purchase";
+        Visible072_G := PlanDocLevel_PT."Ref. P.Price Init. Inv.";
+        Visible073_G := PlanDocLevel_PT."Ref. P.Price Closing Inv.";
+        Visible074_G := PlanDocLevel_PT."Ref. Inv. Turnover";
+        Visible075_G := PlanDocLevel_PT."Ref. Calc. Sales %";
+        Visible076_G := PlanDocLevel_PT."Ref. Calc. Sales incl. Disc. %";
+        Visible077_G := PlanDocLevel_PT."Ref. Calc. Purchase %";
+        Visible078_G := PlanDocLevel_PT."Ref. Calc. Init. Inv. %";
+        Visible079_G := PlanDocLevel_PT."Ref. Calc. Closing Inv. %";
+        //Visible080_G := PlanDocLevel_PT."Plan Calc. Sales Target %";
+        //Visible081_G := PlanDocLevel_PT."Plan Calc. Sales Diff. %";
+        Visible082_G := PlanDocLevel_PT."Plan Sal. Am. Difference %";
+
+        //### BEDAV ASH 160107...
+        Visible083_G := PlanDocLevel_PT."Ref. Sales Percentage" AND PlanDoc_LT."Auto Filter On Level Changing";
+        Visible084_G := PlanDocLevel_PT."Plan Sales Percentage" AND PlanDoc_LT."Auto Filter On Level Changing";
+        //### ...BEDAV ASH 160107
+      END ELSE BEGIN
+        Visible003_G := PlanDoc_LT."Plan Sales Amount";
+        Visible004_G := PlanDoc_LT."Plan Sal. Am. incl. Discount";
+        Visible005_G := PlanDoc_LT."Plan Sales Discount";
+        Visible006_G := PlanDoc_LT."Plan Sales Discount %";
+        Visible007_G := PlanDoc_LT."Plan Sales Init. Inv.";
+        Visible008_G := PlanDoc_LT."Plan Sales Closing Inv.";
+        Visible009_G := PlanDoc_LT."Plan Sales Inv. Change";
+        Visible010_G := PlanDoc_LT."Plan Gross Sales Pr. Reduction";
+        Visible011_G := PlanDoc_LT."Plan Sales Am. Purchase";
+        Visible012_G := PlanDoc_LT."Plan Sales Avg. Inv.";
+        Visible013_G := PlanDoc_LT."Plan Qty. Sale";
+        Visible014_G := PlanDoc_LT."Plan Qty. Sale Diff. %";
+        Visible015_G := PlanDoc_LT."Plan Qty. Init. Inv.";
+        Visible016_G := PlanDoc_LT."Plan Qty. Closing Inv.";
+        Visible017_G := PlanDoc_LT."Plan Qty. Inv. Change";
+        Visible018_G := PlanDoc_LT."Plan Qty. Closing Inv. %";
+        Visible019_G := PlanDoc_LT."Plan Qty. Purchase";
+        Visible020_G := PlanDoc_LT."Plan Qty. Avg. Inv.";
+        Visible021_G := PlanDoc_LT."Plan Cost of Sales";
+        Visible022_G := PlanDoc_LT."Plan Cost Init. Inv.";
+        Visible023_G := PlanDoc_LT."Plan Cost Closing Inv.";
+        Visible024_G := PlanDoc_LT."Plan Cost Inv. Change";
+        Visible025_G := PlanDoc_LT."Plan Cost Am. Purchase";
+        Visible026_G := PlanDoc_LT."Plan Cost Avg. Inv.";
+        Visible027_G := PlanDoc_LT."Plan S.Price Sales";
+        Visible028_G := PlanDoc_LT."Plan S.Price incl. Discount";
+        Visible029_G := PlanDoc_LT."Plan S.Price Purchase";
+        Visible030_G := PlanDoc_LT."Plan S.Price Init. Inv.";
+        Visible031_G := PlanDoc_LT."Plan S.Price Closing Inv.";
+        Visible032_G := PlanDoc_LT."Plan P.Price Sales";
+        Visible033_G := PlanDoc_LT."Plan P.Price Purchase";
+        Visible034_G := PlanDoc_LT."Plan P.Price Init. Inv.";
+        Visible035_G := PlanDoc_LT."Plan P.Price Closing Inv.";
+        Visible036_G := PlanDoc_LT."Plan Inv. Turnover";
+        Visible037_G := PlanDoc_LT."Plan Calc. Sales %";
+        Visible038_G := PlanDoc_LT."Plan Calc. Sales incl. Disc. %";
+        Visible039_G := PlanDoc_LT."Plan Calc. Purchase %";
+        Visible040_G := PlanDoc_LT."Plan Calc. Init. Inv. %";
+        Visible041_G := PlanDoc_LT."Plan Calc. Closing Inv. %";
+        Visible042_G := PlanDoc_LT."Ref. Sales Amount";
+        Visible043_G := PlanDoc_LT."Ref. Sal. Am. incl. Discount";
+        Visible044_G := PlanDoc_LT."Ref. Sal. Am. Discount";
+        Visible045_G := PlanDoc_LT."Ref. Sal. Am. Discount %";
+        Visible046_G := PlanDoc_LT."Ref. Sales Init. Inv.";
+        Visible047_G := PlanDoc_LT."Ref. Sales Closing Inv.";
+        Visible048_G := PlanDoc_LT."Ref. Sales Inv. Change";
+        Visible049_G := PlanDoc_LT."Ref. Gross Sales Pr. Reduction";
+        Visible050_G := PlanDoc_LT."Ref. Sales Am. Purchase";
+        Visible051_G := PlanDoc_LT."Ref. Sales Avg. Inv.";
+        Visible052_G := PlanDoc_LT."Ref. Qty. Sale";
+        Visible053_G := PlanDoc_LT."Ref. Qty. Init. Inv.";
+        Visible054_G := PlanDoc_LT."Ref. Qty. Closing Inv.";
+        Visible055_G := PlanDoc_LT."Ref. Qty. Inv. Change";
+        Visible056_G := PlanDoc_LT."Ref. Qty. Closing Inv. %";
+        Visible057_G := PlanDoc_LT."Ref. Qty. Purchase";
+        Visible058_G := PlanDoc_LT."Ref. Qty. Avg. Inv.";
+        Visible059_G := PlanDoc_LT."Ref. Cost of Sales";
+        Visible060_G := PlanDoc_LT."Ref. Cost Init. Inv.";
+        Visible061_G := PlanDoc_LT."Ref. Cost Closing Inv.";
+        Visible062_G := PlanDoc_LT."Ref. Cost Inv. Change";
+        Visible063_G := PlanDoc_LT."Ref. Cost Am. Purchase";
+        Visible064_G := PlanDoc_LT."Ref. Cost Avg. Inv.";
+        Visible065_G := PlanDoc_LT."Ref. S.Price Sales";
+        Visible066_G := PlanDoc_LT."Ref. S.Price incl. Discount";
+        Visible067_G := PlanDoc_LT."Ref. S.Price Purchase";
+        Visible068_G := PlanDoc_LT."Ref. S.Price Init. Inv.";
+        Visible069_G := PlanDoc_LT."Ref. S.Price Closing Inv.";
+        Visible070_G := PlanDoc_LT."Ref. P.Price Sales";
+        Visible071_G := PlanDoc_LT."Ref. P.Price Purchase";
+        Visible072_G := PlanDoc_LT."Ref. P.Price Init. Inv.";
+        Visible073_G := PlanDoc_LT."Ref. P.Price Closing Inv.";
+        Visible074_G := PlanDoc_LT."Ref. Inv. Turnover";
+        Visible075_G := PlanDoc_LT."Ref. Calc. Sales %";
+        Visible076_G := PlanDoc_LT."Ref. Calc. Sales incl. Disc. %";
+        Visible077_G := PlanDoc_LT."Ref. Calc. Purchase %";
+        Visible078_G := PlanDoc_LT."Ref. Calc. Init. Inv. %";
+        Visible079_G := PlanDoc_LT."Ref. Calc. Closing Inv. %";
+        //Visible080_G := PlanDoc_LT."Plan Calc. Sales Target %";
+        //Visible081_G := PlanDoc_LT."Plan Calc. Sales Diff. %";
+        Visible082_G := PlanDoc_LT."Plan Sal. Am. Difference %";
+
+        //### BEDAV ASH 160107...
+        Visible083_G := PlanDoc_LT."Ref. Sales Percentage" AND PlanDoc_LT."Auto Filter On Level Changing";
+        Visible084_G := PlanDoc_LT."Plan Sales Percentage" AND PlanDoc_LT."Auto Filter On Level Changing";
+        //### ...BEDAV ASH 160107
+      END;
+
+      //### Layout auf Summen-Subpage übertragen:
+      CurrPage.TotalSubform.PAGE.SetLayout(PlanDocLevel_PT, PlanDoc_LT);
+    END;
+
+    PROCEDURE ShowDim@5079201();
+    VAR
+      PlanFunctions_LC@5079200 : Codeunit 5138647;
+    BEGIN
+      PlanFunctions_LC.ShowDim("Planning Document No.", "Planning Document Level", IndexCaption_G);
+    END;
+
+    PROCEDURE UpdateFiltertext@1117300007();
+    VAR
+      PlanFunctions_LC@5079200 : Codeunit 5138647;
+    BEGIN
+      PlanFunctions_LC.UpdateFilterText(FilterText_G, IndexTextArray_G, IndexFilterArray_G, FIELDCAPTION(Date), DateFilter_G, DateFilterActivated_G);
+    END;
+
+    PROCEDURE UpdateLeveltext@1117300001();
+    VAR
+      PlanFunctions_LC@5079200 : Codeunit 5138647;
+    BEGIN
+      PlanFunctions_LC.UpdateLevelText(LevelText_G, IndexTextArray_G, DateFilterActivated_G, QuickAccess_G, FIELDCAPTION(Date));
+    END;
+
+    PROCEDURE GetIndexText@1117300004();
+    VAR
+      PlanDocLevel_LT@1117300002 : Record 5138643;
+      Level_L@1117300000 : Integer;
+    BEGIN
+      FILTERGROUP := 2;
+      EVALUATE(Level_L, GETFILTER("Planning Document Level"));
+      PlanDocLevel_LT.GET(GETFILTER("Planning Document No."), Level_L);
+      FILTERGROUP := 0;
+
+      IndexTextArray_G[1] := PlanDocLevel_LT."Index Code 1";
+      IndexTextArray_G[2] := PlanDocLevel_LT."Index Code 2";
+      IndexTextArray_G[3] := PlanDocLevel_LT."Index Code 3";
+      IndexTextArray_G[4] := PlanDocLevel_LT."Index Code 4";
+      IndexTextArray_G[5] := PlanDocLevel_LT."Index Code 5";
+      IndexTextArray_G[6] := PlanDocLevel_LT."Index Code 6";
+      IndexLevel_G := PlanDocLevel_LT."Planning Document Level Index";
+    END;
+
+    PROCEDURE ChangeLevel@1117300009(Direction_P@1117300000 : Integer);
+    VAR
+      PlanDocLevel_LT@1117300006 : Record 5138643;
+      PlanView_LT@1117300009 : Record 5138649;
+      PlanFunctions_LC@5079200 : Codeunit 5138647;
+    BEGIN
+      //### Wechseln der Ebene
+      IF PlanFunctions_LC.ChangeLevel(Direction_P, Rec, PlanView_LT, PlanDoc_GT,
+                                      IndexFilterArray_G[1], IndexFilterArray_G[2], IndexFilterArray_G[3],
+                                      IndexFilterArray_G[4], IndexFilterArray_G[5], IndexFilterArray_G[6],
+                                      DateFilterActivated_G, DateFilter_G, QuickAccess_G) THEN BEGIN
+        PlanDocLevel_LT.GET(PlanView_LT."Planning Document No.", PlanView_LT."Planning Document Level");
+        UpdateLayout(PlanDocLevel_LT);
+        GetIndexText();
+        SetfilterValues();
+        UpdateFiltertext();
+        UpdateLeveltext();
+        ShowDateColumns();
+        SetLevelButtons();
+
+        //### autom. Aktualisieren der veralteten Datensätze
+        UpdateLines();
+      END;
+    END;
+
+    PROCEDURE LockFilters@1117300008();
+    VAR
+      Text_L@1117300000 : Text[30];
+      Int_L@1117300001 : Integer;
+    BEGIN
+      EVALUATE(Text_L, GETFILTER("Planning Document No."));
+      FILTERGROUP := 2;
+      SETRANGE("Planning Document No.", Text_L);
+      FILTERGROUP := 0;
+      SETRANGE("Planning Document No.");
+
+      EVALUATE(Int_L, GETFILTER("Planning Document Level"));
+      FILTERGROUP := 2;
+      SETRANGE("Planning Document Level", Int_L);
+      FILTERGROUP := 0;
+      SETRANGE("Planning Document Level");
+    END;
+
+    PROCEDURE CheckLevelExist@5079208(Direction_P@5079200 : Integer) : Boolean;
+    VAR
+      PlanDocMgt_LC@5079201 : Codeunit 5138633;
+    BEGIN
+      EXIT(PlanDocMgt_LC.CheckLevelExist(Rec, Direction_P));
+    END;
+
+    PROCEDURE SetfilterValues@1117300002();
+    BEGIN
+      PlanDocFilterMgmt_GC.SetFilterValues(IndexFilterArray_G,
+                                           DateFilterActivated_G,
+                                           DateFilter_G,
+                                           QuickAccess_G);
+    END;
+
+    PROCEDURE GetfilterValues@1117300003();
+    VAR
+      PlanFunctions_LC@5079200 : Codeunit 5138647;
+    BEGIN
+      //### globale Filter ermitteln und anwenden:
+      PlanDocFilterMgmt_GC.GetFilterValues(IndexFilterArray_G,
+                                           DateFilterActivated_G,
+                                           DateFilter_G,
+                                           QuickAccess_G);
+
+      PlanFunctions_LC.SetCurrentFiltersToRec(Rec, IndexFilterArray_G, DateFilterActivated_G, DateFilter_G);
+    END;
+
+    PROCEDURE EditFilters@1117300018();
+    BEGIN
+      FILTERGROUP := 2;
+      SetfilterValues();
+      IF PAGE.RUNMODAL(5138650, Rec) = ACTION::LookupOK THEN BEGIN
+        GetfilterValues();
+        GetIndexText();
+        UpdateFiltertext();
+        UpdateLeveltext();
+        UpdateLines();
+        ShowDateColumns();
+        CurrPage.UPDATE(FALSE);
+      END;
+      FILTERGROUP := 0;
+
+      //### noch Buttons aktualisieren, wenn Datumsebene aktiviert ist: auch auf Datum prüfen!!
+      SetLevelButtons();
+    END;
+
+    PROCEDURE QuickAccessFilter@1117300024(Direction_P@1117300000 : Integer);
+    VAR
+      PlanFunctions_LC@5079200 : Codeunit 5138647;
+    BEGIN
+
+      IF PlanFunctions_LC.SetQuickAccessFilter(Rec, QuickAccess_G, Direction_P, IndexFilterArray_G, DateFilter_G) THEN BEGIN
+        FILTERGROUP := 2;
+        SetfilterValues();
+        GetfilterValues();
+        GetIndexText();
+        UpdateFiltertext();
+        UpdateLeveltext();
+        UpdateLines();
+        FINDFIRST;
+        CurrPage.UPDATE(FALSE);
+        FILTERGROUP := 0;
+      END;
+    END;
+
+    PROCEDURE CalcTopDown@1117300010();
+    VAR
+      CalcTopDown_LC@1117300001 : Codeunit 5138639;
+      PlanView_LT@1117300000 : Record 5138649;
+      Text001_L@5079200 : TextConst 'DEU=Top-Down berechnen?;ENU=Calculate top-down?';
+    BEGIN
+      IF CONFIRM(Text001_L, TRUE) THEN BEGIN
+        PlanView_LT.RESET;
+        PlanView_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+        PlanView_LT.SETRANGE("Planning Document Level", "Planning Document Level");
+        PlanView_LT.SETFILTER("Index 1", IndexFilterArray_G[1]);
+        PlanView_LT.SETFILTER("Index 2", IndexFilterArray_G[2]);
+        PlanView_LT.SETFILTER("Index 3", IndexFilterArray_G[3]);
+        PlanView_LT.SETFILTER("Index 4", IndexFilterArray_G[4]);
+        PlanView_LT.SETFILTER("Index 5", IndexFilterArray_G[5]);
+        PlanView_LT.SETFILTER("Index 6", IndexFilterArray_G[6]);
+        IF DateFilterActivated_G THEN
+          PlanView_LT.SETFILTER(Date, '<>%1', 0D)
+        ELSE
+          PlanView_LT.SETRANGE(Date, 0D);
+        CalcTopDown_LC.CalcTopDown(PlanView_LT);
+        UpdateDistributionType();   //### BEDAV ASH 141103
+      END;
+    END;
+
+    PROCEDURE ShowLayoutEdit@1117300016();
+    BEGIN
+    END;
+
+    PROCEDURE CalculateSummary@1117300014(PlanView_PT@1117300000 : Record 5138649);
+    VAR
+      PlanView_LTT@5079201 : TEMPORARY Record 5138649;
+      RefValueMgt_LC@5079200 : Codeunit 5138637;
+    BEGIN
+      //### Summenzeilen berechnen und in temp. Tabelle speichern:
+      RefValueMgt_LC.CalculateTotalView(PlanDoc_GT, PlanView_LTT, PlanView_PT, IndexFilterArray_G[1], IndexFilterArray_G[2], IndexFilterArray_G[3],
+                                        IndexFilterArray_G[4], IndexFilterArray_G[5], IndexFilterArray_G[6], DateFilter_G, DateFilterActivated_G);
+
+      //### temp. Tab. an Subform übertragen:
+      CurrPage.TotalSubform.PAGE.SetTempTable(PlanView_LTT);
+    END;
+
+    PROCEDURE UpdateLines@1117300015();
+    VAR
+      PlanView_LT@1117300002 : Record 5138649;
+      PlanDocMgmt_LC@1117300001 : Codeunit 5138633;
+    BEGIN
+      PlanView_LT.RESET;
+      FILTERGROUP := 2;
+      PlanView_LT.COPYFILTERS(Rec);
+      FILTERGROUP := 0;
+      PlanDocMgmt_LC.CheckViewDataValidity(PlanView_LT);
+      PlanDocMgmt_LC.UpdateViewData(PlanView_LT);
+    END;
+
+    PROCEDURE SetLevelButtons@1117300069();
+    VAR
+      DateStatusOK_L@5079200 : Boolean;
+    BEGIN
+      //### Ebenen-Buttons aktualisieren
+      {
+      IF NOT CheckLevelExist(-1) THEN     //### gibt es eine Ebene weiter unten
+        LevelDownEnable_G := FALSE
+      ELSE
+        LevelDownEnable_G := TRUE;
+
+      IF NOT CheckLevelExist(1) THEN      //### gibt es eine Ebene weiter oben
+        LevelUpEnable_G := FALSE
+      ELSE
+        LevelUpEnable_G := TRUE;
+      }
+
+      //### wenn Datumsebene angezeigt wird, dann nur Button anzeigen, wenn keine automatische Filterung an ist:
+      DateStatusOK_L := TRUE;
+      IF PlanDoc_GT."Auto Filter On Level Changing" AND DateFilterActivated_G THEN
+        DateStatusOK_L := FALSE;
+
+      IF NOT CheckLevelExist(-1) THEN     //### gibt es eine Ebene weiter unten
+        LevelDownEnable_G := FALSE
+      ELSE BEGIN
+        IF DateStatusOK_L THEN
+          LevelDownEnable_G := TRUE
+        ELSE
+          LevelDownEnable_G := FALSE;
+      END;
+
+      //### gibt es eine Ebene weiter oben:
+      IF NOT CheckLevelExist(1) THEN
+        LevelUpEnable_G := FALSE
+      ELSE
+        LevelUpEnable_G := TRUE;
+    END;
+
+    PROCEDURE GetReferenceValues@1117300026();
+    VAR
+      PlanDoc_LT@1117300001 : Record 5138642;
+      CalcRefValue_LC@1117300000 : Codeunit 5138637;
+      Text001_L@5079200 : TextConst 'DEU=Vorjahreswerte ermitteln?;ENU=Calculate reference values?';
+      Text002_L@5079201 : TextConst 'DEU=Beleg wurde bereits freigegeben.;ENU=Document is already released';
+    BEGIN
+      IF PlanDoc_LT.GET("Planning Document No.") THEN
+        IF PlanDoc_LT.Status <> PlanDoc_LT.Status::Open THEN
+          ERROR(Text002_L)
+        ELSE
+          IF CONFIRM(Text001_L, FALSE) THEN
+            CalcRefValue_LC.CalcReferenceValueCube(PlanDoc_LT);
+    END;
+
+    PROCEDURE SetFixed@1117300040();
+    VAR
+      PlanDoc_LT@1117300004 : Record 5138642;
+      DocNo_L@1117300003 : Code[20];
+    BEGIN
+      //### Controls:
+      SetQuantityEditable(TRUE);
+      SetUnitPriceEditable(TRUE);
+      SetSalesPriceEditable(TRUE);
+      SetSalesValueEditable(TRUE);
+      SetCostValueEditable(TRUE);
+      SetMarginEditable(TRUE);
+
+      FILTERGROUP := 2;
+      //EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
+      PlanDoc_LT.GET(GETFILTER("Planning Document No."));
+      FILTERGROUP := 0;
+      //PlanDoc_LT.GET(DocNo_L);
+
+      CASE FixedBlock_G OF
+        0 : //FixedBlock::"Menge und VK" :
+          BEGIN
+            SetQuantityEditable(FALSE);
+            SetSalesValueEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+            SetUnitPriceEditable(FALSE);
+            PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Cost Value";
+            PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::"Unit Price";
+            PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::"Cost Value";
+            PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::Margin;
+          END;
+        1 : // FixedBlock::"Menge und EK" :
+          BEGIN
+            SetQuantityEditable(FALSE);
+            SetCostValueEditable(FALSE);
+            SetUnitPriceEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+            PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Sales Value";
+            PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
+            PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
+            PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::Margin;
+          END;
+        2 : // FixedBlock::"Menge und Spanne" :
+          BEGIN
+            SetQuantityEditable(FALSE);
+            SetMarginEditable(FALSE);
+            SetUnitPriceEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+            PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
+            PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::"Unit Price";
+            PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::"Cost Value";
+            PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
+            PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::"Sales Value";
+            PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::"Cost Value";
+          END;
+        3 : // FixedBlock::"Werte und Spanne" :
+          BEGIN
+            SetSalesValueEditable(FALSE);
+            SetCostValueEditable(FALSE);
+            SetMarginEditable(FALSE);
+            // ### Matrix setzen:
+            PlanDoc_LT.Quantity := PlanDoc_LT.Quantity::Prices;
+            PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::Quantity;
+            PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::Quantity;
+          END;
+        4 : // FixedBlock::"Preise und Spanne" :
+          BEGIN
+            SetUnitPriceEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+            SetMarginEditable(FALSE);
+            PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::"Cost Value";
+            PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::"Sales Value";
+            PlanDoc_LT.Quantity := PlanDoc_LT.Quantity::Values;
+            PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::Quantity;
+            PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::Quantity;
+          END;
+      END;
+      PlanDoc_LT.MODIFY;
+    END;
+
+    PROCEDURE GetFixed@1117300039();
+    VAR
+      PlanDoc_LT@1117300004 : Record 5138642;
+      DocNo_L@1117300003 : Code[10];
+    BEGIN
+
+      SetSalesValueEditable(TRUE);
+      SetSalesPriceEditable(TRUE);
+      SetQuantityEditable(TRUE);
+      SetCostValueEditable(TRUE);
+      SetUnitPriceEditable(TRUE);
+      SetMarginEditable(TRUE);
+
+      FILTERGROUP := 2;
+      //EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
+      PlanDoc_LT.GET(GETFILTER("Planning Document No."));
+      FILTERGROUP := 0;
+      //PlanDoc_LT.GET(DocNo_L);
+
+
+      BEGIN
+        IF PlanDoc_LT.QuantityAndSalesValueFixed() THEN
+          BEGIN
+            FixedBlock_G := 0; //FixedBlock::"Menge und VK";
+            SetSalesValueEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+            SetQuantityEditable(FALSE);
+            SetUnitPriceEditable(FALSE);
+          END;
+        IF PlanDoc_LT.QuantityAndSalesValueCostFixed() THEN
+          BEGIN
+            FixedBlock_G := 1; //FixedBlock::"Menge und EK";
+            SetCostValueEditable(FALSE);
+            SetUnitPriceEditable(FALSE);
+            SetQuantityEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+          END;
+        IF PlanDoc_LT.QuantityAndMarginFixed() THEN
+          BEGIN
+            FixedBlock_G := 2; //FixedBlock::"Menge und Spanne";
+            SetMarginEditable(FALSE);
+            SetQuantityEditable(FALSE);
+            SetUnitPriceEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+          END;
+        IF PlanDoc_LT.ValuesFixed() THEN
+          BEGIN
+            FixedBlock_G := 3; //FixedBlock::"Werte und Spanne";
+            SetSalesValueEditable(FALSE);
+            SetCostValueEditable(FALSE);
+            SetMarginEditable(FALSE);
+          END;
+        IF PlanDoc_LT.PricesFixed() THEN
+          BEGIN
+            FixedBlock_G := 4; //FixedBlock::"Preise und Spanne";
+            SetUnitPriceEditable(FALSE);
+            SetSalesPriceEditable(FALSE);
+            SetMarginEditable(FALSE);
+          END;
+      END;
+    END;
+
+    PROCEDURE SetQuantityEditable@1117300038(Editable_P@1117300000 : Boolean);
+    BEGIN
+      Editable001_G := Editable_P;    //"PlanMengeUmsatzEntw%
+      Editable002_G := Editable_P;    //"Plan Menge Umsatz
+      Editable003_G := Editable_P;    //"Plan Menge WE (Limit)
+      Editable004_G := Editable_P;    //PlanMengeAnfangsbestand
+      Editable005_G := Editable_P;    //"Plan Menge Endbestand
+      Editable006_G := Editable_P;    //PlanMengeLageränderung
+      Editable007_G := Editable_P;    //"PlanMengeEndbestand%
+      Editable008_G := Editable_P;    //"Plan Menge DS-Bestand
+    END;
+
+    PROCEDURE SetSalesPriceEditable@1117300037(Editable_P@1117300000 : Boolean);
+    BEGIN
+      Editable009_G := Editable_P;    //"Plan d.VKP Umsatz
+      Editable010_G := Editable_P;    //PlandVKPUmsatzmitPÄ
+      Editable011_G := Editable_P;    //"Plan d.VKP WE (Limit)
+      Editable012_G := Editable_P;    //PlandVKPAnfangsbestand
+      Editable013_G := Editable_P;    //"Plan d.VKP Endbestand
+    END;
+
+    PROCEDURE SetUnitPriceEditable@1117300036(Editable_P@1117300000 : Boolean);
+    BEGIN
+      Editable014_G := Editable_P;    //PlandEKPAnfangsbestand
+      Editable015_G := Editable_P;    //"Plan d.EKP Endbestand
+      Editable016_G := Editable_P;    //"Plan d.EKP WE (Limit)
+      Editable017_G := Editable_P;    //"Plan d.EKP Umsatz
+    END;
+
+    PROCEDURE SetSalesValueEditable@1117300035(Editable_P@1117300000 : Boolean);
+    BEGIN
+      Editable018_G := Editable_P;    //"Plan VK Lageränderung
+      Editable019_G := Editable_P;    //"Plan VK Endbestand
+      Editable020_G := Editable_P;    //"Plan VK Anfangsbestand
+      Editable021_G := Editable_P;    //"Plan VK BPA
+      Editable022_G := Editable_P;    //"Plan VK WE (Limit)
+      Editable023_G := Editable_P;    //"Plan VK Umsatz PÄ
+      Editable024_G := Editable_P;    //"Plan VK Umsatz PÄ %
+      Editable025_G := Editable_P;    //"Plan VK Umsatz Entw. %
+      Editable026_G := Editable_P;    //"Plan VK Umsatz mit PÄ
+      Editable027_G := Editable_P;    //"Plan VK Umsatz
+      Editable028_G := Editable_P;    //"Plan VK DS-Bestand
+    END;
+
+    PROCEDURE SetCostValueEditable@1117300034(Editable_P@1117300000 : Boolean);
+    BEGIN
+      Editable029_G := Editable_P;    //"Plan EK Anfangsbestand
+      Editable030_G := Editable_P;    //"Plan EK Endbestand
+      Editable031_G := Editable_P;    //"Plan EK Lageränderung
+      Editable032_G := Editable_P;    //"Plan EK WE (Limit)
+      Editable033_G := Editable_P;    //"Plan EK Umsatz
+      Editable034_G := Editable_P;    //"Plan EK Umsatz Entw. %
+      Editable035_G := Editable_P;    //"Plan EK DS-Bestand
+    END;
+
+    PROCEDURE SetMarginEditable@1117300032(Editable_P@1117300000 : Boolean);
+    BEGIN
+      Editable036_G := Editable_P;    //"Plan Sp% Umsatz mit PÄ
+      Editable037_G := Editable_P;    //"Plan Sp% Umsatz
+      Editable038_G := Editable_P;    //"PlanSp%Anfangsbestand
+      Editable039_G := Editable_P;    //"Plan Sp% WE (Limit)
+      Editable040_G := Editable_P;    //"Plan Sp% Endbestand
+      Editable041_G := Editable_P;    //"PlanSp%UmsatzVorgabe
+      Editable042_G := Editable_P;    //"Plan Sp% Umsatz Abw.
+    END;
+
+    PROCEDURE SetRefCaptions@1117300017();
+    VAR
+      PlanFunctions_LC@1117300001 : Codeunit 5138647;
+    BEGIN
+      PlanFunctions_LC.InitCaptionArrayRefValues(CaptionArray_G, PlanDoc_GT);
+    END;
+
+    PROCEDURE ImportPlanningValues@1117300022();
+    VAR
+      PlanFunctions_LC@1117300000 : Codeunit 5138647;
+      Text001_L@5079200 : TextConst 'DEU=Planzahlen importieren?\\ACHTUNG: Die aktuellen Planzahlen werden dabei überschrieben!;ENU=Import planning values ?\\ATTENTION: current planning values will be overwritten!';
+    BEGIN
+      IF NOT CONFIRM(Text001_L, FALSE) THEN
+        EXIT;
+
+      //### hier Importfunktion aufrufen:
+      // ..... IMPORT .......
+
+      UpdateLines();
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE ChangeDateLevel@5079200();
+    VAR
+      PlanDocLevel_LT@5079200 : Record 5138643;
+      Text001_L@5079201 : TextConst 'DEU=Datumsebene in diesem Beleg nicht enthalten.;ENU=Date level not found in this document.';
+    BEGIN
+      //### wenn im Beleg keine Datumsebene verwendet wird, dann abbrechen:
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_GT."No.");
+      PlanDocLevel_LT.SETRANGE("Activate Date Level", TRUE);
+      IF PlanDocLevel_LT.ISEMPTY THEN BEGIN
+        MESSAGE(Text001_L);
+        EXIT;
+      END;
+
+      DateFilterActivated_G := NOT DateFilterActivated_G;
+
+      ShowDateColumns();
+
+      //### beim runternavigieren filtern auf den akt. Index
+      IF PlanDoc_GT."Auto Filter On Level Changing" THEN BEGIN
+        IF DateFilterActivated_G THEN BEGIN
+          IndexFilterArray_G[1] := "Index 1";
+          IndexFilterArray_G[2] := "Index 2";
+          IndexFilterArray_G[3] := "Index 3";
+          IndexFilterArray_G[4] := "Index 4";
+          IndexFilterArray_G[5] := "Index 5";
+          IndexFilterArray_G[6] := "Index 6";
+        END ELSE BEGIN
+          CASE "Planning Document Level" OF
+            1 : CLEAR(IndexFilterArray_G[1]);
+            2 : CLEAR(IndexFilterArray_G[2]);
+            3 : CLEAR(IndexFilterArray_G[3]);
+            4 : CLEAR(IndexFilterArray_G[4]);
+            5 : CLEAR(IndexFilterArray_G[5]);
+            6 : CLEAR(IndexFilterArray_G[6]);
+          END;
+        END;
+      END;
+
+      FixedEditable_G := (NOT DateFilterActivated_G);
+
+      SetfilterValues();
+      GetfilterValues();
+      GetIndexText();
+      UpdateFiltertext();
+      UpdateLeveltext();
+      UpdateLines();
+
+      SetLevelButtons();    //### BEDAV ASH 160229
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE ChangeLayout@5079203();
+    VAR
+      PlanDocLevel_LT@5079202 : Record 5138643;
+      DocNo_L@5079200 : Code[20];
+      Vert_L@5079201 : Integer;
+    BEGIN
+      FILTERGROUP := 2;
+      EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
+      EVALUATE(Vert_L, GETFILTER("Planning Document Level"));
+      FILTERGROUP := 0;
+
+      IF PlanDocLevel_LT.GET(DocNo_L, Vert_L) THEN BEGIN
+         PAGE.RUNMODAL(5138645, PlanDocLevel_LT);
+
+         PlanDocLevel_LT.GET(DocNo_L, Vert_L);
+         UpdateLayout(PlanDocLevel_LT);
+
+         CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    PROCEDURE UpdateLineColour@5079204();
+    BEGIN
+      //### Umschalten zwischen rot und blau, wenn Zeile geändert wurde:
+      IF Changed THEN
+        LineChangedStyle_G := 'Attention'
+      ELSE
+        LineChangedStyle_G := 'StandardAccent';
+    END;
+
+    PROCEDURE ShowDateColumns@5079206();
+    BEGIN
+      //### entweder normales Datum oder alternativen Datumstext anzeigen:
+      IF DateFilterActivated_G THEN BEGIN
+        ShowDateDescription_G := PlanDoc_GT."Show Date Description";
+        ShowDate_G := NOT PlanDoc_GT."Show Date Description";
+      END ELSE BEGIN
+        ShowDateDescription_G := FALSE;
+        ShowDate_G := FALSE;
+      END;
+    END;
+
+    PROCEDURE SetLineFixed@1117300005();
+    VAR
+      PLFunctions_LC@1117300000 : Codeunit 5138647;
+    BEGIN
+      //### Fixierung einzelner Zeilen
+      PLFunctions_LC.SetLinesFixed(Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE CopyPlanningValuesWithinDocument@5079205();
+    VAR
+      Text001_L@5079200 : TextConst 'DEU=Planwerte kopieren?;ENU=Copy planning values?';
+      PlanBuffer_LTT@5079207 : TEMPORARY Record 5138645;
+      PlanDocLevel_LT@5079206 : Record 5138643;
+      PLFunctions_LC@5079204 : Codeunit 5138647;
+      IndexCode_L@5079202 : Code[20];
+      Text002_L@5079203 : TextConst 'DEU=Kopieren auf dieser Ebene nicht möglich.;ENU=Can not copy values at this planning level.';
+      Text003_L@5079205 : TextConst 'DEU=Planwerte von %1 %2 nach %1 %3 kopieren?;ENU=Copy planning values from %2 to %3?';
+    BEGIN
+      //### Kopieren von Planwerten innerhalb des Belegs (z.B. Filiale A auf Filiale B)
+      IF NOT CONFIRM(Text001_L, FALSE) THEN
+        EXIT;
+
+      //### temp. Buffertabelle für Auswahl:
+      PLFunctions_LC.CreateTempBufferSelection(Rec, PlanBuffer_LTT);
+
+
+      //### Gesamtebene oder nur 1 Bufferzeile --> Kopieren nicht möglich
+      IF PlanBuffer_LTT.COUNT < 1 THEN
+        ERROR(Text002_L);
+
+      CASE "Planning Document Level" OF
+        1 : IndexCode_L := "Index 1";
+        2 : IndexCode_L := "Index 2";
+        3 : IndexCode_L := "Index 3";
+        4 : IndexCode_L := "Index 4";
+        5 : IndexCode_L := "Index 5";
+        6 : IndexCode_L := "Index 6";
+      END;
+
+      IF PAGE.RUNMODAL(5138651, PlanBuffer_LTT) = ACTION::LookupOK THEN BEGIN
+        PlanDocLevel_LT.GET("Planning Document No.", "Planning Document Level");
+        IF NOT CONFIRM(Text003_L, FALSE, PlanDocLevel_LT."Index Description", IndexCode_L, PlanBuffer_LTT."Index Code") THEN
+          EXIT;
+
+        PLFunctions_LC.CopyPlanningValuesWithinDocument("Planning Document No.", "Planning Document Level",
+                                                        IndexCode_L, PlanBuffer_LTT."Index Code", Rec);
+        UpdateLines();
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    PROCEDURE UpdateDistributionType@5079202();
+    VAR
+      PlanDoc_LT@5079200 : Record 5138642;
+    BEGIN
+      //### BEDAV ASH 141103...
+      FILTERGROUP := 2;
+      PlanDoc_LT.GET(GETFILTER("Planning Document No."));
+      DistributionType_G := PlanDoc_LT."Distribution Type";
+      FILTERGROUP := 0;
+      PlanDoc_GT := PlanDoc_LT;
+      //### ...BEDAV ASH 141103
+    END;
+
+    PROCEDURE SetDefaultSorting@5079207();
+    BEGIN
+      //### BEDAV ASH 151230...
+      SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      ASCENDING(TRUE);
+      CurrPage.UPDATE(FALSE);
+      //### ...BEDAV ASH 151230
+    END;
+
+    BEGIN
+    {
+      BEDAV ASH 141103 : nach Top-Down Verteilungsart aktualisieren (VJ --> Plan)
+      BEDAV ASH 160107 : Umsatzanteile % (Plan/VJ)
+      BEDAV ASH 160122 : Zeileninfofeld
+    }
+    END.
+  }
+}
+

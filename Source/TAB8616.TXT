@@ -89,6 +89,9 @@
                                                    CaptionML=[DEU=Zuordnung vorhanden;
                                                               ENU=Mapping Exists];
                                                    Editable=No }
+    { 5157802;;OPP_Preview         ;Boolean       ;CaptionML=[DEU=OPP_Vorschau;
+                                                              ENU=OPP_Preview];
+                                                   Description=EA }
   }
   KEYS
   {
@@ -173,6 +176,24 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.11   Extended Application
+                      - New Field
+      -----------------------------------------------------
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.11   Extended Application
+                      - Field deleted
+      -----------------------------------------------------
+    }
     END.
   }
 }

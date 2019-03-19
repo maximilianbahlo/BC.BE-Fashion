@@ -1,0 +1,64 @@
+﻿OBJECT Table 5401507 BEM Generic Input
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.01.16;
+    Time=11:06:41;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;LocationCode        ;Code10        ;CaptionML=[DEU=LagerortCode;
+                                                              ENU=Locationcode] }
+    { 2   ;   ;Barcode             ;Code35        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Barcode] }
+    { 3   ;   ;ItemNo              ;Code20        ;CaptionML=[DEU=ArtikelNr.;
+                                                              ENU=ItemNo.] }
+    { 4   ;   ;VariantCode         ;Code10        ;CaptionML=[DEU=VariantenCode;
+                                                              ENU=VariantCode] }
+    { 5   ;   ;DocumentNo          ;Code20        ;CaptionML=[DEU=DokumentNo;
+                                                              ENU=DocumentNo] }
+    { 9   ;   ;ContainerCode       ;Code10         }
+    { 10  ;   ;BinLocation1        ;Code20        ;CaptionML=[DEU=Lagerplatz1;
+                                                              ENU=BinLocation1] }
+    { 11  ;   ;BinLocation2        ;Code20        ;CaptionML=[DEU=Lagerplatz2;
+                                                              ENU=BinLocation2] }
+    { 15  ;   ;LocationCode2       ;Code10         }
+    { 20  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 30  ;   ;Price1              ;Decimal       ;CaptionML=[DEU=Preis1;
+                                                              ENU=Price1] }
+    { 31  ;   ;Price2              ;Decimal       ;CaptionML=[DEU=Preis2;
+                                                              ENU=Price2] }
+    { 50  ;   ;StringValue1        ;Text250       ;CaptionML=[DEU=StringValue1;
+                                                              ENU=StringValue1] }
+    { 51  ;   ;StringValue2        ;Text250       ;CaptionML=[DEU=StringValue2;
+                                                              ENU=StringValue2] }
+    { 52  ;   ;StringValue3        ;Text250       ;CaptionML=[DEU=StringValue3;
+                                                              ENU=StringValue3] }
+    { 60  ;   ;Property1           ;Boolean       ;CaptionML=[DEU=Eigenschaft1;
+                                                              ENU=Property1] }
+    { 61  ;   ;Property2           ;Boolean       ;CaptionML=[DEU=Eigenschaft2;
+                                                              ENU=Property2] }
+    { 100 ;   ;ResponseText        ;Text250       ;CaptionML=[DEU=Antworttext;
+                                                              ENU=ResponseText] }
+    { 9999;   ;EntryNo             ;Integer       ;AutoIncrement=Yes }
+  }
+  KEYS
+  {
+    {    ;EntryNo                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

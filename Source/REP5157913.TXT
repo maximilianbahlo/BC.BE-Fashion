@@ -1,0 +1,298 @@
+﻿OBJECT Report 5157913 Import European BIC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Import europäische BIC;
+               ENU=Import European BIC];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   DownloadLink := 'https://www.ecb.europa.eu/stats/money/mfi/general/html/monthly_list-MID.en.html';
+                 END;
+
+    OnPreReport=BEGIN
+                  Import;
+                END;
+
+    OnPostReport=BEGIN
+                   MESSAGE(CounterMessage,Counter);
+                 END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Import Internationale BIC;
+                 ENU=Import International BIC];
+    }
+    CONTROLS
+    {
+      { 5157803; ;Container ;
+                  CaptionML=[DEU=Container;
+                             ENU=Container];
+                  ContainerType=ContentArea }
+
+      { 5157804;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5157802;2;Field     ;
+                  Name=Downloadlink;
+                  ExtendedDatatype=URL;
+                  CaptionML=[DEU=Download via;
+                             ENU=Download via];
+                  SourceExpr=DownloadLink;
+                  Editable=FALSE }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PmtInfoCode@5157805 : Record 5157894;
+      ProgressWin@5157816 : Dialog;
+      ImportFile@5157809 : File;
+      DownloadLink@5157819 : Text[250];
+      FileName@5157807 : Text[1024];
+      Text1000@5157802 : TextConst 'DEU=##1######################\##2## Zeilen gelesen.;ENU=##1######################\##2## lines read.';
+      Separator@5157814 : Text[1];
+      Delimiter@5157813 : Text[1];
+      Counter@5157815 : Integer;
+      Text001@5157822 : TextConst 'DEU=Datei %1 nicht gefunden.;ENU=File %1 not found.';
+      Text100@5157812 : TextConst 'DEU=Aus CSV-Datei importieren;ENU=Import from CSV File';
+      Text101@5157811 : TextConst 'DEU=CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*;ENU=CSV-Files (*.csv)|*.csv|All Files (*.*)|*.*';
+      TAB@5157804 : Text[1];
+      CounterMessage@5157808 : TextConst 'DEU=%1 Datensätze eingelesen;ENU=%1 Datasets importet';
+
+    LOCAL PROCEDURE Import@5157808();
+    VAR
+      Stream@5157809 : InStream;
+      Line@5157810 : Text[1024];
+      TempFile@5157803 : File;
+    BEGIN
+      TAB[1] := 9;
+      TempFile.CREATETEMPFILE(TEXTENCODING::UTF16);
+      FileName := TempFile.NAME + '.csv';
+      TempFile.CLOSE;
+      IF NOT UPLOAD(Text100,'',Text101,'',FileName) THEN
+        ERROR(Text001,FileName);
+      ImportFile.TEXTMODE := FALSE;
+      IF NOT ImportFile.OPEN(FileName,TEXTENCODING::UTF16) THEN
+        ERROR(Text001,FileName);
+
+      Separator := TAB;
+      Delimiter := '"';
+      ImportFile.CREATEINSTREAM(Stream);
+
+      ProgressWin.OPEN(Text1000,FileName,Counter);
+
+      WHILE NOT Stream.EOS DO BEGIN
+        Stream.READTEXT(Line);
+        Counter += 1;
+        IF (Counter MOD 10) = 0 THEN
+          ProgressWin.UPDATE(2);
+        IF DELCHR(Line) <> '' THEN BEGIN
+          IF Counter >= 2 THEN
+            ProcessImportLine(Line);
+        END;
+      END;
+      UpdatefromBranchOffice;
+      ImportFile.CLOSE;
+      CLEAR(Stream);
+      CLEAR(ImportFile);
+      ProgressWin.CLOSE;
+    END;
+
+    LOCAL PROCEDURE ProcessImportLine@5157802(TextPara@5157802 : Text[1024]);
+    VAR
+      TempText@5157804 : Text[1024];
+      Pos@5157803 : Integer;
+    BEGIN
+
+      PmtInfoCode.INIT;
+      PmtInfoCode.Type := PmtInfoCode.Type::"Bank Identifier Code";
+
+      // Column 1: Unique ID
+      Pos := STRPOS(TextPara,Separator);
+      TempText := COPYSTR(TextPara,1,Pos - 1);
+      TempText := DELCHR(TempText,'<>',Delimiter);
+      PmtInfoCode.Code := TempText;
+
+      // Column 2: BIC
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        IF STRLEN(TempText) > 6 THEN
+          PmtInfoCode."Bank Identifier Code" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Bank Identifier Code"))
+        ELSE
+          EXIT;
+      END;
+
+      // Column 3: CountryCode
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        PmtInfoCode."Country Code" := TempText;
+      END;
+
+      // Column 4: Bankname
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        PmtInfoCode."Bank Name" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Bank Name"));
+      END;
+
+      // Column 5: Box
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 6: Address
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 7: Zip-Code
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        IF (STRLEN(TempText) = 4) AND (PmtInfoCode."Country Code" = 'DE') THEN
+          TempText := '0' + TempText;
+        PmtInfoCode."Post Code" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Post Code"));
+      END;
+
+      // Column 8: City
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        PmtInfoCode.City := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode.City));
+      END;
+
+      // Column 9: Skip
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 10: Skip
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 11: Skip
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 12: RiadHeadCode
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        PmtInfoCode."Branch Office" := COPYSTR(TempText,1,MAXSTRLEN(PmtInfoCode."Branch Office"));
+      END;
+
+      // Column 13: Skip
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 14: Skip
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      // Column 15: Skip
+      TextPara := COPYSTR(TextPara,Pos + 1);
+      Pos := STRPOS(TextPara,Separator);
+      IF Pos > 0 THEN BEGIN
+        TempText := COPYSTR(TextPara,1,Pos - 1);
+        TempText := DELCHR(TempText,'<>',Delimiter);
+      END;
+
+      IF NOT PmtInfoCode.INSERT THEN
+        PmtInfoCode.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdatefromBranchOffice@5157807();
+    VAR
+      PmtInfoCode2@5157802 : Record 5157894;
+      PmtInfoCode3@5157803 : Record 5157894;
+      PmtInfoCode4@5157804 : Record 5157894;
+    BEGIN
+      PmtInfoCode2.SETRANGE(Type,PmtInfoCode2.Type::"Bank Identifier Code");
+      PmtInfoCode2.SETRANGE("Bank Identifier Code",'');
+      IF PmtInfoCode2.FINDSET THEN
+        REPEAT
+          IF PmtInfoCode2."Branch Office" <> '' THEN BEGIN
+            IF PmtInfoCode3.GET(PmtInfoCode3.Type::"Bank Identifier Code",PmtInfoCode2."Branch Office") THEN BEGIN
+              PmtInfoCode4 := PmtInfoCode2;
+              PmtInfoCode4."Bank Identifier Code" := PmtInfoCode3."Bank Identifier Code";
+              PmtInfoCode4.MODIFY;
+            END;
+          END;
+        UNTIL PmtInfoCode2.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

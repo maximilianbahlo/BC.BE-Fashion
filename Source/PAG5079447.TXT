@@ -1,0 +1,131 @@
+﻿OBJECT Page 5079447 Calender
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kalender;
+               ENU=Calender];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table79;
+    PageType=ListPlus;
+    OnAfterGetRecord=BEGIN
+                       CurrPage.KalenderSubform.PAGE.SetCalendarCode("Primary Key");
+                       CurrPage.KalenderSubform.PAGE.FashionSetCalendarCodeFilter("Primary Key",SalesmanPurchaserFilter_G);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300009;1 ;ActionGroup;
+                      CaptionML=[DEU=Ba&siskalender;
+                                 ENU=&Base Calendar] }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=[DEU=&Monatskalender;
+                                 ENU=&Monthly Calendar];
+                      OnAction=VAR
+                                 GraphicCalendar@1000 : Page 7609;
+                               BEGIN
+                                 //BEDAV HW 08.09.16 GraphicCalendar.SetCalendarCode(1,0,'','',"Primary Key",CurrPage.KalenderSubform.PAGE.GetCurrentDate);
+                                 //BEDAV HW 08.09.16 GraphicCalendar.RUN;
+                               END;
+                                }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Ver&wendung;
+                                 ENU=&Where-Used List];
+                      OnAction=VAR
+                                 WhereUsedList@1001 : Page 7608;
+                                 CalendarMgt@1002 : Codeunit 7600;
+                               BEGIN
+                                 CalendarMgt.CreateWhereUsedEntries("Primary Key");
+                                 WhereUsedList.RUNMODAL;
+                                 CLEAR(WhereUsedList);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300010;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300014;2 ;Action    ;
+                      CaptionML=[DEU=Basiskalender pflegen;
+                                 ENU=&Maintain Base Calendar Changes];
+                      RunObject=Page 7602;
+                      RunPageLink=Base Calendar Code=FIELD(Primary Key) }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=City;
+                Editable=FALSE }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Mitarbeiterfilter;
+                           ENU=Person Filter];
+                SourceExpr=SalesmanPurchaserFilter_G;
+                OnValidate=BEGIN
+                             IF SalesmanPurchaserFilter_G <> '' THEN
+                               SalesmanPurchaser_GT.GET(SalesmanPurchaserFilter_G);
+                             CurrPage.KalenderSubform.PAGE.FashionSetCalendarCodeFilter("Primary Key",SalesmanPurchaserFilter_G);
+                           END;
+
+                OnLookup=BEGIN
+                           SalesmanPurchaser_GT.RESET;
+                           IF PAGE.RUNMODAL(0,SalesmanPurchaser_GT) = ACTION::LookupOK THEN BEGIN
+                             SalesmanPurchaserFilter_G := SalesmanPurchaser_GT.Code;
+                           END;
+                           CurrPage.KalenderSubform.PAGE.FashionSetCalendarCodeFilter("Primary Key",SalesmanPurchaserFilter_G);
+                         END;
+                          }
+
+    { 1117300006;1;Part   ;
+                Name=KalenderSubform;
+                SubPageView=SORTING(Period Type,Period Start);
+                PagePartID=Page5079448 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SalesmanPurchaserFilter_G@1117300000 : Code[10];
+      SalesmanPurchaser_GT@1117300001 : Record 13;
+
+    BEGIN
+    {
+      BEDAV HW 08.09.16 Aktion Monatskalender auskommentiert, da Funktion SetCalendarCode nicht mehr vorhanden
+    }
+    END.
+  }
+}
+

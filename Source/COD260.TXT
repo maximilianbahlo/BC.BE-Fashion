@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00,FN10.02,EMail;
   }
   PROPERTIES
   {
@@ -31,6 +31,11 @@
       IdentityManagement@1006 : Codeunit 9801;
       InvoiceEmailSubjectTxt@1008 : TextConst '@@@="%1 = name of the company";DEU=Rechnung von %1;ENU=Invoice from %1';
       QuoteEmailSubjectTxt@1007 : TextConst '@@@="%1 = name of the company";DEU=Schätzung von %1;ENU=Estimate from %1';
+      "+++OPplus+++"@5157803 : Integer;
+      ReportAsPdfFileNameOPPMsg@5157802 : TextConst 'DEU=Zahlungsverkehr-%1.pdf;ENU=Advice-%1.pdf';
+      GlobalRecordVariant@5157804 : Variant;
+      OPPLicInfo@5157805 : Codeunit 5158000;
+      ReportAsPdfFileNameOPPDocument@5157806 : TextConst 'DEU=%1.pdf;ENU=%1.pdf';
 
     [Internal]
     PROCEDURE EmailFile@3(AttachmentFilePath@1001 : Text[250];AttachmentFileName@1005 : Text[250];HtmlBodyFilePath@1007 : Text[250];PostedDocNo@1000 : Code[20];ToEmailAddress@1006 : Text[250];EmailDocName@1008 : Text[250];HideDialog@1003 : Boolean;ReportUsage@1010 : Integer) : Boolean;
@@ -94,6 +99,92 @@
       EXIT(ToAddress);
     END;
 
+    LOCAL PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE EmailFileFromPurchHeader_FN@5079201(PurchHeader_PT@1000 : Record 38;AttachmentFilePath_P@1001 : Text[250]);
+    BEGIN
+      // Fashion BEDAV USC 10.07.15...
+      EmailFilePurch_FN(AttachmentFilePath_P,
+        PurchHeader_PT."No.",
+        PurchHeader_PT."Buy-from Vendor No.",
+        PurchHeader_PT."Buy-from Vendor Name",
+        FORMAT(PurchHeader_PT."Document Type"));
+      // ...Fashion BEDAV USC 10.07.15
+    END;
+
+    LOCAL PROCEDURE EmailFilePurch_FN@5079203(AttachmentFilePath@1001 : Text[250];PostedDocNo@1000 : Code[20];SendEmaillToVendNo@1006 : Code[20];SendEmaillToVendName@1007 : Text[50];EmailDocName@1008 : Text[50]);
+    VAR
+      TempEmailItem@1002 : TEMPORARY Record 9500;
+      AttachmentFileName@1004 : Text[250];
+    BEGIN
+      // Fashion BEDAV USC 26.08.15...
+      AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameMsg,EmailDocName,PostedDocNo);
+
+      WITH TempEmailItem DO BEGIN
+        "Send to" := GetToAddressFromVendor_FN(SendEmaillToVendNo);
+        Subject := COPYSTR(
+            STRSUBSTNO(
+              EmailSubjectCapTxt,SendEmaillToVendName,EmailDocName,PostedDocNo),1,
+            MAXSTRLEN(Subject));
+        "Attachment File Path" := AttachmentFilePath;
+        "Attachment Name" := AttachmentFileName;
+        Send(FALSE);
+      END;
+      // ...Fashion BEDAV USC 26.08.15
+    END;
+
+    LOCAL PROCEDURE GetToAddressFromVendor_FN@5079202(BuyFromVendorNo@1000 : Code[20]) : Text[250];
+    VAR
+      Vendor@1002 : Record 23;
+      ToAddress@1001 : Text;
+    BEGIN
+      // Fashion BEDAV USC 26.08.15...
+      IF Vendor.GET(BuyFromVendorNo) THEN
+        ToAddress := Vendor."E-Mail";
+
+      EXIT(ToAddress);
+      // ...Fashion BEDAV USC 26.08.15
+    END;
+
+    PROCEDURE SendAttachmentWithBodyWithExtendedText_FN@5079205(DocumentNo_P@1000 : Code[20];EmailDocType_P@5079201 : Text[50];SendTo_P@5079200 : Text;SendToName_P@1003 : Text;ParmAttachmentFilePath@1002 : Text;VAR ExtendedTextLine_PT@72300 : Record 280);
+    VAR
+      TempEmailItem@1004 : TEMPORARY Record 9500;
+      AttachmentFileName@1006 : Text;
+      LR_L@72301 : Char;
+      FF_L@72303 : Char;
+      TextendedText_L@5079202 : Text;
+      ReportAsPdfFileNameMsg_L@5079203 : TextConst 'DEU=%1 %2.pdf;ENU=%1 %2.pdf';
+    BEGIN
+      // Fashion BEDAV SF 23.03.16 Automatisches Senden von E-Mails (aktuell geb. Rechnung / geb. Gutschrift
+      AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameMsg_L,EmailDocType_P,DocumentNo_P);
+
+      WITH TempEmailItem DO BEGIN
+        CLEAR(TempEmailItem);
+        Init;
+        "Send to" := SendTo_P;
+        Subject := COPYSTR(STRSUBSTNO(EmailSubjectCapTxt,SendToName_P,EmailDocType_P,DocumentNo_P),1,MAXSTRLEN(Subject));
+
+        SetBodyText('');
+        "Attachment File Path" := COPYSTR(ParmAttachmentFilePath,1,MAXSTRLEN("Attachment File Path"));
+        "Attachment Name" := COPYSTR(AttachmentFileName,1,MAXSTRLEN("Attachment Name"));
+        // Zur Sicherheit: Nur Textzeilen verwenden, wenn diese zuvor in der vorherigen Fkt. auch gefiltert übergeben wurden.
+        LR_L := 13;
+        FF_L := 10;
+        CLEAR(TextendedText_L);
+        IF ExtendedTextLine_PT.GETFILTERS <> '' THEN BEGIN
+          IF ExtendedTextLine_PT.FINDSET(FALSE,FALSE) THEN
+            REPEAT
+              TextendedText_L := TextendedText_L + FORMAT(LR_L) + FORMAT(FF_L) + ExtendedTextLine_PT.Text +'<br>';
+            UNTIL ExtendedTextLine_PT.NEXT = 0;
+        END;
+        SetBodyText(TextendedText_L);
+        Send(TRUE);
+      END;
+      // ...Fashion
+    END;
+
     [External]
     PROCEDURE GetAttachmentFileName@4(VAR AttachmentFileName@1000 : Text[250];PostedDocNo@1001 : Code[20];EmailDocumentName@1004 : Text[250];ReportUsage@1002 : Integer);
     VAR
@@ -112,6 +203,16 @@
             ELSE
               AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameMsg,EmailDocumentName,PostedDocNo)
           END;
+      // gbedv OPP ------------------------------------------------- BEGIN
+      IF (ReportUsage IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatIsAdviceReport + 1]) THEN BEGIN
+        IF ReportUsage = OPPLicInfo.WhatIsAdviceReport THEN
+          AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameOPPMsg,EmailDocumentName);
+      END;
+      IF (ReportUsage IN [OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),OPPLicInfo.WhatIsMandateReport]) THEN BEGIN
+        AttachmentFileName := STRSUBSTNO(ReportAsPdfFileNameOPPDocument,EmailDocumentName);
+        PostedDocNo := '';
+      END;
+      // gbedv OPP ------------------------------------------------- END
     END;
 
     [External]
@@ -192,6 +293,10 @@
     LOCAL PROCEDURE EmailFileInternal@7(VAR TempEmailItem@1000 : TEMPORARY Record 9500;AttachmentFilePath@1008 : Text[250];AttachmentFileName@1007 : Text[250];HtmlBodyFilePath@1006 : Text[250];EmailSubject@1002 : Text[250];ToEmailAddress@1001 : Text[250];PostedDocNo@1005 : Code[20];EmailDocName@1003 : Text[250];HideDialog@1004 : Boolean;ReportUsage@1010 : Integer;IsFromPostedDoc@1011 : Boolean) : Boolean;
     VAR
       OfficeMgt@1009 : Codeunit 1630;
+      "+++OPplus+++"@1000000003 : Integer;
+      RecRef@1000000002 : RecordRef;
+      OPplusPaymentSetup@1000000001 : Record 5157892;
+      ViewsandListsSetup@1000000000 : Record 5157863;
     BEGIN
       WITH TempEmailItem DO BEGIN
         "Send to" := ToEmailAddress;
@@ -214,6 +319,29 @@
 
         OnBeforeSendEmail(TempEmailItem,IsFromPostedDoc,PostedDocNo,HideDialog,ReportUsage);
 
+        // gbedv OPP ------------------------------------------------- BEGIN
+        IF OPPLicInfo.IsPmt THEN BEGIN
+          IF (ReportUsage IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatIsAdviceReport + 1,OPPLicInfo.WhatIsMandateReport]) THEN BEGIN
+            RecRef.GETTABLE(GlobalRecordVariant);
+            "Report Usage" := ReportUsage;
+            OPplusPaymentSetup.GET;
+            "Report Record ID" := RecRef.RECORDID;
+            "From Name" := OPplusPaymentSetup."Clearing Sender";
+            "From Address" := OPplusPaymentSetup."Email Sender";
+          END;
+        END;
+        IF OPPLicInfo.IsVaL THEN BEGIN
+          IF (ReportUsage = OPPLicInfo.WhatAreBalAckReports(0)) OR (ReportUsage = OPPLicInfo.WhatAreBalAckReports(1)) THEN BEGIN
+            RecRef.GETTABLE(GlobalRecordVariant);
+            "Report Usage" := ReportUsage;
+            ViewsandListsSetup.GET;
+            "Report Record ID" := RecRef.RECORDID;
+            "From Name" := ViewsandListsSetup."Email Sender Name";
+            "From Address" := ViewsandListsSetup."Email Sender";
+          END;
+        END;
+        // gbedv OPP ------------------------------------------------- END
+
         IF OfficeMgt.AttachAvailable THEN
           OfficeMgt.AttachDocument(AttachmentFilePath,AttachmentFileName,GetBodyText,Subject)
         ELSE
@@ -226,7 +354,353 @@
     BEGIN
     END;
 
+    LOCAL PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetGlobalRec@5157803(RecordVariant@5157802 : Variant);
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      GlobalRecordVariant := RecordVariant;
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    PROCEDURE CalculateAdviceBodyText@5157804(VAR OrigMailBodyText@5157814 : Text;VAR OrigEmailItem@5157815 : Record 9500;VAR EmailItem@5157816 : Record 9500);
+    VAR
+      ReminderText@5157813 : Record 294;
+      PaymentProposalHead@5157810 : Record 5157896;
+      PaymentProposal@5157817 : Record 5157895;
+      OPplusPaymentSetup@5157807 : Record 5157892;
+      GLSetup@5157803 : Record 98;
+      Customer@5157808 : Record 18;
+      Vendor@5157809 : Record 23;
+      Contact@5157819 : Record 5050;
+      OPplusTriggerManagement@5157818 : Codeunit 5158001;
+      GenJnlTemplate@5157806 : Code[10];
+      GenJnlBatch@5157805 : Code[10];
+      CurrCode@5157802 : Code[10];
+      GenJnlLine@5157804 : Integer;
+      IsENULang@5157820 : Boolean;
+      CR@5157812 : Char;
+      LF@5157811 : Char;
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      CR := 13;
+      LF := 10;
+      OPplusPaymentSetup.GET;
+
+      OPplusTriggerManagement.GetPmtPropInfosFromRecordID(OrigEmailItem."Report Record ID",GenJnlTemplate,GenJnlBatch,GenJnlLine);
+
+      GLSetup.GET;
+      PaymentProposalHead.GET(GenJnlTemplate,GenJnlBatch,GenJnlLine);
+      PaymentProposalHead.CALCFIELDS("Payment Amount","Pmt. Amount (LCY)");
+      PaymentProposal.GET(PaymentProposalHead."Gen. Journal Template",PaymentProposalHead."Gen. Journal Batch");
+      CurrCode := PaymentProposalHead."Pmt. Currency Code";
+      IF CurrCode = '' THEN
+        CurrCode := GLSetup."LCY Code";
+
+      IsENULang := FALSE;
+      IF PaymentProposalHead."Account Type" = PaymentProposalHead."Account Type"::Customer THEN BEGIN
+        ReminderText.SETRANGE("Reminder Terms Code",OPplusPaymentSetup."Rem. Terms Code Advice Cust.");
+        Customer.GET(PaymentProposalHead."Account No.");
+        IF Customer."Advice Shipping Address" = '' THEN BEGIN
+          IF NOT (Customer."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END ELSE BEGIN
+          Contact.GET(Customer."Advice Shipping Address");
+          IF NOT (Contact."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END;
+      END ELSE IF PaymentProposalHead."Account Type" = PaymentProposalHead."Account Type"::Vendor THEN BEGIN
+        ReminderText.SETRANGE("Reminder Terms Code",OPplusPaymentSetup."Rem. Terms Code Advice Vend.");
+        IF Vendor."Advice Shipping Address" = '' THEN BEGIN
+          IF NOT (Vendor."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END ELSE BEGIN
+          Contact.GET(Vendor."Advice Shipping Address");
+          IF NOT (Contact."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END;
+      END;
+      IF IsENULang THEN
+        ReminderText.SETRANGE("Reminder Level",2)
+      ELSE
+        ReminderText.SETRANGE("Reminder Level",1);
+
+      ReminderText.SETRANGE(Position,ReminderText.Position::Beginning);
+      IF (NOT ReminderText.FINDFIRST) AND IsENULang  THEN
+        ReminderText.SETRANGE("Reminder Level",1);
+      IF ReminderText.FINDSET THEN BEGIN
+        REPEAT
+          OrigMailBodyText := OrigMailBodyText +
+            STRSUBSTNO(ReminderText.Text,FORMAT(PaymentProposal."Execution Date"),     // 1 = Execution Date
+                        FORMAT(PaymentProposalHead."Payment Amount",                   // 2 = Payment Amount
+                              0,'<Precision,2:2><Standard Format,0>'),
+                        FORMAT(PaymentProposalHead."Pmt. Amount (LCY)",                // 3 = Payment Amount (LCY)
+                              0,'<Precision,2:2><Standard Format,0>'),
+                        CurrCode,                                                      // 4 = Währungscode
+                        PaymentProposalHead.Name,                                      // 5 = Name
+                        PaymentProposalHead."Payment Type Code",                       // 6 = Payment Type Code
+                        PaymentProposalHead."Mandate ID",                              // 7 = Mandate ID
+                        PaymentProposalHead."Mandate Status",                          // 8 = Mandate Status
+                        FORMAT(PaymentProposalHead."Mandate Date"),                    // 9 = Mandate Date
+                        PaymentProposalHead."Our Account No.",                         // 10 = Our Account No
+                        PaymentProposalHead.Address,                                   // 11 = Address
+                        PaymentProposalHead."Address 2",                               // 12 = Address 2
+                        PaymentProposalHead."Post Code",                               // 13 = Post Code
+                        PaymentProposalHead.City,                                      // 14 = City
+                        PaymentProposalHead."Country/Region Code") +                   // 15 = Country / Region Code
+            FORMAT(CR) + FORMAT(LF);
+        UNTIL ReminderText.NEXT = 0;
+        EmailItem.SetBodyText(OrigMailBodyText);
+      END;
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    PROCEDURE CalculateBalAckBodyText@5157805(VAR OrigMailBodyText@5157814 : Text;VAR OrigEmailItem@5157815 : Record 9500;VAR EmailItem@5157816 : Record 9500);
+    VAR
+      ReminderText@5157813 : Record 294;
+      ViewsAndListsSetup@5157807 : Record 5157863;
+      Customer@5157808 : Record 18;
+      Vendor@5157809 : Record 23;
+      Contact@5157819 : Record 5050;
+      OPplusTriggerManagement@5157818 : Codeunit 5158001;
+      IsENULang@5157820 : Boolean;
+      CR@5157812 : Char;
+      LF@5157811 : Char;
+      CustCode@5157802 : Code[20];
+      VendCode@5157803 : Code[20];
+      Balance@5157804 : Decimal;
+      BalanceLCY@5157823 : Decimal;
+      BalanceAtDate@5157824 : Decimal;
+      BalanceAtDateLCY@5157825 : Decimal;
+      Name@5157805 : Text;
+      Address@5157806 : Text;
+      Address2@5157810 : Text;
+      PostCode@5157817 : Text;
+      City@5157821 : Text;
+      Country@5157822 : Text;
+      AppointedDate@5157826 : Date;
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      CR := 13;
+      LF := 10;
+      ViewsAndListsSetup.GET;
+
+      IsENULang := FALSE;
+      AppointedDate := CALCDATE(ViewsAndListsSetup."Date Form. App. Date Bal. Ack.",WORKDATE);
+      IF OrigEmailItem."Report Usage" = OPPLicInfo.WhatAreBalAckReports(0) THEN BEGIN
+        OPplusTriggerManagement.GetCustVendFromRecordID(OrigEmailItem."Report Record ID",CustCode,VendCode,TRUE);
+        ReminderText.SETRANGE("Reminder Terms Code",ViewsAndListsSetup."Rem. Terms Code Bal. Ack.Cust.");
+        Customer.GET(CustCode);
+        IF Customer."Bal. Ack. Shipping Address" = '' THEN BEGIN
+          IF NOT (Customer."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END ELSE BEGIN
+          Contact.GET(Customer."Bal. Ack. Shipping Address");
+          IF NOT (Contact."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END;
+        Customer.CALCFIELDS(Balance,"Balance (LCY)");
+        Balance := Customer.Balance;
+        BalanceLCY := Customer."Balance (LCY)";
+        Customer.SETFILTER("Date Filter",'..%1',AppointedDate);
+        Customer.CALCFIELDS(Balance,"Balance (LCY)");
+        BalanceAtDate := Customer.Balance;
+        BalanceAtDateLCY := Customer."Balance (LCY)";
+        Name := Customer.Name;
+        Address := Customer.Address;
+        Address2 := Customer."Address 2";
+        PostCode := Customer."Post Code";
+        City := Customer.City;
+        Country := Customer."Country/Region Code";
+      END ELSE IF OrigEmailItem."Report Usage" = OPPLicInfo.WhatAreBalAckReports(1) THEN BEGIN
+        OPplusTriggerManagement.GetCustVendFromRecordID(OrigEmailItem."Report Record ID",CustCode,VendCode,FALSE);
+        ReminderText.SETRANGE("Reminder Terms Code",ViewsAndListsSetup."Rem. Terms Code Bal. Ack.Vend.");
+        Vendor.GET(VendCode);
+        IF Vendor."Bal. Ack. Shipping Address" = '' THEN BEGIN
+          IF NOT (Vendor."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END ELSE BEGIN
+          Contact.GET(Vendor."Bal. Ack. Shipping Address");
+          IF NOT (Contact."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+        END;
+        Vendor.CALCFIELDS(Balance,"Balance (LCY)");
+        Balance := Vendor.Balance;
+        BalanceLCY := Vendor."Balance (LCY)";
+        Vendor.SETFILTER("Date Filter",'..%1',AppointedDate);
+        Vendor.CALCFIELDS(Balance,"Balance (LCY)");
+        BalanceAtDate := Vendor.Balance;
+        BalanceAtDateLCY := Vendor."Balance (LCY)";
+        Name := Vendor.Name;
+        Address := Vendor.Address;
+        Address2 := Vendor."Address 2";
+        PostCode := Vendor."Post Code";
+        City := Vendor.City;
+        Country := Vendor."Country/Region Code";
+      END;
+      IF IsENULang THEN
+        ReminderText.SETRANGE("Reminder Level",2)
+      ELSE
+        ReminderText.SETRANGE("Reminder Level",1);
+
+      ReminderText.SETRANGE(Position,ReminderText.Position::Beginning);
+      IF (NOT ReminderText.FINDFIRST) AND IsENULang  THEN
+        ReminderText.SETRANGE("Reminder Level",1);
+      IF ReminderText.FINDSET THEN BEGIN
+        REPEAT
+          OrigMailBodyText := OrigMailBodyText +
+            STRSUBSTNO(ReminderText.Text,FORMAT(Balance),                              // 1 = Balance
+                        Name,                                                          // 2 = Name
+                        Address,                                                       // 3 = Address
+                        Address2,                                                      // 4 = Address 2
+                        PostCode,                                                      // 5 = Post Code
+                        City,                                                          // 6 = City
+                        Country,                                                       // 7 = Country / Region Code
+                        FORMAT(BalanceAtDateLCY),                                      // 8 = Balance LCY
+                        FORMAT(BalanceAtDate),                                         // 9 = Balance at Date
+                        FORMAT(BalanceAtDateLCY),                                      // 10 = Balance at Date LCY
+                        FORMAT(AppointedDate)) +                                       // 11 = Appointed Date
+            FORMAT(CR) + FORMAT(LF);
+        UNTIL ReminderText.NEXT = 0;
+        EmailItem.SetBodyText(OrigMailBodyText);
+      END;
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    PROCEDURE CalculateMandateBodyText@5157808(VAR OrigMailBodyText@5157814 : Text;VAR OrigEmailItem@5157815 : Record 9500;VAR EmailItem@5157816 : Record 9500);
+    VAR
+      ReminderText@5157813 : Record 294;
+      OPplusPaymentSetup@5157807 : Record 5157892;
+      Customer@5157808 : Record 18;
+      Vendor@5157809 : Record 23;
+      OPplusTriggerManagement@5157818 : Codeunit 5158001;
+      IsENULang@5157820 : Boolean;
+      CR@5157812 : Char;
+      LF@5157811 : Char;
+      MandateID@5157802 : Code[35];
+      BankAccountMandate@5157803 : Record 5157913;
+      AccountHolder@5157804 : Text;
+      Address@5157805 : Text;
+      Address2@5157806 : Text;
+      PostCode@5157810 : Code[20];
+      City@5157817 : Text;
+      Country@5157821 : Text;
+      BankName@5157822 : Text;
+      BankBIC@5157823 : Text;
+      IBAN@5157824 : Text;
+      MandateFrequency@5157825 : Text;
+      CreditorID@5157826 : Text;
+      CustBankAcc@5157827 : Record 287;
+      VendBankAcc@5157828 : Record 288;
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      CR := 13;
+      LF := 10;
+
+      OPplusPaymentSetup.GET;
+
+      IsENULang := FALSE;
+      IF OrigEmailItem."Report Usage" = OPPLicInfo.WhatIsMandateReport THEN BEGIN
+        OPplusTriggerManagement.GetMandateIDFromRecordID(OrigEmailItem."Report Record ID",MandateID);
+        ReminderText.SETRANGE("Reminder Terms Code",OPplusPaymentSetup."Rem. Terms Code Mandate");
+        BankAccountMandate.GET(MandateID);
+        IF BankAccountMandate."Account Type" = BankAccountMandate."Account Type"::Customer THEN BEGIN
+          Customer.GET(BankAccountMandate."Account No.");
+          IF NOT (Customer."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+          CustBankAcc.GET(BankAccountMandate."Account No.",BankAccountMandate.Code);
+          IF CustBankAcc.Owner <> '' THEN
+            AccountHolder := CustBankAcc.Owner
+          ELSE
+            AccountHolder := Customer.Name;
+          Address := Customer.Address;
+          Address2 := Customer."Address 2";
+          PostCode := Customer."Post Code";
+          City := Customer.City;
+          Country := Customer."Country/Region Code";
+          BankName := CustBankAcc.Name;
+          BankBIC := CustBankAcc."SWIFT Code";
+          IBAN := CustBankAcc.IBAN;
+          MandateFrequency := FORMAT(BankAccountMandate."Mandate Frequency");
+          IF CustBankAcc."Alt. Creditor Identifier" <> '' THEN
+            CreditorID := CustBankAcc."Alt. Creditor Identifier"
+          ELSE
+            CreditorID := OPplusPaymentSetup."Creditor Identifier";
+        END ELSE BEGIN
+          Vendor.GET(BankAccountMandate."Account No.");
+          IF NOT (Vendor."Language Code" IN ['','DEU']) THEN
+            IsENULang := TRUE;
+          VendBankAcc.GET(BankAccountMandate."Account No.",BankAccountMandate.Code);
+          IF VendBankAcc.Owner <> '' THEN
+            AccountHolder := VendBankAcc.Owner
+          ELSE
+            AccountHolder := Vendor.Name;
+          Address := Vendor.Address;
+          Address2 := Vendor."Address 2";
+          PostCode := Vendor."Post Code";
+          City := Vendor.City;
+          Country := Vendor."Country/Region Code";
+          BankName := VendBankAcc.Name;
+          BankBIC := VendBankAcc."SWIFT Code";
+          IBAN := VendBankAcc.IBAN;
+          MandateFrequency := FORMAT(BankAccountMandate."Mandate Frequency");
+          IF VendBankAcc."Alt. Creditor Identifier" <> '' THEN
+            CreditorID := VendBankAcc."Alt. Creditor Identifier"
+          ELSE
+            CreditorID := OPplusPaymentSetup."Creditor Identifier";
+        END;
+      END;
+      IF IsENULang THEN
+        ReminderText.SETRANGE("Reminder Level",2)
+      ELSE
+        ReminderText.SETRANGE("Reminder Level",1);
+
+      ReminderText.SETRANGE(Position,ReminderText.Position::Beginning);
+      IF (NOT ReminderText.FINDFIRST) AND IsENULang  THEN
+        ReminderText.SETRANGE("Reminder Level",1);
+      IF ReminderText.FINDSET THEN BEGIN
+        REPEAT
+          OrigMailBodyText := OrigMailBodyText +
+            STRSUBSTNO(ReminderText.Text,MandateID,                                    // 1 = Mandate ID
+                        AccountHolder,                                                 // 2 = Name
+                        Address,                                                       // 3 = Address
+                        Address2,                                                      // 4 = Address 2
+                        PostCode,                                                      // 5 = Post Code
+                        City,                                                          // 6 = City
+                        Country,                                                       // 7 = Country / Region Code
+                        BankName,                                                      // 8 = Bank Name
+                        BankBIC,                                                       // 9 = Bank BIC
+                        IBAN,                                                          // 10 = IBAN
+                        MandateFrequency,                                              // 11 = Mandate Frequency
+                        CreditorID) +                                                  // 12 = Creditor ID
+            FORMAT(CR) + FORMAT(LF);
+        UNTIL ReminderText.NEXT = 0;
+        EmailItem.SetBodyText(OrigMailBodyText);
+      END;
+
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      Fashion EMail
+
+      BEDAV USC 10.07.15 - Erweiterung für E-Mail-Versand von Einkaufsbelegen
+                                   neue Fktn: EmailFileFromPurchHeader_FN
+      BEDAV USC 26.08.15 - Erweiterung für E-Mail-Versand von Einkaufsbelegen (Ticket 524)
+                                   neue Fktn: EmailFilePurch_FN, GetToAddressFromVendor_FN
+      BEDAV SF 23.03.16 - new fkt. SendAttachmentWithBodyWithExtendedText_FN
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+    }
     END.
   }
 }

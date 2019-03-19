@@ -1,0 +1,824 @@
+﻿OBJECT Codeunit 5079472 Barcode Scan Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OpenMatrix_G@5079200 : Boolean;
+
+    PROCEDURE InsertEANFromBarcodeToSalesLine@1140003(VAR Barcode_P@1140000 : Code[20];SalesHeader_PT@1140002 : Record 36;IsCancel_P@1140001 : Boolean;ReturnReason_P@1119402000 : Code[10]);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      SalesLine_LT@1140011 : Record 37;
+      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge!;ENU=Cancelation not possible.';
+      IdentCard_LT@5079206 : Record 5079201;
+      SlsLineMatrix_LP@5079200 : Page 5079313;
+      Text003_L@5079201 : TextConst 'DEU=Für den Barcode %1 wurden keine Stammdaten gefunden.;ENU=No master data found for barcode %1.';
+      SourceTable_L@5079202 : Integer;
+      ItemNo_L@5079204 : Code[20];
+      VariantCode_L@5079205 : Code[10];
+      IdentNoMgt_LC@5079203 : Codeunit 5079473;
+    BEGIN
+      SalesHeader_PT.TESTFIELD(Status,SalesHeader_PT.Status::Open);
+
+      // beterna DAN 27.09.17..
+      SourceTable_L := CheckBarcode(Barcode_P,ItemNo_L,VariantCode_L);
+      IF SourceTable_L = 0 THEN
+        ERROR(Text003_L,Barcode_P);
+      //EAN_LT.GET(Barcode_P);
+      // ..beterna DAN 27.09.17
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      // beterna DAN 27.09.17..
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETRANGE("No.",ItemNo_L);
+      SalesLine_LT.SETRANGE("Variant Code",VariantCode_L);
+      //SalesLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+      // ..beterna DAN 27.09.17
+      SalesLine_LT.SETRANGE("Return Reason Code",ReturnReason_P);
+
+      CASE SalesHeader_PT."Document Type" OF
+        SalesHeader_PT."Document Type"::Invoice : BEGIN
+          SalesLine_LT.SETRANGE("Shipment No.",'');
+          SalesLine_LT.SETRANGE("Shipment Line No.",0);
+        END;
+        SalesHeader_PT."Document Type"::"Credit Memo" : BEGIN
+          SalesLine_LT.SETRANGE("Return Receipt No.",'');
+          SalesLine_LT.SETRANGE("Return Receipt Line No.",0);
+        END;
+      END;
+
+      SalesLine_LT.LOCKTABLE;
+      IF SalesLine_LT.FIND('-') THEN BEGIN
+        IF NOT IsCancel_P THEN BEGIN
+          IF NOT OpenMatrix_G THEN
+            SalesLine_LT.VALIDATE(Quantity,SalesLine_LT.Quantity + 1);
+        END ELSE BEGIN
+          // beterna DAN 27.09.17..
+          IF (SourceTable_L = DATABASE::"Ident Card") THEN BEGIN
+            IdentCard_LT.GET(Barcode_P);
+            IdentNoMgt_LC.ReduceReservationEntry(SalesLine_LT,IdentCard_LT);
+          END;
+          // ..beterna DAN 27.09.17
+          IF SalesLine_LT.Quantity > 0 THEN
+            SalesLine_LT.VALIDATE(Quantity,SalesLine_LT.Quantity - 1)
+          ELSE
+            ERROR(Text002_L);
+        END;
+        SalesLine_LT.MODIFY;
+
+        IF SalesLine_LT.Quantity = 0 THEN
+          SalesLine_LT.DELETE(TRUE);
+
+        IF (SalesLine_LT."No." <> '') AND OpenMatrix_G THEN BEGIN
+          COMMIT;
+          SlsLineMatrix_LP.SetSalesLine(SalesLine_LT,FALSE,TRUE);
+          SlsLineMatrix_LP.RUNMODAL;
+        END;
+      END ELSE BEGIN
+        IF IsCancel_P THEN
+          ERROR(Text002_L);
+
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+        SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+        SalesLine_LT.LOCKTABLE;
+        IF SalesLine_LT.FIND('+') THEN
+          NextLineNo_L := SalesLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_L := 10000;
+
+        SalesLine_LT.INIT;
+        SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
+        SalesLine_LT."Document No." := SalesHeader_PT."No.";
+        SalesLine_LT."Line No." := NextLineNo_L;
+        SalesLine_LT.INSERT(TRUE);
+
+        SalesLine_LT.VALIDATE(Type,SalesLine_LT.Type::Item);
+        // beterna DAN 27.09.17..
+        SalesLine_LT.VALIDATE("No.",ItemNo_L);
+        SalesLine_LT.VALIDATE("Variant Code",VariantCode_L);
+        IF SourceTable_L = DATABASE::EAN THEN
+          SalesLine_LT."EAN-Code" := Barcode_P;
+        //SalesLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+        // ..beterna DAN 27.09.17
+        IF NOT OpenMatrix_G THEN
+          SalesLine_LT.VALIDATE(Quantity,1);
+
+        IF ReturnReason_P <> '' THEN
+          SalesLine_LT.VALIDATE("Return Reason Code",ReturnReason_P);
+        SalesLine_LT.MODIFY;
+
+        IF OpenMatrix_G THEN BEGIN
+          COMMIT;
+          SlsLineMatrix_LP.SetSalesLine(SalesLine_LT,FALSE,TRUE);
+          SlsLineMatrix_LP.RUNMODAL;
+        END;
+      END;
+
+      // beterna DAN 27.09.17..
+      IF NOT OpenMatrix_G AND (SourceTable_L = DATABASE::"Ident Card") THEN BEGIN
+        IF (SalesLine_LT.Quantity <> 0) AND NOT IsCancel_P THEN BEGIN
+          IdentCard_LT.GET(Barcode_P);
+          IdentNoMgt_LC.InsertReservationEntry(SalesLine_LT,IdentCard_LT,1);
+        END;
+      END;
+      // ..beterna DAN 27.09.17
+
+      Barcode_P := '';
+    END;
+
+    PROCEDURE InsertSalesLineFromScanfield@1119402001(VAR Barcode_P@1140000 : Code[20];SalesHeader_PT@1140002 : Record 36;IsCancel_P@1140001 : Boolean;ReturnReason_P@1119402000 : Code[10]);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      SalesLine_LT@1140011 : Record 37;
+      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge!;ENU=Cancelation not possible.';
+    BEGIN
+      IF Barcode_P = '' THEN
+        EXIT;
+
+      SalesHeader_PT.TESTFIELD(Status,SalesHeader_PT.Status::Open);
+
+      InsertEANFromBarcodeToSalesLine(Barcode_P,SalesHeader_PT,IsCancel_P,ReturnReason_P);
+    END;
+
+    PROCEDURE InsertEANFromBarcodeToTransLine@1119402004(VAR Barcode_P@1140000 : Code[20];TransferHeader_PT@1140002 : Record 5740;IsCancel_P@1140001 : Boolean);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      EAN_LT@1140004 : Record 5079220;
+      TransferLine_LT@1140011 : Record 5741;
+      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge!;ENU=Cancelation not possible.';
+      IdentCard_LT@5079205 : Record 5079201;
+      SourceTable_L@5079203 : Integer;
+      ItemNo_L@5079202 : Code[20];
+      VariantCode_L@5079201 : Code[10];
+      IdentNoMgt_LC@5079200 : Codeunit 5079473;
+      Text003_L@5079204 : TextConst 'DEU=Für den Barcode %1 wurden keine Stammdaten gefunden.;ENU=No master data found for barcode %1.';
+    BEGIN
+      TransferHeader_PT.TESTFIELD(Status,TransferHeader_PT.Status::Open);
+
+      // beterna DAN 27.09.17..
+      SourceTable_L := CheckBarcode(Barcode_P,ItemNo_L,VariantCode_L);
+      IF SourceTable_L = 0 THEN
+        ERROR(Text003_L,Barcode_P);
+      //EAN_LT.GET(Barcode_P);
+      // ..beterna DAN 27.09.17
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
+      // beterna DAN 27.09.17..
+      TransferLine_LT.SETRANGE("Item No.",ItemNo_L);
+      TransferLine_LT.SETRANGE("Variant Code",VariantCode_L);
+      //TransferLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+      // ..beterna DAN 27.09.17
+      TransferLine_LT.LOCKTABLE;
+      IF TransferLine_LT.FIND('-') THEN BEGIN
+        IF NOT IsCancel_P THEN BEGIN
+          TransferLine_LT.VALIDATE(Quantity,TransferLine_LT.Quantity + 1);
+        END ELSE BEGIN
+          // beterna DAN 27.09.17..
+          IF (SourceTable_L = DATABASE::"Ident Card") THEN BEGIN
+            IdentCard_LT.GET(Barcode_P);
+            IdentNoMgt_LC.ReduceReservationEntry(TransferLine_LT,IdentCard_LT);
+          END;
+          // ..beterna DAN 27.09.17
+          IF TransferLine_LT.Quantity > 0 THEN
+            TransferLine_LT.VALIDATE(Quantity,TransferLine_LT.Quantity - 1)
+          ELSE
+            ERROR(Text002_L);
+        END;
+        TransferLine_LT.MODIFY;
+
+        IF TransferLine_LT.Quantity = 0 THEN
+          TransferLine_LT.DELETE(TRUE);
+      END ELSE BEGIN
+        IF IsCancel_P THEN
+          ERROR(Text002_L);
+
+        TransferLine_LT.RESET;
+        TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
+        TransferLine_LT.LOCKTABLE;
+        IF TransferLine_LT.FIND('+') THEN
+          NextLineNo_L := TransferLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_L := 10000;
+
+        TransferLine_LT.INIT;
+        TransferLine_LT."Document No." := TransferHeader_PT."No.";
+        TransferLine_LT."Line No." := NextLineNo_L;
+        TransferLine_LT.INSERT(TRUE);
+
+        // beterna DAN 27.09.17..
+        TransferLine_LT.VALIDATE("Item No.",ItemNo_L);
+        TransferLine_LT.VALIDATE("Variant Code",VariantCode_L);
+        IF SourceTable_L = DATABASE::EAN THEN
+          TransferLine_LT."EAN-Code" := Barcode_P;
+        //TransferLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+        // ..beterna DAN 27.09.17
+        TransferLine_LT.VALIDATE(Quantity,1);
+        TransferLine_LT.MODIFY;
+      END;
+
+      // beterna DAN 27.09.17..
+      IF SourceTable_L = DATABASE::"Ident Card" THEN BEGIN
+        IF (TransferLine_LT.Quantity <> 0) AND NOT IsCancel_P THEN BEGIN
+          IdentCard_LT.GET(Barcode_P);
+          IdentNoMgt_LC.InsertReservationEntry(TransferLine_LT,IdentCard_LT,1);
+        END;
+      END;
+      // ..beterna DAN 27.09.17
+
+      Barcode_P := '';
+    END;
+
+    PROCEDURE InsertTransLineFromScanfield@1119402003(VAR Barcode_P@1140000 : Code[20];TransferHeader_PT@1140002 : Record 5740;IsCancel_P@1140001 : Boolean);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      TransferLine_LT@1140011 : Record 5741;
+      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge!;ENU=Cancelation not possible.';
+    BEGIN
+      // beterna DAN 27.09.17..
+      IF Barcode_P = '' THEN
+        EXIT;
+      // ..beterna DAN 27.09.17
+
+      TransferHeader_PT.TESTFIELD(Status,TransferHeader_PT.Status::Open);
+
+      InsertEANFromBarcodeToTransLine(Barcode_P,TransferHeader_PT,IsCancel_P);
+    END;
+
+    PROCEDURE InsertEANFromBarcodeToPurch@1119402000(VAR Barcode_P@1140000 : Code[20];PurchHeader_PT@1140002 : Record 38;IsCancel_P@1140001 : Boolean;ReturnReason_P@1119402000 : Code[10]);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      EAN_LT@1140004 : Record 5079220;
+      PurchaseLine_LT@1140011 : Record 39;
+      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge.;ENU=Cancelation not possible.';
+      Text003_L@5079200 : TextConst 'DEU=Für den Barcode %1 wurden keine Stammdaten gefunden.;ENU=No master data found for barcode %1.';
+      IdentCard_LT@5079205 : Record 5079201;
+      SourceTable_L@5079204 : Integer;
+      ItemNo_L@5079203 : Code[20];
+      VariantCode_L@5079202 : Code[10];
+      IdentNoMgt_LC@5079201 : Codeunit 5079473;
+    BEGIN
+      PurchHeader_PT.TESTFIELD(Status,PurchHeader_PT.Status::Open);
+
+      // beterna DAN 27.09.17..
+      SourceTable_L := CheckBarcode(Barcode_P,ItemNo_L,VariantCode_L);
+      IF SourceTable_L = 0 THEN
+        ERROR(Text003_L,Barcode_P);
+      //EAN_LT.GET(Barcode_P);
+      // ..beterna DAN 27.09.17
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      // beterna DAN 27.09.17..
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETRANGE("No.",ItemNo_L);
+      PurchaseLine_LT.SETRANGE("Variant Code",VariantCode_L);
+      //PurchaseLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+      // ..beterna DAN 27.09.17
+      PurchaseLine_LT.SETRANGE("Return Reason Code",ReturnReason_P);
+
+      CASE PurchHeader_PT."Document Type" OF
+        PurchHeader_PT."Document Type"::Invoice : BEGIN
+          PurchaseLine_LT.SETRANGE("Receipt No.",'');
+          PurchaseLine_LT.SETRANGE("Receipt Line No.",0);
+        END;
+        PurchHeader_PT."Document Type"::"Credit Memo" : BEGIN
+          PurchaseLine_LT.SETRANGE("Return Shipment No.",'');
+          PurchaseLine_LT.SETRANGE("Return Shipment Line No.",0);
+        END;
+      END;
+
+      PurchaseLine_LT.LOCKTABLE;
+      IF PurchaseLine_LT.FIND('-') THEN BEGIN
+        IF NOT IsCancel_P THEN BEGIN
+          PurchaseLine_LT.VALIDATE(Quantity,PurchaseLine_LT.Quantity + 1);
+        END ELSE BEGIN
+          // beterna DAN 27.09.17..
+          IF (SourceTable_L = DATABASE::"Ident Card") THEN BEGIN
+            IdentCard_LT.GET(Barcode_P);
+            IdentNoMgt_LC.ReduceReservationEntry(PurchaseLine_LT,IdentCard_LT);
+          END;
+          // ..beterna DAN 27.09.17
+          IF PurchaseLine_LT.Quantity > 0 THEN
+            PurchaseLine_LT.VALIDATE(Quantity,PurchaseLine_LT.Quantity - 1)
+          ELSE
+            ERROR(Text002_L);
+        END;
+        PurchaseLine_LT.MODIFY;
+
+        IF PurchaseLine_LT.Quantity = 0 THEN
+          PurchaseLine_LT.DELETE(TRUE);
+      END ELSE BEGIN
+        IF IsCancel_P THEN
+          ERROR(Text002_L);
+
+        PurchaseLine_LT.RESET;
+        PurchaseLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+        PurchaseLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+        PurchaseLine_LT.LOCKTABLE;
+        IF PurchaseLine_LT.FIND('+') THEN
+          NextLineNo_L := PurchaseLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_L := 10000;
+
+        PurchaseLine_LT.INIT;
+        PurchaseLine_LT."Document Type" := PurchHeader_PT."Document Type";
+        PurchaseLine_LT."Document No." := PurchHeader_PT."No.";
+        PurchaseLine_LT."Line No." := NextLineNo_L;
+        PurchaseLine_LT.INSERT(TRUE);
+
+        PurchaseLine_LT.VALIDATE(Type,PurchaseLine_LT.Type::Item);
+        // beterna DAN 27.09.17..
+        PurchaseLine_LT.VALIDATE("No.",ItemNo_L);
+        PurchaseLine_LT.VALIDATE("Variant Code",VariantCode_L);
+        IF SourceTable_L = DATABASE::EAN THEN
+          PurchaseLine_LT."EAN-Code" := Barcode_P;
+        //PurchaseLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+        // ..beterna DAN 27.09.17
+        PurchaseLine_LT.VALIDATE(Quantity,1);
+
+        IF ReturnReason_P <> '' THEN
+          PurchaseLine_LT.VALIDATE("Return Reason Code",ReturnReason_P);
+        PurchaseLine_LT.MODIFY;
+      END;
+
+      // beterna DAN 27.09.17..
+      IF (SourceTable_L = DATABASE::"Ident Card") THEN BEGIN
+        IF (PurchaseLine_LT.Quantity <> 0) AND NOT IsCancel_P THEN BEGIN
+          IdentCard_LT.GET(Barcode_P);
+          IdentNoMgt_LC.InsertReservationEntry(PurchaseLine_LT,IdentCard_LT,1);
+        END;
+      END;
+      // ..beterna DAN 27.09.17
+
+      Barcode_P := '';
+    END;
+
+    PROCEDURE InsertPurchLineFromScanfield@1119402002(VAR Barcode_P@1140000 : Code[20];PurchHeader_PT@1140002 : Record 38;IsCancel_P@1140001 : Boolean;ReturnReason_P@1119402000 : Code[10]);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      PurchaseLine_LT@1140011 : Record 39;
+      ReservationEntry_LT@1119402003 : Record 337;
+      Text003_L@1119402004 : TextConst 'DEU=Die Identnr. %1 befindet sich bereits in Beleg %2.;ENU=IDNo. %1 is already in Document No. %2.';
+      LastEntry_L@1119402005 : Integer;
+      Multiply_L@1119402006 : Integer;
+      ReservQuantity_L@1119402007 : Integer;
+      LineFound_L@1119402008 : Boolean;
+      Text004_L@1119402009 : TextConst 'DEU=Keine Zeilen mit offener Menge gefunden.;ENU=No lines with open quantity found.';
+      Text005_L@1119402010 : TextConst 'DEU=Die Identnr. %1 befindet sich nicht in dem Beleg.;ENU=IDNo. %1 is not in the document.';
+      Text006_L@1119402011 : TextConst 'DEU=Es sind nicht genügend Stück zur Identnummer %1 am Lager.\Aktueller Lagerbestand ist %2.;ENU=Not enough pieces to IDNo. %1 inj stock.\Actual inventory is %2.';
+    BEGIN
+      // beterna DAN 29.09.17 Beschränkung auf Belege aufgehoben..
+      //IF NOT (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",PurchHeader_PT."Document Type"::"Credit Memo"]) THEN
+      //  EXIT;
+      IF Barcode_P = '' THEN
+        EXIT;
+      // ..beterna DAN 29.09.17
+
+      PurchHeader_PT.TESTFIELD(Status,PurchHeader_PT.Status::Open);
+
+      InsertEANFromBarcodeToPurch(Barcode_P,PurchHeader_PT,IsCancel_P,ReturnReason_P);
+    END;
+
+    PROCEDURE InsertPriceMgtDetailLineFromScanfield@1117300001(VAR PriceManagement_PT@5079208 : Record 5079251;VAR Barcode_P@5079207 : Code[30]);
+    VAR
+      EAN_LT@5079206 : Record 5079220;
+      PriceManagementLine_LT@5079205 : Record 5079252;
+      PriceManagementLine2_LT@5079204 : Record 5079252;
+      PriceManagementDetailLine_LT@5079203 : Record 5079253;
+      Item_LT@5079202 : Record 27;
+      CreatePriceManagementLines_LR@5079201 : Report 5079251;
+      PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+      Text001_L@5079210 : TextConst 'DEU=Der Code %1 wird nicht als EAN geführt.;ENU=The EAN Code %1 does not exist.';
+      Text002_L@5079209 : TextConst 'DEU=Der Artikel %1 mit der Variante %2 ist bereits im Beleg %3 enthalten.;ENU=The Item %1 with Variant %2 does already exist in document %3.';
+    BEGIN
+      PriceManagement_PT.TESTFIELD(Status,PriceManagement_PT.Status::Open);
+
+      CASE STRLEN(Barcode_P) OF
+        STRLEN(Barcode_P):
+          BEGIN
+
+            // Prüfe ob EAN-Code existiert
+            IF NOT EAN_LT.GET(Barcode_P) THEN BEGIN
+              ERROR(STRSUBSTNO(Text001_L,Barcode_P));
+            END;
+
+            // Prüfe ob Artikel enthalten
+            PriceManagementLine_LT.RESET;
+            PriceManagementLine_LT.SETRANGE("Document No.",PriceManagement_PT."No.");
+            PriceManagementLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+            IF NOT PriceManagementLine_LT.FINDFIRST THEN BEGIN
+              Item_LT.RESET;
+              Item_LT.SETRANGE("No.",EAN_LT."Item No.");
+              CLEAR(CreatePriceManagementLines_LR);
+              PriceManagement_PT.SETRECFILTER;
+              CreatePriceManagementLines_LR.SETTABLEVIEW(PriceManagement_PT);
+              CreatePriceManagementLines_LR.SETTABLEVIEW(Item_LT);
+              CreatePriceManagementLines_LR.USEREQUESTPAGE(FALSE);
+              CreatePriceManagementLines_LR.HideDialog(TRUE);
+              CreatePriceManagementLines_LR.RUNMODAL;
+              CreatePriceManagementLines_LR.SetReductionLine(PriceManagementLine_LT);
+            END;
+
+            // Prüfe ob Variante enthalten
+            PriceManagementDetailLine_LT.RESET;
+            PriceManagementDetailLine_LT.SETRANGE("Document No.",PriceManagement_PT."No.");
+            PriceManagementDetailLine_LT.SETRANGE("Line No.",PriceManagementLine_LT."Line No.");
+            PriceManagementDetailLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+            PriceManagementDetailLine_LT.SETRANGE("Variant Code",EAN_LT."Variant Code");
+            IF NOT PriceManagementDetailLine_LT.FINDFIRST THEN BEGIN
+              CLEAR(PriceManagementMgt_LC);
+              PriceManagementMgt_LC.SetHideDialog(TRUE);
+              Item_LT.RESET;
+              Item_LT.GET(EAN_LT."Item No.");
+              Item_LT.SETRANGE("Variant Filter",EAN_LT."Variant Code");
+              PriceManagementMgt_LC.InsertDetailLines(PriceManagementLine_LT,Item_LT);
+
+              IF NOT PriceManagementLine_LT."Perform Reduction" THEN BEGIN
+                PriceManagementLine2_LT.GET(PriceManagementLine_LT."Document No.",PriceManagementLine_LT."Line No.");
+                PriceManagementLine2_LT."Perform Reduction" := TRUE;
+                PriceManagementLine2_LT.MODIFY;
+              END;
+
+            END ELSE BEGIN
+              MESSAGE(STRSUBSTNO(Text002_L,EAN_LT."Item No.",EAN_LT."Variant Code",PriceManagement_PT."No."));
+            END;
+
+          END;
+        ELSE BEGIN
+
+        END;
+      END;
+
+      Barcode_P := '';
+    END;
+
+    PROCEDURE InsertEANFromBarcodeToItemJournalLine@5079200(VAR Barcode_P@5079206 : Code[20];IsCancel_P@5079205 : Boolean;LocationCode_P@5079204 : Code[10];PostingDate_P@5079203 : Date;DocumentNo_P@5079202 : Code[20];EntryType_P@5079201 : Integer;ItemJournalLine_PT@5079200 : Record 83);
+    VAR
+      EAN_LT@5079208 : Record 5079220;
+      ItemJournalLine_LT@5079207 : Record 83;
+      NextLineNo_L@5079209 : Integer;
+      Text002_L@5079210 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge.;ENU=Cancelation not possible.';
+      IdentCard_LT@5079215 : Record 5079201;
+      SourceTable_L@5079214 : Integer;
+      ItemNo_L@5079213 : Code[20];
+      VariantCode_L@5079212 : Code[10];
+      IdentNoMgt_LC@5079211 : Codeunit 5079473;
+      Text003_L@5079216 : TextConst 'DEU=Für den Barcode %1 wurden keine Stammdaten gefunden.;ENU=No master data found for barcode %1.';
+    BEGIN
+      // BEDAV USC 16.03.15
+      // beterna DAN 27.09.17..
+      SourceTable_L := CheckBarcode(Barcode_P,ItemNo_L,VariantCode_L);
+      IF SourceTable_L = 0 THEN
+        ERROR(Text003_L,Barcode_P);
+      //EAN_LT.GET(Barcode_P);
+      // ..beterna DAN 27.09.17
+
+      ItemJournalLine_LT.RESET;
+      ItemJournalLine_LT.SETRANGE("Journal Template Name",ItemJournalLine_PT."Journal Template Name");
+      ItemJournalLine_LT.SETRANGE("Journal Batch Name",ItemJournalLine_PT."Journal Batch Name");
+      // beterna DAN 27.09.17..
+      ItemJournalLine_LT.SETRANGE("Item No.",ItemNo_L);
+      ItemJournalLine_LT.SETRANGE("Variant Code",VariantCode_L);
+      //ItemJournalLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+      //ItemJournalLine_LT.SETRANGE("Variant Code",EAN_LT."Variant Code");
+      // ..beterna DAN 27.09.17
+      ItemJournalLine_LT.SETRANGE("Posting Date",PostingDate_P);
+      ItemJournalLine_LT.SETRANGE("Entry Type",EntryType_P);
+      ItemJournalLine_LT.SETRANGE("Document No.",DocumentNo_P);
+      ItemJournalLine_LT.SETRANGE("Location Code",LocationCode_P);
+
+      ItemJournalLine_LT.LOCKTABLE;
+      IF ItemJournalLine_LT.FIND('-') THEN BEGIN
+        IF NOT IsCancel_P THEN BEGIN
+          ItemJournalLine_LT.VALIDATE(Quantity,ItemJournalLine_LT.Quantity + 1);
+        END ELSE BEGIN
+          // beterna DAN 27.09.17..
+          IF (SourceTable_L = DATABASE::"Ident Card") THEN BEGIN
+            IdentCard_LT.GET(Barcode_P);
+            IdentNoMgt_LC.ReduceReservationEntry(ItemJournalLine_LT,IdentCard_LT);
+          END;
+          // ..beterna DAN 27.09.17
+          IF ItemJournalLine_LT.Quantity > 0 THEN
+            ItemJournalLine_LT.VALIDATE(Quantity,ItemJournalLine_LT.Quantity - 1)
+          ELSE
+            ERROR(Text002_L);
+        END;
+        ItemJournalLine_LT.MODIFY;
+
+        IF ItemJournalLine_LT.Quantity = 0 THEN
+          ItemJournalLine_LT.DELETE(TRUE);
+      END ELSE BEGIN
+        IF IsCancel_P THEN
+          ERROR(Text002_L);
+
+        ItemJournalLine_LT.RESET;
+        ItemJournalLine_LT.SETRANGE("Journal Template Name",ItemJournalLine_PT."Journal Template Name");
+        ItemJournalLine_LT.SETRANGE("Journal Batch Name",ItemJournalLine_PT."Journal Batch Name");
+        ItemJournalLine_LT.LOCKTABLE;
+        IF ItemJournalLine_LT.FIND('+') THEN
+          NextLineNo_L := ItemJournalLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_L := 10000;
+
+        ItemJournalLine_LT.INIT;
+        ItemJournalLine_LT."Journal Template Name" := ItemJournalLine_PT."Journal Template Name";
+        ItemJournalLine_LT."Journal Batch Name" := ItemJournalLine_PT."Journal Batch Name";
+        ItemJournalLine_LT."Line No." := NextLineNo_L;
+        ItemJournalLine_LT.INSERT(TRUE);
+
+        ItemJournalLine_LT.VALIDATE("Document No.",DocumentNo_P);
+        ItemJournalLine_LT.VALIDATE("Posting Date",PostingDate_P);
+        ItemJournalLine_LT.VALIDATE("Entry Type",EntryType_P);
+        // beterna DAN 27.09.17..
+        ItemJournalLine_LT.VALIDATE("Item No.",ItemNo_L);
+        ItemJournalLine_LT.VALIDATE("Variant Code",VariantCode_L);
+        IF SourceTable_L = DATABASE::EAN THEN
+          ItemJournalLine_LT."EAN-Code" := Barcode_P;
+        //ItemJournalLine_LT.VALIDATE("Item No.",EAN_LT."Item No.");
+        //ItemJournalLine_LT.VALIDATE("Variant Code",EAN_LT."Variant Code");
+        // ..beterna DAN 27.09.17
+        //ItemJournalLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+        ItemJournalLine_LT.VALIDATE("Location Code",LocationCode_P);
+        ItemJournalLine_LT.VALIDATE(Quantity,1);
+        ItemJournalLine_LT.MODIFY;
+      END;
+
+      // beterna DAN 27.09.17..
+      IF SourceTable_L = DATABASE::"Ident Card" THEN BEGIN
+        IF (ItemJournalLine_LT.Quantity <> 0) AND NOT IsCancel_P THEN BEGIN
+          IdentCard_LT.GET(Barcode_P);
+          IdentNoMgt_LC.InsertReservationEntry(ItemJournalLine_LT,IdentCard_LT,1);
+        END;
+      END;
+      // ..beterna DAN 27.09.17
+
+      Barcode_P := '';
+    END;
+
+    PROCEDURE SetOpenMatrix@62302(OpenMatrix_P@62300 : Boolean);
+    BEGIN
+      OpenMatrix_G := OpenMatrix_P;
+    END;
+
+    PROCEDURE InsertEANFromBarcodeToINVRecording@5079201(VAR Barcode_P@1140000 : Code[20];PhysInvtRecordingHeader_PT@1140002 : Record 5005352;IsCancel_P@1140001 : Boolean;ReturnReason_P@1119402000 : Code[10];Factor_P@66002 : Integer);
+    VAR
+      NextLineNo_L@1140003 : Integer;
+      EAN_LT@1140004 : Record 5079220;
+      Text002_L@1119402001 : TextConst 'DEU=Storno nicht möglich, da nicht genügende Restmenge!;ENU=Cancelation not possible.';
+      PhysInvtRecordingLine_LT@66001 : Record 5005353;
+      UserSetup_LT@66000 : Record 91;
+      IdentCard_LT@5079204 : Record 5079201;
+      Text003_L@5079200 : TextConst 'DEU=Für den Barcode %1 wurden keine Stammdaten gefunden.;ENU=No master data found for barcode %1.';
+      SourceTable_L@5079203 : Integer;
+      ItemNo_L@5079202 : Code[20];
+      VariantCode_L@5079201 : Code[10];
+    BEGIN
+      //beterna DAN 07.11.17 Funktion für Identnummern und besseres Handling Storno überarbeitet
+
+      //BEDAV SF 29.03.15
+      PhysInvtRecordingHeader_PT.TESTFIELD(Status,PhysInvtRecordingHeader_PT.Status :: Open);
+      // beterna DAN 27.09.17..
+      SourceTable_L := CheckBarcode(Barcode_P,ItemNo_L,VariantCode_L);
+      IF SourceTable_L = 0 THEN
+        ERROR(Text003_L,Barcode_P);
+      IF SourceTable_L = DATABASE::"Ident Card" THEN
+        IdentCard_LT.GET(Barcode_P);
+      //EAN_LT.GET(Barcode_P);
+      // ..beterna DAN 27.09.17
+
+      IF Factor_P <> 1 THEN BEGIN
+        UserSetup_LT.GET(USERID);
+        //TODOUserSetup_LT.TESTFIELD("Inv. Change Scan Qty. allowed",TRUE);
+      END;
+
+      //Prüfung das nicht mehr stoniert als gescannt wird!
+      PhysInvtRecordingLine_LT.RESET;
+      PhysInvtRecordingLine_LT.SETRANGE("Order No.",PhysInvtRecordingHeader_PT."Order No.");
+      PhysInvtRecordingLine_LT.SETRANGE("Recording No.",PhysInvtRecordingHeader_PT."Recording No.");
+      PhysInvtRecordingLine_LT.SETRANGE("Item No.",ItemNo_L);
+      PhysInvtRecordingLine_LT.SETRANGE("Variant Code",VariantCode_L);
+      IF SourceTable_L = DATABASE::"Ident Card" THEN BEGIN
+        IF IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" THEN
+          PhysInvtRecordingLine_LT.SETRANGE("Serial No.",Barcode_P)
+        ELSE
+          PhysInvtRecordingLine_LT.SETRANGE("Lot No.",Barcode_P);
+      END;
+      PhysInvtRecordingLine_LT.LOCKTABLE;
+      IF PhysInvtRecordingLine_LT.FIND('-') THEN BEGIN
+        IF NOT IsCancel_P THEN BEGIN
+          PhysInvtRecordingLine_LT.VALIDATE(Quantity,PhysInvtRecordingLine_LT.Quantity + Factor_P);
+        END ELSE BEGIN
+          IF PhysInvtRecordingLine_LT.Quantity >= Factor_P THEN
+            PhysInvtRecordingLine_LT.VALIDATE(Quantity,PhysInvtRecordingLine_LT.Quantity - Factor_P)
+          ELSE
+            ERROR(Text002_L);
+        END;
+        PhysInvtRecordingLine_LT.MODIFY;
+
+        IF PhysInvtRecordingLine_LT.Quantity = 0 THEN
+          PhysInvtRecordingLine_LT.DELETE(TRUE);
+      END ELSE BEGIN
+        IF IsCancel_P THEN
+          ERROR(Text002_L);
+
+        PhysInvtRecordingLine_LT.RESET;
+        PhysInvtRecordingLine_LT.SETRANGE("Order No.",PhysInvtRecordingHeader_PT."Order No.");
+        PhysInvtRecordingLine_LT.SETRANGE("Recording No.",PhysInvtRecordingHeader_PT."Recording No.");
+        IF PhysInvtRecordingLine_LT.FINDLAST THEN
+          NextLineNo_L := PhysInvtRecordingLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_L := 10000;
+
+        PhysInvtRecordingLine_LT.INIT;
+        PhysInvtRecordingLine_LT."Order No." := PhysInvtRecordingHeader_PT."Order No.";
+        PhysInvtRecordingLine_LT."Recording No." := PhysInvtRecordingHeader_PT."Recording No.";
+        PhysInvtRecordingLine_LT."Line No." := NextLineNo_L;
+        PhysInvtRecordingLine_LT.VALIDATE("Item No.",ItemNo_L);
+        PhysInvtRecordingLine_LT.VALIDATE("Variant Code",VariantCode_L);
+        IF SourceTable_L = DATABASE::"Ident Card" THEN BEGIN
+          IF IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" THEN
+            PhysInvtRecordingLine_LT.VALIDATE("Serial No.",Barcode_P)
+          ELSE
+            PhysInvtRecordingLine_LT.VALIDATE("Lot No.",Barcode_P);
+        END;
+        IF SourceTable_L = DATABASE::EAN THEN
+          PhysInvtRecordingLine_LT."EAN-Code" := Barcode_P;
+
+        PhysInvtRecordingLine_LT.VALIDATE(Quantity,Factor_P);
+        PhysInvtRecordingLine_LT.INSERT(TRUE);
+      END;
+
+      Barcode_P := '';
+    END;
+
+    PROCEDURE GenerateEANBarcodeFromString@5079202(VAR TempBlob_PTT@5079200 : TEMPORARY Record 99008535;Barcode_P@5079202 : Code[20];IncludeLabel_P@5079201 : Boolean;Width_P@5079207 : Integer;Height_P@5079206 : Integer);
+    VAR
+      BarcodeType_LDNET@1117300000 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.TYPE";
+      BarcodeSaveType_LDNET@1117300001 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.SaveTypes";
+      Barcode_LDNET@1117300002 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.Barcode";
+      MediaByteInStream_L@1117300010 : InStream;
+      MediaByteOutStream_L@1117300011 : OutStream;
+    BEGIN
+      //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
+      IF Barcode_P <> '' THEN BEGIN
+
+        Barcode_LDNET := Barcode_LDNET.Barcode(Barcode_P); //Constructor
+        Barcode_LDNET.IncludeLabel := IncludeLabel_P; //Textzeile EAN unter Code
+        Barcode_LDNET.Encode(BarcodeType_LDNET.EAN13,Barcode_P,Width_P,Height_P);
+        TempBlob_PTT.Blob.CREATEOUTSTREAM(MediaByteOutStream_L); //Schreiben
+        Barcode_LDNET.SaveImage(MediaByteOutStream_L,BarcodeSaveType_LDNET.JPG);
+
+      END;
+    END;
+
+    PROCEDURE GenerateDocumentBarcodeFromString@5079203(VAR TempBlob_PTT@5079200 : TEMPORARY Record 99008535;Barcode_P@5079202 : Code[20];IncludeLabel_P@5079201 : Boolean;Width_P@5079206 : Integer;Height_P@5079207 : Integer);
+    VAR
+      BarcodeType_LDNET@1117300000 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.TYPE";
+      BarcodeSaveType_LDNET@1117300001 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.SaveTypes";
+      Barcode_LDNET@1117300002 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.Barcode";
+      MediaByteInStream_L@1117300010 : InStream;
+      MediaByteOutStream_L@1117300011 : OutStream;
+    BEGIN
+      //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
+      IF Barcode_P <> '' THEN BEGIN
+
+        Barcode_LDNET := Barcode_LDNET.Barcode(Barcode_P); //Constructor
+        Barcode_LDNET.IncludeLabel := IncludeLabel_P; //Textzeile EAN unter Code
+        Barcode_LDNET.Encode(BarcodeType_LDNET.CODE39,Barcode_P,Width_P,Height_P);
+        TempBlob_PTT.Blob.CREATEOUTSTREAM(MediaByteOutStream_L); //Schreiben
+        Barcode_LDNET.SaveImage(MediaByteOutStream_L,BarcodeSaveType_LDNET.JPG);
+
+      END;
+    END;
+
+    PROCEDURE Generate128BarcodeFromStringToTempBlob@5079205(VAR TempBlob_PTT@5079200 : TEMPORARY Record 99008535;BarCodeString_P@1117300003 : Text;IncludeLabel_P@1117300006 : Boolean;Width_P@1117300005 : Integer;Height_P@1117300004 : Integer);
+    VAR
+      BarcodeType_LDNET@5079203 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.TYPE";
+      BarcodeSaveType_LDNET@5079202 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.SaveTypes";
+      Barcode_LDNET@5079201 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.BarcodeLib.Barcode";
+      MediaByteInStream_L@1117300010 : InStream;
+      MediaByteOutStream_L@1117300011 : OutStream;
+    BEGIN
+      IF BarCodeString_P <> '' THEN BEGIN
+        Barcode_LDNET := Barcode_LDNET.Barcode(BarCodeString_P);    // Constructor
+        Barcode_LDNET.IncludeLabel := IncludeLabel_P;               // Textzeile EAN unter Code
+        Barcode_LDNET.Encode(BarcodeType_LDNET.CODE128,BarCodeString_P,Width_P,Height_P);
+
+        TempBlob_PTT.Blob.CREATEOUTSTREAM(MediaByteOutStream_L);    // Schreiben
+        Barcode_LDNET.SaveImage(MediaByteOutStream_L,BarcodeSaveType_LDNET.JPG);
+      END;
+    END;
+
+    PROCEDURE CheckBarcode@5079204(Barcode_P@5079200 : Code[20];VAR ItemNo_P@5079203 : Code[20];VAR VariantCode_P@5079204 : Code[10]) : Integer;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+      IdentCard_LT@5079202 : Record 5079201;
+    BEGIN
+      ItemNo_P := '';
+      VariantCode_P := '';
+
+      IF Barcode_P = '' THEN
+        EXIT(0);
+
+      IF EAN_LT.GET(Barcode_P) THEN BEGIN
+        ItemNo_P := EAN_LT."Item No.";
+        VariantCode_P := EAN_LT."Variant Code";
+        EXIT(DATABASE::EAN);
+      END;
+
+      IF IdentCard_LT.GET(Barcode_P) THEN BEGIN
+        ItemNo_P := IdentCard_LT."Item No.";
+        VariantCode_P := IdentCard_LT."Variant Code";
+        EXIT(DATABASE::"Ident Card");
+      END;
+
+      EXIT(0);
+    END;
+
+    PROCEDURE CreateBarcode_128b@1117300000(SourceText_P@1117300000 : Text[30]) Barcode_R : Text[30];
+    VAR
+      i_L@5079208 : Integer;
+      CurrentChar_L@5079207 : Char;
+      StartChar_L@5079206 : Char;
+      StopChar_L@5079205 : Char;
+      ChecksumChartemp_L@5079204 : Char;
+      ChecksumChar_L@5079203 : Char;
+      Checksum_L@5079202 : Integer;
+      ChecksumVar_L@5079201 : Integer;
+    BEGIN
+      StartChar_L := '┌';
+      StopChar_L := '▄';
+      Checksum_L := 104;
+
+      WHILE STRLEN(SourceText_P) < 9 DO
+        SourceText_P := '0' + SourceText_P;
+
+      FOR i_L := 1 TO STRLEN(SourceText_P) DO BEGIN
+        CurrentChar_L := SourceText_P[i_L];
+        Checksum_L := Checksum_L + (i_L * (CurrentChar_L - 32));
+      END;
+      ChecksumChartemp_L := Checksum_L MOD 103;
+
+      SourceText_P := CONVERTSTR(SourceText_P,' ','░');
+
+      CASE TRUE OF
+        ChecksumChartemp_L = 0 : ChecksumChar_L := 176;
+        (ChecksumChartemp_L > 0) AND (ChecksumChartemp_L < 95) : ChecksumChar_L := ChecksumChartemp_L + 32;
+        (ChecksumChartemp_L >= 95) AND (ChecksumChartemp_L <= 101) : ChecksumChar_L := ChecksumChartemp_L + 105;
+        (ChecksumChartemp_L = 102) : ChecksumChar_L := 213;
+        (ChecksumChartemp_L >= 103) AND (ChecksumChartemp_L <= 106) : ChecksumChar_L := ChecksumChartemp_L + 114;
+      END;
+
+      ChecksumVar_L := ChecksumChar_L;
+
+      Barcode_R := STRSUBSTNO('%1%2%3%4',StartChar_L,SourceText_P,ChecksumChar_L,StopChar_L);
+      EXIT(Barcode_R);
+    END;
+
+    PROCEDURE CreateBarcode2_128b@5079206(SourceText_P@1117300000 : Text[30]) Barcode_R : Text[30];
+    VAR
+      barcodevorb_L@5079200 : Text[30];
+    BEGIN
+      //Barcode := STRSUBSTNO('%1%2%3%4',StartChar,SourceText,ChecksumChar,StopChar);
+      barcodevorb_L := SourceText_P;
+
+      WHILE STRLEN (barcodevorb_L) < 13 DO BEGIN
+        barcodevorb_L := '0' + barcodevorb_L
+      END;
+
+      Barcode_R := barcodevorb_L;
+
+      EXIT(Barcode_R);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 11.06.13 Funktion InsertPriceMgtDetailLineFromScanfield übernommen
+      BEDAV USC 17.07.14 alle FIND-Aufrufe korrigiert
+      BEDAV USC 16.03.15 Fkt. InsertEANFromBarcodeToItemJournalLine
+      BEDAV SF 29.03.15  FKT. InsertEANFromBarcodeToINVRecording
+      BEDAV SF 20.05.16 new fkt. GenerateEANBarcodeFromString,GenerateDocumentBarcodeFromString Allgmeine Fkt.
+      beterna DAN 27.09.17 #1011 Erweiterung Scanfunktionalität um Identnummern
+      beterna DAN 29.09.17 #1011 Beschränkung auf bestimmte Belege für Scan im Einkauf aufgehoben
+    }
+    END.
+  }
+}
+

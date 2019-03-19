@@ -1,0 +1,535 @@
+﻿OBJECT Codeunit 5053402 Bankomat Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=VAR
+            Display_L@1117300000 : Text;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PepperManagement_GC@1117300000 : Codeunit 5053401;
+      EFTEnabled_G@1117300001 : Boolean;
+      InitEnum@1117300002 : 'Initialisation,Configuration,Both';
+      EndOfDayEnum@1117300003 : 'Transmission,Submission,Both';
+      TransactionEnum@1117300004 : 'Recovery,Payment,VoidPayment,CashAdvance,VoidCashAdvance,Referral,Credit,VoidCredit,Tip,VoidTip,Reservation,IncReservation,BookReservation,PaymentTip,RepeatLastTicket,LaterCardData,ResultRequest';
+      UtilityEnum@1117300005 : 'Abort,Eject,ReadMode,Commit,PanTruncOn,PanTruncOff,DisplayWithNumInput,ManCommit,State,TINA,TopUp,TicketReprint,SummaryReport,Diagnosis';
+      Text001_G@1117300006 : TextConst 'DEU=<precision,2:2><sign><integer thousand><decimals>;ENU=<precision,2:2><sign><integer thousand><decimals>;ESP=<precision,2:2><sign><integer thousand><decimals>;FRA=<precision,2:2><sign><integer thousand><decimals>;ITA=<precision,2:2><sign><integer thousand><decimals>;DES=<precision,2:2><sign><integer thousand><decimals>;DEA=<<precision,2:2><sign><integer thousand><decimals>>';
+
+    PROCEDURE DoLogin@1117300000(EFTCashRegisterSetup_PT@1117300000 : Record 5053268);
+    VAR
+      ComPort_L@1117300003 : Integer;
+      Text001_L@1117300004 : TextConst
+        'DEU=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>',
+        'ENU=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>',
+        'ESP=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>',
+        'FRA=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>',
+        'ITA=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>',
+        'DES=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>',
+        'DEA=<xml><BaudRateValue>%1</BaudRateValue><StartupPhaseInSeconds>%2</StartupPhaseInSeconds> <AttendantInterventionCode>true </AttendantInterventionCode><NonGuaranteedPaymentModeFlag>true</NonGuaranteedPaymentModeFlag><NonGuaranteedPaymentMaxGuaranteedAmount>%3</NonGuaranteedPaymentMaxGuaranteedAmount><JournalHandlingValue>oneFilePerDay</JournalHandlingValue><JournalKeepDurationInDays>365</JournalKeepDurationInDays></xml>';
+      ComPortText_L@1117300007 : Text;
+      Window_L@1117300002 : Dialog;
+      Text002_L@1117300005 : TextConst 'DEU=Treiber wird konfiguriert...;ENU=Driver is configures...;ESP=Controlador está configurado ...;FRA=Le pilote est configuré ...;ITA=Driver è configurato ...;DES=Treiber wird konfiguriert...;DEA=Treiber wird konfiguriert...';
+      Recovery_L@1117300001 : Boolean;
+      Text003_L@1117300006 : TextConst 'DEU=Treiber-Konfiguration fehlgeschlagen!;ENU=Driver-Configuration failed!;ESP=Configuración del controlador no!;FRA=Configuration du pilote a échoué!;ITA=Configurazione del driver non è riuscita!;DES=Treiber-Konfiguration fehlgeschlagen!;DEA=Treiber-Konfiguration fehlgeschlagen!';
+    BEGIN
+      //Initialisierung und Konfiguration
+      //ACHTUNG: StartupPhaseInSeconds sollte unbedingt auf 60 Sekunden konfiguriert werden!
+
+      IF (NOT EFTEnabled_G) AND (EFTCashRegisterSetup_PT."Terminal Connected") AND (EFTCashRegisterSetup_PT."Terminal-Type" = EFTCashRegisterSetup_PT."Terminal-Type"::BANKOMAT) THEN BEGIN
+
+        ComPortText_L := FORMAT(EFTCashRegisterSetup_PT."Bankomat Port");
+        ComPortText_L := DELCHR(ComPortText_L, '=', DELCHR(ComPortText_L, '=', '0123456789'));
+        IF ComPortText_L <> '' THEN
+          EVALUATE(ComPort_L, ComPortText_L);
+
+        Window_L.OPEN(Text002_L);
+        PepperManagement_GC.PepperManagement(EFTCashRegisterSetup_PT."Bankomat Working Directory");
+        PepperManagement_GC.EftInitializeLibrary();
+        PepperManagement_GC.EftConfigDriver(ComPort_L, 34, EFTCashRegisterSetup_PT."Bankomat Language", EFTCashRegisterSetup_PT."Bankomat Printer Width", 99, 0, '', 'company', 'shop', 'pos',
+                                            STRSUBSTNO(Text001_L, EFTCashRegisterSetup_PT."Bankomat Baudrate", EFTCashRegisterSetup_PT."Bankomat Login-Timeout", EFTCashRegisterSetup_PT."Bankomat Treshold"));
+        Window_L.CLOSE();
+        IF PepperManagement_GC.GetLastResult() > 0 THEN BEGIN
+          EFTEnabled_G := TRUE;
+          PepperManagement_GC.EftUtility(UtilityEnum::PanTruncOff, '');
+          CheckPepperState(FALSE);
+        END ELSE
+          MESSAGE(Text003_L);
+      END;
+    END;
+
+    PROCEDURE DoTransaction@1117300001(POSReceipt_PT@1117300004 : Record 5053252;VAR POSReceiptLine_PT@1117300003 : Record 5053251;VAR Tender_PT@1117300002 : Record 5053256;EFTCashRegisterSetup_PT@1117300007 : Record 5053268;Storno_P@1117300001 : Boolean) Result_R : Boolean;
+    VAR
+      Text001_L@1117300006 : TextConst 'DEU=Betrag negativ eingeben!;ENU=Enter Amount negative!;ESP=Introduzca la cantidad es negativa!;FRA=Entrez le montant est négatif!;ITA=Inserire importo è negativo!;DES=Betrag negativ eingeben!;DEA=Betrag negativ eingeben!';
+      Text002_L@1117300005 : TextConst 'DEU=Betrag muss %1 sein!;ENU=Amount must be %1!;ESP=El importe debe ser %1!;FRA=Le montant doit être %1!;ITA=L''importo deve essere %1!;DES=Betrag muss %1 sein!;DEA=Betrag muss %1 sein!';
+      Text003_L@1117300000 : TextConst 'DEU=Storno von Kartengutschriften ist nicht erlaubt!;ENU=Cancellation of credit cards is not allowed!;ESP=No se permite la cancelación de la tarjeta de crédito!;FRA=Annulation du crédit de la carte n''est pas permis!;ITA=Annullamento di una carta di credito non è permesso!;DES=Storno von Kartengutschriften ist nicht erlaubt!;DEA=Storno von Kartengutschriften ist nicht erlaubt!';
+    BEGIN
+      //Transaktion
+
+      IF (POSReceiptLine_PT."Line Type" <> POSReceiptLine_PT."Line Type"::"Card No.") THEN
+        EXIT(FALSE);
+
+      IF EFTEnabled_G THEN BEGIN
+        IF Storno_P THEN BEGIN
+          IF POSReceiptLine_PT."EC-Cash Bank Id" <> '' THEN BEGIN
+            Result_R := StartStorno(POSReceiptLine_PT, EFTCashRegisterSetup_PT);
+          END;
+        END ELSE BEGIN
+          IF (POSReceipt_PT."Balance (LCY)#" < 0) AND (POSReceiptLine_PT."Amount (LCY)" < 0) THEN BEGIN
+            MESSAGE(Text001_L);
+            Result_R := FALSE;
+          END ELSE BEGIN
+            IF (POSReceipt_PT."Balance (LCY)#" < 0) AND
+               (ABS(POSReceiptLine_PT."Amount (LCY)") <> ABS(POSReceipt_PT."Balance (LCY)#"))
+            THEN BEGIN
+              MESSAGE(STRSUBSTNO(Text002_L, POSReceipt_PT."Balance (LCY)#"));
+              Result_R := FALSE;
+            END ELSE IF POSReceiptLine_PT."Amount (LCY)" < 0 THEN BEGIN
+              Result_R := StartDebit(POSReceiptLine_PT, EFTCashRegisterSetup_PT, Tender_PT);
+            END ELSE IF POSReceiptLine_PT."Amount (LCY)" > 0 THEN BEGIN
+              Result_R := StartCredit(POSReceiptLine_PT, EFTCashRegisterSetup_PT, Tender_PT);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DoPosClosing@1117300002();
+    VAR
+      Window_L@1117300000 : Dialog;
+      Text001_L@1117300001 : TextConst 'DEU=EFT-Abschluss wird durchgeführt...;ENU=EFT-Closing processes...;ESP=grado de EFT en curso ...;FRA=diplôme de EFT en cours ...;ITA=laurea di EFT in corso ...;DES=EFT-Abschluss wird durchgeführt...;DEA=EFT-Abschluss wird durchgeführt...';
+      Repeat_L@1117300002 : Boolean;
+      Text002_L@1117300003 : TextConst 'DEU=EFT-Abschluss fehlgeschlagen! Wiederholen?;ENU=EFT-Closing failed! Again?;ESP=grado de EFT no!;FRA=Le degré de EFT a échoué!;ITA=Grado di EFT non riuscito!;DES=EFT-Abschluss fehlgeschlagen! Wiederholen?;DEA=EFT-Abschluss fehlgeschlagen! Wiederholen?';
+    BEGIN
+      //EFT-Abschluss
+
+      IF EFTEnabled_G AND CheckPepperState(TRUE) THEN BEGIN
+        REPEAT
+          Window_L.OPEN(Text001_L);
+          PepperManagement_GC.EftEndOfDay(EndOfDayEnum::Both, '');
+          Window_L.CLOSE();
+          Repeat_L := FALSE;
+          IF PepperManagement_GC.GetLastResult() < 0 THEN
+            Repeat_L := CONFIRM(Text002_L);
+        UNTIL NOT Repeat_L;
+        WriteReceiptInTable(2);
+        CheckPepperState(FALSE);
+      END;
+    END;
+
+    PROCEDURE DoLogout@1117300003();
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Bankomat-Abmeldung gestartet...;ENU=Bankomat-Logout started...;ESP=ATM cierre de sesión a partir ...;FRA=ATM à partir ... déconnexion;ITA=ATM il logout di partenza ...;DES=Bankomat-Abmeldung gestartet...;DEA=Bankomat-Abmeldung gestartet...';
+      Window_L@1117300000 : Dialog;
+      Text002_L@1117300002 : TextConst 'DEU=Schnittstelle wurde nicht konfiguriert!;ENU=Interface was not configured!;ESP=La interfaz no está configurado!;FRA=L''interface est pas configuré!;ITA=Interfaccia non è configurato!;DES=Schnittstelle wurde nicht konfiguriert!;DEA=Schnittstelle wurde nicht konfiguriert!';
+    BEGIN
+      //Abmeldung
+
+      IF EFTEnabled_G AND CheckPepperState(TRUE) THEN BEGIN
+        PepperManagement_GC.EftCleanupDriver();
+        PepperManagement_GC.EftFinalizeLibrary();
+        EFTEnabled_G := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE StartStorno@1117300052(VAR POSReceiptLine_PT@1117300001 : Record 5053251;EFTCashRegisterSetup_PT@1117300004 : Record 5053268) Result_R : Boolean;
+    VAR
+      TransResult_L@1117300002 : Integer;
+      Window_L@1117300000 : Dialog;
+      Text001_L@1117300003 : TextConst 'DEU=Storno gestartet.\Der Vorgang wurde ans Terminal übergeben...;ENU=Storno started.\The process was moved to the terminal...;ESP=Cancelación comenzó. \ La operación fue entregado a la terminal ...;FRA=Annulation a commencé. \ L''opération a été remise à la borne ...;ITA=Annullamento avviato. \ L''operazione è stata consegnata al terminal ...;DES=Storno gestartet.\Der Vorgang wurde ans Terminal übergeben...;DEA=Storno gestartet.\Der Vorgang wurde ans Terminal übergeben...';
+      Text002_L@1117300005 : TextConst 'DEU=Storno von Bankomat-Transaktionen nicht erlaubt!;ENU=Reversal from Bankomat transactions not allowed!;ESP=La cancelación de transacciones en cajeros automáticos no pueden!;FRA=Annulation des transactions ATM ne sont pas autorisés!;ITA=Annullamento di transazioni ATM non sono ammessi!;DES=Storno von Bankomat-Transaktionen nicht erlaubt!;DEA=Storno von Bankomat-Transaktionen nicht erlaubt!';
+      Text003_L@1117300006 : TextConst 'DEU=Storno fehlgeschlagen!;ENU=Reversal failed!;ESP=La cancelación no!;FRA=Échec de l''annulation!;ITA=Annullamento fallito!;DES=Storno fehlgeschlagen!;DEA=Storno fehlgeschlagen!';
+    BEGIN
+      //Stornierung von Lastschrift oder Gutschrift
+      //Laut treibauf kein Debit-Storno möglich:
+
+      MESSAGE(Text002_L);
+      EXIT(FALSE);
+
+      IF EFTEnabled_G AND CheckPepperState(FALSE) THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        IF POSReceiptLine_PT."EC-Cash Re-Credit" THEN BEGIN
+          Result_R := PepperManagement_GC.EftTransaction(TransactionEnum::VoidPayment, ABS(POSReceiptLine_PT."Amount (LCY)"), FORMAT(EFTCashRegisterSetup_PT."Bankomat Currency"), '', '', 0, POSReceiptLine_PT."EC-Cash Bank Id", '');
+        END ELSE BEGIN
+          Result_R := PepperManagement_GC.EftTransaction(TransactionEnum::VoidCredit, ABS(POSReceiptLine_PT."Amount (LCY)"), FORMAT(EFTCashRegisterSetup_PT."Bankomat Currency"), '', '', 0, POSReceiptLine_PT."EC-Cash Bank Id", '');
+        END;
+        Window_L.CLOSE();
+
+        IF Result_R THEN BEGIN
+          StartReceipt(POSReceiptLine_PT);
+          StartCommit(FALSE);
+        END ELSE
+          MESSAGE(Text003_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    LOCAL PROCEDURE StartDebit@1117300005(VAR POSReceiptLine_PT@1117300001 : Record 5053251;EFTCashRegisterSetup_PT@1117300005 : Record 5053268;VAR Tender_PT@1117300004 : Record 5053256) Result_R : Boolean;
+    VAR
+      ECManagement_LC@1117300000 : Codeunit 5053259;
+      Window_L@1117300003 : Dialog;
+      Text001_L@1117300002 : TextConst 'DEU=Lastschrift gestartet.\Der Vorgang wurde ans Terminal übergeben...;ENU=Debit started.\The process was moved to the terminal...;ESP=Débito comenzó. \ La operación fue entregado a la terminal ...;FRA=Débit a commencé. \ L''opération a été remise à la borne ...;ITA=Debito iniziato. \ L''operazione è stata consegnata al terminal ...;DES=Lastschrift gestartet.\Der Vorgang wurde ans Terminal übergeben...;DEA=Lastschrift gestartet.\Der Vorgang wurde ans Terminal übergeben...';
+      Text002_L@1117300006 : TextConst 'DEU=Bitte prüfen Sie die Anzeige am Terminal. War die Transaktion erfolgreich? (B-K MANUELL);ENU=Please check the display of terminal. was the transaction successfully? (B-K MANUAL);ESP=Por favor, compruebe la pantalla del terminal.;FRA=S''il vous plaît vérifier l''affichage sur le terminal.;ITA=Si prega di controllare il display del terminale.;DES="Bitte prüfen Sie die Anzeige am Terminal. War die Transaktion erfolgreich? (B-K ";DEA="Bitte prüfen Sie die Anzeige am Terminal. War die Transaktion erfolgreich? (B-K "';
+      Text003_L@1117300007 : TextConst 'DEU=Lastschrift fehlgeschlagen!;ENU=Debit failed!;ESP=Débito no!;FRA=Débit a échoué!;ITA=Debito non è riuscita!;DES=Lastschrift fehlgeschlagen!;DEA=Lastschrift fehlgeschlagen!';
+    BEGIN
+      //Lastschrift
+
+      IF EFTEnabled_G AND CheckPepperState(FALSE) THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Result_R := PepperManagement_GC.EftTransaction(TransactionEnum::Payment, ABS(POSReceiptLine_PT."Amount (LCY)"), FORMAT(EFTCashRegisterSetup_PT."Bankomat Currency"), '', '', 0, '', '');
+        Window_L.CLOSE();
+
+        // Manuelle Eingabe der Kartendaten erforderlich
+        IF PepperManagement_GC.GetLastResult() = -16 THEN
+          Result_R := StartLaterDemandedCardData();
+
+        IF Result_R THEN BEGIN
+          IF PepperManagement_GC.GetLastResult() = 15 THEN BEGIN //Spezialfall! Manuelles Commit notwendig, wenn Zahlung am Terminal korrekt.
+            Result_R := CONFIRM(Text002_L);
+            IF Result_R THEN BEGIN
+              StartReceipt(POSReceiptLine_PT);
+              StartCommit(TRUE);
+            END;
+          END ELSE BEGIN
+            StartReceipt(POSReceiptLine_PT);
+            StartCommit(FALSE);
+          END;
+          IF Result_R THEN
+            ECManagement_LC.ECZahlungsmittelSchreiben(POSReceiptLine_PT, Tender_PT);
+        END ELSE
+          MESSAGE(Text003_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    LOCAL PROCEDURE StartCredit@1117300042(VAR POSReceiptLine_PT@1117300001 : Record 5053251;EFTCashRegisterSetup_PT@1117300003 : Record 5053268;VAR Tender_PT@1117300004 : Record 5053256) Result_R : Boolean;
+    VAR
+      Window_L@1117300000 : Dialog;
+      Text001_L@1117300002 : TextConst 'DEU=Gutschrift gestartet.\Der Vorgang wurde ans Terminal übergeben...;ENU=Credit started.\The process was moved to the terminal...;ESP=comenzó crédito. \ La operación fue entregado a la terminal ...;FRA=Crédit a commencé. \ L''opération a été remise à la borne ...;ITA=Credit iniziato. \ L''operazione è stata consegnata al terminal ...;DES=Gutschrift gestartet.\Der Vorgang wurde ans Terminal übergeben...;DEA=Gutschrift gestartet.\Der Vorgang wurde ans Terminal übergeben...';
+      Text002_L@1117300005 : TextConst 'DEU=Gutschrift fehlgeschlagen!;ENU=Credit failed!;ESP=Crédito no!;FRA=Échec du crédit!;ITA=Credit fallito!;DES=Gutschrift fehlgeschlagen!;DEA=Gutschrift fehlgeschlagen!';
+    BEGIN
+      //Gutschrift
+
+      IF EFTEnabled_G AND CheckPepperState(FALSE) THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Result_R := PepperManagement_GC.EftTransaction(TransactionEnum::Credit, ABS(POSReceiptLine_PT."Amount (LCY)"), FORMAT(EFTCashRegisterSetup_PT."Bankomat Currency"), '', '', 0, '', '');
+        Window_L.CLOSE();
+
+        // Manuelle Eingabe der Kartendaten erforderlich
+        IF PepperManagement_GC.GetLastResult() = -16 THEN
+          Result_R := StartLaterDemandedCardData();
+
+        IF Result_R THEN BEGIN
+          POSReceiptLine_PT."EC-Cash Re-Credit" := TRUE;
+          StartReceipt(POSReceiptLine_PT);
+          StartCommit(FALSE);
+        END ELSE
+          MESSAGE(Text002_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    LOCAL PROCEDURE StartCommit@1117300015(Manual_P@1117300000 : Boolean);
+    VAR
+      Window_L@1117300002 : Dialog;
+      Text001_L@1117300003 : TextConst 'DEU=Commit gestartet...;ENU=Commit started...;ESP=Comprometerse comenzado ...;FRA=commencé à engager ...;ITA=iniziato Commit ...;DES=Commit gestartet...;DEA=Commit gestartet...';
+      Text002_L@1117300004 : TextConst 'DEU=Commit fehlgeschlagen!;ENU=Commit failed!;ESP=Confirmación fallida!;FRA=Engagez a échoué!;ITA=Commit fallito!;DES=Commit fehlgeschlagen!;DEA=Commit fehlgeschlagen!';
+    BEGIN
+
+      IF EFTEnabled_G THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        IF Manual_P THEN
+          PepperManagement_GC.EftUtility(UtilityEnum::ManCommit, '')
+        ELSE
+          PepperManagement_GC.EftUtility(UtilityEnum::Commit, '');
+        Window_L.CLOSE();
+
+        IF PepperManagement_GC.GetLastResult() < 0 THEN
+          MESSAGE(Text002_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    PROCEDURE StartRequest@1117300016() Result_R : Boolean;
+    VAR
+      Window_L@1117300000 : Dialog;
+      Text001_L@1117300001 : TextConst 'DEU=Belegdaten werden abgerufen...;ENU=Receipt data were called...;ESP=Se accede a los datos del documento ...;FRA=Les données du document est accessible ...;ITA=I dati del documento si accede ...;DES=Belegdaten werden abgerufen...;DEA=Belegdaten werden abgerufen...';
+    BEGIN
+      //Ergebnisabfrage
+
+      IF EFTEnabled_G THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        Result_R := PepperManagement_GC.EftTransaction(TransactionEnum::ResultRequest, 0, '', '', '', 0, '', '');
+        Window_L.CLOSE();
+      END;
+    END;
+
+    PROCEDURE StartReceipt@1117300011(VAR POSReceiptLine_PT@1117300003 : Record 5053251);
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Belegdaten werden abgerufen...;ENU=Receipt data were called...;ESP=Se accede a los datos del documento ...;FRA=Les données du document est accessible ...;ITA=I dati del documento si accede ...;DES=Belegdaten werden abgerufen...;DEA=Belegdaten werden abgerufen...';
+      Window_L@1117300002 : Dialog;
+    BEGIN
+      //Belegdaten
+
+      IF EFTEnabled_G THEN BEGIN
+        WriteResults(POSReceiptLine_PT);
+
+        Window_L.OPEN(Text001_L);
+        // Laut treibauf ist es immer sinnvoll die letzten Belegdaten nochmals anzufordern
+        PepperManagement_GC.EftTransaction(TransactionEnum::RepeatLastTicket, 0, '', '', '', 0, '', '');
+        Window_L.CLOSE();
+
+        WriteReceiptInTable(0);
+        WriteReceiptInTable(1);
+      END;
+    END;
+
+    LOCAL PROCEDURE StartOpen@1117300006() : Boolean;
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Schicht wird geöffnet...;ENU=Shift opens...;ESP=Capa se abre ...;FRA=Couche est ouvert ...;ITA=Strato è aperto ...;DES=Schicht wird geöffnet...;DEA=Schicht wird geöffnet...';
+      Window_L@1117300001 : Dialog;
+      Text002_L@1117300002 : TextConst 'DEU=Schicht-Öffnung fehlgeschlagen!;ENU=Shift-Openign faildes!;ESP=abertura de la capa no!;FRA=ouverture de la couche a échoué!;ITA=apertura Strato fallito!;DES=Schicht-Öffnung fehlgeschlagen!;DEA=Schicht-Öffnung fehlgeschlagen!';
+    BEGIN
+      //Schicht öffnen
+
+      IF EFTEnabled_G THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        PepperManagement_GC.EftOpen(99, '');
+        Window_L.CLOSE();
+        IF PepperManagement_GC.GetLastResult > 0 THEN
+          EXIT(TRUE)
+        ELSE
+          MESSAGE(Text002_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    LOCAL PROCEDURE StartClose@1117300007() : Boolean;
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Schicht wird geschlossen...;ENU=Shift closes...;ESP=Capa es cerrado ...;FRA=Couche est fermé ...;ITA=Strato è chiusa ...;DES=Schicht wird geschlossen...;DEA=Schicht wird geschlossen...';
+      Window_L@1117300001 : Dialog;
+      Text002_L@1117300002 : TextConst 'DEU=Schicht-Schließung fehlgeschlagen!;ENU=Shift-Closing failed!;ESP=cierre capa no!;FRA=Fermeture de la couche a échoué!;ITA=Chiusura Strato fallito!;DES=Schicht-Schließung fehlgeschlagen!;DEA=Schicht-Schließung fehlgeschlagen!';
+    BEGIN
+      //Schicht schliessen
+
+      IF EFTEnabled_G THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        PepperManagement_GC.EftClose();
+        Window_L.CLOSE();
+        IF PepperManagement_GC.GetLastResult() > 0 THEN
+          EXIT(TRUE)
+        ELSE
+          MESSAGE(Text002_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    LOCAL PROCEDURE StartRecovery@1117300008() : Boolean;
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Recovery wird durchgeführt...;ENU=Recovery performed...;ESP=La recuperación se lleva a cabo ...;FRA=La récupération est réalisée ...;ITA=Il recupero viene eseguito ...;DES=Recovery wird durchgeführt...;DEA=Recovery wird durchgeführt...';
+      Window_L@1117300001 : Dialog;
+      Text002_L@1117300002 : TextConst 'DEU=Recovery fehlgeschlagen!;ENU=Recovery failed!;ESP=Falla la recuperación!;FRA=Recovery a échoué!;ITA=Recupero fallito!;DES=Recovery fehlgeschlagen!;DEA=Recovery fehlgeschlagen!';
+    BEGIN
+      //Recovery durchführen
+
+      IF EFTEnabled_G THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        PepperManagement_GC.EftTransaction(TransactionEnum::Recovery, 0, '', '', '', 0, '', '');
+        Window_L.CLOSE();
+        IF (PepperManagement_GC.GetLastResult() = 30) OR (PepperManagement_GC.GetLastResult() = -10) THEN
+          EXIT(TRUE)
+        ELSE
+          MESSAGE(Text002_L + '\' + PepperManagement_GC.GetDisplayText());
+      END;
+    END;
+
+    PROCEDURE StartLaterDemandedCardData@1117300009() Result_R : Boolean;
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Kartendaten konnten nicht gelesen werden!\Kartennummer und Ablaufdatum manuell erfassen?;ENU=Could not read card-data!\Read card number and expiry date manual?;ESP=datos de los mapas no podían ser leídos! \ número de tarjeta y fecha de caducidad introducir manualmente?;FRA=Les données cartographiques ne peuvent pas être lus! \ numéro de carte et date d''expiration saisir manuellement?;ITA=I dati della mappa non è stato possibile leggere! \ Numero di carta e data di scadenza entrano manualmente?;DES=Kartendaten konnten nicht gelesen werden!\Kartennummer und Ablaufdatum manuell erfassen?;DEA=Kartendaten konnten nicht gelesen werden!\Kartennummer und Ablaufdatum manuell erfassen?';
+      Text002_L@1117300000 : TextConst 'DEU=Übertrage nachgeforderte Kartendaten...;ENU=Transmit later demanded card data...;ESP=Transferir mapa nachgeforderte ...;FRA=Transfert carte nachgeforderte ...;ITA=Trasferimento mappa nachgeforderte ...;DES=Übertrage nachgeforderte Kartendaten...;DEA=Übertrage nachgeforderte Kartendaten...';
+      CardNumber_L@1117300003 : Text;
+      ExpiryDate_L@1117300004 : Text[4];
+      AdditionalData_LP@1117300005 : Page 5053323;
+      Window_L@1117300001 : Dialog;
+    BEGIN
+      // Nachgeforderte Kartendaten
+
+      IF EFTEnabled_G THEN BEGIN
+        IF CONFIRM(Text001_L) THEN BEGIN
+          IF (AdditionalData_LP.RUNMODAL() = ACTION::OK) AND
+             (STRLEN(AdditionalData_LP.GetCardNumber()) <> 0) AND
+             (STRLEN(AdditionalData_LP.GetExpiryDate()) = 4) AND
+             AdditionalData_LP.GetValidMonth()
+          THEN BEGIN
+            Window_L.OPEN(Text002_L);
+            Result_R := PepperManagement_GC.EftTransaction(TransactionEnum::LaterCardData, 0, AdditionalData_LP.GetCardNumber() + '=' + AdditionalData_LP.GetExpiryDate(), '', '', 1, '', '');
+            Window_L.CLOSE();
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckPepperState@1117300010(Close_P@1117300004 : Boolean) : Boolean;
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Treiber wurde nicht konfiguriert!;ENU=Driver was not configured!;ESP=El conductor no se ha configurado!;FRA=Pilote n''a pas été configuré!;ITA=Il driver non è stato configurato!;DES=Treiber wurde nicht konfiguriert!;DEA=Treiber wurde nicht konfiguriert!';
+    BEGIN
+      //Auswertung Pepper-Status
+
+      IF EFTEnabled_G AND PepperManagement_GC.EftUtility(UtilityEnum::State, '') THEN BEGIN
+        CASE PepperManagement_GC.GetPepperState() OF
+          1011: //Nicht konfiguriert
+            BEGIN
+              MESSAGE(Text001_L);
+            END;
+          1021: //Schicht geschlossen, Recovery notwendig
+            BEGIN
+              IF Close_P THEN BEGIN
+                EXIT(TRUE);
+              END ELSE BEGIN
+                IF StartOpen() THEN
+                  EXIT(StartRecovery());
+              END;
+            END;
+          1031: //Schicht geöffnet, Recovery notwendig
+            BEGIN
+              IF Close_P THEN BEGIN
+                EXIT(StartClose());
+              END ELSE BEGIN
+                EXIT(StartRecovery());
+              END;
+            END;
+          1041: //Schicht geschlossen
+            BEGIN
+              IF Close_P THEN BEGIN
+                EXIT(TRUE);
+              END ELSE BEGIN
+                EXIT(StartOpen());
+              END;
+            END;
+          1051: //Schicht geöffnet
+            BEGIN
+              IF Close_P THEN BEGIN
+                EXIT(StartClose());
+              END ELSE BEGIN
+                EXIT(TRUE);
+              END;
+            END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE WriteReceiptInTable@1117300004(Mark_P@1117300013 : Integer);
+    VAR
+      ReceiptTerminalText_LT@1117300000 : Record 5053269;
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      POSProcess_LT@1117300003 : Record 5053253;
+      POSReceipt_LT@1117300004 : Record 5053252;
+      POSFormTextInfo_LT@1117300006 : Record 5053500;
+      POSManagement_LC@1117300001 : Codeunit 5053250;
+      POSFormFunction_LC@1117300005 : Codeunit 5053281;
+      Position_L@1117300007 : Integer;
+      Char_L@1117300008 : Char;
+      LEN_L@1117300009 : Integer;
+      Count_L@1117300010 : Integer;
+      Line_L@1117300012 : Integer;
+      Text_L@1117300014 : Text;
+      Text001_L@1117300011 : TextConst 'DEU=Lagerort:;ENU=Location:;ESP=ubicación de almacenamiento:;FRA=Lieu de stockage:;ITA=Luogo di conservazione:;DES=Lagerort:;DEA=Lagerort:';
+      Text002_L@1117300015 : TextConst 'DEU=Kasse:;ENU=POS:;ESP=Pedido:;FRA=Commander:;ITA=Checkout:;DES=Kasse:;DEA=Kasse:';
+      Text003_L@1117300016 : TextConst 'DEU=Kassenvorgang:;ENU=POS Process:;ESP=Pedido proceso:;FRA=Commander processus:;ITA=Checkout processo:;DES=Kassenvorgang:;DEA=Kassenvorgang:';
+      Text004_L@1117300017 : TextConst 'DEU=Bonnummer:;ENU=Receipt No.:;ESP=número de recibo:;FRA=Numéro de réception:;ITA=numero di ricevuta:;DES=Bonnummer:;DEA=Bonnummer:';
+      Text005_L@1117300018 : TextConst 'DEU=Transaktion:;ENU=Reference:;ESP=transacción:;FRA=transaction:;ITA=di transazione:;DES=Transaktion:;DEA=Transaktion:';
+    BEGIN
+      //Bon in Tabelle schreiben
+
+      IF EFTEnabled_G AND POSManagement_LC.GetCashRegister(CashRegisterSetup_LT) THEN BEGIN
+        POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, POSProcess_LT, POSReceipt_LT);
+
+        ReceiptTerminalText_LT.RESET();
+        ReceiptTerminalText_LT.SETRANGE(Location, POSReceipt_LT.Location);
+        ReceiptTerminalText_LT.SETRANGE(POS, POSReceipt_LT.POS);
+        ReceiptTerminalText_LT.SETRANGE("POS Process No.", POSReceipt_LT."POS Process No.");
+        ReceiptTerminalText_LT.SETRANGE("Receipt No.", POSReceipt_LT."Receipt No.");
+        IF ReceiptTerminalText_LT.FINDLAST THEN BEGIN
+          Line_L := ReceiptTerminalText_LT."Line No.";
+        END ELSE BEGIN
+          Line_L := 0;
+        END;
+
+        CASE Mark_P OF
+          0: BEGIN
+             IF STRLEN(PepperManagement_GC.GetLastDealerReceipt()) > 0 THEN
+               Text_L := PepperManagement_GC.GetLastDealerReceipt()
+             ELSE
+               Text_L := PepperManagement_GC.GetLastCustomerReceipt();
+            END;
+          1: Text_L := PepperManagement_GC.GetLastCustomerReceipt();
+          2: Text_L := PepperManagement_GC.GetLastEndOfDayReceipt();
+        END;
+
+        WHILE STRLEN(Text_L) > 0 DO BEGIN
+          Line_L += 1000;
+          ReceiptTerminalText_LT.RESET();
+          ReceiptTerminalText_LT.INIT();
+          ReceiptTerminalText_LT.Location := POSReceipt_LT.Location;
+          ReceiptTerminalText_LT.POS := POSReceipt_LT.POS;
+          ReceiptTerminalText_LT."POS Process No." := POSReceipt_LT."POS Process No.";
+          ReceiptTerminalText_LT."Receipt No." := POSReceipt_LT."Receipt No.";
+          ReceiptTerminalText_LT."Line No." := Line_L;
+          ReceiptTerminalText_LT."EFT Text" := COPYSTR(Text_L, 1, PepperManagement_GC.GetPrintWidth());
+          ReceiptTerminalText_LT.Mark := Mark_P;
+          ReceiptTerminalText_LT.INSERT(TRUE);
+          Text_L := DELSTR(Text_L, 1, PepperManagement_GC.GetPrintWidth() + 2);
+        END;
+
+        // Kennzeichnung Händlerbeleg +
+        IF Mark_P = 0 THEN BEGIN
+          Text_L := FORMAT('', 80, ' ');
+          Text_L += FORMAT(Text001_L, 40 - STRLEN(POSReceipt_LT.Location), ' ') + POSReceipt_LT.Location;
+          Text_L += FORMAT(Text002_L, 40 - STRLEN(POSReceipt_LT.POS), ' ') + POSReceipt_LT.POS;
+          Text_L += FORMAT(Text003_L, 40 - STRLEN(FORMAT(POSReceipt_LT."POS Process No.")), ' ') + FORMAT(POSReceipt_LT."POS Process No.");
+          Text_L += FORMAT(Text004_L, 40 - STRLEN(FORMAT(POSReceipt_LT."Receipt No.")), ' ') + FORMAT(POSReceipt_LT."Receipt No.");
+          Text_L += FORMAT(Text005_L, 40 - STRLEN(PepperManagement_GC.GetTransactionRefNo()), ' ') + PepperManagement_GC.GetTransactionRefNo();
+          Text_L += FORMAT('', 80, ' ');
+
+          WHILE STRLEN(Text_L) > 0 DO BEGIN
+            Line_L += 1000;
+            ReceiptTerminalText_LT.RESET();
+            ReceiptTerminalText_LT.INIT();
+            ReceiptTerminalText_LT.Location := POSReceipt_LT.Location;
+            ReceiptTerminalText_LT.POS := POSReceipt_LT.POS;
+            ReceiptTerminalText_LT."POS Process No." := POSReceipt_LT."POS Process No.";
+            ReceiptTerminalText_LT."Receipt No." := POSReceipt_LT."Receipt No.";
+            ReceiptTerminalText_LT."Line No." := Line_L;
+            ReceiptTerminalText_LT."EFT Text" := COPYSTR(Text_L, 1, PepperManagement_GC.GetPrintWidth());
+            ReceiptTerminalText_LT.Mark := Mark_P;
+            ReceiptTerminalText_LT.INSERT(TRUE);
+            Text_L := DELSTR(Text_L, 1, PepperManagement_GC.GetPrintWidth());
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE WriteResults@1117300024(VAR POSReceiptLine_PT@1117300000 : Record 5053251);
+    BEGIN
+      //Resultate in Bonzeile schreiben
+
+      IF EFTEnabled_G THEN BEGIN
+        POSReceiptLine_PT."EC-Cash Amount" := FORMAT(PepperManagement_GC.GetAmount(), 12);
+        POSReceiptLine_PT."EC-Cash Time" := FORMAT(PepperManagement_GC.GetTransactionTime(), 12);
+        POSReceiptLine_PT."EC-Cash Date" := FORMAT(PepperManagement_GC.GetTransactionDate(), 12);
+        POSReceiptLine_PT."EC-Cash TerminalID" := FORMAT(PepperManagement_GC.GetTerminalId(), 8);
+        POSReceiptLine_PT."EC-Cash Card Type" := FORMAT(PepperManagement_GC.GetCardType, 10);
+        POSReceiptLine_PT."EC-Cash PAN EFID" := PepperManagement_GC.GetCardNo();
+        POSReceiptLine_PT."EC-Cash Bank Id" := FORMAT(PepperManagement_GC.GetTransactionRefNo()); // Weil POSReceiptLine_PT."EC-Cash Document No." nur 10 Stellen hat
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,139 @@
+﻿OBJECT Page 90224 Field Mappings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.04.17;
+    Time=10:01:28;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Feld Mappings;
+               ENU=Field Mappings];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table90200;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF ("Target Max. Length" <> "Source Max. Length") AND
+                          ("Target Max. Length" > 0) AND
+                          ("Source Max. Length" > 0) THEN BEGIN
+                         IF "Target Max. Length" < "Source Max. Length" THEN
+                           FieldLengthDifferent_G := 'Unfavorable'
+                         ELSE
+                           FieldLengthDifferent_G := 'AttentionAccent';
+                       END ELSE
+                         FieldLengthDifferent_G := 'Standard';
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079219 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079220 ;1   ;Action    ;
+                      CaptionML=[DEU=Datenmapping zuordnen (markierte);
+                                 ENU=Assign Data Mapping (marked)];
+                      Promoted=Yes;
+                      Image=SuggestField;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SQLMigrationMgt_LC@5079200 : Codeunit 90201;
+                                 FieldMapping_LT@5079201 : Record 90200;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(FieldMapping_LT);
+                                 SQLMigrationMgt_LC.AssignDataMappingCode(FieldMapping_LT);
+                               END;
+                                }
+      { 5079221 ;1   ;Action    ;
+                      CaptionML=DEU=Anzahl im Filter;
+                      Promoted=Yes;
+                      Image=NewSum;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MESSAGE(FORMAT(COUNT));
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Source Company" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Table No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Table Name" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Source Field Name" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Source System Type Name" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Source Max. Length";
+                StyleExpr=FieldLengthDifferent_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Target Company" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Target Table No." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Target Table Name" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Target Field Name" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Target System Type Name" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Target Max. Length";
+                StyleExpr=FieldLengthDifferent_G }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Field Mapping Type" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Init Value" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="T-SQL Expression" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Data Mapping Code" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Target Dimension No." }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Source Dimension No." }
+
+  }
+  CODE
+  {
+    VAR
+      FieldLengthDifferent_G@5079200 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

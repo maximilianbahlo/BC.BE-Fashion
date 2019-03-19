@@ -1,0 +1,115 @@
+﻿OBJECT Query 5138633 PLANUNG FREIE QUERY 1
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5,FREI;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 71500;   ;DataItem;                    ;
+               DataItemTable=Table5138634 }
+
+    { 71501;1  ;Filter  ;PostingDateFilter   ;
+               DataSource=Posting Date }
+
+    { 71502;1  ;Filter  ;LocationCodeFilter  ;
+               DataSource=Location Code }
+
+    { 71503;1  ;Filter  ;ItemCategoryFilter  ;
+               DataSource=Item Category }
+
+    { 5079208;1;Filter  ;MainWaregroupFilter ;
+               DataSource=Main Waregroup }
+
+    { 5079209;1;Filter  ;DivisionFilter      ;
+               DataSource=Division }
+
+    { 5079210;1;Filter  ;BrandFilter         ;
+               DataSource=Brand }
+
+    { 5079211;1;Filter  ;VendorFilter        ;
+               DataSource=Vendor No. }
+
+    { 5079200;1;Filter  ;FDim1Filter         ;
+               DataSource=FDim1 }
+
+    { 5079201;1;Filter  ;FDim2Filter         ;
+               DataSource=FDim2 }
+
+    { 5079202;1;Filter  ;FDim3Filter         ;
+               DataSource=FDim3 }
+
+    { 5079203;1;Filter  ;FDim4Filter         ;
+               DataSource=FDim4 }
+
+    { 5079204;1;Filter  ;FDim5Filter         ;
+               DataSource=FDim5 }
+
+    { 71504;1  ;Filter  ;FDim6Filter         ;
+               DataSource=FDim6 }
+
+    { 5079205;1;Filter  ;FDim7Filter         ;
+               DataSource=FDim7 }
+
+    { 5079206;1;Filter  ;FDim8Filter         ;
+               DataSource=FDim8 }
+
+    { 5079207;1;Filter  ;FDim9Filter         ;
+               DataSource=FDim9 }
+
+    { 71505;1  ;Filter  ;FDim10Filter        ;
+               DataSource=FDim10 }
+
+    { 71516;1  ;Filter  ;PurchQtyFilter      ;
+               DataSource=Plan Qty. Purchase }
+
+    { 71512;1  ;Column  ;                    ;
+               DataSource=Location Code }
+
+    { 71513;1  ;Column  ;                    ;
+               DataSource=Item Category }
+
+    { 71507;1  ;Column  ;                    ;
+               DataSource=Plan Qty. Sale;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71508;1  ;Column  ;                    ;
+               DataSource=Plan Cost of Sales;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71506;1  ;Column  ;                    ;
+               DataSource=Plan Sales Amount;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71509;1  ;Column  ;                    ;
+               DataSource=Plan Qty. Purchase;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71510;1  ;Column  ;                    ;
+               DataSource=Plan Cost Am. Purchase;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 71511;1  ;Column  ;                    ;
+               DataSource=Plan Sales Am. Purchase;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

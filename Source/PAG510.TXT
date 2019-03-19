@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,FN7.00;
   }
   PROPERTIES
   {
@@ -70,6 +70,16 @@
                       Image=Text;
                       OnAction=BEGIN
                                  InsertExtendedText(TRUE);
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matri&xerfassung;
+                                 ENU=Matri&x Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -872,6 +882,9 @@
     END;
 
     BEGIN
+    {
+       Fashion
+    }
     END.
   }
 }

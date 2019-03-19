@@ -1,0 +1,147 @@
+﻿OBJECT Table 77203 HTML Help File
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.05.16;
+    Time=12:00:12;
+    Version List=BEDAV HTMLHLP;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=HTML-Hilfedatei;
+               ENU=Help File];
+    LookupPageID=Page77205;
+    DrillDownPageID=Page77205;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Path                ;Text250       ;CaptionML=[DEU=Pfad;
+                                                              ENU=Path] }
+    { 3   ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 4   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=" ,Tabelle,,Report,,,XMLport,,Page,Query,System,Feld";
+                                                                    ENU=" ,Table,,Report,,,XMLport,,Page,Query,System,Field"];
+                                                   OptionString=[ ,Table,,Report,,,XMLport,,Page,Query,System,Field] }
+    { 5   ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Object-ID;
+                                                              ENU=Object ID];
+                                                   BlankZero=Yes }
+    { 6   ;   ;Field No. / Control ID;Integer     ;CaptionML=[DEU=Feldnr. / Control-ID;
+                                                              ENU=Field No. / Control ID];
+                                                   BlankZero=Yes }
+    { 7   ;   ;Object Name         ;Text50        ;CaptionML=[DEU=Objektname;
+                                                              ENU=Object Name] }
+    { 8   ;   ;Caption             ;Text250       ;CaptionML=[DEU=Caption;
+                                                              ENU=Caption] }
+    { 9   ;   ;Help File Found     ;Boolean       ;CaptionML=[DEU=Hilfedatei gefunden;
+                                                              ENU=Help File Found] }
+    { 10  ;   ;Field Help Exists   ;Boolean       ;CaptionML=[DEU=Feldhilfe existiert;
+                                                              ENU=Field Help Exists] }
+    { 11  ;   ;File Creation Time  ;DateTime      ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=File Creation Time] }
+    { 12  ;   ;Last File Write Time;DateTime      ;CaptionML=[DEU=Letzte Änderungszeit;
+                                                              ENU=Last File Write Time] }
+    { 13  ;   ;Version List        ;Text250       ;CaptionML=[DEU=Versionsliste;
+                                                              ENU=Version List] }
+    { 15  ;   ;HTML Title          ;Text250       ;CaptionML=[DEU=HTML-Titel;
+                                                              ENU=HTML Title] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Object Type,Object ID,Field No. / Control ID }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetHlpServerHostName@1117300002() : Text;
+    VAR
+      NameValueBuffer_LTT@1117300002 : TEMPORARY Record 823;
+      DotNetFunctions_LC@1117300000 : Codeunit 5232533;
+      ConfigValueCount_L@1117300001 : Integer;
+    BEGIN
+      ConfigValueCount_L := DotNetFunctions_LC.GetClientConfigKeyValues(NameValueBuffer_LTT);
+      IF ConfigValueCount_L = 0 THEN
+        EXIT;
+      NameValueBuffer_LTT.RESET;
+      NameValueBuffer_LTT.SETFILTER(Name,'@HelpServer');
+      IF NameValueBuffer_LTT.FINDFIRST THEN
+        EXIT(NameValueBuffer_LTT.Value);
+    END;
+
+    PROCEDURE GetHlpUrl@1117300008(FileName_P@1117300004 : Text) : Text;
+    VAR
+      NameValueBuffer_LTT@1117300002 : TEMPORARY Record 823;
+      DotNetFunctions_LC@1117300000 : Codeunit 5232533;
+      ConfigValueCount_L@1117300001 : Integer;
+      Url_L@1117300003 : Text;
+    BEGIN
+      ConfigValueCount_L := DotNetFunctions_LC.GetClientConfigKeyValues(NameValueBuffer_LTT);
+      IF ConfigValueCount_L = 0 THEN
+        EXIT;
+      NameValueBuffer_LTT.RESET;
+      NameValueBuffer_LTT.SETFILTER(Name,'@HelpServer');
+      IF NameValueBuffer_LTT.FINDFIRST THEN
+        Url_L := 'http://' + NameValueBuffer_LTT.Value
+      ELSE
+        Url_L := 'http://localhost';
+      NameValueBuffer_LTT.SETFILTER(Name,'@HelpServerPort');
+      IF NameValueBuffer_LTT.FINDFIRST THEN
+        Url_L += ':' + NameValueBuffer_LTT.Value
+      ELSE
+        Url_L += ':49000';
+      IF GLOBALLANGUAGE = 1033 THEN
+        Url_L += '/main.aspx?lang=' + DotNetFunctions_LC.GetLanguageTwoLetterCode(GLOBALLANGUAGE)
+      ELSE
+        Url_L += '/main.aspx?lang=' + DotNetFunctions_LC.CurrentCultureClient;
+      IF FileName_P <> '' THEN
+        Url_L += '&content=' + FileName_P;
+      EXIT(Url_L);
+    END;
+
+    PROCEDURE GetLocalHlpSrvrFilePath@1117300005() FilePath_R : Text;
+    VAR
+      NameValueBuffer_LTT@1117300004 : TEMPORARY Record 823;
+      DotNetFunctions_LC@1117300003 : Codeunit 5232533;
+      RegKeyName_L@1117300001 : Text;
+    BEGIN
+      IF UPPERCASE(GetHlpServerHostName) = UPPERCASE(DotNetFunctions_LC.ComputerNameServer) THEN BEGIN
+        RegKeyName_L := 'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\'
+          + DotNetFunctions_LC.InternalProductNameServer + '\'
+          + DELCHR(DotNetFunctions_LC.InternalProductVersionServer,'=','.');
+        DotNetFunctions_LC.EnumServerRegSubKeys(RegKeyName_L,NameValueBuffer_LTT);
+        NameValueBuffer_LTT.RESET;
+        NameValueBuffer_LTT.SETFILTER(Name,'@*Help');
+        IF NameValueBuffer_LTT.FINDFIRST THEN BEGIN
+          RegKeyName_L := DotNetFunctions_LC.BuildPath(RegKeyName_L,NameValueBuffer_LTT.Name);
+          FilePath_R := DotNetFunctions_LC.RegReadKeyServer(RegKeyName_L,'Path');
+          IF FilePath_R <> '' THEN
+            FilePath_R := DotNetFunctions_LC.BuildPath(DotNetFunctions_LC.BuildPath(DotNetFunctions_LC.BuildPath(FilePath_R,NameValueBuffer_LTT.Name),'help'),DotNetFunctions_LC.CurrentCultureClient);
+          IF FilePath_R <> '' THEN
+            IF NOT DotNetFunctions_LC.DirectoryExistsServer(FilePath_R) THEN
+              FilePath_R := '';
+        END;
+      END;
+    END;
+
+    PROCEDURE ShowInExplorer@1117300007(FullFileName_P@1117300000 : Text);
+    VAR
+      Process_L@1117300001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Diagnostics.Process" RUNONCLIENT;
+    BEGIN
+      IF FullFileName_P = '' THEN
+        EXIT;
+      Process_L.Start('explorer.exe','/select, '+FullFileName_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

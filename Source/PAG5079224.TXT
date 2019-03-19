@@ -1,0 +1,80 @@
+﻿OBJECT Page 5079224 EAN Remaining Quantity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EAN-Restmenge;
+               ENU=EAN Remaining Quantity];
+    SourceTable=Table32;
+    DataCaptionFields=EAN-Code;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF Location_GT.GET("Location Code") THEN
+                         LocName_G := Location_GT.Name
+                       ELSE
+                         LocName_G := '';
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=LocName_G }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr=Size }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=Colour }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Remaining Quantity" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Gross Sales Price (LCY)" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Location_GT@1000 : Record 14;
+      LocName_G@1001 : Text[30];
+
+    BEGIN
+    END.
+  }
+}
+

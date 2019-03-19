@@ -1,0 +1,81 @@
+﻿OBJECT Page 5079302 Active Directory Users Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,ADSync;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Active Directory Benutzergruppen Zeilen;
+               ENU=Active Directory Users Subform];
+    SourceTable=Table5079301;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 SETCURRENTKEY("User Name");
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079211; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079210;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr="User Security ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="User Name";
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Full Name";
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                SourceExpr=State }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Expiry Date";
+                Editable=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Windows Security ID" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Change Password" }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Übernehmen;
+                           ENU=Transfer];
+                SourceExpr=Transfer }
+
+    { 5079201;2;Field     ;
+                SourceExpr="License Type";
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                CaptionML=[DEU=Gruppensicherheitskennung;
+                           ENU=Windows Group Security ID];
+                SourceExpr="Group Security ID";
+                Visible=FALSE;
+                Editable=FALSE;
+                HideValue=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

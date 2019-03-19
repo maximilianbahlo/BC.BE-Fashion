@@ -1,0 +1,51 @@
+﻿OBJECT Table 5053713 POS Database
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=Yes;
+    CaptionML=[DEU=Datenbanken;
+               ENU=Databases;
+               ESP=bases de datos;
+               FRA=bases de données;
+               ITA=banche dati;
+               DES=Datenbanken;
+               DEA=Datenbanken];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Server              ;Text100       ;CaptionML=[DEU=Server;
+                                                              ENU=Server;
+                                                              ESP=Server;
+                                                              FRA=Server;
+                                                              ITA=Server;
+                                                              DES=Server;
+                                                              DEA=Server] }
+    { 2   ;   ;Database            ;Text100       ;CaptionML=[DEU=Datenbank;
+                                                              ENU=Database;
+                                                              ESP=base de datos;
+                                                              FRA=base de données;
+                                                              ITA=banca dati;
+                                                              DES=Datenbank;
+                                                              DEA=Datenbank] }
+  }
+  KEYS
+  {
+    {    ;Server,Database                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

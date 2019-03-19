@@ -1,0 +1,49 @@
+﻿OBJECT Table 5407593 Quality Check Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    OnRename=VAR
+               Text001_L@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Qualitätskontrollart;
+               ENU=Quality Check Type];
+    LookupPageID=Page5232674;
+    DrillDownPageID=Page5232674;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. of Criterias    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Quality Check Type Criteria" WHERE (Quality Check Type=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Prüfkriterien;
+                                                              ENU=No. of Criterias];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.02;
   }
   PROPERTIES
   {
@@ -463,6 +463,10 @@
       END;
     END;
 
+    PROCEDURE "###Fashion###"@5079201();
+    BEGIN
+    END;
+
     [External]
     PROCEDURE RoundValue@46(Value@1000 : Decimal;RoundingFactor@1001 : 'None,1,1000,1000000') : Decimal;
     BEGIN
@@ -521,6 +525,82 @@
           AmountDecimal := FORMAT(1);
       END;
       EXIT(STRSUBSTNO(RoundingFormatTxt,AmountDecimal));
+    END;
+
+    PROCEDURE GenerateMatrixData_FN@5079200(VAR RecRef@5079208 : RecordRef;SetWanted@5079207 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';MaximumSetLength@5079206 : Integer;FirstCaptionFieldNo@5079205 : Integer;SecondCaptionFieldNo@5079204 : Integer;VAR PKFirstRecInCurrSet@5079203 : Text[1024];VAR CaptionSet@5079202 : ARRAY [32] OF Text[1024];VAR CaptionRange@5079201 : Text[1024];VAR CurrSetLength@5079200 : Integer);
+    VAR
+      Steps@5079209 : Integer;
+    BEGIN
+      // Fashion...
+      // Kopie von GenerateMatrixData, erweitert um zweite CaptionFieldNo
+      CLEAR(CaptionSet);
+      CaptionRange := '';
+      CurrSetLength := 0;
+
+      IF RecRef.ISEMPTY THEN BEGIN
+        PKFirstRecInCurrSet := '';
+        EXIT;
+      END;
+
+      CASE SetWanted OF
+        SetWanted::Initial:
+          BEGIN
+            RecRef.FINDFIRST;
+          END;
+        SetWanted::Previous:
+          BEGIN
+            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.FIND('=');
+            Steps := RecRef.NEXT(-MaximumSetLength);
+            IF NOT (Steps IN [-MaximumSetLength,0]) THEN
+              RecRef.FINDFIRST;
+          END;
+        SetWanted::Same:
+          BEGIN
+            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.FIND('=')
+          END;
+        SetWanted::Next:
+          BEGIN
+            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.FIND('=');
+            IF NOT (RecRef.NEXT(MaximumSetLength) = MaximumSetLength) THEN BEGIN
+              RecRef.SETPOSITION(PKFirstRecInCurrSet);
+              RecRef.FIND('=');
+            END;
+          END;
+        SetWanted::PreviousColumn:
+          BEGIN
+            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.FIND('=');
+            Steps := RecRef.NEXT(-1);
+            IF NOT (Steps IN [-1,0]) THEN
+              ERROR(Text001);
+          END;
+        SetWanted::NextColumn:
+          BEGIN
+            RecRef.SETPOSITION(PKFirstRecInCurrSet);
+            RecRef.FIND('=');
+            IF NOT (RecRef.NEXT(1) = 1) THEN BEGIN
+              RecRef.SETPOSITION(PKFirstRecInCurrSet);
+              RecRef.FIND('=');
+            END;
+          END;
+      END;
+
+      PKFirstRecInCurrSet := RecRef.GETPOSITION;
+
+      REPEAT
+        CurrSetLength := CurrSetLength + 1;
+        CaptionSet[CurrSetLength] := FORMAT(RecRef.FIELD(FirstCaptionFieldNo).VALUE)
+                                     + ' '
+                                     + FORMAT(RecRef.FIELD(SecondCaptionFieldNo).VALUE);
+      UNTIL (CurrSetLength = MaximumSetLength) OR (RecRef.NEXT <> 1);
+
+      IF CurrSetLength = 1 THEN
+        CaptionRange := CaptionSet[1]
+      ELSE
+        CaptionRange := CaptionSet[1] + '..' + CaptionSet[CurrSetLength];
     END;
 
     BEGIN

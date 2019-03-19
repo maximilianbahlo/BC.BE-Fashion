@@ -1,0 +1,56 @@
+﻿OBJECT Codeunit 5053308 POS Checker
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckPOSInvoice@1117300020(Receipt_PT@1117300000 : Record 5053252) : Boolean;
+    VAR
+      ReceiptLine_LT@1117300001 : Record 5053251;
+    BEGIN
+      // @CheckPOSInvoice()
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::Payment);
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::Invoice);
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      EXIT(NOT ReceiptLine_LT.ISEMPTY());
+    END;
+
+    PROCEDURE CheckInvoiceAllowed@5079200(Receipt_PT@5079200 : Record 5053252) : Boolean;
+    VAR
+      ReceiptLine_LT@5079201 : Record 5053251;
+    BEGIN
+      // @CheckInvoiceAllowed()
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::"Open Item Balance");
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::Amount);
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      EXIT(NOT ReceiptLine_LT.ISEMPTY());
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

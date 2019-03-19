@@ -1,0 +1,161 @@
+﻿OBJECT Table 5157804 Application Line Detail
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,11;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               GLEntry@5157802 : Record 17;
+               CustLedgEntry@5157803 : Record 21;
+               VendLedgEntry@5157804 : Record 25;
+               CustEntryEdit@5157805 : Codeunit 103;
+               VendEntryEdit@5157806 : Codeunit 113;
+               GLOpenEntriesTools@5157807 : Codeunit 5157852;
+             BEGIN
+               CASE "Account Type" OF
+                 "Account Type"::"G/L Account":
+                   BEGIN
+                     IF GLEntry.GET("ID Applied-Entry") THEN
+                       IF GLEntry."Applies-to ID" <> '' THEN BEGIN
+                         GLEntry."Amount to Apply" := 0;
+                         GLEntry."Applies-to ID" := '';
+                         GLOpenEntriesTools.GLEntryEdit(GLEntry);
+                       END;
+                   END;
+                 "Account Type"::Customer:
+                   BEGIN
+                     IF CustLedgEntry.GET("ID Applied-Entry") THEN
+                       IF CustLedgEntry."Applies-to ID" <> '' THEN BEGIN
+                         CustLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
+                         CustLedgEntry."Accepted Payment Tolerance" := 0;
+                         CustLedgEntry."Amount to Apply" := 0;
+                         CustLedgEntry."Applies-to ID" := '';
+                         CustEntryEdit.RUN(CustLedgEntry);
+                       END;
+                   END;
+                 "Account Type"::Vendor:
+                   BEGIN
+                     IF VendLedgEntry.GET("ID Applied-Entry") THEN
+                       IF VendLedgEntry."Applies-to ID" <> '' THEN BEGIN
+                         VendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
+                         VendLedgEntry."Accepted Payment Tolerance" := 0;
+                         VendLedgEntry."Amount to Apply" := 0;
+                         VendLedgEntry."Applies-to ID" := '';
+                         VendEntryEdit.RUN(VendLedgEntry);
+                       END;
+                   END;
+               END;
+             END;
+
+    CaptionML=[DEU=Ausgleichsdetailzeile;
+               ENU=Application detail line];
+    LookupPageID=Page5157808;
+    DrillDownPageID=Page5157808;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Journal Template Name;Code10       ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blatt Vorlagenname;
+                                                              ENU=Journal Template Name];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;ID Applied-Entry    ;Integer       ;CaptionML=[DEU=ID Ausgleichsposten;
+                                                              ENU=ID Applied-Entry] }
+    { 5   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset }
+    { 6   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Account Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Account Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.] }
+    { 7   ;   ;Applies-to Doc. Type;Option        ;CaptionML=[DEU=Ausgleich-mit Belegart;
+                                                              ENU=Applies-to Doc. Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 8   ;   ;Applies-to Doc. No. ;Code50        ;CaptionML=[DEU=Ausgleich-mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.] }
+    { 9   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+    { 10  ;   ;Posting Payment Discount;Decimal   ;CaptionML=[DEU=Zu buchender Skontobetrag;
+                                                              ENU=Posting Payment Discount] }
+    { 11  ;   ;Posting Group       ;Code20        ;CaptionML=[DEU=Buchungsgruppe;
+                                                              ENU=Posting Group];
+                                                   Editable=No }
+    { 12  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor,Bankkonto,Anlage";
+                                                                    ENU=" ,Customer,Vendor,Bank Account,Fixed Asset"];
+                                                   OptionString=[ ,Customer,Vendor,Bank Account,Fixed Asset] }
+    { 13  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Source Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Source Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Source Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 14  ;   ;Payment Text        ;Text50        ;CaptionML=[DEU=Zahlungstext;
+                                                              ENU=Payment Text] }
+    { 15  ;   ;Pmt. Discount %     ;Decimal       ;CaptionML=[DEU=Skonto %;
+                                                              ENU=Pmt. Discount %];
+                                                   DecimalPlaces=0:5 }
+    { 16  ;   ;Account Name        ;Text100       ;CaptionML=[DEU=Kontoname;
+                                                              ENU=Account Name] }
+    { 17  ;   ;External Document No.;Code50       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 18  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   Description=PMT CC }
+    { 19  ;   ;Original Currency Factor;Decimal   ;CaptionML=[DEU=Urspr. Währungsfaktor;
+                                                              ENU=Original Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   Description=PMT CC }
+    { 20  ;   ;Original Currency Code;Code10      ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Urspr. Währungscode;
+                                                              ENU=Orig. Currency Code];
+                                                   Description=PMT CC }
+    { 21  ;   ;Remaining Amount (LCY);Decimal     ;CaptionML=[DEU=Restbetrag (MW);
+                                                              ENU=Remaining Amount (LCY)];
+                                                   Description=PMT CC }
+  }
+  KEYS
+  {
+    {    ;Journal Template Name,Journal Batch Name,Line No.,ID Applied-Entry;
+                                                   SumIndexFields=Amount,Posting Payment Discount,Amount (LCY);
+                                                   Clustered=Yes }
+    {    ;ID Applied-Entry                         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+
